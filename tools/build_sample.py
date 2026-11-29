@@ -249,7 +249,7 @@ EVENTS = [
 
     ev(id="EVT-0019", name="唐朝建立(李渊称帝)", period="唐", category="政治", score=2,
        rationale="开启唐朝，贞观之治与盛唐文明的基础",
-       orig="武德元年五月，李渊即皇帝位于长安", prec="day", s=(618, 6, 18), cal="julian",
+       orig="武德元年五月甲子，李渊即皇帝位于长安", prec="day", s=(618, 6, 18), cal="julian", gz_day_source="甲子",
        sources=[wiki("李渊"), book("旧唐书", "卷一·高祖本纪",
                 url="https://zh.wikisource.org/wiki/舊唐書/卷1", verified=True,
                 note="“甲子，高祖即皇帝位于太极殿”原文经维基文库《舊唐書/卷1》核对(2026-11-24)")],
@@ -735,7 +735,7 @@ EVENTS = [
            ],
            "causal_status": "加速衰亡的节点；多因链之一"
        },
-       orig="延熹九年、建宁二年，两次党锢之祸", prec="year", s=(166, None, None), cal="gregorian",
+       orig="延熹九年、建宁二年，两次党锢之祸", prec="year", s=(166, None, None), cal="gregorian", gz_year_override=("丙午", "gregorian_year", "合叙两次党锢，以第一次(延熹九年，公历166=丙午)记年；第一次捕党人在延熹九年十二月(推算格里167-01-08~02-05，该月公历年柱丁未、史载延熹九年属丙午)；第二次建宁二年(169=己酉)。年度精度取起点年份，阶段各自年柱见注。"),
        sources=[book("后汉书", "卷六十七·党锢列传"), wiki("党锢之祸", checked=False)],
        notes="仅年精度；以第一次党锢(166)记年，第二次在其后三年。"),
 
@@ -857,7 +857,7 @@ EVENTS = [
 
     ev(id="EVT-0077", name="澶渊之盟", period="北宋", category="外交", score=-1,
        contested=True, rationale="岁币换和平，宋辽百余年无大战；屈辱外交争议并存",
-       orig="景德元年十二月，宋辽交换誓书订澶渊之盟（宋方十二月七日丙戌；辽方十二月十二日辛卯）", prec="day", s=(1005, 1, 25), lunar_month=12, lunar_day=7, gz_day_source="丙戌", cal="gregorian",
+       orig="景德元年十二月，宋辽交换誓书订澶渊之盟（宋方十二月七日丙戌；辽方十二月十二日辛卯）", prec="day", s=(1005, 1, 25), lunar_month=12, lunar_day=7, gz_day_source="丙戌", cal="gregorian", gz_year_override=("乙巳", "gregorian_year", "公历1005年(乙巳)；史料纪年宋景德元年/辽统和二十二年为甲辰年，两誓书亦署甲辰；史载古历年柱甲辰、立春(1005-01-25在立春前)亦甲辰——三口径并存，统计默认取公历乙巳，另两口见 ganzhi.year_lunar/year_lichun。"),
        sources=[book("宋史", "卷七·真宗纪"), book("契丹国志", "卷二十·澶渊誓书"), wiki("澶渊之盟", checked=False)],
        notes="日期精度提升(2026-06-16→再细化到日)：原仅『景德元年十二月』(月精度)。据《契丹国志》卷二十收录之双方誓书：宋方誓书署『十二月七日丙戌』，辽方誓书署『十二月十二日辛卯』。经 sxtwl 逆向换算，丙戌(初七)=推算格里 1005-01-25，辛卯(十二)=1005-01-30。两誓书为『不同节点』，本条主日期取宋方誓书(丙戌)为盟成之日，辽方(辛卯)另记于 conflicts，不合并为单日。证据等级仍 B（《契丹国志》原文未在本库直读）。",
        checks=["十二月七日丙戌=1005-01-25；十二月十二日辛卯=1005-01-30，均经 sxtwl 逆向换算并与干支复算一致",
@@ -1584,7 +1584,7 @@ EVENTS = [
            ],
            "causal_status": "结构性转折（地理—国防）"
        },
-       orig="开运四年正月，契丹入汴，后晋亡", prec="year", s=(947, None, None), cal="gregorian",
+       orig="开运四年正月，契丹入汴，后晋亡", prec="year", s=(947, None, None), cal="gregorian", gz_year_override=("丁未", "gregorian_year", "记载两节点：《通鉴》开运三年十二月癸酉(张彦泽先入，推算格里947-01-16)、四年正月丁亥朔(百官迎契丹主，947-01-30)，两日公历年均为丁未。原始纪年开运三年属丙午、四年属丁未；亡国与军事占领评语宜指明节点。"),
        sources=[book("旧五代史", "卷八十五·晋少帝纪"), wiki("后晋", checked=False)],
        notes="仅年精度；丁未年。契丹随后改国号辽。"),
 
@@ -1629,12 +1629,12 @@ EVENTS = [
     ev(id="EVT-0182", name="汴京城破", period="北宋", category="战争", kind="node",
        parent_event_id="EVT-0030", score=-2,
        rationale="靖康之变决定性节点：外城陷落、二帝被掳在即",
-       orig="靖康元年闰十一月二十五日，汴京城破", prec="day", s=(1127, 1, 9), cal="julian",
+       orig="靖康元年闰十一月二十五日丙辰，汴京城破", prec="day", s=(1127, 1, 9), cal="julian", gz_day_source="丙辰",
        sources=[wiki("靖康之变", checked=False), book("宋史", "卷二十三·钦宗纪",
                 url="https://zh.wikisource.org/wiki/宋史/卷023", verified=True,
                 note="“丙辰，妖人郭京用六甲法……金兵登城……京城陷”原文经维基文库《宋史/卷023》核对(2026-11-24)")],
        evidence_grade="A",
-       notes="节点记录，不与整体事件重复计入主统计；条目日期按儒略历换算为推算格里历1127-01-16；《宋史·钦宗纪》载城陷日“丙辰”，与算法重算一致；丁未年。",
+       notes="节点记录，不与整体事件重复计入主统计；条目日期按儒略历换算为推算格里历1127-01-16；《宋史·钦宗纪》载城陷日“丙辰”，与算法重算一致。三口径并存：公历年丁未(1127)、史载靖康元年(农历)丙午、立春年(1127-01-16在立春前)亦丙午——默认统计取公历丁未，另两口存于 ganzhi.year_lunar/year_lichun。",
        checks=[
            "《宋史·钦宗纪》“丙辰……京城陷”与 JDN 算法重算一致(维基文库原文)",
            "儒略历->推算格里历换算经改历边界测试验证",
@@ -1734,7 +1734,7 @@ EVENTS = [
 
     ev(id="EVT-0195", name="夺门之变", period="明", category="政治", score=0,
        contested=True, rationale="英宗复辟，于谦遇害；宫廷政变方式与功过评价分歧",
-       orig="景泰八年正月十七日，夺门之变", prec="day", s=(1457, 2, 11), cal="julian",
+       orig="景泰八年正月十七日壬午，夺门之变", prec="day", s=(1457, 2, 11), cal="julian", gz_day_source="壬午",
        sources=[book("明史", "卷十二·英宗后纪",
                 url="https://zh.wikisource.org/wiki/明史/卷12", verified=True,
                 note="“天顺元年春正月壬午，昧爽，武清侯石亨……徐有贞……”原文经维基文库《明史/卷12》核对(2026-11-24)"),
@@ -2724,9 +2724,9 @@ EVENTS = [
            ],
            "causal_status": "集权改革链；即位存争议"
        },
-       orig="康熙六十一年十一月十三日，圣祖崩，世宗即皇帝位", prec="day", s=(1722, 12, 20), cal="gregorian", dispute_fact=True,
+       orig="康熙六十一年十一月十三日，圣祖崩，世宗奉遗诏即皇帝位(继统)；十一月二十日行登极大典", prec="day", s=(1722, 12, 20), cal="gregorian", dispute_fact=True,
        sources=[book("清史稿", "卷九·世宗本纪"), wiki("雍正帝", checked=False)],
-       notes="据《清史稿·世宗本纪》十一月十三日(1722-12-20)即位；'得位合法性'属事实争议(dispute_fact)，与即位日期无关。"),
+       notes="区分两时点：①继统/即位——康熙六十一年十一月十三日(1722-12-20)圣祖崩，世宗奉遗诏即皇帝位，本条取此日为即位时点；②正式登极大典——十一月二十日(1722-12-27)御太和殿颁诏，翌年改元雍正。三口径(公历/史载古历/立春)此日均为壬寅(农历十一月、立春前之十二月尚未至)。‘得位合法性’属争议(dispute_fact)，与即位日期无关。"),
 
     ev(id="EVT-0292", name="乾隆帝即位", period="清", category="政治", score=1,
        contested=True, rationale="在位60年，十全武功与文字狱并存，晚期吏治腐败",
@@ -2756,9 +2756,9 @@ EVENTS = [
            ],
            "causal_status": "权力真空链（共识较强）"
        },
-       orig="光绪元年，穆宗崩，德宗即位", prec="year", s=(1875, None, None), cal="gregorian",
+       orig="同治十三年十二月初五，穆宗崩，德宗即位(继统)；光绪元年正月二十日行登极大典", prec="day", s=(1875, 1, 12), cal="gregorian",
        sources=[book("清史稿", "卷二十三·德宗本纪"), wiki("光绪帝", checked=False)],
-       notes="仅年精度；同治十三年十二月(1875年1月)即位，清历属乙亥年。"),
+       notes="区分两时点：①继统——同治十三年十二月初五(1875-01-12)穆宗崩，4岁载湉入嗣即皇帝位，本条取此日；②正式登极大典——光绪元年正月二十日(1875-02-25)。三口径显著相异：公历年1875(乙亥)、史载古历年农历仍甲戌(1874，春节前)、立春年(1875-01-12在立春前)亦甲戌——是‘三种年口径分离’的典型例证，统计默认取公历乙亥，另两口见 ganzhi.year_lunar/year_lichun。"),
 
     # ---- Batch D (2026-11-26): 灾害纵深（汉唐） ----
     ev(id="EVT-0294", name="东汉末年大饥荒", period="东汉", category="灾害", score=-2,
@@ -3352,6 +3352,19 @@ def build():
         _r["stats_verified"] = (_r["kind"] != "node" and _r["date_kind"] != "approx" and _r["evidence_grade"] == "A" and any(bool(s.get("verified")) for s in (_r.get("sources") or [])) and not _dd)
         _fill_month_gz(_r["ganzhi"], _r["gregorian"].get("start") or {}, _r["gregorian"].get("end"),
                        one_month_anchor=False)
+        # 三种干支年口径并存（不覆盖原始史料）：year=公历年(默认统计口径)，
+        # year_lunar=史载古历年(以农历正月初一为界，对应史料纪年)，year_lichun=立春年(术数/命理口径)。
+        # 仅当具日/月精度且公元后时可由节气历表复算；年度精度或公元前者留空，故不臆造。
+        _s0 = _r["gregorian"].get("start") or {}
+        if _s0.get("year") and _s0.get("month") and _s0.get("day") and _s0["year"] > 0:
+            try:
+                import adapter_sxwnl as _A
+                _y, _m, _d = _s0["year"], _s0["month"], _s0["day"]
+                _r["ganzhi"]["year_gregorian"] = _r["ganzhi"].get("year")
+                _r["ganzhi"]["year_lunar"] = _A.year_gz(_y, _m, _d, liechun=False)
+                _r["ganzhi"]["year_lichun"] = _A.year_gz(_y, _m, _d, liechun=True)
+            except Exception:
+                pass
 
     # 统一补全历史影响权重（来自 tools/impact_weights.json 的逐条评估；不足则保留 null）
     for _r in out:
@@ -3382,6 +3395,26 @@ def build():
         "EVT-0083": ("jn", -2, 1), "EVT-0084": ("jn", -2, 2),
     }
     _fam_seen = set()
+    # 预置净影响字段（供前端 weightedScore/baseContrib 与后端统计同口径）：
+    # family_net=家族份额(父方向sign×分解份额)；net_weighted=该事件净加权贡献；net_base=净基础贡献(家族只由父事件计一次)。
+    _FAM_PARENT = {"an": "EVT-0023", "jk": "EVT-0030", "jn": "EVT-0083"}
+    for _r in out:
+        _sc = _r["evaluation"].get("score")
+        _dupx = bool(_r.get("parent_event_id") and _r.get("parent_event_id") in _idset and not _r.get("independent_node"))
+        if _r["id"] in _FAMILY:
+            _fk, _ps, _sh = _FAMILY[_r["id"]]
+            _r["family_net"] = {"family": _fk, "sign": _ps, "share": _sh}
+            _r["net_weighted"] = _ps * _sh
+            _r["net_base"] = _ps if _r["id"] == _FAM_PARENT[_fk] else None
+        elif _dupx:
+            _r["family_net"] = None
+            _r["net_weighted"] = None
+            _r["net_base"] = None
+        else:
+            _w = _r.get("impact_weight")
+            _r["family_net"] = None
+            _r["net_base"] = _sc
+            _r["net_weighted"] = (_sc * int(_w)) if (_sc is not None and _w is not None) else None
     for r in out:
         p = r["gregorian"]["precision"]
         precision_count[p] = precision_count.get(p, 0) + 1
@@ -3470,7 +3503,7 @@ def build():
                 "disputes": "争议按 date(日期)/fact(事实)/value(价值评价) 三类分记",
                 "ganzhi_day": "由儒略日序(JDN)连续日序模60计算，与正史明载干支逐条对照(见 validation.md)；起始日干支只代表时点，不代表持续事件全过程",
                 "ganzhi_month": "按节气月由 sxtwl（经 JDN，与建立历法工具廖育栋《中国历代朔闰表》对拍一致）计算。月柱派生字段统一在数据合并完成后对全部事件计算，增量事件不绕过。month_certainty 取值：computed_exact=整段落入单一节气月且不含交节日(唯一月柱 %d 条)；ambiguous=计算后存在歧义（交节日±2日窗口或跨节气月，保留 month_candidates 候选，不硬编码，%d 条）；undetermined=区间过长无法确定；insufficient_precision=日期不足日精度而未计算（%d 条，『未计算』与『计算后歧义』严格区分）。计算确定性（month_certainty）与史料证据等级（evidence_grade）分开标注，不互相替代；月干支覆盖是干支计算覆盖率，与日期精度无必然联系。" % (month_exact_n, month_amb_n, month_unc_n),
-                "ganzhi_year": "默认按公历年(公元4年=甲子)统一口径；史料农历年干支仅在 notes 留痕，不混入统计。纪年争议排除规则：(1) 多年累计过程不取单一年干支（如 EVT-0487 1044—1057，ganzhi.year 置空并留 year_note）；(2) 日期争议(disputes.date=true)事件不进入任何统计口径；(3) 跨公历年的月窗口不强行确定年干支。",
+                "ganzhi_year": "三种干支年口径并存，不覆盖原始史料：ganzhi.year=公历年(公元4年=甲子，默认统计口径)；ganzhi.year_lunar=史载古历年(以农历正月初一为界，对应史料纪年，仅具日/月精度且公元后可复算否则留空)；ganzhi.year_lichun=立春年(术数/命理口径，以立春交节为界)。三者在 1—2 月之交常相异（如 EVT-0077 澶渊 公历乙巳/史载甲辰/立春甲辰；EVT-0293 光绪继统 公历乙亥/史载甲戌/立春甲戌）。不同研究理论须声明所用口径，统计默认公历年。纪年争议排除规则：(1) 多年累计过程不取单一年干支（如 EVT-0487 1044—1057，ganzhi.year 置空并留 year_note）；(2) 日期争议(disputes.date=true)事件不进入任何统计口径；(3) 跨公历年的月窗口不强行确定年干支。",
                 "evaluation": "五档评分(-2..2)为可修改的分析标签，非定论；用户个人评分与默认评分分离存储。score=null 表示‘未评价’(未经评级，如自动入库事件)，与 score=0‘实际评价为中性’严格区分。未评价口径：score=null 事件参与‘事实频率’统计（事件计数、干支分布），但不参与‘吉凶评分’分布及其分母（评分总和、正负占比均不含未评价者）；用户评分（个人层）不受影响、一律保留。",
                 "bce_year": "公元前年份统一采用天文学纪年编号(1 BCE = 0，前N年 = 1-N)，与干支推算 year_ganzhi 一致；显示层由 display 给出‘前N年’人类可读形式。",
                 "historical_arc": "脉络最多三段(短/中/远期)；只收录公认或有明确史料依据的因果；链止于可独立标注的事件条目，不做全称性延伸(禁止把某年当作后续一切事件的起源)；脉络不参与干支统计",

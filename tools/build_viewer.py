@@ -381,11 +381,25 @@ function effWeight(ev) {
   return null; // 待评估：不参与加权口径
 }
 // 综合评价 = 基础评分 × 影响权重；未评价或待评估权重均为 null。
+// 家族净影响份额：与 build_sample.py 的 _FAMILY 口径一致——跨年家族成员按"父方向×分解份额"计，
+// 避免母子重复累计、也避免把全局影响堆在起始年份；用户若覆盖该事件评分/权重，则按其输入即时计算。
 function weightedScore(ev) {
+  const hasUser = (typeof userLayer.scores[ev.id] === "number") || (typeof userLayer.weights[ev.id] === "number");
+  if (!hasUser && ev.family_net && typeof ev.family_net.sign === "number" && typeof ev.family_net.share === "number") {
+    return ev.family_net.sign * ev.family_net.share;
+  }
   const s = effScore(ev);
   const w = effWeight(ev);
   if (typeof s !== "number" || w == null) return null;
   return s * w;
+}
+// 基础评分净贡献：家族只由父事件计一次(子事件 net_base=null 不计)，与后端 base_score_sum 同口径。
+function baseContrib(ev) {
+  const hasUserScore = typeof userLayer.scores[ev.id] === "number";
+  if (!hasUserScore && ev.family_net && typeof ev.net_base === "number") return ev.net_base;
+  if (!hasUserScore && ev.family_net && ev.net_base === null) return null;
+  const s = effScore(ev);
+  return typeof s === "number" ? s : null;
 }
 function userEdited(ev) {
   return typeof userLayer.scores[ev.id] === "number" || !!userLayer.notes[ev.id] || !!userLayer.flags[ev.id];
@@ -544,7 +558,7 @@ function renderCards(rows) {
     scoreSum = _vals.reduce((s, v) => s + v, 0);
     scoreLabel = "加权评分";
   } else {
-    const _vals = rows.map((e) => effScore(e)).filter((v) => typeof v === "number");
+    const _vals = rows.map((e) => baseContrib(e)).filter((v) => v != null);
     scoreN = _vals.length;
     scoreSum = _vals.reduce((s, v) => s + v, 0);
   }
@@ -597,7 +611,7 @@ function renderBars(el, labels, rows, valueOf, isBranch) {
       else st.mid++;
     });
     nondup.forEach((e) => {
-      const s = effScore(e);
+      const s = baseContrib(e);
       if (typeof s === "number") { st.scoreSum += s; st.scoreN++; }
       const w = weightedScore(e);
       if (w != null) { st.wSum += w; st.wN++; }
@@ -663,7 +677,7 @@ function renderGrid(rows) {
     else if (s < 0) neg[v] = (neg[v] || 0) + 1;
     else mid[v] = (mid[v] || 0) + 1;
     if (metric === "base" || metric === "weighted") {
-      const val = metric === "base" ? effScore(e) : weightedScore(e);
+      const val = metric === "base" ? baseContrib(e) : weightedScore(e);
       if (val != null && !isDupChild(e, baseIds)) sums[v] = (sums[v] || 0) + val;
     }
   });
