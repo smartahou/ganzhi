@@ -1,0 +1,29 @@
+{
+  "dataset": "quake_gujin_preview",
+  "title": "中国历史地震目录（顾功叙主编）— 公开查询前20条预览样本",
+  "version": "2026-06-16",
+  "source_work": "顾功叙主编《中国历史地震目录》，前1831–1969，破坏性地震 M>=4.0",
+  "provider": "国家地震科学数据中心 / 中国地震台网中心",
+  "download_entry": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=datasourcelist&dt=8a85efd754e7d6910154e7d691810000",
+  "online_query": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+  "contact": "datashare@seis.ac.cn（庞老师）",
+  "license": "协议共享：需供需双方联系签约后按协议获取与使用；引用规范「数据来源于中国地震台网中心 国家地震科学数据中心」",
+  "count_discrepancy": "官方页面数量不一致：数据源页『数据量』5136、『数据摘要』5163、在线查询页『共6055条』；以正式下载为准（本环境未获批量下载，无法定稿）。",
+  "download_status": "完整 5,163 条需登录/签约，本环境未开放批量下载；仅取得公开查询可见的前 20 条服务端渲染记录作预览样本。",
+  "fields": [
+    "序号",
+    "发震时刻(年月日)",
+    "发震时刻(时分秒)",
+    "经度(度-分)",
+    "纬度(度-分)",
+    "震源深度(km)",
+    "震级",
+    "烈度",
+    "精确度"
+  ],
+  "date_precision": "逐条不同：仅年 / 年-月 / 年-月-日。公元前年份不加前导零，YYYYMMDD 宽度不固定（如 -1831 仅年、-19302≈前193年02月、-1860222≈前186年02月22日）；本样本按时间序 + 月日合法性推断拆分，需以正式下载字段为准。",
+  "calendar_note": "历法口径：页面以『年月日，公元前为负』表达，未明示儒略/格里；早于1582年的年份按『历法待确认(unconfirmed)』处理，不预设儒略（与主库地震口径一致），日干支不计算。",
+  "precision_code_note": "『精确度』列为编码，前20条统一为 9，页面未给释义（疑为精度等级码）。",
+  "raw_file": "raw/preview_first20.json",
+  "records": 20
+}

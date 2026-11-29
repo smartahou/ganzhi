@@ -1,0 +1,419 @@
+{{copyedit|time=2019-03-05T16:14:19+00:00}}
+{{NoteTA
+| G1 = Toponym
+| G2 = People
+| G3 = PresidentsUS
+| G4 = 地名
+| 1 = zh-hant:馬紹爾群島;zh-hans:马绍尔群岛
+| 2 = zh-cn:马立克;zh-tw:馬利克;
+| 3 = zh-hans:坎贝尔; zh-tw:康貝爾; zh-hk:坎貝爾;
+| 4 = zh-cn:乒乓;zh-tw:桌球;
+| 5 = zh-cn:布什;zh-tw:布希;
+}}
+{{Infobox UN resolution
+|number = 2758
+|organ = GA
+|image = File:UN2758 zh.JPG
+|caption = 第2758號決議中文版 
+|date = 10月25日
+|year = 1971年
+|meeting = 第1976次全体会议
+|code = A/RES/2758(XXVI)
+|document = https://undocs.org/Home/Mobile?FinalSymbol=A%2FRES%2F2758(XXVI)
+|for = 76
+|abstention = 17
+|against = 35
+|absent = 3
+|subject = 恢復[[中華人民共和國]]在聯合國的合法權利
+|result = {{green|通過}}
+}}
+'''聯合國大會第2758號決議'''，于1971年10月25日在第26屆[[联合国大会]]上表决通过，内容是关于「恢復中華人民共和國在聯合國組織中的合法權利問題」的[[联合国大会决议|決議]]。[[中华人民共和国]]依此取代[[中華民國]]在[[联合国]]的[[中國代表權]]席位，同時也為日後中華民國放棄中國代表權、以[[台灣]]代表權席位加入聯合國留下相關爭議<ref name="United Nations Multimedia, Radio, Photo and Television2">{{Cite web|title=UN Yearbook|url=https://www.unmultimedia.org/searchers/yearbook/page.jsp?volume=1971&bookpage=126|website=United Nations Multimedia, Radio, Photo and Television|language=en|page=126|access-date=2024-09-24|archive-date=2024-11-10|archive-url=https://web.archive.org/web/20241110184530/https://www.unmultimedia.org/searchers/yearbook/page.jsp?volume=1971&bookpage=126|dead-url=no}}</ref>。[[中華民國政府]]將此決議案稱作「退出聯合國」<ref name="汪浩2">{{Cite web
+|author=[[汪浩 (作家)|汪浩]]
+|title=中華民國為什麼被迫退出聯合國？—季辛吉再訪北京後聯合國風雲突變
+|url=http://storystudio.tw/article/gushi/ares2758-c
+|work=[[故事：寫給所有人的歷史]]|date=2017-07-12|language=zh-tw
+|quote=搶在阿案表決前，周書楷臉色鐵青，走向講臺，當場宣佈中華民國退出聯合國，隨後率領代表團全體團員魚貫走出會場。}}</ref><ref>{{Cite web|title=不再是機密的外交秘辛|url=http://old.npf.org.tw/PUBLICATION/NS/091/NS-C-091-332.htm|work=國政評論《國安(評)091-332號》|date=2002-07-24|language=zh-tw|author=[[陸以正]]|script-title=|accessdate=2017-09-01|publisher=[[國家政策研究基金會]]|format=<!--省略-->|archiveurl=https://web.archive.org/web/20160305112749/http://old.npf.org.tw/PUBLICATION/NS/091/NS-C-091-332.htm|archivedate=2016-03-05|dead-url=yes}}</ref>{{cfn|王正華|p=131|y=2010}}，當時的[[蔣中正政府]]也稱其為「排我納匪案」{{noteTag|「匪」即「[[共匪]]」，是蒋中正政府對[[中國共產黨]]及其建立之政權的蔑稱。<ref>{{cite web|url=http://history.sina.com.cn/bk/lszh/2013-09-11/154253785.shtml|title=“共产共妻”：一段舶来谣言变形记|date=2013年9月11日|website=新浪历史|access-date=2021-05-09|archive-date=2021-05-10|archive-url=https://web.archive.org/web/20210510142436/http://history.sina.com.cn/bk/lszh/2013-09-11/154253785.shtml|dead-url=no}}</ref>}}<ref>{{Cite web|title=《2758決議》聯國「排我納匪」|url=https://tw.appledaily.com/headline/20160509/FFN2P7NIHM5XDXAU5HA4QHE4KU/|work=蘋果新聞網|language=zh-tw|archive-url=https://web.archive.org/web/20201001182210/https://tw.appledaily.com/headline/20160509/FFN2P7NIHM5XDXAU5HA4QHE4KU/|archive-date=2020-10-01|accessdate=2020-09-22|dead-url=yes}}</ref><ref>{{cite journal |author=吳冠毅 |title=團結自強協會與吳三連（1980年-1988年） |url=https://thmcenter.twcenter.org.tw/frontend/those-single.jsp?id=16 |journal=《台灣史料研究》 |publisher=吳三連台灣史料基金會 |date=2020年6月 |issue=第55期 【吳三連與吳新榮的平凡與不凡 |pages=113-115 |access-date=2024-09-14 |archive-date=2024-05-18 |archive-url=https://web.archive.org/web/20240518034055/https://thmcenter.twcenter.org.tw/frontend/those-single.jsp?id=16 |dead-url=no }}</ref>。[[中华人民共和国政府]]則稱作“中华人民共和国恢复联合国合法席位”<ref>{{Cite web|title=为恢复在联合国的合法席位而斗争|url=https://www.fmprc.gov.cn/ce/cohk/chn/topic/zgwj/wjlshk/t8976.htm|website=中华人民共和国外交部|archive-url=https://web.archive.org/web/20220629152902/https://www.fmprc.gov.cn/ce/cohk/chn/topic/zgwj/wjlshk/t8976.htm|archive-date=2022-06-29|access-date=2022-06-16}}</ref>、“重返联合国”<ref>{{Cite web|title=新中国重返联合国的台前幕后|url=https://www.dswxyjy.org.cn/n1/2022/1025/c244516-32550955.html|website=中共中央党史和文献研究院|access-date=2023-07-08|archive-date=2024-10-26|archive-url=https://web.archive.org/web/20241026231821/https://www.dswxyjy.org.cn/n1/2022/1025/c244516-32550955.html|dead-url=no}}</ref><ref>{{Cite web|title=纪念新中国重返联合国40年_专题|url=http://news.cntv.cn/special/xzgcflhg40n/shouye/index.shtml|website=中国网络电视台|access-date=2023-07-08|archive-date=2024-10-04|archive-url=https://web.archive.org/web/20241004084742/http://news.cntv.cn/special/xzgcflhg40n/shouye/index.shtml|dead-url=no}}</ref>。由於[[阿尔巴尼亚社会主义人民共和国|阿爾巴尼亞]]和[[阿爾及利亞]]排在提案發起國的最首位，故該決議又稱為「兩阿提案」或「阿爾巴尼亞提案」。
+
+==背景==
+[[File:Wu Xiuquan in NewYork.jpg|thumb|230px|1950年，[[中华人民共和国中央人民政府_(1949–1954)|中華人民共和國中央人民政府]]代表[[伍修权]]（前排左一）應[[聯合國安理會]]邀請出席安理会[[朝鮮半島統一問題|朝鮮問題]]辯論，與当时在联合国代表中國的中華民國常駐聯合國代表[[蒋廷黻]]当面對質]]
+
+=== 中華人民共和國取得聯合國席位前 ===
+1949年10月1日，在[[國共內戰]]中獲勝的[[中國共產黨]]于北京成立[[中华人民共和国]]，與[[中華民國政府遷台|退守臺灣]]的[[中華民國]]互相對立，形成「[[兩個中國]]」政權並立的格局，[[中华人民共和国政府]]之後便以各種方式試圖取得[[中華民國政府]]所擁有的[[聯合國]]“中國”席位。
+
+1950年1月10日，蘇聯代表[[雅科夫·馬利克]]在聯合國安理會提案否認[[中華民國]]代表“中國”代表。1月13日，安理会表决苏联提案，提案被否决。苏联代表团随即宣布退出安理会，并表示只要安理会中还有[[中華民國]]的代表，[[苏联|蘇聯]]便不參加安理會，並且不受安理會決議的約束。<ref>{{cite journal
+| url = http://www.mgyj.com/american_studies/1996/fourth/FOURTH02.htm
+| author = 陶文钊
+| title = 美国、赖伊与中国在联合国的代表权——写在中国恢复在联合国的席位二十五周年之前
+| journal = 《美国研究》
+| year = 1996年
+| issue = 第4期
+| access-date = 2024-09-19
+| archive-date = 2024-10-04
+| archive-url = https://web.archive.org/web/20241004084640/http://www.mgyj.com/american_studies/1996/fourth/FOURTH02.htm
+| dead-url = no
+}}</ref><ref>{{Cite news
+|url=https://govopendata.com/renminribao/1950/1/9/1/#44355
+|title=周外长致电联合国 要求安理会开除非法国民党代表
+|newspaper=人民日报
+|date=1950-01-09
+|page=第1版
+|accessdate=2024-09-19
+|archive-date=2024-09-19
+|archive-url=https://web.archive.org/web/20240919173556/https://govopendata.com/renminribao/1950/1/9/1/#44355
+|dead-url=no
+}}</ref><ref>{{Cite news
+ |url          = https://cn.govopendata.com/renminribao/1950/01/14/
+ |title        = 坚主开除残匪集团代表出安理会 苏代表支持周外长声明
+ |date         = 1950年1月14日
+ |newspaper    = 人民日报
+ |page         = 第1版
+ |accessdate   = 2024年9月19日
+ |archive-date = 2024年9月19日
+ |archive-url  = https://web.archive.org/web/20240919173555/https://cn.govopendata.com/renminribao/1950/01/14/
+ |dead-url     = no
+}}</ref>[[韓戰]]爆發後，馬利克於1950年8月1日重返安理会，并担任[[联合国安全理事会主席|轮值主席]]，作出“承认中华人民共和国中央人民政府代表为中国代表”的裁决，该裁决以八比三被推翻<ref>{{Cite news |url=https://www.un.org/zh/documents/view_doc.asp?symbol=S/PV.480 |title=联合国安全理事会正式记录 第五年 第二十二号 第四八〇次会议 一九五〇年八月一日 纽约成功湖 |publisher=联合国文件中心 |language=zh-hant |archive-date=2020-08-13 |archive-url=https://web.archive.org/web/20200813180401/https://www.un.org/zh/documents/view_doc.asp?symbol=S%2FPV.480 |dead-url=yes }}</ref><ref>{{Cite news
+| url = https://cn.govopendata.com/renminribao/1950/8/3/4/#56354
+| title = 苏代表马立克提出安理会议程 要求讨论承认我国代表及和平解决朝鲜问题 美代表操纵多数非法为国民党匪帮保留席次
+| newspaper = 人民日报 | date = 1950年8月3日 | page =第4版}}</ref>。安理會再度否決了蘇聯提出的中國代表權案{{cfn|蔣介石年表|p=136|url=http://www.ccfd.org.tw/ccef001/index.php?option=com_content&view=article&id=3242:2014-12-03-01-44-37&catid=449&Itemid=257&limitstart=30}}。
+
+1950年8月24日，[[中央人民政府政务院|中華人民共和國政务院]]总理兼[[中华人民共和国外交部部长|外交部长]][[周恩来]]致电安理会主席雅科夫·馬利克及秘书长[[特吕格韦·赖伊|赖伊]]，代表中華人民共和國就「美國武裝侵略中國領土台灣問題」向聯合國提出控訴案，要求聯合國安理會立即採取措施“制裁美國武裝侵略中國領土”的罪行<ref>{{cite web | title = SECURITY COUNCIL GENERAL S/1715
+| url = https://digitallibrary.un.org/nanna/record/476085/files/S_1715-EN.pdf
+| date = 24 August 1950 | website = United Nations Digital Library
+| language = en}}</ref><ref>{{Cite news 
+|title= 周外长致电安理会 要求制裁美国武装侵略我国领土的罪行
+|url=https://cn.govopendata.com/renminribao/1950/8/25/1/ 
+|newspaper=人民日报|date=1950年8月25日|page=第1版
+}}</ref>。此後，中華人民共和國多次致電聯合國要求“取消蔣介石在聯合國的一切權利，恢復新中國在聯合國的合法權利”。
+
+1950年11月28日，中華人民共和國代表[[伍修权]]應聯合國安理會邀請出席[[朝鮮半島統一問題|朝鮮問題]]辯論，聲明“[[中华人民共和国中央人民政府_(1949–1954)|中华人民共和国中央人民政府]]才是代表中國全體人民唯一合法的政府”，“國民黨反動政府⋯⋯巳喪失了代表中國人民任何法律的與事實的根據”，應該“從聯合國一切機構及其會議中驅逐出去”。並就[[第七艦隊]]進入[[台灣海峽]]，指責「美國政府武裝侵略中國領土台灣」是「非法的犯罪的行為」<ref>{{Cite book
+| title=Repertoire of the practice of the Security Council 1946-1951
+| url = https://digitallibrary.un.org/record/240012
+| chapter = Chapter VIII. Maintenance of international peace and security 
+| location = New York 
+| publisher = UN. Department of Political and Security Council Affairs
+| year = 1954 | page = 358}}</ref><ref>{{Cite conference |url=https://digitallibrary.un.org/nanna/record/632952/files/S_PV-527-ZH.pdf
+|lay-url=https://digitallibrary.un.org/record/632952
+|title=Security Council official records, 5th year : 527th meeting, 28 November 1950, Lake Success, New York
+|trans-title=第五百二十七次會議 一九五〇年十一月二十八日在紐約成功湖舉行 |publisher=United Nations Digital Library |language=zh-hant }}</ref><ref>{{Cite web |title=494th, 518th, 525th, 526th, 527th Meetings of Security Council |url=https://www.unmultimedia.org/avlibrary/asset/8979/897919/ |author=UN Audiovisual Library |language=en 
+|archive-date=2019-10-02 |archive-url=https://web.archive.org/web/20191002171038/https://www.unmultimedia.org/avlibrary/asset/8979/897919/ |dead-url=yes }}</ref>。在第二天的安理会会议，中華民國常駐聯合國代表[[蒋廷黻]]反駁伍修權對美國的指控，並指責[[俄羅斯帝國]]是近代占据中国领土最多的国家，列举了种种美国对中国的友好行为，称美国没有在中国占据一寸土地，且美国在[[抗日战争]]中对中国帮助巨大而没有索要报酬，这与[[蘇聯占領滿洲|在中国东北掠夺]]的苏联形成对比，最后蒋指稱聯合國的「中國」席位只能屬於「自由獨立的中國政府即中華民國」，而非“莫斯科的[[傀儡政權]]”。伍修权其后表示，“[[美軍顧問團 (中華民國)|美國軍事顧問]]在實際上是該島的主人，就是[[中华民国国军|在台灣的國民黨軍隊]]的领袖與指揮”，“（中华人民共和国中央人民政府）要求美國政府立即從台灣及其他中國領土撤出[[駐台美軍|軍隊]]，從而停止干涉中華民國内政。”伍修權並指責蔣廷黻「辜負違背了中國人民的意願，他沒有任何權利代表中國。我懷疑這個發言的人是不是中國人，因為偉大的四萬萬七千五百萬中國人民的語言，他都不會講」（當时中華民國代表在聯合國主要使用[[英式英語|英語]]发言）<ref>{{Cite conference 
+|lay-url=https://digitallibrary.un.org/record/632958
+|url=https://digitallibrary.un.org/nanna/record/632958/files/S_PV-528-ZH.pdf
+|title=Security Council official records, 5th year : 528th meeting, 29 November 1950, Lake Success, New York
+|trans-title=聯合國安全理事會正式記錄 第五年 第七十號 第五二八次會議 一九五〇年十一月二十九日 紐約成功湖
+|publisher=United Nations Digital Library
+|language=zh-hant }}</ref><ref>{{Cite web |title=528th, 530th Meetings of Security Council {{!}} UN Audiovisual Library |url=https://media.un.org/avlibrary/en/asset/d209/d2097743 |website=media.un.org |date=1950-11-29 |language=en |access-date=2025-12-13}}</ref>這是中華人民共和國代表首次在聯合國會議发言<ref name="席位甲">{{Cite web |title=新中国代表首次登上国际讲坛 |url=http://military.people.com.cn/GB/8221/180663/205666/206522/13083619.html|accessdate=2017-08-24 |date=2010-10-29 |language=zh-cn |author=解放军出版社|website=人民网 |location=北京 |archive-date=2017-08-24 |archive-url=https://web.archive.org/web/20170824092620/http://military.people.com.cn/GB/8221/180663/205666/206522/13083619.html |dead-url=yes }}</ref>。
+
+1955年，中華人民共和國拒絕了聯合國安理會邀請其再次出席會議的請求，表明「[[中华民国政府|臺北]]不去，[[中华人民共和国政府|北京]]不來」的宗旨。由此，自1950年代中期起，幾乎每年的聯合國大會都要辯論中華民國的會籍相關問題。1956年，聯合國否決[[印度]]提議，並通過綜合委員會建議「本屆大會不討論中國代表權問題」{{cfn|蔣介石年表|p=174|url=http://www.ccfd.org.tw/ccef001/index.php?option=com_content&view=article&id=3242:2014-12-03-01-44-37&catid=449&Itemid=257&limitstart=39}}。
+
+=== 阿爾巴尼亞提案 ===
+自1961年第16屆聯合國大會開始，中華人民共和國開始透過[[阿尔巴尼亚|阿爾巴尼亞]]等新取得聯合國會員席次的友好國家提案以中華人民共和國取代中華民國為聯合國的唯一中國代表，首年反對方以12票差距否決了提案，接續在1965年、1966年、1967年、1968年、1969年、1970年都通過阿爾巴尼亞在聯合國提出提案，但皆因反對票大於贊成票，或未達重要問題決議的三分之二多數門檻遭到否決。<ref>{{Cite journal |author=何勇仁 |title=從創立「反共外交體系」談起 |journal=政治評論 |year=1971 |volume=25 |issue=9 |page=11-12}}</ref>
+
+以往在美國的影響下，支持中華民國的力量都佔有優勢。[[中蘇交惡]]後，1969年發生[[中蘇邊界衝突]]，蘇聯曾經派代表赴台北商討，由蘇聯方面支持中華民國推翻中华人民共和国政府，美國也知悉此事<ref>{{Cite news |url=http://news.ifeng.com/history/video/detail_2013_01/29/21717823_0.shtml?_from_ralated |title=台媒称蒋介石曾想拉苏联“反攻大陆” |publisher=鳳凰網 |accessdate=2015-03-07 |archive-date=2015-04-03 |archive-url=https://web.archive.org/web/20150403204406/http://news.ifeng.com/history/video/detail_2013_01/29/21717823_0.shtml?_from_ralated |dead-url=no}}</ref>。另一方面，美國經過1960年代在[[越戰|越南战争]]上耗費大量軍費，國內反戰風潮四起，陷入泥淖之中，因而積極尋求力量抗衡蘇聯。1970年，時任[[美國總統]][[尼克森]]為了與蘇聯對抗，決定與當時與蘇聯交惡的中華人民共和國交往。1971年，[[中國共產黨中央委員會主席]][[毛澤東]]知悉美國意向後，開始與美國政府進行「[[乒乓外交]]」，雙方關係迅速升溫；於是美國向中华人民共和国讓步，不再強烈反對中华人民共和国取得聯合國代表權，並且由於中華民國長年公開反對[[北大西洋公约组织|北約]]提案支持的雙重代表權折衷方案，因此支持中華民國代表權的陣線逐漸崩潰<ref>{{Cite web |title=吳淑珍缺乏歷史常識 戴鴻超暢談當年故事 |url=http://www.chinesedc.com/dcv1/Authors/GeneralShen/2002/1005.htm |author=沈敏 |archiveurl=https://web.archive.org/web/20120510104127/http://www.chinesedc.com/dcv1/Authors/GeneralShen/2002/1005.htm |archivedate=2012-05-10 |deadurl=yes}}</ref><ref name="VOA">{{Cite news |url=http://www.voanews.com/chinese/news/NEW-FINDINGS-FROM-CHIANG-KAI-SHEKS-OLD-DIARY-20100420-91583194.html |title=學者從蔣介石日記發現歷史秘辛 |date=2010-04-20 |publisher=[[VOA]] |accessdate=2011-12-03 |archive-date=2012-05-10 |archive-url=https://web.archive.org/web/20120510043448/http://www.voanews.com/chinese/news/NEW-FINDINGS-FROM-CHIANG-KAI-SHEKS-OLD-DIARY-20100420-91583194.html |dead-url=no}}</ref>。
+{| class="wikitable"
+|+
+!年份
+!贊成票反對票差距
+|-
+|1961
+| -12
+|-
+|1965
+| -14
+|-
+|1966
+| -11
+|-
+|1967
+| -13
+|-
+|1968
+| -14
+|-
+|1969
+| -8
+|-
+|1970
+| +2
+|}
+
+=== 重要問題提案 ===
+在中國代表權議題於1961年再次於聯合國大會討論時，「重要問題」提案是中華民國及美國盟友的第一項反制提案，提案內容主張關於中國代表權為關係到安理會與創始會員國席次的重要問題，需要經過三分之二的[[多數決]]同意始能通過，而非簡單多數決，為1961年至1971年之前，每屆聯合國大會唯一通過的中國代表問題決議。<ref>{{Cite web |title=A/RES/1668(XVI)中國在聯合國代表權問題 |url=https://docs.un.org/zh/A/RES/1668(XVI) |website=聯合國 |date=1961 |language=zh |author=聯合過大會十六屆會議決議 |access-date=2025-04-08 |archive-date=2025-08-11 |archive-url=https://web.archive.org/web/20250811103401/https://docs.un.org/zh/A/RES/1668(XVI) |dead-url=no }}</ref><ref>{{Cite web |title=A/RES/2159(XXI)中國在聯合國代表權問題 |url=https://docs.un.org/zh/A/RES/2159(XXI) |website=[[聯合國]] |date=1966 |language=zh |author=聯合國大會第二十一屆會議決議 |access-date=2025-04-08 |archive-date=2025-08-11 |archive-url=https://web.archive.org/web/20250811103343/https://docs.un.org/zh/A/RES/2159(XXI) |dead-url=no }}</ref>
+
+=== 雙重代表權提案 ===
+{{main|双重代表权方案}}
+1966年第21屆聯合國大會上，[[意大利]]、[[比利时]]、[[玻利維亞]]、[[巴西]]、[[智利]]與[[千里達及托巴哥]]等國家首次提出解決中國代表權僵局的第三提案，即設立委員會使得「[[雙重代表權|兩個中國]]」並立於聯合國，同時取得會員席次，即1971年「複雜雙重代表權案」的前身。此案1966年首次提出時，得到了[[美国|美國]]、比利時、義大利、加拿大、希臘、日本、墨西哥、以色列、荷蘭、紐西蘭、冰島、[[卢森堡|盧森堡]]、愛爾蘭、[[委內瑞拉]]、土耳其、[[爱尔兰|愛爾蘭]]等三十四會員國的贊成票，得到了阿爾巴尼亞提案支持者與受中華民國影響的親近盟友共六十二國的共同反對票，另有英國等二十五國棄權。<ref>{{Cite news |url=https://www.thenewslens.com/article/252405 |title=在聯合國2758號決議之前，國民黨不想讓你知道的「兩個代表權方案」 |author=沈建華 |work=關鍵評論網 |date=2025-05-05 |accessdate=2025-05-05 |language=zh |archiveurl=https://web.archive.org/web/20250505073536/https://www.thenewslens.com/article/252405 |archivedate=2025-05-05 |dead-url=no}}</ref><ref>{{Cite journal |author=[[任卓宣]] |title=中華民國在聯合國的勝利 |journal=政治評論半月刊 |year=1966 |volume=17 |issue=7 |page=2-3}}</ref>
+
+該提案往後持續在大會上由[[意大利]]等[[北大西洋公约组织|北約國家]]提出，持續被受[[中華民國]]與中華人民共和國影響的會員國共同否決或操作棄權，因此未能通過。總統[[蔣介石]]主政的[[蔣中正政府|國民黨政府]]，長期批評兩個中國方案為聯合國「[[動員戡亂時期臨時條款|通匪]]」行為，寧可退出聯合國也絕不接受兩個中國提案。<ref>{{Cite journal |author=王覺源 |title=我退出聯合國與毛共之陰謀策略 |journal=政治評論半月刊 |year=1971 |volume=27 |issue=7 |page=9-11}}</ref>
+
+== 表決過程 ==
+=== 表決之前 ===
+1970年11月召開的第25屆聯合國大會上，先期表决了驅逐中華民國的提案和接纳中华人民共和国的提案，均未通过。前者未获得半数以上赞成；后者因属重要问题案，需三分之二多數赞成，结果以51票贊成、49票反對、25票棄權，未達重要問題案所需的三分之二多數而未通過，但為此提案首次獲多數支持。次年1971年4月23日，美國密使{{le|羅伯特·丹尼爾·墨菲|Robert Daniel Murphy|墨菲}}赴[[陽明山國家公園|陽明山]][[中山樓 (臺北市)|中山樓]]與蔣中正討論「[[雙重代表權]]」，蒋秘密表示在保留中華民國安理會席位的条件下，可與中華人民共和國同時存在於聯合國當中。{{cfn|王正華|y=2010|pp=146–148|loc=引用「[https://ahonline.drnh.gov.tw/index.php?act=Display/image/3170875eXI8fVk#a5J 〈外交—蔣中正接見美方外交大使談話紀錄〉]（1971年4月23日），〈黨政軍文卷/國際情勢與外交〉，《蔣經國總統文物》，國史館藏，數位典藏號：005-010205-00128-002。以及陶文釗主編，《美國對華政策檔集（1949-1972）》，第三卷，下冊（北京：世界知識出版社，2005年12月），1080-1081頁。}}<ref>{{Cite news|url=https://www.nytimes.com/1971/08/24/archives/nixon-is-said-to-have-told-chiang-in-april-of-shift-in-china-policy.html|title=Nixon Is Said to Have Told Chiang In April of Shift in China Policy|first=Tad|last=Szulc|date=1971年8月24日|newspaper=New York Times|archive-date=2021年7月11日|archive-url=https://web.archive.org/web/20210711103410/https://www.nytimes.com/1971/08/24/archives/nixon-is-said-to-have-told-chiang-in-april-of-shift-in-china-policy.html|dead-url=no}}</ref>
+
+1971年7月15日，阿爾巴尼亞、阿爾及利亞等國向聯合國提出決議草案「兩阿提案」，即後來表决通过的2758號決議案；17个成员国提出将“恢复中华人民共和国在联合国组织中的合法权利”问题加入第26届联合国大会的议事日程，并声称“能代表中国的中華人民共和國作为联合国的创始国和[[安全理事会]]的常任理事国，其依法所应占有的席位自从1949年以来就被系统操纵排除在联合国以外”<ref name=":0" />。
+
+1971年7月19日，美國向中華人民共和國讓步，不再强烈反对中華人民共和國取得聯合國代表權，中華民國政府已經清楚地認知到美國政策趨勢改變，遂同美方[[馬康衛]]大使進行談判，表示接受於雙重代表權安排，但不公開承認的意願。並以英文說帖，說明如果第26届联合国大会有國家提出雙重代表權，也可以「了解」。因此對任何形式的雙重代表案發言反對，但不會投票反對。<ref>「行政院長嚴家淦上總統蔣中正呈」（1971年7月23日），附件{{cite archive
+  |item=周書楷電沈劍虹第七九七號電稿
+  |item-url=https://ahonline.drnh.gov.tw/index.php?act=Display/image/3170857ITZj0=h#48C 
+  |item-id=005-010205-00010-009
+  |type=文件
+  |date=1971年7月23日
+  |page=
+  |pages=
+  |fonds=
+  |series=黨政軍文卷/05國際情勢與外交/10聯合國案（一）
+  |file=
+  |box=
+  |collection=《蔣經國總統文物》
+  |collection-url=
+  |repository=
+  |institution=國史館}}。見王正華編，[https://books.google.com/books?id=1oooAQAAIAAJ&pg=PT593 《中華民國與聯合國史料彙編－中國代表權》539-541頁] {{Wayback|url=https://books.google.com/books?id=1oooAQAAIAAJ&pg=PT593 |date=20240920162113 }}。</ref><ref>{{cite archive
+  |item=蔣經國與美國駐華大使馬康衛就聯合國中華民國代表權問題進行談話之談話要點
+  |item-url=https://ahonline.drnh.gov.tw/index.php?act=Display/image/3170879Md_T=6n#d4J
+  |item-id=005-010100-00067-010
+  |type=文件
+  |date=1971年7月23日
+  |series=忠勤檔案/中美關係（十三）/012
+  |collection=《蔣經國總統文物》
+  |institution=國史館
+}}。見王正華編，《中華民國與聯合國史料彙編－中國代表權》，[https://books.google.com/books?id=1oooAQAAIAAJ&pg=PT589 535-539頁] {{Wayback|url=https://books.google.com/books?id=1oooAQAAIAAJ&pg=PT589 |date=20240920162113 }}</ref><ref>{{cite archive
+  |item=外交部長周書楷致駐美大使沈劍虹第七九八號電稿
+  |item-url=https://ahonline.drnh.gov.tw/index.php?act=Display/image/3171450KTOvofQ#deD
+  |item-id=005-010205-00010-006
+  |type=文件
+  |date=1971年7月27日
+  |series=〈黨政軍文卷/05國際情勢與外交/10聯合國案（一）/006〉
+  |collection=《蔣經國總統文物》
+  |institution=國史館
+}}。見王正華編，《中華民國與聯合國史料彙編－中國代表權》，[https://books.google.com/books?id=1oooAQAAIAAJ&pg=PT596 542-543頁] {{Wayback|url=https://books.google.com/books?id=1oooAQAAIAAJ&pg=PT596 |date=20240920162114 }}。錢復承辦電稿，據其回憶，此電7月25日由蔣總統親自核定，文字和發電有出入，「供沈大使個人密參」三點，原電是要告訴沈大使告訴美方的；又蔣在第三點「我方對任何形式的雙重代表案，必須發言並投票反對。」核定時將原文有「並投票」三字刪除。錢復，《錢復回憶錄、卷一－外交風雲動》，頁150-151。</ref><ref name="1971聯合國最後一戰">陸以正，《回憶一九七一年聯合國席位的最後一戰》，《中國時報》2000-10-25，後收錄至《如果這是美國—一位退休外交官看台灣》，三民書局，2001-03-01</ref>
+
+1971年8月17日，美国驻联合国首席代表[[乔治·赫伯特·沃克·布什|老布希]]向[[联合国秘书长]]递交了一封信和备忘录，正式提出「双重代表权」提案。美国总统尼克松设想「双重代表权」可以「两全其美」地既向中华人民共和国送顺水人情，又同时通过「重要问题」提案和「双重代表权」提案的双保险，让中华民国仍能保住在联合国的席位。[[中華人民共和國外交部]]在8月20日就「雙重代表權案」發表聲明，堅決反對联合国同时接纳海峡两岸双方为会员国，反对美国通过「双重代表权」提案在联合国搞「两个中国」、「一中一台」，明确指出「中华人民共和国在联合国的一切合法权利必须完全恢复，必须把蒋-{}-介石集团从联合国及其一切机构驱逐出去」，並向季辛吉抗議<ref>{{Cite wikisource|中华人民共和国外交部声明 (1971年8月20日)}}</ref>。
+
+1971年9月16日，中華民國代表團的[[周書楷]]（[[中華民國外交部|外交部]]部長）、[[劉鍇 (外交官)|劉鍇]]（駐聯合國常任代表）和[[沈劍虹]]（[[中華民國駐美國大使|駐美國大使]]）在[[美國國務院]]與[[美国国务卿|國務卿]][[威廉·P·罗杰斯|羅吉斯]]會談，接受了美國提出的「複雜雙重代表權案」。中華民國代表表示「如美國不願見中華民國被聯合國排除，美國政府一定遵守自[[约翰·肯尼迪|甘迺迪]]和[[林登·约翰逊|詹森]]政府以來保證中華民國席位的承諾」<ref>〈蔣介石日記〉，書於1971年8月2-3日條，9月16日補記，box 76，folder 14。
+72. Message from the Chief of the Central Intelligence Agency Station in Taipei (Cline) to the President’s Special Assistant for National Security Affairs (Bundy), October 14, 1961, Foreign Relations of the United States, 1961–1963, Vol. XXII:Northeast Asia (Washington: United States Government Printing Office, 1996), p.[https://history.state.gov/historicaldocuments/frus1961-63v22/pg_156 156] {{Wayback|url=https://history.state.gov/historicaldocuments/frus1961-63v22/pg_156 |date=20221016063310 }}-[https://history.state.gov/historicaldocuments/frus1961-63v22/pg_157 157] {{Wayback|url=https://history.state.gov/historicaldocuments/frus1961-63v22/pg_157 |date=20221015143537 }}。中方討論譯稿，見「蔣介石和甘迺迪相互信任協議草案」（1961年10月14日），〈特交檔案分類資料–外交：對聯合國外交〉，第20卷，《蔣中正總統檔案》，國史館藏。</ref><ref>73. Message from the Chief of the Central Intelligence Agency Station in Taipei (Cline) to the President’s Special Assistant for National Security Affairs (Bundy), October 16, 1961, Foreign Relations of the United States, 1961–1963,, Vol. XXII:Northeast Asia (Washington: United States Government Printing Office, 1996), [https://history.state.gov/historicaldocuments/frus1961-63v22/pg_158 p. 158] {{Wayback|url=https://history.state.gov/historicaldocuments/frus1961-63v22/pg_158 |date=20221017132056 }}, footnote 2</ref>。然而美國代表表示，此為不能保證事項，美国拒絕承諾。
+
+1971年9月16日下午，美国总统[[尼克森]]公開宣佈，美國支持中華人民共和國加入聯合國，並取得安理會席位<ref>中華民國檔案「外交部長周書楷致外交部常務次長陳雄飛政務次長蔡維屏電」（紐約，1971年9月16日19時發，9月17日15時收），聯合國代表權，《外交部秘書處檔案》，檔號：818.4/0003。</ref>。
+
+=== 提案与投票 ===
+1971年9月25日，23个成员国向联合国提交了「两阿提案」的决议草案A/L.630以及附加文件1、2号<ref name="United Nations Multimedia, Radio, Photo and Television VII">{{Cite web |title=UN Yearbook |url=https://www.unmultimedia.org/searchers/yearbook/page.jsp?volume=1971&page=137&searchType=advanced |language=en |quote=At the beginning of the debate, the General Assembly had before it three draft resolutions. The first draft resolution submitted on 25 September 1971 was sponsored by 23 States, including...... By the operative paragraph of the text, the General Assembly would decide to restore to the People's Republic of Chia all its right, ...... |website=United Nations Multimedia, Radio, Photo and Television |page=127 |archive-date=2019-03-06 |archive-url=https://web.archive.org/web/20190306043140/https://www.unmultimedia.org/searchers/yearbook/page.jsp?volume=1971&page=137&searchType=advanced |dead-url=no }}</ref>。这23个国家中包括了7月15日提议将该问题列入议事日程的17个国家。
+
+1971年9月29日，澳大利亚、日本等22个成员国向联合国提交了「重要問題」的决议草案A/L.632以及附加文件1、2号。该决议草案提议：任何试图剥夺中华民国代表权的提案都是涉及[[s:聯合國憲章#.E6.8A.95.E7.A5.A8|联合国宪章第18条]]的重大问题，因此應以到會及投票之会员国三分之二多數決定之<ref name="United Nations Multimedia, Radio, Photo and Television VIII">{{Cite web |title=UN Yearbook |url=https://www.unmultimedia.org/searchers/yearbook/page.jsp?volume=1971&page=137&searchType=advanced |language=en |quote=The second draft resolution, submitted on 29 September 1971, was sponsored by the following 22-states:...... |website=United Nations Multimedia, Radio, Photo and Television |page=127-128 |archive-date=2019-03-06 |archive-url=https://web.archive.org/web/20190306043140/https://www.unmultimedia.org/searchers/yearbook/page.jsp?volume=1971&page=137&searchType=advanced |dead-url=no }}</ref>。因其较两阿提案晚提出，序号靠后，一般情况下应按序号顺序表决，所以澳、日等国又提出此草案需于两阿提案之前表决的动议，后于25日先对此提前表决动议表决并获通过。
+
+同日，美、日等19國又提交了「複雜雙重代表權提案」的决议草案A/L.633。该决议草案提议：联合国接纳并將安理會席位給中華人民共和國，同时讓中华民国以普通会员国继续存在，兩個中國都有聯大席位。<ref name="YBUN1971">{{Cite book |url=https://www.unmultimedia.org/searchers/yearbook/page.jsp?volume=1971 |title=Yearbook of the United Nations |date=1971 |publisher=United Nations 
+|archive-date=2019-03-06 |archive-url=https://web.archive.org/web/20190306043110/https://www.unmultimedia.org/searchers/yearbook/page.jsp?volume=1971 |dead-url=no }}</ref>{{rp|128,136}}<ref>[http://catalog.digitalarchives.tw/item/00/47/bb/bc.html 各國所提有關中國代表權問題決議草案及修正案] {{Wayback|url=http://catalog.digitalarchives.tw/item/00/47/bb/bc.html |date=20171226143547 }}，數位典藏與數位學習聯合目錄，出自《中華民國出席聯合國大會第二十六屆常會代表團報告書》（臺北：外交部國際司，民國六十一年四月）頁五三～五六。，國史館，</ref>
+
+1971年10月18日，與中華民國關係友好的[[沙特阿拉伯|沙烏地阿拉伯]]大使[[白汝迪]]奉其[[沙特阿拉伯国王|國王]][[费萨尔·本·阿卜杜勒-阿齐兹·阿勒沙特|费萨尔]]指示幫助中華民國，又提出一個全新的「對阿爾巴尼亞草案所提出之修正提案」的决议草案A/L.637，並不斷地發言堅稱自己的提案比阿爾巴尼亞提案或雙重代表權案都好<ref>{{Cite news |url=http://news.ltn.com.tw/news/focus/paper/162333 |title=沙國曾提案… 一台一中 台灣人民自決<!-- |author=范正祥 |date=2007-10-20 |work=<!--略--> |publisher=[[自由時報]] |language=zh-tw |script-title=zh:--> |archiveurl=https://web.archive.org/web/20161109042943/http://news.ltn.com.tw/news/focus/paper/162333 |archivedate=2014-12-22 |dead-url=no}}</ref>，白汝迪認為美國版的雙重代表權草案內容欠周詳。但他原已提出修正案，臨時卻又另提一個全新的決議草案，要求優先列入議程。由於所提主張多數國家並不支持，且白汝迪的屡次冗長发言引起眾多成員國反感，导致后来其延遲24小時討論的提議被否決<ref name="1971聯合國最後一戰" />。
+
+1971年10月19日至10月24日，聯合國大會進行「關於中國在聯合國的代表權問題」的總辯論。期間有70多個會員國的代表參與了關於中國代表權辯論的發言，在此期間美國派季辛吉前往北京與時任[[中華人民共和國國務院總理]][[周恩來]]協商。
+
+1971年10月25日，聯合國大會第1976次全體會議在大會主席亚当·马利克主持下对以上诸决议草案进行唱名表决。联合国大会先以56票反对、53票赞成、19票弃权否决了白汝迪代表的沙特阿拉伯要求把涉及中国代表权问题的项目93下的全部四项决议草案延遲到次日进行討論的提議。随后投票通过将A/L.632「重要問題」草案及附加文件1、2号先于A/L.630「两阿提案」表决的动议。<ref name=":0">{{Cite web|title=大会 - 笫二十六屈会议 - 全体会议 第一九七六次会议 一九七一年十月二十五日星期一下午三时纽约|url=https://documents-dds-ny.un.org/doc/UNDOC/GEN/NG9/086/28/PDF/NG908628.pdf?OpenElement|author=联合国文件中心|language=zh-hans|archive-url=https://web.archive.org/web/20190622094942/https://undocs.org/zh/A/PV.1976|archive-date=2019-06-22|dead-url=no}}</ref>
+
+对提高「驅逐中華民國」案門檻的A/L.632「重要問題」决议草案表决结果，59票反对（其中欧洲国家18票、亚洲国家15票、非洲国家19票、北美洲国家2票、南美洲国家5票）、55票赞成、15票弃权未获通过。當時中華民國代表團一度評估有同票可能，但在中華民國的友邦中，除[[卢森堡|盧森堡]]、[[葡萄牙]]和[[希腊|希臘]]外，其他[[北約]]盟友都投了反對票或者棄權票，阿拉伯與非洲國家也大批倒戈，最終以些微差距事與願違。<ref name=":0" />
+
+在「重要问题」被否决后，時任美国常驻联合国代表老布希連同[[日本]]等17國（後增至19國）紧急提出臨時動議，主張將A/L.630以及附加文件1、2號決議草案分段表決，將其中「把蔣-{}-介石的代表從它在聯合國組織及其所屬一切機構中所非法佔據的席位上驅逐出去。」作為分開的議案；若能分段表決並反對此部份的提案，就能使中華民國和中華人民共和國在聯合國都擁有席位。但此動議在表決中以61票反對、51票贊成、16票棄權的結果未獲通過<ref name=":0" /><ref>{{cite book
+|title=《中華民國出席聯合國大會第二十六屆常會代表團報告書》|author=中華民國出席聯合國大會第二十六屆常會代表團
+|publisher= 外交部國際司 | year=1972|oclc=54525490|page= 105-110頁}}</ref><ref>{{cite journal | author = 王國璋 | title =〈中共如何取代我國在聯合國之席位〉
+| doi = 10.30390/ISC.199305_32(5).0002 
+| journal=《問題與研究》|volume=第32卷|issue=第5期 | date = 1993年5月|page=23頁}}</ref><ref name="United Nations Multimedia, Radio, Photo and Television VII"/>，因而無法間接促成沒能先行表決的「複雜雙重代表權提案」。
+
+隨後中華民國代表團在聯合國大會对「两阿提案」决议草案A/L.630以及附加文件1、2号表決之前，向聯大主席爭取到程序問題發言，中華民國代表團在用盡阻止「两阿提案」決議的議事方法均未果後，周書楷聲明「因為當前聯合國正籠罩在不理性的情緒與程序之下，中華民國代表團從現在開始，不再參與任何聯合國的會議。聯合國成立時的信念已遭背叛」，率領代表團全體團員走出會場<ref name="汪浩2"/><ref name=" United Nations Multimedia, Radio, Photo and Television IV">{{Cite web|title=UN Yearbook|url=https://www.unmultimedia.org/searchers/yearbook/page.jsp?volume=1971&page=136&searchType=advance|language=en|quote=Thereupon, the representative of China......|website=United Nations Multimedia, Radio, Photo and Television|page=132|archive-date=2020-08-21|archive-url=https://web.archive.org/web/20200821192708/https://www.unmultimedia.org/searchers/yearbook/page.jsp?volume=1971&page=136&searchType=advance|dead-url=no}}</ref><ref name=":0" /><ref>聯合國大會會議片段：{{Youtube|sfOIEjuXFyU|UNITED NATIONS MEETING TAIWAN - CHINA VOTE - SOUND - COLOUR}}. {{le|Movietone News}}</ref><ref>{{Youtube|dJBYgQHofd0 |一席风云：1971联合国密档【皇牌大放送20180602】【官方1080P】 }}. 凤凰卫视</ref>。随后「两阿提案」表决通过，正式成为第2758號決議<ref name=" United Nations Multimedia, Radio, Photo and Television V">{{cite web | title=UN Yearbook | website=United Nations Multimedia, Radio, Photo and Television | url=https://www.unmultimedia.org/searchers/yearbook/page.jsp?volume=1971&page=142&searchType=advanced | language=en | page=132 | quote=The Assembly then adopted the 23-power text, by a roll-call vote of 76 to 35, with 17 abstentions, as resolution 2758 (XXVI). | archive-date=2019-03-06 | archive-url=https://web.archive.org/web/20190306043706/https://www.unmultimedia.org/searchers/yearbook/page.jsp?volume=1971&page=142&searchType=advanced | dead-url=no }}</ref>。第2758號決議通過後，「複雜雙重代表權提案」由美國提案並得到三十多個北約盟友支持，但未得到中華民國及其盟友支持，同時由於「兩阿提案」通過，聯合國大會主席認為:由於決議草案A/L.630和Add.1和2已經通過，我想大會不必要對決議草案A/L.633和Add.1和2進行表決，因為無論如何並沒有人要堅持要求對這個文本進行表決，由於未能表決「複雜雙重代表權提案」，最終並未通過。<ref name="YBUN1971" /><ref name=":0" /><ref>{{Cite web |url=http://big5.huaxia.com/jjtw/dnzq/2005/05/167042.html |title=台灣前"外長"錢復回憶台灣敗退聯合國秘辛 |website = 華夏經緯網 |date=2005-05-27 |archive-date=2015-10-02 |archive-url=https://web.archive.org/web/20151002102633/http://big5.huaxia.com/jjtw/dnzq/2005/05/167042.html |dead-url=yes }}</ref><ref>{{Youtube|dGEgR3llTZc|title=中華民國退出聯合國_7年級以上必看_b 民視台灣演義}}</ref>
+
+=== 表決結果 ===
+大會以76票贊成、35票反對、17票棄權的結果，通過[[阿爾巴尼亞社會主義人民共和國|阿爾巴尼亞]]、[[阿爾及利亞]]、[[羅馬尼亞社會主義共和國|羅馬尼亞]]等23個國家聯合提出的关于“恢復中華人民共和國在聯合國組織中的合法權利問題”的A/L.630决议草案及1、2号附加文件。根據聯合國憲章和聯合國大會議事規則，這項提案通過以後立即成為聯合國大會的正式決議。<ref name=":0" />
+[[File:Voting res 2758.svg|600px|thumb|center|绿色为赞成，紅色为反对，黄色为弃权，蓝色为缺席，灰色为非联合国成员]]
+{| class="wikitable"
+|-
+!style="border-bottom:4px solid #74C365"|赞成（'''粗體'''為提案國）!!style="border-bottom:4px solid #AB4E52"|反對!!style="border-bottom:4px solid #FADA5E"|棄權!!style="border-bottom:4px solid #89CFF0"|缺席（未投票）
+|-style="vertical-align:top"
+|align=left|亚洲19票：[[阿富汗王國|阿富汗]]、[[不丹]]、'''[[缅甸联邦 (1962年－1974年)|-{zh-hant:緬甸;zh-hans:缅甸;}-]]'''、'''[[錫蘭]]'''、[[印度]]、[[伊朗王國|伊朗]]、'''[[伊拉克复兴党政权|伊拉克]]'''、[[以色列]]、[[科威特]]、[[寮王國|寮國]]、[[馬來西亞]]、[[蒙古人民共和國|蒙古]]、'''[[尼泊爾王國|尼泊爾]]'''、'''[[巴基斯坦]]'''、'''[[南葉門|民主葉門]]'''、[[新加坡]]、'''[[叙利亚复兴党政权|敘利亞]]'''、[[土耳其]]、'''[[阿拉伯也门共和国|阿拉伯葉門]]'''
+
+欧洲23票：'''[[阿爾巴尼亞社會主義人民共和國|阿爾巴尼亞]]'''、[[奧地利]]、[[比利時]]、[[保加利亞人民共和國|保加利亞]]、[[白俄罗斯苏维埃社会主义共和国|白俄罗斯]]、[[捷克斯洛伐克社会主义共和国|捷克斯洛伐克]]、[[丹麥]]、[[芬蘭]]、[[法國]]、[[匈牙利人民共和国|匈牙利]]、[[冰島]]、[[愛爾蘭]]、[[義大利]]、[[荷蘭]]、[[挪威]]、[[波蘭人民共和國|波蘭]]、[[葡萄牙第二共和国|葡萄牙]]、'''[[罗马尼亚社会主义共和国|羅馬尼亞]]'''、[[瑞典]]、'''[[南斯拉夫社会主义联邦共和国|南斯拉夫]]'''、[[乌克兰苏维埃社会主义共和国|乌克兰]]、[[蘇聯]]、[[英國]]
+
+非洲26票：'''[[阿爾及利亞]]'''、[[波札那]]、[[蒲隆地]]、[[喀麥隆]]、'''[[剛果人民共和國|剛果（布）]]'''、[[埃及]]、'''[[赤道幾內亞]]'''、[[埃塞俄比亚帝国|衣索比亞]]、[[加納]]、'''[[幾內亞]]'''、[[肯尼亚]]、[[阿拉伯利比亚共和国|利比亚]]、'''[[马里|-{zh-hant:馬里;zh-hans:马里;zh-tw:馬利;}-]]'''、'''[[茅利塔尼亞]]'''、[[摩洛哥]]、[[奈及利亞]]、[[盧安達]]、[[塞内加爾]]、'''[[塞拉利昂]]'''、'''[[索馬里民主共和國|索馬利亞]]'''、'''[[蘇丹民主共和國|蘇丹]]'''、[[多哥]]、[[突尼西亞]]、[[烏干達]]、'''[[坦尚尼亞]]'''、'''[[尚比亞]]'''
+
+美洲8票：[[加拿大]]、[[智利]]、'''[[古巴]]'''、[[厄瓜多]]、[[蓋亞那]]、[[墨西哥]]、[[秘魯]]、[[千里達及托巴哥]]
+
+||亚洲4票：[[日本]]、[[高棉共和國|高棉]]、[[沙烏地阿拉伯]]、[[菲律賓]]
+
+欧洲1票：[[馬爾他]]
+
+非洲15票：[[中非共和国]]、[[南非]]、[[乍得]]、[[剛果民主共和國|剛果（金）]]、[[達荷美共和國|達荷美]]、[[加彭]]、[[甘比亞]]、[[象牙海岸]]、[[賴索托]]、[[賴比瑞亞]]、[[马达加斯加|-{zh-hans:马尔加什;zh-hant:馬爾加什;zh-tw:馬拉加西;}-]]、[[馬拉威]]、[[尼日]]、[[史瓦濟蘭]]、[[上沃尔特共和国|上伏塔]]
+
+美洲13票：[[美國]]、[[玻利維亞]]、[[巴西]]、[[哥斯大黎加]]、[[多明尼加共和國|多明尼加]]、[[薩爾瓦多]]、[[瓜地馬拉]]、[[海地]]、[[宏都拉斯]]、[[尼加拉瓜]]、[[巴拉圭]]、[[烏拉圭]]、[[委內瑞拉]]
+
+大洋洲2票：[[澳大利亞]]、[[紐西蘭]]
+
+||亚洲6票：[[巴林]]、[[印度尼西亚]]、[[約旦]]、[[黎巴嫩]]、[[卡達]]、[[泰國]]
+
+欧洲4票：[[塞浦路斯]]、[[希臘王國|希臘]]、[[盧森堡]]、[[西班牙國|西班牙]]
+
+非洲1票：[[模里西斯]]
+
+美洲5票：[[阿根廷]]、[[巴巴多斯]]、[[哥倫比亞]]、[[牙買加]]、[[巴拿馬]]
+
+大洋洲1票：[[斐濟]]
+||亚洲：[[中華民國]]{{noteTag|中華民國在草案表决前退出联合国，因此未投票。}}、[[馬爾地夫]]、[[阿曼]]
+|}
+
+== 後續 ==
+1971年10月26日下午[[中華民國總統|總統]][[蔣中正]]發表《[[s:中华民国退出联合国告全国同胞书|中華民國退出聯合國告全國同胞書]]》。據[[美國國務院]]「台北5869」號解密電文，當時的駐華大使[[馬康衛]]曾應[[中華民國外交部]]次長[[楊西崑]]的要求，召開秘密會議。楊西崑表示，總統蔣中正可將中華民國改名為“中華台灣共和國”（Chinese Republic of Taiwan），以行政命令通令全島進行公投決定台灣前途，並由台灣人民選出制憲會議，此方案需要美國表態支持並說服蔣中正。美國總統[[尼克森]]及其高級顧問[[季辛吉]]因為正在籌劃北京之行，并未理會此方案<ref>{{Cite news |url=http://www.bbc.co.uk/zhongwen/trad/china/2014/03/140315_taiwan_tkacik.shtml |title=特稿：美前官員稱台灣弱化將成中國特區 |author=林楠森 |date=2014-03-15 |publisher=[[BBC]]中文網 |accessdate=2014-03-16 |archive-date=2014-03-18 |archive-url=https://web.archive.org/web/20140318044346/http://www.bbc.co.uk/zhongwen/trad/china/2014/03/140315_taiwan_tkacik.shtml |dead-url=no }}</ref>。
+
+== 各方解讀 ==
+{{see also|中國代表權|台灣問題|中國問題}}
+{{Quote box| width = 1200px | align = left | quoted = true | bgcolor = #FFFFF0 | salign = right
+| quote = Decides to restore all its rights to the People's Republic of China and to recognize the representatives of its Government as the only legitimate representatives of China to the United Nations, and to expel forthwith the representatives of Chiang Kai-shek from the place which they unlawfully occupy at the United Nations and in all the organizations related to it.<br>決定：恢復中華人民共和國的一切權利，承認她的政府的代表爲中國在聯合國組織的唯一合法代表並立卽把蔣介石的代表從它在聯合國組織及其所屬一切機構中所非法佔據的席位上驅逐出去。
+| source= {{ws|[[s:聯合國大會決議二七五八（二十六）|聯合國大會第2758號決議]]}}
+}}
+
+在聯合國大會中通過的第2758號決議，使聯合國將「中國」席位的代表權從“蔣介石的代表”轉交給中華人民共和國，這也意味著“蔣介石的代表”，即当时的中華民國，無法代表中國參與聯合國。然而，决议正文并没有提及“中華民國”和“台湾”，因此有学者认为，决议仅涉及[[中國代表權]]，而保留有「中华民国返聯」或「[[臺灣|台灣]]入聯」的解释空间。<ref>{{Cite news|url=http://news.bbc.co.uk/chinese/trad/hi/newsid_7090000/newsid_7090500/7090548.stm|title=從“入聯”“返聯”看台灣明年大選|author=金恆煒|date=2007-11-12|publisher=BBC中文網|accessdate=2007-12-15|language=zh|archive-date=2007-11-18|archive-url=https://web.archive.org/web/20071118152358/http://news.bbc.co.uk/chinese/trad/hi/newsid_7090000/newsid_7090500/7090548.stm|dead-url=no}}</ref><ref>{{Cite news|url=http://news.sina.com.cn/c/2007-08-16/142013677998.shtml|title=台当局钻2758号决议漏洞忌惮“一中决议”|author=李胤茜|date=2007-08-16|publisher=国际先驱导报|accessdate=2007-12-15|language=zh-cn|author2=李烨|archive-date=2011-11-12|archive-url=https://web.archive.org/web/20111112051108/http://news.sina.com.cn/c/2007-08-16/142013677998.shtml|dead-url=no}}</ref>。如[[波兰|波蘭]]學者{{Link-wd|Q113161632|陸安寧}}與孟狄斯於2023年在《[[國家利益 (雜誌)|國家利益]]》上發表論文，指出聯合國大會第2758號決議只有承認中華人民共和國是「中國唯一合法代表」，但沒有授權中華人民共和國在聯合國中代表中華民國，未註明台灣是中華人民共和國的一部份，也未提到台灣國家地位的解決方案。<ref>{{Cite web|title=Why the World Needs a Democratic Taiwan at the UN|url=https://nationalinterest.org/feature/why-world-needs-democratic-taiwan-un-206770|website=The National Interest|date=2023年9月6日|author={{Link-wd|Q113161632|Antonina Luszczykiewicz}}|author2=Patrick Mendis|access-date=2023年9月18日|archive-date=2024年10月4日|archive-url=https://web.archive.org/web/20241004084715/https://nationalinterest.org/feature/why-world-needs-democratic-taiwan-un-206770|dead-url=no}}</ref>中華民國外交部持續呼籲國際社會正視台灣<ref>{{cite news|title=中國濫用聯大2758決議阻我參與 外交部重轟「陽謀」|url=https://news.ltn.com.tw/news/politics/breakingnews/3712305|accessdate=2021-10-23|archive-date=2021-10-26|archive-url=https://web.archive.org/web/20211026134127/https://news.ltn.com.tw/news/politics/breakingnews/3712305|dead-url=no}}</ref>。
+
+中華人民共和國則主張台灣是中國的一部分，並根據該決議排斥台灣以任何名義參與聯合國。
+
+=== 中華民國 ===
+民进党籍[[陳水扁|陈水扁]]担任总统执政期间，蓝绿双方曾经就「中华民国返联」或「[[臺灣|台灣]]入聯」产生争论，并举行了[[2008年臺灣入聯及返聯公民投票]]，两项公投案均因投票率未达50%而宣告失败。
+
+国民党籍[[马英九]]担任总统执政期间，透过九二共识达成两岸之间的默契，中华民国得以以“[[中华台北]]”的名义[[中華民國與世界衛生組織關係|参加]]了[[聯合國系統|联合国体系]]下[[世界卫生组织]]召开的[[世界卫生大会]]（WHA）。
+
+民进党籍[[蔡英文]]担任总统执政期间，2021年9月15日，[[中華民國外交部]]发言人[[欧江安]]表示，“自2009年起，政府决定不再提案（加入聯合國），仅洽请友邦在联大总辩论为台湾执言，敦促联合国正视台湾2,350万人被不当排除在联合国体系外的不公事实”。<ref>{{cite news | url = https://udn.com/news/story/6656/5748605 | title = 駁國民黨批評 外交部：國際友台動能超越以往 | date = 2021-09-15 | agency = 中央社 | accessdate = 2021-10-21 | archive-date = 2021-10-21 | archive-url = https://web.archive.org/web/20211021131351/https://udn.com/news/story/6656/5748605 | dead-url = no }}</ref>
+
+民进党籍[[赖清德]]担任总统执政期间，2024年9月10日，中華民國外交部計畫推動籲正視2758號決議遭曲解提案<ref>{{cite news | url = https://www.voacantonese.com/a/tw-un-alliance-travels-to-ny-to-promote-taiwan-s-un-bid-20240909/7777249.html | title = 台灣聯合國協進會赴美 籲聯大討論 “2758號決議” 的 “一中” 問題 | date = 2024-09-10 | agency = VOA | 5 =  | dead-url = no | accessdate = 2024-09-15 | archive-date = 2024-09-15 | archive-url = https://web.archive.org/web/20240915081907/https://www.voacantonese.com/a/tw-un-alliance-travels-to-ny-to-promote-taiwan-s-un-bid-20240909/7777249.html }}</ref>。[[民主進步黨立法院黨團]]幹事長[[吳思瑤]]於同年9月18日在立法院開會時，曾要求来自国民党籍的[[立法院院長]][[韓國瑜]]處理有關2758號決議遭曲解的臨時動議，但韓國瑜未處理即逕行宣布散會。<ref>{{Cite news|url=https://www.cna.com.tw/news/aipl/202409180174.aspx|title=朝野協商未處理2758決議不涉台 吳思瑤：悲憤忍淚 &#124; 政治|date=2024年9月18日|agency=中央社 CNA|accessdate=2024年9月24日|archive-date=2024年9月24日|archive-url=https://web.archive.org/web/20240924035359/https://www.cna.com.tw/news/aipl/202409180174.aspx|dead-url=no}}</ref><ref>{{Cite news|url=https://www.upmedia.mg/news_info.php?Type=24&SerialNo=211841|title=朝野協商綠委提案「2758號不涉台決議」　韓國瑜冷處裡直接散會|work=上報|date=2024-09-18|accessdate=2024-09-19|archive-date=2024-09-19|archive-url=https://web.archive.org/web/20240919064441/https://www.upmedia.mg/news_info.php?Type=24&SerialNo=211841|dead-url=no}}</ref>[[中國國民黨立法院黨團]]則反對2758號決議並主張對其修正，主張要讓中華民國重返聯合國。<ref name="b832">{{cite web | title=藍提案反對2758號決議 籲速讓中華民國重返聯合國 | website=中央社 CNA | date=2024-09-20 | url=https://www.cna.com.tw/news/aipl/202409200111.aspx | language=zh | access-date=2024-10-12 | archive-date=2024-10-09 | archive-url=https://web.archive.org/web/20241009205820/https://www.cna.com.tw/news/aipl/202409200111.aspx | dead-url=no }}</ref>2025年11月24日，立法院外交及國防委員會在民进党籍立法委员占据多数时通過提案，駁斥中华人民共和国扭曲聯大第2758號決議<ref>{{Cite web |title=外委會提案駁斥中國扭曲2758號決議 外交部：反映民意 {{!}} 政治 |url=https://www.cna.com.tw/news/aipl/202511240300.aspx |website=中央社 CNA |date=2025-11-24 |language=zh-Hant-TW |last=中央通訊社 |access-date=2025-11-25 |archive-date=2026-01-06 |archive-url=https://web.archive.org/web/20260106141136/https://www.cna.com.tw/news/aipl/202511240300.aspx |dead-url=no }}</ref>。
+
+=== 中華人民共和國 ===
+[[中华人民共和国政府]]认为，该决议从政治、法律和程序上解决了中国在联合国的代表权问题，同时也明确了中国在联合国的席位只有一个，不存在“两个中国”、“一中一台”问题。<ref name="auto">{{cite news|title=民进党称联大第2758号决议“与台湾无关” 国台办回应|work=中国网|date=2024-09-11|url=http://news.china.com.cn/2024-09/11/content_117421379.html|language=zh-cn|accessdate=2024-09-11|archive-date=2024-09-11|archive-url=https://web.archive.org/web/20240911130248/http://news.china.com.cn/2024-09/11/content_117421379.html|dead-url=no}}</ref>
+
+2021年10月23日，[[中国驻美国大使馆|中華人民共和國驻美国大使馆]]发言人稱，美国国务院东亚局官员的有关言论罔顾事实、混淆视听，本质就是要在国际上制造“一中一台”，公然挑战一个中国原则，是对中方严重的政治挑衅<ref>{{cite news |title=中国驻美大使馆正告美国勿向“台独”分裂势力发出任何错误信号 |url=http://www.chinanews.com/gn/2021/10-23/9593238.shtml |accessdate=2021-10-23 |archive-date=2021-10-26 |archive-url=https://web.archive.org/web/20211026145006/http://www.chinanews.com/gn/2021/10-23/9593238.shtml |dead-url=no }}</ref>。
+
+2021年10月25日，「中华人民共和国恢复联合国合法席位50周年纪念会议」在北京舉行，中共中央总书记兼中華人民共和國主席[[習近平]]出席並表示該決議「是中国人民的胜利，也是世界各国人民的胜利！」<ref>{{cite news |title=习近平在中华人民共和国恢复联合国合法席位50周年纪念会议上的重要讲话解读 |url=https://m.sohu.com/a/497529351_429139/?pvid=000115_3w_a&code=fe854fdc772c3fb88ad2f9c7138d9b77 |accessdate=2021-10-27 |archive-date=2021-10-27 |archive-url=https://web.archive.org/web/20211027142247/https://m.sohu.com/a/497529351_429139/?pvid=000115_3w_a&code=fe854fdc772c3fb88ad2f9c7138d9b77 |dead-url=no }}</ref>
+
+2021年10月27日，[[中華人民共和國外交部]]发言人[[赵立坚]]针对美国务卿[[安東尼·布林肯]]发表的支持台湾参与联合国的声明表示，美方声明严重违反[[一个中国]]原则和[[中美三个联合公报]]规定，向“[[台独]]”势力发出严重错误信号。中方对此强烈不满、坚决反对，已向美方表明严正立场并提出严正交涉<ref>{{Cite web|url=http://www.news.cn/world/2021-10/27/c_1128003019.htm|title=外交部就美国务卿涉台言论强调四点基本事实|website=新华网|access-date=2021-10-27|archive-date=2022-06-07|archive-url=https://web.archive.org/web/20220607010609/http://www.news.cn/world/2021-10/27/c_1128003019.htm}}</ref>。當天，[[中共中央台湾工作办公室]]发言人[[马晓光]]稱联合国是由主权国家组成的政府间国际组织。台湾是中国的一部分，无权参加联合国<ref>{{Cite web|url=http://www.news.cn/tw/2021-10/27/c_1128002744.htm|title=全球连线｜国台办：台湾是中国的一部分，无权参加联合国|website=新华网|access-date=2021-10-27|archive-date=2022-05-12|archive-url=https://web.archive.org/web/20220512045242/http://www.news.cn/tw/2021-10/27/c_1128002744.htm}}</ref>。
+
+2021年10月29日，中華人民共和國國務委員兼外交部部長[[王毅]]稱，聯合國大會第2758號決議已经从政治上、法律上和程序上彻底解决了中国在联合国以及国际机构中的代表权问题。美国等个别国家企图在台湾问题上搞突破，这一做法违背了其同中国建交时所做的政治承诺，无视广大会员国在2758号决议中表达的共同意志，是对联合国宪章宗旨和原则的损害，也是对台海和平稳定的破坏。<ref>{{Cite web|url=https://www.chinanews.com.cn/gn/2021/10-30/9598477.shtml|title=王毅就当前台海局势答记者问：一个中国的历史和法理事实不容挑战|website=中新网|access-date=2022-06-16|archive-date=2022-07-02|archive-url=https://web.archive.org/web/20220702051417/https://www.chinanews.com.cn/gn/2021/10-30/9598477.shtml}}</ref>
+
+2024年9月10日，中華民國[[民主進步黨立法院黨團]]計畫處理聯合國第2758號决议与台湾无关的法案，[[中共中央台湾工作办公室]]发言人[[陈斌华]]在同月11日召开的中共中央台办例行记者会中表示“民进党当局恶意歪曲联大第2758号决议，谬称‘决议与台湾无关’、拿‘代表权’说事，是对事实的歪曲、对国际法的践踏、对国际秩序和规则的公然挑战，其目的是为了给‘台独’造势，破坏国际社会坚持一个中国原则的共识。”<ref name="auto"/>
+
+2025年9月30日，[[中华人民共和国外交部]]发布《中方关于联大第2758号决议的立场文件》，认为该决议确认和体现了“一个中国”原则，明确台湾为中国的一个省，阐述了决议中没有出现“中华民国”和“台湾”字样的原因，以及使用“蒋介石的代表”这种表述的原因，认为该决议结束了美国等国阻挠国际社会承认一个中国的行为，一个中国已经是大多数国家的共识，任何对联大2758号决议的挑战都是破坏二战后国际秩序和联合国权威，是开历史的倒车<ref>{{Cite web |title=中方关于联大第2758号决议的立场文件_中华人民共和国外交部 |url=https://www.mfa.gov.cn/gjhdq_676201/gjhdqzz_681964/lhg_681966/zywj_681978/202509/t20250930_11721834.shtml |website=www.mfa.gov.cn |access-date=2025-11-22 |archive-date=2025-12-18 |archive-url=https://web.archive.org/web/20251218013922/https://www.mfa.gov.cn/gjhdq_676201/gjhdqzz_681964/lhg_681966/zywj_681978/202509/t20250930_11721834.shtml |dead-url=no }}</ref>。
+
+===美國===
+{{wikisource|美國國務卿布林肯支持台灣參與聯合國系統的聲明}}
+
+根据《中美建交公报》，美利坚合众国承认中华人民共和国政府是中国的唯一合法政府。在此范围内，美国人民将同台湾人民保持文化、商务和其他非官方关系。有支持台灣的美國國會議員稱這項決議只涉及中國在聯合國的代表權，而並未處理台灣與台灣人民在聯合國或周邊組織代表權的問題，亦沒有在中華人民共和國與台灣關係上採取立場，或包含任何關於台灣主權的聲明<ref>{{cite news|url= https://curtis.house.gov/press-releases/rep-curtis-bipartisan-coalition-introduce-legislation-to-protect-taiwan-from-foreign-interference/|title= REP. CURTIS, BIPARTISAN COALITION INTRODUCE LEGISLATION TO PROTECT TAIWAN FROM FOREIGN INTERFERENCE|publisher= JOHN CURTIS|date= 2021-04-19|accessdate= 2021-04-22|language= en|archive-date= 2021-04-21|archive-url= https://web.archive.org/web/20210421040835/https://curtis.house.gov/press-releases/rep-curtis-bipartisan-coalition-introduce-legislation-to-protect-taiwan-from-foreign-interference/|dead-url= no}}</ref><ref>{{cite news |author1= 徐薇婷 |title= 美議員提案挺台國際參與 指聯大2758決議不涉台 |url= https://www.cna.com.tw/news/aopl/202104200033.aspx |accessdate= 2021-04-21 |work= [[中央社]] |date= 2021-04-20 |archive-date= 2025-08-11 |archive-url= https://web.archive.org/web/20250811103408/https://www.cna.com.tw/news/aopl/202104200033.aspx |dead-url= no }}</ref><ref>{{cite news |author1= 呂伊萱、彭琬馨 |title= 美議員：中國扭曲聯大決議 台灣遭國際排除 |url= https://news.ltn.com.tw/news/politics/paper/1444278 |accessdate= 2021-04-21 |work= [[自由時報]] |date= 2021-04-21 |archive-date= 2021-04-23 |archive-url= https://web.archive.org/web/20210423091346/https://news.ltn.com.tw/news/politics/paper/1444278 |dead-url= no }}</ref><ref>{{cite news |author1= 楊孟立 |title= 美眾議員提友台法案 阻北京扭曲涉台決議 |url= https://www.chinatimes.com/newspapers/20210421000447-260102 |accessdate= 2021-04-21 |work= [[中國時報]] |date= 2021-04-21 |archive-date= 2021-04-23 |archive-url= https://web.archive.org/web/20210423091346/https://www.chinatimes.com/amp/newspapers/20210421000447-260102 |dead-url= no }}</ref>。
+
+2021年8月31日，美國駐聯合國前大使[[凱莉·克拉夫特|克拉夫特]]表示，「2021年10月是聯合國大會第2758號決議通過50週年，但此決議無歧視性阻擋任何及所有台灣人參與聯合國體系的法律地位」<ref>[https://www.storm.mg/article/3912251 2021亞太安全對話》聯合國2758決議不能擋台灣參與UN！前大使克拉夫特：美國挺台承諾堅定] {{Wayback|url=https://www.storm.mg/article/3912251 |date=20210929150032 }} 2021.8.31 風傳媒</ref>。
+
+2021年10月21日，美國國務院亞太副助卿{{Link-en|華自強|Rick Waters}}稱，北京誤用2758號決議，導致台北頻頻被排除在聯合國活動外，各會員應加入美國行列，支持台北有意義參與。<ref>{{cite news |title=美副助卿批中國誤用2758決議 籲挺台參與聯合國 |url=https://www.cna.com.tw/news/firstnews/202110220005.aspx |agency=中央社 |accessdate=2021-10-23 |archive-date=2021-10-24 |archive-url=https://web.archive.org/web/20211024150936/https://www.cna.com.tw/news/firstnews/202110220005.aspx |dead-url=no }}</ref>25日，美参议院外交关系委员会主席[[羅伯特·梅南德茲|梅南德茲]]和参议员[[吉姆·殷荷菲|殷荷菲]]表示，联大2758号决议授予中华人民共和国联合国会员国资格，但中国共产党卻一直在歪曲决议，试图破坏台湾在国际社会的地位和参与<ref>{{cite news |title=为台湾铺路? 美批北京歪曲联大2758号决议 |url=https://www.dw.com/zh/%E4%B8%BA%E5%8F%B0%E6%B9%BE%E9%93%BA%E8%B7%AF-%E7%BE%8E%E6%89%B9%E5%8C%97%E4%BA%AC%E6%AD%AA%E6%9B%B2%E8%81%94%E5%A4%A72758%E5%8F%B7%E5%86%B3%E8%AE%AE/a-59623397 |website=[[德国之声]] |archive-date=2021-10-26 |archive-url=https://web.archive.org/web/20211026195835/https://www.dw.com/zh/%E4%B8%BA%E5%8F%B0%E6%B9%BE%E9%93%BA%E8%B7%AF-%E7%BE%8E%E6%89%B9%E5%8C%97%E4%BA%AC%E6%AD%AA%E6%9B%B2%E8%81%94%E5%A4%A72758%E5%8F%B7%E5%86%B3%E8%AE%AE/a-59623397 |dead-url=no }}</ref>。10月26日，即联大2758号决议通过满50年的第二天，美国国务卿[[安東尼·布林肯|布林肯]]发表声明支持台湾参与联合国。<ref>{{cite web
+| url = https://www.state.gov/supporting-taiwans-participation-in-the-un-system/
+| title = Supporting Taiwan’s Participation in the UN System
+| website = 美國國務院
+| access-date = 2023-05-03
+| archive-date = 2024-10-04
+| archive-url = https://web.archive.org/web/20241004084640/https://www.state.gov/supporting-taiwans-participation-in-the-un-system/
+| dead-url = no
+}}</ref><ref>{{cite news |title=美国国务卿布林肯：“支持台湾有意义参与联合国” |url=https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E8%A6%81%E9%97%BB%E5%88%86%E6%9E%90/20211026-%E7%BE%8E%E5%9B%BD%E5%9B%BD%E5%8A%A1%E5%8D%BF%E5%B8%83%E6%9E%97%E8%82%AF-%E6%94%AF%E6%8C%81%E5%8F%B0%E6%B9%BE%E6%9C%89%E6%84%8F%E4%B9%89%E5%8F%82%E4%B8%8E%E8%81%94%E5%90%88%E5%9B%BD |website=法广 |archive-date=2021-10-27 |archive-url=https://web.archive.org/web/20211027031725/https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E8%A6%81%E9%97%BB%E5%88%86%E6%9E%90/20211026-%E7%BE%8E%E5%9B%BD%E5%9B%BD%E5%8A%A1%E5%8D%BF%E5%B8%83%E6%9E%97%E8%82%AF-%E6%94%AF%E6%8C%81%E5%8F%B0%E6%B9%BE%E6%9C%89%E6%84%8F%E4%B9%89%E5%8F%82%E4%B8%8E%E8%81%94%E5%90%88%E5%9B%BD |dead-url=no }}</ref>
+
+2023年5月16日，[[第118屆美國國會]][[美国众议院|眾議院]]外委會通過《[[台灣國際團結法案]]》，該法案強調，聯大2758號決議僅處理[[中國代表權]]問題，不涉及台灣。<ref name="中央社 CNA 2023">{{cite web | title=美眾院外委會通過挺台法案 指聯大2758決議不涉台 - 政治 | agency=中央社 | date=2023-05-17 | url=https://www.cna.com.tw/news/aipl/202305170006.aspx | language=zh | access-date=2023-05-17 | archive-date=2024-10-04 | archive-url=https://web.archive.org/web/20241004084743/https://www.cna.com.tw/news/aipl/202305170006.aspx | dead-url=no }}</ref>7月25日，眾議院通過該法案。<ref name="中央社 CNA 2023 f296">{{cite web | title=美眾院通過台灣國際團結法案 主張聯大2758決議不涉台 | website=中央社 CNA | date=2023-07-26 | url=https://www.cna.com.tw/news/aipl/202307260005.aspx | language=zh | access-date=2023-07-26 | archive-date=2024-10-04 | archive-url=https://web.archive.org/web/20241004084700/https://www.cna.com.tw/news/aipl/202307260005.aspx | dead-url=no }}</ref>然而該屆[[美国参议院|參議院]]在二讀法案並送至外交事務委員會後，並未排審或交付表決該法案，導致未能在該屆國會完成立法程序。<ref>{{Cite web |title=Actions - S.2995 - 118th Congress (2023-2024): Taiwan International Solidarity Act |url=https://www.congress.gov/bill/118th-congress/senate-bill/2995/all-actions |website=www.congress.gov |date=2023-09-28 |last=Sen. Van Hollen |first=Chris [D-MD |access-date=2025-05-06}}</ref>2025年5月5日，[[第119届美国国会]]眾議院再度通过該法案，參議院在二讀後送至外委會。<ref>{{cite web | title=美众院通过法案 指联大2758决议不涉台湾主权 – DW – 2025年5月6日 | website=dw.com | date=2025-05-06 | url=https://www.dw.com/zh/%E7%BE%8E%E4%BC%97%E9%99%A2%E9%80%9A%E8%BF%87%E6%B3%95%E6%A1%88-%E6%8C%87%E8%81%94%E5%A4%A72758%E5%86%B3%E8%AE%AE%E4%B8%8D%E6%B6%89%E5%8F%B0%E6%B9%BE%E4%B8%BB%E6%9D%83/a-72443460 | language=zh | access-date=2025-05-06 | archive-date=2025-10-28 | archive-url=https://web.archive.org/web/20251028142121/https://www.dw.com/zh/%E7%BE%8E%E4%BC%97%E9%99%A2%E9%80%9A%E8%BF%87%E6%B3%95%E6%A1%88-%E6%8C%87%E8%81%94%E5%A4%A72758%E5%86%B3%E8%AE%AE%E4%B8%8D%E6%B6%89%E5%8F%B0%E6%B9%BE%E4%B8%BB%E6%9D%83/a-72443460 | dead-url=no }}</ref><ref>{{cite web
+| title = ''Text - H.R.2416 - 119th Congress (2025-2026): Taiwan International Solidarity Act''
+| url = https://www.congress.gov/bill/119th-congress/house-bill/2416/text
+| date = May 5, 2025
+| website = 美国眾議院
+| access-date = 2025-05-06
+| archive-date = 2025-10-03
+| archive-url = https://web.archive.org/web/20251003084050/https://www.congress.gov/bill/119th-congress/house-bill/2416/text
+| dead-url = no
+}}</ref>
+
+2024年9月18日，美國副國務卿[[庫爾特·康貝爾]]（Kurt Campbell）出席聯邦眾議院外交委員會時，首度公開表示「中國以2758號決議為工具損及台灣地位」。<REF>
+{{cite web 
+| url = https://news.pts.org.tw/article/715482 
+| title = 美國副國務卿公開表示 中國以2758決議損台地位 
+| date = 2024-09-19 
+| website = 公視 
+| access-date = 2024-09-24 
+| archive-date = 2024-09-21 
+| archive-url = https://web.archive.org/web/20240921060546/https://news.pts.org.tw/article/715482 
+| dead-url = no 
+}}
+</REF>
+
+2024年12月13日，「全美議會交流理事會」（American Legislative Exchange Council, ALEC）通過倡議，反對中華人民共和國濫用聯合國大會第2758號決議，譴責中華人民共和國以此決議武器化。此會為全美規模最大州議員組織之一。<ref>{{Cite web |url=https://news.ltn.com.tw/news/politics/breakingnews/4898148 |title=ALEC譴責中國濫用2758號決議 |access-date=2024-12-20 |archive-date=2024-12-31 |archive-url=https://web.archive.org/web/20241231002905/https://news.ltn.com.tw/news/politics/breakingnews/4898148 |dead-url=no }}</ref>
+
+2025年4月23日，美國在[[聯合國安理會]]批評中國為孤立台灣而誤用聯大第2758號決議，並重申2758號決議並未排除台灣參與聯合國體系以及其他多邊論壇。<ref>{{Cite web |url=https://usun.usmission.gov/remarks-at-a-un-security-council-arria-formula-meeting-on-unilateralism-and-bullying-practices-on-international-relations/ |title=Remarks at a UN Security Council Arria-Formula Meeting on Unilateralism and Bullying Practices on International Relations |access-date=2025-04-24 |archive-date=2026-01-06 |archive-url=https://web.archive.org/web/20260106104556/https://usun.usmission.gov/remarks-at-a-un-security-council-arria-formula-meeting-on-unilateralism-and-bullying-practices-on-international-relations/ |dead-url=no }}</ref>
+
+=== 其他國家、組織 ===
+[[馬紹爾群島]]<ref>{{Cite news|title=馬紹爾總統聯大致詞挺台 籲UN終結「可恥沉默」|url=https://www.ftvnews.com.tw/news/detail/2021923P09M1|date=2021-09-23|language=zh-tw|work=民視|accessdate=2024-09-15|archive-date=2024-09-15|archive-url=https://web.archive.org/web/20240915133224/https://www.ftvnews.com.tw/news/detail/2021923P09M1|dead-url=no}}</ref>、[[對中政策跨國議會聯盟]]<ref>{{Cite web|title=外國立法者關注台灣問題中的中國緊張局勢|url=https://www.voanews.com/a/foreign-lawmakers-shine-light-on-china-tensions-over-taiwan/7718548.html|website=[[美國之音]]|date=2024-07-30|language=en|last=Yang|first=William|url-status=live|archive-url=https://web.archive.org/web/20240730163632/https://www.voanews.com/a/foreign-lawmakers-shine-light-on-china-tensions-over-taiwan/7718548.html|archive-date=2024年7月30日|access-date=2024-07-30}}</ref><ref>{{Cite web|title=中華人民共和國曲解聯合國決議：賴清德|url=https://www.taipeitimes.com/News/front/archives/2024/07/31/2003821549|website=[[台北時報]]|date=2024-07-31|last=Chung|first=Jake|url-status=live|archive-url=https://web.archive.org/web/20240730163715/https://www.taipeitimes.com/News/front/archives/2024/07/31/2003821549|archive-date=2024年7月30日|access-date=2024-07-30}}</ref>、[[澳大利亚]]<ref name=":7">{{Cite news |last=Packham |first=Ben |date=2024-08-21|title=Parties unite to condemn Beijing's UN machination |url=https://www.theaustralian.com.au/nation/politics/parties-unite-to-condemn-beijings-un-machination/news-story/b689f6352a14e0db4f9caaab58054bcd |url-status=live |archive-url=https://archive.today/20240821232530/https://www.theaustralian.com.au/nation/politics/parties-unite-to-condemn-beijings-un-machination/news-story/b689f6352a14e0db4f9caaab58054bcd?amp&nk=755179b1d4d65698e2e12e11c377ca0a-1724282749 |archive-date=2024-08-21|access-date=2024-08-21|work=[[澳洲人報]]}}</ref><ref>{{Cite news|last=Tillett|first=Andrew|date=2024-08-21|title=Australia leads push-back against China's anti-Taiwan campaign|url=https://www.afr.com/politics/federal/australia-to-lead-push-back-against-china-s-anti-taiwan-campaign-20240821-p5k4a4|access-date=2024-08-21|website=[[澳洲金融評論報]]|language=en|archive-date=2024-08-22|archive-url=https://web.archive.org/web/20240822025211/https://www.afr.com/politics/federal/australia-to-lead-push-back-against-china-s-anti-taiwan-campaign-20240821-p5k4a4|dead-url=no}}</ref>、[[荷蘭]]<ref>{{cite news|title=荷蘭國會通過動議 拒絕中國扭曲聯大第2758號決議|work=中央社|date=2024-09-14|url=https://www.cna.com.tw/news/aipl/202409130013.aspx|accessdate=2024-09-14|archive-date=2024-09-13|archive-url=https://web.archive.org/web/20240913011956/https://www.cna.com.tw/news/aipl/202409130013.aspx|dead-url=no}}</ref>、[[歐洲議會]]<ref>{{cite news|title=Taïwan: le PE dénonce un contournement de l’histoire et du droit international|work=Parlement européen|date=2024-10-24|url=https://www.europarl.europa.eu/news/fr/press-room/20241017IPR24739/taiwan-le-pe-denonce-un-contournement-de-l-histoire-et-du-droit-international|language=fr|accessdate=2024-10-24|archive-date=2024-11-08|archive-url=https://web.archive.org/web/20241108230422/https://www.europarl.europa.eu/news/fr/press-room/20241017IPR24739/taiwan-le-pe-denonce-un-contournement-de-l-histoire-et-du-droit-international|dead-url=no}}</ref><ref>{{cite web |title=Interprétation erronée de la résolution 2758 des Nations unies par la République populaire de Chine, et provocations militaires constantes de celle-ci autour de Taïwan |url=https://www.europarl.europa.eu/doceo/document/TA-10-2024-0030_FR.html |website=europarl.europa.eu |language=fr |archive-url=https://web.archive.org/web/20241109001204/https://www.europarl.europa.eu/doceo/document/TA-10-2024-0030_FR.html |archive-date=2024-11-09 |access-date=2024-10-24 |dead-url=no}}</ref>、[[加拿大]]<ref>{{Cite web |title=加拿大眾院通過挺台動議 反制中國曲解聯大2758號決議[影] &#124; 政治 |url=https://www.cna.com.tw/news/aipl/202411070055.aspx |website=中央社 CNA |date=2024年11月7日 |access-date=2024年11月29日 |archive-date=2024年12月10日 |archive-url=https://web.archive.org/web/20241210113707/https://www.cna.com.tw/news/aipl/202411070055.aspx |dead-url=no }}</ref>、[[英国]]<ref>{{Cite web |title=英國反對扭曲第2758號決議 外交部：重要里程碑 - Rti央廣 |url=https://www.rti.org.tw/news/view/id/2229663 |website=Rti 中央廣播電臺}}</ref>、[[捷克]]<ref>{{cite news|title=捷克眾議院通過挺台動議 反對北京扭曲2758號決議|work=中央社|date=2024-12-12|url=https://www.cna.com.tw/news/aipl/202412120340.aspx|access-date=2024-12-13|archive-date=2025-11-15|archive-url=https://web.archive.org/web/20251115175232/https://www.cna.com.tw/news/aipl/202412120340.aspx|dead-url=no}}</ref>等國元首、議會或組織透過發表聲明及通過決議等方法，聲明在第2758號決議中，並未闡述對台灣的立場、未確立[[中華人民共和國]]對台灣的主權，並譴責中华人民共和国扭曲該決議，同時支持台灣參與國際組織。
+
+[[新華社]]2024年5月24日报道，联合国秘书长发言人迪雅里克23日当天在例行发布会上回答有关问题时说，联合国遵循1971年联合国大会通过的相关决议，联合国的立场是：台湾是中国的一个省。<ref>{{cite news |author1=责任编辑:王雪 |title=联合国发言人重申台湾是中国的一个省 |url=https://www.news.cn/tw/20240524/8ac5693993e04362a3ec96718f521bd6/c.html |accessdate=2026-04-09 |agency=新华社 |date=2024-05-24}}</ref>{{noteTag|據聯合國官網當地時間2024年5月23日發布的文字實錄，聯合國秘書長發言人斯特凡納·迪雅裡克在記者會上回答提問時表示，根據聯合國大會1971年通過的第2758號決議，“台灣是中國的一個省”（Taiwan is a province of China）。<ref>{{Cite AV media |url=https://www.youtube.com/watch?v=R0-HfjdaDg4 |title=聯合國秘書長發言人：我們的立場是“台灣是中國的一個省” |date=2024-05-23 |last=通視 |access-date=2026-04-09 |via=YouTube }}</ref><ref>{{cite news |author1=編輯：郭孟琦 |author2=校對：李博揚 |author3=監製：連振海 |title=聯合國秘書長發言人：台灣是中國的一個省 |url=https://bau.com.hk/article/2024-05/24/content_1243575271942311936.html |accessdate=2026-04-09 |agency=環球網 |publisher=紫荊雜誌社 |date=2024-05-24}}</ref>}}
+
+央视新闻2025年11月18日报道，2025年11月17日联合国秘书长发言人迪雅里克重申，联合国对台湾问题的官方立场基于联大第2758号决议，联合国对台湾的官方措辞未见改变，每个联合国会员国都应该支持并尊重《联合国宪章》。<ref>{{cite news |title=就高市早苗涉台错误言论 联合国最新回应 |url=https://news.cctv.com/2025/11/18/ARTIvIuWvtdyjhn6oTryvjqz251118.shtml |accessdate=2026-04-09 |agency=央视新闻 |date=2025-11-18}}</ref>
+
+== 参见 ==
+{{Portal box|联合国|中华民国|中华人民共和国|国际关系}}
+* [[聯合國大會第505號決議]]
+* [[中國與聯合國|中国与联合国关系]]
+* [[一個中國]]、[[兩個中國]]、[[漢賊不兩立]]
+* [[两岸关系]]、[[台湾问题]]、[[一邊一國]]
+* [[臺灣對外關係史]]
+* [[台灣地位未定論]]
+* [[台湾和世界卫生组织]]
+* [[中華民國外交]]
+* [[台灣國際團結法案]]
+
+== 注釋 ==
+{{Notefoot}}
+
+== 參考資料 ==
+=== 引用 ===
+{{Reflist|30em}}
+
+=== 来源 ===
+;书籍
+* {{cite book 
+| author = 涂成吉 
+| url = https://books.google.com/books?id=485ccGk1leMC 
+| title = 中華民國在聯合國的最後日子：一九七一年臺北接受雙重代表權之始末 
+| date = 2008-08 
+| isbn = 978-986-221-057-4 
+| access-date = 2024-09-24 
+| archive-date = 2024-09-24 
+| archive-url = https://web.archive.org/web/20240924044725/https://books.google.com/books?id=485ccGk1leMC 
+| dead-url = no 
+}}
+* {{Citation|title=蔣介石與1971年聯合國中國代表權問題
+|url=http://www.drnh.gov.tw/ImagesPost/cc50bd5b-ecc4-4803-970f-cfdd5d158561/dabf32fc-89c4-48c1-b774-aeff26af97b4_ALLFILES.pdf
+|lay-url=https://www.drnh.gov.tw/p/405-1003-14131,c212.php?Lang=zh-tw
+|journal = 《國史館館刊》|issue= 第26期|date=2010年12月|language=zh-tw|author=王正華
+|publisher=[[國史館]]|format=PDF|archiveurl=https://web.archive.org/web/20170903172222/http://www.drnh.gov.tw/ImagesPost/cc50bd5b-ecc4-4803-970f-cfdd5d158561/dabf32fc-89c4-48c1-b774-aeff26af97b4_ALLFILES.pdf|archivedate=2017-09-03|dead-url=yes}}
+* {{cite book | title = 蔣介石先生年表 | volume = 卷4 | series = 民國十五年以前之蔣介石先生 | url = http://www.ccfd.org.tw/ccef001/index.php?option=com_content&view=article&id=3242:2014-12-03-01-44-37&catid=449&Itemid=257 | editor = [[毛思誠]] | others = [[陳布雷]]校訂；[[秦孝儀]]重校 | publisher = 中央文物供應社 | year = 1971年 | oclc = 32841597 | ref = {{SfnRef|蔣介石年表}} | access-date = 2024-09-19 | archive-date = 2022-04-15 | archive-url = https://web.archive.org/web/20220415174440/http://www.ccfd.org.tw/ccef001/index.php?option=com_content&view=article&id=3242:2014-12-03-01-44-37&catid=449&Itemid=257 | dead-url = no }}
+
+== 外部連結 ==
+{{Wikisourceshas|width=300px|聯合國大會2758號決議|中華民國退出聯合國告全國同胞書}}
+* [http://www.un.org/chinese/aboutun/prinorgs/ga/26/26all1.htm 大會第二十六屆通過的決議 2751-2851]{{Wayback|url=http://www.un.org/chinese/aboutun/prinorgs/ga/26/26all1.htm |date=20240910000000 }} {{Wayback|url=https://undocs.org/Home/Mobile?FinalSymbol=A%2FRES%2F2758(XXVI)&Language=E&DeviceType=Desktop&LangRequested=False |date=20240910 }}<!-- 不開放直連 PDF，請別更換為2758號的檔案URL -->
+** [https://www.un.org/chinese/ga/ares2758.html 联合国大会第2758(XXVI)号决议] {{Wayback|url=https://www.un.org/chinese/ga/ares2758.html |date=20121028004621 }}
+* [https://undocs.org/zh/A/PV.1966 联合国大会第1966次全体会议] {{Wayback|url=https://undocs.org/zh/A/PV.1966 |date=20190622094941 }}
+* [https://undocs.org/zh/A/PV.1967 联合国大会第1967次全体会议] {{Wayback|url=https://undocs.org/zh/A/PV.1967 |date=20190622094939 }}
+* [https://undocs.org/zh/A/PV.1968 联合国大会第1968次全体会议] {{Wayback|url=https://undocs.org/zh/A/PV.1968 |date=20190622094944 }}
+* [https://undocs.org/zh/A/PV.1969 联合国大会第1969次全体会议] {{Wayback|url=https://undocs.org/zh/A/PV.1969 |date=20190622094943 }}
+* [https://undocs.org/zh/A/PV.1970 联合国大会第1970次全体会议] {{Wayback|url=https://undocs.org/zh/A/PV.1970 |date=20190622094940 }}
+* [https://undocs.org/zh/A/PV.1971 联合国大会第1971次全体会议] {{Wayback|url=https://undocs.org/zh/A/PV.1971 |date=20190622094944 }}
+* [https://undocs.org/zh/A/PV.1972 联合国大会第1972次全体会议] {{Wayback|url=https://undocs.org/zh/A/PV.1972 |date=20190622094942 }}
+* [https://undocs.org/zh/A/PV.1973 联合国大会第1973次全体会议] {{Wayback|url=https://undocs.org/zh/A/PV.1973 |date=20190622094939 }}
+* [https://undocs.org/zh/A/PV.1974 联合国大会第1974次全体会议] {{Wayback|url=https://undocs.org/zh/A/PV.1974 |date=20190622094940 }}
+* [https://undocs.org/zh/A/PV.1975 联合国大会第1975次全体会议] {{Wayback|url=https://undocs.org/zh/A/PV.1975 |date=20190622094942 }}
+* [https://undocs.org/zh/A/PV.1976 联合国大会第1976次全体会议] {{Wayback|url=https://undocs.org/zh/A/PV.1976 |date=20190622094942 }}
+* [https://undocs.org/zh/A/PV.1977 联合国大会第1977次全体会议] {{Wayback|url=https://undocs.org/zh/A/PV.1977 |date=20190622095032 }}
+* [https://v.youku.com/v_show/id_XNjI1OTc0MTI4.html 联合国官方纪录片：中国席位] {{Wayback|url=https://v.youku.com/v_show/id_XNjI1OTc0MTI4.html |date=20150516110256 }}
+
+{{台湾海峡两岸主题}}
+{{蔣中正政府時期中華民國外交}}
+{{文革时期中国外交}}
+
+[[Category:聯合國大會決議]]
+[[Category:1971年中国外交事件]]
+[[Category:中华民国外交事件]]
+[[Category:1971年10月]]
+[[Category:臺灣海峽兩岸政治關係 (1949年至今)]]
+[[Category:中華民國與美國關係史]]
+[[Category:中华人民共和国—美国关系史]]
+[[Category:中国与联合国关系]]
+[[Category:中華民國與聯合國關係]]
+[[Category:10月25日]]
+[[Category:臺灣海峽兩岸關係術語]]
+[[Category:臺灣海峽兩岸關係 (1949年至今)]]

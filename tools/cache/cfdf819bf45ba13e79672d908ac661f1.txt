@@ -1,0 +1,67 @@
+{{Infobox Military Conflict
+|conflict=一片石之战
+|partof=[[明末民變]]、[[明清戰爭]]
+|date=1644年清[[順治]]元年[[四月十八日]]至廿二日
+|image=[[Image:Shanhaiguan.gif|300px]]
+|caption=山海關
+|place=[[山海關]][[九门口]]（今[[辽宁省]][[绥中县]][[李家堡乡 (绥中县)|李家堡乡]]新堡子村）
+|casus=
+|territory=清軍攻佔山海關，開始近三年與[[大順軍]]及[[南明]]軍的作戰，建立[[清朝]]统治。
+|result=[[吳三桂]]所部关宁軍瀕敗之際，[[多爾袞]]率清軍攻至關內援助，大順軍大敗，大順軍退往[[北京]]。
+|combatant1=[[清軍]]<br>关宁军
+|combatant2=[[大順 (政權)|大順]]軍
+|commander1=睿親王[[多爾袞]]<br>明遼東[[總兵]][[吳三桂]]（率[[关宁锦防线|關寧軍]]投降[[清軍]]）<br>輔國公[[賴慕布]]<br>[[八旗]][[正白旗]][[都統]][[賴塔]]<br>[[范文程]]<br>豫親王[[多鐸]]<br>[[貝勒]][[豪格]]<br> [[貝勒]][[阿濟格]]
+|commander2=闖王[[李自成]]<br>權將軍[[劉宗敏]]{{WIA}}<br>[[顧君恩]]<br>[[李過]]
+|strength1=清軍8万人<br>关宁軍5万人
+|strength2=投入戰鬥6万人
+|casualties1=不詳
+|casualties2=不详
+|notes=
+}}
+{{Campaignbox 明清戰爭}}
+'''一片石之战'''是公元1644年发生于[[山海关]]附近、[[辽宁]][[绥中县|绥中]]以西七十里外[[一片石]]（今名九門口）的战役，为[[清朝|清]]、[[关宁锦防线|关宁]]聯軍和[[大順 (政權)|大順軍]]的會戰。清朝透过此戰的胜利得以入关，最后统一全中国。
+
+== 历史背景 ==
+[[File:Jurchen woodblock print.png|thumb|left|[[明朝|明]]万历三十七年（1609年）[[雕版印刷]]描绘的一名[[女真]]男子。原图说明文字解释说女真人居住在[[长白山]]附近，着「鹿鞋鳞装」<ref>{{harvnb|Wakeman|1985|p=34}}。</ref>。]]
+1580年代，[[明朝]]（1368-1644）统治中国时，一些[[女真]]部落居住在明朝领土的东北部，即现在的[[中国东北]]，或称“[[满洲 (地名)|满洲]]”地区<ref>{{harvnb|Roth Li|2002|pp=25–26}}</ref>。[[建州女真]]领袖[[努尔哈赤]]（1559-1626）在1580年代至1610年代南征北讨，将大多数女真部落统一在自己治下<ref>{{harvnb|Roth Li|2002|pp=29–30}}（女真统一战争）和第40页（夺权）。</ref>。努尔哈赤最重要的一项改革，是将女真诸部整合在黄、白、红、蓝四色旗之下，此后，又在原有四旗基础上再增镶黄、镶白、镶红、镶蓝四旗，形成一种全面的社会和军事制度，是为[[八旗]]制度<ref>{{harvnb|Roth Li|2002|p=34}}。</ref>。努爾哈赤将部分旗交由子侄掌控<ref>{{harvnb|Roth Li|2002|p=36}}。</ref>。1612年左右，努爾哈赤为使其氏与其他觉罗氏区分开来，又为与1115年至1234年统治中国北方的早期由女真人建立的[[金朝]]攀上关系，将其氏名变更为[[爱新觉罗氏]]（意为“金觉罗”）<ref>{{harvnb|Roth Li|2002|p=28}}。</ref>。1616年，努尔哈赤正式宣布建立[[后金|金国]]，宣布从明朝中独立出来<ref>{{harvnb|Roth Li|2002|p=37}}。</ref>。尔后几年，努爾哈赤把辽东的大多数主要城市从明朝控制下夺了过来<ref>{{harvnb|Roth Li|2002|p=42}}。</ref>。努尔哈赤所向披靡，直到1626年2月[[宁远之战|围攻宁远]]时失利，明朝將領[[袁崇焕]]在不久前收购的[[紅衣大炮|红夷大炮]]的帮助下击败了努尔哈赤<ref>{{harvnb|Roth Li|2002|p=46}}。</ref>。努尔哈赤可能在战斗中负伤，数月后病卒<ref>{{harvnb|Roth Li|2002|p=51}}。</ref>。
+
+努尔哈赤之子[[皇太极]]（1592年–1643年）继续致力于其父的建国努力：他将权力集于自己手中，参酌明制，建立金国政府机构，将蒙古盟友和投降的明军纳入八旗<ref>{{harvnb|Elliott|2001|p=63}}。</ref>。1629年，皇太极率军[[己巳之變 (崇禎)|入侵北京郊区]]，期间俘获懂得铸造红夷大炮的明朝工匠<ref>{{harvnb|Roth Li|2002|pp=29–30}}。</ref>。1635年，皇太极改称女真为“[[满族|滿洲]]”，1636年，他又将国号“金”改为“[[清朝|大清]]”<ref>{{harvnb|Roth Li|2002|p=63}}。</ref>。在[[松锦之战]]占领了辽东最后剩下的明朝城市后，明朝處於遍地飢荒、瘟疫肆虐、財政破產的局面，還面臨蠻夷入侵以及大规模的[[明末民變|民變]]，在這樣的內憂外患下，大明的統治已经摇摇欲坠，1643年，清朝准备攻打奄奄一息的明朝<ref>{{harvnb|Elliott|2001|p=64}}（准备攻明）；{{harvnb|Spence|1999|pp=21–24}}（晚明的崩溃）。</ref>。
+
+== 过程 ==
+一片石位于[[辽宁省]][[绥中县]]和[[河北省]][[抚宁区]]交界处的河道上，長城在此由向東轉成向南，是明長城戰略地位最重要的關隘之一，被譽為「京東首關」。
+
+崇禎十七年（1644年）四月十三日，剛[[甲申之變|攻陷北京]]約一個月的[[李自成]]、[[劉宗敏]]親自統率大軍往山海關<ref>皇太极死后，[[多爾袞]]于順治元年正月曾致書李自成等，提出“欲与諸公協謀同力，并取中原，倘混一區宇，富貴共之。”（《明清史料丙編》第一本《致西据明地諸帥書稿》）</ref>，李自成另派明降將[[唐通]]率兵2萬從山海關以北的[[九门口|一片石]]出長城，夾擊驻军山海关的明朝辽东总兵[[吳三桂]]；大顺军隨行的有明朝太子[[朱慈烺]]和吳三桂父親[[吳襄]]等人，李自成本人則率主力布陣于石河（今[[河北省|河北]][[秦皇岛市|秦皇島]][[燕塞湖]]）。清军自四月初九出發，四月二十日，清军抵連山（今[[辽宁省|辽宁]][[葫芦岛市|葫芦岛]][[连山区]]），吳三桂一再催兵，清军知李自成軍迫近山海關后，日夜急行，一日夜疾行200余里<ref>《沈館錄》卷七</ref>，共行軍13日。四月二十一日，李自成的大順軍與吳三桂於一片石、西羅城進行惡戰，甫開戰关宁小勝於西羅城<ref>《山海關志》，[[佘一元]]《述舊事詩》</ref>，接著大顺軍猛攻東羅、北翼二城<ref>《明清史料丙編》第五本《山海關副總兵冷允登啟本》</ref>。大順軍赴山海關的兵馬号称约20萬<ref>大顺军出征山海关的兵马数各书记载相距甚大，此據[[查繼佐]]《罪惟錄》卷三十一，《孤臣紀哭》云“兵六萬”；[[馮夢龍]]的《[https://ctext.org/wiki.pl?if=gb&chapter=765325 燕都日記] {{Wayback|url=https://ctext.org/wiki.pl?if=gb&chapter=765325 |date=20210819181156 }}》說「率師四十萬」；[[陳濟生]]的《[https://ctext.org/library.pl?if=gb&file=96211&page=12 再生紀略] {{Wayback|url=https://ctext.org/library.pl?if=gb&file=96211&page=12 |date=20210819181133 }}》說「精兵數十萬」；《明史》流賊列傳稱率兵二十萬；《吴三桂纪略》记“发兵十万，号三十万”；《甲申传信录》说十余万。《流寇志》说“自成合兵十余万攻之”。《清實錄》中認為李自成軍有“二十余萬”。</ref>；吳三桂下辖的关宁军約為5萬<ref>《三垣笔纪》载三桂“募兵七千”，《庭闻录》载三桂收溃卒，降唐通兵“约2万人”</ref>；[[多爾袞]]所統滿八旗、蒙八旗、漢八旗诸路清军大約為7-8萬人<ref>《沈馆录》云：清兵“蒙古人居多焉”。[[顧誠]]《[[南明史 (顧誠)|南明史]]》稱清軍大約七、八萬。</ref>，其中以多爾袞領的滿洲鐵騎最強，兵馬都披著甲胄，非常堅硬，百步之外無法洞穿。
+
+四月二十二日清晨，清軍進至離山海關城僅2里，吳三桂率輕騎寥寥數員、漏夜飛奔至清軍營壘，跪降於多爾袞。多尔衮当即“赐坐赐茶，面谕关门为第一功”，吳表示：「倘若清軍不願助[[山海關]]明軍，我也不願返回山海關督戰，李自成大軍必在攻陷山海關後，一鼓作氣攻向清軍。」云云；多爾袞、[[孝莊文皇后|孝莊皇后]]、[[范文程]]、[[洪承疇]]於大帳議論片刻後，接受吳三桂跪求派出清軍助戰。多爾袞令吳三桂按[[满洲 (地名)|滿洲]]習俗[[剃髮易服|剃頭]]，許諾將[[皇太極]]女[[和碩恪純長公主|建寧公主]]嫁給吳子[[吳應熊]]<ref>孙旭：《平吴录》</ref>。
+
+四月二十三日辰時（上午8點），关宁軍漸難支撐<ref>《庭聞錄》述“我兵東西馳突，（賊）眾亦左縈而右繞之，陣數十交，圍而复合”</ref>，據守北翼城的一支关宁军向大順軍投降<ref>《山海關志》卷九《附錄》</ref>，多爾袞在[[歡喜嶺]]的威遠臺上觀戰，下令清軍從南水門、北水門、關中門三路進關。清軍在辰時進山海關以後，見[[大順 (政權)|大順]]軍從北山至海邊排列成一字長蛇陣，多爾袞即令清軍沿近海處鱗次布列，关宁軍排列於清軍的右邊。此時大風突起，揚塵蔽天，不利於不熟悉山海關地理的大順軍，多爾袞乘勢命[[八旗]]騎兵衝鋒陷陣，万马奔腾，飞矢如蝗，大順軍雖拼死抵抗，但與关宁軍已鏖戰一晝夜，筋疲力盡，清軍等於以逸待勞。[[未]]尾[[申 (地支)|申]]時初（15點後），李自成的大順軍潰敗，[[劉宗敏]]負傷，大順軍死者數萬<ref>[[佘一元]]《山海石河西义冢记》说战役中“凡杀数万人……然所杀间多胁从及近乡驱迫供刍糗之民，非尽寇盗也”。</ref>；[[牛金星]]在[[北京市|北京]]未領軍前來支援李自成，也是大順軍敗戰原因之一。
+
+李自成立馬小崗阜上督戰，見敗局已定，下令撤退。有一僧人跪在他的马前說：“执白旗的骑兵不是关宁兵，必是满洲兵，大王赶快回避。”<ref>《平寇志》卷十一，244页。参见《庭闻录》，卷一。</ref>自成拨马就走。當天，多爾袞封吳三桂為平西王，命他作先導，一路追殺，直撲京城。李自成大敗，一怒之下，馬前斬殺了[[吳襄]]，並將他的首級[[梟首|懸挂在高竿]]示眾，回師京城後又殺了吳家老少38口。四月二十九日，李自成在北京稱帝，次日，李自成離開北京，向[[西安府|西安]]撤退。前後僅42天。在清军于1644年6月6日进入[[北京]]之后，清朝六岁的[[顺治帝|福临]]在北京[[即位|登基]]，是為[[順治帝]]。
+
+== 評價 ==
+[[顧誠]]評斷山海關之役：“李自成等大顺军领导人，在一片凯歌声中滋长了骄傲轻敌的思想，对于随着明王朝的土崩瓦解而必然出现的满洲贵族的武装干涉，缺乏清醒的估计。这首先表现在，大顺军渡河东征时调集的兵员不够。当时，大顺军兵力总数在百万以上，但平定西北地区后派驻各地的军队数量过多，占领山西、河北、山东等地后，又在各战略要地分别驻军，使兵力进一步分散。”“他们的行动却给人一种强烈的印象，似乎在他们心目中明、清之战是‘前朝’的事情，自己并没有同清方交恶，完全可以井水不犯河水，各自安心过日子。”山海关战役意义标志着：大顺军从此由推翻明朝转变为抗清斗争；清廷统治者梦寐以求的入主中原迈出了关键的一步；以吴三桂为倡首在汉族官绅中迅速形成了一股不可忽视的拥清派。<ref>顾诚：《明末农民战争史》，中国社会科学出版社1984年版，第十二章第三节</ref>
+
+== 注釋 ==
+{{reflist|2}}
+
+== 參考書目 ==
+* 佘一元《潜沧集》卷三
+* 康熙八年《山海关志》卷九
+* {{citation|last=Dennerlin|first=Jerry|chapter=The Shun-chih Reign|editor-first=Willard J. |editor-last=Peterson|title=Cambridge History of China, Vol. 9, Part 1: The Ch'ing Dynasty to 1800（剑桥中国清代前中期史）|location=Cambridge |publisher=Cambridge University Press|year=2002|pages=73–119 |url=http://books.google.com/books?id=hi2THl2FUZ4C&pg=PA73 |isbn=0-521-24334-3}}.
+* {{citation|last=Roth Li|first=Gertraude|chapter=State Building Before 1644|editor-first=Willard J. (ed.)|editor-last=Peterson|title=Cambridge History of China, Vol. 9, Part 1:The Ch'ing Dynasty to 1800|pages=9–72|place=Cambridge|publisher=Cambridge University Press|year=2002|chapter-url=http://books.google.com/books?id=hi2THl2FUZ4C&pg=PA9&source=gbs_toc_r&cad=0_0|isbn=0-521-24334-3}}.
+* {{citation|last=Spence|first=Jonathan D.|title=The Search for Modern China（追寻现代中国）|year=1999|publisher=W. W. Norton & Company|location=New York|isbn=0-393-97351-4}}.
+* {{citation|last=Struve|first=Lynn|author-link=司徒琳|year=1988|chapter=The Southern Ming（南明）|chapter-url=http://books.google.com/books?pg=PA641&lpg=PP3&id=tyhT9SZRLS8C#PPA641,M1|title=Cambridge History of China, Volume 7, The Ming Dynasty, 1368–1644（剑桥中国明代史）|editor-last=Frederic W. Mote, Denis Twitchett, and John King Fairbank (eds.)|pages=641–725|location=Cambridge|publisher=Cambridge University Press|isbn=0-521-24332-7}}.
+* {{citation|last=Elliott|first=Mark C.|author-link=欧立德|title=The Manchu Way: The Eight Banners and Ethnic Identity in Late Imperial China|place=Stanford|publisher=Stanford University Press|year=2001|url=http://books.google.com/books?id=_qtgoTIAiKUC|isbn=0-8047-4684-2|accessdate=2016-01-01|archive-date=2014-01-07|archive-url=https://web.archive.org/web/20140107144355/http://books.google.com/books?id=_qtgoTIAiKUC|dead-url=no}}.
+* {{citation|last=Wakeman|first=Frederic|author-link=魏斐德|title=The Great Enterprise: The Manchu Reconstruction of Imperial Order in Seventeenth-Century China（洪业：清朝开国史）|year=1985|location=Berkeley, Los Angeles, and London|publisher=University of California Press|url=http://books.google.com/?id=8nXLwSG2O8AC&printsec=frontcover#v=onepage&q&f=false|isbn=0-520-04804-0}}. In two volumes.
+
+{{明朝历史事件}}
+{{清朝历史事件}}
+
+{{DEFAULTSORT:Y}}
+[[Category:明朝战役]]
+[[Category:后金战役]]
+[[Category:大顺]]
+[[Category:河北省战役]]
+[[Category:秦皇岛军事史]]
+[[Category:1644年冲突]]
+[[Category:1644年中国]]

@@ -1,0 +1,105 @@
+{{noteTA
+|G1=PoliticiansUK
+|G2=People
+|G3=Country
+}}
+{{other uses|北京条约 (消歧义)}}
+{{Refimprove|time=2017-11-04T02:52:17+00:00}}
+{{Infobox Treaty
+| name = 北京条约
+| long_name = 中英續增條約<br>中法續增條約<br>中俄續增條約<ref>{{cite book|url= https://www.npm.gov.tw/exh100/diplomatic/page_ch02.html#p02|title= 中華民國外交史料特展歷史之鑑|publisher=[[國立故宮博物院]]|accessdate=2017-06-04|archivedate=2019-06-23|archive-url= https://web.archive.org/web/20190623092452/https://www.npm.gov.tw/exh100/diplomatic/page_ch02.html#p02|dead-url=no}}</ref>
+| image =Convention of Peking.jpg
+| image_width = 250px
+| caption = 中英北京條約部份內容
+| type = 
+| date_drafted = 
+| date_signed = 1860年10月24日（中英）<br>1860年10月25日（中法）<br>1860年11月14日（中俄）
+| location_signed = {{QING-1862}}[[順天府|北京]]
+| date_sealed = 
+| date_effective = 
+| condition_effective = 
+| date_expiration = 
+| signatories = {{QING-1862}}[[恭親王|和碩恭親王]] [[奕訢]]<hr>{{flagicon|UKGBI}} [[額爾金伯爵]] [[第八代額爾金伯爵詹姆斯·布魯斯|詹姆斯·布魯斯]]<br>{{flagicon|Second French Empire}} {{link-fr|法蘭西第二帝國參議院|Sénat (Second Empire)|參議院議員}} [[让-巴蒂斯特·路易·葛罗]]<br>{{flagicon|Russian Empire}} [[俄羅斯駐華大使列表|駐清朝公使]] [[尼古拉·伊格那提耶夫]]
+| parties = {{QING-EMPIRE-1862}}<hr>{{flagicon|UKGBI}} [[大不列颠及爱尔兰联合王国]]<br />{{flag|Second French Empire}}<br />{{flag|Russian Empire}}
+| ratifiers =
+| depositor = {{ROC}}[[國立故宮博物院]]<hr>{{flagicon|UK}} [[英國國家檔案館]]
+| language =
+| languages = [[中文]]、[[英文]]、[[法文]]、[[俄文]]
+| wikisource1 = 中英北京條約
+| wikisource2 = 中法北京條約
+| wikisource3 = 中俄北京條約
+}}
+《'''北京条约'''》，包括《'''中英北京条约'''》、《'''中法北京条约'''》、《'''中俄北京条约'''》，是1860年（咸丰十年）[[清廷]]於[[英法联军攻占北京]]後在[[順天府|北京]]分别與[[大英帝国]]、[[法蘭西第二帝國]]、[[俄羅斯帝國]]各自簽訂結束[[第二次鸦片战争|第二次鴉片戰爭]]的不平等條約（[[不平等条约|戰敗條約]]）。1887年（光绪十三年）与[[葡萄牙王國]]签定的《[[中葡和好通商條約]]》亦称《中葡北京条约》。
+
+北京条约的主要條文有：割讓[[九龍半島|九龍]]予英國並納入[[英屬香港]]；增开[[天津]]為商埠；承认1858年（咸丰八年）《[[瑷珲条约]]》有效，並将原定为中俄“共管”的[[烏蘇里江]]以東至海之地（包括[[库页岛]]以及[[海参崴]]在内）40万平方公里永久歸予俄國所屬，从此中国丧失对[[日本海]]、[[鄂霍次克海]]兩片海的[[出海口]]。三份條約正本由[[中華民國外交部]]保存，現典藏於[[臺北]][[外雙溪]][[國立故宮博物院]]。<ref name=":0">{{Cite web|title=中華民國外交部保存之前清條約協定|url=http://npmhost.npm.gov.tw/ttscgi/npmkm3/ttswebx?@0:0:1:npmcpkm@@0.36673534384874795|access-date=2022-03-07|archive-url=https://web.archive.org/web/20191029174141/http://npmhost.npm.gov.tw/ttscgi/npmkm3/ttswebx?@0:0:1:npmcpkm@@0.36673534384874795|archive-date=2019-10-29|dead-url=yes}}</ref>
+
+==談判過程==
+[[File:Felice Beato (British, born Italy - Portrait of Prince Kung, Brother of the Emperor of China, Who Signed the Treaty - Google Art Project.jpg|缩略图|left|恭亲王[[奕訢]]|替代=]]
+[[File:Felice Beato (British, born Italy - Portrait of Lord Elgin, Plenipotentiary and Ambassador, Who Signed the Treaty - Google Art Project.jpg|缩略图|left|额尔金伯爵[[詹姆斯·布魯斯，第八代額爾金伯爵|詹姆斯·布鲁斯]]|替代=]]
+[[咸豐皇帝]]委任[[欽差大臣]][[恭親王]][[奕訢]]作為談判及簽約代表。签约地点在北京[[礼部]]衙门，今[[天安门广场]]东南角。
+
+==中英北京條約==
+{{main|香港割讓}}
+[[File:Map of Hong Kong in First Convention of Peking in 1860.jpg|thumb|278x278px|《中英北京條約》內中國割讓予英國的[[九龍半島]]部份]]
+本條約系屬[[天津條約]]之擴充合約。源自英國大使欲依天津條約第56款於女王批准後赴清朝京師換約，但船隻行駛至大沽炮臺時受駐軍所阻；致使英方強行叩關肇生衝突所致。清朝與[[英國]]於1860年10月24日簽訂條約，英方代表為[[詹姆斯·布魯斯，第八代額爾金伯爵|額爾金伯爵]]。約文中英文共10頁，條文主要內容如下：<ref>{{Cite web |title=A Complete Collection of the Treaties and Conventions/Convention of Friendship between Great Britain and China - Wikisource, the free online library |url=https://en.wikisource.org/wiki/A_Complete_Collection_of_the_Treaties_and_Conventions/Convention_of_Friendship_between_Great_Britain_and_China |website=en.wikisource.org |language=en |access-date=2026-07-13 |archive-date=2026-05-13 |archive-url=https://web.archive.org/web/20260513201059/https://en.wikisource.org/wiki/A_Complete_Collection_of_the_Treaties_and_Conventions/Convention_of_Friendship_between_Great_Britain_and_China |url-status=live }}</ref>
+*清朝割讓（「永租」）[[九龍半島|九龍]]予英國並納入[[英屬香港]]（正式稱為「九龍司」南部，即[[界限街]]以南連同[[昂船洲]]在內的地方）
+*清朝增開[[天津]]為商埠。
+*增加中英《[[天津條約]]》的賠款至800萬兩。
+*允許西方傳教士到中國租買土地及興建[[教堂]]。
+*容許外國商人招聘華人出洋工作（實際上充當[[廉價勞工]]，又稱「[[苦力]]」）。
+
+1984年12月19日簽訂[[中英聯合聲明]]中並沒有聲明廢除此條約，而是[[英國政府]]聲明將于1997年7月1日将[[香港回歸|香港主權移交]][[中华人民共和国]]，[[中华人民共和国政府]]聲明香港（即[[香港島]]、九龍及新界）是中國領土，决定于1997年7月1日对香港恢复行使主权<ref>{{cite book|last=John|first=Mark, Carroll|title=A Concise History of Hong Kong|origyear=2007|publisher=Rowman & Littlefield Publishers, Inc.|location=Maryland|language=en|isbn=9780742534216|pages=179}}</ref>。
+
+==中法北京條約==
+清朝與法國於1860年10月25日簽訂條約，法國代表為[[让-巴蒂斯特·路易·葛罗|葛羅男爵]]。約文中法文共27頁，條文主要內容如下：<ref>{{Cite web |title=1860, Beijing - France {{!}} china's external relations - a history |url=http://chinaforeignrelations.net/node/163 |website=chinaforeignrelations.net |language=en |archive-url=https://web.archive.org/web/20160305201331/http://chinaforeignrelations.net/node/163 |archive-date=2016-03-05 |access-date=2026-07-13}}</ref>
+*清朝批准中法《天津條約》，賠款增為800萬兩
+*歸還從前沒收的[[天主教]]財產
+*中文條約第六款明定法國傳教士在各省租買田地及建造自便，但法文版無此條
+*清朝同意開放[[天津]]為商埠<ref name="Nuzzo2018">{{cite journal |last=Nuzzo |first=Luigi |title=The Birth of an Imperial Location: Comparative Perspectives on Western Colonialism in China |journal=Leiden Journal of International Law |year=2018 |volume=31 |issue=3 |at=註1 |doi=10.1017/S0922156518000274 |language=en}}</ref>
+
+==中俄北京條約==
+[[File:MANCHURIA-U.S.S.R BOUNDARY Ct002999.jpg|thumb|在中俄北京條約，中國完全失去烏蘇里江以東的土地]]
+清朝與[[俄羅斯帝國]]於1860年11月14日簽訂條約，俄國代表為[[尼古拉·伊格那提耶夫|伊格那提耶夫伯爵]]。約文中俄文共43頁。
+
+在[[英法聯軍之役]]快將完結時，俄國聲稱自己之前對英國、法國調停戰爭有功，逼迫清廷簽署這條約。當時[[咸豐皇帝]]出走[[热河厅|熱河]]，負責一切善後工作的[[奕訢]]求和心切，就簽署了中俄北京條約。條約承认1858年的《[[瑷珲条约]]》的有效性，并将原先规定为中俄“共管”的[[烏蘇里江]]以東至海之地（包括[[不凍港]][[海参崴]]在内，未提及[[庫頁島]]之歸屬）约40万平方公里永久歸予俄國所屬，从此中国丧失东北地区对[[日本海]]的出海口，並開放[[张家口市|張家口]]、[[乌兰巴托|庫倫]]、[[喀什市|喀什噶爾]]為商埠。兩項條約劃定現代中國和俄羅斯的东部疆界。另外，条约中为中俄西段边界走向作出原则规定，成为后来《[[中俄勘分西北界约记]]》的分界基础。<ref>{{Cite web |title=Пекинский договор (1860) — Викитека |url=https://ru.wikisource.org/wiki/%D0%9F%D0%B5%D0%BA%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80_(1860) |website=ru.wikisource.org |language=ru |access-date=2026-07-13 |archive-date=2025-11-18 |archive-url=https://web.archive.org/web/20251118140246/https://ru.wikisource.org/wiki/%D0%9F%D0%B5%D0%BA%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80_(1860) |url-status=live }}</ref>
+
+[[俄罗斯帝国|沙俄]]在1860年边界谈判时的考虑更多的是基于封堵中国[[中國東北地區|东北地区]]的[[出海口]]，以此达到消除中国在[[日本海]]的威胁。因而，俄国人隐藏了[[图们江]]入海口北岸的Y字碑，又在《北京条约》勘界谈判时玩弄辞藻，将“图们江口”解读为“[[河口|江口]]”非“海口”，指T字碑（土字碑）为图们江终点界碑，从而使得中国就此失去了整个出海口。<ref>{{Cite web|title=《北京条约》割让了多少个“崴”——1860年中国失去的50个港湾|url=http://haishenwai.lofter.com/post/1cd180dd_41b65ad|access-date=2016-07-04|archive-url=https://web.archive.org/web/20160817122818/http://haishenwai.lofter.com/post/1cd180dd_41b65ad|archive-date=2016-08-17|dead-url=yes}}</ref>{{Better source|reason=|date=2021年10月}}就此，[[外东北]]的大片中国领土被划入俄国的版图中。1886年，[[清朝]]官员[[吴大澄]]受命与俄国重新勘定[[边界]]。抱着“一寸土地尽寸心”的决心，与俄国人展开了三个月针锋相对的谈判，签订了《[[中俄珲春东界约]]》。明文规定，插有[[清朝国旗|中国国旗]]的船只，可以经由图们江驶入日本海，俄国“不可阻拦”。在条约签订后，中国沿江的各族人民利用此出海航行权出海捕鱼、晒盐、经商。“跑崴子”指的就是到海-{}-参崴和摩阔崴（今[[波西耶特]]）进行贸易。除此之外，中国还曾开辟了由珲春到日本海沿岸各国的航线，广泛开展了对俄罗斯、[[日本]]、[[朝鲜王朝|朝鲜]]的贸易，沟通了往来联系，进行繁忙的海上经济活动<ref>{{Cite web|title=图们江出海权的历史风云——南保钓鱼岛，北复出海权|url=http://www.infzm.com/contents/36915|access-date=2022-03-07|work=南方周末|archive-date=2022-02-19|archive-url=https://web.archive.org/web/20220219005322/http://www.infzm.com/contents/36915}}</ref>{{Better source|reason=|date=2021年10月}}。
+
+1860年10月24日，恭親王奕䜣與英國代表額爾金簽訂中英《北京條約》，條約規定：割讓九龍半島予英國；增開天津爲通商口岸；將戰爭賠款總額增至白銀八百萬兩。
+
+10月25日，奕䜣又與法國代表葛羅簽訂中法《北京條約》，條約內容包括：開放天津爲商埠<ref name="Nuzzo2018" />；歸還此前被清政府沒收的天主教教會財産；將對法戰爭賠款同樣增至白銀八百萬兩。
+
+11月14日，奕䜣與俄國駐華公使伊格那提也夫在北京簽署中俄《北京條約》。該條約不僅正式承認了此前中俄《瑷珲條約》的合法性，還迫使清政府割讓烏蘇裏江以東的大片中國領土。
+
+条约还向俄国割让了[[朝鲜王朝]]声称主权的[[鹿屯岛]]。1990年，[[北朝鲜|朝鲜]]与[[苏联]]签订界约，确认鹿屯岛属于苏联；[[韩国]]仍宣称鹿屯岛的主权。<ref>{{Cite web|title=Иванов А.Ю. — «Проблема острова Ноктундо в средствах массовой информации Южной Кореи»|url=https://ru.apircenter.org/publications/the-problem-of-the-noktundo-island-in-the-media-in-south-korea|website=Центр изучения международных отношений в Азиатско-Тихоокеанском регионе|language=ru-RU|access-date=2024-05-27|archive-date=2024-05-27|archive-url=https://web.archive.org/web/20240527012455/https://ru.apircenter.org/publications/the-problem-of-the-noktundo-island-in-the-media-in-south-korea|dead-url=no}}</ref><ref>{{Cite web|title=South Korea fires warning shots at Russian military aircraft|url=https://www.10news.com/news/national-news/south-korea-fires-warning-shots-at-russian-military-aircraft|website=ABC 10 News San Diego KGTV|date=2019-07-23|language=en|access-date=2024-05-27|archive-date=2024-02-05|archive-url=https://web.archive.org/web/20240205155927/https://www.10news.com/news/national-news/south-korea-fires-warning-shots-at-russian-military-aircraft|dead-url=no}}</ref>
+
+==参考资料==
+{{Reflist}}
+
+==参见==
+*[[天津条约]]
+*[[中德通商条约]]
+*[[中日修好條規]]
+*[[中葡和好通商條約]]（1887年），亦称中葡北京条约
+*[[中法新约]]
+*[[兼并阿穆尔]]
+*[[俄羅斯駐華大使館#争议]]
+
+{{清朝歷史事件}}
+
+[[Category:1860年中国]]
+[[Category:第二次鴉片戰爭]]
+[[Category:不平等条约]]
+[[Category:香港殖民地史]]
+[[Category:1860年代條約]]
+[[Category:1860年代中国政治]]
+[[Category:清朝—英国条约]]
+[[Category:清朝—法国条约]]
+[[Category:清朝—俄罗斯帝国条约]]
+[[Category:中俄边界问题]]
+[[Category:領土變更相關條約]]
+[[Category:國立故宮博物院圖書文獻|條]]
+[[Category:张家口历史]]
+[[Category:法兰西第二帝国条约]]
+[[Category:1860年10月]]
+[[Category:1860年11月]]

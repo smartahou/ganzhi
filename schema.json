@@ -1,0 +1,212 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/ganzhi/schema.json",
+  "title": "历史干支实验室·事件数据格式 v0.1",
+  "description": "事件主数据 + 原始日期 + 统一公历 + 干支 + 评价 + 来源 + 校验记录。所有日期以推算格里历(proleptic Gregorian)记录；年份使用天文学编号(前1年=0, 前841年=-840)，另以 display 字段给出人类可读纪年。",
+  "type": "object",
+  "required": ["meta", "events"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["version", "counts", "conventions"],
+      "properties": {
+        "title": { "type": "string" },
+        "version": { "type": "string" },
+        "generated_at": { "type": "string", "description": "ISO 日期" },
+        "generator": { "type": "string" },
+        "checker": { "type": "string" },
+        "time_range": { "type": "string" },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "total": { "type": "integer" },
+            "precision": { "type": "object" },
+            "grade": { "type": "object" }
+          }
+        },
+        "conventions": {
+          "type": "object",
+          "description": "历法/精度/干支/评价的全局约定说明",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/event" }
+    }
+  },
+  "definitions": {
+    "date_point": {
+      "type": "object",
+      "description": "一个日期点。year 必填，月日按精度可为 null。",
+      "required": ["year"],
+      "properties": {
+        "year": {
+          "type": "integer",
+          "description": "天文学年份编号：前841年=-840，公元626年=626。注意没有公元0年这回事在人类纪年中不存在，但天文学编号存在0年(前1年)。"
+        },
+        "month": { "type": ["integer", "null"], "minimum": 1, "maximum": 12 },
+        "day": { "type": ["integer", "null"], "minimum": 1, "maximum": 31 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "description": "一条来源引用。同一原始文献的转引/复刻不构成独立来源，独立性在 evidence_grade 判定时人工确认。",
+      "required": ["work", "role"],
+      "properties": {
+        "work": { "type": "string", "description": "文献名或网站名" },
+        "chapter": { "type": ["string", "null"], "description": "卷/章节位置" },
+        "url": { "type": ["string", "null"] },
+        "role": { "enum": ["primary", "authority", "secondary", "tertiary", "dataset"], "description": "来源性质：primary=原始史料/原始文件；authority=权威机构官方编纂资料、官方登记记录、政府回顾资料（非原始史料，但直接支持日期时可作 A 级证据）；secondary/tertiary=二手转引" },
+        "accessed": { "type": ["string", "null"], "description": "在线核验日期" },
+        "verified": { "type": "boolean", "description": "是否已实际打开核对内容(逐条记录，不得因网站在线即标 true)" },
+        "note": { "type": ["string", "null"] }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["id", "name", "period", "category", "kind", "original_date", "gregorian", "ganzhi", "evaluation", "sources", "evidence_grade"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^EVT-[0-9]{4,6}$" },
+        "name": { "type": "string" },
+        "period": { "type": "string", "description": "历史时期，如 西周 / 秦汉 / 唐 / 民国" },
+        "category": {
+          "enum": ["政治", "战争", "改革", "灾害", "文化", "科技", "外交", "社会", "经济"]
+        },
+        "kind": {
+          "enum": ["event", "node"],
+          "description": "event=完整历史过程；node=具有明确时间的关键转折节点。两者关联存储、分开统计，避免同一历史过程被重复计数。"
+        },
+        "parent_event_id": {
+          "type": ["string", "null"],
+          "description": "kind=node 时指向所属整体事件；主统计只取一方，防止重复统计"
+        },
+        "original_date": {
+          "type": "object",
+          "description": "史料原始日期，必须保留以便追溯",
+          "required": ["text", "calendar"],
+          "properties": {
+            "text": { "type": "string", "description": "原文日期表述，如“天宝十五载六月”或“民国二十六年七月七日”" },
+            "calendar": { "type": "string", "description": "原始历法：农历/皇帝纪年/公历/日本年号等" },
+            "reign": { "type": ["string", "null"], "description": "年号与年份，如 开元十三年" },
+            "lunar_month": { "type": ["string", "null"] },
+            "lunar_day": { "type": ["string", "null"] },
+            "ganzhi_day_in_source": {
+              "type": ["string", "null"],
+              "pattern": "^([甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥])?$",
+              "description": "史料原文记载的日干支（如有），用于与算法交叉核验"
+            }
+          }
+        },
+        "gregorian": {
+          "type": "object",
+          "required": ["calendar", "start", "precision"],
+          "properties": {
+            "calendar": { "const": "proleptic_gregorian" },
+            "source_calendar": {
+              "enum": ["gregorian", "julian"],
+              "description": "原始来源使用的公历体系。1582-10-15 以前多数中文工具书/维基百科日期为儒略历，必须换算后再入库。"
+            },
+            "start": { "$ref": "#/definitions/date_point" },
+            "end": {
+              "oneOf": [{ "$ref": "#/definitions/date_point" }, { "type": "null" }],
+              "description": "持续性/区间事件的结束日期；非区间事件为 null"
+            },
+            "precision": {
+              "enum": ["year", "month", "day", "range"],
+              "description": "史料实际可确认的精度。日期仅到年不代表数据低质，精度与可信等级分开记录。"
+            },
+            "display": { "type": "string", "description": "人类可读日期，如 前841年 / 626年7月5日" }
+          }
+        },
+        "ganzhi": {
+          "type": "object",
+          "required": ["year", "day"],
+          "properties": {
+            "year": { "type": ["string", "null"], "description": "年干支。" },
+            "year_basis": {
+              "enum": ["gregorian_year", "lunar_year_source", "window_cross_year"],
+              "description": "gregorian_year=按公元年份计算；lunar_year_source=跨农历年事件按史料农历年记录（如清帝退位属辛亥年）；window_cross_year=史载月份窗口跨公历年、年干支不唯一（ganzhi.year 置空，见 conventions.ganzhi_year）"
+            },
+            "year_note": { "type": ["string", "null"], "description": "年界/农历年覆盖的说明" },
+            "month": {
+              "type": ["string", "null"],
+              "description": "月干支（节气月界计算）。仅当日期范围完整落在单一节气月且不含交节日时填唯一月柱（month_certainty=computed_exact）；交节日无时刻或跨节气月者为 null，可带 month_candidates 候选；绝不把农历月份直接当干支月。"
+            },
+            "day": { "type": ["string", "null"], "description": "日干支，由 JDN 连续日序模 60 计算（仅在日精度时给出）" },
+            "day_basis": { "enum": ["jdn", null], "description": "jdn=儒略日序连续算法" }
+          }
+        },
+        "evaluation": {
+          "type": "object",
+          "required": ["score", "rationale", "contested"],
+          "properties": {
+            "score": {
+              "type": ["integer", "null"],
+              "enum": [-2, -1, 0, 1, 2, null],
+              "description": "五档评价：-2 重大负面 / -1 一般负面 / 0 中性或难以判断 / +1 一般正面 / +2 重大正面。可修改的分析标签。"
+            },
+            "rationale": { "type": "string", "description": "评分依据简述" },
+            "contested": { "type": "boolean", "description": "学界/公共评价存在明显争议时为 true" },
+            "alt_scores": {
+              "type": "array",
+              "description": "争议性事件的其他合理评分及理由",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "score": { "enum": [-2, -1, 0, 1, 2] },
+                  "reason": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/source" }
+        },
+        "evidence_grade": {
+          "enum": ["A", "B", "C"],
+          "description": "证据等级，与时间精度分开：A=一手来源已直接核对且日期/干支有具体记载支撑、无未决冲突；B=有可靠来源但未逐条核对原文；C=存在争议/来源冲突/日期不确定。已核验统计只纳入A级。"
+        },
+        "stats_eligible": {
+          "type": "boolean",
+          "description": "扩展探索口径：非节点、非近似日期(approx)、非C级。由 build 计算；仅作探索，不作为已核验结论。"
+        },
+        "stats_verified": {
+          "type": "boolean",
+          "description": "已核验统计口径（默认）：evidence_grade==A 且 kind!=node 且 date_kind!=approx。由 build 计算。"
+        },
+        "date_semantics": {
+          "enum": ["single_point", "node_point", "interval_start", "month_window", "month_anchor", "year_anchor"],
+          "description": "日期语义：single_point=单日时点；node_point=节点单日；interval_start=持续性/区间事件的实际起止（起始干支代表开始时刻）；month_window=史载月份所指事件『可能发生日期范围』（非实际始终，起点为月朔，不得据以推定日干支，跨节气/跨年不强行确定干支）；month_anchor=仅月精度锚点；year_anchor=仅年精度锚点。由 build 计算。"
+        },
+        "notes": { "type": "string", "description": "历法换算说明、争议说明、待办事项" },
+        "verification": {
+          "type": "object",
+          "properties": {
+            "checks": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "已执行的校验条目（算法重算、史料干支核对、换算测试等）"
+            },
+            "conflicts": {
+              "type": "array",
+              "description": "不同来源的日期/干支冲突记录；不得静默覆盖，必须留痕",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": { "type": "string" },
+                  "values": { "type": "array", "items": { "type": "string" } },
+                  "resolution": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

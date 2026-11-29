@@ -1,0 +1,27 @@
+{
+  "schema": "date_upgrade_candidates/1",
+  "note": "重大事件日期精度提升候选。不写入 events.sample.json；古代日期须历表换算+原文核对后方可入库。confidence: high=日, medium=月/区间, none=不可精确。",
+  "high_confidence": [
+    {"id": "EVT-0132", "name": "十一届三中全会", "current": "range", "proposed_start": "1978-12-18", "proposed_end": "1978-12-22", "basis": "会议起止公开史实"},
+    {"id": "EVT-0219", "name": "邓小平南方谈话", "current": "range", "proposed_start": "1992-01-18", "proposed_end": "1992-02-21", "basis": "视察武昌/深圳/珠海/上海起止（权威年谱）"},
+    {"id": "EVT-0047", "name": "辛亥革命", "current": "range", "proposed_start": "1911-10-10", "proposed_end": "1912-02-12", "basis": "武昌起义；清帝退位诏书"},
+    {"id": "EVT-0046", "name": "戊戌变法", "current": "range(已入库 2026-06-16)", "proposed_start": "1898-06-11", "proposed_end": "1898-09-21", "basis": "四月廿三定国是诏；八月初六政变", "status": "upgraded"},
+    {"id": "EVT-0044", "name": "甲午战争", "current": "range", "proposed_start": "1894-07-25", "proposed_end": "1895-04-17", "basis": "六月廿三丰岛海战；马关条约"},
+    {"id": "EVT-0121", "name": "红军长征", "current": "range", "proposed_start": "1934-10-10", "proposed_end": "1936-10-22", "basis": "中央红军于都出发；会宁会师（口径注意）"}
+  ],
+  "medium_confidence_ancient": [
+    {"id": "EVT-0023", "name": "安史之乱", "current": "range", "source_date": "天宝十四载十一月甲子范阳起兵；宝应二年正月史朝义死", "proposed_start": "~755-12-16", "proposed_end": "~763-02", "basis": "《资治通鉴》卷二一七/二二二", "todo": "历表核对甲子日公历换算"},
+    {"id": "EVT-0029", "name": "王安石变法开始", "current": "year", "source_date": "熙宁二年二月拜参知政事", "proposed_month": "~1069-02/03", "basis": "《续资治通鉴长编》", "todo": "定点后按节气月定柱"},
+    {"id": "EVT-0190", "name": "红巾军起义", "current": "range", "source_date": "至正十一年五月颍州起事", "proposed_month": "~1351-05/06", "basis": "《元史·顺帝纪》", "todo": "历表核对"},
+    {"id": "EVT-0175", "name": "契丹灭后晋", "current": "year", "source_date": "开运四年正月契丹入汴", "proposed_month": "~947-01", "basis": "《资治通鉴》后晋纪", "todo": "历表核对"},
+    {"id": "EVT-0162", "name": "唐灭薛延陀", "current": "year", "source_date": "贞观二十年六月破薛延陀", "proposed_month": "~646-06/07", "basis": "《资治通鉴》唐纪十五", "todo": "历表核对"}
+  ],
+  "not_upgradeable": [
+    {"id": "EVT-0005", "name": "商鞅变法开始", "reason": "变法为多年过程，'开始'仅系于年，无逐日锚点"},
+    {"id": "EVT-0156", "name": "六镇起义", "reason": "起事仅纪年，具体月日史载模糊"},
+    {"id": "EVT-0076", "name": "黄巢起义", "reason": "起兵仅纪年，月日不确"},
+    {"id": "EVT-0249", "name": "司马迁《史记》成书", "reason": "成书年份本身存争议，保持年并标 disputed"},
+    {"id": "EVT-0285..0293", "name": "诸帝即位", "reason": "即位日须逐条重开本纪核对，未核前不加日"},
+    {"id": "EVT-0294..0300", "name": "大饥荒/蝗灾", "reason": "跨月持续过程，无单日时点"}
+  ]
+}

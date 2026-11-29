@@ -1,0 +1,81 @@
+{{NoteTA
+|G1=Earthquake
+}}
+{{Infobox earthquake
+| title = 1970年通海地震
+| timestamp = 1970-01-04 17:00:41
+| isc-event = 799712
+| anss-url = iscgem799712
+| local-date = 1970年1月5日
+| local-time = 01:00（北京时间）
+| map2 = {{Location map+ | Yunnan
+| relief            = yes
+| label             =
+| lat               = 24.12
+| long              = 102.49
+| mark              = Bullseye1.png
+| marksize          = 40
+| position          = top
+| width             = 250
+| float             = center
+| caption           =
+| places            = {{Location map~|Yunnan|lat=24.12|long=102.49|mark=Bullseye1.png|marksize=30|position=bottom}}{{Location map~|Yunnan|lat=24.35 |long=102.53|label=玉溪|position=right|mark=Red pog.svg}}{{Location map~|Yunnan|lat=25.07 |long=102.68|label=昆明|position=left|mark=Green pog.svg}}}}
+| magnitude = {{unbulleted list
+  |{{M|s|7.8|[[中国地震局|CEA]]|link=y}}<ref name=中国近代地震目录/>
+  |{{M|w|7.1|[[USGS]]|link=y}}<ref name=USGS/>
+  }}
+| depth = {{Convert|13|km|mi|0}}<ref>[[#Reference-Hu-1996|Hu et al. (1996)]], p. 106.</ref><ref name="中国近代地震目录" />
+| coordinates = {{coord|24.12|N|102.49|E|display=inline, title}}
+| location = 
+| fault = 曲江断裂（[[小江断裂带]]与[[红河断裂带]]交汇部的西北侧）<ref>{{Cite web |url=https://data.earthquake.cn/datashare/data/zhenli/liuying/zhenli/html/zhenli004.htm |title=陈立德：1970年1月5日云南省通海7．7级地震 |access-date=2024-03-02 |archive-date=2024-03-03 |archive-url=https://web.archive.org/web/20240303144234/https://data.earthquake.cn/datashare/data/zhenli/liuying/zhenli/html/zhenli004.htm |dead-url=no }}</ref>
+| intensity = {{CSIS|10}}
+| damage = 介乎500至2500万[[美元]]
+| countries affected = 中华人民共和国
+| casualties = 至少15,621人死亡
+}}
+[[File:通海地震记事碑 - 2023-08-18.jpg|thumb|《通海地震记事碑》，立于通海[[秀山 (通海)|秀山]]凤仪亭]]
+'''通海大地震'''发生于[[北京时间|当地时间]]1970年{{tooltip|1月5日1时0分41秒|协调世界时1月4日17时0分41秒}}，[[面波震级]]7.8级<ref name="中国近代地震目录">{{Cite book |title=中国近代地震目录 |publisher=中国科学技术出版社 |location=北京 |year=1999 |isbn=7-5046-2720-8 |editor=中国地震局震害防御司 |editor-link=中国地震局震害防御司 |pages=224}}</ref>、[[矩震級]]7.1级<ref name=USGS>{{Cite web |title=M 7.1 - 18 km S of Yuxi, China |url=https://earthquake.usgs.gov/earthquakes/eventpage/iscgem799712/executive |website=[[USGS]] |language=en |access-date=2025-03-29 |archive-date=2025-04-27 |archive-url=https://web.archive.org/web/20250427081321/https://earthquake.usgs.gov/earthquakes/eventpage/iscgem799712/executive |url-status=live }}</ref>，最大[[烈度]]达[[中国地震烈度表|Ⅹ度]]以上<ref name="中国近代地震目录" />。震源深度13公里，震央位于[[中国]][[云南省]][[通海县]]、[[峨山]]之间。地震由[[走滑断层]]断裂所引发，而其所在的[[红河断裂带|红河断层]]自1700年以来就从未发生过7级以上的地震。至少有一万人在地震中死亡，为1960~1970年十年来伤亡最为惨重的一次地震。地震造成500万至2500万美元的经济损失，受灾面积达到8781多平方公里。
+
+此次地震造成15621人死亡，受伤人数超过32431人<ref>{{Cite web|url= http://www.infzm.com/content/42685/1|title= 20世纪中国十大地震|accessdate= 2010-03-24|author= |date= 2006-07-26|publisher= 凤凰网|archive-date= 2016-05-01|archive-url= https://web.archive.org/web/20160501234945/http://www.infzm.com/content/42685/1|dead-url= no}}</ref>。是[[中华人民共和国]]建国以来第三大地震。雖然死亡人數逾萬，但因時值[[文化大革命]]期間，地震發生後3天，官方傳媒仍無一報道此宗慘劇。<ref>{{Cite web|url= http://www.kepu.net.cn/gb/earth/quake/document/dcm020.html|title= 云南通海地震|accessdate= 2010-03-24|author= |date= |publisher= 中国科普博览网|archive-date= 2020-12-19|archive-url= https://web.archive.org/web/20201219145425/http://www.kepu.net.cn/gb/earth/quake/document/dcm020.html|dead-url= no}}</ref>
+
+==预兆==
+1969年11月底，西南地质地震大队曾派遣考察小组来到通海进行考察。他们发现了寒冬中百花盛开的反常景象，推算得知地下温度出现了升高，但是未能确定地震的发生。1970年1月4日，考察小组居住的旅社的井内反常地干涸，当夜也出现了闷热的天气，街上还出现了老鼠群奔的情景。1月5日凌晨，地震爆发。<ref name="通海大地震亲历记">{{Cite web|url= http://www.infzm.com/content/42685/1|title= “通海大地震”亲历记|accessdate= 2010-03-24|author= 杨杨|date= 2010-03-17|publisher= 南方周末|archive-date= 2016-05-01|archive-url= https://web.archive.org/web/20160501234945/http://www.infzm.com/content/42685/1|dead-url= no}}</ref>
+
+==政府反应==
+地震發生後3天內，官方卻無任何有關報道。直至第4天，《雲南日報》才刊出一則消息，指「昆明以南地區發生了一次7級地震」，消息未提及具體位置、傷亡情况，只強調「有[[毛澤東思想]]的指引……我們一定能奪得抗災鬥爭的徹底勝利」。此後《[[人民日報]]》報道：災區群众在大災之後「不要救濟和捐助」，只收下[[毛主席]]畫像、《[[毛主席語錄]]》等精神食糧。
+
+地震当天[[北京]]方面迅速召集了医疗队，于当夜乘专机抵达[[昆明]]并转至通海进行救助。中央于震后提出了十六字方针：自力更生、奋发图强、发展生产、重建家园。
+
+直至2000年，官方才首次正式披露地震的死傷人數。<ref name="通海大地震亲历记" />
+
+==民间反应==
+在当时[[文化大革命]]尚未结束的情况下，灾区官员提出：不要救济粮、不要救济款、不要救济物。在此种思潮下，直接的经济和物质援助几乎不被接收。全国各地向灾区发送了143,000余封慰问信，同时各种与[[毛泽东]]相关的书籍和像章也被送往灾区，用以在精神上支持灾区群众重建家园。这样的“支援”最终没有取得预期的效果。<ref name="通海大地震亲历记" />
+
+==注释与参考文献==
+{{Reflist}}
+
+==参见==
+*[[中國地震列表]]
+*[[唐山大地震]]
+*[[汶川大地震]]
+*[[海原大地震]]
+*[[嘉靖大地震]]
+*[[小江断裂带]]
+
+{{1970年地震}}
+{{中国地震}}
+{{云南历史|中华人民共和国}}
+{{云南地理|地质}}
+{{文革编年史}}
+{{文革期間主要災難}}
+
+{{Authority control}}
+
+[[Category:1970年中国地震]]
+[[Category:1970年中国灾难]]
+[[Category:1970年云南]]
+[[Category:1970年1月]]
+[[Category:中华人民共和国云南省地震]]
+[[Category:通海县]]
+[[Category:峨山彝族自治县]]
+[[Category:玉溪历史]]

@@ -1,0 +1,1192 @@
+{
+ "meta": {
+  "dataset": "quake_gujin_preview",
+  "version": "2026-06-16",
+  "counts": {
+   "total": 20
+  },
+  "scope": "仅公开查询前20条预览"
+ },
+ "events": [
+  {
+   "id": "GJDZ-001",
+   "name": "历史地震(顾目预览第1条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "-1831",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -1831,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "-1831"
+   },
+   "ganzhi": {
+    "year": "己丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 117.1,
+    "lat": 36.3
+   },
+   "magnitude": "0.0",
+   "intensity": "",
+   "precision_code": "9",
+   "lon_min": "06",
+   "lat_min": "18",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-002",
+   "name": "历史地震(顾目预览第2条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "-780",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -780,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "-780"
+   },
+   "ganzhi": {
+    "year": "庚申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 107.8,
+    "lat": 34.5
+   },
+   "magnitude": "6.5",
+   "intensity": "",
+   "precision_code": "9",
+   "lon_min": "48",
+   "lat_min": "30",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-003",
+   "name": "历史地震(顾目预览第3条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "-280",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -280,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "-280"
+   },
+   "ganzhi": {
+    "year": "庚辰",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 108.8,
+    "lat": 34.4
+   },
+   "magnitude": "5.0",
+   "intensity": "VI",
+   "precision_code": "9",
+   "lon_min": "48",
+   "lat_min": "24",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-004",
+   "name": "历史地震(顾目预览第4条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "-231",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -231,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "-231"
+   },
+   "ganzhi": {
+    "year": "己巳",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 114.6,
+    "lat": 39.9
+   },
+   "magnitude": "6.5",
+   "intensity": "VIII",
+   "precision_code": "9",
+   "lon_min": "36",
+   "lat_min": "54",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-005",
+   "name": "历史地震(顾目预览第5条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "-19302",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": -193,
+     "month": 2,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "-19302"
+   },
+   "ganzhi": {
+    "year": "丁未",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 103.9,
+    "lat": 35.4
+   },
+   "magnitude": "6.5",
+   "intensity": "",
+   "precision_code": "9",
+   "lon_min": "54",
+   "lat_min": "24",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-006",
+   "name": "历史地震(顾目预览第6条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "-1860222",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": -186,
+     "month": 2,
+     "day": 22
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "-1860222"
+   },
+   "ganzhi": {
+    "year": "甲寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 105.1,
+    "lat": 33.8
+   },
+   "magnitude": "6.5",
+   "intensity": "",
+   "precision_code": "9",
+   "lon_min": "06",
+   "lat_min": "48",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-007",
+   "name": "历史地震(顾目预览第7条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "-1430610",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": -143,
+     "month": 6,
+     "day": 10
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "-1430610"
+   },
+   "ganzhi": {
+    "year": "丁酉",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 110.1,
+    "lat": 32.1
+   },
+   "magnitude": "5.0",
+   "intensity": "VI",
+   "precision_code": "9",
+   "lon_min": "06",
+   "lat_min": "06",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-008",
+   "name": "历史地震(顾目预览第8条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "-700601",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": -70,
+     "month": 6,
+     "day": 1
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "-700601"
+   },
+   "ganzhi": {
+    "year": "庚戌",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 119.0,
+    "lat": 36.3
+   },
+   "magnitude": "7.0",
+   "intensity": "IX",
+   "precision_code": "9",
+   "lon_min": "00",
+   "lat_min": "18",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-009",
+   "name": "历史地震(顾目预览第9条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "-470417",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": -47,
+     "month": 4,
+     "day": 17
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "-470417"
+   },
+   "ganzhi": {
+    "year": "癸酉",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 104.7,
+    "lat": 34.9
+   },
+   "magnitude": "63/4",
+   "intensity": "IX",
+   "precision_code": "9",
+   "lon_min": "42",
+   "lat_min": "54",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-010",
+   "name": "历史地震(顾目预览第10条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "-350711",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": -35,
+     "month": 7,
+     "day": 11
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "-350711"
+   },
+   "ganzhi": {
+    "year": "乙酉",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 109.0,
+    "lat": 34.4
+   },
+   "magnitude": "5.0",
+   "intensity": "",
+   "precision_code": "9",
+   "lon_min": "00",
+   "lat_min": "24",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-011",
+   "name": "历史地震(顾目预览第11条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "-26",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -26,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "-26"
+   },
+   "ganzhi": {
+    "year": "甲午",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 104.6,
+    "lat": 28.8
+   },
+   "magnitude": "5.5",
+   "intensity": "VII",
+   "precision_code": "9",
+   "lon_min": "36",
+   "lat_min": "48",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-012",
+   "name": "历史地震(顾目预览第12条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "461023",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 46,
+     "month": 10,
+     "day": 23
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "461023"
+   },
+   "ganzhi": {
+    "year": "丙午",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 112.5,
+    "lat": 33.0
+   },
+   "magnitude": "6.5",
+   "intensity": "VIII",
+   "precision_code": "9",
+   "lon_min": "30",
+   "lat_min": "00",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-013",
+   "name": "历史地震(顾目预览第13条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "1280223",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 128,
+     "month": 2,
+     "day": 23
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "1280223"
+   },
+   "ganzhi": {
+    "year": "戊辰",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 105.4,
+    "lat": 34.7
+   },
+   "magnitude": "6.5",
+   "intensity": "VIII",
+   "precision_code": "9",
+   "lon_min": "24",
+   "lat_min": "42",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-014",
+   "name": "历史地震(顾目预览第14条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "1380301",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 138,
+     "month": 3,
+     "day": 1
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "1380301"
+   },
+   "ganzhi": {
+    "year": "戊寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 103.5,
+    "lat": 35.8
+   },
+   "magnitude": "63/4",
+   "intensity": "IX",
+   "precision_code": "9",
+   "lon_min": "30",
+   "lat_min": "48",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-015",
+   "name": "历史地震(顾目预览第15条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "14310",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 143,
+     "month": 10,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "14310"
+   },
+   "ganzhi": {
+    "year": "癸未",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 105.3,
+    "lat": 34.7
+   },
+   "magnitude": "7.0",
+   "intensity": "IX",
+   "precision_code": "9",
+   "lon_min": "18",
+   "lat_min": "42",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-016",
+   "name": "历史地震(顾目预览第16条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "147",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 147,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "147"
+   },
+   "ganzhi": {
+    "year": "丁亥",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 112.4,
+    "lat": 34.7
+   },
+   "magnitude": "43/4",
+   "intensity": "VI",
+   "precision_code": "9",
+   "lon_min": "24",
+   "lat_min": "42",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-017",
+   "name": "历史地震(顾目预览第17条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "29407",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 294,
+     "month": 7,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "29407"
+   },
+   "ganzhi": {
+    "year": "甲寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 116.8,
+    "lat": 32.6
+   },
+   "magnitude": "5.5",
+   "intensity": "VII",
+   "precision_code": "9",
+   "lon_min": "48",
+   "lat_min": "36",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-018",
+   "name": "历史地震(顾目预览第18条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "29409",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 294,
+     "month": 9,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "29409"
+   },
+   "ganzhi": {
+    "year": "甲寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 116.0,
+    "lat": 40.3
+   },
+   "magnitude": "5.5",
+   "intensity": "VII",
+   "precision_code": "9",
+   "lon_min": "00",
+   "lat_min": "18",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-019",
+   "name": "历史地震(顾目预览第19条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "3190617",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 319,
+     "month": 6,
+     "day": 17
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "3190617"
+   },
+   "ganzhi": {
+    "year": "己卯",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 105.3,
+    "lat": 34.1
+   },
+   "magnitude": "4.5",
+   "intensity": "",
+   "precision_code": "9",
+   "lon_min": "18",
+   "lat_min": "06",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "GJDZ-020",
+   "name": "历史地震(顾目预览第20条)",
+   "period": "古代—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_gujin",
+   "original_date": {
+    "calendar": "历法待确认",
+    "text": "344",
+    "note": "国家地震科学数据中心《中国历史地震目录》预览；日期精度逐条不同(年/年月/年月日)，年份宽度为按时间序推断"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 344,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "unconfirmed",
+    "conversion_status": "pending_calendar",
+    "display": "344"
+   },
+   "ganzhi": {
+    "year": "甲辰",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "预览样本，不计评分"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "顾功叙主编《中国历史地震目录》(国家地震科学数据中心/中国地震台网中心)",
+     "url": "https://data.earthquake.cn/datashare/report.shtml?PAGEID=earthquake_lsdz",
+     "role": "authority",
+     "note": "前1831–1969, M>=4.0, 协议共享; 引用规范:数据来源于中国地震台网中心 国家地震科学数据中心"
+    }
+   ],
+   "geo": {
+    "lon": 114.3,
+    "lat": 35.4
+   },
+   "magnitude": "5.5",
+   "intensity": "",
+   "precision_code": "9",
+   "lon_min": "18",
+   "lat_min": "24",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+  "dataset": "earthquake",
+  "title": "中国地震专题库（NOAA/NCEI Significant Earthquake, 中国 1000–1911）",
+  "version": "2026-06-16",
+  "source_work": "NOAA/NCEI Significant Earthquake Database (HAZEL API)",
+  "source_url": "https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/earthquakes",
+  "tsunami_portal": "https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/tsunamis/global-historical-data",
+  "license": "US Government work / public domain（但需注意目录本身的历史口径问题）",
+  "calendar_policy": "1582 年前记录的历法口径『未经确认』，**不预设为儒略历、不无条件批量转换为格里历**；source_calendar=unconfirmed，conversion_status=pending_calendar，日干支留空，待逐条查证具体历法并定实日后计算。1582 后为格里口径，日干支按 JDN 计算。",
+  "qc_caveats": "NOAA 官方提示：历史目录可能存在儒略/格里混用、重复收录、记录密度不均。本库以启发式标记 possible_duplicate_of / possible_aftershock_of，需人工复核。",
+  "raw_files": [
+    "raw/noaa_cn_p1.json",
+    "raw/noaa_cn_p2.json"
+  ],
+  "qc": {
+    "total": 229,
+    "day": 192,
+    "month": 23,
+    "year": 14,
+    "pre1582_julian": 73,
+    "post1582_gregorian": 156,
+    "duplicates": 0,
+    "possible_aftershocks": 2,
+    "imported": 229
+  },
+  "records": 229
+}

@@ -1,0 +1,153 @@
+{{Infobox former country
+| image_map = Xueyantuo.png
+| map_caption = 薛延陀极盛时的疆域圖（630年）
+| conventional_long_name = 薛延陀
+| continent              = 亞洲
+| status                 = [[汗国]]
+| government_type        = [[部落联盟]]<small>（早期）</small><br>[[游牧帝国]]<small>（立國後）</small>
+| common_languages       = [[古突厥语]]
+| capital                = [[鬱督軍山]]
+| year_start             = 628
+| year_end               = 723<small>（?-723在[[后突厥汗国]]治下）</small>
+| religion               = [[萨满教]]、[[腾格里信仰]]
+| demonym                = 
+| p1                     = 突厥汗国
+| p2                     = 东突厥汗国
+| s1                     = 燕然都护府
+| s2                     = 后突厥汗国
+
+| leader1                = [[也咥可汗]] 
+| leader2                = [[伊特勿失可汗]]
+| year_leader1           = 600年左右
+| year_leader2           = 646年
+| title_leader           = [[可汗]]
+
+}}{{蒙古历史}}
+'''薛延陀'''是公元7世紀由[[鐵勒]]部落聯合而形成的部落國家<ref>《[[隋书]]·卷[[:s:隋书/卷84|84]]》</ref>，其骨幹部落，以“薛”與“延陀”二部組成。据称其族源來自[[匈奴]]舊有統屬部落。來自[[高車]]東部，曾經於487年（齊[[永明]]五年），隨[[阿伏至罗|阿伏至羅]]到[[準噶爾盆地]]建高車國。後脫離突厥獨自建國，然而隨即被唐朝所滅。有說法稱其部落一直存續到[[后突厥汗国|後突厥]]時代。
+
+==名称==
+[[杜佑]]《通典》记载薛延陀中的延陀部是「匈奴單于」[[賀賴頭|贺赖头]]的后裔，与薛部杂居，因此称為薛延陀<ref>《[[:s:通典|通典]]·卷一百九十九·边防十五》：薛延陀，铁勒之别部也，（前燕慕容俊时，匈奴单于贺剌头率部三万五千来降，延陀盖其后。）与薛部杂居，因号薛延陀。</ref>。
+
+=== 薛 ===
+在[[鄂尔浑碑铭|古突厥碑銘]]當中，多次出现一個名為“sir”的部落，例如《[[暾欲谷碑]]》第一碑東面第三行「突厥 sir 人民」（[[古代突厥語|古突厥語]]：𐱅𐰇𐰼𐰚 : 𐰾𐰃𐰼 : 𐰉𐰆𐰑𐰣，[[罗马化|拉丁轉寫]]：türk sir bodun）和《[[毗伽可汗碑]]》東面第一行「（六）sir、[[九姓烏古斯]]、二姓[[阿跌氏|阿跌]]的諸重要官員及人民……」（古突厥語：…… 𐱃𐰃𐰾𐰃𐰼 : 𐱃𐰆𐰴𐰔𐰆𐰍𐰔 : 𐰚𐰃𐰓𐰔𐰚𐰼𐰚𐰇𐰠𐰏 : 𐰋𐰏𐰠𐰼𐰃 : 𐰉𐰆𐰑𐰣𐰃…，拉丁轉寫：(al)tı sir tokuz oğuz éki ediz kerekülüg begleri bodunı）。從中國[[唐朝|唐代]]的音譯慣例和「薛」字在當時的發音判斷，可以認為“sir”就是薛部。<ref>{{cite journal |author1=包文胜 |title=薛延陀部名称与起源考 |journal=内蒙古大学学报（社科版） |date=2010年7月 |volume=42 |page=132}}</ref>[[司马迁]]《[[史记]]·[[:s:史记/卷110|匈奴列传]]》中提到：“後北服渾庾、屈射、丁零、鬲昆、薪犁之國。”有人认为其中的“薪犁”即7世纪所称的“薛”部。<ref>Pulleyblank, "Central Asia and Non-Chinese Peoples of Ancient China", pp. vii, 21–26.</ref><ref>{{harvnb|段连勤|2006|p=370}}。</ref>Golden认为“薛”音译的古突厥语词“sir”派生自梵语''[[斯里|Śrī]]''，意为“幸运、吉祥”。<ref>{{cite book |last1=Golden |first1=Peter |title=Central Asia in World History |date= 2011 |publisher=Oxford University Press |location=Oxford |isbn=978-0199793174 |pages=37–38 |url=https://books.google.com/books?id=PtT5p-6V5FcC&pg=PA37}}</ref>
+
+=== 延陀 ===
+“延陀”的词源有争议。欧洲的东方学家（如Vilhelm Thomsen）认为，延陀包含“Tarduš”、“Töliš”两部落。这样，“薛延陀”对应“Syr-Tardush”。<ref>Theobald, Ulrich. (2013) [http://www.chinaknowledge.de/History/Altera/syrtardush.html "Xueyantuo 薛延陀, Syr Tarduš"] {{Wayback|url=http://www.chinaknowledge.de/History/Altera/syrtardush.html |date=20231203233930 }} for [http://www.chinaknowledge.de/ ChinaKnowledge.de – An Encyclopaedia on Chinese History, Literature and Art] {{Wayback|url=http://www.chinaknowledge.de/ |date=20230822023851 }}</ref>中国学者中，[[岑仲勉]]认为“Töliš-Tarduš”分别位于东部和西部，[[王静如]]引《[[新唐书]]》认为二者分别位于北部和南部。<ref>{{cite journal |journal=Archivum Eurasiae Medii Aevi |title=The Research on the Identification Between Tiele (鐵勒) and the Oghuric Tribes |author=Cheng Fangyi |pages=83–84 |url=https://www.academia.edu/4314856 |access-date=2024-01-19 |archive-date=2023-10-21 |archive-url=https://web.archive.org/web/20231021132202/https://www.academia.edu/4314856 |dead-url=no }}</ref>
+
+Sergey Klyastorny和Golden提出，薛延陀对译的是“Sir-Yamtar”；<ref>Golden, Peter B. (August 2018). "The Ethnogonic Tales of the Türks". in ''The Medieval History Journal'', 21(2). 21 (2). p. 309</ref>其中“[Ïšβara] Yamtar”是[[阙特勤]]的一个同伴，见于铭文。<ref>[https://bitig.kz/?lang=e&mod=1&tid=1&oid=15&m=1 Kül Tigin Inscriptions] {{Wayback|url=https://bitig.kz/?lang=e&mod=1&tid=1&oid=15&m=1 |date=20220226161650 }} at [https://bitig.kz/?lang=e Türik Bitig] {{Wayback|url=https://bitig.kz/?lang=e |date=20210429101915 }}</ref>
+
+《[[通典]]·卷[[:s:通典/卷199|199]]》记载：“[[前燕]][[慕容儁]]時，匈奴[[單于]]賀剌頭率[[贺兰部|部]]三萬五千來降，延陁蓋其後。與薛部雜居，因號薛延陁。”内蒙古大学蒙古学学院研究员[[包文胜]]根据《元和郡县志》和《[[通典]]》所记贺兰有“驳马”之意为着眼点，利用考古出土的碑铭以及语言学的内容进行考察，指出中古时期“延陀”二字的读音为 j·End·，[[贺兰部]]的全称为''{{lang|tr|ala-yundluγ}}''，即“有驳色马的国”。“贺兰”译自''{{lang|tr|ala-yundluγ}}''的''{{lang|tr|ala}}''，而“延陀”应该音译自''{{lang|tr|ala-yundluγ}}''的''{{lang|tr|yund}}''。中古时期，“j·End·”与“yund”完全一致。经过以上分析，包文胜认为，[[杜佑]]把贺兰部和延陀部说成相同部落是可信的，“薛延陀”音译的词当为“Sir-Yundluɣ”<ref>{{cite journal |author=包文胜 |year=2013 |title=《贺兰部名称考释》 |journal=《敦煌学辑刊》 |volume= |issue=第1期 |pages=73-78 |url=http://cnki.sris.com.tw/kcms/detail/detail.aspx?dbCode=cjfd&QueryID=12&CurRec=8&filename=DHXJ201301012&dbname=CJFD2013 |access-date=2023-08-28 |language=zh-hans |archive-date=2023-08-28 |archive-url=https://web.archive.org/web/20230828142107/http://cnki.sris.com.tw/kcms/detail/detail.aspx?dbCode=cjfd&QueryID=12&CurRec=8&filename=DHXJ201301012&dbname=CJFD2013 |dead-url=no }}</ref>。
+
+== 历史 ==
+[[File:Zanabazar Museum Tomb soldiers.jpg|thumb|唐代铁勒仆固部人[[仆固乙突]]随葬的骑兵俑，[[仆固]]曾經依附於薛延陀]]
+[[File:Shoroon Dov artifacts, female and male attendants, Central Asian (possibly Sogdian) figurines (Zanabazar Museum).jpg|thumb|仆固乙突随葬的陶俑]]
+[[File:Shoroon_Bumbagar_tomb_mural,_7th_century_CE,_Mongolia.jpg|thumb|仆固乙突墓中的壁画]]
+
+'''薛'''与'''延陀'''本为两部。<ref>[[杜佑]]《[[通典]]·卷[[s:通典/卷199|199]]》：“薛延陀，鐵勒之別部也。[[前燕]][[慕容儁]]時，匈奴[[單于]]賀剌頭率[[贺兰部|部]]三萬五千來降，延陀蓋其後。與薛部雜居，因號薛延陀。可汗姓壹利吐氏，代為強族。”</ref>薛部本自称「薛」或「偰」，兼并了延陀部后改称薛延陀。<ref name=THY96/><ref>《[[旧唐书]]·卷[[:s:旧唐书/卷199|199]]》</ref>
+
+[[南北朝]]時遊牧於[[阿爾泰山]]西南，[[額爾齊斯河]]一帶，少數留在[[于都斤山]]。他們的軍力很大。曾經多次反叛。六世纪中叶，[[准噶尔盆地]]的敕勒人随[[突厥]][[土门可汗]]东征[[柔然]]后，散居在漠北的敕勒人分成15部，薛延陀为其中一部。
+
+605年，薛延陀遭西突厥[[泥厥處羅可汗]]的袭击，敕勒[[契苾]]部首领[[契苾哥楞]]自称易勿真莫贺可汗，反叛西突厥。薛延陀首领[[乙失钵]]响应，自称「也咥可汗」，臣服于[[契苾]]部，保留了对丝绸之路吐鲁番段的控制。之后他被封為小汗，稱之為“Yetir”（ia-d'iet < *yetir < *yeti er，意思是“七部”）。610年，西突厥[[射匱可汗]]（610–约618在位）即位，易勿真莫贺可汗和也咥可汗放弃了汗号，重新臣服于西突厥。继任的[[统叶护]]可汗（约618–628在位）征服了[[铁勒]]的所有7部。
+
+627年，[[西突厥]]汗國大亂。薛延陀首领[[乙失夷男]]率7萬戶越[[阿爾泰山]]进入[[東突厥]]境内，击败了[[乙毗咄陆可汗]]率领的军队。胜利后，敕勒的[[拔野古]]、[[回紇]]、[[同羅]]相繼作亂。回紇首领[[藥羅葛菩薩]]自称“活頡利發”（kat-elteber<ref name="未命名-20251117140439">{{harvnb|Zuev|2004|p=1-15}}</ref>或war-hilitber<ref>Atwood, Christopher P., [https://repository.upenn.edu/ealc/14 "Some Early Inner Asian Terms Related to the Imperial Family and the Comitatus"] {{Wayback|url=https://repository.upenn.edu/ealc/14 |date=20230506021451 }} (2013). ''Department of East Asian Languages and Civilizations''. 14. p. 54 of 49–86, note 27</ref>），宣布脱离东突厥独立。薛延陀亦于629年在漠北立國，推乙失夷男為可汗，即[[真珠可汗]]，牙帳設在[[鬱督軍山]]。630年接受[[唐朝]]的可汗封号，徙庭于独逻河（今[[蒙古国]][[土拉河]]），成为唐朝抵抗东突厥的重要力量<ref name="未命名-20251117140439"/>。[[尤里·阿列克谢耶维奇·祖耶夫|祖耶夫]]认为“将夷男扶上可汗之位是迫于唐朝的压力，唐廷有意分解突厥可汗在这片地区的最高权力，同时也是为了最终肢解突厥，因为突厥是其北部边境许多冲突的根源。”<ref>{{harvnb|Zuev|2004|p=1-19}}</ref>後來一些[[室韋]]、[[靺鞨]]部落也依附薛延陀。同年薛延陀与唐军一起消灭了[[东突厥]]，并占领[[蒙古高原]]之地。
+
+薛延陀的疆域佔據了西至[[阿爾泰山]]，東至興安嶺，北至貝加爾湖，南至[[戈壁]]的廣闊地區。
+
+===唐灭东、西突厥之战===
+{{see also|唐灭东、西突厥之战}}
+
+630年的[[阴山之战]]中，薛延陀与唐朝击败了东突厥。[[颉利可汗]]败逃，后被俘获。<ref>{{harvnb|段连勤|2006|p=362，388-389，430}}</ref><ref>{{harvnb|柏楊|1988（46）|p=11651–11654}}</ref>这之后，薛延陀实际控制了原东突厥的领土，时而臣服于唐朝，时而与作为唐朝附庸的[[东突厥汗国]]交战。
+
+632年，薛延陀击败了西突厥[[肆叶护可汗]]军，然后征服了[[乌伦古河]]与[[额尔齐斯河]]一带的[[葛逻禄]]与叶尼塞河的[[黠戛斯]]。634年，薛延陀突袭了一度统治西突厥东部的[[阿史那社尔]]，迫其入唐。<ref>{{harvnb|段连勤|2006|p=414-415}}</ref>此后，薛延陀与唐朝维持了较友好的关系。639年，[[结社率]]与[[贺逻鹘]]阴谋暗杀[[唐太宗]]，败露后唐太宗封忠于唐朝的东突厥贵族[[阿史那思摩]]为“乙彌泥孰俟利苾可汗”统治东突厥，居于漠南作为唐和薛延陀之间的缓冲区。结社率被杀，贺逻鹘被流放到岭南。<ref>{{harvnb|段连勤|2006|p=438-439}}</ref><ref>{{harvnb|柏楊|1988（46）|p=11784–11785}}</ref>
+
+薛延陀与新恢复的东突厥进行多次战争，以防止唐朝的抗衡。为了避免薛延陀打败东突厥，唐将[[李世𪟝]]在641年战胜薛延陀。但是644年，趁唐太宗征讨[[高句丽]]的机会，薛延陀部队发起新一轮攻势，击败东突厥，迫使阿史那思摩逃回[[中原]]。随后，高句丽寻求薛延陀的援助，但夷男希望避免与唐朝直接战斗。
+
+==唐灭薛延陀之战==
+
+{{see also|唐灭薛延陀之战}}
+
+645年，夷男死后，其子[[多弥可汗]]拔灼开始和唐军作战。646年，[[李道宗]]率军击溃拔灼后，薛延陀的附庸[[回纥]]反叛，将他杀死。拔灼的堂兄伊特勿失可汗咄摩支向唐军投降，薛延陀灭亡。<ref>柏楊，《中國人史綱》，第二卷，512頁</ref>[[唐太宗]]於薛延陀故地設六府七州，隶属于[[燕然都护府]]，分别是：
+
+六府：
+* [[瀚海]]府，金微府，燕然府，丘陵府，龜林府，[[盧山]]府
+
+七州：
+* [[西皋蘭州]]（不是安置铁勒浑氏部的[[皋蘭州]]），高闕州，雞鹿州，雞田州，榆溪州，蹛林州，竇顏州
+
+一部分薛延陀餘部歸附[[後突厥]]，據稱遷往新疆的殘部成為沙陀部和部分欽察人的族源。
+
+“薛”（即sir）部后来称作「[Al]tï Sir」（六薛部），是[[后突厥]][[毗伽可汗]]的臣民。<ref>[https://bitig.kz/?lang=e&mod=1&tid=1&oid=16&m=1 Bilge Khagan inscription] {{Wayback|url=https://bitig.kz/?lang=e&mod=1&tid=1&oid=16&m=1 |date=20220204163547 }}, line 1 at [https://bitig.kz/?lang=e Türik Bitig] {{Wayback|url=https://bitig.kz/?lang=e |date=20210429101915 }}</ref><ref>Ergin, Muharrem (1980). ''Orhun Abideleri'' (Turkish). İstanbul: Boğaziçi Yayınları. pp. 33, 52</ref>Klyashtorny曾提出薛部是[[钦察]]的前身，這種觀點存在很大爭議。<ref>Klyashtorny, Sergey (2005). "The Polovcian Problems (II): Qipčaqs, Comans, and Polovcians". ''Acta Orientalia Academiae Scientiarum Hungaricae''. 58 (3). p. 243 of 243–248</ref>
+
+薛延陀同后世[[沙陀]]的关系也存在争议。沙陀首领[[李克用]]墓志称，沙陀的祖先是“益度、薛延陀國君、無敵將軍”。而一些中国史家认为，沙陀来自[[铁勒]]首领「拔也」（Bayar）<ref>[[薛居正]] 《[[旧五代史]]·卷[[:s:旧五代史/卷25|25]]》</ref>或「拔也古」（Bayïrku）<ref name="未命名_2-20251117140439">[[欧阳修]] 《[[新五代史]]·卷[[:s:新五代史/卷4|4]]》</ref>，另一說是[[西突厥]]的[[处月部]]。<ref name="未命名_2-20251117140439"/><ref>{{cite journal|first= Christopher P.|last= Atwood|title= The Notion of Tribe in Medieval China: Ouyang Xiu and the Shatup Dynastic Myth|journal= Miscellanea Asiatica|year= 2010|issue= 16|url= https://repository.upenn.edu/ealc/16/|pages= 600–604|access-date= 2024-01-19|archive-date= 2023-05-26|archive-url= https://web.archive.org/web/20230526211417/https://repository.upenn.edu/ealc/16/|dead-url= no}}</ref><ref>{{cite journal|last= Barenghi|first= Maddalena|title= Representations of Descent: Origin and Migration Stories of the Ninth- and Tenth-century Turkic Shatuo|journal= Asia Major|year= 2019|series= 3d|volume= 32|issue= 1|pages= 62–63|url= https://www2.ihp.sinica.edu.tw/file/3650HVkUhqL.pdf|access-date= 2024-01-19|archive-date= 2022-02-14|archive-url= https://web.archive.org/web/20220214000102/http://www2.ihp.sinica.edu.tw/file/3650HVkUhqL.pdf|dead-url= no}}</ref>
+
+{{蒙古历史}}
+
+==可汗列表==
+*也咥可汗[[乙失缽]]（?–628?）
+*[[真珠可汗]]夷男（628–645）
+*[[多弥可汗]]拔灼（645–646）
+*[[咄摩支]]（646）
+
+=== 后突厥治下 ===
+* Küli Čur, Ïšbara Bilge Küli Čur（?–c. 723）<ref>Ercilasun, (1985), p. 59</ref><ref>Hatice Şirin, (2016), ''Bombogor Inscription: Tombstone of a Turkic Qunčuy ("Princess")'', p. 6</ref>
+
+==薛延陀君主世系图==
+<center>
+{{chart/start}}
+{{Tree chart| Qb | | Ys | | | ||Qb='''易勿真莫贺可汗'''[[契苾哥楞]]<br>?'''605-约612'''-?|Ys='''也咥小可汗'''[[乙失钵]]<br>?'''605-约612'''-?}}
+{{Tree chart| | | | | |)|-|-|-|.|}}
+{{Tree chart| | | | | Mo | | Sb ||Mo=□|Sb=[[沙钵罗泥敦策斤]]}}
+{{Tree chart| |,|-|-|-|+|-|-|-|.|}}
+{{Tree chart| Mo | | Yn | | Tt |Mo=□|Yn='''真珠毗伽可汗'''[[夷男]]<br>?'''628-645'''|Tt=[[统特勒]]}}
+{{Tree chart| |!| | | |)|-|-|-|v|-|-|-|.|}}
+{{Tree chart| Cm | | Tl | | Bz | | Jl|Cm='''伊特勿失可汗'''[[咄摩支]]<br>?-'''646'''-?|Tl=突利失可汗[[曳莽]]|Bz='''颉利俱利薛沙多弥可汗'''[[多弥可汗|肆叶护拔灼]]<br>?-'''645-646'''|Jl=[[颉利苾]]}}
+{{chart/end}}
+</center>
+
+== 汗的姓氏 ==
+薛延陀汗的姓不详。台灣現代中國史學家[[柏杨]]在《[[柏楊版資治通鑑|資治通鑑白话本]]》中将其姓氏称为“乙失”，但没有注明出处。<ref>{{harvnb|柏楊|1988（45）|p=11633}} 称真珠可汗为“乙失乙男”。</ref>而《[[通典]]》所载的薛延陀汗之姓为“壹利吐”，《[[册府元龟]]》记作“一利咄”，《[[新唐书]]》记作“壹利咥”。[[李克用]]墓志也将薛延陀祖先的名字记作“益度”。
+
+据岑仲勉的說法，上述名字都是「elteris」的变体。<ref>{{harvnb|段连勤|2006|p=371-372}}</ref>段连勤断言，“乙失钵”之名也可互读为“也咥”。<ref>{{harvnb|段连勤|1988|p=22}}</ref>《[[资治通鉴]]》原文提到叫做“咄摩”的薛延陀将领，可能是[[伊特勿失可汗]]，是[[薛姓]]<ref>见《资治通鉴·[[:s:資治通鑑/卷204|卷204]]》。</ref>，而《[[唐会要]]》指出伊特勿失可汗死于唐太宗时，因此这不是同一人。<ref name=THY96>[http://ef.cdpa.nsysu.edu.tw/ccw/02/t10.htm ''Tang Huiyao'', vol. 96] {{webarchive |url=https://web.archive.org/web/20071011093545/http://ef.cdpa.nsysu.edu.tw/ccw/02/t10.htm |date=2007-10-11}}</ref>
+
+===薛延陀後人的姓===
+薛延陀被唐朝所灭后，部落离散，除被後突厥统治外，迁入中原的薛延陀後人取以下姓氏（其中一些是其氏族名的音译）：
+*[[李姓|李]]
+*[[刘姓|刘]]
+*[[偰姓|偰]]
+*[[薛姓|薛]]
+*[[张姓|张]]
+
+==另见==
+*[[薛姓]]
+*[[色楞格河]]
+*[[后唐]]
+
+== 参考文献 ==
+=== 注释 ===
+{{Reflist|20em}}
+
+=== 引用 ===
+{{refbegin}}
+*《[[新唐书]]》卷[[:s:新唐书/卷217|217]]
+*《[[资治通鉴]]》卷[[:s:資治通鑑/卷192|192]]、[[:s:資治通鑑/卷193|193]]、[[:s:資治通鑑/卷194|194]]、[[:s:資治通鑑/卷195|195]]、[[:s:資治通鑑/卷196|196]]、[[:s:資治通鑑/卷197|197]]、[[:s:資治通鑑/卷198|198]]、[[:s:資治通鑑/卷199|199]]
+*{{Cite book|last=馬長壽|title=《突厥人和突厥汗國》|publisher=廣西師範大學出版社|year=2006|isbn=9787563359950|url=|ref=harv}}
+*{{Cite book|last=柏楊|title=《白话版资治通鉴》（第45卷）|publisher=台北：遠流出版公司|year=1988（45）|isbn=957-32-0868-7|url=|ref=harv}}
+*{{Cite book|last=柏楊|title=《白话版资治通鉴》（第46卷）|publisher=台北：遠流出版公司|year=1988（46）|isbn=9789573208709|url=|ref=harv}}
+*{{Cite book|last=段连勤|title=《隋唐时期的薛延陀》|publisher=西安：三秦出版社|year=1988|isbn=7-80546-024-8|url=|ref=harv}}
+*{{Cite book|last=段连勤|title=《丁零、高车与铁勒》|publisher=广西师范大学出版社|year=2006|isbn=9787563363391|url=|ref=harv}}
+*{{citation|last=Zuev|first=Yu.A.|title=Xueyantuo Khaganate and Kimeks. ([A Contribution] to Turkic ethnogeography of Central Asia in the middle of 7th century)|year=1999|publisher=Oriental Studies Institute|location=Almaty|year=2004|volume=No 1 pp 11–21, No 2 pp 3–26|language=ru|ref=harv}}
+*{{citation|last=Zuev|first=Yu.A.|title= ''Horse Tamgas from Vassal Princedoms'' (Translation of Chinese composition "Tanghuyao" of 8-10th centuries)|year=1999|publisher=Kazakh SSR Academy of Sciences|location=Alma-Ata|year=1960|language=ru|ref=harv}}
+{{refend}}
+
+{{突厥语族群}}
+
+[[category:薛延陀| ]]
+[[Category:中国古代民族]]
+[[Category:7世纪中国]]
+[[Category:俄罗斯古代民族]]
+[[Category:欧亚游牧民族]]
+[[Category:蒙古族历史]]
+[[Category:唐朝]]
+[[Category:中国古代民族与国家]]
+[[Category:古突厥部落]]
+[[category:鐵勒]]

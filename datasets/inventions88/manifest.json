@@ -1,0 +1,35 @@
+{
+  "dataset": "inventions88",
+  "title": "中国古代重要科技发明创造(88项)专题库",
+  "version": "2026-06-16",
+  "source_work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》",
+  "source_url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+  "records": 88,
+  "sections": {
+    "科学发现与创造": 30,
+    "技术发明": 45,
+    "工程成就": 13
+  },
+  "principle": "区分发明/首次记载/改进/推广/建成/成书节点；“不晚于/世纪/朝代/距今”保留原措辞并分类，不强行转确定年份",
+  "date_kinds": {
+    "century": 11,
+    "approx_bp": 8,
+    "no_later_than": 35,
+    "description": 8,
+    "period": 10,
+    "exact_year": 11,
+    "range": 5
+  },
+  "milestones": {
+    "成熟定型": 2,
+    "首次记载": 1,
+    "始建": 3,
+    "工程建成": 7,
+    "建成(贯通)": 1,
+    "建成": 3,
+    "科学发现": 28,
+    "发明": 43
+  },
+  "evidence": "exact_year(权威确认单年)→A；no_later_than/century/period/range→B；approx_bp→C",
+  "note": "成就类不预设正面评分；stats_eligible=False；与主库/成就库同名仅登记重叠，不合并。"
+}

@@ -1,0 +1,170 @@
+{{NoteTA
+|G1=PoliticiansUK
+| 1 = zh-hans:璞鼎查;zh-hk:砵甸乍;zh-tw:璞鼎查;
+| 2 = zh:鴨巴甸;zh-hans:阿伯丁;zh-hk:鴨巴甸;zh-tw:阿伯丁;
+}}
+{{Refimprove|time=2012-06-01T02:46:03+00:00 }}
+{{Infobox Treaty
+| name = 南京條約
+| long_name = 中英江寧條約<ref>{{cite book |url= https://www.npm.gov.tw/exh100/diplomatic/page_ch02.html#p01 |title= 中華民國外交史料特展_歷史之鑑 |publisher= [[國立故宮博物院]] |access-date= 2017-06-04 |archive-date= 2019-06-23 |archive-url= https://web.archive.org/web/20190623092452/https://www.npm.gov.tw/exh100/diplomatic/page_ch02.html#p01 |dead-url= no }}</ref>
+| image =The Signing of the Treaty of Nanking.jpg
+| image_width = 320px
+| caption = 双方於[[汗華囇號]]上簽署《南京条约》
+| type = 國際條約
+| date_drafted = 
+| date_signed = 1842年8月29日
+| location_signed = [[大清]][[江蘇省 (清朝)|江蘇省]][[江寧府]][[汗華囇號|汗華囇船]]上
+| date_sealed = 1842年8月29日
+| date_effective = 1843年6月26日
+| condition_effective = 經簽字國君主批准，並互換批准書
+| date_expiration = 
+| signatories = [[太子少保]] [[耆英]]、<br> [[乍浦]]副[[都統]] [[伊里布]]<hr />[[特命全权公使]][[砵甸乍|璞鼎查]][[少將]]
+| parties =  <!--{{QING}} 1842年未设国旗-->[[清朝|大清帝国]]<hr>{{flag|UKGBI|name=大不列颠及爱尔兰联合王国}}
+| depositor = {{ROC}}[[國立故宮博物院]]<hr>{{flagicon|UK}} [[英國國家檔案館]]
+| language = [[中文]]<hr>[[英文]]
+| wikisource = 南京條約
+}}
+《'''南京條約'''》（{{langx|en|Treaty of Nanking}}<ref>{{Cite |url= http://libdb1.npm.gov.tw/ttscgi/capimg2.exe?1:121345731:910000108001-0-0.pdf |title= 南京條約原件（英文與中文） |publisher= 中華民國外交部 |quote= 英文版記述在Nanking，中文版記述在江寧 |accessdate= 2019-05-27 |archive-date= 2014-05-14 |archive-url= https://web.archive.org/web/20140514235850/http://libdb1.npm.gov.tw/ttscgi/capimg2.exe |dead-url= yes }}</ref>），又称《'''江<abbr title="亦寫作其異體「甯」">寧</abbr>條約'''》或《'''万年和约'''》<ref>[[:s:虎門條約|虎門條約]]</ref>，是[[清朝]]首個因對[[歐美]]國家戰敗而簽訂的[[條約]]。條約原文並無正式名稱<ref name="ToN">{{Cite web|url=https://zh.m.wikisource.org/wiki/%E5%8D%97%E4%BA%AC%E6%A2%9D%E7%B4%84|title=大清國及大英帝國江寧府定條約|last=Pottinger|first=Henry|last2=Aisin Gioro|first2=Kiing|last3=Aisin Gioro|first3=Ilibu|date=1842-08-29|publisher=《海關中外條約》|publication-place=江寧府|language=zh|script-title=Treaty of Nanjing|type=條約|access-date=2025-06-07|archive-date=2025-06-12|archive-url=https://web.archive.org/web/20250612180935/https://zh.m.wikisource.org/wiki/%E5%8D%97%E4%BA%AC%E6%A2%9D%E7%B4%84|url-status=live}}</ref>，僅因於[[江宁府|江寧]]<ref name="ToN"/>（今[[南京]]）簽署而得名。
+
+[[道光]]二十二年（1842年），清朝在對[[大英帝国]]的[[第一次鸦片战争]]中战败；雙方代表在[[江寧府]][[静海寺]]（今[[南京市]][[鼓楼区 (南京市)|鼓楼区]]）谈判，并在泊于江寧府[[下关區|下關]]江面的英军旗舰[[汗華囇號]]上签署条约。此一條約的主要條款，包含清朝[[香港割讓|割讓香港岛]]予英國，並開放[[五口通商]]（[[广州市|廣州]]、[[福州市|福州]]、[[厦门市|廈門]]、[[宁波市|寧波]]和[[上海市|上海]]）。
+
+1943年，[[中華民國大陸時期|中華民國]][[国民政府]]分别与英國簽訂《[[中英平等新約|中英關於取消英國在華治外法權及其有關條約與換文]]》<ref>{{cite web
+|title = 中英關於取消英國在華治外法權及有關特權條約之換文
+|url = https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=Y0030029
+|access-date = 2020-07-05
+|archive-date = 2021-02-22
+|archive-url = https://web.archive.org/web/20210222083554/https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=Y0030029
+|dead-url = no
+}}</ref>、与美國簽訂《[[中美新約]]》，廢除一些[[不平等條約]]內容，例如[[領事裁判權]]。目前，《南京條約》原件之一由[[英國政府]]保存于[[英国国家档案馆]]；另一份正本由[[中華民國外交部]]保存於[[國立故宮博物院]]。<ref>[http://npmhost.npm.gov.tw/ttscgi/npmkm3/ttswebx?@0:0:1:npmcpkm@@0.36673534384874795 中華民國外交部保存之前清條約協定] {{Wayback|url=http://npmhost.npm.gov.tw/ttscgi/npmkm3/ttswebx?@0:0:1:npmcpkm@@0.36673534384874795 |date=20191029174141 }}. 中華民國外交部及國立故宮博物院</ref>
+
+==條約背景==
+
+{{main|第一次鴉片戰爭|穿鼻草約|广州和约}}
+[[File:Replica of Treaty of Nanking.jpg|thumb|《南京条约》复制品，[[香港历史博物馆]]藏]]
+[[File:HMS_Cornwallis_and_Squadron_in_Nanking.jpg|缩略图|270x270像素|於江寧府港口的汗華囇号]]
+1839年3月，清朝[[欽差大臣]][[林則徐]]奉旨至廣州嚴禁鴉片，與大英產生貿易、司法和外交衝突，使得英政府內閣在同年10月1日，決定派遣遠征軍至中国，英國政府任命懿律和義律為正副全權代表，以懿律為侵華英軍總司令。6月，英國艦船40多艘，士兵4,000多人陸續到達中國南海澳門附近海面，[[第一次鴉片戰爭]]正式開始。<ref name="簡明中國近代史">{{cite book|author=張海鵬 翟金懿|title=簡明中國近代史|date=2019|publisher=中華書局（香港）有限公司|location=香港|isbn=978-988-8573-68-4}}</ref>
+
+由於[[道光帝]]在剿、撫之間搖擺不定，而清軍與英軍交戰又屢次失利，在前線與英軍談判的[[琦善]]與[[奕山]]等先後私下與[[義律]]訂定《[[穿鼻草約]]》（1841年1月20日）與《[[廣州和約]]》（1841年5月27日）。當中《穿鼻草約》訂有割讓[[香港島]]、賠償洋銀600萬元、中英官員平等外交，以及重開廣州商務等條款，英軍因此早於1841年1月26日已登陸並佔領香港島。然而，中英兩國政府均不承認《穿鼻草約》有效，英國政府認為英軍在華取得利益太少<ref name="簡明中國近代史"/>，更於1841年4月30日決定召回義律，改派[[不列颠东印度公司|東印度公司]]陸軍少將[[璞鼎查]]為駐華全權代表。同年8月10日，璞鼎查赴華後下令繼續進攻中國，於10月[[第二次定海之战|佔據定海]]、[[镇海之战 (1841年)|鎮海]]和[[浙东之战|寧波]]，翌年6月[[吴淞战役|陷吳淞]]、[[宝山区 (上海市)|寶山]]，7月[[镇江之战 (1842年)|陷鎮江]]，至8月直逼[[江宁府]]。清廷遂派遣欽差大臣[[耆英]]、[[伊里布]]赴江寧，與英軍展開談判。
+
+==談判過程==
+英军1842年7月在镇江的军事行动，切断清朝经济命脉[[京杭大运河]]的[[漕运]]。16日，[[道光皇帝]]密谕耆英，只要英国息战退兵，便同意割让[[香港]]，并增开通商口岸。镇江失守后，道光帝决心专意“议抚”，并授权耆英、伊里布“便宜行事，务须妥速办理，不可稍涉游移”，并令奕经所率援军暂缓由浙赴苏，“以免该逆疑虑”<ref>{{cite book
+| title = 《筹办夷务始末》
+| volume = 四十七·卷之五十五
+| url = https://ctext.org/library.pl?if=gb&file=18496&page=1
+| chapter = 《諭軍機大臣等》
+| chapter-url = https://ctext.org/library.pl?if=gb&file=18496&page=66
+| page = 第33页
+| access-date = 2023-08-21
+| archive-date = 2023-08-21
+| archive-url = https://web.archive.org/web/20230821214613/https://ctext.org/library.pl?if=gb&file=18496&page=1
+| dead-url = no
+}}</ref>。然而，璞鼎查对清朝方面的“羁縻”毫不理睬，命令英军继续向[[江宁县|江宁]]推进<ref>{{Cite book|title=天朝的崩溃: 鸦片战争再硏究|url=https://archive.org/details/20190908_20190908_2038/【三联·哈佛燕京】第二辑.天朝的崩溃：鸦片战争再研究|author=茅海建|publisher=生活・讀書・新知三联书店|year=1995年|isbn=7108007576}}</ref>{{rp|455-456}}。
+
+1842年8月4日，大英军舰驶抵[[江寧府]][[下关区|下关]]江面，8月10日，英军開始準備進攻南京<ref name="港史之謎"/>。11日，英国陆军登陆，“于[[紫金山]]之上，安设大炮”<ref>《筹办夷务始末》卷58 道光朝</ref>{{Full}}，军舰摆开了攻城的架势，[[兩江總督]][[牛鑑]]乞和，璞鼎查答以倘欽差大臣[[耆英]]、[[伊里布|伊-{里}-布]]，如能所請，可不攻城<ref name=史綱/>{{rp|69}}。同日，耆英自无锡赶到江宁，在英国军队的炮口威慑下，开始与英方议和。<ref>{{cite web|title=中国第一个丧权辱国的条约——《南京条约》的签订|url=http://www.tqxz.com/lssj_readme.asp?id=177|publisher=中国历史专题网|accessdate=2008-08-31|archive-url=https://web.archive.org/web/20080424122428/http://www.tqxz.com/lssj_readme.asp?id=177|archive-date=2008-04-24|dead-url=no}}</ref>8月12日，[[璞鼎查]]提出：「讓地通商一端，大清必將香港地方讓與大英永遠據守。蓋大英之國體，既被大清之凌辱，理當讓地方以伏其罪，而補所傷之威儀也。」<ref name="港史之謎">{{cite book|author=爾東|editor=周海燕|title=《香港歷史之謎》|date=2007年4月|publisher=明報出版社有限公司|location=香港|isbn=978-962-973-634-7|pages=頁21}}</ref>又限耆英須於8月14日定議，否則開砲攻城<ref name="史綱">{{Cite book |title=《近代中國史綱》 |url=https://www.airitibooks.com/Detail/Detail?PublicationID=P20190920172 |author=[[郭廷以]] |location=香港 |publisher=[[香港中文大學出版社]] |year=1979 |isbn=9789629967130 |access-date=2023-08-07 |archive-date=2023-05-04 |archive-url=https://web.archive.org/web/20230504191733/https://www.airitibooks.com/Detail/Detail?PublicationID=P20190920172 |dead-url=no }}</ref>{{rp|69}}。14日，英军下令進攻南京，但是當天南京城垣上挂了白旗，英国代表搭乘[[皇后號木殼外輪炮艇|皇后號炮艇]]到[[静海寺]]，与清政府代表议约，双方在寺内共談判4次。17日，中方原则上接受英国所提的条件。<ref>{{Cite book|url=https://books.google.com/books?id=JU9xAAAAMAAJ&pg=PA297|title=''The International Relations of the Chinese Empire''|first=Hosea Ballou|last=Morse|author-link=馬士|date=1910年7月13日|publisher=Longmans, Green, and Company|page=第297頁|access-date=2023年7月13日|archive-date=2023年7月13日|archive-url=https://web.archive.org/web/20230713231451/https://books.google.com/books?id=JU9xAAAAMAAJ&pg=PA297|dead-url=no}}</ref><ref>{{Cite book|url=https://books.google.com/books?id=V28fAQAAMAAJ&q=%E7%99%BD%E6%97%97+%E5%8D%97%E4%BA%AC|author=馬士|author-link=馬士|title=中华帝国对外关系史|date=2006年7月13日|publisher=上海书店出版社|page=第326頁|access-date=2023年12月12日|archive-date=2023年11月26日|archive-url=https://web.archive.org/web/20231126124824/https://books.google.com/books?id=V28fAQAAMAAJ&q=%E7%99%BD%E6%97%97+%E5%8D%97%E4%BA%AC|dead-url=no}}</ref><ref>{{cite book | author = Granville G. Loch | author-link = :en:Granville Gower Loch | title = ''The Closing Events of the Campaign in China: The Operations in the Yang-tze-kiang and Treaty of Nanking'' | year = 1843年 | location = London | publisher = J. Murray | url = https://books.google.com/books?id=F_eyJPTERisC&pg=PA148 | page = 第148頁 | access-date = 2023-07-13 | archive-date = 2023-07-13 | archive-url = https://web.archive.org/web/20230713232659/https://books.google.com/books?id=F_eyJPTERisC&pg=PA148 | dead-url = no }}</ref>22日，道光皇帝全部允准英方要求<ref name=史綱/>{{rp|69}}。耆英、伊里布、牛鑑曾應璞鼎查之邀，登英國艦隻拜訪，璞鼎查亦上岸答拜<ref name=史綱/>{{rp|69}}。
+
+1842年8月29日（[[道光]]二十二年七月二十四日），清廷代表[[钦差大臣]][[耆英]]、[[伊里布|伊-{里}-布]]和大英代表砵甸乍在英军旗舰[[康沃利斯號|汗华丽号]]（康沃利斯號）上正式签订《南京条约》。<ref>中外旧约辞典 3页 ISBN 978-7-5436-0835-1</ref>其時[[輝格黨 (英國)|英國維新黨]]政府下台，新上任的[[保守黨 (英國)|保守黨]][[外交、聯邦及發展事務大臣|外交大臣]][[第四代阿伯丁伯爵乔治·汉密尔顿-戈登|阿伯丁伯爵]]於1841年給砵甸乍爵士發出新訓令，撤回割地要求；然而，璞鼎查於冬天停戰時返抵香港，對香港發展甚為滿意，在訂立《南京條約》時，違背英廷訓令，不僅訂立通商條約，還要求割讓香港<ref>{{cite book |url=http://www.yearbook.gov.hk/1997/cindex.htm |title=《香港——邁進新紀元（1997年年報）》 |location=香港 |publisher=[[政府新聞處]] |year=1998 |access-date=2006-12-16 |archive-date=2017-05-25 |archive-url=https://web.archive.org/web/20170525020024/http://www.yearbook.gov.hk/1997/cindex.htm |dead-url=no }}</ref>{{rp|320}}，並最終在條約中加入了相關條款<ref name="南約03">《南京条约》第三條中文原文：因大英商船远路涉洋，往往有损坏须修补者，自应给予沿海一处，以便修船及存守所用物料。今大皇帝准将香港一岛给予大英君主暨嗣后世袭主位者常远据守主掌，任便立法治理。</ref><ref>{{cite book |title=《香港問題讀本》 |authors=[[國務院港澳事務辦公室]]香港社會文化司編著 |publisher=[[中共中央黨校出版社]] |location=北京 |year=1997 }}</ref>{{rp|9-10}}。
+
+同年10月27日，道光皇帝批准條約；12月28日，[[維多利亞女皇]]批准條約。
+
+1843年4月5日，維多利亞女皇頒發《[[英皇制誥]]》。同年6月26日，耆英與[[砵甸乍]]在香港就《南京條約》換約，砵甸乍依據《英皇制誥》，成為[[香港總督|香港首任總督]]。同年12月2日，[[大英帝國]]授予砵甸乍騎士大十字勛章（[[巴斯勳章|GCB]]）表彰其功勞。
+
+== 條款 ==
+{{main|香港割讓|五口通商}}
+[[File:南京條約中英文原本 中文第一條 Treaty of Nanking CH Article 1.png|thumb|《南京條約》中文第一條]]
+[[File:Treaty of Nanking (part of).png|thumb|《南京條約》原文部份內容]]
+[[File:Articles_of_the_Treaty_of_Nanking.jpg|thumb|由[[汪精衛政權]][[中华民族反英美协会]]出版的《[[s:鸦片战争史画|鸦片战争史画]]》所列《南京条约》的主要条款內容。當中所列賠款計價單位誤作「兩」（應為「圓」或「銀圓」）；兵費賠款則誤作「二一〇〇萬兩」（應為「一二〇〇萬圓」）。]]
+* 第一條：大清及大英雙方君主及人民今後和平共處，兩國各自保護對方國民在本國境內的人身及財產安全。<ref>《南京条约》第一條中文原文：嗣後　大清大皇帝、　大英君主永存平和，所屬華、英人民彼此友睦，各住他國者必受該國保佑身家全安。</ref>
+* 第二條：清政府向英方开放[[五口通商]]，即沿海的[[广州]]、[[福州]]、[[厦门]]、[[宁波]]、[[上海]]五处港口，允許英方於該五處「城邑」派駐領事、管事等官式外交代表，並允許英商及其家眷居於上述口岸<ref>此處兩國文字版本因翻譯問題而內容有異，見本條目[[#中文版本誤譯|有關段落]]。</ref>。
+* 第三條：清政府将永久[[香港割讓|割讓香港岛]]予大英治理。<ref name="南約03"/>
+* 第四至七條：清政府向大英赔偿煙價六百萬圓（[[銀圓]]）、[[公行]]商欠三百萬圓，以及水陸軍費一千二百萬圓，共二千一百萬圓，並廢除須經公行進行貿易的制度。清政府即時付款六百萬圓，之後三年（1843-1845年）分別按每年六百萬圓、五百萬圓及四百萬圓賠清款項，每半年分期付款一次。<ref>根據《南京条约》第六條的中、英文內容，以每年西曆六月底及十二月底為每期付款期限。「倘有按期未能交足之数，則酌定每年每百圓加息五圓」。</ref>
+* 第八至九條：清政府釋放在中國被囚之英國人，同時赦免與英人有關之中國人，並釋放因為「英國事」而被捉拿監禁的中國人。<ref>《南京条约》第九條中文原文：凡係中國人，前在英人所據之邑居住者，與英人有來往者，或有跟隨及俟候英國官人者，均由大皇帝俯降御旨，謄錄天下，恩准免罪；凡係中國人，為英國事被拿監禁受難者，亦加恩釋放。</ref>
+* 第十條：兩國共同訂立進出口關稅；英商貨物在其中一處通商口岸按例納稅後，即可由中國商人遍運中國各地，不得加重稅。<ref>《南京条约》第八條原文：前第二條內言明開關俾英國商民居住通商之廣州等五處，應納進口、出口貨税、餉費，均宜秉公議定則例，由部頒發曉示，以便英商按例交納；今又議定，英國貨物自在某港按例納税後，即准由中國商人遍運天下，而路所經過税關不得加重税例，只可按估價則例若干，每兩加税不過分。</ref>
+* 第十一條：中英兩國文書平行，兩國官員用[[照會]]往來。
+* 第十二條：清政府付清首期六百萬圓賠款後，英军撤出[[江宁县|江寧]]、[[鎮江]]及[[鎮海區 (寧波市)|鎮海]]等处；待賠款全數付清及五口通商落實後，英軍亦撤出[[定海]][[舟山島]]及[[廈門]][[鼓浪嶼]]。
+* 第十三條：條約交由大清及大英兩國君主批准，並盡快換約。
+
+===中文版本誤譯===
+由於清政府缺乏通曉英語的外交官員，所以《南京条约》的中译工作均由英方人员担任，當中主要由大英的外交官[[马儒翰]]、傳教士[[郭士立]]和[[罗伯聃]]負責。然而當時的翻譯條件並不如現在的成熟，因此，清朝政府的版本和英国政府的版本在文意上出现差异<ref>{{cite book|author=季压西, 陈伟民|title=來華外國人與近代不平等條約|origyear=2007|publisher=学苑出版社|location=中國北京|language=zh-cn|isbn=9787507729177}}</ref>。
+
+條約第二條的英文版本为：
+{{quote|
+{{lang|en|His Majesty the Emperor of China agrees, that '''British Subjects, with their families and establishments''', shall be allowed to reside, for the purpose of carrying on their mercantile pursuits, without molestation of restraint at '''the cities and towns''' of Canton, Amoy, Foochow-Fu, Ning-po and Shanghai, and Her Majesty the Queen of Great Britain, &c., will appoint '''Superintendents, or Consular Officers''', to reside at each of '''the above-named Cities and Towns'''.}}
+}}
+
+中文版譯为：
+{{quote|
+自今以后，大皇帝恩准'''大英人民带同所属家眷'''寄居大清沿海之广州、福州、厦门、宁波、上海五处'''港口'''，贸易通商无碍。且大英君主派设'''领事、管事等官'''住该五处'''城邑'''，专理商贾事宜……
+}}
+
+英文版本規定英方委派的「總監或領事官員」，與從事商貿的「臣民連同其家眷及相關機構人員」均可於五個通商口岸的「城鎮」中居住；而中文譯本則僅允許英方「领事、管事等官」居住於「城邑」，其餘商貿人員及家眷一律只許居於「港口」。清方官員根據中文譯本與英方屢起爭執，令英人遲遲未能進入廣州城，成為了[[第二次鸦片战争]]的原因之一。
+
+條約第三條英文條款为：
+{{quote|
+{{lang|en|...the Island of Hongkong, to be possessed '''in perpetuity''' by Her Britannic Majesty, Her Heirs and Successors, and to be governed by such Laws and Regulations as Her Majesty the Queen of Great Britain, etc., shall see fit to direct.}}
+}}
+
+而中文版譯为：
+{{quote|
+……将香港一岛给予大英君主暨嗣后世袭主位者'''常远'''据守主掌，任便立法治理。
+}}
+
+英文版本中“in perpetuity”的中文正確翻譯為：「永遠」、「永久」；而中文譯本中的“常远”的解釋卻有空間討論。
+
+==影响==
+===割讓香港===
+
+{{main|香港割讓}}
+1842年至1898年，[[清朝]]先後割讓[[南頭古城|新安縣城]]城外50公里的[[香港島]]和[[九龍半島]]，以及租借[[新界]]予[[英國]]。香港島遠在南方邊陲，英國人曾埋怨它「荒蕪、不衛生、無價值」，<ref>{{cite book|last=Morris|first=Jan|date=1988 [2008]|publisher=Faber and Faber|title=Hong Kong:Epilogue to an Empire|quote={{le|Robert Montgomery Martin|Robert Montgomery Martin}}, an early [[香港特別行政區財政司司長#庫務司（1882－1937）|Colonial Treasurer]], arriving in 1844, dismissed it almost at once as small, barren, unhealthy and valueless|page=70|}}</ref>後來才發覺到它是優良港口。[[英屬香港]]的法律不受清廷規管，由此成為[[興中會]]的革命基地，對[[辛亥革命]]推翻清朝助力甚大，[[孫中山]]的革命思想亦萌芽於英屬香港<ref name="1923 Sun">{{cite news|title=Dr. Sun Yat Sen's Address: A Neat Compliment to Hong Kong - Why He Became a Revolutionist. To Establish A Hong Kong type of Government in China|newspaper=''Hong Kong Daily Press''|date=1923-02-21|last=|first=|url=|archiveurl=|archivedate=}} 全文轉載於：{{cite news|title=Sun Yat-sen's Address at The University of Hong Kong: "Why I Became a Revolutionist?"|newspaper=''The Man, the University, the History - Sun Yat-sen''|date=|last=|first=|url=https://100.hku.hk/sunyatsen/address_ENG.html|archiveurl=https://web.archive.org/web/20201119233126/https://100.hku.hk/sunyatsen/address_ENG.html|archivedate=2020-11-19|accessdate=2021-01-29|dead-url=no}} 英語演說的通行中譯本出自1923年2月21日《[[香港華字日報]]》，以[[文言文]]行文，多處修改[[孫中山]]的措辭，該譯本收錄於[[羅香林]]，《國父在香港之歷史遺跡》，香港：香港大學出版社，1971年初版。</ref>。香港岛連同[[九龍]]和[[新界]]於1997年[[香港回歸|主權移交]]至[[中华人民共和国]]。
+
+===近代史第一次割地===
+[[香港割讓]]通常被表述為[[中國近代史]]上第一次割地。（南京條約簽訂的1842年，[[澳門]]尚未被割讓，只是自明代特許[[葡萄牙帝國]]商人的居住點）。<ref name="1841 Letter to Captain Charles Elliot">{{cite book|url=https://archive.org/stream/internationalrel00mors/internationalrel00mors_djvu.txt|title=Letter to Captain Charles Elliot, RN|date=21 April 1841|quote=You have obtained the Cession of Hong Kong, a barren island with hardly a house upon it; and even this Cession as it is called, seems to me, from the conditions with which it is clogged, not to be a cession of the Sovereignty of the Island, which could only be made by the signature of the Emperor, but to be a permission to us to make a Settlement there, upon the same footing on which the Portuguese have an establishment at Macao.Now it seems obvious that Hong Kong will not be the Mart of Trade,any more than Macao is so; that the Trade will still continue at Canton ;and unless you shall have obtained in your further Negotiations, all the securities which we demanded for our Residents in China, matters will remain practically just as they have been.}}</ref>而在1840年以前，割地的例子在史籍記載不少，有[[前燕]]割[[虎牢關]]以西予[[前秦]]，<ref>{{cite journal|title=永嘉之亂後的洛陽及其鎮戍化|journal=《中國史學》|date=2010|volume=20卷|last=蔡宗憲|first=|location=京都|publisher=[[朋友書店]]|page=72頁|quote=[[桓溫北伐]]時，[[前燕]]允諾割[[虎牢]]以西之地向[[前秦]]求援，[[桓溫]]敗退後，前秦即依約求取割地，至乃[[前秦滅前燕之戰|攻陷鄴城，消滅前燕]]|url=https://d1wqtxts1xzle7.cloudfront.net/7295912/永嘉之亂後的洛陽及其鎮戍化%28中國.pdf?1324921317=&response-content-disposition=inline%3B+filename%3D7295912.pdf&Expires=1611582023&Signature=BdifCdN6Dw4f370vuycUasGUqphedYT8BdhDczbgl3apQubL9K0xL2nCfvY5e6DoVwipQPX6utsoqjQOV9shDpR4GiHR1bAi9vo9jH499N-w-2cjDgSeBMN~SMN4WKPjG8M6cXfCR5cR5CPsvMOHsUljwdBO4BlrsxMSjBFnUCRl7vG86SamcNOtu9~IcppkXcyegObSckc5CFH8H-YekKlv7PJ3hSWT72XNE7O4zUiH-YX5yE94IrfbJcwKMqmoeX5Je5RPVK~lWw3LfbqL0i3q4bf61628SbfI1AMfpvVq2GZ09VVbaUMX~TMkYvGnt61AonwMql05qCQNwPZLig__&Key-Pair-Id=APKAJLOHF5GGSLRBV4ZA|archiveurl=https://web.archive.org/web/20210125124431/https://d1wqtxts1xzle7.cloudfront.net/7295912/%E6%B0%B8%E5%98%89%E4%B9%8B%E4%BA%82%E5%BE%8C%E7%9A%84%E6%B4%9B%E9%99%BD%E5%8F%8A%E5%85%B6%E9%8E%AE%E6%88%8D%E5%8C%96%28%E4%B8%AD%E5%9C%8B.pdf?1324921317=&response-content-disposition=inline%3B+filename%3D7295912.pdf&Expires=1611582023&Signature=BdifCdN6Dw4f370vuycUasGUqphedYT8BdhDczbgl3apQubL9K0xL2nCfvY5e6DoVwipQPX6utsoqjQOV9shDpR4GiHR1bAi9vo9jH499N-w-2cjDgSeBMN~SMN4WKPjG8M6cXfCR5cR5CPsvMOHsUljwdBO4BlrsxMSjBFnUCRl7vG86SamcNOtu9~IcppkXcyegObSckc5CFH8H-YekKlv7PJ3hSWT72XNE7O4zUiH-YX5yE94IrfbJcwKMqmoeX5Je5RPVK~lWw3LfbqL0i3q4bf61628SbfI1AMfpvVq2GZ09VVbaUMX~TMkYvGnt61AonwMql05qCQNwPZLig__&Key-Pair-Id=APKAJLOHF5GGSLRBV4ZA|archivedate=2021-01-25|access-date=2021-08-15|dead-url=no}}</ref><!--[[唐朝]]向[[西突厥]][[中国古代和亲制度|和親]]時割[[龜茲]]、[[于闐]]、[[疏勒]]、[[朱俱波]]、[[葱嶺]]，<ref>{{cite journal|title=從唐蕃會盟碑探討漢藏民族的歷史記憶|journal=蒙藏季刊|date=2014|volume=23|issue=4|last=耿振華|first=|url=https://themefile.culture.tw/file/2019-04-19/c759799e-915c-4a03-bc63-4b1babc1d68c/06%20從唐蕃會盟碑探討漢藏民族的歷史記憶﹍﹍耿振華.pdf|archiveurl=https://web.archive.org/web/20210125135358/https://themefile.culture.tw/file/2019-04-19/c759799e-915c-4a03-bc63-4b1babc1d68c/06%20%E5%BE%9E%E5%94%90%E8%95%83%E6%9C%83%E7%9B%9F%E7%A2%91%E6%8E%A2%E8%A8%8E%E6%BC%A2%E8%97%8F%E6%B0%91%E6%97%8F%E7%9A%84%E6%AD%B7%E5%8F%B2%E8%A8%98%E6%86%B6%EF%B9%8D%EF%B9%8D%E8%80%BF%E6%8C%AF%E8%8F%AF.pdf|archivedate=2021-01-25|quote=而唐朝不僅對[[吐蕃]]，[[中国古代和亲制度|對其他少數民族和親]]時一樣會有大量的花費及割地的情況。（略）即使是英明的[[唐太宗]]，也曾割屬地做為[[西突厥]]可汗的[[聘禮]]，《[[資治通鑑]]》記載：「（唐太宗貞觀二十年，即634年）六月丁卯（初七），西突厥[[乙毗射匱可汗]]遣使入貢，且請婚；上許之，且使割[[龜茲]]、[[于闐]]、[[疏勒]]、[[朱俱波]]、[[葱嶺]]五國以為[[聘禮]]。」|access-date=2021-08-15|dead-url=no}}</ref>-->[[後晉]]割[[燕雲十六州]]予[[遼國]]，<ref>{{cite journal|title=燕云十六州入辽后的社会发展——兼谈燕云的得失对辽宋的影响|journal=[[內蒙古大學]]碩士論文|date=2010|issue=|last=胡辉芳|first=|url=|quote=約定事成之後，割讓[[盧龍]]一道及[[雁門關]]以北諸地方作為報酬，送予[[遼朝]]。}}</ref><ref>《[[契丹國志]]》卷22，「[[遼南京|南京]]本[[幽州]]地，自[[後晉|晋]]割弃，建为南京，又为燕京[[析津府]]」。</ref>南宋在[[紹興和議]]割[[鄧州]]和[[唐州 (唐朝)|唐州]]予[[金朝|金國]]<ref>{{cite journal|title=宋朝外交运作研究|journal=[[河北大学]]博士论文|date=2013|issue=|last=周立志|first=|url=https://wap.cnki.net/touch/web/Dissertation/Article/-1013032482.html|archiveurl=https://web.archive.org/web/20210125130443/https://wap.cnki.net/touch/web/Dissertation/Article/-1013032482.html|archivedate=2021-01-25|quote=[[南宋]]割出[[唐州 (唐朝)|唐]]、[[邓州|邓]]二州，以邓州西南、南四十里为界。但两国实际边界并非完全是和议规定的边界，具体执行边界交割时|access-date=2021-01-29|dead-url=no}}</ref><ref>[[岳飛]]，《金佗稡编》卷十五《[[:s:金佗稡編 (四庫全書本)/卷15#乞解軍務劄子|乞解军务札子]]》。轉引自：{{cite journal|title=岳飞故事：史实的拘泥与民间性的失度|journal=《明清小说研究》|date=2005|issue=4|last=朱恒夫|first=|url=https://core.ac.uk/download/pdf/41375711.pdf|archiveurl=https://web.archive.org/web/20210211000047/https://core.ac.uk/download/pdf/41375711.pdf|archivedate=2021-02-11|quote=[[岳飞]]确实因与高宗赵构意见不合而多次上书请求辞去兵柄，如在绍兴九年的二、三月间，他在反对和议无效之后，曾愤然上书请求解除军职，奏书云：‘比者修盟漠北，割地河南，既不复于用兵，且无嫌于避事。伏望陛下俯照诚悃，曲赐矜从，令臣解罢兵务，退处林泉，以歌咏陛下圣德，为太平之散民，臣不胜幸甚。’|access-date=2021-01-29|dead-url=no}}</ref><ref>{{cite news|title=講座摘要：宋代外交的特色|newspaper=[[香港中文大學]]講座|date=2011|last=[[陶晉生]]|first=|url=http://www.cuhk.edu.hk/cpr/as_2011/syn.htm|archiveurl=https://web.archive.org/web/20190320024826/https://core.ac.uk/download/pdf/41375711.pdf|archivedate=2019-03-20|quote=北宋的外交以維持皇帝地位及疆土完整為主要目的，不惜用歲幣來代替割地。南宋因對金的實力不夠，甚至皇帝的地位岌岌可危，所以如不能維持土地，就割地和贈送歲幣，而盡力維持皇帝的名分。|accessdate=2021-01-29|dead-url=no}}</ref>，等等。
+
+===關稅===
+作為南京條約的後續，《[[中英五口通商章程]]》（1843年7月22日）和《[[五口通商附粘善后条款]]》（虎门条约，1843年10月8日）。英国相继取得了[[协定关税]]、[[治外法权]]（仿照《[[中美望厦条约]]》索取了[[领事裁判权]]，中外人民诉讼各按本国法律管理）、划定[[租界]]、片面最惠国待遇、军舰停泊口岸等外交權利，在與大清帝國貿易時享有更多利益，清朝亦因英国的壓力而開放國門，加速現代化，亦間接為往後清朝覆亡、[[中華民國大陸時期|中華民國]]成立埋下伏筆。
+
+===上海崛起===
+1843年至1844年，基於條約厦门、上海、宁波、福州、廣州相继开埠。厦门、福州、宁波因地理限制，商务并不繁盛。而位於长江口的上海因最接近主要出口物资——丝绸和茶叶的产地，又位于江、浙富庶之区，同时是當時清朝政府南北海运的中间站，原在广州的英美商人及其雇佣的[[买办]]蜂拥而至，开设[[洋行]]。1853年起，上海开始取代广州，成为全中国最大贸易港口。英、美、法三国相继沿[[黄浦江]]设立租界，并不断扩展，形成[[上海公共租界]]和[[上海法租界]]。
+
+===傳教===
+
+{{main|傳教士}}
+鸦片战争时，在清朝约有30万的地下[[天主教]]徒。[[基督教]][[新教]]没有公开传教，只有20名英美传教士在[[澳门]]进行一些准备工作，例如翻译圣经以及编写字典。1846年，道光皇帝明诏弛禁天主教，归还原有教堂，天主教于是转而公开活动。[[耶稣会]]负责江苏、安徽和直隶东南部的传教工作，[[遣使会]]负责直隶的大部分和浙江、江西，[[多明我会]]则专门负责福建。来自英、美、德三国十余个新教差会也纷纷在五口设立教堂、学校、医院。其中美国[[归正会]]在厦门兴建了基督教在近代中国的第一所教堂——[[新街堂]]，[[美北长老会]]的[[嘉约翰]]在广州創办了清朝第一所西医院[[博济医院]]。
+
+===第二次鴉片戰爭===
+
+{{main|第二次鴉片戰爭}}
+《南京条约》規定英国官員可定居於五個通商口岸的城邑中，商民居住地則因翻譯問題引起爭議（見本條目[[#中文版本誤譯|有關段落]]）。由於第一次鸦片战争后，广东民间反抗活动时有发生，当时主政广东的歷任督撫大員均不欲遵守条约，令英国人一直无法進入广州城。清政府君臣及民眾的拒外情緒，以及與英法等國的爭執引發連串衝突，最終導致第二次鴉片戰爭爆發。
+
+==参见==
+*《[[虎門條約]]》及其附件《[[中英五口通商章程]]》
+*[[亞洲殖民]]
+*[[香港歷史]]
+*[[中英关系|中英關係]]
+*{{link-en|亨利·柯琳|Henry Collen}}
+*[[大卫·沙逊|大衛·沙遜]]
+*{{link-en|《楚舒勒條約》|Treaty of Chushul}}
+
+== 参考文献 ==
+{{Reflist}}
+
+==延伸閱讀==
+* {{Cite book | author = 張喜 | title = 《撫夷日記》 | year = 1936}}
+
+==外部链接==
+* {{cite web|url=http://libdb1.npm.gov.tw/ttscgi/capimg2.exe?1%3A121345731%3A910000108001-0-0.pdf|format=PDF|archiveurl=https://web.archive.org/web/20140514235850/http://libdb1.npm.gov.tw/ttscgi/capimg2.exe?1%3A121345731%3A910000108001-0-0.pdf|archivedate=2014-05-14|deadurl=no|title=南京條約中英原文影印|website=[[国立故宫博物院]]|accessdate=2017-08-08}}
+* [https://web.archive.org/web/20140811081943/http://marketing.mingpao.com/foreign_affairs/content.cfm?Path=p6_26.htm 第七屆香港杯外交知識競賽 - 中英南京條約]
+
+{{清朝歷史事件}}
+
+[[Category:第一次鴉片戰爭]]
+[[Category:香港殖民地史]]
+[[Category:清朝—英国条约]]
+[[Category:不平等条约]]
+[[Category:領土變更相關條約]]
+[[Category:國立故宮博物院圖書文獻|條]]
+[[Category:19世纪南京]]
+[[Category:1842年條約]]
+[[Category:1840年代中国政治]]
+[[Category:1842年中國]]
+[[Category:1842年英國]]
+[[Category:1842年8月]]

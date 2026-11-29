@@ -1,0 +1,536 @@
+{
+ "meta": {
+  "version": "2026-06-16",
+  "principle": "指针式关联，不改各库原始资料；主库 A 级已核验日期经 reuse_date_evidence 供专题库复用"
+ },
+ "summary": {
+  "earthquake": 3,
+  "war": 23
+ },
+ "links": [
+  {
+   "main_id": "EVT-0197",
+   "library": "earthquake",
+   "library_id": "QUAKE-0063",
+   "relation": "same_event",
+   "method": "year+province",
+   "confidence": "high",
+   "main_date": {
+    "year": 1556,
+    "month": 2,
+    "day": 2
+   },
+   "library_date": {
+    "year": 1556,
+    "month": 1,
+    "day": 23
+   },
+   "library_source_calendar": "unconfirmed",
+   "reuse_date_evidence": {
+    "from_main": "EVT-0197",
+    "gregorian": {
+     "year": 1556,
+     "month": 2,
+     "day": 2
+    },
+    "ganzhi_day": "壬寅",
+    "note": "专题库可复用主库 A 级已核验日期，避免重复考据；不覆盖专题库原始记录"
+   }
+  },
+  {
+   "main_id": "EVT-0240",
+   "library": "earthquake",
+   "library_id": "QUAKE-0019",
+   "relation": "same_event",
+   "method": "year+province",
+   "confidence": "high",
+   "main_date": {
+    "year": 1303,
+    "month": 9,
+    "day": 25
+   },
+   "library_date": {
+    "year": 1303,
+    "month": 9,
+    "day": 17
+   },
+   "library_source_calendar": "unconfirmed",
+   "reuse_date_evidence": {
+    "from_main": "EVT-0240",
+    "gregorian": {
+     "year": 1303,
+     "month": 9,
+     "day": 25
+    },
+    "ganzhi_day": "辛卯",
+    "note": "专题库可复用主库 A 级已核验日期，避免重复考据；不覆盖专题库原始记录"
+   }
+  },
+  {
+   "main_id": "EVT-0242",
+   "library": "earthquake",
+   "library_id": "QUAKE-0105",
+   "relation": "same_event",
+   "method": "year+province",
+   "confidence": "high",
+   "main_date": {
+    "year": 1668,
+    "month": 7,
+    "day": 25
+   },
+   "library_date": {
+    "year": 1668,
+    "month": 7,
+    "day": 25
+   },
+   "library_source_calendar": "gregorian",
+   "reuse_date_evidence": {
+    "from_main": "EVT-0242",
+    "gregorian": {
+     "year": 1668,
+     "month": 7,
+     "day": 25
+    },
+    "ganzhi_day": "甲申",
+    "note": "专题库可复用主库 A 级已核验日期，避免重复考据；不覆盖专题库原始记录"
+   }
+  },
+  {
+   "main_id": "EVT-0007",
+   "library": "war",
+   "library_id": "WAR-00640",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 4,
+   "main_date": {
+    "year": -208,
+    "month": null,
+    "day": null
+   },
+   "library_date": {
+    "year": -208,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0012",
+   "library": "war",
+   "library_id": "WAR-01091",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 3,
+   "main_date": {
+    "year": 280,
+    "month": 5,
+    "day": 1
+   },
+   "library_date": {
+    "year": 280,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0037",
+   "library": "war",
+   "library_id": "WAR-02690",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 3,
+   "main_date": {
+    "year": 1449,
+    "month": 9,
+    "day": 10
+   },
+   "library_date": {
+    "year": 1449,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0042",
+   "library": "war",
+   "library_id": "WAR-03221",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 4,
+   "main_date": {
+    "year": 1851,
+    "month": 1,
+    "day": 11
+   },
+   "library_date": {
+    "year": 1851,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0043",
+   "library": "war",
+   "library_id": "WAR-03295",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 4,
+   "main_date": {
+    "year": 1864,
+    "month": 7,
+    "day": 19
+   },
+   "library_date": {
+    "year": 1864,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0059",
+   "library": "war",
+   "library_id": "WAR-00736",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 4,
+   "main_date": {
+    "year": 17,
+    "month": null,
+    "day": null
+   },
+   "library_date": {
+    "year": 17,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0066",
+   "library": "war",
+   "library_id": "WAR-01015",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 5,
+   "main_date": {
+    "year": 228,
+    "month": null,
+    "day": null
+   },
+   "library_date": {
+    "year": 228,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0076",
+   "library": "war",
+   "library_id": "WAR-01839",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 4,
+   "main_date": {
+    "year": 875,
+    "month": null,
+    "day": null
+   },
+   "library_date": {
+    "year": 875,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0093",
+   "library": "war",
+   "library_id": "WAR-03180",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 5,
+   "main_date": {
+    "year": 1755,
+    "month": null,
+    "day": null
+   },
+   "library_date": {
+    "year": 1755,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0095",
+   "library": "war",
+   "library_id": "WAR-03681",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 5,
+   "main_date": {
+    "year": 1796,
+    "month": null,
+    "day": null
+   },
+   "library_date": {
+    "year": 1796,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0098",
+   "library": "war",
+   "library_id": "WAR-03236",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 4,
+   "main_date": {
+    "year": 1853,
+    "month": 3,
+    "day": 19
+   },
+   "library_date": {
+    "year": 1853,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0108",
+   "library": "war",
+   "library_id": "WAR-03324",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 4,
+   "main_date": {
+    "year": 1900,
+    "month": 8,
+    "day": 14
+   },
+   "library_date": {
+    "year": 1900,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0160",
+   "library": "war",
+   "library_id": "WAR-01668",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 3,
+   "main_date": {
+    "year": 621,
+    "month": null,
+    "day": null
+   },
+   "library_date": {
+    "year": 621,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0162",
+   "library": "war",
+   "library_id": "WAR-01699",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 4,
+   "main_date": {
+    "year": 646,
+    "month": null,
+    "day": null
+   },
+   "library_date": {
+    "year": 646,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0164",
+   "library": "war",
+   "library_id": "WAR-01718",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 3,
+   "main_date": {
+    "year": 663,
+    "month": null,
+    "day": null
+   },
+   "library_date": {
+    "year": 663,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0165",
+   "library": "war",
+   "library_id": "WAR-01719",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 3,
+   "main_date": {
+    "year": 668,
+    "month": null,
+    "day": null
+   },
+   "library_date": {
+    "year": 668,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0173",
+   "library": "war",
+   "library_id": "WAR-01885",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 5,
+   "main_date": {
+    "year": 923,
+    "month": 11,
+    "day": 16
+   },
+   "library_date": {
+    "year": 923,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0177",
+   "library": "war",
+   "library_id": "WAR-03473",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 4,
+   "main_date": {
+    "year": 979,
+    "month": null,
+    "day": null
+   },
+   "library_date": {
+    "year": 979,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0191",
+   "library": "war",
+   "library_id": "WAR-02532",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 3,
+   "main_date": {
+    "year": 1363,
+    "month": null,
+    "day": null
+   },
+   "library_date": {
+    "year": 1363,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0192",
+   "library": "war",
+   "library_id": "WAR-03595",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 3,
+   "main_date": {
+    "year": 1367,
+    "month": 10,
+    "day": 2
+   },
+   "library_date": {
+    "year": 1367,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0194",
+   "library": "war",
+   "library_id": "WAR-02650",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 5,
+   "main_date": {
+    "year": 1426,
+    "month": null,
+    "day": null
+   },
+   "library_date": {
+    "year": 1426,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0198",
+   "library": "war",
+   "library_id": "WAR-03636",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 3,
+   "main_date": {
+    "year": 1619,
+    "month": 3,
+    "day": 16
+   },
+   "library_date": {
+    "year": 1619,
+    "month": null,
+    "day": null
+   }
+  },
+  {
+   "main_id": "EVT-0201",
+   "library": "war",
+   "library_id": "WAR-03664",
+   "relation": "same_event_or_same_campaign",
+   "method": "year+name_token",
+   "confidence": "medium",
+   "token_len": 3,
+   "main_date": {
+    "year": 1685,
+    "month": null,
+    "day": null
+   },
+   "library_date": {
+    "year": 1685,
+    "month": null,
+    "day": null
+   }
+  }
+ ]
+}

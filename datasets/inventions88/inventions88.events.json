@@ -1,0 +1,5765 @@
+{
+ "meta": {
+  "dataset": "inventions88",
+  "version": "2026-06-16",
+  "source": "中科院自然科学史所88项(新华网)",
+  "counts": {
+   "total": 88
+  },
+  "kinds": {
+   "century": 11,
+   "approx_bp": 8,
+   "no_later_than": 35,
+   "description": 8,
+   "period": 10,
+   "exact_year": 11,
+   "range": 5
+  },
+  "milestones": {
+   "成熟定型": 2,
+   "首次记载": 1,
+   "始建": 3,
+   "工程建成": 7,
+   "建成(贯通)": 1,
+   "建成": 3,
+   "科学发现": 28,
+   "发明": 43
+  }
+ },
+ "events": [
+  {
+   "id": "INV-01",
+   "name": "干支",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "商代有干支纪日，汉代以后有干支纪年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "商代有干支纪日，汉代以后有干支纪年",
+    "kind": "description",
+    "precision": "description",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "商代有干支纪日，汉代以后有干支纪年"
+   },
+   "gregorian": {
+    "precision": "description",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "商代有干支纪日，汉代以后有干支纪年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：商代有干支纪日，汉代以后有干支纪年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-02",
+   "name": "阴阳合历",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "商代后期",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "商代后期",
+    "kind": "period",
+    "precision": "period",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": "商代后期",
+    "approx_bp": null,
+    "display": "商代后期"
+   },
+   "gregorian": {
+    "precision": "period",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "商代后期"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：商代后期"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-03",
+   "name": "圭表",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于春秋",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于春秋",
+    "kind": "no_later_than",
+    "precision": "period_bound",
+    "start_year": null,
+    "latest_year": -476,
+    "range": null,
+    "century": null,
+    "period": "春秋",
+    "approx_bp": null,
+    "display": "不晚于春秋"
+   },
+   "gregorian": {
+    "precision": "period_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于春秋"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于春秋"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-04",
+   "name": "十进位值制与算筹记数法",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于春秋",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于春秋",
+    "kind": "no_later_than",
+    "precision": "period_bound",
+    "start_year": null,
+    "latest_year": -476,
+    "range": null,
+    "century": null,
+    "period": "春秋",
+    "approx_bp": null,
+    "display": "不晚于春秋"
+   },
+   "gregorian": {
+    "precision": "period_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于春秋"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于春秋"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-05",
+   "name": "小孔成像",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "公元前4世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "公元前4世纪",
+    "kind": "century",
+    "precision": "century",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": {
+     "bce": true,
+     "n": 4,
+     "start_year": -399,
+     "end_year": -300
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "公元前4世纪"
+   },
+   "gregorian": {
+    "precision": "century",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "公元前4世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：公元前4世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-06",
+   "name": "杂种优势利用",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于东周",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于东周",
+    "kind": "no_later_than",
+    "precision": "period_bound",
+    "start_year": null,
+    "latest_year": -256,
+    "range": null,
+    "century": null,
+    "period": "东周",
+    "approx_bp": null,
+    "display": "不晚于东周"
+   },
+   "gregorian": {
+    "precision": "period_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于东周"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于东周"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-07",
+   "name": "盈不足术",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于战国",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于战国",
+    "kind": "no_later_than",
+    "precision": "period_bound",
+    "start_year": null,
+    "latest_year": -221,
+    "range": null,
+    "century": null,
+    "period": "战国",
+    "approx_bp": null,
+    "display": "不晚于战国"
+   },
+   "gregorian": {
+    "precision": "period_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于战国"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于战国"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-08",
+   "name": "二十四节气",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "成熟定型",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "起源于战国，成熟于西汉初期",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "起源于战国，成熟于西汉初期",
+    "kind": "description",
+    "precision": "description",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "起源于战国，成熟于西汉初期"
+   },
+   "gregorian": {
+    "precision": "description",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "起源于战国，成熟于西汉初期"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：起源于战国，成熟于西汉初期"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-09",
+   "name": "经脉学说",
+   "period": "秦汉",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于公元前3世纪末",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于公元前3世纪末",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": -200,
+    "range": null,
+    "century": {
+     "bce": true,
+     "n": 3,
+     "start_year": -299,
+     "end_year": -200
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于公元前3世纪末"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于公元前3世纪末"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于公元前3世纪末"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-10",
+   "name": "四诊法",
+   "period": "秦汉",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于公元前3世纪末",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于公元前3世纪末",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": -200,
+    "range": null,
+    "century": {
+     "bce": true,
+     "n": 3,
+     "start_year": -299,
+     "end_year": -200
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于公元前3世纪末"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于公元前3世纪末"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于公元前3世纪末"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-11",
+   "name": "马王堆地图",
+   "period": "秦汉",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于公元前2世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于公元前2世纪",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": -100,
+    "range": null,
+    "century": {
+     "bce": true,
+     "n": 2,
+     "start_year": -199,
+     "end_year": -100
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于公元前2世纪"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于公元前2世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于公元前2世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-12",
+   "name": "勾股容圆",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于西汉",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于西汉",
+    "kind": "no_later_than",
+    "precision": "period_bound",
+    "start_year": null,
+    "latest_year": 8,
+    "range": null,
+    "century": null,
+    "period": "西汉",
+    "approx_bp": null,
+    "display": "不晚于西汉"
+   },
+   "gregorian": {
+    "precision": "period_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于西汉"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于西汉"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-13",
+   "name": "线性方程组及解法",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于西汉",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于西汉",
+    "kind": "no_later_than",
+    "precision": "period_bound",
+    "start_year": null,
+    "latest_year": 8,
+    "range": null,
+    "century": null,
+    "period": "西汉",
+    "approx_bp": null,
+    "display": "不晚于西汉"
+   },
+   "gregorian": {
+    "precision": "period_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于西汉"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于西汉"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-14",
+   "name": "本草学",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "东汉初期",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "东汉初期",
+    "kind": "period",
+    "precision": "period",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": "东汉初期",
+    "approx_bp": null,
+    "display": "东汉初期"
+   },
+   "gregorian": {
+    "precision": "period",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "东汉初期"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：东汉初期"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-15",
+   "name": "天象记录",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "汉代已较为系统",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "汉代已较为系统",
+    "kind": "description",
+    "precision": "description",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "汉代已较为系统"
+   },
+   "gregorian": {
+    "precision": "description",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "汉代已较为系统"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：汉代已较为系统"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-16",
+   "name": "方剂学",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "汉代",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "汉代",
+    "kind": "description",
+    "precision": "description",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "汉代"
+   },
+   "gregorian": {
+    "precision": "description",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "汉代"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：汉代"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-17",
+   "name": "制图六体",
+   "period": "魏晋南北朝",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于公元3世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于公元3世纪",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 300,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 3,
+     "start_year": 201,
+     "end_year": 300
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于公元3世纪"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于公元3世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于公元3世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-18",
+   "name": "律管管口校正",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "公元3世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "公元3世纪",
+    "kind": "century",
+    "precision": "century",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 3,
+     "start_year": 201,
+     "end_year": 300
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "公元3世纪"
+   },
+   "gregorian": {
+    "precision": "century",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "公元3世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：公元3世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-19",
+   "name": "敦煌星图",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "公元8世纪初",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "公元8世纪初",
+    "kind": "century",
+    "precision": "century",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 8,
+     "start_year": 701,
+     "end_year": 800
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "公元8世纪初"
+   },
+   "gregorian": {
+    "precision": "century",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "公元8世纪初"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：公元8世纪初"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-20",
+   "name": "潮汐表",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "首次记载",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "始见于公元8世纪后半叶",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "始见于公元8世纪后半叶",
+    "kind": "century",
+    "precision": "century",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 8,
+     "start_year": 701,
+     "end_year": 800
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "始见于公元8世纪后半叶"
+   },
+   "gregorian": {
+    "precision": "century",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "始见于公元8世纪后半叶"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：始见于公元8世纪后半叶"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-21",
+   "name": "中国珠算",
+   "period": "上古(史前)",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "宋代",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "宋代",
+    "kind": "period",
+    "precision": "period",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": "宋代",
+    "approx_bp": null,
+    "display": "宋代"
+   },
+   "gregorian": {
+    "precision": "period",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "宋代"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：宋代"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-22",
+   "name": "增乘开方法",
+   "period": "宋元",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于11世纪初",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于11世纪初",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 1100,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 11,
+     "start_year": 1001,
+     "end_year": 1100
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于11世纪初"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于11世纪初"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于11世纪初"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-23",
+   "name": "垛积术",
+   "period": "宋元",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于11世纪末",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于11世纪末",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 1100,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 11,
+     "start_year": 1001,
+     "end_year": 1100
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于11世纪末"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于11世纪末"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于11世纪末"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-24",
+   "name": "天元术",
+   "period": "宋元",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于13世纪初",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于13世纪初",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 1300,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 13,
+     "start_year": 1201,
+     "end_year": 1300
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于13世纪初"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于13世纪初"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于13世纪初"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-25",
+   "name": "一次同余方程组解法",
+   "period": "宋元",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于1247年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于1247年",
+    "kind": "no_later_than",
+    "precision": "year_bound",
+    "start_year": null,
+    "latest_year": 1247,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于1247年"
+   },
+   "gregorian": {
+    "precision": "year_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于1247年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于1247年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-26",
+   "name": "法医学体系",
+   "period": "宋元",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "1247年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "1247年",
+    "kind": "exact_year",
+    "precision": "year",
+    "start_year": 1247,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "1247年"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1247,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "1247年"
+   },
+   "ganzhi": {
+    "year": "丁未",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "A",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：1247年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-27",
+   "name": "四元术",
+   "period": "宋元",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于1303年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于1303年",
+    "kind": "no_later_than",
+    "precision": "year_bound",
+    "start_year": null,
+    "latest_year": 1303,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于1303年"
+   },
+   "gregorian": {
+    "precision": "year_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于1303年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：不晚于1303年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-28",
+   "name": "十二等程律",
+   "period": "明清",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "1584年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "1584年",
+    "kind": "exact_year",
+    "precision": "year",
+    "start_year": 1584,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "1584年"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1584,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "1584年"
+   },
+   "ganzhi": {
+    "year": "甲申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "A",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：1584年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-29",
+   "name": "《本草纲目》分类体系",
+   "period": "明清",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "1578年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "1578年",
+    "kind": "exact_year",
+    "precision": "year",
+    "start_year": 1578,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "1578年"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1578,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "1578年"
+   },
+   "ganzhi": {
+    "year": "戊寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "A",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：1578年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-30",
+   "name": "系统的岩溶地貌考察",
+   "period": "明清",
+   "category": "科学发现",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "科学发现",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "1613—1639年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "1613—1639年",
+    "kind": "range",
+    "precision": "range",
+    "start_year": 1613,
+    "latest_year": null,
+    "range": [
+     1613,
+     1639
+    ],
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "1613—1639年"
+   },
+   "gregorian": {
+    "precision": "range",
+    "start": {
+     "year": 1613,
+     "month": null,
+     "day": null
+    },
+    "end": {
+     "year": 1639,
+     "month": null,
+     "day": null
+    },
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "1613—1639年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "科学发现与创造；年代原文：1613—1639年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-31",
+   "name": "水稻栽培",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "距今不少于10000年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "距今不少于10000年",
+    "kind": "approx_bp",
+    "precision": "approx",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": 10000,
+    "display": "距今不少于10000年"
+   },
+   "gregorian": {
+    "precision": "approx",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "距今不少于10000年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：距今不少于10000年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-32",
+   "name": "猪的驯化",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "距今约8500年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "距今约8500年",
+    "kind": "approx_bp",
+    "precision": "approx",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": 8500,
+    "display": "距今约8500年"
+   },
+   "gregorian": {
+    "precision": "approx",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "距今约8500年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：距今约8500年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-33",
+   "name": "含酒精饮料的酿造",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "距今约8000年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "距今约8000年",
+    "kind": "approx_bp",
+    "precision": "approx",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": 8000,
+    "display": "距今约8000年"
+   },
+   "gregorian": {
+    "precision": "approx",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "距今约8000年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：距今约8000年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-34",
+   "name": "髹漆",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "距今约8000年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "距今约8000年",
+    "kind": "approx_bp",
+    "precision": "approx",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": 8000,
+    "display": "距今约8000年"
+   },
+   "gregorian": {
+    "precision": "approx",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "距今约8000年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：距今约8000年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-35",
+   "name": "粟的栽培",
+   "period": "近现代",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "距今不晚于7500-8000年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "距今不晚于7500-8000年",
+    "kind": "no_later_than",
+    "precision": "year_bound",
+    "start_year": null,
+    "latest_year": 8000,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "距今不晚于7500-8000年"
+   },
+   "gregorian": {
+    "precision": "year_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "距今不晚于7500-8000年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：距今不晚于7500-8000年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-36",
+   "name": "琢玉",
+   "period": "近现代",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "距今7000～8000年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "距今7000～8000年",
+    "kind": "range",
+    "precision": "range",
+    "start_year": 7000,
+    "latest_year": null,
+    "range": [
+     7000,
+     8000
+    ],
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "距今7000～8000年"
+   },
+   "gregorian": {
+    "precision": "range",
+    "start": {
+     "year": 7000,
+     "month": null,
+     "day": null
+    },
+    "end": {
+     "year": 8000,
+     "month": null,
+     "day": null
+    },
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "距今7000～8000年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：距今7000～8000年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-37",
+   "name": "养蚕",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "距今5000多年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "距今5000多年",
+    "kind": "approx_bp",
+    "precision": "approx",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": 5000,
+    "display": "距今5000多年"
+   },
+   "gregorian": {
+    "precision": "approx",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "距今5000多年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：距今5000多年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-38",
+   "name": "缫丝",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "距今5000多年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "距今5000多年",
+    "kind": "approx_bp",
+    "precision": "approx",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": 5000,
+    "display": "距今5000多年"
+   },
+   "gregorian": {
+    "precision": "approx",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "距今5000多年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：距今5000多年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-39",
+   "name": "大豆栽培",
+   "period": "近现代",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "距今约4000～5000年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "距今约4000～5000年",
+    "kind": "range",
+    "precision": "range",
+    "start_year": 4000,
+    "latest_year": null,
+    "range": [
+     4000,
+     5000
+    ],
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "距今约4000～5000年"
+   },
+   "gregorian": {
+    "precision": "range",
+    "start": {
+     "year": 4000,
+     "month": null,
+     "day": null
+    },
+    "end": {
+     "year": 5000,
+     "month": null,
+     "day": null
+    },
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "距今约4000～5000年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：距今约4000～5000年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-40",
+   "name": "块范法",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "3800多年前",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "3800多年前",
+    "kind": "approx_bp",
+    "precision": "approx",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": 3800,
+    "display": "3800多年前"
+   },
+   "gregorian": {
+    "precision": "approx",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "3800多年前"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：3800多年前"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-41",
+   "name": "竹子栽培",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "3000多年前",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "3000多年前",
+    "kind": "approx_bp",
+    "precision": "approx",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": 3000,
+    "display": "3000多年前"
+   },
+   "gregorian": {
+    "precision": "approx",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "3000多年前"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "C",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：3000多年前"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-42",
+   "name": "茶树栽培",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "周代",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "周代",
+    "kind": "period",
+    "precision": "period",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": "周代",
+    "approx_bp": null,
+    "display": "周代"
+   },
+   "gregorian": {
+    "precision": "period",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "周代"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：周代"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-43",
+   "name": "柑橘栽培",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于东周",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于东周",
+    "kind": "no_later_than",
+    "precision": "period_bound",
+    "start_year": null,
+    "latest_year": -256,
+    "range": null,
+    "century": null,
+    "period": "东周",
+    "approx_bp": null,
+    "display": "不晚于东周"
+   },
+   "gregorian": {
+    "precision": "period_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于东周"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于东周"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-44",
+   "name": "以生铁为本的钢铁冶炼技术",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "春秋早期至汉代",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "春秋早期至汉代",
+    "kind": "description",
+    "precision": "description",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "春秋早期至汉代"
+   },
+   "gregorian": {
+    "precision": "description",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "春秋早期至汉代"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：春秋早期至汉代"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-45",
+   "name": "分行栽培（垄作法）",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于春秋时期",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于春秋时期",
+    "kind": "no_later_than",
+    "precision": "period_bound",
+    "start_year": null,
+    "latest_year": -476,
+    "range": null,
+    "century": null,
+    "period": "春秋时期",
+    "approx_bp": null,
+    "display": "不晚于春秋时期"
+   },
+   "gregorian": {
+    "precision": "period_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于春秋时期"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于春秋时期"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-46",
+   "name": "青铜弩机",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于战国时期",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于战国时期",
+    "kind": "no_later_than",
+    "precision": "period_bound",
+    "start_year": null,
+    "latest_year": -221,
+    "range": null,
+    "century": null,
+    "period": "战国时期",
+    "approx_bp": null,
+    "display": "不晚于战国时期"
+   },
+   "gregorian": {
+    "precision": "period_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于战国时期"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于战国时期"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-47",
+   "name": "叠铸法",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "战国时期",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "战国时期",
+    "kind": "period",
+    "precision": "period",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": "战国时期",
+    "approx_bp": null,
+    "display": "战国时期"
+   },
+   "gregorian": {
+    "precision": "period",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "战国时期"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：战国时期"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-48",
+   "name": "多熟种植",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "战国时期",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "战国时期",
+    "kind": "period",
+    "precision": "period",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": "战国时期",
+    "approx_bp": null,
+    "display": "战国时期"
+   },
+   "gregorian": {
+    "precision": "period",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "战国时期"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：战国时期"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-49",
+   "name": "针灸",
+   "period": "秦汉",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于公元前3世纪末",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于公元前3世纪末",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": -200,
+    "range": null,
+    "century": {
+     "bce": true,
+     "n": 3,
+     "start_year": -299,
+     "end_year": -200
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于公元前3世纪末"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于公元前3世纪末"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于公元前3世纪末"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-50",
+   "name": "造纸术",
+   "period": "秦汉",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于公元前2世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于公元前2世纪",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": -100,
+    "range": null,
+    "century": {
+     "bce": true,
+     "n": 2,
+     "start_year": -199,
+     "end_year": -100
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于公元前2世纪"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于公元前2世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于公元前2世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-51",
+   "name": "胸带式系驾法",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "西汉时期",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "西汉时期",
+    "kind": "period",
+    "precision": "period",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": "西汉时期",
+    "approx_bp": null,
+    "display": "西汉时期"
+   },
+   "gregorian": {
+    "precision": "period",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "西汉时期"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：西汉时期"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-52",
+   "name": "温室栽培",
+   "period": "秦汉",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于公元前1世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于公元前1世纪",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 0,
+    "range": null,
+    "century": {
+     "bce": true,
+     "n": 1,
+     "start_year": -99,
+     "end_year": 0
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于公元前1世纪"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于公元前1世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于公元前1世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-53",
+   "name": "提花机",
+   "period": "秦汉",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于公元前1世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于公元前1世纪",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 0,
+    "range": null,
+    "century": {
+     "bce": true,
+     "n": 1,
+     "start_year": -99,
+     "end_year": 0
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于公元前1世纪"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于公元前1世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于公元前1世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-54",
+   "name": "指南车",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "西汉时期",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "西汉时期",
+    "kind": "period",
+    "precision": "period",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": "西汉时期",
+    "approx_bp": null,
+    "display": "西汉时期"
+   },
+   "gregorian": {
+    "precision": "period",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "西汉时期"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：西汉时期"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-55",
+   "name": "水碓",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于西汉末期",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于西汉末期",
+    "kind": "no_later_than",
+    "precision": "period_bound",
+    "start_year": null,
+    "latest_year": 8,
+    "range": null,
+    "century": null,
+    "period": "西汉末期",
+    "approx_bp": null,
+    "display": "不晚于西汉末期"
+   },
+   "gregorian": {
+    "precision": "period_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于西汉末期"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于西汉末期"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-56",
+   "name": "新莽铜卡尺",
+   "period": "秦汉",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "公元9年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "公元9年",
+    "kind": "exact_year",
+    "precision": "year",
+    "start_year": 9,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "公元9年"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 9,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "公元9年"
+   },
+   "ganzhi": {
+    "year": "己巳",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "A",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：公元9年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-57",
+   "name": "扇车",
+   "period": "秦汉",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于公元1世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于公元1世纪",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 100,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 1,
+     "start_year": 1,
+     "end_year": 100
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于公元1世纪"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于公元1世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于公元1世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-58",
+   "name": "地动仪",
+   "period": "秦汉",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "公元132年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "公元132年",
+    "kind": "exact_year",
+    "precision": "year",
+    "start_year": 132,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "公元132年"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 132,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "公元132年"
+   },
+   "ganzhi": {
+    "year": "壬申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "A",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：公元132年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-59",
+   "name": "翻车（龙骨车）",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "公元2世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "公元2世纪",
+    "kind": "century",
+    "precision": "century",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 2,
+     "start_year": 101,
+     "end_year": 200
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "公元2世纪"
+   },
+   "gregorian": {
+    "precision": "century",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "公元2世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：公元2世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-60",
+   "name": "水排",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "公元1世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "公元1世纪",
+    "kind": "century",
+    "precision": "century",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 1,
+     "start_year": 1,
+     "end_year": 100
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "公元1世纪"
+   },
+   "gregorian": {
+    "precision": "century",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "公元1世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：公元1世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-61",
+   "name": "瓷器",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "成熟定型",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "成熟于东汉时期",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "成熟于东汉时期",
+    "kind": "description",
+    "precision": "description",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "成熟于东汉时期"
+   },
+   "gregorian": {
+    "precision": "description",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "成熟于东汉时期"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：成熟于东汉时期"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-62",
+   "name": "马镫",
+   "period": "魏晋南北朝",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于4世纪初",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于4世纪初",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 400,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 4,
+     "start_year": 301,
+     "end_year": 400
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于4世纪初"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于4世纪初"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于4世纪初"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-63",
+   "name": "雕版印刷术",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "公元7世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "公元7世纪",
+    "kind": "century",
+    "precision": "century",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 7,
+     "start_year": 601,
+     "end_year": 700
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "公元7世纪"
+   },
+   "gregorian": {
+    "precision": "century",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "公元7世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：公元7世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-64",
+   "name": "转轴舵",
+   "period": "隋唐五代",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于公元8世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于公元8世纪",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 800,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 8,
+     "start_year": 701,
+     "end_year": 800
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于公元8世纪"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于公元8世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于公元8世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-65",
+   "name": "水密舱壁",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于唐代",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于唐代",
+    "kind": "no_later_than",
+    "precision": "period_bound",
+    "start_year": null,
+    "latest_year": 907,
+    "range": null,
+    "century": null,
+    "period": "唐代",
+    "approx_bp": null,
+    "display": "不晚于唐代"
+   },
+   "gregorian": {
+    "precision": "period_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于唐代"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于唐代"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-66",
+   "name": "火药",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "约公元9世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "约公元9世纪",
+    "kind": "century",
+    "precision": "century",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 9,
+     "start_year": 801,
+     "end_year": 900
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "约公元9世纪"
+   },
+   "gregorian": {
+    "precision": "century",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "约公元9世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：约公元9世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-67",
+   "name": "罗盘（指南针）",
+   "period": "宋元",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于公元10世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于公元10世纪",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 1000,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 10,
+     "start_year": 901,
+     "end_year": 1000
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于公元10世纪"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于公元10世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于公元10世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-68",
+   "name": "顿钻（井盐深钻汲制技艺）",
+   "period": "宋元",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于公元11世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于公元11世纪",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 1100,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 11,
+     "start_year": 1001,
+     "end_year": 1100
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于公元11世纪"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于公元11世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于公元11世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-69",
+   "name": "活字印刷术",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "公元11世纪中叶",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "公元11世纪中叶",
+    "kind": "century",
+    "precision": "century",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 11,
+     "start_year": 1001,
+     "end_year": 1100
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "公元11世纪中叶"
+   },
+   "gregorian": {
+    "precision": "century",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "公元11世纪中叶"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：公元11世纪中叶"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-70",
+   "name": "水运仪象台",
+   "period": "宋元",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "建成",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "建成于1092年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "建成于1092年",
+    "kind": "exact_year",
+    "precision": "year",
+    "start_year": 1092,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "建成于1092年"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1092,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "建成于1092年"
+   },
+   "ganzhi": {
+    "year": "壬申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "A",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：建成于1092年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-71",
+   "name": "双作用活塞式风箱",
+   "period": "上古(史前)",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于宋代",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于宋代",
+    "kind": "no_later_than",
+    "precision": "period_bound",
+    "start_year": null,
+    "latest_year": 1279,
+    "range": null,
+    "century": null,
+    "period": "宋代",
+    "approx_bp": null,
+    "display": "不晚于宋代"
+   },
+   "gregorian": {
+    "precision": "period_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于宋代"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于宋代"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-72",
+   "name": "大风车",
+   "period": "宋元",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于12世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于12世纪",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 1200,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 12,
+     "start_year": 1101,
+     "end_year": 1200
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于12世纪"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于12世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于12世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-73",
+   "name": "火箭",
+   "period": "宋元",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于12世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于12世纪",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 1200,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 12,
+     "start_year": 1101,
+     "end_year": 1200
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于12世纪"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于12世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于12世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-74",
+   "name": "火铳（管形火器）",
+   "period": "宋元",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于公元13世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于公元13世纪",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 1300,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 13,
+     "start_year": 1201,
+     "end_year": 1300
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于公元13世纪"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于公元13世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于公元13世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-75",
+   "name": "人痘接种术",
+   "period": "明清",
+   "category": "科技发明创造",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "发明",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "不晚于公元16世纪",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "不晚于公元16世纪",
+    "kind": "no_later_than",
+    "precision": "century_bound",
+    "start_year": null,
+    "latest_year": 1600,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 16,
+     "start_year": 1501,
+     "end_year": 1600
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "不晚于公元16世纪"
+   },
+   "gregorian": {
+    "precision": "century_bound",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "不晚于公元16世纪"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "技术发明；年代原文：不晚于公元16世纪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-76",
+   "name": "曾侯乙编钟",
+   "period": "上古(史前)",
+   "category": "工程成就",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "工程建成",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "战国早期",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "战国早期",
+    "kind": "period",
+    "precision": "period",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": "战国早期",
+    "approx_bp": null,
+    "display": "战国早期"
+   },
+   "gregorian": {
+    "precision": "period",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "战国早期"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "工程成就；年代原文：战国早期"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-77",
+   "name": "都江堰",
+   "period": "先秦",
+   "category": "工程成就",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "工程建成",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "公元前256—前251年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "公元前256—前251年",
+    "kind": "range",
+    "precision": "range",
+    "start_year": -255,
+    "latest_year": null,
+    "range": [
+     -255,
+     -250
+    ],
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "公元前256—前251年"
+   },
+   "gregorian": {
+    "precision": "range",
+    "start": {
+     "year": -255,
+     "month": null,
+     "day": null
+    },
+    "end": {
+     "year": -250,
+     "month": null,
+     "day": null
+    },
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "公元前256—前251年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "工程成就；年代原文：公元前256—前251年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-78",
+   "name": "长城",
+   "period": "上古(史前)",
+   "category": "工程成就",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "始建",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "始建于战国后期，秦代形成“万里长城”",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "始建于战国后期，秦代形成“万里长城”",
+    "kind": "description",
+    "precision": "description",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "始建于战国后期，秦代形成“万里长城”"
+   },
+   "gregorian": {
+    "precision": "description",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "始建于战国后期，秦代形成“万里长城”"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "工程成就；年代原文：始建于战国后期，秦代形成“万里长城”"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-79",
+   "name": "灵渠",
+   "period": "上古(史前)",
+   "category": "工程成就",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "工程建成",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "公元前221年—前214年之间",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "公元前221年—前214年之间",
+    "kind": "description",
+    "precision": "description",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "公元前221年—前214年之间"
+   },
+   "gregorian": {
+    "precision": "description",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "公元前221年—前214年之间"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "工程成就；年代原文：公元前221年—前214年之间"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-80",
+   "name": "秦陵铜车马",
+   "period": "上古(史前)",
+   "category": "工程成就",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "工程建成",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "秦代",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "秦代",
+    "kind": "period",
+    "precision": "period",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": "秦代",
+    "approx_bp": null,
+    "display": "秦代"
+   },
+   "gregorian": {
+    "precision": "period",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "秦代"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "工程成就；年代原文：秦代"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-81",
+   "name": "安济桥（敞肩式石拱桥）",
+   "period": "隋唐五代",
+   "category": "工程成就",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "建成",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "建成于公元606年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "建成于公元606年",
+    "kind": "exact_year",
+    "precision": "year",
+    "start_year": 606,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "建成于公元606年"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 606,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "建成于公元606年"
+   },
+   "ganzhi": {
+    "year": "丙寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "A",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "工程成就；年代原文：建成于公元606年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-82",
+   "name": "大运河",
+   "period": "上古(史前)",
+   "category": "工程成就",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "建成(贯通)",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "隋代大运河于公元7世纪初贯通；京杭大运河于1293年贯通",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "隋代大运河于公元7世纪初贯通；京杭大运河于1293年贯通",
+    "kind": "century",
+    "precision": "century",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 7,
+     "start_year": 601,
+     "end_year": 700
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "隋代大运河于公元7世纪初贯通；京杭大运河于1293年贯通"
+   },
+   "gregorian": {
+    "precision": "century",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "隋代大运河于公元7世纪初贯通；京杭大运河于1293年贯通"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "工程成就；年代原文：隋代大运河于公元7世纪初贯通；京杭大运河于1293年贯通"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-83",
+   "name": "布达拉宫",
+   "period": "上古(史前)",
+   "category": "工程成就",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "始建",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "始建于公元7世纪，重修于17世纪中叶",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "始建于公元7世纪，重修于17世纪中叶",
+    "kind": "century",
+    "precision": "century",
+    "start_year": null,
+    "latest_year": null,
+    "range": null,
+    "century": {
+     "bce": false,
+     "n": 7,
+     "start_year": 601,
+     "end_year": 700
+    },
+    "period": null,
+    "approx_bp": null,
+    "display": "始建于公元7世纪，重修于17世纪中叶"
+   },
+   "gregorian": {
+    "precision": "century",
+    "start": {
+     "year": null,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "始建于公元7世纪，重修于17世纪中叶"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "工程成就；年代原文：始建于公元7世纪，重修于17世纪中叶"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-84",
+   "name": "苏州园林",
+   "period": "隋唐五代",
+   "category": "工程成就",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "始建",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "四大名园之沧浪亭始建于公元910年前后",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "四大名园之沧浪亭始建于公元910年前后",
+    "kind": "exact_year",
+    "precision": "year",
+    "start_year": 910,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "四大名园之沧浪亭始建于公元910年前后"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 910,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "四大名园之沧浪亭始建于公元910年前后"
+   },
+   "ganzhi": {
+    "year": "庚午",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "A",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "工程成就；年代原文：四大名园之沧浪亭始建于公元910年前后"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-85",
+   "name": "沧州铁狮",
+   "period": "隋唐五代",
+   "category": "工程成就",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "工程建成",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "公元953年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "公元953年",
+    "kind": "exact_year",
+    "precision": "year",
+    "start_year": 953,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "公元953年"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 953,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "公元953年"
+   },
+   "ganzhi": {
+    "year": "癸丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "A",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "工程成就；年代原文：公元953年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-86",
+   "name": "应县木塔",
+   "period": "宋元",
+   "category": "工程成就",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "工程建成",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "1056年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "1056年",
+    "kind": "exact_year",
+    "precision": "year",
+    "start_year": 1056,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "1056年"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1056,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "1056年"
+   },
+   "ganzhi": {
+    "year": "丙申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "A",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "工程成就；年代原文：1056年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-87",
+   "name": "紫禁城",
+   "period": "明清",
+   "category": "工程成就",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "建成",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "建成于1420年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "建成于1420年",
+    "kind": "exact_year",
+    "precision": "year",
+    "start_year": 1420,
+    "latest_year": null,
+    "range": null,
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "建成于1420年"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1420,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "建成于1420年"
+   },
+   "ganzhi": {
+    "year": "庚子",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "A",
+   "date_kind": "exact",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "工程成就；年代原文：建成于1420年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "INV-88",
+   "name": "郑和航海",
+   "period": "明清",
+   "category": "工程成就",
+   "kind": "event",
+   "record_type": "invention88",
+   "milestone_type": "工程建成",
+   "original_date": {
+    "calendar": "历史纪年（含不晚于/世纪/朝代/距今等原始措辞）",
+    "text": "1405—1433年",
+    "note": "中科院自然科学史所88项；未强行转为确定年份"
+   },
+   "date_detail": {
+    "phrase": "1405—1433年",
+    "kind": "range",
+    "precision": "range",
+    "start_year": 1405,
+    "latest_year": null,
+    "range": [
+     1405,
+     1433
+    ],
+    "century": null,
+    "period": null,
+    "approx_bp": null,
+    "display": "1405—1433年"
+   },
+   "gregorian": {
+    "precision": "range",
+    "start": {
+     "year": 1405,
+     "month": null,
+     "day": null
+    },
+    "end": {
+     "year": 1433,
+     "month": null,
+     "day": null
+    },
+    "source_calendar": "historical_phrase",
+    "conversion_status": "kept_as_phrase",
+    "display": "1405—1433年"
+   },
+   "ganzhi": {
+    "year": null,
+    "month": null,
+    "day": null,
+    "year_basis": null
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "成就类条目不预设正面/负面评分，仅作事实登记"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "中国科学院自然科学史研究所《中国古代重要科技发明创造》(88项)",
+     "url": "http://www.xinhuanet.com/politics/2016-07/15/c_129148873.htm",
+     "role": "authority",
+     "note": "工程成就；年代原文：1405—1433年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  }
+ ]
+}

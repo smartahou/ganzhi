@@ -1,0 +1,23 @@
+solar 2026 2 17 | lunar 2026 1 1 Lleap= False | dayGZ= 壬戌
+solar 2023 3 22 | lunar 2023 2 1 Lleap= True | dayGZ= 己卯
+solar 2023 4 20 | lunar 2023 3 1 Lleap= False | dayGZ= 戊申
+lunar 2023R2-15 -> solar 2023 4 5
+solar 25 8 5 | lunar 25 6 22 Lleap= False | dayGZ= 己未
+solar 25 8 3 | lunar 25 6 20 Lleap= False | dayGZ= 丁巳
+solar 266 2 8 | lunar 265 12 17 Lleap= False | dayGZ= 丙寅
+solar 9 1 10 | lunar 8 11 25 Lleap= False | dayGZ= 戊辰
+solar 1582 10 4 | lunar 1582 9 18 Lleap= False | dayGZ= 癸酉
+solar 1582 10 5 | lunar 1582 9 19 Lleap= False | dayGZ= 甲戌
+solar 1582 10 14 | lunar 1582 9 28 Lleap= False | dayGZ= 癸未
+solar 1582 10 15 | lunar 1582 9 19 Lleap= False | dayGZ= 甲戌
+solar 1 2 5 | lunar 0 12 23 Lleap= False | dayGZ= 壬子
+solar 0 2 5 | lunar -1 12 12 Lleap= False | dayGZ= 丙午
+solar -1 2 5 | lunar -1 1 1 Lleap= False | dayGZ= 辛丑
+solar -721 2 5 | lunar -721 2 21 Lleap= False | dayGZ= 辛丑
+solar -722 2 5 | lunar -723 12 11 Lleap= False | dayGZ= 丙申
+yearGZ argFalse 2024 2 4 甲辰
+yearGZ argTrue  2024 2 4 癸卯
+yearGZ argFalse 2024 2 3 癸卯
+yearGZ argTrue  2024 2 3 癸卯
+hasJieQi 2024 2 4 True jq 3 JD 2460345.1853370667
+hasJieQi 2024 2 19 True jq 4 JD 2460360.009005388

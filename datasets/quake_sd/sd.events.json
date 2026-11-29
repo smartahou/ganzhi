@@ -1,0 +1,3671 @@
+{
+ "meta": {
+  "dataset": "quake_sd",
+  "version": "2026-06-16",
+  "counts": {
+   "total": 60
+  }
+ },
+ "events": [
+  {
+   "id": "SDQpre-00001",
+   "name": "地震(BC 2300)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 2300",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -2299,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 2300"
+   },
+   "ganzhi": {
+    "year": "辛丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "110.4",
+    "lat": "34.9"
+   },
+   "magnitude": "5.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅶ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00002",
+   "name": "地震(BC 1767.--.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 1767.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -1766,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 1767.--.--"
+   },
+   "ganzhi": {
+    "year": "甲午",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "112",
+    "lat": "34.2"
+   },
+   "magnitude": "6",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅷ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00003",
+   "name": "地震(BC 780.--.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 780.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -779,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 780.--.--"
+   },
+   "ganzhi": {
+    "year": "辛酉",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "107.8",
+    "lat": "34.5"
+   },
+   "magnitude": "7",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "≥Ⅸ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00004",
+   "name": "地震(BC 646.--.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 646.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -645,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 646.--.--"
+   },
+   "ganzhi": {
+    "year": "乙亥",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "111.7",
+    "lat": "36.3"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00005",
+   "name": "地震(BC 519.08.08)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 519.08.08",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": -518,
+     "month": 8,
+     "day": 8
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 519.08.08"
+   },
+   "ganzhi": {
+    "year": "壬午",
+    "month": null,
+    "day": "丁酉",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "112.5",
+    "lat": "34.7"
+   },
+   "magnitude": "5.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅶ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00006",
+   "name": "地震(BC 280.--.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 280.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -279,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 280.--.--"
+   },
+   "ganzhi": {
+    "year": "辛巳",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "108.8",
+    "lat": "34.4"
+   },
+   "magnitude": "5.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅶ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00007",
+   "name": "地震(BC 250.--.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 250.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -249,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 250.--.--"
+   },
+   "ganzhi": {
+    "year": "辛亥",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "77.5",
+    "lat": "42.7"
+   },
+   "magnitude": "6.7",
+   "magnitude_type": "Ms",
+   "depth": "20",
+   "intensity": "0",
+   "source_code": "5",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00008",
+   "name": "地震(BC 231.--.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 231.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -230,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 231.--.--"
+   },
+   "ganzhi": {
+    "year": "庚午",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "114.2",
+    "lat": "39.8"
+   },
+   "magnitude": "6.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅷ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00009",
+   "name": "地震(BC 193.02.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 193.02.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": -192,
+     "month": 2,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 193.02.--"
+   },
+   "ganzhi": {
+    "year": "戊申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "103.9",
+    "lat": "35.4"
+   },
+   "magnitude": "6",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "≥Ⅷ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00010",
+   "name": "地震(BC 186.02.22)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 186.02.22",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": -185,
+     "month": 2,
+     "day": 22
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 186.02.22"
+   },
+   "ganzhi": {
+    "year": "乙卯",
+    "month": null,
+    "day": "乙卯",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "104.5",
+    "lat": "33.7"
+   },
+   "magnitude": "7",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "≥Ⅷ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00011",
+   "name": "地震(BC 143.06.07)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 143.06.07",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": -142,
+     "month": 6,
+     "day": 7
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 143.06.07"
+   },
+   "ganzhi": {
+    "year": "戊戌",
+    "month": null,
+    "day": "丙戌",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "110.1",
+    "lat": "32.1"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00012",
+   "name": "地震(BC 91.10.10)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 91.10.10",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": -90,
+     "month": 10,
+     "day": 10
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 91.10.10"
+   },
+   "ganzhi": {
+    "year": "庚寅",
+    "month": null,
+    "day": "癸亥",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "108.9",
+    "lat": "34.3"
+   },
+   "magnitude": "5.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅶ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00013",
+   "name": "地震(BC 70.06.01)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 70.06.01",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": -69,
+     "month": 6,
+     "day": 1
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 70.06.01"
+   },
+   "ganzhi": {
+    "year": "辛亥",
+    "month": null,
+    "day": "壬寅",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "119.2",
+    "lat": "36.3"
+   },
+   "magnitude": "7",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅸ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00014",
+   "name": "地震(BC 47.04.17)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 47.04.17",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": -46,
+     "month": 4,
+     "day": 17
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 47.04.17"
+   },
+   "ganzhi": {
+    "year": "甲戌",
+    "month": null,
+    "day": "戊午",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "104.7",
+    "lat": "34.9"
+   },
+   "magnitude": "6.75",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅸ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00015",
+   "name": "地震(BC 35.07.09)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 35.07.09",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": -34,
+     "month": 7,
+     "day": 9
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 35.07.09"
+   },
+   "ganzhi": {
+    "year": "丙戌",
+    "month": null,
+    "day": "甲申",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "109",
+    "lat": "34.3"
+   },
+   "magnitude": "5.75",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅶ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00016",
+   "name": "地震(BC 26.03.26)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "BC 26.03.26",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": -25,
+     "month": 3,
+     "day": 26
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "BC 26.03.26"
+   },
+   "ganzhi": {
+    "year": "乙未",
+    "month": null,
+    "day": "丙戌",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "104.6",
+    "lat": "28.8"
+   },
+   "magnitude": "5.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅶ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00017",
+   "name": "地震(19.02.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "19.02.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 19,
+     "month": 2,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "19.02.--"
+   },
+   "ganzhi": {
+    "year": "己卯",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "126.2",
+    "lat": "41.1"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00018",
+   "name": "地震(25.--.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "25.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 25,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "25.--.--"
+   },
+   "ganzhi": {
+    "year": "乙酉",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "adjacent",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "72",
+    "lat": "33"
+   },
+   "magnitude": "6.3",
+   "magnitude_type": "Mk",
+   "depth": "0",
+   "intensity": "0",
+   "source_code": "5",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00019",
+   "name": "地震(27.11.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "27.11.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 27,
+     "month": 11,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "27.11.--"
+   },
+   "ganzhi": {
+    "year": "丁亥",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "127.3",
+    "lat": "37.4"
+   },
+   "magnitude": "6",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅷ",
+   "source_code": "4",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00020",
+   "name": "地震(46.10.21)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "46.10.21",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 46,
+     "month": 10,
+     "day": 21
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "46.10.21"
+   },
+   "ganzhi": {
+    "year": "丙午",
+    "month": null,
+    "day": "戊辰",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "112.5",
+    "lat": "33"
+   },
+   "magnitude": "6.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅷ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00021",
+   "name": "地震(50.--.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "50.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 50,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "50.--.--"
+   },
+   "ganzhi": {
+    "year": "庚戌",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "adjacent",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "68.5",
+    "lat": "37"
+   },
+   "magnitude": "6.3",
+   "magnitude_type": "Mk",
+   "depth": "0",
+   "intensity": "0",
+   "source_code": "5",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00022",
+   "name": "地震(89.07.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "89.07.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 89,
+     "month": 7,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "89.07.--"
+   },
+   "ganzhi": {
+    "year": "己丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "127.3",
+    "lat": "37.4"
+   },
+   "magnitude": "7",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅸ",
+   "source_code": "4",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00023",
+   "name": "地震(100.12.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "100.12.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 100,
+     "month": 12,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "100.12.--"
+   },
+   "ganzhi": {
+    "year": "庚子",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "129.2",
+    "lat": "35.8"
+   },
+   "magnitude": "6.25",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅷ",
+   "source_code": "4",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00024",
+   "name": "地震(128.02.22)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "128.02.22",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 128,
+     "month": 2,
+     "day": 22
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "128.02.22"
+   },
+   "ganzhi": {
+    "year": "戊辰",
+    "month": null,
+    "day": "丙子",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "105.4",
+    "lat": "34.7"
+   },
+   "magnitude": "6.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅷ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00025",
+   "name": "地震(138.02.28)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "138.02.28",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 138,
+     "month": 2,
+     "day": 28
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "138.02.28"
+   },
+   "ganzhi": {
+    "year": "戊寅",
+    "month": null,
+    "day": "乙亥",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "103.5",
+    "lat": "35.8"
+   },
+   "magnitude": "6.75",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅸ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00026",
+   "name": "地震(143.10.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "143.10.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 143,
+     "month": 10,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "143.10.--"
+   },
+   "ganzhi": {
+    "year": "癸未",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "104",
+    "lat": "35"
+   },
+   "magnitude": "7",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅸ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00027",
+   "name": "地震(144.10.25)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "144.10.25",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 144,
+     "month": 10,
+     "day": 25
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "144.10.25"
+   },
+   "ganzhi": {
+    "year": "甲申",
+    "month": null,
+    "day": "丙午",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "112.6",
+    "lat": "38.6"
+   },
+   "magnitude": "5.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅶ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00028",
+   "name": "地震(180.09.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "180.09.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 180,
+     "month": 9,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "180.09.--"
+   },
+   "ganzhi": {
+    "year": "庚申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "99.5",
+    "lat": "39.4"
+   },
+   "magnitude": "7.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅹ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00029",
+   "name": "地震(294.07.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "294.07.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 294,
+     "month": 7,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "294.07.--"
+   },
+   "ganzhi": {
+    "year": "甲寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "116.8",
+    "lat": "32.6"
+   },
+   "magnitude": "5.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅶ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00030",
+   "name": "地震(294.09.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "294.09.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 294,
+     "month": 9,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "294.09.--"
+   },
+   "ganzhi": {
+    "year": "甲寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "116",
+    "lat": "40.5"
+   },
+   "magnitude": "6",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅷ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00031",
+   "name": "地震(294.12.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "294.12.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 294,
+     "month": 12,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "294.12.--"
+   },
+   "ganzhi": {
+    "year": "甲寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "114.2",
+    "lat": "33.7"
+   },
+   "magnitude": "5.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "0",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00032",
+   "name": "地震(304.--.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "304.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 304,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "304.--.--"
+   },
+   "ganzhi": {
+    "year": "甲子",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "115.3",
+    "lat": "27.3"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "0",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00033",
+   "name": "地震(304.01.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "304.01.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 304,
+     "month": 1,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "304.01.--"
+   },
+   "ganzhi": {
+    "year": "甲子",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "129.2",
+    "lat": "35.8"
+   },
+   "magnitude": "6.25",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅷ",
+   "source_code": "4",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00034",
+   "name": "地震(304.09.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "304.09.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 304,
+     "month": 9,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "304.09.--"
+   },
+   "ganzhi": {
+    "year": "甲子",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "129.2",
+    "lat": "35.8"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅶ",
+   "source_code": "4",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00035",
+   "name": "地震(315.02.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "315.02.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 315,
+     "month": 2,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "315.02.--"
+   },
+   "ganzhi": {
+    "year": "乙亥",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "111.5",
+    "lat": "36.1"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00036",
+   "name": "地震(318.05.26)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "318.05.26",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 318,
+     "month": 5,
+     "day": 26
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "318.05.26"
+   },
+   "ganzhi": {
+    "year": "戊寅",
+    "month": null,
+    "day": "乙酉",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "101.8",
+    "lat": "36.6"
+   },
+   "magnitude": "4.75",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "0",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00037",
+   "name": "地震(319.01.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "319.01.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 319,
+     "month": 1,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "319.01.--"
+   },
+   "ganzhi": {
+    "year": "己卯",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "115",
+    "lat": "29"
+   },
+   "magnitude": "5.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "0",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00038",
+   "name": "地震(319.06.18)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "319.06.18",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 319,
+     "month": 6,
+     "day": 18
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "319.06.18"
+   },
+   "ganzhi": {
+    "year": "己卯",
+    "month": null,
+    "day": "癸丑",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "105.3",
+    "lat": "34.3"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00039",
+   "name": "地震(344.12.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "344.12.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 344,
+     "month": 12,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "344.12.--"
+   },
+   "ganzhi": {
+    "year": "甲辰",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "114.3",
+    "lat": "35.4"
+   },
+   "magnitude": "6",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅷ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00040",
+   "name": "地震(362.05.27)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "362.05.27",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 362,
+     "month": 5,
+     "day": 27
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "362.05.27"
+   },
+   "ganzhi": {
+    "year": "壬戌",
+    "month": null,
+    "day": "丁丑",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "102.6",
+    "lat": "37.9"
+   },
+   "magnitude": "4.75",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00041",
+   "name": "地震(366.03.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "366.03.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 366,
+     "month": 3,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "366.03.--"
+   },
+   "ganzhi": {
+    "year": "丙寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "102.6",
+    "lat": "37.9"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00042",
+   "name": "地震(372.08.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "372.08.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 372,
+     "month": 8,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "372.08.--"
+   },
+   "ganzhi": {
+    "year": "壬申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "101.8",
+    "lat": "36.6"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00043",
+   "name": "地震(374.08.09)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "374.08.09",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 374,
+     "month": 8,
+     "day": 9
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "374.08.09"
+   },
+   "ganzhi": {
+    "year": "甲戌",
+    "month": null,
+    "day": "甲午",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "102.6",
+    "lat": "37.9"
+   },
+   "magnitude": "4.75",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00044",
+   "name": "地震(406.06.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "406.06.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 406,
+     "month": 6,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "406.06.--"
+   },
+   "ganzhi": {
+    "year": "丙午",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "104.1",
+    "lat": "36.1"
+   },
+   "magnitude": "6",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "0",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00045",
+   "name": "地震(408.--.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "408.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 408,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "408.--.--"
+   },
+   "ganzhi": {
+    "year": "戊申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "118.3",
+    "lat": "36.8"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00046",
+   "name": "地震(408.--.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "408.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 408,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "408.--.--"
+   },
+   "ganzhi": {
+    "year": "戊申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "100.5",
+    "lat": "39"
+   },
+   "magnitude": "4.75",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00047",
+   "name": "地震(416.--.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "416.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 416,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "416.--.--"
+   },
+   "ganzhi": {
+    "year": "丙辰",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "105.6",
+    "lat": "34.5"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00048",
+   "name": "地震(419.--.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "419.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 419,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "419.--.--"
+   },
+   "ganzhi": {
+    "year": "己未",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "120.4",
+    "lat": "41.6"
+   },
+   "magnitude": "5.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅶ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpre-00049",
+   "name": "地震(455.--.--)",
+   "period": "古代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "455.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 455,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "455.--.--"
+   },
+   "ganzhi": {
+    "year": "乙未",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "116.6",
+    "lat": "28.7"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "0",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpost-00001",
+   "name": "地震(1900.--.--)",
+   "period": "近古—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "1900.--.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1900,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "1900.--.--"
+   },
+   "ganzhi": {
+    "year": "庚子",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "103.4",
+    "lat": "24.4"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpost-00002",
+   "name": "地震(1900.05.--)",
+   "period": "近古—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "1900.05.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 1900,
+     "month": 5,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "1900.05.--"
+   },
+   "ganzhi": {
+    "year": "庚子",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "114.2",
+    "lat": "36.1"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpost-00003",
+   "name": "地震(1900.05.15)",
+   "period": "近古—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "1900.05.15",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 1900,
+     "month": 5,
+     "day": 15
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "1900.05.15"
+   },
+   "ganzhi": {
+    "year": "庚子",
+    "month": null,
+    "day": "戊子",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "120.7",
+    "lat": "21.5"
+   },
+   "magnitude": "6",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "0",
+   "source_code": "4",
+   "hour_min_sec": "10-20-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpost-00004",
+   "name": "地震(1900.08.--)",
+   "period": "近古—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "1900.08.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 1900,
+     "month": 8,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "1900.08.--"
+   },
+   "ganzhi": {
+    "year": "庚子",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "103.5",
+    "lat": "30.5"
+   },
+   "magnitude": "5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpost-00005",
+   "name": "地震(1901.02.15)",
+   "period": "近古—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "1901.02.15",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 1901,
+     "month": 2,
+     "day": 15
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "1901.02.15"
+   },
+   "ganzhi": {
+    "year": "辛丑",
+    "month": null,
+    "day": "甲子",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "100.1",
+    "lat": "26"
+   },
+   "magnitude": "6.5",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅷ+",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpost-00006",
+   "name": "地震(1901.04.26)",
+   "period": "近古—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "1901.04.26",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 1901,
+     "month": 4,
+     "day": 26
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "1901.04.26"
+   },
+   "ganzhi": {
+    "year": "辛丑",
+    "month": null,
+    "day": "甲戌",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "90.1",
+    "lat": "29.5"
+   },
+   "magnitude": "6.75",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅸ",
+   "source_code": "1",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpost-00007",
+   "name": "地震(1901.06.07)",
+   "period": "近古—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "1901.06.07",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 1901,
+     "month": 6,
+     "day": 7
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "1901.06.07"
+   },
+   "ganzhi": {
+    "year": "辛丑",
+    "month": null,
+    "day": "丙辰",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "121.8",
+    "lat": "24.7"
+   },
+   "magnitude": "6.4",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "0",
+   "source_code": "4",
+   "hour_min_sec": "08-05-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpost-00008",
+   "name": "地震(1901.12.15)",
+   "period": "近古—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "1901.12.15",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 1901,
+     "month": 12,
+     "day": 15
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "1901.12.15"
+   },
+   "ganzhi": {
+    "year": "辛丑",
+    "month": null,
+    "day": "丁卯",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "adjacent",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "122",
+    "lat": "14"
+   },
+   "magnitude": "7.8",
+   "magnitude_type": "M",
+   "depth": "33",
+   "intensity": "0",
+   "source_code": "4",
+   "hour_min_sec": "06-57-45.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpost-00009",
+   "name": "地震(1902.03.20)",
+   "period": "近古—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "1902.03.20",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 1902,
+     "month": 3,
+     "day": 20
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "1902.03.20"
+   },
+   "ganzhi": {
+    "year": "壬寅",
+    "month": null,
+    "day": "壬寅",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "120.2",
+    "lat": "23"
+   },
+   "magnitude": "6.25",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "0",
+   "source_code": "4",
+   "hour_min_sec": "08-59-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpost-00010",
+   "name": "地震(1902.04.12)",
+   "period": "近古—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "1902.04.12",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "day",
+    "start": {
+     "year": 1902,
+     "month": 4,
+     "day": 12
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "1902.04.12"
+   },
+   "ganzhi": {
+    "year": "壬寅",
+    "month": null,
+    "day": "乙丑",
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "exact",
+   "stats_eligible": true,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "104.5",
+    "lat": "51.6"
+   },
+   "magnitude": "6.6",
+   "magnitude_type": "Ms",
+   "depth": "16",
+   "intensity": "0",
+   "source_code": "3",
+   "hour_min_sec": "07-43-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "SDQpost-00011",
+   "name": "地震(1902.05.--)",
+   "period": "近古—近现代",
+   "category": "灾害",
+   "kind": "event",
+   "record_type": "earthquake_sd",
+   "original_date": {
+    "calendar": "公历(proleptic Gregorian, 论文口径)",
+    "text": "1902.05.--",
+    "note": "Scientific Data 2026；格里历+北京时间；--表示缺失"
+   },
+   "gregorian": {
+    "precision": "month",
+    "start": {
+     "year": 1902,
+     "month": 5,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "gregorian",
+    "conversion_status": "as_paper_gregorian",
+    "display": "1902.05.--"
+   },
+   "ganzhi": {
+    "year": "壬寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "参考地震目录，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "region": "china_core_or_near",
+   "sources": [
+    {
+     "work": "Earthquake Catalog M>=4.7 (2300 BC–2024 AD) for China, Scientific Data 2026",
+     "url": "https://doi.org/10.6084/m9.figshare.31054762",
+     "role": "authority",
+     "note": "CC BY 4.0；Source码见 Sources 表"
+    }
+   ],
+   "geo": {
+    "lon": "117",
+    "lat": "29"
+   },
+   "magnitude": "5.8",
+   "magnitude_type": "Ms",
+   "depth": "0",
+   "intensity": "Ⅵ",
+   "source_code": "3",
+   "hour_min_sec": "00-00-00.0",
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   }
+  }
+ ]
+}

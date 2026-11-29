@@ -1,0 +1,77 @@
+{{Onesource|time=2018-08-20T13:26:04+00:00}}
+{{漢字}}
+《'''康熙字典'''》是一部成書於[[清朝]][[康熙]]五十五年（1716年）的[[漢字]][[字典]]，記錄了當時[[漢語]]中漢字的點畫寫法、音讀和義訓。作爲自漢代《[[說文解字]]》以來的字典之集大成者，於[[康熙]]年間由[[文華殿]][[大學士]]兼[[户部]][[尚书 (官职)|尚書]][[張玉書]]及[[經筵]]講官、[[文淵閣]]大學士兼[[吏部]]尚書[[陳廷敬]]擔任主编，参考[[明代]]的《[[字彙 (梅膺祚)|字汇]]》、《[[正字通]]》两书而經愈六年編纂完成，重印至今不輟。
+
+== 歷史 ==
+=== 敕編至刊行 ===
+康熙四十九年三月乙亥（初十）（西元1710年4月8日，星期二）<ref>{{Cite web |url=https://sinocal.sinica.edu.tw/ |title=存档副本 |access-date=2023-04-12 |archive-date=2020-09-05 |archive-url=https://web.archive.org/web/20200905100422/https://sinocal.sinica.edu.tw/ |dead-url=no }}</ref>下詔始修《康熙字典》<ref name="kaoshi">{{cite web|author=虞萬里|date=2009-01-06|title=《康熙字典》總閲官、纂修官行歷考實|url=http://www2.sass.org.cn/ctzg/articleshow.jsp?dinji=626&artid=64117|accessdate=2018-08-20|archive-url=https://web.archive.org/web/20180820234829/http://www2.sass.org.cn/ctzg/articleshow.jsp?dinji=626&artid=64117|archive-date=2018-08-20|dead-url=yes}}</ref>，設總閱官張玉書、陳廷敬，另有[[史夔]]、[[吳世燾]]、[[萬經]]、[[劉巗]]、[[周起渭]]、[[蔣廷錫]]、[[汪漋]]、[[勵廷儀]]、[[張逸少]]、[[趙熊詔]]、[[涂天相]]、[[王雲錦]]、[[賈國維]]、[[劉灝]]、[[梅之珩]]、[[陳璋]]、[[陳邦彥]]、[[王景曾]]、[[淩紹雯]]等二十八人任纂修官。康熙五十年張玉書病逝、賈國維因“行止不端”被革職，劉巗亦因《[[南山集]]》案被「革職僉妻，流三千里」，陳廷敬於五十一年四月逝世，五十二年淩紹雯、史夔先後辭世，五十三年周起渭去世。康熙五十五年（1716年）頒行，歷時六年。
+
+=== 王錫侯《字貫》案 ===
+[[乾隆]]四十二年（1777年），[[王錫侯 (乾隆舉人)|王锡侯]]著《[[字贯]]》一书，首次指出《康熙字典》在引证、释义等方面的缺點，然因對皇帝私名未做避諱缺筆處理，照大逆律處斬，其著作也被付之一炬，是為[[字貫案]]。
+
+=== 傳入日本 ===
+康熙五十五年刊行後，即傳入日本<ref name="kaoshi"></ref>。日本安永九年（1780年，乾隆四十五年），[[都賀庭鍾]]、[[都賀枚春]]著有《[[字典琢屑]]》。
+
+===續作===
+1915年中華書局以《康熙字典》為藍本編寫《[[中華大字典]]》；1918年又以《中華大字典》為藍本編寫《[[實用大字典]]》。日本國大成舘亦在1888年出版以《康熙字典》為藍本編寫的《明治字典》。
+
+[[File:Kangxi Dictionary - Chinese Dictionary Museum 2.JPG|left|thumb|200px|在中國山西省晉城市[[中華字典博物館]]展出的《康熙字典》。]]
+
+== 構成 ==
+《康熙字典》共載47,043<ref>{{Cite web |url=https://www.chinesecj.com/forum/forum.php?mod=viewthread&tid=195768 |title=《康熙字典》到底收了多少漢字？ |access-date=2023-05-28 |dead-url=no |archive-date=2023-05-28 |archive-url=https://web.archive.org/web/20230528135230/https://www.chinesecj.com/forum/forum.php?mod=viewthread&tid=195768 }}</ref>字頭。書按[[地支]]分為十二集，每集再分为上、中、下3卷，構成正文共36卷。以214个[[部首]]分类，一一列出《[[廣韻]]》、《[[集韻]]》、《[[韻會]]》、《[[唐韻]]》等韵书的音切，并注有「[[反切]]」、「[[直音]]」兩種注音。出處、及参考等，多引《[[尚书 (书)|尚書]]》、《[[孟子 (著作)|孟子]]》、《[[庄子 (书)|莊子]]》、《[[荀子 (書)|荀子]]》、《[[史記]]》、《[[左傳]]》等經、史、子、集之書為證。書中並按[[韻母]]、[[聲調]]以及[[音節]]分類排列韻母表及其對應[[漢字]]，另外附有《字母切韻要法》和《等韻切音指南》。
+
+序中稱本書「古今形體之辨，方言聲氣之殊，部分班列，開卷了然。無一義之不詳，一音之不備矣。」
+
+== 價值及影響 ==
+康熙字典承自有字書以來的歷史學術成果，又開先例，是爲中國古代第一部收字宏富、規模巨大、價值極高、影響廣泛的大型漢字[[字典]]，被稱爲中國辭書史上的一座豐碑，對中國辭書編纂史的研究有重大意義。且爲世上第一部以「字典」命名的字書。此書注重對[[汉字结构]]的[[分析]]和[[詞義]]的辨析。
+
+依照清代法律规定，凡读书人策应科举考试，书写字形必须以此書为正誤标准{{cn}}。因此，该书对学术界影响很大，成書之後，流行極廣，至今仍不失为一本有价值的语文工具书。其影響至今仍在漢字文化圈仍有體現，至今各國辭書乃至於[[統一碼]]仍有使用康熙字典的部首順序排列。康熙字典所載字體成爲印刷字體標準，至今的計算機字體仍有康熙字典的痕跡。《康熙字典》中收錄的[[康熙部首|部首偏旁]]也被統一碼單獨編碼。
+
+== 版本 ==
+《康熙字典》清朝[[內務府]]所發行的初版，稱爲「內府本」或殿版、[[武英殿]]版等。此外清代有各種木刻版。1780年，在日本出現木版翻刻版康熙詞典，稱爲「安永本」。[[晚清]]时，[[上海]]出现了好幾種[[影印本]]，[[中华书局有限公司|中华书局]]过去曾用[[同文书局]]的影印本为底本制成锌版，现在利用存版重印，并附[[王引之]]《字典考证》於后，以供参考。也有部分古籍出版社将《康熙字典》按照现代汉字字典版式重新排版，并附带笔画、拼音检索等。
+
+<gallery>
+File:Kangxi_Dictionary_1827.JPG|[[道光]]七年（1827年）重刊版
+File:K'ang_Hsi_Dict.png|20世纪初[[廣益書局]]版
+File:K'ang Hsi Dictionary.jpg|2005年[[香港中華書局]]版
+File:K'ang Hsi Dictionary China.JPG|2007年北京[[中华书局有限公司|中華書局]]版
+</gallery>
+
+==康熙字典體==
+康熙字典體是一類以《康熙字典》原書字形為基礎復刻而成的中文電腦字型。其製作方式通常為掃描《康熙字典》原書頁面，擷取其中字形，並經整理、修補與數位化處理後，製成可供電腦排版使用的中文字型。
+
+較早的康熙字典體字型由中國字型製作者厲向晨掃描製作。據媒體報導，其版權於2013年售予阿芙精油，作為該品牌私用字體。近年，馬來西亞《康熙字典網上版》站長陳強勤對《康熙字典》進行重校，並於2022年推出《康熙字典傳承版》，完整收錄《康熙字典》字頭47,043字<ref>{{Cite web|url=https://www.chinesecj.com/forum/forum.php?mod=viewthread&tid=195626|title=本站推出《康熙字典體》，支持47043字|access-date=2026-05-20|archive-url=https://web.archive.org/web/20260608083534/https://www.chinesecj.com/forum/forum.php?mod=viewthread&tid=195626|archive-date=2026-06-08|url-status=live}}</ref>
+。2026年4月，推出《康熙字典釋文體》第一版，收錄《康熙字典》釋文用字約二萬字；待校對完成後，預計將收錄五萬餘字<ref>{{Cite web|url=https://www.chinesecj.com/forum/forum.php?mod=viewthread&tid=1000092|title=《康熙字典釋文體》正式推出！|access-date=2026-05-20|archive-url=https://web.archive.org/web/20261025123203/https://www.chinesecj.com/forum/forum.php?mod=viewthread&tid=1000092|archive-date=2026-10-25|url-status=live}}</ref>。2026年6月，又推出《康熙字典渡部溫體》，完整收錄渡部溫《訂正康熙字典》47,043字<ref>{{Cite web |url=https://www.chinesecj.com/forum/forum.php?mod=viewthread&tid=1000218|title=《康熙字典渡部溫體》正式推出！}}</ref>。
+
+
+
+==參見==
+*[[康熙部首]]
+*[[傳承字形]]
+
+== 参考文献 ==
+{{Reflist}}
+
+== 延伸阅读 ==
+{{Wikisource further reading}}
+==外部連結==
+* [http://www.kangxizidian.com 康熙字典網上版] {{Wayback|url=http://www.kangxizidian.com/ |date=20220127085339 }}
+* [http://www.zdic.net 漢典（供查詢單字在康熙字典中的內容）] {{Wayback|url=http://www.zdic.net/ |date=20200908172253 }}
+* [http://zi.artx.cn/zi/ 在線康熙字典查詢] {{Wayback|url=http://zi.artx.cn/zi/ |date=20201212002116 }}
+* [http://kx.cdict.info/ 康熙字典] {{Wayback|url=http://kx.cdict.info/ |date=20210612151438 }} 線上康熙字典快速查詢
+* [http://kangxi.adcs.org.tw/kangxizidian/ 開放康熙字典] {{Wayback|url=http://kangxi.adcs.org.tw/kangxizidian/ |date=20210511163813 }}
+* [https://wakufactory.jp/densho/ndl/kouki/ 訂正康熙字典 EPUB版] {{Wayback|url=https://wakufactory.jp/densho/ndl/kouki/ |date=20210528165407 }}
+* [http://wytype.com/typeface/earlier/ TypeLand 康熙字典體] {{Wayback|url=http://wytype.com/typeface/earlier/ |date=20210808133149 }}{{zh-hans}}（由中国字体设计师厉向晨基于道光版《康熙字典》而開發的字體）
+* [https://www.kangxizidian.com/kxfont/ 康熙字典體傳承版] {{Wayback|url=https://www.kangxizidian.com/kxfont/ |date=20230511183530 }}（《康熙字典網上版》2022年重新校對《康熙字典》字頭所開發的字體）
+* [https://web.archive.org/web/20261025123203/https://www.chinesecj.com/forum/forum.php?mod=viewthread&tid=1000092 康熙字典釋文體] （《康熙字典網上版》2026年重新校對《康熙字典》釋文所開發的字體）
+* [https://www.chinesecj.com/forum/forum.php?mod=viewthread&tid=1000218 康熙字典渡部溫體] （《康熙字典網上版》2026年掃描渡部溫《訂正康熙字典》所製作的康熙字典體，支持47043字）
+
+{{辞书}}
+{{清朝欽定及奉敕編撰典籍|經}}
+[[Category:康熙]]
+[[Category:汉语字典]]
+[[Category:漢語音韻學]]
+[[Category:中古漢語]]
+[[Category:清朝官修典籍]]
+[[Category:漢字標準]]
+[[Category:1716年作品]]

@@ -1,0 +1,106 @@
+{{Multiple issues|
+{{refimprove|time=2013-7-25}}
+{{Expert needed|subject=地震|time=2024-02-22T18:31:21+00:00}}
+}}
+{{noteTA
+|G1=Earthquake
+}}
+{{Infobox earthquake
+| 标题=郯城大地震
+| 日期=1668年7月25日19时到21时之间([[清朝|清]][[康熙]]七年六月十七日戌时)
+
+| 规模={{M|s|8.5|link=yes}},{{M|w|8.5|link=y}}<ref name="GHEA">{{cite web |title=25 July 1668 Tancheng (Shandong) |url=https://emidius.eu/GEH/info/?en=1668.0725 |publisher=Global Historical Earthquake Archive |access-date=23 July 2021 |archive-date=2021-07-23 |archive-url=https://web.archive.org/web/20210723133040/https://emidius.eu/GEH/info/?en=1668.0725 |dead-url=no }}</ref>
+| 深度=22～28km之间，平均深度约为25km（刘正荣）<br>36km （高维明等，1987）
+| 震中={{coord|34.8|N|118.5|E|display=inline,title}} （宏观震中，高维明等, 1991）<br>{{coord|35.3|N|118.6|E}}[https://archive.org/details/20240223_20240223_1552 （《中国地震目录》）]
+| 断层= [[郯庐断裂带]]
+| 烈度= {{CSIS|12|[[郯城县|郯城]]、[[临沂市|临沂]]、[[莒州]]}}
+| casualties = 42,578–50,000+ 死亡
+| 受影响地区={{Qing Flag}}
+| tsunami = 可能
+| map2={{Location map|China Shandong|lat=34.8|long=118.5|width=250| mark = Bullseye1.png | marksize = 40|float=center|caption=}}
+| map2_caption = 震央在中國山東省的位置
+}}
+
+'''郯城大地震'''发生于[[中国]][[清]][[康熙]]七年农历[[六月十七]]戌时（1668年7月25日20时左右）。[[震央]]可能位於[[山东省]]东南部今[[郯城]]、[[临沂]]、[[临沭]]三县交界处。<ref name=csi01>{{Cite web |url=http://www.csi.ac.cn/publish/main/21/78/20120203150100984715480/index.html |title=华夏东部的旷古奇灾--1668年中国山东省郯城地震 |website=中国地震信息网 |date=2007-11-05 |access-date=2018-01-24 |archive-url=https://web.archive.org/web/20171019002330/http://www.csi.ac.cn/publish/main/21/78/20120203150100984715480/index.html |archive-date=2017-10-19 |dead-url=yes }}</ref>此次地震最大烈度达XII度，为中国東部历史上地震烈度的最高级别，是有记录以来全球陆上发生的最大规模的地震。<ref>Zhou, C., Diao, G., Geng, J. et al. Fault plane parameters of Tancheng M8½ earthquake on the basis of present-day seismological data. Earthq Sci 23, 567–576 (2010). https://doi.org/10.1007/s11589-010-0756-0</ref><ref name=":1">{{Cite web|title=CHINA: SHANDONG PROVINCE|url=https://www.ngdc.noaa.gov/hazel/view/hazards/earthquake/event-more-info/1054|access-date=9 Dec 2020|website=NGDC|archive-date=2021-07-25|archive-url=https://web.archive.org/web/20210725005731/https://www.ngdc.noaa.gov/hazel/view/hazards/earthquake/event-more-info/1054|dead-url=no}}</ref>受此此地震及次生灾害影响，有大约43,000至50,000人丧生。<ref name="Jianshe">{{cite journal |author1=Jianshe Lei |author2=Dapeng Zhao |author3=Xiwei Xu |author4=Mofei Du |author5=Qi Mi |author6=Mingwen Lu |date=2020 |title=P-wave upper-mantle tomography of the Tanlu fault zone in eastern China |journal=[[Physics of the Earth and Planetary Interiors]] |volume=299 |issue=106402 |page=106402 |bibcode=2020PEPI..29906402L |doi=10.1016/j.pepi.2019.106402 |doi-access=free}}</ref>
+
+== 地质构造 ==
+{{Main|郯庐断裂带}}
+这次地震的震中位于[[北京市|北京]]和[[上海市|上海]]之间，这里的地震活动很少。该地区150多年来没有发生过任何大地震<ref>{{Cite journal |last=Lei |first=Jianshe |last2=Zhao |first2=Dapeng |last3=Xu |first3=Xiwei |last4=Du |first4=Mofei |last5=Mi |first5=Qi |last6=Lu |first6=Mingwen |date=2020-02-01 |title=P-wave upper-mantle tomography of the Tanlu fault zone in eastern China |url=https://www.sciencedirect.com/science/article/pii/S0031920119302419 |journal=Physics of the Earth and Planetary Interiors |volume=299 |doi=10.1016/j.pepi.2019.106402 |issn=0031-9201 |access-date=2024-02-16 |archive-date=2023-12-11 |archive-url=https://web.archive.org/web/20231211200828/https://www.sciencedirect.com/science/article/pii/S0031920119302419 |dead-url=no }}</ref>。在历史上，只有7次估计震级大于{{M|s|6.0}}的地震发生。第一次有记录的地震发生在公元前70年的[[诸城市|诸城]]西北部，估计的震级为{{M|s|7.0}}或更大。距今最近的一次破坏性地震发生在1829年11月19日，发生在[[临沂]]附近，震级为{{M|s|6.75|link=yes}}。这些大地震发生在[[郯庐断裂带]]附近。<ref>{{cite journal |last1=Wang |first1=Jian |last2=Main |first2=Ian G. |title=Strong historical earthquakes and their relationships with the Tan-Lu fault system and modern seismicity in eastern China |journal=Natural Hazards |date=2023-01 |volume=115 |issue=1 |pages=539–564 |doi=10.1007/s11069-022-05565-8}}</ref>
+
+郯庐断裂带是中国东部最重要的断裂带之一，属于北-东北-南-西南走向的[[走滑斷層|右旋走滑断裂带]]，它的滑动速率估计每年约为1-2.6毫米。这条断层从长江附近的[[武穴市|武穴]]延伸2400公里(1500英里) ，穿过[[渤海]]，直至黑龙江的肇兴。它在其历史上曾多次演化，从[[晚三叠世]]到[[白垩纪|中白垩世]]，是一个左旋走滑断裂带，产生了200-740公里(120-460英里)的偏移。在晚白垩世，断裂带成为一个[[伸展構造|伸展构造区]]，产生[[裂谷]]，在一些地区有着了厚达10公里(6.2英里)的[[沉積物|沉积物]]。古近纪断裂活动停止，晚始新世此断裂带演化为右旋走滑断裂。这可能是对[[印度洋板块]]与[[欧亚板块]]碰撞和俯冲带来的构造变化的结果。
+
+==地震 ==
+[[File:郯城大地震的烈度图.jpg|thumb|深黑色部分为[[中国地震烈度表]]中的12级，向外依层递减]]
+{{tsl|en|earthquake rupture|地震破裂}}最先发生在郯庐断裂带的一段360公里长的[[沂沭断裂带]]。地震期间，沂沭断裂破裂，平均偏移9米。滑动主要为[[走滑構造|右旋走滑]]，[[逆冲断层|逆冲]]分量较小。地震反演表明，在近垂直的南北走向断层上存在一个160 km × 32 km的破裂区，地震中心深度介于22公里至28公里之间。<ref name="Zhou">{{Cite journal |last1=Zhou |first1=Cuiying |last2=Diao |first2=Guiling |last3=Geng |first3=Jie |last4=Li |first4=Yonghong |last5=Xu |first5=Ping |last6=Xu |first6=Xinliang |last7=Feng |first7=Xiangdong |title=Fault plane parameters of Tancheng M8½ earthquake on the basis of present-day seismological data |url=http://www.equsci.org.cn/fileDZXBEN/journal/article/dzxbywb/2010/6/PDF/es-2010-23-567.pdf|archive-url=https://web.archive.org/web/20220102220817/https://www.equsci.org.cn/fileDZXBEN/journal/article/dzxbywb/2010/6/PDF/es-2010-23-567.pdf|archive-date=2 January 2022 |journal=Earthquake Science |year=2010 |volume=23 |issue=6 |pages=567–576 |doi=10.1007/s11589-010-0756-0|bibcode=2010EaSci..23..567Z |doi-access=free }}</ref>通过洪积扇位错推测，地震产生的水平地表位移在左山，板泉，腾马最大；而垂直地表位移在石井，纪庄最大。这进一步说明此次地震的发震机理为南北逆冲，中断走滑，但此次地震总体的震源机制解为而右旋走滑<ref>{{cite journal |author1=晁洪太 |author2=李家灵 |author3=崔昭文 |author4=赵清玉 |title=与1668年郯城8(1/2)级地震断层有关的几个问题讨论 |date=1997 |issue=15(4) |pages=18-25 |url=http://www.nceqsci.com/article/id/1684 |accessdate=2024-02-23 |archive-date=2024-02-23 |archive-url=https://web.archive.org/web/20240223032940/http://www.nceqsci.com/article/id/1684 |dead-url=no }}</ref>。1688年7月26日和9月18日发生了三次[[餘震|余震]]，估计分别为{{M|s|6.25}}和{{M|s|6.0}}。另一次余震发生在1672年，估计为{{M|s|6.0}}<ref name="Wang">>{{cite journal |last1=Wang |first1=Jian |last2=Main |first2=Ian G. |title=Strong historical earthquakes and their relationships with the Tan-Lu fault system and modern seismicity in eastern China |journal=Natural Hazards |date=25 August 2022 |volume=115 |pages=539–564 |doi=10.1007/s11069-022-05565-8|s2cid=251815860 |doi-access=free }}</ref>。
+
+1987年对该断裂带的古地震研究表明，公元前6280年的一次类似规模的地震的的断层可能也是同一段断裂带。同样的断层（郯庐断裂带）也可能产生了这次事件以北700公里的[[海城大地震]]<ref name="Press75">{{Cite journal |last1=Press |first1=Frank |last2=Bullock |first2=Mary |last3=Hamilton |first3=Robert M. |last4=Brace |first4=William F. |last5=Kisslinger |first5=Carl |last6=Bonilla |first6=Manuel G. |last7=Allen |first7=Clarence R. |last8=Sykes |first8=Lynn R. |last9=Raleigh, C. |first9=Barry |last10=Knopoff |first10=Leon |last11=Clough |first11=Ray W. |date=1975 |title=Earthquake research in China |url=https://authors.library.caltech.edu/52562/1/eost1774.pdf |journal=[[Eos (magazine)|Eos]] |volume=56 |issue=11 |pages=838–881 |bibcode=1975EOSTr..56..838. |doi=10.1029/EO056i011p00838 |archive-url=https://web.archive.org/web/20220609172355/https://authors.library.caltech.edu/52562/1/eost1774.pdf |archive-date=9 June 2022 |last12=Hofheinz |first12=Roy Jr. |last13=Smith |first13=Peter G.}}</ref>。1969年郯庐断裂带又发生了[[1969年渤海地震|一次破坏性地震]]。
+
+== 震害情况 ==
+=== 人员伤亡 ===
+{| class="wikitable collapsible plainrowheaders floatright" style="clear:right; margin-left:7px; margin-top:0; margin-right:0; margin-bottom:3px; font-size:90%;"
+|+按地点分列的死亡人数<ref name="NGDC" >{{Cite journal |title=Significant Earthquake Information |url=https://www.ngdc.noaa.gov/hazel/view/hazards/earthquake/event-more-info/1054 |access-date=24 July 2022 |website=[[National Geophysical Data Center]] / World Data Service (NGDC/WDS): [[NCEI]]/WDS Global Significant Earthquake Database. [[NOAA]] National Centers for Environmental Information. |year=1972 |doi=10.7289/V5TD9V7K |author1=National Geophysical Data Center |archive-date=2021-07-25 |archive-url=https://web.archive.org/web/20210725005731/https://www.ngdc.noaa.gov/hazel/view/hazards/earthquake/event-more-info/1054 |dead-url=no }}</ref>
+!地区
+!死亡人数
+|-
+|[[莒县]]
+|>20,000
+|-
+|[[郯城县]]
+|>8,700
+|-
+|[[临沂市]]
+|>6,900
+|-
+|[[诸城市]]
+|>2,700
+|-
+|[[东营市]]
+|>1,000
+|-
+|[[莱芜市]]
+|大多数人死亡
+|-
+|胶州市
+|>90
+|-
+|[[潍坊市]]
+|>470
+|-
+|[[沂水县]]
+|1,725
+|-
+|[[即墨县|即墨]]
+|653
+|-
+|[[邹城市]]
+|>100
+|-
+|[[鱼台县]]
+|140
+|-
+|[[泗水县]]
+|>100
+|}
+震中附近地区的山东省郯城、沂州（今[[临沂]]）、莒州（今[[莒县]]），5万余人死亡<ref name=csi01/>（莒州死亡2万余，沂州死亡1.2万，郯城死亡8700余人），所有城廓、住宅、官署、庙宇等建筑物全部被毁，在南北延伸长约70余公里的形变带上，发生大规模的山崩地裂、地裂、地陷、涌水、喷沙等现象，山川地形发生了剧烈变化。江苏省海州[[赣榆县]]由于海滩隆起，黄海海水退去30华里。郯城“城楼垛口官舍民房并村落寺观，俱倒塌如平地”，“地裂泉涌，上喷二三丈高”，“地裂处或缝宽不可越，或深不敢视”<ref>康熙《郯城县志》</ref>。遭受地震破坏的范围约19万平方公里，包括山东大部、江苏和安徽北部的150多个州县。此次地震的有感半径达到800多公里，面积约100万平方公里，包括山东、江苏、安徽、河南、浙江、江西、湖北、直隶、陕西、山西、福建等省及[[朝鲜王朝|朝鲜]]，留下有关这次地震记载的多达410余州县。
+
+=== 可能的海啸 ===
+历史记录还记载了该地区可能发生的[[海啸]]。据记载，沿海城市被洪水淹没，河水泛滥。<ref name="Tsunami">{{Cite web |last=National Geophysical Data Center / World Data Service (NGDC/WDS): NCEI/WDS Global Significant Tsunami Database. NOAA National Centers for Environmental Information |title=Tsunami Event Information |url=https://www.ngdc.noaa.gov/hazel/view/hazards/tsunami/event-more-info/300 |access-date=31 March 2021 |publisher=NOAA National Centers for Environmental Information |doi=10.7289/V5PN93H7 |archive-date=2023-06-20 |archive-url=https://web.archive.org/web/20230620223343/http://www.ngdc.noaa.gov/hazel/view/hazards/tsunami/event-more-info/300 |dead-url=no }}</ref>
+
+== 參見 ==
+* [[郯廬斷裂帶]]
+* [[郯城麥坡地震活斷層遺址]]
+* [[棗莊熊耳山崩塌開裂地震遺址]]
+
+==参考文献==
+{{Reflist|30em}}
+
+{{中国地震}}
+
+[[Category:中国海啸]]
+[[Category:临沭县]]
+[[Category:郯城县]]
+[[Category:临沂历史]]
+[[Category:1660年代中国地震]]
+[[Category:1668年地震]]
+[[Category:清朝山东]]
+[[Category:山东地震]]

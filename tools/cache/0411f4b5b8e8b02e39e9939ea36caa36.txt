@@ -1,0 +1,126 @@
+{{noteTA
+|G1=People
+|G2=Country
+|1=zh:佐治;zh-hans:乔治;zh-hk:佐治;zh-sg:乔治;zh-tw:喬治;zh-cn:乔治
+}}
+[[File:LordMacartneyEmbassyToChina1793.jpg|thumb|馬戛爾尼覲见乾隆]]
+{{中英关系}}
+'''馬戛爾尼使團'''（{{langx|en|Macartney Embassy}}）是[[英国]]首個派到[[中国]]的使團，以其領導者[[第一代馬戛爾尼伯爵喬治·馬戛爾尼|馬戛爾尼伯爵]]命名，其出使於1792年，並於次年抵華<ref name="徐中約"/>{{rp|153}}。此使團的使命是打開東方與英國之間的貿易，並與中國發展外交關係<ref name="徐中約"/>{{rp|153}}。使團最後成功覲見了當時中國的統治者——[[清朝]][[乾隆帝]]，但因覲見禮儀等問題發生爭議，使團的請求被全部拒絕，最後無功而返，是一次徹底的外交失敗<ref name="史綱"/>{{rp|38-40}}。
+
+馬戛爾尼使團的外交挫敗反映出當時中英兩國的外交觀念存在巨大差距，此後兩國的外交糾紛亦越來越多。<ref name="史綱"/>{{rp|40}}
+
+== 背景 ==
+=== 清朝 ===
+{{See also|鴉片戰爭#背景|華夷秩序|朝貢|海禁|一口通商}}
+公元十九世紀以前，中西沒有[[邦交]]，其原因有二<ref name="蔣廷黻">{{cite book |author=蔣廷黻 |author-link=蔣廷黻|title=中國近代史 |publisher=商務印書館 |location=香港 |isbn=9789620744815 |edition=第一版}}</ref>{{rp|2}}。在經濟層面，中國地大物博，農業社會自給自足，對外通商只是「嘉惠遠人」、用以羈縻懷柔的政策<ref name="王建秋">{{cite book |author1=王建秋 |title=中國近代史 | url = https://books.google.com/books?id=I9g5AAAAMAAJ&q=天朝上國+蠻夷
+| date=1965 | location=台北市 | publisher=王建秋 | oclc=815627755}}</ref>；加上中西相隔遙遠、交通不便，因此商業發展不大<ref name="蔣廷黻"/>{{rp|2}}。在政治層面，中國自視為[[天朝上國]]（[[宗主國]]），視外國為蠻夷（[[從屬國|藩屬國]]），認爲洋人到來都是傾心慕化和[[朝貢|納貢稱臣]]<ref name="王建秋"/>；其時中國不承認他國的平等地位，把來華的西洋人當作[[琉球]]人、[[高麗]]人看待，外人到來必須尊中國為上國並以[[朝貢|藩屬]]自居。當時中國認爲沒有聯絡外邦的必要，並無「[[外交]]」的觀念，對外只有「剿夷」和「撫夷」兩種政策，這個體統和儀式問題就成爲邦交的大阻礙<ref name="蔣廷黻"/>{{rp|2}}。
+
+自1759年（乾隆二十四年）起，[[一口通商|廣州是唯一通商口岸]]，對於外商的限制更嚴，勒索更重，令外商更爲不滿<ref name="史綱"/>{{rp|37}}。以往廣州有「稽查管束夷人條例」，至此[[兩廣總督]]再訂立《[[防範外夷規條]]》五事，主要用意在於制止外人與人民往來<ref name="史綱"/>{{rp|37}}，內容包括嚴禁外商在廣州過冬、外商必須居於商館等<ref name="史綱"/>{{rp|37}}。此後清政府對規條進行了多次增補，如規定外人不得坐轎、不得學習中文，外國婦女不得進入廣州等<ref name="徐中約">{{cite book |author1=徐中約 |translator1=計秋楓|translator2=朱慶葆 |others=茅家琦、錢乘旦校 |title=中國近代史|volume=第1卷 |date=2001 |publisher=香港中文大學出版社 |isbn=9622019870 |edition=重印 }}</ref>{{rp|148}}。除來華貿易外，規定[[武器]]、米糧、[[硝]][[硫磺|磺]]、鐵鍋、廢鐵和各種鐵器都不准出口，[[蠶絲]]、[[綢緞]]也有出口數量規定。
+
+1760年（乾隆二十五年），清政府恢復[[公行]]制度<ref name="广州十三行">{{Cite web |title=广州十三行：以官制商 以商制夷 |url=http://finance.sina.com.cn/g/20051225/11052226076.shtml |accessdate=2014-12-01 |date=2005-12-25 |publisher=新浪財經網 |language=zh-cn |dead-url=no |archive-url=https://web.archive.org/web/20141129025126/http://finance.sina.com.cn/g/20051225/11052226076.shtml |archive-date=2014-11-29 }} {{Wayback|url=http://finance.sina.com.cn/g/20051225/11052226076.shtml |date=20141129025126 }}</ref>。公行專辦對外貿易，對外商嚴加限制，不准外商與清朝官員直接接觸，指定須由公行與外商聯繫，使公行成為外商與中國官府聯繫的中介<ref name="广州十三行"/>。此外，行商税吏巧立名目，額外費用多達60多種，引起外商不滿，並助長了走私風氣<ref name="羅雲">{{cite book |author1=羅雲 |title=細說清代戰爭 
+| url = https://books.google.com/books?id=04p6AAAAIAAJ&q=稅吏|date=1975 
+| location=台北市 |publisher=祥雲出版社 | oclc=22827922}}</ref>。加上「一口通商」令原本產於[[江蘇]]、[[浙江]]、[[福建]]等地的[[生絲]]和[[茶葉]]全須運往廣州，造成運輸費用劇增和茶葉變質的問題，這都讓外商更爲不滿<ref name="王新龍">{{cite book |author1=王新龙 |title=大清王朝3 |date=2013-11-20 |publisher=青苹果数据中心 |url=https://books.google.com.hk/books?id=sfsdAgAAQBAJ&lpg=PA1&dq=%E5%A4%A7%E6%B8%85%E7%8E%8B%E6%9C%9D3&hl=zh-TW&pg=PA1#v=onepage&q=%E5%A4%A7%E6%B8%85%E7%8E%8B%E6%9C%9D3&f=false |language=zh}}</ref>。
+
+=== 英國 ===
+馬戛爾尼啟航前，近乎瘋狂的“[[中国风|中國熱]]”在[[歐洲]]已經風行百年。在一百多年的“中國熱”期間，歐洲社會各界熱衷於模仿中國的藝術風格和生活習俗，以致形成一種被稱為“漢風”（Chinoiserie）的時尚。這種時尚直接導致了[[絲綢]]、[[瓷器]]、[[茶葉]]等中國商品的大量湧入。這也讓當時從事中歐貿易的商人們大發橫財。到1692年時，成立不過90年的[[荷蘭東印度公司]]贏利總額已超過1億法鎊。巨大的商業利益強烈地吸引著日漸強大的大英帝國。<ref name="家族往事">{{cite web|url=http://history.news.163.com/09/0211/08/51S1KPRE00011247.html|title=不愿下跪的先祖：马戛尔尼家族往事|date=2009-02-11|publisher=网易历史频道|language=zh|access-date=2017-05-27|archive-url=https://web.archive.org/web/20180629074435/http://history.news.163.com/09/0211/08/51S1KPRE00011247.html|archive-date=2018-06-29|dead-url=yes}} {{Wayback|url=http://history.news.163.com/09/0211/08/51S1KPRE00011247.html |date=20180629074435 }}</ref>
+
+[[洪任輝]]事件發生以後，廣州外商所受的壓迫更甚，糾紛更多<ref name="蔣廷黻"/>{{rp|38}}；1784年「赫符斯號(Lady Hughes)」炮手處死案使得外國人的不安全感達到頂點，也加劇了其對[[一口通商|廣州貿易體系]]的普遍不滿情緒<ref name="徐中約"/>{{rp|151}}<ref name="史綱"/>{{rp|38}}。當時歐洲人視乾隆皇帝爲一個模範的開明君主<ref name="蔣廷黻"/>{{rp|5}}；英國人認爲，在廣州的諸多弊端陋習並不爲清廷所知，爲了減少摩擦、發展貿易，並通過直接接觸中國中央政權以令中英外交關係正常化，英國決定向中國派遣一個官方使團<ref name="徐中約"/>{{rp|152}}。
+
+1787年（乾隆五十二年），英國派出以[[查爾斯·艾倫·卡斯卡特]]為正使的使團訪華，是英國政府第一次遣使來華，目的是擴大對華貿易，增開通商口岸。此次出使因卡斯卡特在來華途中病逝而夭折<ref>{{Cite web |title=英國首次遣華使團的夭折 |url=http://sinology.cssn.cn/zwjl/201605/t20160510_3312927.shtml |author=侯毅 |date=2009-11-16 |dead-url=no |website=[[中國社會科學院]]國外中國學研究中心 |access-date=2018-10-10 |archive-url=https://web.archive.org/web/20181010213611/http://sinology.cssn.cn/zwjl/201605/t20160510_3312927.shtml |archive-date=2018-10-10 }} {{Wayback|url=http://sinology.cssn.cn/zwjl/201605/t20160510_3312927.shtml |date=20181010213611 }}</ref>。1792年（乾隆五十七年）農曆十月，英國商人波朗、亞免、質臣等來廣州，奉國王[[喬治三世]]命向廣東總督報告說：「因前年大皇帝萬壽未申祝厘，今遣使臣馬加爾尼等將由天津入貢。」總督郭世勳轉奏乾隆帝，乾隆帝諭「-{准}-其所請」。<ref name=":0">{{Cite wikisource|title=《清朝柔遠記·卷六·癸丑乾隆五十八年（公元一七九三年》|wslink=清朝柔遠記/卷06#○癸丑乾隆五十八年（公元一七九三年）|author=|date=|wslanguage=zh}}</ref>
+
+== 經過 ==
+=== 出發 ===
+1792年9月26日，英国政府正式任命曾出使[[俄羅斯帝國|俄國]]並擔任過[[印度]][[孟加拉]]長官的[[喬治·馬戛爾尼，第一代馬戛爾尼伯爵|喬治·馬戛爾尼]]（George Macartney）为正使，[[乔治·伦纳德·斯当东|乔治·司当东]]（George Thomas Staunton）为副使<ref name="史綱"/>{{rp|39}}，以贺[[乾隆帝]]八十大寿为名，由[[朴茨茅斯|朴茨茅斯港]]出使[[中国]]。
+
+这个使团由三艘船构成，分别是皇家海军64门火炮的{{le|獅子號 (1777)|HMS Lion (1777)|狮子号}}、[[英國东印度公司]]的1200吨三桅帆船{{le|印度斯坦號 (1795)|HMS Hindostan (1795)|印度斯坦号}}和两桅杆帆船杰克号，这是[[西欧]]国家首次向中国派出正式使节。使團隨員80餘人，包括天文數學家、藝術家、醫生，和700名水手，費用歸東印度公司負擔<ref name="史綱">郭廷以：《近代中國史綱》，香港：中文大學出版社，1979年</ref>{{rp|39}}。所攜「貢品」，約值15,000餘[[英鎊]]，內有天文、地理儀器、圖書、毯氈、軍用品、車輛、船式，總計600箱，俱為用心選購，以表示英國之文明<ref name="史綱"/>{{rp|39}}。
+
+英國政府給馬戛爾尼的訓令要他竭力遷就中國的禮俗，惟必須表示中英的平等<ref name="蔣廷黻"/>{{rp|5}}。
+
+=== 抵達中國 ===
+1793年（乾隆五十八年）6月19日，使團船隊抵達[[廣州]]，隨後使團經[[舟山]]和[[大沽]]一路北上<ref name="徐中約" />{{rp|154}}。乾隆皇帝對第一個英國「[[朝貢]]」使團因爲傾慕天朝並前來恭賀他的壽辰，感到十分欣慰，於7月24日和8月1日兩次發出上諭，下令要體面地、不卑不亢地接待該使團，以顯示天朝的懷柔之恩<ref name="徐中約" />{{rp|154}}。但後來乾隆帝對馬加爾尼自稱「欽差」感到不悅，於8月6日下旨，按照禮儀馬加爾尼應該稱「貢使」<ref name="Peyrefitte2013"/>{{rp|88}}。使團在[[天津]]受到熱情款待，一眾車馬裝載著600箱禮品，浩浩蕩蕩地運往北京；雖然馬戛爾尼的座船上被插上「𠸄咭唎貢使」字樣的小旗，但他卻決定不作抗議<ref name="徐中約" />{{rp|154}}。8月，馬戛爾尼一行抵達[[北京]]<ref name="史綱"/>{{rp|39}}。馬戛爾尼在[[頤和園]]下榻5天之久，隨後於9月2日前往北京以北約一百英里處、長城外的[[热河 (地名)|熱河]]（今[[承德市]]），乾隆帝正在那裏避暑<ref name="徐中約" />{{rp|154}}。
+
+當乾隆帝聽到馬戛爾尼不願行磕頭禮的消息時，他不免感到不悅<ref name="徐中約" />{{rp|154}}。8月14日，乾隆發出上諭，宣稱所有到天朝進貢者都要行[[三跪九叩之禮]]，即便國王親自到訪，也一律行此禮<ref name="徐中約" />{{rp|154}}。後來，英國使團有條件地答應，條件為將來中國派使團到倫敦時亦須向英王行跪拜禮，或是中國官員向使團所帶來的英王畫像行跪拜禮，但清廷官員拒絕接受<ref name="蔣廷黻"/>{{rp|5}}。最後，乾隆帝在情緒頗佳時做出了讓步，同意馬戛爾尼在覲見時如其向英王般單膝下跪，但免去[[吻手禮]]<ref name="徐中約" />{{rp|155}}。
+
+=== 覲見乾隆帝 ===
+[[File:The_Reception.JPG|缩略图|250x250像素|[[詹姆斯·吉尔雷]]所绘此事漫画]]
+9月14日（[[八月初十]]），乾隆帝正式接见使团<ref name="徐中約"/>{{rp|155}}。馬戛爾尼與斯當東盛裝出席，他們行了事先談妥的修訂禮儀——單膝下跪——儘管日後中國方面的記載毫無根據地稱，馬戛爾尼在皇上駕臨之際惶恐萬狀，「身不由己地雙膝跪下」<ref name="徐中約" />{{rp|155}}。行禮過後，馬戛爾尼親手將英國國王的國書呈遞給乾隆帝<ref name="徐中約" />{{rp|155-156}}。
+
+隨後，英国使团向清政府赠送了一批国礼，其中包括：[[前膛火器|前膛枪]]等武器、[[望远镜]]、[[地球仪]]等[[天文学]]仪器、[[钟表]]和一艘英国最先进的110门[[炮舰]]模型。對於英國人在大型禮物上的擺譜，清廷工匠、官員認為天球、地球之類的與清宮所陳列者並無差別，而裝飾反而不如中國，[[玻璃]]掛燈也與[[圓明園]]中者無異，所謂需要專人裝配的鐘錶，其方法「並無（早前所宣稱般）奇巧」，和北京城內鐘錶匠的作法相同。乾隆在看到禮物之後，覺得英使不過是誇大其詞，因為「所稱奇異之物，只覺視等平常耳」，馬加爾尼本人也驚嘆清朝宫中的物品不输於訪華團從英国送來的禮物<ref>张晓川[http://www.thepaper.cn/newsDetail_forward_1386155 《外交大话的背后：乾隆缘何高冷拒英使》] {{Wayback|url=http://www.thepaper.cn/newsDetail_forward_1386155 |date=20171207063734 }}，瀛寰新谭，2015-10-17</ref>。
+
+中英雙方交換禮品後，乾隆帝設宴款待使團。離席後，乾隆帝親自賦詩一首，以記錄此盛事：<ref name="徐中約" />{{rp|156}}{{Quote|[[葡萄牙|博都雅]]昔修職貢，[[英國|𠸄咭唎]]今效藎誠。
+豎亥橫章輸近步，祖功宗德逮遙瀛。
+
+視如常卻心嘉篤，不貴異聽物詡精。
+懷遠薄來而厚往，衷深保泰以持盈。|清高宗弘曆《紅毛𠸄咭唎國王差使臣嗎嘎爾呢貢至詩以誌事》<ref>{{cite web |author1=香港教育局, 香港故宮文化博物館 |title=細說文物——中國歷史教學資源冊 |url=https://www.hkpm.org.hk/files/page/learning-resources/1/The-Stories-Within-Teaching-Chinese-History-Through-Objects_Student-1681727328.pdf |website=香港故宮文化博物館 |accessdate=2023-12-02 |archive-date=2023-12-02 |archive-url=https://web.archive.org/web/20231202031813/https://www.hkpm.org.hk/files/page/learning-resources/1/The-Stories-Within-Teaching-Chinese-History-Through-Objects_Student-1681727328.pdf |dead-url=yes }}</ref>}}
+
+=== 請求遭駁 ===
+9月26日，使團返回北京<ref name="徐中約"/>{{rp|156}}。筋疲力盡的馬戛爾尼正飽受風濕病痛的折磨，他再三試圖與[[軍機大臣]][[和珅]]就拓展商務和交換使節等事宜開始談判，和珅起初不作答覆，後來他含糊地指出，英國使節應該將其寫成備忘錄呈上<ref name="徐中約"/>{{rp|156-157}}。馬戛爾尼隨即在10月3日以英王陛下的名義呈送了一份照會<ref name="徐中約"/>{{rp|157}}，請求：
+#將貿易擴展到[[舟山]]、[[寧波]]和[[天津]]；
+#依照[[俄羅斯帝國|俄羅斯]]人之先例，允許英商在北京設立貨棧，以銷售貨物；
+#在舟山附近指定一座小島供英商居住、存貨和停泊船隻；
+#在[[廣州]]附近指定一小塊地供英商居住，並允許其自由來往廣州和[[澳門]]；
+#取消或降低廣州與澳門之間的[[關稅]]；
+#明確訂定並公開英商應繳的稅額，不另加徵收。<ref name="徐中約"/>{{rp|157}}
+
+其後，軍機大臣[[和珅]]將乾隆皇帝致英王[[喬治三世]](King George III)的敕書和禮物發給馬戛爾尼，含有逐客之意<ref name="史綱"/>{{rp|39}}。敕諭的措辭全是上國口吻<ref name="史綱"/>{{rp|39}}。乾隆皇帝在第一份日期爲10月3日的敕諭中宣稱，雖然中國甚爲嘉許英國「傾心向化」、遣使前來的恭順之誠，但無法滿足英方派代表來北京居住的請求，理由是「與天朝禮制不合」<ref name="徐中約"/>{{rp|157-159}}；並在結尾傲慢地聲稱：「爾國王惟當善體朕意，益勵款誠，永矢恭順，以保義爾有邦，共享太平之福。」而在另一份單獨給英王的敕書中，乾隆帝駁回了馬戛爾尼的全部六項請求，稱這些請求是不可行的且不會產生什麼好的結果<ref name="徐中約"/>{{rp|158}}。節錄如下：{{Quote|天朝物產豐盈，無所不有，原不藉外夷貨物以通有無……今爾使臣於定例之外，多有陳乞，大乖仰體天朝加惠遠人、撫育四夷之道。}}最後，乾隆告誡英王，如果英船駛至浙江、天津，清朝必定驅逐<ref name="史綱"/>{{rp|39}}。
+
+=== 離開中國 ===
+[[File:ChineseSoldierByWilliamAlexander1793.JPG|缩略图|中國士兵，[[威廉·亚历山大_(英国画家)|亞歷山大]]繪。]]
+清廷認爲外交談判是完全不適宜的，急於讓馬戛爾尼使團在10月9日前離開北京<ref name="徐中約"/>{{rp|157}}。
+
+使团离开北京後，经[[京杭大运河]]往[[杭州]]等地参观。在游历了[[中国东部]]之后，11月9日，使团抵达杭州，12月9日抵达[[广州]]，[[两广总督]][[覺羅長麟]]在广州送行。之后，使团在[[澳门]]停留了一段时间，并于1794年3月17日离开中国，9月6日回到英国[[朴次茅斯]]军港。馬戛爾尼的隨員安德遜說：{{cquote|我們的整個故事只有三句話：我們進入北京時像乞丐；在那里居留時像囚犯；離開時則像小偷。<ref>佩雷菲特：《[http://www.tianyabook.com/lishi/tingzhidediguo/1.htm 停滯的帝國]》 {{Wayback|url=http://www.tianyabook.com/lishi/tingzhidediguo/1.htm |date=20191115121020 }}</ref>}}
+
+這次耗費了英國人78,522英鎊的使命，以徹底失敗告終<ref name="徐中約"/>{{rp|159}}。不過，馬戛爾尼在中國五個多月，接觸不少中央、地方官員，見聞了不少政治、軍事、社會實情，深感中國人的知識淺陋，官吏貪污，人民困苦，武備廢弛，一切虛有其表<ref name="史綱"/>{{rp|40}}。馬戛爾尼和他的随从团员撰写了大量的回忆录，成为了欧洲研究清朝的珍贵资料<ref name="ifeng"/>；隨同使團出訪的畫家[[威廉·亚历山大_(英国画家)|威廉·亚历山大]]，也留下許多18世紀中國的紀錄。<ref>Banks, Joseph. Papers of Sir Joseph Banks; Section 12: Lord Macartney's embassy to China; [http://www2.sl.nsw.gov.au/banks/series_62/62_view.cfm Series 62: Papers concerning publication of the account of Lord Macartney's Embassy to China, ca 1797.] {{Wayback|url=http://www2.sl.nsw.gov.au/banks/series_62/62_view.cfm |date=20170603234614 }} [State Library of New South Wales.]</ref>
+
+馬戛爾尼在总结自己失败的原因时，他认为是翻译水準过低导致的<ref name="ifeng">{{cite web|url=http://news.ifeng.com/history/zhongguogudaishi/detail_2012_01/21/12112950_1.shtml|title=《马戛尔尼总结访华失败原因：翻译水平过低导致》|accessdate=2012-01-21|author=马谧挺|publisher=凤凰网|language=zh|archive-date=2012-01-21|archive-url=https://web.archive.org/web/20120121100126/http://news.ifeng.com/history/zhongguogudaishi/detail_2012_01/21/12112950_1.shtml|dead-url=no}} {{Wayback|url=http://news.ifeng.com/history/zhongguogudaishi/detail_2012_01/21/12112950_1.shtml |date=20120121100126 }}</ref>。對於中國，馬戛爾尼得出結論稱，清朝「不過是一個泥足巨人，只要輕輕一抵就可以把他打倒在地」<ref name="讀者">{{cite book |title=读者, 第 1-12 期 |publisher=甘肃人民出版社, 2009 |page=37 |url=https://books.google.com.hk/books?id=NvoyAQAAIAAJ |language=zh |access-date=2022-07-16 |archive-date=2022-07-16 |archive-url=https://web.archive.org/web/20220716080255/https://books.google.com.hk/books?id=NvoyAQAAIAAJ |dead-url=no }}</ref>{{rp|37}}，馬戛爾尼同時指出：{{cquote|清政府的政策跟自負有關，它想凌駕於各國之上，但目光如豆，只知道防止人民智力進步……當我們每天都在藝術和科學領域前進時，他們實際上正在變為半野蠻人。<ref name="讀者"/>{{rp|37}}}}
+
+== 後續 ==
+=== 外交困境 ===
+{{Wikisource|乾隆皇帝頒給𠸄咭利國王勅書}}
+{{Quotation|天朝撫有四海…奇珍異寶並無貴重，爾國王此次裔進各物，念其誠心逮獻，特諭該管衙門收納，其實天朝…種種貴重之物，梯航畢集，無所不有…然從不貴奇巧，並無更需爾國製辦物件。|[[乾隆帝]]|賜英吉利國敕書|《[[清朝柔遠記]]》<ref>{{cite wikisource|wslink=清朝柔遠記/卷06#○癸丑乾隆五十八年（公元一七九三年）|title=《清朝柔遠记·卷六·癸丑乾隆五十八年》}}</ref>}}
+
+馬戛爾尼使團歸國後，乾隆皇帝又傳國書給英王喬治三世，更加深入地解釋了中國拒絕馬加爾尼一系列通商请求的原因<ref name=":0" />。但這封信仍將英國人視之為「外夷」，而其最後一句話命令英王「凛遵毋忽」，更把英國當成了中國[[藩屬]]<ref>{{Cite book
+ |author    = E. Backhouse
+ |author2   = J. O. P. Bland
+ |title     = Annals & Memoirs Of The Court Of Peking
+ |url       = https://archive.org/details/annalsmemoirsoft002081mbp/page/322/mode/1up
+ |location  = Boston
+ |publisher = Houghton Mifflin
+ |year      = 1914
+ |pages     = 322-331
+}} [https://sourcebooks.fordham.edu/mod/1793qianlong.asp HTML] {{Wayback|url=https://sourcebooks.fordham.edu/mod/1793qianlong.asp |date=20260312074626 }}</ref><ref name="（清）魏源2011">{{cite book|author=（清）魏源|title=甲编89 《魏源全集 七》|url=https://books.google.com/books?id=qfTFDwAAQBAJ&pg=PT175|date=2011-02-01|publisher=岳麓書社 |isbn=978-7-999078-10-4|pages=175–177}}</ref><ref>{{cite news|url=http://www.zgdazxw.com.cn/culture/2020-03/09/content_302834.htm|title=中西方文明的碰撞——一份特殊的《英國國王喬治三世致乾隆皇帝信》賀禮|author=石文蘊|newspaper=中國檔案報|date=2020年3月6日|newspaper=《中国档案报》
+|page=第四版|archive-date=2020-08-06|archive-url=https://web.archive.org/web/20200806190534/http://www.zgdazxw.com.cn/culture/2020-03/09/content_302834.htm}}</ref>。兩年後，英王喬治三世致信乾隆皇帝說，希望「相依相交，公平恩待」，乾隆皇帝的回答是要他「益利盡誠，永承恩眷」，可見中英雙方在外交觀念上南轅北轍。<ref name="史綱"/>{{rp|40}}
+
+[[File:Charte von China - und den angräzenden ländern und völkerschaften so wie sie dem jetzingen Kaiser Tschien-Long LOC 2011585248.jpg|thumb|從進獻給乾隆帝的地圖衍生的中國地圖，1798年]]
+馬戛爾尼失敗後仍堅持認爲中國政府並不拒絕對外交往，他極力推薦[[乔治·伦纳德·斯当东|斯當東]]再次出使中國，但隨著斯當東的突然癱瘓及隨後在1801年的去世，使得這一計劃被擱置<ref name="徐中約"/>{{rp|159}}。由於缺乏率領使團的合適人選，加上英國被捲入[[拿破侖戰爭]]，使得所有的訪華行動被無限期拖延<ref name="徐中約"/>{{rp|160}}。直到1815年[[維也納會議]]後，[[歐洲]]恢復和平，英國決定再派使團出使中國，人選為[[阿美士德]]（Lord Amherst）<ref name="徐中約"/>{{rp|160}}，其主要使命是確定[[英國東印度公司]]在廣州權益、中國不得任意停止貿易、英人得自由與華商買賣、推廣口岸等<ref name="史綱"/>{{rp|41}}。
+
+1816年（[[嘉慶]]二十一年），[[阿美士德使團]]抵達天津，跪叩禮節問題隨之而來<ref name="變局">{{Cite book |title=《近代中國的變局》 |last=郭廷以 |publisher=聯經 |year=1987 |location=台北}}</ref>{{rp|20}}。[[嘉慶皇帝]]認為英使拒行此禮，是存心違抗，必須預行演習，否則不准瞻覲<ref name="變局"/>{{rp|20}}。阿美士德被帶至[[圓明園]]宮門附近，仍拒行三跪九叩之禮；[[嘉慶皇帝]]認爲「中國為天下[[共主]]，豈能如此侮慢倨傲？」，立即下令將阿美士德使團驅逐出國<ref name="史綱"/>{{rp|39}}。
+
+隨著馬戛爾尼與阿美士德兩次旨在和平談判的努力都以失敗告終，英國既不能放棄對華貿易，也無法服從中國的對待，只剩下武力改變現狀的選擇<ref name="徐中約"/>{{rp|162}}；另一邊廂，自視爲天下共主的清朝也對英國使團的大不敬感到難以容忍，嘉慶皇帝甚至有意中斷與英國的貿易和來往<ref name="徐中約"/>{{rp|162}}。結果，中英兩國的外交衝突愈演愈烈，為[[鴉片戰爭]]埋下伏線<ref name="徐中約"/>{{rp|162}}。
+
+=== 叩頭文化 ===
+馬戛爾尼使團被要求[[叩頭]]覲見乾隆皇帝，後來英國人將「叩頭」音譯成英語的「kowtow」，視其為中國「傲慢與固執」的極端象徵。18世紀後期，來華貿易的其他西方國家也越發抵制叩頭。第六任[[美國]]總統[[約翰·昆西·亞當斯]]（John Quincy Adams）更認為，鴉片戰爭的導火線不是鴉片，而是叩頭<ref>{{cite news |last1=Qing |first1=Ziyu |title=磕頭：禮儀、歷史與權力 |url=https://cn.nytimes.com/culture/20180705/wod-kowtow/zh-hant/ |newspaper=紐約時報中文網 |date=2018-07-05 |language=zh-hant |accessdate=2024-09-02 |archive-date=2024-09-02 |archive-url=https://web.archive.org/web/20240902041219/https://cn.nytimes.com/culture/20180705/wod-kowtow/zh-hant/ |dead-url=no }}</ref>。時至今日，英文裡「kowtow」一字依然可以是一個貶義詞<ref>{{cite news |last1=Lim |first1=Lisa |title=How ‘kowtowing’ acquired a negative connotation in English |url=https://www.scmp.com/magazines/post-magazine/article/2101547/how-kowtowing-acquired-negative-connotation-english |newspaper=南華早報雜誌 |date=2017-07-07 |language=en |access-date=2025-12-03 |archive-date=2026-05-21 |archive-url=https://web.archive.org/web/20260521092005/https://www.scmp.com/magazines/post-magazine/article/2101547/how-kowtowing-acquired-negative-connotation-english |url-status=live }}</ref>，除了「叩頭」這個禮儀意思之外，也有「過度卑躬屈膝」的意思<ref>{{cite web |author=<!-- not stated --> |date= |title=kowtow |url=https://www.merriam-webster.com/dictionary/kowtow |website=韋氏詞典 |location= |publisher= |access-date=2025-12-03 |archive-date=2026-04-24 |archive-url=https://web.archive.org/web/20260424121404/https://www.merriam-webster.com/dictionary/kowtow |url-status=live }}</ref>
+
+== 評價 ==
+現代研究指出，雖然信中表現出妄自尊大的一面，但往往斷章獨引「天朝物产丰盈，无所不有，原不藉外夷货物以通有无」這句話證明清朝「閉關鎖國」。另外，清廷限制英國只能在廣州一口通商，是為了防止澳門被霸佔的情況重演，一些國家仍然可到四口通商<ref name="中國航海學會">中國航海學會《中國航海史（古代航海史）》，人民交通出版社，北京，第321-325頁</ref><ref name="劉軍">劉軍《明清时期“闭关锁国”问题赘述》，《财经问题研究》2012年第11期，第21頁</ref>。
+
+[[美國]][[東亞史]]學家[[歐立德]]指出，乾隆不僅熟悉西方地理，同時也清楚歐洲法、俄兩國內部的情勢，他認為乾隆是故意展現他對遠方的英國感到興致缺缺，因為在當時清朝整體來說是一個和平且富有的國家，乾隆皇帝一方面年事已高，心有餘而力不足，此外似乎也沒有迫切的需要去了解西方。清朝政府也認識到英國在[[印度]]與[[廣州]]的勢力，只是受限於不同語言的信息在中譯上的整合有困難，以及清朝邊疆政策較為分權化的限制等等，因此清朝對英國的認識仍屬有限，但並非如過去所想的對外界一無所知<ref name="Elliott2009">{{cite book|author=Mark C. Elliott|title=''Emperor Qianlong: Son of Heaven, Man of the World''|url=https://books.google.com/books?id=WpsMAQAAMAAJ|year=2009|publisher=Longman|isbn=978-0-321-08444-6}}</ref><ref>蔡伟杰《[http://jds.cass.cn/Item/26018.aspx 新清史视角下的乾隆皇帝——评欧立德著《乾隆帝》] {{Wayback|url=http://jds.cass.cn/Item/26018.aspx |date=20151117025051 }}》，东方早报，2014-06-22</ref>。
+
+[[法蘭西學術院]]院士[[阿兰·佩雷菲特]]認為馬加爾尼使團充分顯示了先進社會與傳統社會的衝突，而雙方都認為自己是世界上最文明的社會。<ref name="Peyrefitte2013">{{cite book|author=Alain Peyrefitte|title=''The Immobile Empire''|url=https://books.google.com/books?id=pnb0HLSBBpkC&pg=PR17|date=2013-05-21|publisher=Knopf Doubleday Publishing Group|isbn=978-0-345-80394-8|access-date=2018-02-19|archive-date=2020-09-12|archive-url=https://web.archive.org/web/20200912062146/https://books.google.com/books?id=pnb0HLSBBpkC&pg=PR17|dead-url=no}}</ref>{{rp|17}}
+
+== 相關條目 ==
+* [[喬治·馬戛爾尼|馬戛爾尼]]
+* [[一口通商]]
+* [[第一次鴉片戰爭|鴉片戰爭]]
+* [[中英关系|中英關係]]
+
+== 參考來源 ==
+{{Reflist|2}}
+{{清朝历史事件}}
+{{英國駐華大使}}
+[[Category:清朝—英国关系]]
+[[Category:清朝外交事件]]
+[[Category:清高宗]]
+[[Category:1790年代中国]]
+[[Category:英国外交事件]]
+[[Category:英国驻华外交代表机构]]

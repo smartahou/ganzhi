@@ -1,0 +1,141 @@
+{
+ "count": 17,
+ "overlaps": [
+  {
+   "inv_id": "INV-29",
+   "inv_name": "《本草纲目》分类体系",
+   "library": "main",
+   "other_id": "EVT-0268",
+   "other_name": "《本草纲目》刊行",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-29",
+   "inv_name": "《本草纲目》分类体系",
+   "library": "achievements",
+   "other_id": "POS-043",
+   "other_name": "李时珍《本草纲目》",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-50",
+   "inv_name": "造纸术",
+   "library": "main",
+   "other_id": "EVT-0061",
+   "other_name": "蔡伦改进造纸术",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-50",
+   "inv_name": "造纸术",
+   "library": "achievements",
+   "other_id": "POS-034",
+   "other_name": "蔡伦改进造纸术",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-58",
+   "inv_name": "地动仪",
+   "library": "main",
+   "other_id": "EVT-0250",
+   "other_name": "张衡造候风地动仪",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-58",
+   "inv_name": "地动仪",
+   "library": "achievements",
+   "other_id": "POS-035",
+   "other_name": "张衡候风地动仪",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-63",
+   "inv_name": "雕版印刷术",
+   "library": "main",
+   "other_id": "EVT-0256",
+   "other_name": "雕版印刷《金刚经》",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-63",
+   "inv_name": "雕版印刷术",
+   "library": "achievements",
+   "other_id": "POS-039",
+   "other_name": "《金刚经》雕版印刷",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-66",
+   "inv_name": "火药",
+   "library": "main",
+   "other_id": "EVT-0257",
+   "other_name": "火药用于战争",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-66",
+   "inv_name": "火药",
+   "library": "achievements",
+   "other_id": "POS-041",
+   "other_name": "《武经总要》载火药配方",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-67",
+   "inv_name": "罗盘（指南针）",
+   "library": "main",
+   "other_id": "EVT-0260",
+   "other_name": "指南针用于航海",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-69",
+   "inv_name": "活字印刷术",
+   "library": "main",
+   "other_id": "EVT-0258",
+   "other_name": "毕昇发明活字印刷",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-69",
+   "inv_name": "活字印刷术",
+   "library": "achievements",
+   "other_id": "POS-040",
+   "other_name": "毕昇活字印刷",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-77",
+   "inv_name": "都江堰",
+   "library": "main",
+   "other_id": "EVT-0274",
+   "other_name": "都江堰建成",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-79",
+   "inv_name": "灵渠",
+   "library": "main",
+   "other_id": "EVT-0276",
+   "other_name": "灵渠开凿",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-82",
+   "inv_name": "大运河",
+   "library": "main",
+   "other_id": "EVT-0158",
+   "other_name": "大运河开凿",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  },
+  {
+   "inv_id": "INV-82",
+   "inv_name": "大运河",
+   "library": "achievements",
+   "other_id": "POS-054",
+   "other_name": "隋大运河开凿",
+   "note": "同名/近名，疑似同一或相关节点；保各自原始资料，不合并"
+  }
+ ]
+}

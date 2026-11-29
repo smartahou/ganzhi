@@ -1,0 +1,2986 @@
+{
+ "meta": {
+  "dataset": "achievements",
+  "version": "2026-06-16",
+  "purpose": "正面/建设性事件子集，纠正战争灾害偏置",
+  "counts": {
+   "total": 58
+  },
+  "by_category": {
+   "政权建立": 22,
+   "制度改革": 11,
+   "科技发明": 11,
+   "文化成就": 9,
+   "经济发展": 5
+  },
+  "by_period": {
+   "先秦": 2,
+   "秦汉": 10,
+   "魏晋南北朝": 13,
+   "隋唐五代": 11,
+   "宋元": 8,
+   "明清": 12,
+   "清(近代)": 2
+  }
+ },
+ "events": [
+  {
+   "id": "POS-001",
+   "name": "周武王克商·西周建立",
+   "period": "先秦",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "前1046年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -1045,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "前1046年"
+   },
+   "ganzhi": {
+    "year": "乙未",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "牧野之战后周代商"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "牧野之战后周代商"
+  },
+  {
+   "id": "POS-002",
+   "name": "秦统一·秦朝建立",
+   "period": "秦汉",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "前221年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -220,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "前221年"
+   },
+   "ganzhi": {
+    "year": "庚辰",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "秦始皇灭六国,郡县制"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "秦始皇灭六国,郡县制"
+  },
+  {
+   "id": "POS-003",
+   "name": "西汉建立",
+   "period": "秦汉",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "前202年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -201,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "前202年"
+   },
+   "ganzhi": {
+    "year": "己亥",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "刘邦称帝,定都长安"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "刘邦称帝,定都长安"
+  },
+  {
+   "id": "POS-004",
+   "name": "新朝建立",
+   "period": "秦汉",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "9年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 9,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "9年"
+   },
+   "ganzhi": {
+    "year": "己巳",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "王莽代汉"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "王莽代汉"
+  },
+  {
+   "id": "POS-005",
+   "name": "东汉建立",
+   "period": "秦汉",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "25年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 25,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "25年"
+   },
+   "ganzhi": {
+    "year": "乙酉",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "光武帝刘秀,定都洛阳"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "光武帝刘秀,定都洛阳"
+  },
+  {
+   "id": "POS-006",
+   "name": "曹魏建立",
+   "period": "秦汉",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "220年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 220,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "220年"
+   },
+   "ganzhi": {
+    "year": "庚子",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "曹丕代汉"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "曹丕代汉"
+  },
+  {
+   "id": "POS-007",
+   "name": "蜀汉建立",
+   "period": "魏晋南北朝",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "221年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 221,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "221年"
+   },
+   "ganzhi": {
+    "year": "辛丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "刘备称帝于成都"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "刘备称帝于成都"
+  },
+  {
+   "id": "POS-008",
+   "name": "孙吴建立",
+   "period": "魏晋南北朝",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "229年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 229,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "229年"
+   },
+   "ganzhi": {
+    "year": "己酉",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "孙权称帝"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "孙权称帝"
+  },
+  {
+   "id": "POS-009",
+   "name": "西晋建立",
+   "period": "魏晋南北朝",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "265年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 265,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "265年"
+   },
+   "ganzhi": {
+    "year": "乙酉",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "司马炎代魏"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "司马炎代魏"
+  },
+  {
+   "id": "POS-010",
+   "name": "东晋建立",
+   "period": "魏晋南北朝",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "317年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 317,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "317年"
+   },
+   "ganzhi": {
+    "year": "丁丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "司马睿,定都建康"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "司马睿,定都建康"
+  },
+  {
+   "id": "POS-011",
+   "name": "北魏建立",
+   "period": "魏晋南北朝",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "386年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 386,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "386年"
+   },
+   "ganzhi": {
+    "year": "丙戌",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "拓跋珪"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "拓跋珪"
+  },
+  {
+   "id": "POS-012",
+   "name": "南朝宋建立",
+   "period": "魏晋南北朝",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "420年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 420,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "420年"
+   },
+   "ganzhi": {
+    "year": "庚申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "刘裕代晋"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "刘裕代晋"
+  },
+  {
+   "id": "POS-013",
+   "name": "南朝梁建立",
+   "period": "魏晋南北朝",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "502年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 502,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "502年"
+   },
+   "ganzhi": {
+    "year": "壬午",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "萧衍"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "萧衍"
+  },
+  {
+   "id": "POS-014",
+   "name": "南朝陈建立",
+   "period": "魏晋南北朝",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "557年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 557,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "557年"
+   },
+   "ganzhi": {
+    "year": "丁丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "陈霸先"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "陈霸先"
+  },
+  {
+   "id": "POS-015",
+   "name": "隋朝建立",
+   "period": "魏晋南北朝",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "581年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 581,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "581年"
+   },
+   "ganzhi": {
+    "year": "辛丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "杨坚代周"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "杨坚代周"
+  },
+  {
+   "id": "POS-016",
+   "name": "唐朝建立",
+   "period": "隋唐五代",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "618年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 618,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "618年"
+   },
+   "ganzhi": {
+    "year": "戊寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "李渊,定都长安"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "李渊,定都长安"
+  },
+  {
+   "id": "POS-017",
+   "name": "后梁建立(五代始)",
+   "period": "隋唐五代",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "907年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 907,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "907年"
+   },
+   "ganzhi": {
+    "year": "丁卯",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "朱温代唐"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "朱温代唐"
+  },
+  {
+   "id": "POS-018",
+   "name": "北宋建立",
+   "period": "宋元",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "960年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 960,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "960年"
+   },
+   "ganzhi": {
+    "year": "庚申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "赵匡胤陈桥兵变"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "赵匡胤陈桥兵变"
+  },
+  {
+   "id": "POS-019",
+   "name": "南宋建立",
+   "period": "宋元",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1127年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1127,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1127年"
+   },
+   "ganzhi": {
+    "year": "丁未",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "赵构,定都临安"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "赵构,定都临安"
+  },
+  {
+   "id": "POS-020",
+   "name": "元朝建立",
+   "period": "宋元",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1271年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1271,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1271年"
+   },
+   "ganzhi": {
+    "year": "辛未",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "忽必烈建国号大元"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "忽必烈建国号大元"
+  },
+  {
+   "id": "POS-021",
+   "name": "明朝建立",
+   "period": "明清",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1368年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1368,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1368年"
+   },
+   "ganzhi": {
+    "year": "戊申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "朱元璋,定都应天"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "朱元璋,定都应天"
+  },
+  {
+   "id": "POS-022",
+   "name": "后金改国号大清",
+   "period": "明清",
+   "category": "政权建立",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1636年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1636,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1636年"
+   },
+   "ganzhi": {
+    "year": "丙子",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "皇太极"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "皇太极"
+  },
+  {
+   "id": "POS-023",
+   "name": "商鞅变法",
+   "period": "先秦",
+   "category": "制度改革",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "前356年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -355,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "前356年"
+   },
+   "ganzhi": {
+    "year": "乙丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "秦孝公任用商鞅"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "秦孝公任用商鞅"
+  },
+  {
+   "id": "POS-024",
+   "name": "推恩令",
+   "period": "秦汉",
+   "category": "制度改革",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "前127年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -126,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "前127年"
+   },
+   "ganzhi": {
+    "year": "甲寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "汉武帝削弱诸侯"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "汉武帝削弱诸侯"
+  },
+  {
+   "id": "POS-025",
+   "name": "北魏均田制",
+   "period": "魏晋南北朝",
+   "category": "制度改革",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "485年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 485,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "485年"
+   },
+   "ganzhi": {
+    "year": "乙丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "太和九年颁行"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "太和九年颁行"
+  },
+  {
+   "id": "POS-026",
+   "name": "科举制创立",
+   "period": "隋唐五代",
+   "category": "制度改革",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "605年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 605,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "605年"
+   },
+   "ganzhi": {
+    "year": "乙丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "隋炀帝设进士科"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "隋炀帝设进士科"
+  },
+  {
+   "id": "POS-027",
+   "name": "两税法",
+   "period": "隋唐五代",
+   "category": "制度改革",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "780年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 780,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "780年"
+   },
+   "ganzhi": {
+    "year": "庚申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "杨炎,建中元年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "杨炎,建中元年"
+  },
+  {
+   "id": "POS-028",
+   "name": "王安石变法",
+   "period": "宋元",
+   "category": "制度改革",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1069年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1069,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1069年"
+   },
+   "ganzhi": {
+    "year": "己酉",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "熙宁二年,青苗/募役等"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "熙宁二年,青苗/募役等"
+  },
+  {
+   "id": "POS-029",
+   "name": "黄册里甲制",
+   "period": "明清",
+   "category": "制度改革",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1381年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1381,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1381年"
+   },
+   "ganzhi": {
+    "year": "辛酉",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "洪武十四年,户籍赋役"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "洪武十四年,户籍赋役"
+  },
+  {
+   "id": "POS-030",
+   "name": "一条鞭法",
+   "period": "明清",
+   "category": "制度改革",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1581年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1581,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1581年"
+   },
+   "ganzhi": {
+    "year": "辛巳",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "张居正,万历九年,赋役折银"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "张居正,万历九年,赋役折银"
+  },
+  {
+   "id": "POS-031",
+   "name": "摊丁入亩",
+   "period": "明清",
+   "category": "制度改革",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1723年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1723,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1723年"
+   },
+   "ganzhi": {
+    "year": "癸卯",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "雍正,丁银摊入田赋"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "雍正,丁银摊入田赋"
+  },
+  {
+   "id": "POS-032",
+   "name": "戊戌变法",
+   "period": "清(近代)",
+   "category": "制度改革",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1898年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1898,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1898年"
+   },
+   "ganzhi": {
+    "year": "戊戌",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "百日维新"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "百日维新"
+  },
+  {
+   "id": "POS-033",
+   "name": "废科举",
+   "period": "清(近代)",
+   "category": "制度改革",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1905年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1905,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1905年"
+   },
+   "ganzhi": {
+    "year": "乙巳",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "清廷停科举,兴学堂"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "清廷停科举,兴学堂"
+  },
+  {
+   "id": "POS-034",
+   "name": "蔡伦改进造纸术",
+   "period": "秦汉",
+   "category": "科技发明",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "105年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 105,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "105年"
+   },
+   "ganzhi": {
+    "year": "乙巳",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "元兴元年奏上,植物纤维纸"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "元兴元年奏上,植物纤维纸"
+  },
+  {
+   "id": "POS-035",
+   "name": "张衡候风地动仪",
+   "period": "秦汉",
+   "category": "科技发明",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "132年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 132,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "132年"
+   },
+   "ganzhi": {
+    "year": "壬申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "阳嘉元年,测震"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "阳嘉元年,测震"
+  },
+  {
+   "id": "POS-036",
+   "name": "祖冲之精算圆周率",
+   "period": "魏晋南北朝",
+   "category": "科技发明",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "约480年",
+    "note": "约年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 480,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "约480年"
+   },
+   "ganzhi": {
+    "year": "庚申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "精确到小数点后七位(约)"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "精确到小数点后七位(约)"
+  },
+  {
+   "id": "POS-037",
+   "name": "赵州桥(李春)",
+   "period": "隋唐五代",
+   "category": "科技发明",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "605年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 605,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "605年"
+   },
+   "ganzhi": {
+    "year": "乙丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "约605年建成,敞肩石拱桥"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "约605年建成,敞肩石拱桥"
+  },
+  {
+   "id": "POS-038",
+   "name": "僧一行子午线测量",
+   "period": "隋唐五代",
+   "category": "科技发明",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "724年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 724,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "724年"
+   },
+   "ganzhi": {
+    "year": "甲子",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "开元十二年,世界首次实测"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "开元十二年,世界首次实测"
+  },
+  {
+   "id": "POS-039",
+   "name": "《金刚经》雕版印刷",
+   "period": "隋唐五代",
+   "category": "科技发明",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "868年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 868,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "868年"
+   },
+   "ganzhi": {
+    "year": "戊子",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "现存最早纪年雕版印刷品"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "现存最早纪年雕版印刷品"
+  },
+  {
+   "id": "POS-040",
+   "name": "毕昇活字印刷",
+   "period": "宋元",
+   "category": "科技发明",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1041年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1041,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1041年"
+   },
+   "ganzhi": {
+    "year": "辛巳",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "庆历间,胶泥活字(约1041—1048)"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "庆历间,胶泥活字(约1041—1048)"
+  },
+  {
+   "id": "POS-041",
+   "name": "《武经总要》载火药配方",
+   "period": "宋元",
+   "category": "科技发明",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1044年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1044,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1044年"
+   },
+   "ganzhi": {
+    "year": "甲申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "世界最早成文火药配方之一"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "世界最早成文火药配方之一"
+  },
+  {
+   "id": "POS-042",
+   "name": "沈括《梦溪笔谈》",
+   "period": "宋元",
+   "category": "科技发明",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1088年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1088,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1088年"
+   },
+   "ganzhi": {
+    "year": "戊辰",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "总结宋代科技"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "总结宋代科技"
+  },
+  {
+   "id": "POS-043",
+   "name": "李时珍《本草纲目》",
+   "period": "明清",
+   "category": "科技发明",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1578年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1578,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1578年"
+   },
+   "ganzhi": {
+    "year": "戊寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "成书1578,刊行1596"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "成书1578,刊行1596"
+  },
+  {
+   "id": "POS-044",
+   "name": "宋应星《天工开物》",
+   "period": "明清",
+   "category": "科技发明",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1637年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1637,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1637年"
+   },
+   "ganzhi": {
+    "year": "丁丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "综合性技术百科"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "综合性技术百科"
+  },
+  {
+   "id": "POS-045",
+   "name": "司马迁《史记》",
+   "period": "秦汉",
+   "category": "文化成就",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "前91年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": -90,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "前91年"
+   },
+   "ganzhi": {
+    "year": "庚寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "约成书于太始/征和间"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "约成书于太始/征和间"
+  },
+  {
+   "id": "POS-046",
+   "name": "班固《汉书》",
+   "period": "秦汉",
+   "category": "文化成就",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "82年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 82,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "82年"
+   },
+   "ganzhi": {
+    "year": "壬午",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "约建初间成书"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "约建初间成书"
+  },
+  {
+   "id": "POS-047",
+   "name": "敦煌莫高窟始凿",
+   "period": "魏晋南北朝",
+   "category": "文化成就",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "366年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 366,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "366年"
+   },
+   "ganzhi": {
+    "year": "丙寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "前秦建元二年"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "前秦建元二年"
+  },
+  {
+   "id": "POS-048",
+   "name": "云冈石窟开凿",
+   "period": "魏晋南北朝",
+   "category": "文化成就",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "460年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 460,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "460年"
+   },
+   "ganzhi": {
+    "year": "庚子",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "北魏和平初,昙曜五窟"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "北魏和平初,昙曜五窟"
+  },
+  {
+   "id": "POS-049",
+   "name": "玄奘《大唐西域记》",
+   "period": "隋唐五代",
+   "category": "文化成就",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "646年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 646,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "646年"
+   },
+   "ganzhi": {
+    "year": "丙午",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "取经归来后撰成"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "取经归来后撰成"
+  },
+  {
+   "id": "POS-050",
+   "name": "鉴真东渡弘法",
+   "period": "隋唐五代",
+   "category": "文化成就",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "753年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 753,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "753年"
+   },
+   "ganzhi": {
+    "year": "癸巳",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "天宝年间六次东渡"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "天宝年间六次东渡"
+  },
+  {
+   "id": "POS-051",
+   "name": "《三国演义》成书",
+   "period": "明清",
+   "category": "文化成就",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "约1380年",
+    "note": "约年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1380,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "约1380年"
+   },
+   "ganzhi": {
+    "year": "庚申",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "罗贯中,元末明初(约)"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "罗贯中,元末明初(约)"
+  },
+  {
+   "id": "POS-052",
+   "name": "《西游记》成书",
+   "period": "明清",
+   "category": "文化成就",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "约1550年",
+    "note": "约年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1550,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "约1550年"
+   },
+   "ganzhi": {
+    "year": "庚戌",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "吴承恩,明代(约)"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "吴承恩,明代(约)"
+  },
+  {
+   "id": "POS-053",
+   "name": "《红楼梦》刊行",
+   "period": "明清",
+   "category": "文化成就",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "约1791年",
+    "note": "约年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1791,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "约1791年"
+   },
+   "ganzhi": {
+    "year": "辛亥",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "approx",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "程甲本1791(成书更早)"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "程甲本1791(成书更早)"
+  },
+  {
+   "id": "POS-054",
+   "name": "隋大运河开凿",
+   "period": "隋唐五代",
+   "category": "经济发展",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "605年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 605,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "605年"
+   },
+   "ganzhi": {
+    "year": "乙丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "大业年间通济渠/永济渠等"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "大业年间通济渠/永济渠等"
+  },
+  {
+   "id": "POS-055",
+   "name": "设市舶使",
+   "period": "隋唐五代",
+   "category": "经济发展",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "714年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 714,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "714年"
+   },
+   "ganzhi": {
+    "year": "甲寅",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "唐开元二年,管理海外贸易"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "唐开元二年,管理海外贸易"
+  },
+  {
+   "id": "POS-056",
+   "name": "交子(纸币)发行",
+   "period": "宋元",
+   "category": "经济发展",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1023年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1023,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1023年"
+   },
+   "ganzhi": {
+    "year": "癸亥",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "北宋天圣元年,四川官营,世界最早纸币"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "北宋天圣元年,四川官营,世界最早纸币"
+  },
+  {
+   "id": "POS-057",
+   "name": "郑和下西洋",
+   "period": "明清",
+   "category": "经济发展",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1405年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1405,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1405年"
+   },
+   "ganzhi": {
+    "year": "乙酉",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "永乐三年首航,远洋贸易"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "永乐三年首航,远洋贸易"
+  },
+  {
+   "id": "POS-058",
+   "name": "广州一口通商",
+   "period": "明清",
+   "category": "经济发展",
+   "kind": "event",
+   "record_type": "achievement",
+   "original_date": {
+    "calendar": "公历/历史纪年",
+    "text": "1757年",
+    "note": "年级；来源为标准参考"
+   },
+   "gregorian": {
+    "precision": "year",
+    "start": {
+     "year": 1757,
+     "month": null,
+     "day": null
+    },
+    "end": null,
+    "source_calendar": "historical_year",
+    "conversion_status": "as_year",
+    "display": "1757年"
+   },
+   "ganzhi": {
+    "year": "丁丑",
+    "month": null,
+    "day": null,
+    "year_basis": "gregorian_year"
+   },
+   "evaluation": {
+    "score": 0,
+    "rationale": "正面事件条目，说明性库，不计评分"
+   },
+   "evidence_grade": "B",
+   "date_kind": "year",
+   "stats_eligible": false,
+   "sources": [
+    {
+     "work": "通行历史年表/百科（如《中国大百科全书》、通行史著）",
+     "url": null,
+     "role": "secondary",
+     "note": "乾隆二十二年,十三行"
+    }
+   ],
+   "verification": {
+    "checks": [],
+    "conflicts": []
+   },
+   "note": "乾隆二十二年,十三行"
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{{NoteTA
+|1=zh-hk:為; zh-tw:為; zh:爲; zh-cn:为;
+|2=zh-cn:身份; zh-tw:身分; zh-hk:身份;
+}}
+{{About|中國在1915年至1916年预备成立的帝制政權|自秦始皇统一至宣统帝退位为止由中国皇帝所统治的疆域|帝制中国|与「'''中華帝國'''」標題相近或相同的条目}}
+{{Infobox Former Country
+|conventional_long_name = 中華帝國
+|continent              = 亚洲
+|region                 = 东亚
+|country                = 中国
+|era                    = [[第一次世界大戰]] 
+|government_type        = [[二元君主立憲]][[軍政府]]
+|year_start             = 1915年
+|year_end               = 1916年
+|status                 = 備案政權（未成立政權）
+|
+|event_start            = [[袁世凱稱帝]]
+|date_start             = 12月12日
+|event_end              = 
+|date_end               = 3月22日
+|
+|event1                 = [[護國戰爭]]
+|date_event1            = 1915年12月25日
+|event2                 = 
+|date_event2            = 
+|event3                 = 
+|date_event3            = 
+|event4                 = 
+|date_event4            = 
+|
+|event_pre              = <!--- Optional: A crucial event that took place before before "event_start"--->
+|date_pre               = 
+|event_post             = <!--- Optional: A crucial event that took place before after "event_end"--->
+|date_post              = 
+|
+|<!--- Flag navigation: Preceding and succeeding entities p1 to p5 and s1 to s5 --->
+|p1                     = 北洋政府
+|flag_p1                = Flag of the Republic of China 1912-1928.svg
+|image_p1               = 
+|s1                     = 北洋政府
+|flag_s1                = Flag of the Republic of China 1912-1928.svg
+|image_s1               = 
+| image_flag = YuanFlag1.svg
+| flag             = 中华帝国国旗
+|flag_type              = 国旗（1916年初）
+|flag_border = no
+|image_coat             = Twelve Symbols national emblem of China.svg
+|coa_size = 115px
+|symbol                 = 十二章國徽
+|symbol_type            =
+|
+|image_map              = Empire of China Locator.svg
+|image_map_caption      = {{Legend|#336733|中華帝國的事實控制區域以綠色表示}}{{Legend|#73cc73|法律上控制的區域以淺綠色表示}}
+|capital                = [[京兆地方|北京]]
+|latd=39|latm=54|latNS=N|longd=116|longm=23|longEW=E
+|
+|national_motto         = [[中華雄立宇宙間]]
+|national_anthem        = 《[[中華雄立宇宙間]]》<br/><center>[[File:中國雄立宇宙間 (China Heroically Stands in the Universe).flac]]</center>
+|common_languages       = [[漢語]]
+|religion               = [[儒教 (宗教)|儒教]]
+|currency               = [[銀元]]
+|leader1                = [[袁世凱]]
+|year_leader1           = 1915－1916
+|title_leader           = [[中華民國時期君主列表|皇帝]]{{efn|实际仍称[[中华民国大总统|大总统]]}}
+|deputy1                = [[陸徵祥]]
+|year_deputy1           = 1915－1916
+|title_deputy           = [[中華民國國務總理|政事堂國務卿]]
+|legislature            = [[中华民国初年国会|参政院]]
+}}
+'''中華帝國'''是1915年12月12日至1916年3月22日间，時任[[中華民國大總統]][[袁世凯]]在多重因素影响下预备成立的一个[[君主立宪制]][[政權]]。因為袁氏原定年号為「[[洪宪]]」，並以1916年為洪憲元年，亦称'''洪憲帝制'''。因包括[[蔡锷]]領導的[[護國軍]]、[[大日本帝國|日本]]支持的[[中华革命党]]以及[[宗社党]]的[[清遺|前朝遺老]]等各方勢力接連挑戰<ref name="mgsrz"/>，使中华帝国还未对世界各國宣布成立便以失败收场，而袁世凱在此期間並未正式登基為[[中華民國時期君主列表|皇帝]]，對外則仍以「[[中華民國]]」為[[國號]]<ref name="ROCannals">Kuo T'ing-i et al. ''Historical Annals of the ROC (1911–1949).'' Vol 1, pp. 207–41.</ref>。中華帝國從袁世凯接纳国民代表推戴为皇帝的1915年12月12日起算，「國祚」僅102天，而從改元的1916年1月1日起算更僅82天。
+
+==興衰經過==
+===背景===
+[[File:Picture of Emperor Yuan Shih-kai.jpg|thumb|right|1914年12月23日[[冬至]]，袁世凯在北京[[天坛]]祭天]]
+[[Image:047 Yuan Shikai's Flag Used to Proclaim Himself Emperor and Garments Used to Worship Heaven.jpg|thumb|袁世凯祭祀冠服用具，[[中国国家博物馆]]藏]]
+中国为应付日本提出的《[[二十一条]]》要求，经三个多月交涉，签订了《關於南滿洲及東部內蒙古之條約》及《關於山東之條約》，1915年6月，条约文本互换后，忽然有日本报章传说袁世凯有意称帝，虽然袁世凯极力否认<ref>{{Cite news|title=專電|url=https://archive.org/details/shenbao-1915.06-159/page/n1/mode/1up?view=theater|newspaper=申報|location=上海|publication-date=1915-06-16|quote=日報近有記載大總統將登帝位者，有人譯呈，大總統謂：『革命風潮最烈時，清皇族有建議禪位於予者，予誓死不肯，今乃改初志耶？』}}</ref>，但“共和不适于中国国情”的言论，渐渐在社会上传播<ref>{{Cite news|title=關於國體問題之一席談|url=https://archive.org/details/xinwenbao-shanghai-1915.07.09/page/n4/mode/1up?view=theater|newspaper=新聞報|location=上海|publication-date=1915-07-09|quote=馮華甫上將軍到京後，已進見大總統數次⋯⋯馮將軍自稱在南時，頗聞種種風說，曾以私函來京詢問其詳⋯⋯大總統告之曰：『外間種種風傳，余亦略有所聞，有謂此事由余主動者，亦有謂由兒子克定主動者⋯⋯』}}</ref>。7月6日，袁世凯任命[[杨度]]、[[梁启超]]等10人为宪法起草委员<ref>{{Cite journal |journal=政府公報 |url=https://commons.wikimedia.org/w/index.php?title=File%3AROC1915-07-01--07-15%E6%94%BF%E5%BA%9C%E5%85%AC%E5%A0%B11130--1144.pdf&page=88 |title=命令 |date=1915-07-07 |issue=1136號 |access-date=2023-04-04 |archive-date=2026-03-12 |archive-url=https://web.archive.org/web/20260312001216/https://commons.wikimedia.org/w/index.php?page=88&title=File%3AROC1915-07-01--07-15%E6%94%BF%E5%BA%9C%E5%85%AC%E5%A0%B11130--1144.pdf |url-status=live }}</ref>，再次草拟新宪法，预期于是年11月完成<ref>{{Cite news|title=憲法誕生之期限|url=https://archive.org/details/shengjing-shibao-1915.07.09/page/n2/mode/1up?view=theater|newspaper=盛京時報|location=奉天|publication-date=1915-07-09}}</ref>。8月3日，由通晓中国事务的前[[哈佛大学]]校长[[查尔斯·艾略特]]为袁世凯安排的美籍憲法顧問[[古德諾]]教授发表的《共和与君主论》称：“⋯⋯大多数之人民智识不甚高尚⋯⋯由专制一变而为共和，此诚太骤之举动，难望有良好结果⋯⋯總統繼承問題，尚未解決……他日或因此種問題酿成祸乱，如一时不即扑灭，或驯至败坏中国之独立⋯⋯中国如用君主制，较共和-{制}-为宜，此殆无可疑者也。”<ref>{{cite wikisource |wslanguage=zh |title=共和與君主論 }}</ref>
+
+1915年8月19日，楊度串聯[[孫毓筠]]、[[李燮和]]、[[胡瑛]]、[[劉師培]]及[[嚴復]]成立[[籌安會]]，聲言「[[共和制|共和]]不適用於中國」。愈來愈多的「請願團」上書，要求變更[[國體]]。也有部分反对的声音，如[[中国进步党|進步黨]][[黨首]]、前[[司法總長]][[梁啟超]]發表《[[異哉所謂國體問題者]]》在《[[大中华]]》月刊发表，堅持其對變更國體的一貫反對。而籌安會却发表大量支持實行[[君主立憲]]的文章，楊度认为国家必须「定于一」（一元化领导），才能安定，在安定的环境中才能立宪，并逐渐富强。他提出了两个论据来证明只有实行君主立宪才能救中国。其一：中国人文化程度低，共和难以立宪，只有君主才能立宪，与其名[[共和]]真[[专制]]，不如名正言顺君主立宪。其二，共和国选举总统时容易发生动乱。他说：「非先除此竞争[[國家元首|元首]]之弊，国家永无安宁之日，计唯有易大总统为君主，使一国元首立于绝对不可竞争之地位，庶几足以止乱」<ref>{{cite wikisource |wslanguage=zh |title=君憲救國論 |author=楊度}}</ref><ref>{{cite book | title=追溯近现代中国起源与历史 第四章（上） | publisher=Matthew Henry | url=https://books.google.com.tw/books?id=J_05EAAAQBAJ&pg=PA166 | language=zh | access-date=2021-08-18 | page=166 | archive-date=2022-07-06 | archive-url=https://web.archive.org/web/20220706052205/https://books.google.com.tw/books?id=J_05EAAAQBAJ&pg=PA166 | dead-url=no }}{{cite book | title=辛亥革命时期期刊介绍 | publisher=人民出版社 | series=辛亥革命时期期刊介绍 | volume=第4卷 | year=1982 | url=https://books.google.com.tw/books?id=DgqFAAAAIAAJ | language=zh | access-date=2021-08-18 | page=117 | archive-date=2022-07-06 | archive-url=https://web.archive.org/web/20220706050607/https://books.google.com.tw/books?id=DgqFAAAAIAAJ | dead-url=no }}</ref>。另外，袁世凯还收到《全国护军使劝进称帝文书》，全国各省督军都有签名{{efn|签名如下：奉天段芝贵；云南蔡锷，唐敬尧；广东龙济光；河南赵侗；山东靳云鹏；湖北王占元；安徽倪嗣冲；四川陈宦；江西李纯；陕西陆建章；甘肃张广建；湖南汤乡铭；浙江朱瑞；山西阎锡山；吉林孟恩远；黑龙江朱庆嗣；福建李厚基；绥远潘钜楹；察哈尔张怀芝；广西陆荣廷。<ref name="ddyh"/>}}，包括云南代表[[蔡锷]]和[[唐继尧]]，<ref name="ddyh">{{cite book| author = 赵焰| title = 《晚清有个袁世凯》|publisher = 广西师范大学出版社|year = 2009年11月1日|isbn = 9787563391288|pages=|chapter=第16章：公心，还是私利？ |chapterurl=}}</ref>两人日后发动[[护国战争]]讨伐袁世凯。劝进文书写道：{{cquote 3|⋯⋯芝贵等实见中国国情，非毅然舍民主而改用君主不足以奠长久之治安，是以合词密恳元首，俯仰舆情，扶植正论，使国体早得根本解决，国基早定根本之地位⋯⋯<ref name="ddyh"/>}}
+
+[[Image:Rochanfu.jpg|thumb|在洪憲帝制汉服被恢复]]
+8月23日成立后的「籌安會」召集各省文武官吏和商会团体进京商讨国体事宜，各文武官吏除少数表示拥护共和外，大都表示必须改变国体。<ref name="wqmgs">張豈之，陳振江，江沛：《晚淸民國史》，頁266-268，台湾：五南圖書出版股份有限公司</ref>8月25日，蔡锷领导军人请愿帝制。[[袁世凯]]的儿子[[袁克定]]亦偽造《[[順天時報]]》{{efn|此事被[[袁世凱]]次子[[袁克文]]和女兒[[袁叔楨]]無意中發現，[[袁世凱]]曾責[[袁克定]]「欺父誤國」。<ref>{{cite web|url=http://theory.people.com.cn/GB/49157/49163/9389095.html|title=袁世凯称帝的几个幕后推手|publisher=人民网|date=2009-06-01|access-date=2013-07-18|archive-url=https://web.archive.org/web/20090608235924/http://theory.people.com.cn/GB/49157/49163/9389095.html|archive-date=2009-06-08|dead-url=yes}}</ref>}}，營造[[日本帝國]]支持[[袁世凱]]稱帝的氛圍。
+
+===國民代表大會===
+[[File:Satterfield cartoon on Chinese monarchy (1915).jpg|thumb|1915年讽刺袁世凯的“国体投票”全票通过的漫画]]
+{{Wikisource|禁止反对皇帝令}}
+1915年8月30日，以朱启钤为首的筹安会君子密电各省将军、巡按使：“现拟定第一次办法，用各省公民名义，向参政院代行立法院上请愿改革书，表示人民趋向君主之意，再由立法院议定进行之法。大致每省各具一请愿书，均由此间代办，随将稿底电闻，诸公同意，即将尊名并贵省同意绅商列人，俟立法院开院时，各省陆续呈递。总之，改革国体问题，将来必用民意机关解决之。”<ref name=侯>{{cite book |author1=侯宜杰 |title=袁世凯全传 |date=2013 |publisher=群主出版社 |isbn=9787501451593}}</ref>{{rp|375}}
+
+9月1日，[[参政院]]举行开幕典礼，[[沈云沛]]、[[周家彦]]、[[楊纘緒]]等人请愿改变国体，此后数日，支持[[帝制]]的请愿团纷纷向参政院投递请愿书，掀起了请愿实行君主立宪风潮<ref>{{Cite news|title=請願國體變更者之領袖|url=https://archive.org/details/shengjing-shibao-1915.09.07/page/n2/mode/1up?view=theater|newspaper=盛京時報|location=奉天|publication-date=1915-09-07}}</ref>，这是第一次请愿。9月10日，国民会议议事务局给各省的电报中说明：“此次所谓以国民代表大会决定云者，不过取正式之赞同，更无研究之隙地。将来投票决定，必须使各地代表共同一致主张改为君宪国体，而非以共和、君主两种主义听国民选择自由。故于选举投票之前，应由贵监督暗中物色可以代表此种民意之人，先事预备，并多方设法使于投票时得以当选，庶将来决定投票不致参差。”<ref name=侯/>{{rp|381}}9月6日，袁世凯派[[楊士琦]]到参政院代行立法院宣读他的意见书：“本大总统所见，改革国体，经纬万端，极应审慎；如急遽轻举，恐多窒碍。本大总统有保持大局之责，认为不合事宜。”<ref>{{Cite news|title=大總統對於國體問題意見書|url=https://archive.org/details/shengjing-shibao-1915.09.11/page/n2/mode/1up?view=theater|newspaper=盛京時報|location=奉天|publication-date=1915-09-11}}</ref>风潮似是稍稍平息，但14日，沈云沛、[[烏泽声]]、[[赵倜]]等又有第二次请愿<ref>{{Cite news|title=十四日之參政院請願書|url=https://archive.org/details/shengjing-shibao-1915.09.19/page/n2/mode/1up?view=theater|newspaper=盛京時報|location=奉天|publication-date=1915-09-19}}</ref>，梁士诒等人更在19日成立「全国请愿联合会」，鼓动组织请愿团，向参政院呈上第三次请愿书<ref>{{cite wikisource | author=杜亞泉| authorlink=杜亚泉| year=1916| title=帝制運動始末記| magazine=東方雜誌| volume=13卷| wslanguage=zh| quote=請願聯合會⋯⋯乃由梁士詒發起⋯⋯九月十九日成立，推沈雲沛為正會長，那彥圖、張鎭芳為副會長⋯⋯是會成立後，即舉行各請願機關聯合之總請願，即所謂第三次請願也}}</ref>，要求召开国民会议，由全国选出代表決定国体问题。10月6日，[[參政院]]代行立法院通過《國民代表大會組織法》<ref>{{Cite journal |journal=政府公報 |url=https://commons.wikimedia.org/w/index.php?title=File:ROC1915-10-01--10-15%E6%94%BF%E5%BA%9C%E5%85%AC%E5%A0%B11221--1234.pdf&page=407 |title=法律 |date=1915-10-09 |issue=1229號 |access-date=2023-04-11 |archive-date=2024-01-25 |archive-url=https://web.archive.org/web/20240125101218/https://commons.wikimedia.org/w/index.php?title=File:ROC1915-10-01--10-15%E6%94%BF%E5%BA%9C%E5%85%AC%E5%A0%B11221--1234.pdf&page=407 |url-status=live }}</ref>，袁世凯于8日公布施行<ref>{{Cite journal |journal=政府公報 |url=https://commons.wikimedia.org/w/index.php?title=File:ROC1915-10-01--10-15%E6%94%BF%E5%BA%9C%E5%85%AC%E5%A0%B11221--1234.pdf&page=396 |title=命令 |date=1915-10-09 |issue=1229號 |quote=於十月六日開會，議決國民代表大會組織法，經三讀會通過 |access-date=2023-04-11 |archive-date=2024-01-25 |archive-url=https://web.archive.org/web/20240125101500/https://commons.wikimedia.org/w/index.php?title=File:ROC1915-10-01--10-15%E6%94%BF%E5%BA%9C%E5%85%AC%E5%A0%B11221--1234.pdf&page=396 |url-status=live }}</ref>，后由全国选出1993名國民代表。12月11日上午9時，國民代表就國體變更进行[[投票]]，结果国民代表大会以全票通过同意君主立宪制。上午11時許，各省代表民意第一次请求袁世凯就任中华帝国皇帝<ref>{{cite wikisource |wslanguage=zh |title=中華民國參政院第一次推戴書}}</ref>，袁以无德无能婉拒，下午六時，代表再請袁爲皇帝<ref>{{cite wikisource |wslanguage=zh |title=中華民國參政院第二次推戴書}}</ref><ref>{{cite wikisource | author=杜亞泉| authorlink=杜亚泉| year=1916| title=帝制運動始末記| magazine=東方雜誌| volume=13卷| wslanguage=zh| quote=計是日初次開會爲上午九時五十分，經彚查票數及討論表決，至十一時半而第一次推戴書已擬就繕送，下午袁總統之復咨到院，五時復行開會，至六時而第二次推戴書亦卽擬呈，僅僅八小時，而參政院與政府文書往還兩次}}</ref>。12月12日，袁接纳代表们第二次推戴，但假惺惺的说：<blockquote>第创造弘基，事体繁重，洵不可急遽举行，致涉疏率，应饬各部院就本管事务，会同详細筹备，一俟筹备完竣，再行呈請施行。<ref>{{cite wikisource |wslanguage=zh |title=袁世凱接受帝制申令}}</ref></blockquote>未有立即登基，但早已于11月29日秘密成立大典筹备处<ref>{{cite wikisource | author=杜亞泉| authorlink=杜亚泉| year=1916| title=帝制運動始末記| magazine=東方雜誌| volume=13卷| wslanguage=zh| quote=十一月⋯⋯二十九日，設立大典籌備處於昭德門內之東朝房，十二月一日，開成立會，朱啓鈐為辦事員長}}</ref>，准备登基事宜，择日即皇帝位<ref>{{cite news |title=宣佈展緩登極理由 |work=時事新報 |location=上海 |date=1916-01-01 |quote=新皇帝正式登極之日期，現爲政界中首先討論之重要問題，有主張陽歷元旦登極者，有主張陽歷正月四號登極者，主張陰歷正月一號登極者亦復不少⋯⋯}}</ref>，更由[[朱啟鈐]]監修紫禁城內各宮殿<ref>{{cite wikisource | author=杜亞泉| authorlink=杜亚泉| year=1916| title=帝制運動始末記| magazine=東方雜誌| volume=13卷| wslanguage=zh| quote=一月以前，業由內務總長朱啓鈐派員督修，自中華門以內，天安、端午各門，修飾業已完畢，內廷太和門、太和殿，已改名爲承運門、承運殿，中和殿改名體元殿，保和殿改名建極殿，均已將匾額更換。各殿蓋瓦，舊爲黃色，以新朝尚赤，故均塗以朱紅，其門窗舊爲方格，用紙糊裱，亦均改用西式，嵌鑲玻璃。太和門旁之宏儀、體仁兩閣，午門旁之左翼右翼，闕左闕右、協和熙和、左腋右腋等八門，亦皆加工修理，且將協和、熙和兩門，改名經文、緯武}}</ref>。袁的法律顾问日本人[[有贺长雄]]仿照《[[皇室典範|日本皇室典范]]》拟定《新皇室规范》：{{cquote 3|一、中华帝国大皇帝传统子孙，万世延绵。二、大皇帝位传统嫡长子为皇太子，皇太子有故，则传嫡皇太孙。嫡皇太孙有故，则立皇二子为太子，立太子以嫡不以长。三、中华帝国大皇帝，为汉满蒙回藏五族大皇帝，公主、郡主得下嫁五族臣民。四、皇室自亲王以下，至于宗室，犯法治罪，与庶民同一法律。五、亲王、郡王得为海、陆军官，不得组织政党，及为重要政治官吏。六、永远废除太监制度。七、宫中设立女官，永远废除采选宫女制度。八、永远废除各方进呈贡品制度（满、蒙、回、藏各王公世爵年班朝觐贡品，仍准照常办理外）。九、皇室典礼事务，设宫内大臣掌领之。十、凡皇帝亲属，不得经营商业，与庶民争利。<ref>刘成禺：《洪宪纪事诗本薄注》，第66页。转引自《北洋政府简史》，第336页</ref>}}
+
+12月21日、22日及23日，袁世凯大封各省将军、巡按使、护军使、镇守使、各師師長及手握军权之人五等爵（详下）。31日，宣佈改次年为[[洪憲]]元年<ref>{{cite news |title=命令 |work=新聞報 |location=上海 |date=1916-01-03 |quote=十二月卅一日，即舊歷十一月廿五日，申令：大典籌備處奏請改元一項，明年改年爲洪憲元年。此令}}</ref>，取「弘扬宪法」之意<ref>{{cite web |language = zh-hans |publisher = 南方日報網 |title = “洪宪” 即弘扬宪法？袁并无完整制度建设构想 |url = http://epaper.nfdaily.cn/html/2011-10/14/content_7015079.htm |author = 作者：刘路生，统筹：梅志清 李汉荣 吴义雄 何文平 |date = 2011-10-14 |accessdate = 2011-10-14 |archive-url = https://web.archive.org/web/20111016173051/http://epaper.nfdaily.cn/html/2011-10/14/content_7015079.htm |archive-date = 2011-10-16 |dead-url = yes }}</ref>，並預備改国号为中华帝国，[[中華民國大總統府|大總統府]]則改爲'''新華宮'''（今[[中南海]]）。
+
+===南方起义===
+{{main|護國戰爭}}
+1915年11月10日，上海镇守使[[鄭汝成]]被刺殺，12月5日，革命党又在上海夺取[[肇和號巡洋艦|肇和艦]]，炮击製造局，南方局势渐见不稳。曾表示支持君主立宪的[[蔡锷]]于11月中逃离北京，回到云南后，即与[[唐繼堯|唐继尧]]等人在12月25日联名通电全国，宣布云南独立，讨伐袁世凯。蔡锷在[[雲南]]起義之后，袁世凱下令征伐滇军，[[北洋軍]]和滇军互有勝負，與此同時，[[中華革命黨]]也趁機活動。1915年11月日本情报组织东亚同文会成员、日本众议员[[犬养毅]]的亲信{{link-ja|萱野长知|萱野長知}}被孙中山委任为中华革命军中国东北军顾问，在山东青岛设置司令部，日本军队控制的[[胶济铁路]]沿线全力协助。中华革命军所用枪械全部由日本供应，日本人还组织一些野战医院专程负责战场医疗。<ref>{{cite book|author = 張家鳳|title =中山先生與國際人士|publisher = 秀威資訊科技股份有限公司|year =2010年|isbn =9789862215104|pages=第81页}}</ref>
+
+=== 日本作梗 ===
+
+日本提出《[[二十一条]]》後，袁世凯政府通過簽訂[[中日民四条约]]來應付，未能全部滿足日本的要求，袁世凯在《[[二十一条]]》交涉前后逐渐向欧美各国靠拢用来制衡日本，日本决定推翻袁世凯政权。在南方發動[[動亂]]和起义后，日本政府在背后提供多方面的支持。
+*1915年10月28日，日本代理公使{{link-ja|小幡酉吉}}与英、俄两国公使到外交部面晤陸徵祥<ref>{{cite wikisource | author=杜亞泉| authorlink=杜亚泉| year=1916| title=帝制運動始末記| magazine=東方雜誌| wslanguage=zh| wslink=帝制運動始末記/五 }}</ref>，提出劝告<ref>{{Cite news|title=日政府忠告緩行帝制之全文|url=https://archive.org/details/shengjing-shibao-1915.11.02/page/n1/mode/1up?view=theater|newspaper=盛京時報|location=奉天|publication-date=1915-11-02}}</ref>，缓行帝制。
+*1916年1月9日，孙中山电告上海总机关部，日本政府派青木海军中将来沪，嘱与联络；<ref name="mgsrz">{{cite book|author=郭廷以|title=《中华民国史事日志》|publisher=中央研究院近代史研究所|year=1979年|isbn=9786666712945|chapter=1916──中華民國五年丙辰|chapterurl=http://gj.zdic.net/archive.php?aid-9453.html|access-date=2013-07-21|archive-date=2015-07-04|archive-url=https://web.archive.org/web/20150704055530/http://gj.zdic.net/archive.php?aid-9453.html|dead-url=no}}</ref>
+*1916年1月19日，大隈重信内阁通过注意中国南方动乱的决议<ref>《日本外交文书》大正5年，第2册，第13页</ref>，日本领事退回有「洪宪元年」四字的外交文书<ref>{{Cite news|title=洪憲年之被駁|url=https://archive.org/details/shishi-xinbao-1916.01.27/page/n6/mode/1up?view=theater|newspaper=時事新報|location=上海|publication-date=1916-01-27|quote=二十日，《滿州日報》載-{云}-：吉長道尹郭家熙近日有關於交涉事項之公文數件送致長春日領署，因該公文內書有洪憲元年字樣，當經日領山內氏概行退回}}</ref>。
+*1916年2月19日，孙中山与日本{{link-ja|久原房之助}}订立借款七十万日元；<ref name="mgsrz"/>
+*1916年2月21日，大陆政策急先锋[[田中义一]]向{{link-ja|冈市之助|岡市之助}}建议采取手段让袁世凯退出并扶植日本的政治势力；
+*1916年3月1日，日本驻沪武官青木中将晤梁启超，商量讨袁一事，并设法赴广西；<ref name="mgsrz"/>
+*1916年3月7日，大隈重信内阁决定要袁世凯退出权力圈，因为袁世凯不能保障日本在华利益；<ref>田崎末松：《评传.田中义一》，和平战略综合研究所，1981年，第546页</ref>
+*1916年3月15日，代理奉天日本总领事矢田七太郎电告外务省，日本人策动[[宗社党]]起事；
+*1916年3月30日，日本太仓喜八郎以百万日元资助前清肃亲王[[善耆]]的宗社党；
+*1916年5月4日，中华革命军东北军得到日本资助，从[[青岛]]到[[潍县]]，攻击东城。
+
+===帝-{制}-取消===
+袁世凱在1916年3月22日宣布取消帝制<ref>{{cite wikisource|title=撤销帝制令|wslanguage=zh|date=1916-03-22}}</ref>，其筹备帝制時間前後共計102天（此年為[[閏年]]），又于23日，废止洪宪年号<ref>{{cite news |title=命令 |work=新聞報 |location=上海 |date=1916-03-25 |quote=三月二十三日，即舊歷二月二十日，告令：前據大典籌備處長奏請建元，現在承認帝位一案，業己撤銷，籌備亦經停辦，所有洪憲年號應即廢止，仍以本年爲中華民國五年。此令}}</ref>。
+
+直至袁世凯对内宣布取消帝制都未正式登基，年号洪宪仅在内部流传，对外仍称民国，故袁世凯仍是民国大总统，但滇军坚持要袁世凯下台。革命党人继续行動。5月4日，梁启超电劝段祺瑞出以果断，劝袁世凯退位。5月6日，袁世凯通电陈宧，同意退位，但需要先商定善后。1916年5月8日，在广东[[肇庆]][[护国军]][[军务院]]，梁啟超任[[抚军]]兼[[委员长|政务委员长]]继续[[护国运动]]。5月下旬袁世凯忧愤成疾，冯国璋联络各省于5月17日组织召开南京会议，因各省区将军代表谋略不一，会议无果而终。在重大打击及交煎下，袁世凯于6月6日上午10时15分逝世。
+
+==國旗、國徽、國歌==
+{{wikisource|中华雄立宇宙间 (中华帝国)}}
+{{cn|中華帝國雖未能成立，但已預先定立[[國旗]]和[[國歌]]。[[國徽]]則沿用[[北洋政府]]的[[十二章國徽]]。}}國歌沿用1915年5月制定的北洋政府国歌《[[中華雄立宇宙間]]》，但歌词“共和五族”改为“勋华揖让”。
+{{Gallery
+| title = 
+| footer = 
+| width = 190
+| height = 180
+| lines = 1
+| align = center
+|File:Yuan Flag (Propose).svg|{{cn|預定採用的國旗}}
+|File:YuanFlag1.svg|實際採用的國旗 <ref>https://auction.artron.net/paimai-art0075362188</ref>
+|File:Twelve Symbols national emblem of China.svg|[[十二章國徽]]
+}}
+
+==封爵==
+自1915年12月12日袁世凯接受推戴，至1916年3月22日申令撤销承认帝制案，其间有关帝制的命令主要为封爵。以下列出封爵名单及封爵时间：<ref>钱实甫，北洋政府职官表，上海：华东师范大学出版社，1991</ref>
+{| class="floatcenter"  width="95%" cellspacing="5px" style="border:1px solid #BBBBBB; margin: 0 0 1em 1em; line-height:1.3em; text-align:left;" 
+|-
+| bgcolor="#DEB887" colspan="3" | 旧侣
+| bgcolor="#EED8AE" colspan="3" | 1915-12-18
+| bgcolor="#EEDFCC" colspan="4" | [[黎元洪]]、[[奕劻]]、[[载沣]]、[[世续]]、[[那桐]]、[[锡良]]、[[周馥 (清朝)|周馥]]
+|-
+| bgcolor="#DEB887" colspan="3" | 故人{{efn|1915年12月20日，该四人被封为“嵩山四友”}}
+| bgcolor="#EED8AE" colspan="3" | 1915-12-18
+| bgcolor="#EEDFCC" colspan="4" |[[徐世昌]]、[[赵尔巽]]、[[李经羲]]、[[张謇]]
+|-
+| bgcolor="#DEB887" colspan="3" | 耆硕
+| bgcolor="#EED8AE" colspan="3" | 1915-12-18
+| bgcolor="#EEDFCC" colspan="4" | [[王闿运]]、[[马相伯]]   
+|-
+| bgcolor="#DEB887" colspan="3" | 武義親王
+| bgcolor="#EED8AE" colspan="3" | 1915-12-15
+| bgcolor="#EEDFCC" colspan="4" | [[黎元洪]]  
+|-
+| bgcolor="#DEB887" colspan="3" |  [[衍圣公]]（袭封）
+| bgcolor="#EED8AE" colspan="3" | 1916-1-1  
+| bgcolor="#EEDFCC" colspan="4" | [[孔令贻]]{{efn|1916年1月1日封，并加郡王衔}}
+|-
+| bgcolor="#DEB887" colspan="3" | 一等忠襄公（追封）
+| bgcolor="#EED8AE" colspan="3" | 1915-12-22   
+| bgcolor="#EEDFCC" colspan="4" | [[赵秉钧]]    
+|-
+| bgcolor="#DEB887" colspan="3" | 一等公
+| bgcolor="#EED8AE" colspan="3" | 1915-12-21
+| bgcolor="#EEDFCC" colspan="4" | [[龍濟光]]{{efn|1916年1月28日加郡王衔}}、[[張勳]]、[[馮國璋]]、[[姜桂題]]、[[段芝貴]]、[[倪嗣沖]] 
+|-
+| bgcolor="#DEB887" colspan="3" |    二等公
+| bgcolor="#EED8AE" colspan="3" | 1915-12-23 
+| bgcolor="#EEDFCC" colspan="4" | [[劉冠雄]]  
+|-
+| bgcolor="#DEB887" colspan="3" | 一等侯 
+| bgcolor="#EED8AE" colspan="3" | 1915-12-21
+| bgcolor="#EEDFCC" colspan="4" | [[湯薌銘]]、[[李純 (民国)|李純]]、[[朱瑞 (1883年)|朱瑞]]、[[陸榮廷]]、[[趙倜]]、[[陳宧]]、[[唐繼堯]]、[[閻錫山]]、[[王占元]]
+|-
+| bgcolor="#DEB887" colspan="3" |  一等昭勇伯（追封）
+| bgcolor="#EED8AE" colspan="3" | 1915-12-22  
+| bgcolor="#EEDFCC" colspan="4" | [[徐宝山]]  
+|-
+| bgcolor="#DEB887" colspan="3" rowspan="2" | 一等伯
+| bgcolor="#EED8AE" colspan="3" | 1915-12-21
+| bgcolor="#EEDFCC" colspan="4" | [[張錫鑾]]、[[朱家宝]]、[[張鳴岐 (兩廣總督)|張鳴岐]]、[[田文烈]]、[[靳雲鵬]]、[[楊增新]]、[[陸建章]]、[[孟恩遠]]、[[屈映光]]、[[齐耀琳]]、[[曹錕]]、[[楊善德]]
+|-
+| bgcolor="#EED8AE" colspan="3" | 1915-12-23
+| bgcolor="#EEDFCC" colspan="4" | [[雷震春]]
+|-
+| bgcolor="#DEB887" colspan="3" rowspan="2" | 一等子
+| bgcolor="#EED8AE" colspan="3" | 1915-12-21
+| bgcolor="#EEDFCC" colspan="4" | [[朱慶瀾]]、[[張廣建]]、[[李厚基]]、[[劉顯世]]
+|-
+| bgcolor="#EED8AE" colspan="3" | 1915-12-23
+| bgcolor="#EEDFCC" colspan="4" | [[陈光远]]、[[米振标]]、[[张文生]]、[[马继曾]]、[[张敬尧]]
+|-
+| bgcolor="#DEB887" colspan="3" | 二等子
+| bgcolor="#EED8AE" colspan="3" | 1915-12-23
+| bgcolor="#EEDFCC" colspan="4" | [[倪毓棻]]、[[张作霖]]、[[萧良臣]]
+|-
+| bgcolor="#DEB887" colspan="3" rowspan="3" | 一等男
+| bgcolor="#EED8AE" colspan="3" | 1915-12-21
+| bgcolor="#EEDFCC" colspan="4" | [[許世英]]、[[戚揚]]、[[呂調元]]、[[金永]]、[[蔡儒楷]]、[[段書雲]]、[[任可澄]]、[[龍建章]]{{efn|1916年1月21日准龙建章奏请收回封爵成命}}、[[王揖唐]]、[[沈金鑑]]、[[何宗蓮]]、[[張懷芝]]、[[潘榘楹]]、[[龍覲光]]、[[陳炳焜]]、[[盧永祥]]
+|-
+| bgcolor="#EED8AE" colspan="3" | 1915-12-23
+| bgcolor="#EEDFCC" colspan="4" | [[林葆怿]]、[[饶怀文]]、[[吴金彪]]、[[王金镜]]、[[鲍贵卿]]、[[宝德全]]、[[马联甲]]、[[马安良]]、[[白寶山 (1878年)|白宝山]]、[[昆源]]、[[施从滨]]、[[黎天才]]、[[杜锡钧]]、[[王廷桢]]、[[杨飞霞]]、[[江朝宗]]、[[徐邦杰]]、[[李进才]]、[[吕公望]]、[[马龙标]]、[[吴炳湘]]
+|-
+| bgcolor="#EED8AE" colspan="3" | 1916-1-28
+| bgcolor="#EEDFCC" colspan="4" | [[李嘉品]]
+|-
+| bgcolor="#DEB887" colspan="3" rowspan="3" | 二等男
+| bgcolor="#EED8AE" colspan="3" | 1915-12-21
+| bgcolor="#EEDFCC" colspan="4" | [[李兆珍]]、[[王祖同]]
+|-
+| bgcolor="#EED8AE" colspan="3" | 1915-12-23
+| bgcolor="#EEDFCC" colspan="4" | [[吴俊陞]]、[[王怀庆]]、[[吴庆桐]]、[[冯德麟]]、[[王纯良]]、[[李耀汉]]、[[马春发]]、[[胡令宣]]、[[莫荣新]]、[[谭浩明]]、[[周骏]]、[[刘存厚]]、[[叶颂清]]、[[张载阳]]、[[张子贞]]、[[刘祖武]]、[[石星川]]
+|-
+| bgcolor="#EED8AE" colspan="3" | 1916-2-21
+| bgcolor="#EEDFCC" colspan="4" | [[熊祥生]]
+|-
+| bgcolor="#DEB887" colspan="3" rowspan="3" | 三等男
+| bgcolor="#EED8AE" colspan="3" | 1915-12-23
+| bgcolor="#EEDFCC" colspan="4" | [[石振声]]、[[何丰林]]、[[臧致平]]、[[吴鸿昌]]、[[王懋宾]]、[[唐国谟]]、[[方更生]]、[[张仁奎]]、[[陈德修 (民国将领)|陈德修]]、[[殷恭先]]、[[周金城]]、[[李绍臣]]、[[康永胜]]、[[常德盛]]、[[张殿如]]、[[马福祥]]、[[张树元]]、[[李长泰]]、[[许兰洲]]、[[朱熙]]、[[孔庚]]、[[方玉普]]、[[马龙潭]]、[[裴其勋]]、[[朱福全]]、[[隆世储]]、[[方有田]]、[[陈树藩]]、[[陆裕光]]、[[杨以德]]
+|-
+| bgcolor="#EED8AE" colspan="3" | 1916-2-21
+| bgcolor="#EEDFCC" colspan="4" | [[李炳之]]、[[吴佩孚]]
+|-
+| bgcolor="#EED8AE" colspan="3" | 1916-3-7
+| bgcolor="#EEDFCC" colspan="4" | [[馮玉祥]]
+|-
+| bgcolor="#DEB887" colspan="3" | 一等轻车都尉世职
+| bgcolor="#EED8AE" colspan="3" | 1915-12-23 
+| bgcolor="#EEDFCC" colspan="4" | [[曾兆麟]]、[[林永谟]]、[[杜锡珪]]、[[汤廷光]]
+|}
+
+==法律地位==
+中華帝國實為一在成立過程中即告流产的國家。成立過程前後有關的憲法和國際法問題，自引起{{who|學者}}之關注。然而直到袁世凱宣布废除帝制都未正式[[登基]]，也无在国际上正式宣布成立中华帝国，任何國家無從承認中華帝國，在外交中[[袁世凱]]一直用「[[中華民國大總統]]」的身份應對各國。
+
+== 评价 ==
+甘肃社科院研究员[[张永东]]，为世人不解袁世凯称帝而痛心疾首，他说：“袁世凯的这个改朝换代没花任何代价，他只不过就是议会里的人，通过请求的办法，让袁世凯来改制，这个有什么错呢？咱们大家都知道称帝只有在暴力的条件下才叫称帝，如果不在暴力的条件下不叫称帝。”“袁世凯的共和改制，主要是为了避免中国出现争总统这个问题。当时想当总统的人太多了，[[孙中山]]想当总统，广东的[[胡汉民]]都想当总统。当时有两个大学问家，一个叫[[杨度]]，咱们现在知道，还有美国的一个人，他是美国政治学会的会长、哥伦比亚大学的教授，他就给袁世凯讲，你现在这个办法，搞一个固定的，大家都不争，这样的话国家就平稳地过渡。其实袁世凯当时也出于好心。”“避免国内出现战争，这是当时袁世凯最大的想法，我觉得袁世凯在这方面做的牺牲太大了。”<ref name=共匪>{{cite web |author1=骆宝善、马勇、张耀杰等 |title=袁世凯与辛亥革命 |url=http://www.historychina.net/qsyj/ztyj/ztyjzz/2011-12-15/32935.shtml |website=中华文史网 |publisher=国家清史纂修工程 |access-date=2024-06-16 |archive-date=2024-06-09 |archive-url=https://web.archive.org/web/20240609013859/http://www.historychina.net/qsyj/ztyj/ztyjzz/2011-12-15/32935.shtml |dead-url=no }}</ref>
+
+== 参见 ==
+{{commonscat|Empire of China (1915–16)}}
+* [[袁世凱]]
+* [[筹安会]]
+* [[护国战争]]
+* [[张勋复辟]]
+* [[中華雄立宇宙間]]
+
+== 註釋 ==
+{{notelist|iger=}}
+
+== 参考文献 ==
+{{Reflist}}
+
+{{民国军阀}}
+{{袁世凯十三太保}}
+{{Authority control}}
+
+[[Category:1915年建立的國家或政權]]
+[[Category:1916年終結的國家或政權]]
+[[Category:中華民國大陸時期憲法史]]
+[[Category:東亞文化圈]]
+[[Category:提議成立的國家]]
+[[Category:中华帝国]]
+[[Category:袁世凯]]
+[[Category:民主倒退]]
+[[Category:已不存在的亞洲帝國]]
+[[Category:中國歷史政權]]

@@ -1,0 +1,513 @@
+{
+ "stats": {
+  "exact": 85,
+  "ambiguous": 13,
+  "undetermined": 1,
+  "skipped": 201
+ },
+ "events": {
+  "EVT-0009": {
+   "month_gz": "丙寅",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0011": {
+   "month_gz": "戊子",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0012": {
+   "month_gz": "庚辰",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0014": {
+   "month_gz": "癸亥",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0018": {
+   "month_gz": "庚寅",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0019": {
+   "month_gz": "戊午",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0020": {
+   "month_gz": "甲午",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0022": {
+   "month_gz": "丙戌",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0024": {
+   "month_gz": "戊子",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0025": {
+   "month_gz": "乙未",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0026": {
+   "month_gz": "甲寅",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0027": {
+   "month_gz": "乙巳",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0028": {
+   "month_gz": "戊寅",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0034": {
+   "month_gz": "丁卯",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0035": {
+   "month_gz": "癸丑",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0037": {
+   "month_gz": "癸酉",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0038": {
+   "month_gz": "戊辰",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0039": {
+   "month_gz": "甲午",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0040": {
+   "month_gz_start": "癸酉",
+   "month_gz_end": "癸酉",
+   "certainty": "ambiguous",
+   "basis": "range crosses jieqi boundary or on jieqi day"
+  },
+  "EVT-0042": {
+   "month_gz": "己丑",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0043": {
+   "month_gz": "辛未",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0044": {
+   "month_gz_start": "辛未",
+   "month_gz_end": "庚辰",
+   "certainty": "ambiguous",
+   "basis": "range crosses jieqi boundary or on jieqi day"
+  },
+  "EVT-0045": {
+   "month_gz": "庚辰",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0047": {
+   "month_gz_start": "戊戌",
+   "month_gz_end": "壬寅",
+   "certainty": "ambiguous",
+   "basis": "range crosses jieqi boundary or on jieqi day"
+  },
+  "EVT-0048": {
+   "month_gz": "壬寅",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0049": {
+   "month_gz_start": "戊辰",
+   "month_gz_end": "庚午",
+   "certainty": "ambiguous",
+   "basis": "range crosses jieqi boundary or on jieqi day"
+  },
+  "EVT-0050": {
+   "month_gz": "丁酉",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0051": {
+   "month_gz_start": "丁未",
+   "month_gz_end": "丁未",
+   "certainty": "ambiguous",
+   "basis": "range crosses jieqi boundary or on jieqi day"
+  },
+  "EVT-0052": {
+   "month_gz": "甲申",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0053": {
+   "month_gz": "癸酉",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0058": {
+   "month_gz": "乙丑",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0060": {
+   "month_gz": "癸未",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0068": {
+   "month_gz": "乙丑",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0079": {
+   "month_gz": "辛丑",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0081": {
+   "month_gz": "庚子",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0084": {
+   "month_gz": "丁未",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0090": {
+   "month_gz": "辛丑",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0094": {
+   "month_gz": "辛酉",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0096": {
+   "month_gz_start": "己巳",
+   "month_gz_end": "庚午",
+   "certainty": "ambiguous",
+   "basis": "range crosses jieqi boundary or on jieqi day"
+  },
+  "EVT-0097": {
+   "month_gz": "戊申",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0098": {
+   "month_gz": "乙卯",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0100": {
+   "month_gz": "戊午",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0101": {
+   "month_gz": "丙戌",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0102": {
+   "month_gz": "丙戌",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0103": {
+   "month_gz": "戊戌",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0106": {
+   "month_gz": "辛酉",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0108": {
+   "month_gz": "甲申",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0109": {
+   "month_gz": "丙申",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0110": {
+   "month_gz": "甲申",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0111": {
+   "month_gz": "甲申",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0112": {
+   "month_gz": "庚子",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0113": {
+   "month_gz": "乙酉",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0114": {
+   "month_gz_start": "戊子",
+   "month_gz_end": "辛卯",
+   "certainty": "ambiguous",
+   "basis": "range crosses jieqi boundary or on jieqi day"
+  },
+  "EVT-0115": {
+   "month_gz_start": "丙午",
+   "month_gz_end": "丁未",
+   "certainty": "ambiguous",
+   "basis": "range crosses jieqi boundary or on jieqi day"
+  },
+  "EVT-0117": {
+   "month_gz": "庚午",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0118": {
+   "month_gz": "乙未",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0119": {
+   "month_gz": "丁未",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0120": {
+   "month_gz": "甲子",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0122": {
+   "month_gz": "丁丑",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0123": {
+   "month_gz": "庚子",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0124": {
+   "month_gz": "壬子",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0126": {
+   "month_gz_start": "甲申",
+   "month_gz_end": "己丑",
+   "certainty": "ambiguous",
+   "basis": "range crosses jieqi boundary or on jieqi day"
+  },
+  "EVT-0127": {
+   "month_gz_start": "甲申",
+   "month_gz_end": "丙戌",
+   "certainty": "ambiguous",
+   "basis": "range crosses jieqi boundary or on jieqi day"
+  },
+  "EVT-0128": {
+   "month_gz": "丙戌",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0129": {
+   "month_gz_start": "癸酉",
+   "month_gz_end": "癸酉",
+   "certainty": "ambiguous",
+   "basis": "range crosses jieqi boundary or on jieqi day"
+  },
+  "EVT-0130": {
+   "month_gz": "甲戌",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0131": {
+   "month_gz": "戊戌",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0132": {
+   "month_gz_start": "甲子",
+   "month_gz_end": "甲子",
+   "certainty": "ambiguous",
+   "basis": "range crosses jieqi boundary or on jieqi day"
+  },
+  "EVT-0133": {
+   "month_gz": "甲子",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0134": {
+   "month_gz": "丙午",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0135": {
+   "month_gz": "丙子",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0136": {
+   "month_gz": "庚子",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0137": {
+   "month_gz": "庚申",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0153": {
+   "month_gz": "庚寅",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0182": {
+   "month_gz": "辛丑",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0195": {
+   "month_gz": "壬寅",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0197": {
+   "month_gz": "己丑",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0200": {
+   "month_gz": "庚午",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0204": {
+   "month_gz": "丙申",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0205": {
+   "month_gz": "乙亥",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0206": {
+   "month_gz": "丙申",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0207": {
+   "month_gz": "癸亥",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0208": {
+   "month_gz": "辛巳",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0209": {
+   "month_gz": "甲辰",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0210": {
+   "month_gz": "戊戌",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0211": {
+   "month_gz": "辛丑",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0212": {
+   "month_gz": "戊午",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0215": {
+   "month_gz": "癸巳",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0216": {
+   "month_gz": "乙未",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0217": {
+   "month_gz": "丁酉",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0218": {
+   "month_gz": "甲申",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0219": {
+   "month_gz_start": "辛丑",
+   "month_gz_end": "壬寅",
+   "certainty": "ambiguous",
+   "basis": "range crosses jieqi boundary or on jieqi day"
+  },
+  "EVT-0220": {
+   "month_gz": "壬戌",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0221": {
+   "month_gz": "丁巳",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0222": {
+   "month_gz": "丁丑",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0228": {
+   "month_gz": "戊子",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0230": {
+   "month_gz": "丙子",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  },
+  "EVT-0234": {
+   "month_gz": "庚辰",
+   "certainty": "exact",
+   "basis": "range wholly inside one solar-term month"
+  }
+ }
+}

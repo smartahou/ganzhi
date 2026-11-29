@@ -1,0 +1,4586 @@
+{
+ "dataset": "NOAA Significant Earthquake (China 1000-1911)",
+ "count": 229,
+ "records": [
+  {
+   "year": 1000,
+   "month": 4,
+   "day": 30,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1000,
+    "month": 5,
+    "day": 6
+   },
+   "location": "CHINA:  SHAANXI PROVINCE",
+   "lat": 35,
+   "lon": 110,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": 62,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1001,
+   "month": 1,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1001,
+    "month": 1,
+    "day": null
+   },
+   "location": "CHINA:  SHAANXI PROVINCE:  TSIN",
+   "lat": 34.3,
+   "lon": 109,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": 60,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1037,
+   "month": 12,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1037,
+    "month": 12,
+    "day": null
+   },
+   "location": "CHINA:  JIANGSU PROVINCE:  TAICHOU",
+   "lat": 32,
+   "lon": 119,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": 22391,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1038,
+   "month": 1,
+   "day": 9,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1038,
+    "month": 1,
+    "day": 15
+   },
+   "location": "CHINA:  SHAANXI PROVINCE:  DINGXIANG, XINXIAN",
+   "lat": 38.4,
+   "lon": 112.9,
+   "magnitude": 7.3,
+   "intensity": 10,
+   "deaths": 32300,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1057,
+   "month": null,
+   "day": null,
+   "date_precision": "year",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1057,
+    "month": null,
+    "day": null
+   },
+   "location": "CHINA:  BEIJING",
+   "lat": 39.7,
+   "lon": 116.3,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": 25000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1067,
+   "month": 11,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1067,
+    "month": 11,
+    "day": null
+   },
+   "location": "CHINA:  GUANGDONG PROVINCE",
+   "lat": 23.6,
+   "lon": 116.5,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1068,
+   "month": 8,
+   "day": 14,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1068,
+    "month": 8,
+    "day": 20
+   },
+   "location": "CHINA:  HEBEI PROVINCE:  CANGZHOU, HEJIAN",
+   "lat": 38.5,
+   "lon": 116.1,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1102,
+   "month": 1,
+   "day": 15,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1102,
+    "month": 1,
+    "day": 22
+   },
+   "location": "CHINA:  SHANXI PROVINCE:  CHIN,HSI TAI IN TAI,YUAN",
+   "lat": 37.5,
+   "lon": 112.6,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1143,
+   "month": 4,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1143,
+    "month": 4,
+    "day": null
+   },
+   "location": "CHINA:  NINGXIA",
+   "lat": 38.5,
+   "lon": 106.3,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 10000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1202,
+   "month": 7,
+   "day": 25,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1202,
+    "month": 8,
+    "day": 1
+   },
+   "location": "CHINA:  FUJIAN PROVINCE:  KIEN NAN CHAN",
+   "lat": 27.1,
+   "lon": 118.4,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1209,
+   "month": 12,
+   "day": 4,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1209,
+    "month": 12,
+    "day": 11
+   },
+   "location": "CHINA:  SHAANXI PROVINCE:  FUSHAN",
+   "lat": 36,
+   "lon": 111.8,
+   "magnitude": 6.3,
+   "intensity": 9,
+   "deaths": 3000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1219,
+   "month": 6,
+   "day": 2,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1219,
+    "month": 6,
+    "day": 9
+   },
+   "location": "CHINA:  NINGXIA",
+   "lat": 36,
+   "lon": 106.2,
+   "magnitude": 6.5,
+   "intensity": 9,
+   "deaths": 10000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1289,
+   "month": 8,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1289,
+    "month": 8,
+    "day": null
+   },
+   "location": "CHINA:  BEIJING",
+   "lat": 40,
+   "lon": 116.5,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": 10000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1290,
+   "month": 9,
+   "day": 27,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1290,
+    "month": 10,
+    "day": 4
+   },
+   "location": "CHINA:  NEI MONGOL:  NINGCHENG",
+   "lat": 41.5,
+   "lon": 119.3,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": 100000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1291,
+   "month": 8,
+   "day": 25,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1291,
+    "month": 9,
+    "day": 1
+   },
+   "location": "CHINA:  SHAANXI PROVINCE",
+   "lat": 36.1,
+   "lon": 111.5,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": 150,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1303,
+   "month": 9,
+   "day": 17,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1303,
+    "month": 9,
+    "day": 25
+   },
+   "location": "CHINA:  SHANXI PROVINCE",
+   "lat": 36.3,
+   "lon": 111.7,
+   "magnitude": 8,
+   "intensity": 11,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1305,
+   "month": 5,
+   "day": 3,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1305,
+    "month": 5,
+    "day": 11
+   },
+   "location": "CHINA:  SHANXI PROVINCE:  HUAIREN, DATONG",
+   "lat": 39.8,
+   "lon": 113.1,
+   "magnitude": 6.5,
+   "intensity": 9,
+   "deaths": 2000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1306,
+   "month": 9,
+   "day": 12,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1306,
+    "month": 9,
+    "day": 20
+   },
+   "location": "CHINA:  NINGXIA:  KAICHENG",
+   "lat": 35.9,
+   "lon": 106.1,
+   "magnitude": 6.5,
+   "intensity": 9,
+   "deaths": 5000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1310,
+   "month": 7,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1310,
+    "month": 7,
+    "day": null
+   },
+   "location": "CHINA:  HUBEI PROVINCE:  KIN MEN",
+   "lat": 31.2,
+   "lon": 112.2,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": 3466,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1314,
+   "month": 10,
+   "day": 5,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1314,
+    "month": 10,
+    "day": 13
+   },
+   "location": "CHINA:  HEBEI:  SHEXIAN",
+   "lat": 36.5,
+   "lon": 113.8,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 340,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1340,
+   "month": 7,
+   "day": 23,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1340,
+    "month": 7,
+    "day": 31
+   },
+   "location": "CHINA:  GANSU PROVINCE:  TAO YUEN CHAN",
+   "lat": 29,
+   "lon": 111.3,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": 360,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1343,
+   "month": 7,
+   "day": 3,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1343,
+    "month": 7,
+    "day": 11
+   },
+   "location": "CHINA:  HUNAN PROVINCE:  NAN PI TSIN NAN",
+   "lat": 34.9,
+   "lon": 105.8,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1347,
+   "month": 5,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1347,
+    "month": 5,
+    "day": null
+   },
+   "location": "CHINA:  SHANDONG PROVINCE:  LINTOU, CHINGCHOU",
+   "lat": 36.9,
+   "lon": 118.2,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1372,
+   "month": 8,
+   "day": 16,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1372,
+    "month": 8,
+    "day": 24
+   },
+   "location": "CHINA:  JIANGSU PROVINCE:  NANJING",
+   "lat": 32,
+   "lon": 118.8,
+   "magnitude": 4.8,
+   "intensity": 6,
+   "deaths": 16,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1440,
+   "month": 10,
+   "day": 26,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1440,
+    "month": 11,
+    "day": 4
+   },
+   "location": "CHINA:  GANSU PROVINCE:  YONGDENG",
+   "lat": 36.2,
+   "lon": 103.3,
+   "magnitude": 6.3,
+   "intensity": 8,
+   "deaths": 200,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1481,
+   "month": 7,
+   "day": 15,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1481,
+    "month": 7,
+    "day": 24
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:",
+   "lat": 26.5,
+   "lon": 99.9,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1487,
+   "month": 8,
+   "day": 10,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1487,
+    "month": 8,
+    "day": 19
+   },
+   "location": "CHINA:  SHAANXI PROVINCE:  LINTONG, XIANYANG",
+   "lat": 34.4,
+   "lon": 108.9,
+   "magnitude": 6.3,
+   "intensity": 8,
+   "deaths": 1900,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1499,
+   "month": null,
+   "day": null,
+   "date_precision": "year",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1499,
+    "month": null,
+    "day": null
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  YI LIANG",
+   "lat": 25,
+   "lon": 103,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": 10000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1500,
+   "month": 1,
+   "day": 4,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1500,
+    "month": 1,
+    "day": 13
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  YILIANG",
+   "lat": 24.9,
+   "lon": 103.1,
+   "magnitude": null,
+   "intensity": 9,
+   "deaths": 10000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1501,
+   "month": 1,
+   "day": 19,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1501,
+    "month": 1,
+    "day": 29
+   },
+   "location": "CHINA:  SHAANXI PROVINCE:  CHAOYI",
+   "lat": 34.8,
+   "lon": 110.1,
+   "magnitude": 7,
+   "intensity": 9,
+   "deaths": 400,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1502,
+   "month": 10,
+   "day": 17,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1502,
+    "month": 10,
+    "day": 27
+   },
+   "location": "CHINA:  HENAN PROVINCE:  PUCHENG",
+   "lat": 35.7,
+   "lon": 115.3,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": 50,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1515,
+   "month": 6,
+   "day": 17,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1515,
+    "month": 6,
+    "day": 27
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  HEQING",
+   "lat": 26.6,
+   "lon": 100.2,
+   "magnitude": 7,
+   "intensity": 9,
+   "deaths": 100,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1515,
+   "month": 10,
+   "day": 23,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1515,
+    "month": 11,
+    "day": 2
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  DALI",
+   "lat": 25.7,
+   "lon": 100.2,
+   "magnitude": null,
+   "intensity": 8,
+   "deaths": 200,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1520,
+   "month": 3,
+   "day": 26,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1520,
+    "month": 4,
+    "day": 5
+   },
+   "location": "CHINA:  YUNNAN:  WEISHAN",
+   "lat": 25.3,
+   "lon": 100.3,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1535,
+   "month": 5,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1535,
+    "month": 5,
+    "day": null
+   },
+   "location": "CHINA:  FUJIAN:  CHANGTING",
+   "lat": 25.8,
+   "lon": 116.4,
+   "magnitude": 5,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1536,
+   "month": 3,
+   "day": 19,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1536,
+    "month": 3,
+    "day": 29
+   },
+   "location": "CHINA:  SICHUAN:  N OF XICHANG",
+   "lat": 28.1,
+   "lon": 102.1,
+   "magnitude": 7.3,
+   "intensity": 10,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1545,
+   "month": null,
+   "day": null,
+   "date_precision": "year",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1545,
+    "month": null,
+    "day": null
+   },
+   "location": "CHINA:  SHAANXI PROVINCE:  HIAO YI",
+   "lat": 37.2,
+   "lon": 111.7,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1556,
+   "month": 1,
+   "day": 23,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1556,
+    "month": 2,
+    "day": 2
+   },
+   "location": "CHINA:  SHAANXI PROVINCE",
+   "lat": 34.5,
+   "lon": 109.7,
+   "magnitude": 8,
+   "intensity": 11,
+   "deaths": 830000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1560,
+   "month": null,
+   "day": null,
+   "date_precision": "year",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1560,
+    "month": null,
+    "day": null
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 24.2,
+   "lon": 102.7,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": 100,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1561,
+   "month": 7,
+   "day": 25,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1561,
+    "month": 8,
+    "day": 4
+   },
+   "location": "CHINA:  NINGXIA:  E OF ZHONGWEI",
+   "lat": 37.5,
+   "lon": 106.2,
+   "magnitude": 7.3,
+   "intensity": 10,
+   "deaths": 1001,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1561,
+   "month": 8,
+   "day": 4,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1561,
+    "month": 8,
+    "day": 14
+   },
+   "location": "CHINA:  SHAANXI,GANSU,AND SHANXI PROVINCES",
+   "lat": 38,
+   "lon": 112,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1568,
+   "month": 4,
+   "day": 25,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1568,
+    "month": 5,
+    "day": 5
+   },
+   "location": "CHINA:  HEBEI PROVINCE:  QIANAN, LAOTING",
+   "lat": 39,
+   "lon": 119,
+   "magnitude": 6,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1568,
+   "month": 5,
+   "day": 15,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1568,
+    "month": 5,
+    "day": 25
+   },
+   "location": "CHINA:  SHAANXI PROVINCE:  XIAN",
+   "lat": 34.4,
+   "lon": 109,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": 200,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1571,
+   "month": 9,
+   "day": 9,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1571,
+    "month": 9,
+    "day": 19
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  TONGHAI",
+   "lat": 24.1,
+   "lon": 102.7,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1577,
+   "month": 3,
+   "day": 13,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1577,
+    "month": 3,
+    "day": 23
+   },
+   "location": "CHINA:  YUNNAN:  TENGCHONG",
+   "lat": 25,
+   "lon": 98.6,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": 170,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1586,
+   "month": 4,
+   "day": 2,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1586,
+    "month": 4,
+    "day": 2
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  WEISHAN",
+   "lat": 25.3,
+   "lon": 100.3,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": 20,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1588,
+   "month": 8,
+   "day": 9,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1588,
+    "month": 8,
+    "day": 9
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  TONGHAI, QUJIANG",
+   "lat": 24,
+   "lon": 102.8,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1590,
+   "month": 7,
+   "day": 7,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1590,
+    "month": 7,
+    "day": 7
+   },
+   "location": "CHINA:  GANSU PROVINCE",
+   "lat": 35.4,
+   "lon": 103.9,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1604,
+   "month": 12,
+   "day": 29,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1604,
+    "month": 12,
+    "day": 29
+   },
+   "location": "CHINA:  FUJIAN PROVINCE:  OFF COAST",
+   "lat": 25,
+   "lon": 119.5,
+   "magnitude": 8,
+   "intensity": 9,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1605,
+   "month": 7,
+   "day": 13,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1605,
+    "month": 7,
+    "day": 13
+   },
+   "location": "CHINA:  GUANGDONG PROVINCE",
+   "lat": 19.9,
+   "lon": 110.5,
+   "magnitude": 7.5,
+   "intensity": 10,
+   "deaths": 2000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1606,
+   "month": 11,
+   "day": 30,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1606,
+    "month": 11,
+    "day": 30
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  JIANSHUI",
+   "lat": 23.6,
+   "lon": 102.8,
+   "magnitude": 6.5,
+   "intensity": 9,
+   "deaths": 2000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1609,
+   "month": 7,
+   "day": 12,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1609,
+    "month": 7,
+    "day": 12
+   },
+   "location": "CHINA:  GANSU:  JIUQUAN",
+   "lat": 39.2,
+   "lon": 99,
+   "magnitude": 7.3,
+   "intensity": 10,
+   "deaths": 840,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1622,
+   "month": 10,
+   "day": 25,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1622,
+    "month": 10,
+    "day": 25
+   },
+   "location": "CHINA:  NINGXIA:  PINGLIANG, LONGDE",
+   "lat": 36.5,
+   "lon": 106.3,
+   "magnitude": 7,
+   "intensity": 10,
+   "deaths": 12000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1626,
+   "month": 6,
+   "day": 28,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1626,
+    "month": 6,
+    "day": 28
+   },
+   "location": "CHINA:  SHANXI PROVINCE",
+   "lat": 39.428,
+   "lon": 114.203,
+   "magnitude": 7.1,
+   "intensity": 9,
+   "deaths": 5200,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1634,
+   "month": 1,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1634,
+    "month": 1,
+    "day": null
+   },
+   "location": "CHINA:  GANSU PROVINCE:  XIHE",
+   "lat": 34.1,
+   "lon": 105.3,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 30,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1634,
+   "month": 12,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1634,
+    "month": 12,
+    "day": null
+   },
+   "location": "CHINA:  GANSU PROVINCE:  LINGTAI",
+   "lat": 35.1,
+   "lon": 107.6,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1652,
+   "month": 7,
+   "day": 13,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1652,
+    "month": 7,
+    "day": 13
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  MIDU",
+   "lat": 25.4,
+   "lon": 100.5,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": 3000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1654,
+   "month": 7,
+   "day": 21,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1654,
+    "month": 7,
+    "day": 21
+   },
+   "location": "CHINA:  GANSU PROVINCE:  TIANSHUI",
+   "lat": 34.3,
+   "lon": 105.5,
+   "magnitude": 8,
+   "intensity": 11,
+   "deaths": 10400,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1668,
+   "month": 7,
+   "day": 25,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1668,
+    "month": 7,
+    "day": 25
+   },
+   "location": "CHINA:  SHANDONG PROVINCE",
+   "lat": 35.3,
+   "lon": 118.6,
+   "magnitude": 8.5,
+   "intensity": 12,
+   "deaths": 42578,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1679,
+   "month": 9,
+   "day": 2,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1679,
+    "month": 9,
+    "day": 2
+   },
+   "location": "CHINA:  HEBEI PROVINCE",
+   "lat": 40,
+   "lon": 117,
+   "magnitude": 8,
+   "intensity": 11,
+   "deaths": 13162,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1680,
+   "month": 9,
+   "day": 9,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1680,
+    "month": 9,
+    "day": 9
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 25,
+   "lon": 101.5,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": 2700,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1683,
+   "month": 11,
+   "day": 22,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1683,
+    "month": 11,
+    "day": 22
+   },
+   "location": "CHINA:  SHANXI PROVINCE",
+   "lat": 38.7,
+   "lon": 112.7,
+   "magnitude": 7,
+   "intensity": 9,
+   "deaths": 1001,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1688,
+   "month": 6,
+   "day": 14,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1688,
+    "month": 6,
+    "day": 14
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 26.5,
+   "lon": 99.9,
+   "magnitude": 6.3,
+   "intensity": 8,
+   "deaths": 190,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1695,
+   "month": 5,
+   "day": 18,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1695,
+    "month": 5,
+    "day": 18
+   },
+   "location": "CHINA:  SHANXI PROVINCE:  LINFEN",
+   "lat": 36,
+   "lon": 111.5,
+   "magnitude": 8,
+   "intensity": 10,
+   "deaths": 20000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1704,
+   "month": 9,
+   "day": 18,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1704,
+    "month": 9,
+    "day": 18
+   },
+   "location": "CHINA:  HEBEI PROVINCE:  DONGGUANG, CANGXIAN",
+   "lat": 38,
+   "lon": 116.5,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1709,
+   "month": 10,
+   "day": 14,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1709,
+    "month": 10,
+    "day": 14
+   },
+   "location": "CHINA:  NINGXIA",
+   "lat": 37.4,
+   "lon": 105.3,
+   "magnitude": 7.5,
+   "intensity": 10,
+   "deaths": 2032,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1713,
+   "month": 2,
+   "day": 26,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1713,
+    "month": 2,
+    "day": 26
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  S OF XUNDIAN",
+   "lat": 25.4,
+   "lon": 103.2,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": 2100,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1713,
+   "month": 9,
+   "day": 4,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1713,
+    "month": 9,
+    "day": 4
+   },
+   "location": "CHINA:  SICHUAN PROVINCE:  DIEXI, MAOXIAN",
+   "lat": 32,
+   "lon": 103.7,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1716,
+   "month": null,
+   "day": null,
+   "date_precision": "year",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1716,
+    "month": null,
+    "day": null
+   },
+   "location": "CHINA:  S XINJIANG:  AKSU, BALKHASH",
+   "lat": 41.2,
+   "lon": 80.3,
+   "magnitude": 7.5,
+   "intensity": 9,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1718,
+   "month": 6,
+   "day": 19,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1718,
+    "month": 6,
+    "day": 19
+   },
+   "location": "CHINA:  GANSU PROVINCE",
+   "lat": 35,
+   "lon": 105.2,
+   "magnitude": 7.5,
+   "intensity": 10,
+   "deaths": 73000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1720,
+   "month": 7,
+   "day": 12,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1720,
+    "month": 7,
+    "day": 12
+   },
+   "location": "CHINA:  HEBEI PROVINCE",
+   "lat": 40.4,
+   "lon": 115.5,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1725,
+   "month": 1,
+   "day": 8,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1725,
+    "month": 1,
+    "day": 8
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:   SONGMING, YILIANG",
+   "lat": 25.1,
+   "lon": 103.1,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 614,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1730,
+   "month": 9,
+   "day": 30,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1730,
+    "month": 9,
+    "day": 30
+   },
+   "location": "CHINA:  BEIJING",
+   "lat": 40,
+   "lon": 116.2,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": 658,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1733,
+   "month": 8,
+   "day": 2,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1733,
+    "month": 8,
+    "day": 2
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  DONGCHUAN",
+   "lat": 26.2,
+   "lon": 103.1,
+   "magnitude": 7.5,
+   "intensity": 10,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1739,
+   "month": 1,
+   "day": 3,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1739,
+    "month": 1,
+    "day": 3
+   },
+   "location": "CHINA:  NINGXIA",
+   "lat": 38.9,
+   "lon": 106.5,
+   "magnitude": 8,
+   "intensity": 10,
+   "deaths": 50000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1748,
+   "month": 11,
+   "day": 21,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1748,
+    "month": 11,
+    "day": 21
+   },
+   "location": "CHINA:  NINGXIA",
+   "lat": 36.4,
+   "lon": 106.1,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": 40,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1750,
+   "month": 9,
+   "day": 15,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1750,
+    "month": 9,
+    "day": 15
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 24.7,
+   "lon": 102.9,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 37,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1751,
+   "month": 5,
+   "day": 25,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1751,
+    "month": 5,
+    "day": 25
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 26.5,
+   "lon": 99.9,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": 900,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1755,
+   "month": 1,
+   "day": 27,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1755,
+    "month": 1,
+    "day": 27
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 24.7,
+   "lon": 102.2,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": 270,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1755,
+   "month": 2,
+   "day": 8,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1755,
+    "month": 2,
+    "day": 8
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 23.8,
+   "lon": 102.7,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 70,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1761,
+   "month": 5,
+   "day": 23,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1761,
+    "month": 5,
+    "day": 23
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 24.4,
+   "lon": 102.5,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 120,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1761,
+   "month": 11,
+   "day": 3,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1761,
+    "month": 11,
+    "day": 3
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 24.4,
+   "lon": 102.5,
+   "magnitude": 6,
+   "intensity": 7,
+   "deaths": 50,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1763,
+   "month": 12,
+   "day": 30,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1763,
+    "month": 12,
+    "day": 30
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 24.3,
+   "lon": 102.8,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": 1000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1765,
+   "month": 9,
+   "day": 2,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1765,
+    "month": 9,
+    "day": 2
+   },
+   "location": "CHINA:  GANSU PROVINCE:  WUSHAN, GANGU",
+   "lat": 34.8,
+   "lon": 105,
+   "magnitude": 6.5,
+   "intensity": 9,
+   "deaths": 2068,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1785,
+   "month": 4,
+   "day": 18,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1785,
+    "month": 4,
+    "day": 18
+   },
+   "location": "CHINA:  GANSU PROVINCE:  HUIHUIPU",
+   "lat": 39.9,
+   "lon": 98,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 36,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1786,
+   "month": 6,
+   "day": 1,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1786,
+    "month": 6,
+    "day": 1
+   },
+   "location": "CHINA:  SICHUAN PROVINCE:  S OF KANGDING",
+   "lat": 29.8,
+   "lon": 102.1,
+   "magnitude": 7.5,
+   "intensity": 9,
+   "deaths": 435,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1789,
+   "month": 6,
+   "day": 7,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1789,
+    "month": 6,
+    "day": 7
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  TONGHAI, HUANING",
+   "lat": 24.2,
+   "lon": 102.8,
+   "magnitude": 6.5,
+   "intensity": 9,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1789,
+   "month": 11,
+   "day": 7,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1789,
+    "month": 11,
+    "day": 7
+   },
+   "location": "CHINA:  SHAANXI PROVINCE:  TONGGUAN",
+   "lat": 34.6,
+   "lon": 110.3,
+   "magnitude": 5,
+   "intensity": 6,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1792,
+   "month": 9,
+   "day": 7,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1792,
+    "month": 9,
+    "day": 7
+   },
+   "location": "CHINA:  SICHUAN PROVINCE:  N OF QIANNING",
+   "lat": 31,
+   "lon": 101.5,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 205,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1793,
+   "month": 5,
+   "day": 15,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1793,
+    "month": 5,
+    "day": 15
+   },
+   "location": "CHINA:  SICHUAN PROVINCE:  NEAR QIANNING",
+   "lat": 30.6,
+   "lon": 101.5,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 200,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1799,
+   "month": 8,
+   "day": 27,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1799,
+    "month": 8,
+    "day": 27
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 23.8,
+   "lon": 102.4,
+   "magnitude": 6.5,
+   "intensity": 9,
+   "deaths": 2000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1803,
+   "month": 2,
+   "day": 1,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1803,
+    "month": 2,
+    "day": 1
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 25.6,
+   "lon": 100.6,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 200,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1811,
+   "month": 9,
+   "day": 27,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1811,
+    "month": 9,
+    "day": 27
+   },
+   "location": "CHINA:  SICHUAN PROVINCE:  E. OF GANZE",
+   "lat": 31.7,
+   "lon": 100.3,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": 480,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1812,
+   "month": 3,
+   "day": 8,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1812,
+    "month": 3,
+    "day": 8
+   },
+   "location": "CHINA:  XINJIANG PROVINCE",
+   "lat": 43.7,
+   "lon": 83,
+   "magnitude": 8,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1814,
+   "month": 11,
+   "day": 24,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1814,
+    "month": 11,
+    "day": 24
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  SIPING",
+   "lat": 23.7,
+   "lon": 102.5,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 900,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1815,
+   "month": 10,
+   "day": 23,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1815,
+    "month": 10,
+    "day": 23
+   },
+   "location": "CHINA:  SHANXI PROVINCE",
+   "lat": 34.8,
+   "lon": 111.2,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": 13000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1817,
+   "month": 4,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1817,
+    "month": 4,
+    "day": null
+   },
+   "location": "CHINA:  SICHUAN PROVINCE:  CHANGLI",
+   "lat": null,
+   "lon": null,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1819,
+   "month": 2,
+   "day": 24,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1819,
+    "month": 2,
+    "day": 24
+   },
+   "location": "CHINA: QINGHAI PROVINCE",
+   "lat": 36.1,
+   "lon": 102.3,
+   "magnitude": 5.8,
+   "intensity": 7,
+   "deaths": 126,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1820,
+   "month": 8,
+   "day": 3,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1820,
+    "month": 8,
+    "day": 3
+   },
+   "location": "CHINA:  HENAN PROVINCE",
+   "lat": 34.1,
+   "lon": 113.8,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 430,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1822,
+   "month": 6,
+   "day": 18,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1822,
+    "month": 6,
+    "day": 18
+   },
+   "location": "CHINA:  GANSU PROVINCE",
+   "lat": 33,
+   "lon": 104.6,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": 23,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1827,
+   "month": 3,
+   "day": 23,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1827,
+    "month": 3,
+    "day": 23
+   },
+   "location": "CHINA:  SHANXI PROVINCE",
+   "lat": 34.9,
+   "lon": 111.1,
+   "magnitude": 5.3,
+   "intensity": 7,
+   "deaths": 84,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1829,
+   "month": 11,
+   "day": 19,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1829,
+    "month": 11,
+    "day": 19
+   },
+   "location": "CHINA:  SHANDONG PROVINCE",
+   "lat": 36.6,
+   "lon": 118.5,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 200,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1830,
+   "month": 6,
+   "day": 12,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1830,
+    "month": 6,
+    "day": 12
+   },
+   "location": "CHINA:  HEBEI PROVINCE",
+   "lat": 36.4,
+   "lon": 114.2,
+   "magnitude": 7.5,
+   "intensity": 10,
+   "deaths": 7477,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1831,
+   "month": 9,
+   "day": 28,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1831,
+    "month": 9,
+    "day": 28
+   },
+   "location": "CHINA:  ANHUI PROVINCE",
+   "lat": 32.8,
+   "lon": 116.8,
+   "magnitude": 6.3,
+   "intensity": 8,
+   "deaths": 33,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1833,
+   "month": 9,
+   "day": 6,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1833,
+    "month": 9,
+    "day": 6
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 25.2,
+   "lon": 103,
+   "magnitude": 8,
+   "intensity": 11,
+   "deaths": 6700,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1837,
+   "month": 9,
+   "day": 10,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1837,
+    "month": 9,
+    "day": 10
+   },
+   "location": "CHINA:  GANSU PROVINCE",
+   "lat": 34.6,
+   "lon": 103.7,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 37,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1839,
+   "month": 2,
+   "day": 7,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1839,
+    "month": 2,
+    "day": 7
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 26.1,
+   "lon": 99.9,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 100,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1839,
+   "month": 2,
+   "day": 23,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1839,
+    "month": 2,
+    "day": 23
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 26.1,
+   "lon": 99.9,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 129,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1842,
+   "month": 6,
+   "day": 11,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1842,
+    "month": 6,
+    "day": 11
+   },
+   "location": "CHINA: XINJIANG PROVINCE",
+   "lat": 43.6,
+   "lon": 93,
+   "magnitude": 7,
+   "intensity": 9,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1850,
+   "month": null,
+   "day": null,
+   "date_precision": "year",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1850,
+    "month": null,
+    "day": null
+   },
+   "location": "CHINA:  GANSU PROVINCE:  WUSBAN",
+   "lat": 34.7,
+   "lon": 104.9,
+   "magnitude": 5,
+   "intensity": 6,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1850,
+   "month": 9,
+   "day": 12,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1850,
+    "month": 9,
+    "day": 12
+   },
+   "location": "CHINA:  SICHUAN:  XICHANG",
+   "lat": 27.8,
+   "lon": 102.3,
+   "magnitude": 7.5,
+   "intensity": 10,
+   "deaths": 20650,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1852,
+   "month": 5,
+   "day": 26,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1852,
+    "month": 5,
+    "day": 26
+   },
+   "location": "CHINA: NINGXIA",
+   "lat": 37.5,
+   "lon": 105.2,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 300,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1856,
+   "month": 6,
+   "day": 10,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1856,
+    "month": 6,
+    "day": 10
+   },
+   "location": "CHINA:  HUBEI PROVINCE",
+   "lat": 29.7,
+   "lon": 108.8,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": 300,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1862,
+   "month": 12,
+   "day": 23,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1862,
+    "month": 12,
+    "day": 23
+   },
+   "location": "CHINA:  SHANXI PROVINCE",
+   "lat": 35.5,
+   "lon": 111.5,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1863,
+   "month": 4,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1863,
+    "month": 4,
+    "day": null
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 26,
+   "lon": 100.1,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1870,
+   "month": 4,
+   "day": 11,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1870,
+    "month": 4,
+    "day": 11
+   },
+   "location": "CHINA:  SICHUAN PROVINCE:  BATANG",
+   "lat": 30,
+   "lon": 99,
+   "magnitude": 7.3,
+   "intensity": 10,
+   "deaths": 2300,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1878,
+   "month": 8,
+   "day": 7,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1878,
+    "month": 8,
+    "day": 7
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 27.7,
+   "lon": 100.8,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": 70,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1879,
+   "month": 7,
+   "day": 1,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1879,
+    "month": 7,
+    "day": 1
+   },
+   "location": "CHINA:  GANSU PROVINCE",
+   "lat": 33.2,
+   "lon": 104.7,
+   "magnitude": 8,
+   "intensity": 11,
+   "deaths": 22000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1881,
+   "month": 7,
+   "day": 20,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1881,
+    "month": 7,
+    "day": 20
+   },
+   "location": "CHINA:  GANSU PROVINCE",
+   "lat": 33.6,
+   "lon": 104.6,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": 480,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1882,
+   "month": 12,
+   "day": 2,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1882,
+    "month": 12,
+    "day": 2
+   },
+   "location": "CHINA:  HEBEI PROVINCE",
+   "lat": 38.1,
+   "lon": 115.5,
+   "magnitude": 5.8,
+   "intensity": 8,
+   "deaths": 11,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1884,
+   "month": 11,
+   "day": 14,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1884,
+    "month": 11,
+    "day": 14
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 23,
+   "lon": 101.1,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": 17,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1885,
+   "month": 1,
+   "day": 14,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1885,
+    "month": 1,
+    "day": 14
+   },
+   "location": "CHINA:  GANSU PROVINCE",
+   "lat": 34.5,
+   "lon": 105.7,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 80,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1887,
+   "month": 12,
+   "day": 16,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1887,
+    "month": 12,
+    "day": 16
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 23.7,
+   "lon": 102.5,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": 2000,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1888,
+   "month": 6,
+   "day": 13,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1888,
+    "month": 6,
+    "day": 13
+   },
+   "location": "CHINA:  BOHAI GULF",
+   "lat": 38.5,
+   "lon": 119,
+   "magnitude": 7.5,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1888,
+   "month": 11,
+   "day": 2,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1888,
+    "month": 11,
+    "day": 2
+   },
+   "location": "CHINA:  GANSU PROVINCE",
+   "lat": 37.1,
+   "lon": 104.2,
+   "magnitude": null,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1891,
+   "month": 4,
+   "day": 17,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1891,
+    "month": 4,
+    "day": 17
+   },
+   "location": "CHINA:  SHANXI PROVINCE",
+   "lat": 37.1,
+   "lon": 111.9,
+   "magnitude": 5.8,
+   "intensity": 7,
+   "deaths": 31,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1893,
+   "month": 6,
+   "day": 1,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1893,
+    "month": 6,
+    "day": 1
+   },
+   "location": "CHINA:  QINGHAI PROVINCE",
+   "lat": 36.6,
+   "lon": 101.8,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1893,
+   "month": 8,
+   "day": 29,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1893,
+    "month": 8,
+    "day": 29
+   },
+   "location": "CHINA:  SICHUAN PROVINCE",
+   "lat": 30.5,
+   "lon": 101.5,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": 288,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1893,
+   "month": 12,
+   "day": 25,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1893,
+    "month": 12,
+    "day": 25
+   },
+   "location": "CHINA: XINJIANG",
+   "lat": 41.2,
+   "lon": 80.3,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1895,
+   "month": 8,
+   "day": 30,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1895,
+    "month": 8,
+    "day": 30
+   },
+   "location": "CHINA: GUANGDONG PROVINCE",
+   "lat": 23.5,
+   "lon": 116.5,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1896,
+   "month": 2,
+   "day": 14,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1896,
+    "month": 2,
+    "day": 14
+   },
+   "location": "CHINA:  SICHUAN PROVINCE:  FUSHUN",
+   "lat": 29.2,
+   "lon": 104.9,
+   "magnitude": 5.8,
+   "intensity": 7,
+   "deaths": 26,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1896,
+   "month": 11,
+   "day": 1,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1896,
+    "month": 11,
+    "day": 1
+   },
+   "location": "CHINA:  XINJIANG PROVINCE:  KASHGAR",
+   "lat": 39.7,
+   "lon": 75.9,
+   "magnitude": 6.6,
+   "intensity": 8,
+   "deaths": 7,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1898,
+   "month": 6,
+   "day": 21,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1898,
+    "month": 6,
+    "day": 21
+   },
+   "location": "CHINA: XINJIANG",
+   "lat": 39.8,
+   "lon": 76.6,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 47,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1898,
+   "month": 9,
+   "day": 22,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1898,
+    "month": 9,
+    "day": 22
+   },
+   "location": "CHINA:  SHANXI PROVINCE",
+   "lat": 39.1,
+   "lon": 113,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": 12,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1901,
+   "month": 2,
+   "day": 15,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1901,
+    "month": 2,
+    "day": 15
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 26,
+   "lon": 100.1,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1902,
+   "month": 8,
+   "day": 22,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1902,
+    "month": 8,
+    "day": 22
+   },
+   "location": "CHINA:  XINJIANG, TURKESTAN",
+   "lat": 39.8,
+   "lon": 76.2,
+   "magnitude": 7.7,
+   "intensity": 10,
+   "deaths": 5653,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1904,
+   "month": 8,
+   "day": 30,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1904,
+    "month": 8,
+    "day": 30
+   },
+   "location": "CHINA:  SICHUAN PROVINCE",
+   "lat": 31.2,
+   "lon": 100.9,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 400,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1906,
+   "month": 5,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1906,
+    "month": 5,
+    "day": null
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 24.6,
+   "lon": 98.6,
+   "magnitude": 5.3,
+   "intensity": 7,
+   "deaths": 1,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1906,
+   "month": 12,
+   "day": 22,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1906,
+    "month": 12,
+    "day": 22
+   },
+   "location": "CHINA:  XINJIANG PROVINCE",
+   "lat": 43.5,
+   "lon": 85,
+   "magnitude": 8.3,
+   "intensity": 9,
+   "deaths": 280,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1909,
+   "month": 5,
+   "day": 11,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1909,
+    "month": 5,
+    "day": 11
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 24.4,
+   "lon": 103,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": 21,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1910,
+   "month": 1,
+   "day": 8,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1910,
+    "month": 1,
+    "day": 8
+   },
+   "location": "CHINA:  YELLOW SEA",
+   "lat": 35,
+   "lon": 122,
+   "magnitude": 6.8,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1767,
+   "month": 11,
+   "day": 22,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1767,
+    "month": 11,
+    "day": 22
+   },
+   "location": "CHINA:  MACAU",
+   "lat": 22.2,
+   "lon": 113.55,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1640,
+   "month": 9,
+   "day": 16,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1640,
+    "month": 9,
+    "day": 16
+   },
+   "location": "CHINA:  GUANGDONG PROVINCE",
+   "lat": 23,
+   "lon": 117,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1509,
+   "month": 6,
+   "day": 17,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1509,
+    "month": 6,
+    "day": 27
+   },
+   "location": "CHINA:  E. CHINA SEA",
+   "lat": 31.5,
+   "lon": 121.5,
+   "magnitude": null,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1670,
+   "month": 8,
+   "day": 19,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1670,
+    "month": 8,
+    "day": 19
+   },
+   "location": "CHINA:  SHANGHAI",
+   "lat": 33,
+   "lon": 122.5,
+   "magnitude": 6.8,
+   "intensity": null,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1880,
+   "month": 6,
+   "day": 22,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1880,
+    "month": 6,
+    "day": 22
+   },
+   "location": "CHINA:  GANSU PROVINCE:   WENXIAN",
+   "lat": 33,
+   "lon": 104.6,
+   "magnitude": 5.5,
+   "intensity": 8,
+   "deaths": 8,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1022,
+   "month": 4,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1022,
+    "month": 4,
+    "day": null
+   },
+   "location": "CHINA:  SHAANXI PROVINCE:  DATONG",
+   "lat": 39.8,
+   "lon": 113.1,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1125,
+   "month": 8,
+   "day": 30,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1125,
+    "month": 9,
+    "day": 6
+   },
+   "location": "CHINA:  GANSU PROVINCE",
+   "lat": 36.1,
+   "lon": 103.7,
+   "magnitude": 7,
+   "intensity": 9,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1327,
+   "month": 9,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1327,
+    "month": 9,
+    "day": null
+   },
+   "location": "CHINA:  SICHUAN PROVINCE",
+   "lat": 30.1,
+   "lon": 102.7,
+   "magnitude": 4.8,
+   "intensity": 6,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1337,
+   "month": 9,
+   "day": 8,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1337,
+    "month": 9,
+    "day": 16
+   },
+   "location": "CHINA:  HEBEI:  HUAILAI",
+   "lat": 40.4,
+   "lon": 115.7,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1351,
+   "month": 5,
+   "day": 14,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1351,
+    "month": 5,
+    "day": 22
+   },
+   "location": "CHINA:  SHANXI PROVINCE:  YUSHE",
+   "lat": 37.3,
+   "lon": 113,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1352,
+   "month": 4,
+   "day": 18,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1352,
+    "month": 4,
+    "day": 26
+   },
+   "location": "CHINA:  GANSU PROVINCE",
+   "lat": 35.6,
+   "lon": 105.3,
+   "magnitude": 7,
+   "intensity": 9,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1361,
+   "month": null,
+   "day": null,
+   "date_precision": "year",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1361,
+    "month": null,
+    "day": null
+   },
+   "location": "CHINA:  JIANGXI PROVINCE:  YEN HI CHAN",
+   "lat": 28.8,
+   "lon": 115.3,
+   "magnitude": 5,
+   "intensity": 6,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1368,
+   "month": 7,
+   "day": 8,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1368,
+    "month": 7,
+    "day": 16
+   },
+   "location": "CHINA:  SHANXI PROVINCE: XUGOU",
+   "lat": 37.6,
+   "lon": 112.5,
+   "magnitude": 6,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1445,
+   "month": 12,
+   "day": 12,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1445,
+    "month": 12,
+    "day": 21
+   },
+   "location": "CHINA:  FUJIAN PROVINCE:  ZHANGZHOU",
+   "lat": 24.5,
+   "lon": 117.6,
+   "magnitude": 6.3,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1478,
+   "month": 8,
+   "day": 17,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1478,
+    "month": 8,
+    "day": 26
+   },
+   "location": "CHINA:  SICHUAN PROVINCE:  YANYUAN",
+   "lat": 27.5,
+   "lon": 101.6,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1484,
+   "month": 1,
+   "day": 29,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1484,
+    "month": 2,
+    "day": 7
+   },
+   "location": "CHINA:  BEIJING",
+   "lat": 40.5,
+   "lon": 116.5,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1488,
+   "month": 9,
+   "day": 16,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1488,
+    "month": 9,
+    "day": 25
+   },
+   "location": "CHINA:  SICHUAN PROVINCE:  MAOWEN",
+   "lat": 31.7,
+   "lon": 103.9,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1494,
+   "month": 3,
+   "day": 24,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1494,
+    "month": 4,
+    "day": 2
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  QUJING",
+   "lat": 25.5,
+   "lon": 103.8,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": 3,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1495,
+   "month": 4,
+   "day": 10,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1495,
+    "month": 4,
+    "day": 19
+   },
+   "location": "CHINA:  NINGXIA:  ZHONGWEI",
+   "lat": 37.6,
+   "lon": 105.6,
+   "magnitude": 6.3,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1704,
+   "month": 9,
+   "day": 28,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1704,
+    "month": 9,
+    "day": 28
+   },
+   "location": "CHINA:  SHAANXI PROVINCE:  LONGXIAN",
+   "lat": 34.9,
+   "lon": 106.8,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1725,
+   "month": 8,
+   "day": 2,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1725,
+    "month": 8,
+    "day": 2
+   },
+   "location": "CHINA:  SICHUAN PROVINCE:  KANGDING",
+   "lat": 30.1,
+   "lon": 101.9,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1505,
+   "month": 10,
+   "day": 16,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1505,
+    "month": 10,
+    "day": 26
+   },
+   "location": "CHINA:  SHANXI PROVINCE:  ANYI, GUEHENG",
+   "lat": 35.2,
+   "lon": 110.9,
+   "magnitude": 5,
+   "intensity": 6,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1507,
+   "month": 11,
+   "day": 4,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1507,
+    "month": 11,
+    "day": 14
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  ANNING, YUXI",
+   "lat": 24.6,
+   "lon": 102.5,
+   "magnitude": 5.3,
+   "intensity": 6,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1511,
+   "month": 11,
+   "day": 17,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1511,
+    "month": 11,
+    "day": 27
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 26.6,
+   "lon": 100,
+   "magnitude": 5.8,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1512,
+   "month": 10,
+   "day": 8,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1512,
+    "month": 10,
+    "day": 18
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 25,
+   "lon": 98.5,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1514,
+   "month": 9,
+   "day": 14,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1514,
+    "month": 9,
+    "day": 24
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 25.1,
+   "lon": 99.1,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1517,
+   "month": 7,
+   "day": 12,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1517,
+    "month": 7,
+    "day": 22
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 24.1,
+   "lon": 102.6,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1539,
+   "month": 8,
+   "day": 8,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1539,
+    "month": 8,
+    "day": 18
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  JIANGSHUI",
+   "lat": 23.6,
+   "lon": 102.8,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1551,
+   "month": null,
+   "day": null,
+   "date_precision": "year",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1551,
+    "month": null,
+    "day": null
+   },
+   "location": "CHINA:  GUIZHOU PROVINCE:  QINGLONG",
+   "lat": 25.8,
+   "lon": 105.2,
+   "magnitude": 5,
+   "intensity": 6,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1560,
+   "month": 4,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1560,
+    "month": 4,
+    "day": null
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  YILIANG",
+   "lat": 24.9,
+   "lon": 103.2,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1573,
+   "month": 1,
+   "day": 10,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1573,
+    "month": 1,
+    "day": 20
+   },
+   "location": "CHINA:  GANSU PROVINCE:  MINXIAN",
+   "lat": 34.4,
+   "lon": 104,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1579,
+   "month": 12,
+   "day": 21,
+   "date_precision": "day",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1579,
+    "month": 12,
+    "day": 31
+   },
+   "location": "CHINA:  YUNNAN PROVINCE:  BAOSHAN",
+   "lat": 25.1,
+   "lon": 99.9,
+   "magnitude": 5,
+   "intensity": 6,
+   "deaths": 10,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1600,
+   "month": 9,
+   "day": 29,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1600,
+    "month": 9,
+    "day": 29
+   },
+   "location": "CHINA:  GUANGDONG PROVINCE",
+   "lat": 23.5,
+   "lon": 117.2,
+   "magnitude": 7,
+   "intensity": 9,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1611,
+   "month": 9,
+   "day": 9,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1611,
+    "month": 9,
+    "day": 9
+   },
+   "location": "CHINA:  GUANGDONG PROVINCE",
+   "lat": 21.5,
+   "lon": 111.3,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": 2,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1614,
+   "month": 10,
+   "day": 23,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1614,
+    "month": 10,
+    "day": 23
+   },
+   "location": "CHINA:  SHAANXI PROVINCE",
+   "lat": 37.2,
+   "lon": 112.5,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1618,
+   "month": 5,
+   "day": 20,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1618,
+    "month": 5,
+    "day": 20
+   },
+   "location": "CHINA:  SHANXI PROVINCE",
+   "lat": 37,
+   "lon": 111.9,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1621,
+   "month": 3,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1621,
+    "month": 3,
+    "day": null
+   },
+   "location": "CHINA:  HEBEI PROVINCE",
+   "lat": 39.5,
+   "lon": 116.7,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1627,
+   "month": 2,
+   "day": 15,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1627,
+    "month": 2,
+    "day": 15
+   },
+   "location": "CHINA:  NINGXIA",
+   "lat": 37.5,
+   "lon": 105.5,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1630,
+   "month": 1,
+   "day": 16,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1630,
+    "month": 1,
+    "day": 16
+   },
+   "location": "CHINA:  SICHUAN PROVINCE",
+   "lat": 32.6,
+   "lon": 104.1,
+   "magnitude": 6.3,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1631,
+   "month": 7,
+   "day": 21,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1631,
+    "month": 7,
+    "day": 21
+   },
+   "location": "CHINA:  GANSU PROVINCE:  LINTAO",
+   "lat": 35.3,
+   "lon": 104.3,
+   "magnitude": 6,
+   "intensity": 5,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1631,
+   "month": 7,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1631,
+    "month": 7,
+    "day": null
+   },
+   "location": "CHINA:  NINGXIA",
+   "lat": 35.5,
+   "lon": 107.8,
+   "magnitude": 5,
+   "intensity": 6,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1631,
+   "month": 8,
+   "day": 14,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1631,
+    "month": 8,
+    "day": 14
+   },
+   "location": "CHINA:  HUNAN PROVINCE",
+   "lat": 29.3,
+   "lon": 111.7,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1634,
+   "month": 3,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1634,
+    "month": 3,
+    "day": null
+   },
+   "location": "CHINA:  HUBEI PROVINCE",
+   "lat": 30.7,
+   "lon": 115.1,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1641,
+   "month": 11,
+   "day": 26,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1641,
+    "month": 11,
+    "day": 26
+   },
+   "location": "CHINA:  GUANGDONG PROVINCE",
+   "lat": 23.5,
+   "lon": 116.5,
+   "magnitude": 5.8,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1642,
+   "month": 6,
+   "day": 30,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1642,
+    "month": 6,
+    "day": 30
+   },
+   "location": "CHINA:  SHANXI PROVINCE",
+   "lat": 35.1,
+   "lon": 111.1,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1657,
+   "month": 4,
+   "day": 21,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1657,
+    "month": 4,
+    "day": 21
+   },
+   "location": "CHINA:  SICHUAN PROVINCE",
+   "lat": 31.5,
+   "lon": 103.6,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1658,
+   "month": 2,
+   "day": 3,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1658,
+    "month": 2,
+    "day": 3
+   },
+   "location": "CHINA:  HEBEI PROVINCE",
+   "lat": 39.4,
+   "lon": 115.7,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1664,
+   "month": null,
+   "day": null,
+   "date_precision": "year",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1664,
+    "month": null,
+    "day": null
+   },
+   "location": "CHINA:  SHANXI PROVINCE",
+   "lat": 38.7,
+   "lon": 112.7,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1677,
+   "month": 9,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1677,
+    "month": 9,
+    "day": null
+   },
+   "location": "CHINA:  GANSU PROVINCE",
+   "lat": 33.4,
+   "lon": 104.8,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1679,
+   "month": 12,
+   "day": 16,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1679,
+    "month": 12,
+    "day": 16
+   },
+   "location": "CHINA:  JIANGSU PROVINCE",
+   "lat": 31.4,
+   "lon": 119.5,
+   "magnitude": 5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1738,
+   "month": 5,
+   "day": 19,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1738,
+    "month": 5,
+    "day": 19
+   },
+   "location": "CHINA:  SICHUAN PROVINCE",
+   "lat": 33.2,
+   "lon": 104.2,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1738,
+   "month": null,
+   "day": null,
+   "date_precision": "year",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1738,
+    "month": null,
+    "day": null
+   },
+   "location": "CHINA:  QINGHAI PROVINCE",
+   "lat": 33.3,
+   "lon": 96.6,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": 336,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1748,
+   "month": 8,
+   "day": 30,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1748,
+    "month": 8,
+    "day": 30
+   },
+   "location": "CHINA:  SICHUAN PROVINCE",
+   "lat": 30.4,
+   "lon": 101.6,
+   "magnitude": 6,
+   "intensity": 7,
+   "deaths": 5,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1814,
+   "month": 2,
+   "day": 4,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1814,
+    "month": 2,
+    "day": 4
+   },
+   "location": "CHINA:  HENAN PROVINCE",
+   "lat": 35.8,
+   "lon": 114.4,
+   "magnitude": 5.3,
+   "intensity": 7,
+   "deaths": 4,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1829,
+   "month": 11,
+   "day": 18,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1829,
+    "month": 11,
+    "day": 18
+   },
+   "location": "CHINA:  ANHUI PROVINCE",
+   "lat": 33.2,
+   "lon": 117.9,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1834,
+   "month": 4,
+   "day": 11,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1834,
+    "month": 4,
+    "day": 11
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 24.9,
+   "lon": 103,
+   "magnitude": 5,
+   "intensity": 6,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1834,
+   "month": null,
+   "day": null,
+   "date_precision": "year",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1834,
+    "month": null,
+    "day": null
+   },
+   "location": "CHINA:  TIBET (XIZANG PROVINCE)",
+   "lat": 28.6,
+   "lon": 87.1,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1854,
+   "month": 12,
+   "day": 24,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1854,
+    "month": 12,
+    "day": 24
+   },
+   "location": "CHINA: SICHUAN PROVINCE",
+   "lat": 29.1,
+   "lon": 107.1,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1855,
+   "month": null,
+   "day": null,
+   "date_precision": "year",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1855,
+    "month": null,
+    "day": null
+   },
+   "location": "CHINA:  SICHUAN PROVINCE",
+   "lat": 29.2,
+   "lon": 108.1,
+   "magnitude": 4.8,
+   "intensity": 6,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1855,
+   "month": 12,
+   "day": 11,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1855,
+    "month": 12,
+    "day": 11
+   },
+   "location": "CHINA:  LIAONING PROVINCE",
+   "lat": 39.1,
+   "lon": 121.6,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": 7,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1861,
+   "month": 7,
+   "day": 19,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1861,
+    "month": 7,
+    "day": 19
+   },
+   "location": "CHINA:  LIAONING PROVINCE",
+   "lat": 39.1,
+   "lon": 121.7,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": 2,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1868,
+   "month": 10,
+   "day": 30,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1868,
+    "month": 10,
+    "day": 30
+   },
+   "location": "CHINA:  ANHUI PROVINCE",
+   "lat": 32.4,
+   "lon": 117.8,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1876,
+   "month": 8,
+   "day": 5,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1876,
+    "month": 8,
+    "day": 5
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 25.4,
+   "lon": 99.4,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1888,
+   "month": 3,
+   "day": 11,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1888,
+    "month": 3,
+    "day": 11
+   },
+   "location": "CHINA:  QINGHAI PROVINCE",
+   "lat": 36.5,
+   "lon": 102.2,
+   "magnitude": 5,
+   "intensity": 6,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1890,
+   "month": null,
+   "day": null,
+   "date_precision": "year",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1890,
+    "month": null,
+    "day": null
+   },
+   "location": "CHINA:  SHANXI PROVINCE",
+   "lat": 36.9,
+   "lon": 112.9,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1906,
+   "month": 1,
+   "day": 7,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1906,
+    "month": 1,
+    "day": 7
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 26.6,
+   "lon": 104.1,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1911,
+   "month": 1,
+   "day": 26,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1911,
+    "month": 1,
+    "day": 26
+   },
+   "location": "CHINA:  HEBEI PROVINCE",
+   "lat": 39.8,
+   "lon": 114.5,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1227,
+   "month": 7,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1227,
+    "month": 7,
+    "day": null
+   },
+   "location": "CHINA:  NINGXIA",
+   "lat": 38.5,
+   "lon": 106.3,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1531,
+   "month": 1,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "julian",
+   "gregorian": {
+    "year": 1531,
+    "month": 1,
+    "day": null
+   },
+   "location": "CHINA:  JIANGSU PROVINCE",
+   "lat": 30.7,
+   "lon": 117.5,
+   "magnitude": 4.8,
+   "intensity": 6,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1628,
+   "month": 10,
+   "day": 6,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1628,
+    "month": 10,
+    "day": 6
+   },
+   "location": "CHINA:  HEBEI PROVINCE",
+   "lat": 40.6,
+   "lon": 114.2,
+   "magnitude": 6.3,
+   "intensity": 8,
+   "deaths": 63,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1748,
+   "month": 3,
+   "day": 6,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1748,
+    "month": 3,
+    "day": 6
+   },
+   "location": "CHINA:  SICHUAN PROVINCE",
+   "lat": 30.1,
+   "lon": 101.9,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": 15,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1748,
+   "month": 5,
+   "day": 2,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1748,
+    "month": 5,
+    "day": 2
+   },
+   "location": "CHINA:  SICHUAN PROVINCE",
+   "lat": 32.9,
+   "lon": 103.6,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1770,
+   "month": 9,
+   "day": 26,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1770,
+    "month": 9,
+    "day": 26
+   },
+   "location": "CHINA:  YUNNAN PROVINCE",
+   "lat": 24.6,
+   "lon": 99.9,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1816,
+   "month": 12,
+   "day": 8,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1816,
+    "month": 12,
+    "day": 8
+   },
+   "location": "CHINA:  SICHUAN PROVINCE",
+   "lat": 31.4,
+   "lon": 100.7,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": 2854,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1834,
+   "month": null,
+   "day": null,
+   "date_precision": "year",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1834,
+    "month": null,
+    "day": null
+   },
+   "location": "CHINA:  QINGHAI PROVINCE",
+   "lat": 33,
+   "lon": 97,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": 88,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1710,
+   "month": 4,
+   "day": 16,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1710,
+    "month": 4,
+    "day": 16
+   },
+   "location": "CHINA:  HUNAN PROVINCE",
+   "lat": 27.8,
+   "lon": 111.3,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1863,
+   "month": 9,
+   "day": 25,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1863,
+    "month": 9,
+    "day": 25
+   },
+   "location": "CHINA:  XINJIANG",
+   "lat": 43.8,
+   "lon": 87.6,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": 9,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1883,
+   "month": 6,
+   "day": 23,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1883,
+    "month": 6,
+    "day": 23
+   },
+   "location": "CHINA:  SHANXI PROVINCE",
+   "lat": 37.9,
+   "lon": 112.5,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1885,
+   "month": 12,
+   "day": 22,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1885,
+    "month": 12,
+    "day": 22
+   },
+   "location": "CHINA:   YUNNAN PROVINCE",
+   "lat": 25,
+   "lon": 104,
+   "magnitude": 5,
+   "intensity": 6,
+   "deaths": 4,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1896,
+   "month": 3,
+   "day": 5,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1896,
+    "month": 3,
+    "day": 5
+   },
+   "location": "CHINA:  XINJIANG",
+   "lat": 38,
+   "lon": 76,
+   "magnitude": 6.5,
+   "intensity": null,
+   "deaths": 7,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1905,
+   "month": 11,
+   "day": 8,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1905,
+    "month": 11,
+    "day": 8
+   },
+   "location": "CHINA:  SICHUAN PROVINCE",
+   "lat": 29.3,
+   "lon": 104.8,
+   "magnitude": 5,
+   "intensity": 6,
+   "deaths": 13,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1906,
+   "month": 3,
+   "day": 28,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1906,
+    "month": 3,
+    "day": 28
+   },
+   "location": "CHINA:  FUJIAN PROVINCE",
+   "lat": 24.5,
+   "lon": 118.5,
+   "magnitude": 6.5,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1911,
+   "month": 5,
+   "day": 14,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1911,
+    "month": 5,
+    "day": 14
+   },
+   "location": "CHINA:  GUANGDONG PROVINCE",
+   "lat": 23,
+   "lon": 115.3,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1786,
+   "month": 6,
+   "day": 18,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1786,
+    "month": 6,
+    "day": 18
+   },
+   "location": "CHINA:  XINJIANG",
+   "lat": 44,
+   "lon": 80.8,
+   "magnitude": 6,
+   "intensity": 8,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1791,
+   "month": 4,
+   "day": 8,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1791,
+    "month": 4,
+    "day": 8
+   },
+   "location": "CHINA:  FUJIAN PROVINCE",
+   "lat": 24.5,
+   "lon": 117.7,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": null,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1893,
+   "month": 12,
+   "day": 17,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1893,
+    "month": 12,
+    "day": 17
+   },
+   "location": "CHINA: XINJIANG",
+   "lat": 41.7,
+   "lon": 82.8,
+   "magnitude": 6.8,
+   "intensity": 9,
+   "deaths": 90,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1902,
+   "month": 8,
+   "day": null,
+   "date_precision": "month",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1902,
+    "month": 8,
+    "day": null
+   },
+   "location": "CHINA:   YUNNAN PROVINCE",
+   "lat": 26.3,
+   "lon": 99.9,
+   "magnitude": 5.5,
+   "intensity": 7,
+   "deaths": 6,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  },
+  {
+   "year": 1806,
+   "month": 6,
+   "day": 11,
+   "date_precision": "day",
+   "source_calendar": "gregorian",
+   "gregorian": {
+    "year": 1806,
+    "month": 6,
+    "day": 11
+   },
+   "location": "CHINA:  TIBET (XIZANG PROVINCE):  SHANNAN (LHOKA)",
+   "lat": 28.5,
+   "lon": 92,
+   "magnitude": 7.7,
+   "intensity": null,
+   "deaths": 100,
+   "source_work": "NOAA/NCEI Significant Earthquake Database",
+   "license": "US Government work / public domain"
+  }
+ ]
+}

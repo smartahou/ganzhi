@@ -1,0 +1,656 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Warfare of Imperial China — The Chinese State</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="color-scheme" content="light"/>
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.js"></script>
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.css" rel="stylesheet"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap');
+:root{--bg:#f5f2eb;--fg:#1a1a1a;--fg-mid:#555;--fg-muted:#888;--accent:#8b6914;--rule:#ccc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'EB Garamond','Noto Serif SC',Georgia,serif;color:var(--fg);background:#1a1a1a;overflow:hidden}
+
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(245,242,235,.95);backdrop-filter:blur(8px);padding:6px 24px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.site-nav .sn-brand{text-decoration:none;margin-right:12px;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.site-nav .sn-title{font-size:14px;font-weight:600;color:var(--fg);letter-spacing:.01em}
+.site-nav .sn-sub{font-size:11px;color:var(--fg-muted);font-style:italic}
+.site-nav a.sn-brand:hover .sn-title{color:var(--fg-mid)}
+.site-nav a.sn-tab,.site-nav span.sn-tab{font-size:12px;color:var(--fg-muted);text-decoration:none;padding:3px 10px;border:1px solid transparent;border-radius:2px;white-space:nowrap;transition:all .15s}
+.site-nav a.sn-tab:hover{color:var(--fg);border-color:var(--rule)}
+.site-nav a.sn-tab.active,.site-nav span.sn-tab.active{color:var(--fg);border-color:var(--fg);font-weight:600;background:rgba(26,26,26,.04)}
+.site-nav .sn-sep{color:var(--rule);font-size:11px}
+
+#map{position:fixed;top:0;left:0;width:100vw;height:100vh}
+
+.ctrl{position:fixed;bottom:24px;left:24px;z-index:50;max-width:460px;background:rgba(245,242,235,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(0,0,0,.14);box-shadow:0 4px 32px rgba(0,0,0,.5);font-size:.85rem;line-height:1.5;max-height:75vh;display:flex;flex-direction:column;overflow:hidden}
+.ctrl h2{font-size:1rem;font-weight:700;letter-spacing:-.01em}
+.ctrl .count{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--accent);margin-bottom:10px}
+
+.era-group{margin-bottom:8px}
+.era-group-header{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.era-group-label{font-size:.74rem;font-weight:600;color:var(--fg-muted);text-transform:uppercase;letter-spacing:.05em}
+.era-group-select{font-family:'EB Garamond',Georgia,serif;font-size:.7rem;color:var(--accent);cursor:pointer;background:none;border:none;text-decoration:underline;padding:0}
+.era-group-select:hover{color:var(--fg)}
+
+.era-btns{display:flex;flex-wrap:wrap;gap:4px}
+.era-btn{font-family:'EB Garamond',Georgia,serif;font-size:.8rem;padding:4px 8px;border:1px solid rgba(0,0,0,.15);border-radius:2px;cursor:pointer;transition:all .15s;background:transparent;color:var(--fg);display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2}
+.era-btn:hover{border-color:var(--fg)}
+.era-btn.on{color:#fff;border-color:transparent}
+.era-btn .btn-en{font-size:.72rem;font-weight:600;letter-spacing:.01em}
+.era-btn .btn-cn{font-size:.65rem;opacity:.75}
+
+.ctrl .source{font-size:.72rem;color:var(--fg-muted);margin-top:10px;font-style:italic;line-height:1.6}
+.src-toggle{margin-top:10px;padding:8px 12px;background:rgba(139,105,20,.08);border:1px solid rgba(139,105,20,.2);cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .15s}
+.src-toggle:hover{background:rgba(139,105,20,.14);border-color:rgba(139,105,20,.35)}
+.src-toggle .src-label{font-size:.85rem;font-weight:600;color:var(--accent);letter-spacing:.01em}
+.src-toggle .src-sub{font-size:.78rem;color:var(--fg-mid);font-style:normal}
+.src-toggle .src-arrow{font-size:.7rem;color:var(--accent);transition:transform .2s}
+.src-toggle.open .src-arrow{transform:rotate(90deg)}
+.src-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.src-body.open{max-height:1200px}
+.src-body-inner{padding:12px 0 4px;font-size:.9rem;color:#2a2a2a;line-height:1.8;font-style:normal}
+
+.ctrl .hint{font-size:.76rem;color:var(--fg-muted);margin-top:6px;font-style:normal}
+
+.dist-toggle{margin-top:10px;padding:8px 12px;background:rgba(26,26,26,.04);border:1px solid rgba(0,0,0,.12);cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .15s}
+.dist-toggle:hover{background:rgba(26,26,26,.08);border-color:rgba(0,0,0,.2)}
+.dist-toggle .dist-arrow{font-size:.7rem;color:var(--fg-mid);transition:transform .2s}
+.dist-toggle.open .dist-arrow{transform:rotate(90deg)}
+.dist-toggle .dist-label{font-size:.85rem;font-weight:600;color:var(--fg);letter-spacing:.01em}
+.dist-toggle .dist-sub{font-size:.72rem;color:var(--fg-mid);font-style:italic}
+.dist-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.dist-body.open{max-height:1000px}
+.dist-body-inner{padding:10px 0 4px}
+.dist-row{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:.72rem}
+.dist-era-col{width:64px;flex-shrink:0;text-align:right;line-height:1.2}
+.dist-era-name{color:var(--fg-mid);font-size:.72rem;white-space:nowrap;overflow:hidden}
+.dist-era-dates{color:var(--fg-muted);font-size:.58rem;font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.dist-bar-wrap{flex:1;height:14px;background:rgba(0,0,0,.04);position:relative;overflow:hidden;border-radius:1px}
+.dist-bar-n{position:absolute;left:0;top:0;height:100%;background:rgba(30,80,160,.5);transition:width .4s}
+.dist-bar-s{position:absolute;right:0;top:0;height:100%;background:rgba(180,60,30,.4);transition:width .4s}
+.dist-bar-wrap::after{content:'';position:absolute;left:50%;top:0;height:100%;width:1px;background:rgba(0,0,0,.18);z-index:1}
+.dist-pcts{width:60px;font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--fg-muted);flex-shrink:0;text-align:right}
+.dist-pcts .pct-n{color:rgba(30,80,160,.85)}
+.dist-pcts .pct-s{color:rgba(180,60,30,.75)}
+.dist-count{width:24px;font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--fg-muted);flex-shrink:0;text-align:right;opacity:.6}
+.dist-legend{display:flex;gap:14px;margin-bottom:6px;font-size:.7rem;color:var(--fg-mid);align-items:center}
+.dist-legend span{display:flex;align-items:center;gap:4px}
+.dist-legend .swatch{width:10px;height:10px;display:inline-block}
+.dist-legend .fifty-note{margin-left:auto;font-size:.58rem;color:var(--fg-muted);font-style:italic}
+.dist-divider{border:none;border-top:1px solid var(--rule);margin:6px 0}
+.dist-row.total-row .dist-era-name{font-weight:600;color:var(--fg)}
+.dist-row.total-row .dist-pcts{font-weight:600}
+.dist-notes{margin-top:10px;padding-top:8px;border-top:1px solid var(--rule);font-size:.72rem;color:var(--fg-mid);line-height:1.6}
+.dist-notes li{margin-left:12px;margin-bottom:4px}
+.dist-notes .cn{color:var(--fg-muted);font-size:.65rem;display:block;margin-left:12px;font-style:italic}
+
+.mapboxgl-popup-content{font-family:'EB Garamond','Noto Serif SC',Georgia,serif;padding:14px 18px;background:rgba(245,242,235,.97);border:1px solid rgba(0,0,0,.13);box-shadow:0 4px 24px rgba(0,0,0,.55);max-width:300px;border-radius:3px}
+.mapboxgl-popup-content .p-era-pill{font-size:.68rem;font-weight:700;padding:2px 7px 2px 9px;border-radius:2px;margin-bottom:7px;letter-spacing:.04em;text-transform:uppercase;display:inline-block}
+.mapboxgl-popup-content .p-battle{font-size:1.05rem;font-weight:600;margin-bottom:5px;line-height:1.3}
+.mapboxgl-popup-content .p-meta{font-size:.8rem;color:var(--fg-mid);line-height:1.65}
+.mapboxgl-popup-content .p-meta span{font-family:'JetBrains Mono',monospace;font-size:.75rem}
+.mapboxgl-popup-content .p-loc{color:var(--accent);font-style:italic}
+.mapboxgl-popup-content .p-source{font-size:.65rem;color:var(--fg-muted);margin-top:6px;padding-top:5px;border-top:1px solid rgba(0,0,0,.08);display:flex;align-items:center;gap:5px}
+.mapboxgl-popup-close-button{font-size:16px;padding:2px 6px;color:var(--fg-muted)}
+
+.overlay-toggles{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.overlay-toggles .ot-label{font-size:.7rem;font-weight:600;color:var(--fg-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.ov-toggle{display:flex;align-items:center;gap:10px;cursor:pointer;padding:6px 10px;border:1px solid rgba(0,0,0,.1);border-radius:3px;transition:all .15s;background:transparent;user-select:none}
+.ov-toggle:hover{border-color:rgba(0,0,0,.25);background:rgba(0,0,0,.03)}
+.ov-toggle.on{border-color:rgba(180,140,60,.45);background:rgba(180,140,60,.06)}
+.ov-toggle .ov-switch{width:28px;height:16px;border-radius:8px;background:rgba(0,0,0,.15);position:relative;flex-shrink:0;transition:background .2s}
+.ov-toggle .ov-switch::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.6);transition:all .2s}
+.ov-toggle.on .ov-switch{background:rgba(180,140,60,.6)}
+.ov-toggle.on .ov-switch::after{left:14px;background:#fff}
+.ov-toggle .ov-icon{width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85rem}
+.ov-toggle .ov-text{display:flex;flex-direction:column;gap:0;line-height:1.3}
+.ov-toggle .ov-name{font-size:.82rem;font-weight:600;color:var(--fg)}
+.ov-toggle .ov-desc{font-size:.65rem;color:var(--fg-muted);font-style:italic}
+.mapboxgl-ctrl-attrib,.mapboxgl-ctrl-logo{opacity:.3!important}
+.ctrl-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px 20px 10px;flex-shrink:0;border-bottom:1px solid rgba(0,0,0,.08)}
+.ctrl-header h2{font-size:1rem;font-weight:700;letter-spacing:-.01em;flex:1}
+.ctrl-collapse-btn{width:24px;height:24px;border:1px solid rgba(0,0,0,.15);border-radius:3px;background:rgba(255,255,255,.6);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--fg-muted);transition:all .15s;line-height:1;padding:0;flex-shrink:0;margin-top:2px}
+.ctrl-collapse-btn:hover{background:rgba(255,255,255,.9);border-color:rgba(0,0,0,.3);color:var(--fg)}
+.ctrl.collapsed{max-height:52px}
+.ctrl.collapsed .ctrl-header{border-bottom:none}
+.ctrl.collapsed .ctrl-collapse-btn{transform:rotate(180deg)}
+.ctrl-body{overflow-y:auto;scrollbar-gutter:stable;padding:12px 20px 16px;flex:1}
+.ctrl.collapsed .ctrl-body{display:none}
+
+</style>
+</head>
+<body>
+
+<div class="site-nav">
+<span class="sn-brand">
+  <span class="sn-title">The Chinese State</span>
+  <span class="sn-sub">Historical Maps & Data</span>
+</span>
+<span class="sn-sep">|</span>
+<span class="sn-tab active">Warfare</span>
+<span class="sn-sep" style="margin-left:auto">|</span>
+<a href="https://jonathonsine.com" target="_blank" rel="noopener" class="sn-tab" style="font-style:italic;font-size:11px">by Jonathon P Sine</a>
+</div>
+
+<div id="map"></div>
+
+<div class="ctrl" id="ctrlPanel">
+  <div class="ctrl-header">
+    <h2>Warfare of Imperial China <span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">中华帝国战争史</span></h2>
+    <button class="ctrl-collapse-btn" onclick="togglePanel()" title="Collapse panel">‹</button>
+  </div>
+  <div class="ctrl-body">
+  <div class="count" id="count">3,735 engagements mapped</div>
+  <div id="ns-split" style="margin:4px 0 10px">
+    <div style="font-size:.65rem;color:var(--fg-muted);margin-bottom:4px;letter-spacing:.03em;text-transform:uppercase">N–S split of selected · 33°N divide</div>
+    <div style="height:7px;border-radius:2px;overflow:hidden;position:relative;background:rgba(180,60,30,.4)">
+      <div id="ns-bar-n" style="background:rgba(30,80,160,.5);width:63%;height:100%;transition:width .35s ease"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:3px">
+      <span id="ns-label-n" style="font-size:.7rem;color:rgba(30,80,160,.85);font-weight:600">North 63%</span>
+      <span id="ns-label-s" style="font-size:.7rem;color:rgba(180,60,30,.85);font-weight:600">South 37%</span>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center">
+    <button class="era-group-select" onclick="selectAll()">select all 全选</button>
+    <span style="color:var(--rule);font-size:.7rem">|</span>
+    <button class="era-group-select" onclick="deselectAll()">deselect all 清除</button>
+  </div>
+
+  <div class="era-group">
+    <div class="era-group-header">
+      <span class="era-group-label">Pre-Qin 先秦 (to 221 BCE)</span>
+      <button class="era-group-select" onclick="selectGroup('pre-qin')">toggle 切换</button>
+    </div>
+    <div class="era-btns" id="preQinBtns"></div>
+  </div>
+
+  <div class="era-group">
+    <div class="era-group-header">
+      <span class="era-group-label">Imperial 帝国 (221 BCE–960)</span>
+      <button class="era-group-select" onclick="selectGroup('imperial')">toggle 切换</button>
+    </div>
+    <div class="era-btns" id="imperialBtns"></div>
+  </div>
+
+  <div class="era-group">
+    <div class="era-group-header">
+      <span class="era-group-label">Song 宋 (960–1279)</span>
+      <button class="era-group-select" onclick="selectGroup('song')">toggle 切换</button>
+    </div>
+    <div class="era-btns" id="songBtns"></div>
+  </div>
+
+  <div class="era-group">
+    <div class="era-group-header">
+      <span class="era-group-label">Post-Song 后宋 (1279–1911)</span>
+      <button class="era-group-select" onclick="selectGroup('post-song')">toggle 切换</button>
+    </div>
+    <div class="era-btns" id="postSongBtns"></div>
+  </div>
+
+  <div class="hint">Click = toggle · Shift+click = solo · Group buttons toggle that group · 点击=切换 Shift=单选 组按钮=切换组</div>
+
+  <div class="overlay-toggles">
+    <div class="ot-label">Map Overlays</div>
+    <div class="ov-toggle" id="basemapToggle" onclick="toggleBasemap()">
+      <span class="ov-switch"></span>
+      <span class="ov-icon">⛰</span>
+      <span class="ov-text">
+        <span class="ov-name">Ruggedness Base 地形底图</span>
+        <span class="ov-desc">Toggle ruggedness map vs dark base</span>
+      </span>
+    </div>
+    <div class="ov-toggle" id="terrainToggle" onclick="toggleTerrain()">
+      <span class="ov-switch"></span>
+      <span class="ov-icon">⛰</span>
+      <span class="ov-text">
+        <span class="ov-name">3D Terrain 三维地形</span>
+        <span class="ov-desc">Exaggerated topography with hillshade · 夸张地形与山影</span>
+      </span>
+    </div>
+    <div class="ov-toggle" id="ncpToggle" onclick="toggleNCP()">
+      <span class="ov-switch"></span>
+      <span class="ov-icon">▬</span>
+      <span class="ov-text">
+        <span class="ov-name">North China Plain 华北平原</span>
+        <span class="ov-desc">Alluvial lowlands between the Taihang, Yanshan, and Huai River</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="dist-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+    <span class="dist-arrow">▸</span>
+    <div><span class="dist-label">North / South Distribution 南北分布</span><br/><span class="dist-sub">Qinling–Huai River line (秦岭—淮河, ~33°N)</span></div>
+  </div>
+  <div class="dist-body">
+    <div class="dist-body-inner">
+      <div class="dist-legend">
+        <span><span class="swatch" style="background:rgba(30,80,160,.5)"></span> North 北 (≥33°N)</span>
+        <span><span class="swatch" style="background:rgba(180,60,30,.4)"></span> South 南 (&lt;33°N)</span>
+        <span class="fifty-note">dashed = 50%</span>
+      </div>
+      <div id="distBars"></div>
+      <div class="dist-notes">
+        <ul>
+          <li><strong>Pre-Qin</strong> — Core civilization in the Yellow River basin; nearly all warfare is northern by default.
+            <span class="cn">先秦：华夏文明以黄河流域为核心，战事几乎全在北方。</span></li>
+          <li><strong>Imperial (Qin–Tang)</strong> — Northern dominance continues; Three Kingdoms (三国) is a key southern exception. Tang campaigns extend to all frontiers.
+            <span class="cn">秦至唐：北方仍占主导，三国为南北分裂之例；唐代边疆战事遍及四方。</span></li>
+          <li><strong>Song</strong> — 北宋 fights Khitan &amp; Jurchen on northern frontier; after the 1127 Jingkang catastrophe (靖康之变) the 南宋 court retreats south of the Yangtze — warfare tilts south.
+            <span class="cn">宋：北宋与辽金抗争于北疆；1127年靖康后，南宋退守江淮，战事重心南移。</span></li>
+          <li><strong>Post-Song (Yuan–Qing)</strong> — Mongol conquest sweeps south; Ming &amp; Qing consolidation, maritime piracy suppression, and southwestern frontier campaigns track the demographic southward shift.
+            <span class="cn">后宋：蒙元南下，明清平倭、镇压西南，战事随人口南移持续南倾。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="src-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+    <span class="src-arrow">▸</span>
+    <div><span class="src-label">About This Data</span><br/><span class="src-sub">3,735 geocoded military engagements from the PLA's two-volume war chronology</span></div>
+  </div>
+  <div class="src-body">
+    <div class="src-body-inner"><strong>Primary source:</strong><br/>中国历代战争年表 (上卷 + 下卷)<br/><em>Chronological Tables of Wars in Chinese History, vols. I–II</em><br/>解放军出版社 (PLA Press), 2003 / 2010<br/>Covers approximately 3,800 engagements from the legendary era through 1911. The editorial rules exclude engagements without actual combat, making this source more selective than the other large compendiums of Chinese military history, 中国战典 (approx. 12,800 entries) or Gu Zuyu's 读史方舆纪要 (approx. 6,200 entries).<br/><br/><strong>Geocoding:</strong><br/>The source names locations at prefecture or county level rather than exact battlefield. The geocoding here relies on CHGIS V6 (Harvard/Fudan, 2016), a reference database of approximately 15,700 historical place names with dynastic date ranges, essentially a historical atlas of Chinese administrative geography from antiquity through 1911. The database is filtered to each battle's own dynasty, so a Tang battle is matched against Tang administrative geography rather than later boundaries. Coordinates represent the administrative center of the matched location, setting a precision ceiling of roughly ±10–50 km. Frontier, steppe, and overseas campaigns carry wider uncertainty. Of the source's approximately 3,800 entries, 3,735 were successfully geocoded; the remainder lacked identifiable locations. Dates and coordinates have been cross-checked against the source text across multiple review passes.<br/><br/><table style="width:100%;font-size:.8rem;border-collapse:collapse;margin:8px 0 4px"><tr style="border-bottom:1px solid var(--rule)"><th style="text-align:left;padding:5px 6px;color:var(--fg-muted);font-weight:600;white-space:nowrap">Tier</th><th style="text-align:right;padding:5px 6px;color:var(--fg-muted);font-weight:600;white-space:nowrap">n</th><th style="text-align:right;padding:5px 6px;color:var(--fg-muted);font-weight:600;white-space:nowrap">~correct</th><th style="text-align:right;padding:5px 6px;color:var(--fg-muted);font-weight:600;white-space:nowrap">Precision</th></tr><tr style="background:rgba(0,0,0,.04)"><td style="padding:5px 6px"><strong>High</strong><br/><span style="color:var(--fg-muted);font-size:.67rem">Manually verified against CHGIS or primary source</span></td><td style="text-align:right;padding:5px 6px;vertical-align:top">490</td><td style="text-align:right;padding:5px 6px;vertical-align:top">~92%</td><td style="text-align:right;padding:5px 6px;vertical-align:top;white-space:nowrap">±10–30 km</td></tr><tr><td style="padding:5px 6px"><strong>Standard</strong><br/><span style="color:var(--fg-muted);font-size:.67rem">CHGIS-matched to place named in source; not individually reviewed</span></td><td style="text-align:right;padding:5px 6px;vertical-align:top">3,171</td><td style="text-align:right;padding:5px 6px;vertical-align:top">~84%</td><td style="text-align:right;padding:5px 6px;vertical-align:top;white-space:nowrap">±10–50 km</td></tr><tr style="background:rgba(0,0,0,.04)"><td style="padding:5px 6px"><strong>Low</strong><br/><span style="color:var(--fg-muted);font-size:.67rem">Sparse description; location approximate</span></td><td style="text-align:right;padding:5px 6px;vertical-align:top">74</td><td style="text-align:right;padding:5px 6px;vertical-align:top">~68%</td><td style="text-align:right;padding:5px 6px;vertical-align:top;white-space:nowrap">±50–150 km</td></tr><tr style="border-top:1px solid var(--rule);font-weight:600"><td style="padding:5px 6px">Overall</td><td style="text-align:right;padding:5px 6px">3,735</td><td style="text-align:right;padding:5px 6px">~87%</td><td style="text-align:right;padding:5px 6px;white-space:nowrap">±10–50 km</td></tr></table><br/><a href="./data/battles-master.xlsx" download="chinese-warfare-dataset.xlsx" style="color:var(--accent);text-decoration:underline;font-weight:600">⬇ Download full dataset (Excel, 3,735 battles)</a><br/><br/><div style="padding-top:10px;border-top:1px solid var(--rule);font-size:.75rem;color:var(--fg-muted);line-height:1.9">Compiled &amp; mapped by <a href="https://jonathonsine.com" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">Jonathon P Sine</a><br/><a href="https://twitter.com/JonathonPSine" target="_blank" rel="noopener" style="color:var(--fg-muted);text-decoration:none">𝕏 @JonathonPSine</a> &nbsp;·&nbsp; <a href="https://cogitations.co" target="_blank" rel="noopener" style="color:var(--fg-muted);text-decoration:none">Cogitations.co</a></div></div>
+  </div>
+</div>
+
+
+<script>
+const ERA_GROUPS = {
+  'pre-qin': ['传说','夏商西周','春秋','战国'],
+  'imperial': ['秦','西汉','新','东汉','三国','西晋','东晋','南北朝','隋','唐','五代十国'],
+  'song': ['北宋','南宋'],
+  'post-song': ['元','明','清']
+};
+
+const ERA_ORDER = [...ERA_GROUPS['pre-qin'], ...ERA_GROUPS['imperial'], ...ERA_GROUPS['song'], ...ERA_GROUPS['post-song']];
+
+const ERA_COLORS = {
+  '传说':'#756b60','夏商西周':'#6e5545','春秋':'#8c5e28','战国':'#7a2e2e',
+  '秦':'#4e2e6a','西汉':'#2c4d82','新':'#336268','东汉':'#3a5c38',
+  '三国':'#7a6022','西晋':'#504035','东晋':'#3e5858','南北朝':'#6e2848',
+  '隋':'#2e5a4e','唐':'#6e2e1a','五代十国':'#3a2e62',
+  '北宋':'#224070','南宋':'#182e58',
+  '元':'#6e1e1e','明':'#7a3c1a','清':'#243e28'
+};
+
+const ERA_STATS = {
+  '传说':{t:5,n:3,s:2},'夏商西周':{t:45,n:43,s:2},'春秋':{t:395,n:325,s:70},'战国':{t:230,n:218,s:12},
+  '秦':{t:11,n:8,s:3},'西汉':{t:101,n:87,s:14},'新':{t:23,n:13,s:10},'东汉':{t:277,n:201,s:76},
+  '三国':{t:71,n:29,s:42},'西晋':{t:84,n:57,s:27},'东晋':{t:272,n:219,s:53},'南北朝':{t:178,n:128,s:50},
+  '隋':{t:88,n:68,s:20},'唐':{t:193,n:153,s:40},'五代十国':{t:73,n:46,s:27},
+  '北宋':{t:253,n:191,s:62},'南宋':{t:293,n:131,s:162},
+  '元':{t:208,n:53,s:155},'明':{t:564,n:279,s:285},'清':{t:371,n:97,s:274}
+};
+
+const ERA_DATES = {
+  '传说':'~3000 BCE','夏商西周':'2070–771','春秋':'770–476','战国':'475–221',
+  '秦':'221–207','西汉':'206 BCE–8','新':'9–23','东汉':'25–220',
+  '三国':'220–280','西晋':'265–316','东晋':'317–420','南北朝':'420–589',
+  '隋':'581–618','唐':'618–907','五代十国':'907–960',
+  '北宋':'960–1127','南宋':'1127–1279','元':'1271–1368','明':'1368–1644','清':'1644–1911'
+};
+
+const ERA_EN = {
+  '传说':'Legendary','夏商西周':'Xia–Zhou','春秋':'Spring & Autumn','战国':'Warring States',
+  '秦':'Qin','西汉':'Western Han','新':'Xin','东汉':'Eastern Han',
+  '三国':'Three Kingdoms','西晋':'Western Jin','东晋':'Eastern Jin','南北朝':'N–S Dynasties',
+  '隋':'Sui','唐':'Tang','五代十国':'Five Dynasties',
+  '北宋':'Northern Song','南宋':'Southern Song','元':'Yuan','明':'Ming','清':'Qing'
+};
+
+const GROUP_LABELS = {'pre-qin':'Pre-Qin','imperial':'Imperial','song':'Song','post-song':'Post-Song'};
+
+function renderDistBars() {
+  const container = document.getElementById('distBars');
+  if (!container) return;
+  let html = '';
+  let lastGroup = '';
+  for (const era of ERA_ORDER) {
+    if (!activeEras.has(era)) continue;
+    const s = ERA_STATS[era];
+    if (!s) continue;
+    const group = ERA_GROUPS['pre-qin'].includes(era) ? 'pre-qin' : ERA_GROUPS['imperial'].includes(era) ? 'imperial' : ERA_GROUPS['song'].includes(era) ? 'song' : 'post-song';
+    if (group !== lastGroup && lastGroup !== '') html += '<hr class="dist-divider"/>';
+    lastGroup = group;
+    const nPct = Math.round(s.n / s.t * 100);
+    const sPct = 100 - nPct;
+    const dates = ERA_DATES[era] || '';
+    html += `<div class="dist-row">` +
+      `<div class="dist-era-col"><div class="dist-era-name">${era}</div><div class="dist-era-dates">${dates}</div></div>` +
+      `<div class="dist-bar-wrap"><div class="dist-bar-n" style="width:${nPct}%"></div><div class="dist-bar-s" style="width:${sPct}%"></div></div>` +
+      `<div class="dist-pcts"><span class="pct-n">${nPct}%</span> <span class="pct-s">${sPct}%</span></div>` +
+      `<div class="dist-count">${s.t}</div>` +
+      `</div>`;
+  }
+  let tN = 0, tS = 0;
+  for (const era of ERA_ORDER) {
+    if (!activeEras.has(era) || !ERA_STATS[era]) continue;
+    tN += ERA_STATS[era].n; tS += ERA_STATS[era].s;
+  }
+  const tot = tN + tS;
+  if (tot > 0) {
+    const tNP = Math.round(tN/tot*100);
+    html += '<hr class="dist-divider"/>';
+    html += `<div class="dist-row total-row">` +
+      `<div class="dist-era-col"><div class="dist-era-name">Total</div><div class="dist-era-dates">${tot} engagements</div></div>` +
+      `<div class="dist-bar-wrap"><div class="dist-bar-n" style="width:${tNP}%"></div><div class="dist-bar-s" style="width:${100-tNP}%"></div></div>` +
+      `<div class="dist-pcts"><span class="pct-n">${tNP}%</span> <span class="pct-s">${100-tNP}%</span></div>` +
+      `<div class="dist-count"></div>` +
+      `</div>`;
+  }
+  container.innerHTML = html;
+}
+
+const activeEras = new Set(ERA_ORDER);
+
+mapboxgl.accessToken = 'YOUR_MAPBOX_PUBLIC_ACCESS_TOKEN';
+const map = new mapboxgl.Map({
+  container: 'map', style: 'mapbox://styles/mapbox/dark-v11',
+  center: [108, 34], zoom: 4, minZoom: 2, maxZoom: 14, pitch: 0, maxPitch: 70
+});
+
+function renderButtons() {
+  for (const [group, eras] of Object.entries(ERA_GROUPS)) {
+    const containerId = group === 'pre-qin' ? 'preQinBtns' : group === 'imperial' ? 'imperialBtns' : group === 'song' ? 'songBtns' : 'postSongBtns';
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    for (const era of eras) {
+      const btn = document.createElement('button');
+      btn.className = 'era-btn' + (activeEras.has(era) ? ' on' : '');
+      btn.innerHTML = `<span class="btn-en">${ERA_EN[era] || era}</span><span class="btn-cn">${era}</span>`;
+      if (activeEras.has(era)) btn.style.backgroundColor = ERA_COLORS[era];
+      btn.onclick = (e) => {
+        if (e.shiftKey) {
+          activeEras.clear();
+          activeEras.add(era);
+        } else {
+          if (activeEras.has(era)) activeEras.delete(era);
+          else activeEras.add(era);
+        }
+        renderButtons();
+        updateFilter();
+      };
+      container.appendChild(btn);
+    }
+  }
+}
+
+function selectGroup(group) {
+  const eras = ERA_GROUPS[group];
+  const allOn = eras.every(e => activeEras.has(e));
+  if (allOn) { for (const e of eras) activeEras.delete(e); }
+  else { for (const e of eras) activeEras.add(e); }
+  renderButtons();
+  updateFilter();
+}
+
+function selectAll() {
+  for (const era of ERA_ORDER) activeEras.add(era);
+  renderButtons();
+  updateFilter();
+}
+
+function deselectAll() {
+  activeEras.clear();
+  renderButtons();
+  updateFilter();
+}
+
+function updateFilter() {
+  if (BATTLES) {
+    const visible = BATTLES.features.filter(f => activeEras.has(f.properties.era)).length;
+    document.getElementById('count').textContent = visible.toLocaleString() + ' engagements shown';
+  }
+  updateNSSplit();
+  if (!map.getSource('battles')) return;
+  const filter = ['in', ['get', 'era'], ['literal', Array.from(activeEras)]];
+  map.setFilter('battles-circles', filter);
+  map.setFilter('battles-heat', filter);
+  renderDistBars();
+}
+
+function updateNSSplit() {
+  let totalN = 0, totalT = 0;
+  for (const era of activeEras) {
+    const s = ERA_STATS[era];
+    if (s) { totalN += s.n; totalT += s.t; }
+  }
+  if (!totalT) { document.getElementById('ns-split').style.display = 'none'; return; }
+  document.getElementById('ns-split').style.display = '';
+  const np = Math.round(totalN / totalT * 100);
+  const sp = 100 - np;
+  document.getElementById('ns-bar-n').style.width = np + '%';
+  document.getElementById('ns-label-n').textContent = 'North ' + np + '%';
+  document.getElementById('ns-label-s').textContent = 'South ' + sp + '%';
+}
+
+updateNSSplit();
+renderButtons();
+renderDistBars();
+
+let BATTLES = null;
+let ncpVisible = false, terrainVisible = false, basemapSatellite = false;
+
+function formatDate(s) {
+  if (!s) return s;
+  const bce = s.startsWith('前');
+  let core = s.replace(/^前/, '').replace(/年$/, '');
+  if (core.endsWith('世纪')) {
+    const n = parseInt(core);
+    const suffix = (n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 'th' : ['th','st','nd','rd'][n % 10];
+    return n + suffix + ' c. BCE';
+  }
+  if (bce) return core.replace('-', '–') + ' BCE';
+  return 'AD ' + core;
+}
+
+function togglePanel() {
+  const panel = document.getElementById('ctrlPanel');
+  panel.classList.toggle('collapsed');
+  const btn = panel.querySelector('.ctrl-collapse-btn');
+  btn.title = panel.classList.contains('collapsed') ? 'Expand panel' : 'Collapse panel';
+}
+
+function toggleNCP() {
+  ncpVisible = !ncpVisible;
+  document.getElementById('ncpToggle').classList.toggle('on', ncpVisible);
+  if (map.getLayer('ncp-fill')) {
+    map.setLayoutProperty('ncp-fill', 'visibility', ncpVisible ? 'visible' : 'none');
+    map.setLayoutProperty('ncp-line', 'visibility', ncpVisible ? 'visible' : 'none');
+    map.setLayoutProperty('ncp-label', 'visibility', ncpVisible ? 'visible' : 'none');
+  }
+}
+
+function toggleBasemap() {
+  basemapSatellite = !basemapSatellite;
+  document.getElementById('basemapToggle').classList.toggle('on', basemapSatellite);
+  map.setStyle(basemapSatellite
+    ? 'mapbox://styles/mapbox/empty-v9'
+    : 'mapbox://styles/mapbox/dark-v11');
+  map.once('style.load', setupLayers);
+}
+
+function toggleTerrain() {
+  terrainVisible = !terrainVisible;
+  document.getElementById('terrainToggle').classList.toggle('on', terrainVisible);
+  if (terrainVisible) {
+    map.setTerrain({ source: 'terrain-dem', exaggeration: 8 });
+    if (!basemapSatellite) map.setLayoutProperty('hillshade-layer', 'visibility', 'visible');
+    if (map.getLayer('sky-layer')) map.setLayoutProperty('sky-layer', 'visibility', 'visible');
+    map.easeTo({ pitch: 50, duration: 800 });
+  } else {
+    map.setTerrain(null);
+    if (!basemapSatellite) map.setLayoutProperty('hillshade-layer', 'visibility', 'none');
+    if (map.getLayer('sky-layer')) map.setLayoutProperty('sky-layer', 'visibility', 'none');
+    map.easeTo({ pitch: 0, duration: 800 });
+  }
+}
+
+/* North China Plain polygon */
+const NCP_GEOJSON = {type:'FeatureCollection',features:[{type:'Feature',properties:{name:'North China Plain',name_cn:'华北平原'},geometry:{type:'Polygon',coordinates:[[
+  [115.4,40.6],[115.8,40.75],[116.3,40.85],[116.8,40.9],[117.3,40.7],[117.8,40.5],[118.3,40.3],[118.8,40.1],[119.3,39.95],
+  [119.7,39.55],[119.3,39.15],[118.9,38.85],[118.2,38.75],[117.7,38.7],[117.4,38.45],[117.2,38.15],[117.4,37.85],[117.8,37.6],[118.3,37.45],
+  [118.8,37.35],[119.2,37.1],[119.5,36.85],[120.0,36.65],[120.35,36.4],[120.55,36.1],
+  [120.1,35.65],[119.5,35.15],[119.2,34.6],[119.7,34.1],[120.2,33.75],[120.5,33.4],
+  [119.5,33.1],[118.5,33.2],[117.5,32.95],[116.5,33.05],[115.8,33.0],[115.1,33.0],[114.6,33.15],[114.1,33.4],
+  [113.6,33.9],[113.2,34.25],[112.7,34.45],[112.25,34.65],[112.3,34.9],[112.8,35.1],[113.15,35.3],[113.35,35.6],[113.45,35.95],
+  [113.9,37.8],[114.1,38.2],[114.3,38.6],[114.6,39.0],[114.85,39.4],[115.05,39.9],[115.4,40.6]
+]]}}]};
+
+function setupLayers() {
+  if (basemapSatellite) {
+    map.addLayer({ id: 'bg', type: 'background', paint: { 'background-color': '#f5f2eb' } });
+    map.addSource('mapbox-streets', { type: 'vector', url: 'mapbox://mapbox.mapbox-streets-v8' });
+    map.addLayer({ id: 'water-fill', type: 'fill', source: 'mapbox-streets', 'source-layer': 'water',
+      paint: { 'fill-color': '#b8ccd8', 'fill-opacity': 0.7 } });
+  }
+  map.addSource('terrain-dem', {
+    type: 'raster-dem',
+    url: 'mapbox://mapbox.mapbox-terrain-dem-v1',
+    tileSize: 512, maxzoom: 14
+  });
+  map.addSource('terrain-hillshade', {
+    type: 'raster-dem',
+    url: 'mapbox://mapbox.mapbox-terrain-dem-v1',
+    tileSize: 512, maxzoom: 14
+  });
+  map.addLayer({
+    id: 'hillshade-layer', type: 'hillshade', source: 'terrain-hillshade',
+    layout: { visibility: basemapSatellite ? 'visible' : (terrainVisible ? 'visible' : 'none') },
+    paint: basemapSatellite ? {
+      'hillshade-exaggeration': 1.0,
+      'hillshade-shadow-color': '#1a1207',
+      'hillshade-highlight-color': '#ffffff',
+      'hillshade-accent-color': '#1a1207',
+      'hillshade-illumination-direction': 315,
+      'hillshade-illumination-anchor': 'map'
+    } : {
+      'hillshade-exaggeration': 0.4,
+      'hillshade-shadow-color': 'rgba(0,0,0,0.7)',
+      'hillshade-highlight-color': 'rgba(255,245,220,0.35)',
+      'hillshade-illumination-direction': 315,
+      'hillshade-illumination-anchor': 'viewport'
+    }
+  });
+  map.addLayer({
+    id: 'sky-layer', type: 'sky',
+    layout: { visibility: terrainVisible ? 'visible' : 'none' },
+    paint: { 'sky-type': 'atmosphere', 'sky-atmosphere-sun': [0, 0], 'sky-atmosphere-sun-intensity': 5 }
+  });
+
+  map.addSource('battles', { type: 'geojson', data: BATTLES });
+  map.addLayer({
+    id: 'battles-heat', type: 'heatmap', source: 'battles', maxzoom: 7,
+    paint: {
+      'heatmap-weight': 0.6,
+      'heatmap-intensity': ['interpolate',['linear'],['zoom'], 0,0.5, 7,2],
+      'heatmap-color': [
+        'interpolate',['linear'],['heatmap-density'],
+        0,'rgba(0,0,0,0)', 0.1,'rgba(178,24,43,0.2)',
+        0.3,'rgba(214,96,77,0.4)', 0.5,'rgba(244,165,130,0.5)',
+        0.7,'rgba(253,219,199,0.6)', 1,'rgba(255,255,204,0.8)'
+      ],
+      'heatmap-radius': ['interpolate',['linear'],['zoom'], 0,4, 7,25],
+      'heatmap-opacity': ['interpolate',['linear'],['zoom'], 5,0.8, 7,0]
+    }
+  });
+
+  const colorMatch = ['match', ['get','era']];
+  for (const era of ERA_ORDER) { colorMatch.push(era, ERA_COLORS[era]); }
+  colorMatch.push('#888');
+
+  map.addLayer({
+    id: 'battles-circles', type: 'circle', source: 'battles', minzoom: 4,
+    paint: {
+      'circle-radius': ['interpolate',['linear'],['zoom'], 4,2.5, 8,5.5, 12,9],
+      'circle-color': colorMatch,
+      'circle-opacity': ['interpolate',['linear'],['zoom'], 4,0.65, 6,0.85, 7,0.9],
+      'circle-stroke-width': ['interpolate',['linear'],['zoom'], 4,0.5, 7,1],
+      'circle-stroke-color': 'rgba(0,0,0,0.45)'
+    }
+  });
+
+  map.addSource('ncp', { type: 'geojson', data: NCP_GEOJSON });
+  map.addLayer({
+    id: 'ncp-fill', type: 'fill', source: 'ncp',
+    layout: { visibility: ncpVisible ? 'visible' : 'none' },
+    paint: {
+      'fill-color': basemapSatellite ? 'rgba(120,190,255,0.18)' : 'rgba(200,165,60,0.15)',
+      'fill-opacity': ['interpolate',['linear'],['zoom'], 3,0.9, 5,0.7, 7,0.25, 10,0.12],
+      'fill-outline-color': 'transparent'
+    }
+  });
+  map.addLayer({
+    id: 'ncp-line', type: 'line', source: 'ncp',
+    layout: { visibility: ncpVisible ? 'visible' : 'none' },
+    paint: {
+      'line-color': basemapSatellite ? 'rgba(140,200,255,0.65)' : 'rgba(200,165,60,0.55)',
+      'line-width': 1.8,
+      'line-dasharray': [4, 3],
+      'line-opacity': ['interpolate',['linear'],['zoom'], 3,0.9, 7,0.5, 10,0.3]
+    }
+  });
+  map.addLayer({
+    id: 'ncp-label', type: 'symbol', source: 'ncp',
+    layout: {
+      visibility: ncpVisible ? 'visible' : 'none',
+      'symbol-placement': 'point',
+      'text-field': '华北平原\nNorth China Plain',
+      'text-font': ['DIN Pro Medium','Arial Unicode MS Regular'],
+      'text-size': 13,
+      'text-letter-spacing': 0.08,
+      'text-line-height': 1.4,
+      'text-anchor': 'center',
+      'text-allow-overlap': true
+    },
+    paint: {
+      'text-color': basemapSatellite ? 'rgba(160,215,255,0.9)' : 'rgba(200,165,60,0.8)',
+      'text-halo-color': basemapSatellite ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.8)',
+      'text-halo-width': 1.5
+    }
+  });
+
+  map.on('click', 'battles-circles', (e) => {
+    const f = e.features[0]; const p = f.properties;
+    const color = ERA_COLORS[p.era] || '#888';
+    const eraEn = ERA_EN[p.era] || p.era;
+    const confDot = {'high':'●','medium':'◐','low':'○'}[p.conf] || '◐';
+    const confLabel = {'high':'High confidence','low':'Approx. location'}[p.conf] || '';
+    const confColor = {'high':'#5a9e6f','medium':'#aaa','low':'#c0853a'}[p.conf] || '#aaa';
+    const dateStr = formatDate(p.date);
+    const volStr = p.book ? 'Vol. ' + p.book + ' p. ' : 'p. ';
+    const gapNote = p.type === 'gap-fill' ? ' <span style="color:var(--fg-muted);font-style:italic">· interpolated</span>' : '';
+    const confPart = confLabel ? '<span style="color:' + confColor + '">' + confDot + ' ' + confLabel + '</span>' + gapNote + ' &ensp;·&ensp; ' : gapNote ? '<span style="color:#aaa">◐</span>' + gapNote + ' &ensp;·&ensp; ' : '';
+    const html =
+      '<div class="p-era-pill" style="background:' + color + '22;border-left:3px solid ' + color + ';color:' + color + '">' + eraEn + ' &thinsp;·&thinsp; ' + p.era + '</div>' +
+      '<div class="p-battle">' + p.battle + '</div>' +
+      '<div class="p-meta"><span>' + dateStr + '</span> · ' + p.reign + '</div>' +
+      '<div class="p-source">' + confPart + '中国历代战争年表 ' + volStr + p.page + '</div>';
+    new mapboxgl.Popup({offset:8}).setLngLat(e.lngLat).setHTML(html).addTo(map);
+  });
+
+  map.on('mouseenter', 'battles-circles', () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseleave', 'battles-circles', () => { map.getCanvas().style.cursor = ''; });
+
+  updateFilter();
+  if (terrainVisible) { map.setTerrain({ source: 'terrain-dem', exaggeration: basemapSatellite ? 1.0 : 8 }); }
+}
+
+Promise.all([
+  new Promise(resolve => map.once('load', resolve)),
+  fetch('./data/battles.geojson').then(r => r.json())
+]).then(([, data]) => {
+  BATTLES = data;
+  document.getElementById('count').textContent = BATTLES.features.length.toLocaleString() + ' engagements mapped';
+  setupLayers();
+});
+</script>
+</body>
+</html>
+

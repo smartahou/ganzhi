@@ -1,0 +1,365 @@
+{{noteTA
+|G1 = Aero
+|G2 = Unit
+|G3 =Astronomy
+}}
+{{UTC+8}}
+{{Infobox spaceflight
+| name = 神舟五号载人飞船
+| image = 中国空间站建造“1+1=1”2.png
+| image_caption = 长征二号F遥五火箭点火起飞
+| image_alt = 长征二号F遥五火箭点火起飞
+| image_size = 270px
+| image2 = Shenzhou_spacecraft_diagram_first_version-fr.png
+| image2_size = 100px
+| caption2 = 神舟飞船早期设计示意图
+| operator = {{flagicon|PRC}} [[中国载人航天工程办公室]]
+| mission_duration = 21小时22分钟45秒
+| orbits_completed = 14圈<ref name="shenzhou5">{{cite web |title=神舟五号载人航天飞行任务时间表 |url = http://www.cmse.gov.cn/fxrw/szwh/jchg_193/200809/t20080917_23556.html |website=中国载人航天 |access-date=2021-07-12 |archive-url = https://web.archive.org/web/20210712072117/http://www.cmse.gov.cn/fxrw/szwh/jchg_193/200809/t20080917_23556.html |archive-date=2021-07-12 |date=2008-09-17 }}</ref>
+| mission_type = 载人航天飞行
+| spacecraft = 神舟五号载人飞船
+| spacecraft_type = 载人飞船
+| launch_site = [[酒泉卫星发射中心]]<br />921发射工位
+| launch_rocket = [[长征二号F运载火箭]]
+| launch_date = [[北京时间]]2003年10月15日9時00分03秒<ref name="shenzhou5" />
+| landing_date = [[北京时间]]2003年10月16日6时22分48秒<ref name="shenzhou5" />
+| landing_site = [[内蒙古自治区|内蒙古]][[四子王旗]][[红格尔苏木|阿木古郎牧场]]<br />{{坐标|42|14|35.95|N|111|29|36.02|E}}
+| crew_size = 1
+| crew_members = {{flagicon|PRC}} [[杨利伟]]
+| orbit_reference = [[地心]]
+| orbit_regime = [[低地球轨道]]
+| programme = [[中国载人航天工程]]
+| previous_mission = [[神舟四号]]
+| next_mission = [[神舟六号]]
+| programme2 = [[神舟飞船]]
+| previous_mission2 = [[神舟四号]]
+| next_mission2 = [[神舟六号]]
+| insignia = 文件:Shenzhou 5 mission patch.png
+}}
+
+'''神舟五号'''（简称'''神五'''）是[[中国载人航天工程]][[神舟载人飞船|“神舟”系列飞船]]的第五次任务，是[[中华人民共和国]]的第一次[[载人航天]]飞行任务。
+
+2003年10月15日9时整，神舟五号飞船搭载航天员[[杨利伟]]由[[长征二号F运载火箭]]从[[酒泉卫星发射中心]]发射升空，在太空飞行约21小时后，于10月16日6时23分降落在[[四子王旗着陆场]]，任务取得成功。这标志着中国成为继[[苏联|前苏联]]/[[俄罗斯]]和[[美国]]之后第三个独立掌握载人航天能力的国家，而且與[[東方紅一號]]刷新首颗卫星纪录类似，中國的首次载人飛行的过程也是最完整的（[[東方一號|蘇聯飞船]]返回時宇航员[[跳傘]]着陆、[[水星-红石3号|美國飞船]]發射高度沒到达[[近地轨道|環繞地球軌道]]）。神舟五号任务目前也是人类最后一次单人执行的轨道级载人航天飞行任务。
+
+== 任务准备 ==
+2002年2月，《载人航天工程首次载人飞行放行准则》印发，明确要求“首次载人飞行前必须连续获得两次无人飞行试验的圆满成功”。<ref>{{cite news |title=见证者说丨从“神一”到“神五”，我们圆了千年飞天梦 |url=https://mp.weixin.qq.com/s/FcmazDNLyVA8sj7slwqvwA |accessdate=2026-05-22 |work=中国航天报}}</ref>而[[神舟二号]]事故后，[[神舟三号]]与[[神舟四号]]已取得连续两次圆满成功，使得神舟五号具备首次载人飞行的条件。
+
+神舟飞船具备首次载人飞行任务即实施“两位航天员、飞行七天”（「二人七天」）的技术条件，最初航天员训练中，也按照两人一组分组训练<ref>{{cite news |author1=王志 |title=杨利伟升空前接受《面对面》采访：5年魔鬼训练 |url=https://news.sina.com.cn/c/2003-10-17/0923934242s.shtml |publisher=新浪网 |archiveurl=https://web.archive.org/web/20031023041055/http://news.sina.com.cn/c/2003-10-17/0923934242s.shtml |archivedate=2003-10-23}}</ref>。2002年10月，中共中央專門召開會議，同意在2003年實施首次載人航天飛行，目標是「一名航天員，飛行一天」，具体方案是「白天發射，白天回收」。其后時任[[中国人民解放军总装备部|總裝備部]]部長、[[中國載人航天工程]]總指揮的[[李繼耐]]上將宣佈首次載人航天飛行实施时间定在2003年10月。<ref name="tdjc"/>
+
+2003年2月1日，[[哥伦比亚号航天飞机事故]]，7名宇航员遇难，任务团队立即对事故跟踪进行研究。2月至5月间，[[嚴重急性呼吸系統綜合症疫情|非典疫情]]袭来，人员活动受到影响，任务准备工作不得不面对额外困难。
+
+2003年5月，在进行飞船进场前最后一轮地面试验时，发现返回舱座椅缓冲机构存在隐患：在缓冲发动机失效的情况中，座椅缓冲机构不能完全满足安全要求。时任中国航天科技集团公司副总经理[[许达哲]]等人建议研制改进型缓冲机构以消除隐患。7月18日，神舟五号飞船通过出厂评审。7月23日，飞船启运前往酒泉卫星发射中心。7月28日，研制团队决定立刻着手研制改进型座椅缓冲机构，研制的截止日期定为10月的飞船加注推进剂前，即70天以内。7月30日，飞船抵达酒泉卫星发射中心。<ref>{{cite web |title=难忘的历史时刻 |author=李继耐 |url=https://www.cmse.gov.cn/fxrw/szwh/qsjl_195/200809/t20080920_23588.html |publisher=中国载人航天工程网 |date=2008-09-20 |work=瞭望新闻周刊}}</ref>9月中旬，改进型座椅缓冲机构完成研制，安装到了神舟五号的返回舱。<ref>{{cite news |author1=石磊 |title=解密飞船返回舱怎样降落 发生故障怎样排除 |url=https://news.sina.cn/sa/2003-10-17/detail-ikkntiak8352257.d.html?vt=4 |work=中国航天报 |date=2003-10-17|via=新浪网}}</ref>
+
+2003年10月10日，[[新华社]]宣布中国将于10月15至17日间进行首次载人航天飞行<ref name="feitianlu">{{cite book |author1=兰宁远 |title=中国飞天路 |date=2020-01-01 |publisher=湖南科技出版社 |isbn=9787571002008}}</ref>。10月14日16时，工程指挥部在会议上决定[[杨利伟]]为首飞航天员，[[翟志刚]]、[[聂海胜]]为候补航天员<ref name="feitianlu"/>。
+
+== 主要人员 ==
+
+=== 航天员 ===
+{| class="wikitable"
+! colspan="4" |执行航天员
+|-
+!姓名||年龄||职责
+!备注
+|-
+|{{Flagicon|中华人民共和国}} [[杨利伟]] || {{age|1965|6|21|2003|10|15}}岁||指挥长
+|中国首批12名[[航天员]]之一，原[[中国人民解放军]][[中国人民解放军空军|空军]]的一名[[歼击机]][[飞行员]]，在发射前一天被挑选为执行此次任务的[[宇航员|航天员]]<ref name="feitianlu"/>。
+|-
+! colspan="4" |候补航天员
+|-
+!姓名
+!年龄
+!职责
+!梯次
+|-
+|{{Flagicon|中华人民共和国}} [[翟志刚]]
+|{{age|1966|10|10|2003|10|15}}岁
+|指挥长
+|第一梯队
+|-
+|{{Flagicon|中华人民共和国}} [[聂海胜]]
+|{{age|1964|10|13|2003|10|15}}岁
+|指挥长
+|第二梯队
+|}
+
+=== 各分系统负责人 ===
+* 航天员系统总指挥：[[宿双宁]]
+* 载人飞船系统总指挥：[[袁家军]]
+* 火箭系统总指挥：[[黄春平 (科学家)|黄春平]]
+* 发射系统总指挥：[[张建启]]
+* 飞船应用系统总设计师、总指挥：[[顾逸东]]
+* 着陆场系统总指挥：[[夏长法]]
+* 测控通信系统总设计师：[[于志坚]]
+
+==搭载物品==
+神舟五号搭载的物品有：3面旗帜：[[中华人民共和国国旗]]、[[2008年夏季奥林匹克运动会|北京奥运会会徽旗]]、[[联合国旗帜|联合国旗]]；[[人民币]]主币票样、中国首次载人航天飞行[[纪念邮票]]和中国载人航天工程[[纪念封]]；1kg植物[[种子]]：其中500g来自[[中国大陆]]，500g共36种来自[[台湾]]、[[金门]]、[[马祖]]和[[澎湖群島|澎湖]]。<ref>{{cite news |title=神舟五号载人飞船返回舱搭载物品亮相 |url=https://www.cmse.gov.cn/fxrw/szwh/jchg_193/200809/t20080917_23558.html |work=中国载人航天官方网站 |date=2008-09-17}}</ref><ref>{{cite news |title=搭载神舟五号上天的台湾种子将在十五天内回家 |url=https://news.sina.com.cn/c/2003-10-17/1005934457s.shtml |work=news.sina.com.cn |date=2003-10-17 |accessdate=2023-10-07 |archive-date=2004-05-06 |archive-url=https://web.archive.org/web/20040506022554/http://news.sina.com.cn/c/2003-10-17/1005934457s.shtml |dead-url=no }}</ref><ref>{{cite news |title=胡世祥望“神舟”五号搭载的种子在台湾开花结果 |url=https://www.chinanews.com.cn/n/2003-10-18/26/358564.html |work=中国新闻网 |date=2003-10-18 |accessdate=2023-10-07 |archive-date=2006-05-16 |archive-url=https://web.archive.org/web/20060516001042/http://www.chinanews.com.cn/n/2003-10-18/26/358564.html |dead-url=no }}</ref>
+
+==任务经过==
+=== 发射 ===
+[[File:中国空间站建造“1+1=1”1.png|thumb|神舟五号点火瞬间]]
+神舟五号于[[北京时间]]（UTC +8）2003年10月15日9时在中国内蒙古自治区[[阿拉善盟]]的[[酒泉卫星发射中心|酒泉航天发射中心]]用[[长征二号F运载火箭]]发射，9时10分进入离地面343千米的预定轨道。
+
+中共中央总书记[[胡锦涛]]在现场观看了飞船的发射。神舟五号的发射过程的保密性介于美国与[[苏联|前苏联]]之间。中国并没有像美国首次发射时那样开放民众到现场观看，也没有现场直播，但也要比前苏联更开放，在发射前几天公共媒体就开始进行报导，并在发射成功后几分钟就插播新闻公布具體情況。
+
+据[[杨利伟]]在2010年出版的自传《天地九重》中回忆，神舟五号的发射并非完美，发生了一些险情。书中披露，长征二号F火箭发射后，地面指挥中心的技术人员发现监控画面中的杨利伟没有动静，好像是失去了知觉，因而推测杨利伟可能出现了意外，生死未卜。杨利伟在2016年10月接受[[中国中央电视台科教频道]]采访时再次证实这一点<ref>{{cite web |title=太空第一人杨利伟：26秒生死时刻，返回时满脸是血！ |url=https://v.qq.com/x/page/h0337rcqc4q.html }}</ref>，他表示当火箭发射到约30-40公里高度时，火箭和飞船突然出现了10赫兹以下的低频[[共振]]，并且叠加了6G的过载，超过正常理论值<ref name="tdjc">{{cite book|author=楊利偉|title=天地九重|publisher=解放軍出版社|url=http://book.people.com.cn/GB/69399/107429/190411/11599914.html|access-date=2017-06-06|archive-date=2016-10-24|archive-url=https://web.archive.org/web/20161024210050/http://book.people.com.cn/GB/69399/107429/190411/11599914.html|dead-url=no}}</ref>。震动剧烈，人体难以忍受。此情况在地面训练时从未遇到，而当时杨利伟也以为自己将要牺牲。整个过程持续了26秒，但最后有惊无险。后来判断是[[长征2号F]]火箭的燃料与飞船振动频率一致产生了共振，并改进了火箭的燃料箱结构，问题已经得到解决。
+
+二级飞行期间，1台[[火箭发动机|游机]]发生伺服机构卡死，另外3台游机完成了纠偏，使火箭保持在{{tsl|en|Flight envelope|飞行包线}}内，未偏离预定弹道。<ref>{{cite web |author1=中国航天报 |title=《见证者说 第二季“巡天”》第11集——从敦煌飞天到神舟凯旋 |url=https://weibo.com/7558137714/R0xAJlKyK |website=新浪微博}}</ref>
+
+=== 在轨飞行 ===
+[[File:Shenzhou 5 in space Yang Liwei.png|thumb|杨利伟在返回舱内展示[[中华人民共和国国旗|中国国旗]]和[[联合国旗帜]]]]
+飞行期间，杨利伟全程在返回舱座椅附近活动，未离开[[返回舱]]进入[[轨道舱]]。9时34分，杨利伟向地面表示“感觉良好”。17时32分，飞船在进行第六圈飞行时，杨利伟与国防部长[[曹刚川]]进行第一次“天地对话”。18时40分，中国航天员杨利伟在太空展示[[中华人民共和国国旗|中国国旗]]和[[联合国旗帜|联合国旗]]，并向地球发出问候。19时59分，杨利伟与家人通话。
+
+杨利伟携带了一台[[摄像机]]上天。他将摄像机用胶带固定在仪表板上，拍摄了自己在舱内写字、进食、展示旗帜等活动。<ref name="开讲啦2012">{{cite web |title=《开讲啦》 开讲啦第八课 · 航天英雄杨利伟：与责任对话 20120906 {{!}} CCTV《开讲啦》官方频道 |url=https://www.youtube.com/watch?v=cWPP-JQicvI |date=2013-05-30}}</ref>
+
+=== 返回 ===
+
+神舟五号在完成了14圈绕地球的飞行后，[[再入]]大气层。这时，舷窗出现裂纹，令杨利伟一度以为出现异常。后来他观察到两侧都有裂纹，反而明白是某种设计效果而安心。事实上裂纹是[[防熱盾|防烧蚀材料]]正在吸收防热的正常现象。<ref>{{cite news |title=杨利伟：中国首批航天员已停航 |url=https://www.zaobao.com.sg/news/china/story20260219-8572870 |work=www.zaobao.com.sg |date=2026-02-19 |language=zh-Hans}}</ref>
+
+返回舱于2003年10月16日6时23分在内蒙古四子王旗主着陆场成功着陆，离预定着陆地中心点仅差4.8公里，返回舱落地时呈倾倒姿态。开伞减速阶段，降落伞出现破损。返回舱落地后被降落伞带动翻滚，导致杨利伟整个人向右肩方向撞去，头部猛甩过去，他的嘴角被航天服的麦克风捅破，流出鲜血。<ref>{{cite news|url=http://zqb.cyol.com/html/2017-06/06/nw.D110000zgqnb_20170606_7-04.htm|title=成为新太空人，你准备好了吗|publisher=中国青年报|date=2017-06-06|accessdate=2017-06-06|archive-date=2017-07-20|archive-url=https://web.archive.org/web/20170720105728/http://zqb.cyol.com/html/2017-06/06/nw.D110000zgqnb_20170606_7-04.htm|dead-url=no}}</ref>除此之外杨利伟的身體無恙。
+
+2005年10月16日上午，[[国务院新闻办公室|国务院新闻办]]举行记者招待会，[[中国载人航天工程办公室]]主任谢名苞和[[中国航天科技集团]]载人航天工程办公室主任周晓飞介绍了神舟五号航天飞行的有关情况。<ref>{{cite news |title=中国载人航天工程办公室主任谢名苞答记者问 |url=https://www.cmse.gov.cn/fxrw/szwh/jnbd_194/200809/t20080920_23566.html |accessdate=2025-11-21 |publisher=中国载人航天官方网站}}</ref>
+
+===轨道舱===
+
+在与返回舱和推进舱分离后，轨道舱继续绕地球运行半年左右<ref>{{cite web |author=田兆运 |date=2003-10-16 |title=“神舟”五号飞船的轨道舱继续留在太空工作半年 |url=http://www.chinanews.com/n/2003-10-16/26/357822.html |accessdate=2021-07-30 |website=中国新闻网 |archiveurl=https://web.archive.org/web/20200214081925/http://www.chinanews.com/n/2003-10-16/26/357822.html |archivedate=2020-02-14 |dead-url=no }}</ref>。2004年1月24日，北京指挥控制中心宣布神舟五号的轨道舱正常在轨运行100天，环绕地球飞行将近1600圈<ref>{{cite web |author1=孙崇峰 |author2=唐文俊 |date=2004-01-23 |title=“神五”轨道舱正常运行百天 科学实验成果丰硕 |url=http://www.chinanews.com/n/2004-01-23/26/394597.html |accessdate=2021-07-30 |website=中国新闻网 |archiveurl=https://web.archive.org/web/20200218221600/http://www.chinanews.com/n/2004-01-23/26/394597.html |archivedate=2020-02-18 |dead-url=no }}</ref>。
+
+== 时间线 ==
+[[File:Shenzhou 5 food.jpg|thumb|神舟五号上携带的[[太空食品]]]]
+<p class="metadata" style="border-top:2px solid var(--border-color-base, #a2a9b1); border-bottom:2px solid var(--border-color-base, #a2a9b1); font-size:small; text-align:justify; margin:1em; padding:0.2em">本段时间均以[[UTC+8|东八区]]（UTC+8）为准
+
+神舟五号载人航天飞行任务主要时间表如下<ref name="shenzhou5"/>：
+{| class="wikitable mw-collapsible"
+! colspan="3" |任务时序
+|-
+!日期
+!时间
+!事件节点
+|-
+| rowspan="4" |10月14日
+|16时
+|工程指挥部在会议上决定[[杨利伟]]为首飞航天员，[[翟志刚]]、[[聂海胜]]为候补航天员<ref name="feitianlu"/>。
+|-
+|17时
+|长2F火箭推进剂加注工作开始，持续至次日3时。
+|-
+|17时29分
+|首飞航天员梯队（杨利伟、翟志刚和聂海胜）在航天员公寓“问天阁”与记者见面，三人待在玻璃罩后与其他人隔离。
+|-
+|20时
+|三位航天员按要求就寝。
+|-
+| rowspan="26" |10月15日
+|2时许
+|医疗保障人员来到问天阁，叫醒杨利伟，杨利伟表示服药睡眠质量很好。杨利伟起床准备，接受身体检查，指标正常。
+|-
+|2时40分许
+|原定2时40分吃早饭，不过准备工作提前结束，杨利伟也提前就餐。杨利伟与翟志刚和聂海胜一同进餐，三人碰杯，其中杨利伟喝的是矿泉水兑葡萄酒。饭后三人以“首飞航天员梯队”名义在问天阁杨利伟房间房门上签名，这是源自[[尤里·加加林|加加林]]的载人航天传统。随后杨利伟开始进行出发前准备，包括航天服穿戴工作。
+|-
+|5时20分
+|航天员出征仪式在航天员公寓（“问天阁”）举行，[[中共中央总书记]]、[[中华人民共和国主席|国家主席]][[胡锦涛]]发表讲话。
+|-
+|5时30分
+|杨利伟来到“问天阁”外，在圆梦园广场向载人航天工程总指挥[[李继耐]]报告，请示出征。首飞航天员梯队的两位备份航天员翟志刚、聂海胜也参加仪式。仪式结束后，在5辆[[摩托车]]的护送下，杨利伟乘专车驶向921工位[[发射塔架]]。
+|-
+|6时15分
+|杨利伟进入飞船，在返回舱内就坐。
+|-
+|8时59分53秒
+|杨利伟在舱内[[敬礼]]。此后起飞前敬礼成为航天员惯例。
+|-
+|9时00分
+|长征2号F火箭点火。
+|-
+|9时00分03秒497毫秒
+|长征2号F火箭与神舟五号载人飞船起飞。胡锦涛等人在屋顶观看。
+|-
+|9时9分50秒
+|船箭分离，神舟五号载人飞船准确进入预定轨道。
+|-
+|9时34分
+|航天员杨利伟向北京报告，感觉良好。
+|-
+|9时42分
+|载人航天工程总指挥[[李继耐]]宣布神舟五号载人飞船发射成功，胡锦涛在大厅发表讲话。
+|-
+|10时31分
+|航天员杨利伟执行地面指令，摘下[[手套]]，并解开系在[[膝盖]]下方的[[束缚带]]。
+|-
+|11时08分
+|杨利伟开始[[太空食品|在太空中进餐]]。
+|-
+|11时12分至14时15分
+|杨利伟进行太空飞行中的首次休息。
+|-
+|13时02分
+|北京航天指控中心指挥大厅大屏幕显示，神舟五号飞船正在进行第三圈飞行。
+|-
+|13时39分
+|神舟五号飞船进入绕地飞行第四圈。北京航天指控中心指挥大厅大屏幕上显示，航天员杨利伟呈仰卧姿态，正在记录飞行日志。
+|-
+|15时28分
+|神舟五号飞船进入第五圈飞行。
+|-
+|15时57分
+|航天员杨利伟的报告和地面监测表明，飞船变轨成功。
+|-
+|16时50分
+|神舟五号飞船进入第六圈飞行。
+|-
+|17时05分
+|北京航天指控中心指挥大厅的大屏幕上显示出航天员杨利伟从神舟五号飞船舷窗向外拍摄到的地球画面，画面清晰。
+|-
+|17时30分
+|[[中央军事委员会|中央军委]]副主席、[[中华人民共和国国防部部长|国防部长]][[曹刚川]]在北京航天指挥控制中心指挥大厅与正在太空飞行的神舟五号载人飞船航天员杨利伟开始进行实时通话。
+|-
+|18时24分
+|神舟五号飞船进入第七圈飞行。
+|-
+|19时57分
+|神舟五号飞船飞行进入第八圈。
+|-
+|20时
+|正在太空飞行的航天员杨利伟与他的父母妻儿进行了“天地对话”。
+|-
+|21时31分
+|神舟五号飞船进入第九圈飞行。
+|-
+|23时08分
+|神舟五号飞船进入第十圈飞行。
+|-
+| rowspan="23" |10月16日
+|0时18分
+|神舟五号飞船绕地球进行第11圈飞行。杨利伟在太空进行睡眠。
+|-
+|1时17分
+|飞船飞行进入第十二圈。测控点向北京航天指控中心报告飞船跟踪正常。
+|-
+|2时52分
+|飞船飞行进入第十三圈。航天员杨利伟向地面指挥人员汇报身体感觉良好。
+|-
+|4时19分
+|飞船飞行进入第十四圈。按照即定计划，飞船在环绕地球运行14圈后，将在预定地区着陆。
+|-
+|4时34分
+|飞船第13次飞越中国上空，飞船飞行情况一切正常，地面指挥中心，各地监控站点工作正常。杨利伟开始进行飞船着陆的准备工作。
+|-
+|5时04分
+|围绕地球运行了14圈的飞船飞越南大西洋海域上空，在这里待命10天的[[远望三号]]航天测量船迅速捕获飞船目标，及时准确地向飞船发出了调姿和返回制动的指令。
+|-
+|5时35分
+|北京航天指挥控制中心成功向正在太空运行的神舟五号飞船发送返回指令。
+|-
+|5时36分
+|神舟五号飞船轨道舱与返回舱成功分离。[[返回舱]]与[[推进舱]]轨道高度不断降低，向预定落点返回。飞船轨道舱将留轨工作半年，开展相关的[[空间科学|科学实验]]。
+|-
+|5时38分
+|神舟五号飞船制动火箭点火，飞船返回舱飞行速度减缓，轨道高度进一步降低。返回舱向预定着陆场降落。
+|-
+|5时58分
+|在北京航天指挥控制中心的组织指挥下，神舟五号飞船返回舱与推进舱成功分离。飞船返回舱失去动力后，按照升力控制技术向预定着陆场降落，成功进入返回轨道。
+|-
+|6时02分
+|设在[[新疆维吾尔自治区|新疆]][[和田地区|和田]]的活动测量站报告，飞船进入中国国境上空。
+|-
+|6时04分
+|神舟五号飞船[[再入]]大气层，处于“[[黑障區|黑障]]”阶段。
+|-
+|6时07分
+|搜救直升机收到飞船返回舱落地后发出的[[无线电]]信号，机上的搜索人员目视到神舟五号返回舱。由5架直升机组成的空中搜救分队和14台专用车辆组成的地面搜救分队立即从不同的方向迅速向落点前进。
+|-
+|6时18分
+|返回舱引导伞已打开，杨利伟报告身体状况良好。
+|-
+|6时23分
+|飞船返回舱在[[内蒙古自治区|内蒙古]][[四子王旗]]阿木古郎牧場的主着陆场安全着陆。
+|-
+|6时28分
+|地面搜索人员距返回舱落点7.5公里。
+|-
+|6时31分
+|国务院总理[[温家宝]]与杨利伟通话，祝贺他顺利返航。
+|-
+|6时33分
+|搜救直升机发现落在草丛中的飞船返回舱，并迅速着陆开始救援工作。
+|-
+|6时36分
+|地面搜索人员找到了神舟五号返回舱。
+|-
+|6时38分
+|搜索人员报告，杨利伟身体状况良好。
+|-
+|6时54分
+|载人航天工程总指挥李继耐宣布中国首次载人航天飞行获得圆满成功，温家宝总理代表[[中国共产党中央委员会|党中央]]、[[中华人民共和国国务院|国务院]]、[[中央军事委员会|中央军委]]祝贺载人飞行圆满成功。
+|-
+|7时许
+|[[中央军委主席]][[江泽民]]在获悉中国首次载人航天飞行圆满成功后，打电话表示祝贺。
+|-
+|7时40分
+|中国首位航天员杨利伟乘坐直升机离开着陆场返回北京。
+|}
+
+== 图集 ==
+<gallery caption="收藏于[[中国国家博物馆]]“复兴之路”展览内的神舟五号返回舱">
+File:Shenzhou-5 return capsule and space suit at NMC 02.jpg
+File:Shenzhou5-2.JPG
+File:Shenzhou5-3.JPG
+File:Shenzhou-5 return capsule at NMC.jpg
+</gallery><gallery caption="神舟五号任务所使用的舱内航天服">
+File:Shenzhou-5 return capsule and space suit at NMC 01.jpg
+File:Shenzhou-5 space suit at NMC.jpg
+File:Shenzhou 5 - Chinese Spacesuit on Display.jpg
+File:Shenzhou 5 Intra-Vehicular Activity space suit.jpg
+</gallery><gallery caption="神舟五号飞船模型">
+File:Maquette d'un vaisseau Shenzhou.jpg
+File:Shenzhou5-1.JPG
+File:Shenzhou 5.jpg
+File:Shenzhou-5 mockup and parachute at NMC.jpg|收藏于[[中国国家博物馆]]内的神舟五号载人飞船模型与该任务返回舱使用的降落伞
+</gallery>
+== 纪念 ==
+
+神舟五号返回舱现藏于[[中国国家博物馆]]<ref>{{cite news|title=神舟五号飞船返回舱今天将被国家博物馆收藏|url=http://news.sina.com.cn/c/2004-09-27/02053775435s.shtml|accessdate=2018-10-15|work=新浪新闻|date=2004-09-27|archive-date=2020-11-23|archive-url=https://web.archive.org/web/20201123015446/http://news.sina.com.cn/c/2004-09-27/02053775435s.shtml|dead-url=no}}</ref>。
+
+神舟五号着陆点修建了纪念碑，纪念碑为大理石材质，正面写有“神舟五号返回落点”，背面用[[汉语]]和[[传统蒙古文]]两种文字记载了神舟五号飞行大事记、落点经纬度坐标。<ref>{{cite news |title=“神舟家园”牧民讲述草原与飞船之间的故事 |url=https://www.gov.cn/jrzg/2012-06/28/content_2172580.htm |agency=新华社 |date=2012-06-08 |accessdate=2023-09-10 |archive-date=2012-07-07 |archive-url=https://web.archive.org/web/20120707002847/http://www.gov.cn/jrzg/2012-06/28/content_2172580.htm |dead-url=no }}</ref><ref>{{cite news |title=高清图：梦中的阿木古郎草原 神舟飞船的家 |url=http://m.news.cctv.com/2016/11/16/PHOAEOaK27dveaEzO0JJfo2e161116.shtml#g=5 |agency=央视新闻 |date=2016-11-16}}</ref>
+
+== 评价 ==
+*[[人民网]]匯編了各國媒體的誇獎中國躍身為「太空强國」的報導，例如国际空间站飞行副指挥维克多·布拉格夫认为「中国成为继俄罗斯和美国后的第三个宇航强國」。<ref>{{cite news|title=中国踏入太空脚步震撼世界 各国关注神舟五号|newspaper=[[人民网]]|via=中国科学院官网|date=2003-10-16|last=|url=https://www.cas.cn/zt/jzt/kpzt/szwhzj/jwzy/200310/t20031016_2667291.shtml|archiveurl=https://web.archive.org/web/20200405062931/https://www.cas.cn/zt/jzt/kpzt/szwhzj/jwzy/200310/t20031016_2667291.shtml|archivedate=2020-04-05|accessdate=2021-05-30|dead-url=no}}</ref>
+* [[新加坡]]《[[联合早报]]》发表题为《历史性的飞天》的[[社论]]，称中国成功发射神五为人类宇航史上又一个“辉煌的时刻”。社论说：“如同在六七十年代先后成功研制‘[[两弹一星]]’（[[原子弹]]、[[弹道导弹]]和[[卫星]]）一样，中国人这次成功地把载人飞船送入外太空，也是完全依靠自身的智慧和力量……这就说明了，在[[航天]]科技领域，中国和其它两个大国（美俄）的差距已经大大缩小，并且已经正式加入了世界宇航大国的行列。”<ref>{{Cite web |title=新加坡《联合早报》发表社论：“历史性的飞天” |url=http://www.most.gov.cn/ztzl/szwh/gjfy/200310/t20031016_8013.htm |archive-url=https://web.archive.org/web/20140811084911/http://most.gov.cn/ztzl/szwh/gjfy/200310/t20031016_8013.htm |archive-date=2014-08-11 |accessdate=2021-04-28 |work=www.most.gov.cn |dead-url=no }}</ref><ref>{{cite news |title=联合早报盛赞“神舟”五号升空：历史性的飞天 |url=https://www.chinanews.com.cn/n/2003-10-16/26/357471.html |work=联合早报 |publisher=中新网 |date=2003-10-16 |archiveurl=https://web.archive.org/web/20230914063047/https://www.chinanews.com.cn/n/2003-10-16/26/357471.html |archivedate=2023-09-14}}</ref>
+* [[联合国]]秘书长[[科菲·安南|安南]]：“太空之旅没有国界，‘神舟’五号飞船的升空是全人类迈向太空的一步。”<ref>{{Cite news|url=http://news.bbc.co.uk/2/hi/asia-pacific/3194892.stm|title=China hails space hero|author=|date=2003-10-16|work=BBC News|publisher=|accessdate=|archive-date=2003-10-16|archive-url=https://web.archive.org/web/20031016112144/http://news.bbc.co.uk/2/hi/asia-pacific/3194892.stm|dead-url=no}}</ref>
+* 10月15日， 正在[[国际空间站]]执行{{tsl|en|Expedition 7|远征7}}任务的两名宇航员——俄罗斯宇航员[[尤里·马连琴科]]与美国华裔宇航员[[卢杰 (宇航员)|卢杰]]在空间站上通过视频发表了欢迎辞，其中卢杰用[[普通话]]问候杨利伟：“欢迎你到太空来，祝你一路平安，胜利返航”。<ref>{{Cite web |title=华裔航天员卢杰的太空日记 |url=http://www.people.com.cn/GB/keji/25509/9261/39441/2919778.html |url-status=dead |archive-url=https://web.archive.org/web/20160304063901/http://www.people.com.cn/GB/keji/25509/9261/39441/2919778.html |archive-date=2016-03-04 |access-date=2022-11-03 |website=人民网 }}</ref><ref>{{Cite web |last=Heiney |first=Anna |title=Expedition 7 Crew Members Welcome China to Space |url=https://www.nasa.gov/missions/shuttle/iss_china_prt.htm |url-status=live |archive-url=https://web.archive.org/web/20160309060908/http://www.nasa.gov/missions/shuttle/iss_china_prt.htm |archive-date=2016-03-09 |access-date=2022-11-03 |website=NASA |language=en }}</ref>
+* [[美国国务院]]发言人鲍彻：“我们祝贺中国人民首次成功将他们的第一名宇航员送上太空。这是一项历史性的成就。我们对中国成功地成为第三个将人类送上太空的国家表示赞赏。”<ref>{{Cite news|url=http://english.china.org.cn/english/international/77497.htm|title=World Leaders Congratulate China's Space Mission Success|author=|date=2003-10-16|work=China.org.cn|publisher=Xinhua News Agency|accessdate=|archive-date=2020-11-23|archive-url=https://web.archive.org/web/20201123015518/http://english.china.org.cn/english/international/77497.htm|dead-url=no}}</ref><ref>{{Cite web |author= |date=2003-10-15 |title=Daily Press Briefing for October 15, 2003 |url=https://2001-2009.state.gov/r/pa/prs/dpb/2003/25203.htm |archive-url=https://web.archive.org/web/20201123015521/https://2001-2009.state.gov/r/pa/prs/dpb/2003/25203.htm |archive-date=2020-11-23 |accessdate= |publisher=U.S. Department of State |dead-url=no }}</ref>
+* [[美国]]《[[华盛顿邮报]]》报道：“中国已经成为第三个把人送入太空的国家。”<ref>{{Cite news|url=https://www.washingtonpost.com/archive/politics/2003/10/16/chinas-first-space-traveler-returns-a-hero/0eeb58b2-8e4a-4f8f-9ff6-616629a821bb/?utm_term=.a0d2335cd4ba|title=China's First Space Traveler Returns a Hero|author=|last=Pomfret|first=John|date=2003-10-16|work=The Washington Post|accessdate=|archive-date=2019-06-28|archive-url=https://web.archive.org/web/20190628204340/https://www.washingtonpost.com/archive/politics/2003/10/16/chinas-first-space-traveler-returns-a-hero/0eeb58b2-8e4a-4f8f-9ff6-616629a821bb/|dead-url=no}}</ref>
+* [[俄罗斯]]《[[真理报]]》以红标题《中国有了自己的[[尤里·阿列克谢耶维奇·加加林|加加林]]》对中国成功发射载人飞船表示祝贺。并说，中国在航天方面取得的成绩证明了[[毛泽东]]说过的一句话：“[[社会主义]]好”。{{citation needed}}
+* [[欧洲空间局|欧洲航天局]]局长：“中国已经成为第三个独自将人类送入太空的国家，这表明它的空间技术已经非常可靠。中国载人航天取得的成功将开启国际太空合作的新时代。” <ref>{{cite news|url=http://news.bbc.co.uk/2/hi/science/nature/3193852.stm|title=Tributes for China's first spaceman|date=2003-10-15|work=BBC News|access-date=|archive-date=2020-11-30|archive-url=https://web.archive.org/web/20201130202608/http://news.bbc.co.uk/2/hi/science/nature/3193852.stm|dead-url=no}}</ref>
+* [[中华民国]]方面，10月15日，[[行政院]]发言人[[林佳龍]]表示对神舟五号发射“没有意见”，[[中華民國國防部|国防部]]军事发言人表示并没有准备就神舟五号发布新闻稿，[[陆委会]]也表示不会对神舟五号的发射发表评论；10月16日，国防部副部长[[陈肇敏]]指出，国防部对神舟五号发射过程都有掌握，完全了解状况，并认为神舟五号对两岸关系，尤其是台湾的防卫作战会有很大的影响；<ref>{{cite web |title=台湾当局对“神舟”五号“没有意见” |url=https://www.cmse.gov.cn/fxrw/szwh/gatfy_196/200809/t20080920_23615.html |website=中国载人航天官方网站 |accessdate=2025-11-21}}</ref>10月21日，国防部军事发言人黄穗生表示，神舟五号遗留在太空的轨道舱，主要是用于大气微波遥感等研究，没有军事用途；神舟五号顺利返航后，行政院发言人林佳龙表示，“中国大陆在太空科技领域的发展，如果是用在提升人民生活水平、促进科学研究发展方面，台湾愿意给予祝福，但是如果是用于军事或非和平用途，台湾就必须关心。”；对于神舟五号搭载的36种来自台湾的种子，[[农委会]]表示此举不涉及政府部门参与，“可能只是市面上贩售的商业种子，难有学术价值，象征意义大于实质意义。”<ref>{{cite news |title=台国防部指神舟影响台安全 |url=http://news.bbc.co.uk/chinese/simp/hi/newsid_3210000/newsid_3211300/3211386.stm |publisher=BBC |date=2003-10-21}}</ref>
+
+== 参见 ==
+{{Portal|中华人民共和国|航天}}
+* [[神舟载人飞船]]
+* [[国家航天局]]
+* [[中国载人航天工程]]
+* [[中华人民共和国航天]]
+* [[航天器]]
+
+== 参考文献 ==
+{{Reflist|2}}
+
+== 外部链接 ==
+* {{Commons category-inline|Shenzhou-5}}
+* [https://www.cmse.gov.cn/fxrw/szwh/ 中国载人航天工程办公室神舟五号主题]
+* [https://www.cmse.gov.cn/dmt/tj/szwh_568/ 中国载人航天工程官方网站 图片集 神舟五号] {{Wayback|url=https://www.cmse.gov.cn/dmt/tj/szwh_568/ |date=20221104030055 }}
+* [https://tech.sina.com.cn/d/focus/shenzhou5/?from=wap 神舟五号载人航天专题 新浪网]
+* [https://www.chinanews.com.cn/subsite/fly/index.html 中国首次载人航天飞行专题 中新社] {{Wayback|url=https://www.chinanews.com.cn/subsite/fly/index.html |date=20221113092116 }}
+* [https://www.ixigua.com/7018689509353062942 神舟五号落地纪念碑]
+
+{{-}}
+{{神舟}}
+{{中国载人航天工程|before=[[神舟四号]]|after=[[神舟六号]]}}
+{{中国航天}}
+
+{{DEFAULTSORT:神舟05}}
+[[Category:神舟飞船|05]]
+[[Category:2003年中国大陆]]
+[[Category:2003年10月]]
+[[Category:2000年代中国航天]]
+[[Category:2003年发射的太空飞行器]]
+[[Category:载人航天任务]]

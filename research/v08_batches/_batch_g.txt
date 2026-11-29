@@ -1,0 +1,29 @@
+
+
+# ═══════════════ v0.8 扩容批次 G（收官：当代科技·教育·极地·语言政策） ═══════════════
+DATA.extend([
+ {"name":"『实践一号』科学卫星发射","year":1971,"category":"科技","period":"当代",
+  "book":"新华社","volume":"","url":"https://zh.wikisource.org/wiki/實踐一號",
+  "quote":"1971年3月3日發射","grade":"B","calendar":"公历","role":"authority",
+  "note":"中国首颗科学实验卫星，空间科学研究起步。"},
+ {"name":"中国科学技术大学少年班创办","year":1978,"category":"文化","period":"当代",
+  "book":"人民日报","volume":"","url":"https://zh.wikisource.org/wiki/中國科學技術大學少年班",
+  "quote":"1978年3月，中國科大創辦少年班","grade":"B","calendar":"公历","role":"authority",
+  "note":"超常教育试验个案，拔尖人才培养探索。"},
+ {"name":"风云一号气象卫星发射","year":1988,"category":"科技","period":"当代",
+  "book":"新华社","volume":"","url":"https://zh.wikisource.org/wiki/風雲一號",
+  "quote":"1988年9月7日發射","grade":"B","calendar":"公历","role":"authority",
+  "note":"首颗极轨气象卫星，气象观测自主化。"},
+ {"name":"中国南极中山站建成","year":1989,"category":"科技","period":"当代",
+  "book":"新华社","volume":"","url":"https://zh.wikisource.org/wiki/中山站",
+  "quote":"1989年2月26日建成","grade":"B","calendar":"公历","role":"authority",
+  "note":"南极第二座常年考察站，极地科考网络化。"},
+ {"name":"《教师法》施行","year":1994,"category":"文化","period":"当代",
+  "book":"全国人大公报","volume":"","url":"https://zh.wikisource.org/wiki/中華人民共和國教師法",
+  "quote":"1994年1月1日施行","grade":"B","calendar":"公历","role":"authority",
+  "note":"教师权益与队伍建设立法。"},
+ {"name":"《国家通用语言文字法》施行","year":2001,"category":"文化","period":"当代",
+  "book":"全国人大公报","volume":"","url":"https://zh.wikisource.org/wiki/中華人民共和國國家通用語言文字法",
+  "quote":"2001年1月1日施行","grade":"B","calendar":"公历","role":"authority",
+  "note":"普通话与规范汉字的法律地位确立。"},
+])

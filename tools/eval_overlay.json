@@ -1,0 +1,3529 @@
+{
+ "version": "2026-06-16-blindeval",
+ "note": "703条未评价事件的盲评建议评分层：评估时隐藏干支、打乱记录顺序；-2..2为建议值，程序性/技术性微调及无法判断者保留null。仅用于填充 score=null 的未评价事件，不覆盖既有300条评价，不触碰个人评分层。",
+ "counts": {
+  "0": 119,
+  "1": 473,
+  "2": 68,
+  "null": 38,
+  "-2": 5
+ },
+ "shuffle_seed": 20260616,
+ "evaluations": {
+  "EVT-0670": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0849": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0518": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0900": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0367": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0509": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0975": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0720": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1015": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0653": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0605": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0959": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1024": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0314": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0888": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0685": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0833": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0951": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0747": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1014": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0625": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0933": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0925": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0322": {
+   "score": 1,
+   "reason": "制度或人道的进步性调整，总体具积极意义",
+   "contested": false
+  },
+  "EVT-0787": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0876": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0742": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0713": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0402": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0870": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0662": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0359": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0305": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0417": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0347": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-1019": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0953": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0440": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0609": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0491": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0422": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0703": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0760": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0956": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0866": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0979": {
+   "score": -2,
+   "reason": "重大自然灾害，造成严重生命财产损失与社会破坏",
+   "contested": false
+  },
+  "EVT-0998": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0391": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0610": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0396": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0847": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0521": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0915": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0626": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0310": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0823": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0409": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0783": {
+   "score": 1,
+   "reason": "社会民生/公共事业举措，总体正面",
+   "contested": false
+  },
+  "EVT-0419": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0583": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0693": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0327": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0991": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0657": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0730": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0514": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0357": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0344": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0612": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0442": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0639": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0580": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0326": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1018": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0882": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0556": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0461": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0351": {
+   "score": 1,
+   "reason": "制度或人道的进步性调整，总体具积极意义",
+   "contested": false
+  },
+  "EVT-0990": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0333": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0355": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0889": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0923": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0748": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0581": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0313": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0716": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0621": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0441": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0758": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0651": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1017": {
+   "score": 1,
+   "reason": "社会民生/公共事业举措，总体正面",
+   "contested": false
+  },
+  "EVT-0332": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0929": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0977": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0673": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0307": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0630": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0858": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0781": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0563": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0541": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0681": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0587": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0573": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0794": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0350": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0883": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0679": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0790": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0675": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0816": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0744": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0658": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0370": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0682": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0431": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0353": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0835": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0809": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0552": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-1005": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0434": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0871": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0438": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0600": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0593": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0571": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0771": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0553": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0484": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0335": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0893": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0762": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0851": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0594": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0842": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0497": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0420": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0336": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0576": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0473": {
+   "score": 1,
+   "reason": "制度或人道的进步性调整，总体具积极意义",
+   "contested": false
+  },
+  "EVT-0339": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0428": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0324": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0879": {
+   "score": 1,
+   "reason": "社会民生/公共事业举措，总体正面",
+   "contested": false
+  },
+  "EVT-0601": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0635": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0826": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0906": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0686": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0825": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0674": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0398": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0498": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1000": {
+   "score": -2,
+   "reason": "重大自然灾害，造成严重生命财产损失与社会破坏",
+   "contested": false
+  },
+  "EVT-1022": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0789": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0338": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0496": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0948": {
+   "score": -2,
+   "reason": "重大自然灾害，造成严重生命财产损失与社会破坏",
+   "contested": false
+  },
+  "EVT-0878": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0954": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0371": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0507": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0648": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0520": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0944": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0985": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0755": {
+   "score": 1,
+   "reason": "社会民生/公共事业举措，总体正面",
+   "contested": false
+  },
+  "EVT-0698": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0411": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0694": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0743": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0647": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0356": {
+   "score": 1,
+   "reason": "制度或人道的进步性调整，总体具积极意义",
+   "contested": false
+  },
+  "EVT-0598": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0885": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0565": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0793": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0947": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0531": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0895": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0433": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0798": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0550": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0489": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0745": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0843": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0377": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0708": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0395": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0603": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0421": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0400": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0499": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0401": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0908": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0772": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0737": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0364": {
+   "score": 0,
+   "reason": "政治/制度性调整，历史影响中性偏制度性",
+   "contested": false
+  },
+  "EVT-0812": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0501": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0965": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0807": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0426": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0802": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0394": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0846": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0894": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0735": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0690": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-1010": {
+   "score": 1,
+   "reason": "社会民生/公共事业举措，总体正面",
+   "contested": false
+  },
+  "EVT-0451": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0437": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0627": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0392": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0710": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1006": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-1007": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0346": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0695": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0634": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0385": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0768": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0815": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0328": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0941": {
+   "score": -2,
+   "reason": "重大自然灾害，造成严重生命财产损失与社会破坏",
+   "contested": false
+  },
+  "EVT-0671": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0711": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0822": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0650": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0869": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0728": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0476": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0578": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0369": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0529": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0624": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0306": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0407": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0839": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0723": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0667": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0753": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0786": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0750": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0916": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0961": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0800": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1021": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0430": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0844": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0656": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0739": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0938": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0978": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0525": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0661": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0838": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0566": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0547": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0995": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-1002": {
+   "score": -2,
+   "reason": "重大自然灾害，造成严重生命财产损失与社会破坏",
+   "contested": false
+  },
+  "EVT-0935": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0316": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0814": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0724": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0980": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0366": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0813": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0952": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0611": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1013": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0486": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0919": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1008": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0413": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0539": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0543": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0638": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0672": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1016": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0560": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0381": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0666": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0676": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0368": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0819": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0892": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0592": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0665": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0376": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0918": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0629": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0981": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0707": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0508": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0884": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0636": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0910": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0616": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0829": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1001": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0697": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0726": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0301": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0319": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0464": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0643": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0302": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0343": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0471": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0862": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0678": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0504": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0408": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0606": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0423": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0472": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0898": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0323": {
+   "score": 1,
+   "reason": "制度或人道的进步性调整，总体具积极意义",
+   "contested": false
+  },
+  "EVT-0684": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0455": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0468": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0427": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0904": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0379": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0570": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0545": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0596": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0649": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0569": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0633": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0378": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0848": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0562": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0785": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0939": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0406": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0792": {
+   "score": 1,
+   "reason": "社会民生/公共事业举措，总体正面",
+   "contested": false
+  },
+  "EVT-0456": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0544": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0590": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0946": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0360": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0345": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0799": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0599": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0488": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0903": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0949": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0559": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0546": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0824": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0512": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0840": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0996": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0446": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0770": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0907": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0308": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0945": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0860": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0782": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0719": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0992": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0922": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0759": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0482": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0318": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0614": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0349": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0754": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0458": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0722": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0304": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0483": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0586": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0309": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-1009": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0827": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0470": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0890": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0692": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0927": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0317": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0714": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0637": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0448": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0774": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0766": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0425": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0958": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0950": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0803": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0701": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0527": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0542": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0986": {
+   "score": 1,
+   "reason": "社会民生/公共事业举措，总体正面",
+   "contested": false
+  },
+  "EVT-0538": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0699": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0913": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0321": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0942": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0660": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0568": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0410": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0934": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0718": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0677": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0830": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0909": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0526": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0613": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0855": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1003": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0584": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0993": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0567": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0516": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0663": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0687": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0874": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0818": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0863": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0821": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0311": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0902": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0881": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0454": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0548": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0796": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0873": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0731": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0725": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0354": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0597": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0365": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0457": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0493": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0969": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0930": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0688": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0854": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0936": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0810": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0312": {
+   "score": 1,
+   "reason": "制度或人道的进步性调整，总体具积极意义",
+   "contested": false
+  },
+  "EVT-0602": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0511": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0444": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0608": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0836": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0696": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0756": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0828": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0532": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0928": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0775": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0957": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0405": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0404": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0393": {
+   "score": 1,
+   "reason": "制度或人道的进步性调整，总体具积极意义",
+   "contested": false
+  },
+  "EVT-0588": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0540": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0999": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0791": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0645": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0912": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0591": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0901": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0575": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0845": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0460": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0506": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0618": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0582": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0788": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0683": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0325": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0340": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0352": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0459": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0549": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0795": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0382": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0736": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0331": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0749": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0418": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0363": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0801": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0466": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0976": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0403": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0926": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0763": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0963": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0740": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0631": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0721": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0864": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0867": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0966": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0973": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0773": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0852": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0537": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0536": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0628": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0646": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0691": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0329": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0557": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0619": {
+   "score": 1,
+   "reason": "具明确意义的政治/制度建构，总体积极",
+   "contested": true
+  },
+  "EVT-0595": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0389": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0964": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0832": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0680": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1025": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0337": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0577": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0914": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0932": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0463": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0358": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0905": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0920": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0412": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0972": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0746": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0373": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0777": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0554": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0341": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0797": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0530": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0734": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0510": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0503": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0982": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0453": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0475": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0386": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0668": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0534": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0994": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0387": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0987": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0485": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0806": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0804": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0989": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0984": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0551": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0853": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0861": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0811": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0589": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1020": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0727": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0937": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0372": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0502": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0689": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0669": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0467": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0604": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0831": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0709": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0988": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0808": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0899": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0757": {
+   "score": 1,
+   "reason": "社会民生/公共事业举措，总体正面",
+   "contested": false
+  },
+  "EVT-0837": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-1012": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0607": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0528": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0700": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0435": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0523": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0856": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0931": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0712": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0641": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0642": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0955": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0850": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0535": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0704": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0664": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0764": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0868": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0652": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0761": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0655": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0334": {
+   "score": 0,
+   "reason": "政治/制度性调整，历史影响中性偏制度性",
+   "contested": false
+  },
+  "EVT-0555": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0778": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0374": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0877": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0399": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0857": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0443": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0632": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0887": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0983": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0776": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0574": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0805": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0974": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0533": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0579": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0558": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0717": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0342": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0817": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0897": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0436": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0450": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0752": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0705": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0917": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0452": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0513": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0375": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0361": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0702": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0397": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0445": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0834": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0615": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0487": {
+   "score": 0,
+   "reason": "政治/制度性调整，历史影响中性偏制度性",
+   "contested": false
+  },
+  "EVT-0522": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0911": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0320": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0622": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0348": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0784": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0732": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0659": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0765": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0715": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0474": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0997": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0429": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0891": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0962": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0841": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0415": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0820": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0779": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0872": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0517": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0865": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0924": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0500": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0585": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0383": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-0620": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0384": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-1023": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0623": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0880": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0921": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0416": {
+   "score": 1,
+   "reason": "制度或人道的进步性调整，总体具积极意义",
+   "contested": false
+  },
+  "EVT-0769": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0330": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0617": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0564": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0738": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0970": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0741": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0940": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0572": {
+   "score": 1,
+   "reason": "对外交往与外交成果，总体正面",
+   "contested": false
+  },
+  "EVT-0706": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0968": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0943": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0362": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0644": {
+   "score": 2,
+   "reason": "里程碑式成就，对中国历史进程或文明高度影响深远",
+   "contested": false
+  },
+  "EVT-0380": {
+   "score": null,
+   "reason": "程序性/技术性微调，独立历史影响微弱，暂不形成吉凶判断",
+   "contested": false
+  },
+  "EVT-1004": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0439": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0875": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0960": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0733": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0767": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0469": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-1011": {
+   "score": 0,
+   "reason": "常规制度/经济调整，影响有限，评为中性",
+   "contested": false
+  },
+  "EVT-0303": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0432": {
+   "score": 0,
+   "reason": "常规社会举措，影响中性",
+   "contested": false
+  },
+  "EVT-0729": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0896": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0640": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0654": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0780": {
+   "score": 1,
+   "reason": "有明确意义的制度/经济改革，总体积极（部分措施史评存异）",
+   "contested": true
+  },
+  "EVT-0886": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0859": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0971": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0561": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0751": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  },
+  "EVT-0967": {
+   "score": 1,
+   "reason": "珍贵的文化/科技成就，总体具积极历史价值",
+   "contested": false
+  }
+ }
+}

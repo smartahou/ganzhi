@@ -1,0 +1,13 @@
+{
+ "version": "2026-06-16",
+ "count": 1,
+ "crosswalk": [
+  {
+   "sd_id": "SDQpost-00005",
+   "library": "earthquake",
+   "library_id": "QUAKE-0217",
+   "match": "same_date_and_location(±0.5°)",
+   "note": "疑似同一事件，统计时应去重、勿重复换历"
+  }
+ ]
+}

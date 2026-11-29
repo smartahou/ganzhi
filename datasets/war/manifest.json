@@ -1,0 +1,51 @@
+{
+  "dataset": "war",
+  "title": "中国战争专题库（中华帝国战事录 / 中国历代战争年表）",
+  "version": "2026-06-16",
+  "source_work": "中国人民解放军军事科学院编《中国历代战争年表》上/下卷，解放军出版社 2003/2010",
+  "source_mirror": "https://chinawarfare.pages.dev/  (data/battles-master.xlsx)",
+  "license": "For research and non-commercial use（研究+非商业，需署名）",
+  "geocoding": "CHGIS V6（哈佛/复旦，2016）",
+  "raw_file": "raw/battles-master.xlsx",
+  "precision_note": "全为年/世纪精度；不含月/日，事件记录一律 precision=year，不补足月日。",
+  "record_type_note": "《年表》所收为战役/交战(engagement)级记录，名目有时为战役名或军争事类；非全部等同现代'战争'。",
+  "qc": {
+    "total_rows": 3735,
+    "parsed": 0,
+    "excluded_undated": 0,
+    "century_level": 3,
+    "legendary": 5,
+    "bce": 782,
+    "prec_year": 3728,
+    "confidence": {
+      "high": 490,
+      "medium": 3171,
+      "low": 74
+    },
+    "dup_name_groups": 73,
+    "dup_name_records": 216,
+    "range_level": 4,
+    "imported": 3735
+  },
+  "fields": [
+    "id",
+    "name",
+    "period",
+    "category",
+    "record_type",
+    "original_date",
+    "gregorian",
+    "ganzhi",
+    "evaluation",
+    "evidence_grade",
+    "date_kind",
+    "stats_eligible",
+    "sources",
+    "geo",
+    "location_confidence",
+    "reign",
+    "book",
+    "page"
+  ],
+  "records": 3735
+}

@@ -1,0 +1,330 @@
+{{noteTA|G1=ME}}
+{{For|疫情后期的发展过程及其最新变化|2019冠状病毒病中国大陆疫情时间轴}}
+{{Infobox pandemic
+| name = 2019冠狀病毒病中国大陆疫情
+| map1 = COVID-19 attack rate in Mainland China.svg
+| legend1 = 中國大陸实际控制区内各市每十萬人确诊率
+| map2 = COVID-19 cases in mainland China by Prefectures.png
+| legend2 = 中國大陸各省確診病例情況
+| disease = [[2019冠状病毒病]]
+| virus_strain = [[嚴重急性呼吸綜合症冠狀病毒2型]]
+| primary = 暂不明确（參見[[2019冠狀病毒來源爭議|來源爭議]]）{{noteTag|外界一度认定[[武漢市]][[江漢區]][[武汉华南海鲜批发市场|華南海鮮市場]]为疫情发源地，武漢華南海鮮市場非法銷售的[[野生動物]]为传染来源。隨後[[中國科學院]]研究人员通过对93个新型冠状病毒的全基因组数据进行分析，发现从武汉华南海鲜市场提取的病毒属于H1型。该病毒源于H3型，H3型是H13单倍型和H38单倍型的後裔，而病毒较古老的单倍型H13和H38分别在有武汉旅行史的[[广东]]首例患者和[[美国]]首例患者身上发现，而并未在武汉市现有患者样本中检测到{{noteTag|就中国科学院研究结果所显示的武汉市现有患者样本未检测到病毒较古老的单倍型H13和H38问题，[[蘭州大學]]研究員[[趙序茅]]认为，這可能是因為當時樣品主要採自幾家定點醫院，而且樣品採集時間局限於2019年12月24日和2020年1月5日，因為在武漢進行樣品採集時間較晚，當時祖輩的單倍型很有可能已經被父輩、孫輩的單倍型替換<ref name="报道0227B">{{Cite web |title=最新研究：新冠病毒发源地并非华南海鲜市场 可能11月就已人传人 |url=https://news.ifeng.com/c/7uHE9czfuPA |website=凤凰网资讯 |language=zh-cn |author=中新社昆明 |archive-url=https://web.archive.org/web/20200227080844/https://news.ifeng.com/c/7uHE9czfuPA |archive-date=2020-02-27 |access-date=2020-02-27 |location=北京 |dead-url=no}}</ref><ref name="經濟日報01">{{Cite news |url=https://www.guancha.cn/politics/2020_03_01_539198.shtml |title=台湾节目称新冠病毒源头在美国？专家解读来了 |date=2020-03-01 |accessdate=2020-03-19 |agency=经济日报 |dead-url=no |archive-url=https://web.archive.org/web/20200319183629/https://www.guancha.cn/politics/2020_03_01_539198.shtml |archive-date=2020-03-19}}</ref>。}}，证明华南海鲜市场并非最早的源头，《[[新英格兰医学杂志]]》及《[[科学_(期刊)|科学]]》的報導亦佐證此一說法，故大概率排除了華南海鮮市場為首發地<ref name="报道0321A" /><ref name="qq02">{{Cite news |url=https://wxn.qq.com/cmsid/20200223A0CCRY00 |title=研究发现新冠病毒的源头不是华南海鲜市场，这意味着什么？ |date=2020-02-23 |accessdate=2020-03-19 |agency=腾讯新闻 |dead-url=yes |archive-url=https://web.archive.org/web/20200319203709/https://wxn.qq.com/cmsid/20200223A0CCRY00 |archive-date=2020-03-19}}</ref><ref name="cablelancet">{{Cite web |title=醫學分析指病毒可有效人傳人 發病初期未必會發燒 |url=http://cablenews.i-cable.com/ci/videopage/news/16260 |website=有線新聞 |date=2020-01-25 |archive-url=https://web.archive.org/web/20200125021336/http://cablenews.i-cable.com/ci/videopage/news/16260 |archive-date=2020-01-25 |access-date=2020-01-25 |dead-url=no}}</ref><ref name="經濟日報01" />。該篇《科学》刊载的报道亦认为，在2019年12月下旬於華南海鮮批發市場發現大量病例前，該病毒可能已經在武漢或其他地區悄悄地傳播，又指該病毒的实际来源尚不明确，仍需进一步研究<ref name="报道0321A">{{Cite web |title=Wuhan seafood market may not be source of novel virus spreading globally |url=https://www.sciencemag.org/news/2020/01/wuhan-seafood-market-may-not-be-source-novel-virus-spreading-globally |website=Science |language=en |author=Jon Cohen |archive-url=https://web.archive.org/web/20200127161200/https://www.sciencemag.org/news/2020/01/wuhan-seafood-market-may-not-be-source-novel-virus-spreading-globally |archive-date=2020-01-27 |access-date=2020-03-21 |dead-url=no}}</ref>。|name=发源}}
+| origin = [[湖北省]][[武汉市]]{{noteTag|name=发源}}
+| arrival_date = 2019年12月1日<br>（{{Age in years, months, weeks and days|month1=12|day1=1|year1=2019|month2=|day2=|year2=}}）
+| confirmed_cases = {{COVID-19 data/Text|CN|cases}}
+| suspected_cases = 11亿人左右 ([[中国疾病预防控制中心]]2023年1月估计)<ref name="CCDC estimate">{{Cite news |url=https://www.reuters.com/world/china/china-says-covid-outbreak-has-infected-80-population-2023-01-21 |title=China says COVID outbreak has infected 80% of population |work=Reuters |date=21 January 2023 |accessdate=2023-02-03 |dead-url=no |archive-date=2023-03-14 |archive-url=https://web.archive.org/web/20230314191002/https://www.reuters.com/world/china/china-says-covid-outbreak-has-infected-80-population-2023-01-21/}}</ref>
+| deaths = {{COVID-19 data/Text|CN|deaths}}{{noteTag|自中国政府事实上停止动态清零政策以来，由于强制核酸检测的取消（参见:[[新十条]]），广泛认为官方的数字大量低估<ref name="Du et al.">{{Cite journal |last=Du |first=Zhanwei |last2=Wang |first2=Yuchen |last3=Bai |first3=Yuan |last4=Wang |first4=Lin |last5=Cowling |first5=Benjamin John |last6=Meyers |first6=Lauren Ancel |title=Estimate of COVID-19 Deaths, China, December 2022–February 2023 |journal=Emerging Infectious Diseases |date=2023-10 |volume=29 |issue=10 |doi=10.3201/eid2910.230585 |pmc=10521589 |pmid=37640373 |s2cid=261334710}}</ref>。推测死亡人数差异很大，从一个月内141万人死亡<ref name="Du et al." />，到2022年12月至2023年夏49,962至691,219人死亡。<ref>{{cite journal |last1=Ioannidis |first1=John P. A. |last2=Zonta |first2=Francesco |last3=Levitt |first3=Michael |title=Estimates of COVID‐19 deaths in Mainland China after abandoning zero COVID policy |journal=European Journal of Clinical Investigation |date=2023-04 |volume=53 |issue=4 |doi=10.1111/eci.13956 |pmid=36597526 |accessdate=2025-01-04 |pmc=9810234 |s2cid=255263866}}</ref>此外，通过超额死亡率的推测，政策结束后的头两个月里，估计有187万30岁及以上的人超额死亡<ref>{{cite journal |last1=Xiao |first1=Hong |last2=Wang |first2=Zhicheng |last3=Liu |first3=Fang |last4=Unger |first4=Joseph M. |title=Excess All-Cause Mortality in China After Ending the Zero COVID Policy |journal=JAMA Network Open |date=2023-08-24 |volume=6 |issue=8 |pages=e2330877 |doi=10.1001/jamanetworkopen.2023.30877 |pmid=37615984 |accessdate=2025-01-04 |pmc=10450565 |s2cid=261098420}}</ref>。}}
+| recovery_cases = 379,053<!--daily report included to cite asymptomatic numbers--><ref name="ccdc-daily-report">{{Cite web |title=截至1月8日24时新型冠状病毒肺炎疫情最新情况 |url=https://www.chinacdc.cn/jkzt/crb/zl/szkb_11803/jszl_11809/202301/t20230109_263283.html |date=2023-01-09 |language=zh-CN |archive-url=https://web.archive.org/web/20230112192714/https://www.chinacdc.cn/jkzt/crb/zl/szkb_11803/jszl_11809/202301/t20230109_263283.html |archive-date=2023-01-12 |access-date=2023-01-09 |publisher=[[中国疾病预防控制中心]] |dead-url=no}}</ref>
+| fatality_rate = {{Percentage|122389|99381428|4}}
+| total_ili = 
+| website = [http://www.nhc.gov.cn/xcs/xxgzbd/gzbd_index.shtml 国家卫生健康委新型冠状病毒感染疫情防控专题网页]（至2022年12月23日）<br />[https://www.chinacdc.cn/jksj/xgbdyq/ 中国疾病预防控制中心全国新型冠状病毒感染疫情情况]<br />
+[https://www.chinacdc.cn/jksj/jksj04_14275/ 中国疾病预防控制中心全国急性呼吸道传染病哨点监测情况]
+}}
+'''2019冠狀病毒病中国大陆疫情'''介紹在[[2019冠状病毒病疫情]]中，在[[中國大陸]]发生的情況。{{NoteTag|关于[[香港]]和[[澳门]]的疫情，请分别参见[[2019冠狀病毒病香港疫情]]和[[2019冠狀病毒病澳門疫情]]。}}
+
+目前中国公布的数据统计认为，中国大陆确诊病例发病时间是2019年12月1日<ref name="源头02"/>{{noteTag|3月13日香港《[[南华早报]]》引述消息来源表示，首宗感染個案发病时间是2019年11月17日<ref>{{Cite news |url=https://www.scmp.com/news/china/society/article/3074991/coronavirus-chinas-first-confirmed-covid-19-case-traced-back |title=Coronavirus: China’s first confirmed Covid-19 case traced back to November 17 |work=South China Morning Post |date=2020-03-13 |accessdate=2020-03-13 |dead-url=no |archive-url=https://web.archive.org/web/20200313004217/https://www.scmp.com/news/china/society/article/3074991/coronavirus-chinas-first-confirmed-covid-19-case-traced-back |archive-date=2020-03-13}}</ref>。3月27日《[[科学 (期刊)|科学]]》刊载的对[[中国疾控中心]]主任[[高福]]的采访表示，“没有确凿的证据表明我们在11月已经有了群体病例。我们正试图更好地研究病毒的起源<ref name="外文报道0328A">{{Cite web |url=https://www.sciencemag.org/news/2020/03/not-wearing-masks-protect-against-coronavirus-big-mistake-top-chinese-scientist-says# |website=Science |language=en |author=Jon Cohen |script-title=en:Not wearing masks to protect against coronavirus is a ‘big mistake,’ top Chinese scientist says |archive-url=https://web.archive.org/web/20200328002712/https://www.sciencemag.org/news/2020/03/not-wearing-masks-protect-against-coronavirus-big-mistake-top-chinese-scientist-says |archive-date=2020-03-28 |access-date=2020-03-28 |dead-url=no}}</ref>。”因此，正文所列首例发病时间以经过[[同行评审]]的学术研究结果为准，即12月1日<ref name="源头02"/>。|name=首例时间}}。首位前往医院就诊的患者可能出现于12月12日<ref name="qq01">{{Cite news |url=https://new.qq.com/rain/a/20200211A05AEA00 |title=失去的机会，新冠疫情早期被忽视的小医院病例 |date=2020-02-11 |accessdate=2020-04-17 |dead-url=no |archive-date=2020-10-31 |archive-url=https://web.archive.org/web/20201031110123/https://new.qq.com/rain/a/20200211A05AEA00}}</ref>。12月26日，[[武汉市]]呼吸与重症医学科医生[[张继先]]最早发现和上报此[[不明原因肺炎 (分类)|不明原因肺炎]]，并怀疑该病属[[傳染病|传染病]]<ref>{{Cite web |title=【新冠肺炎】「疫情上報第一人」張繼先：當時無結論才未公之於眾 |url=https://www.hk01.com/即時中國/462747/新冠肺炎-疫情上報第一人-張繼先-當時無結論才未公之於眾 |website=香港01 |date=2020-04-19 |language=zh-HK |last=姜庚宇 |archive-url=https://web.archive.org/web/20201031110356/https://www.hk01.com/%E5%8D%B3%E6%99%82%E4%B8%AD%E5%9C%8B/462747/%E6%96%B0%E5%86%A0%E8%82%BA%E7%82%8E-%E7%96%AB%E6%83%85%E4%B8%8A%E5%A0%B1%E7%AC%AC%E4%B8%80%E4%BA%BA-%E5%BC%B5%E7%B9%BC%E5%85%88-%E7%95%B6%E6%99%82%E7%84%A1%E7%B5%90%E8%AB%96%E6%89%8D%E6%9C%AA%E5%85%AC%E4%B9%8B%E6%96%BC%E7%9C%BE |archive-date=2020-10-31 |access-date=2021-01-26 |dead-url=no}}</ref><ref>{{Cite web |title=警报是这样拉响的——对话“疫情上报第一人”张继先 |url=http://www.xinhuanet.com/politics/2020-04/20/c_1125878293.htm |website=新华网 |archive-url=https://web.archive.org/web/20201221000440/http://www.xinhuanet.com/politics/2020-04/20/c_1125878293.htm |archive-date=2020-12-21 |access-date=2021-01-26 |dead-url=no}}</ref><ref>{{Cite web |title=中国驻法国使馆发文：新冠病毒溯源呼唤科学精神 |url=https://www.chinanews.com/gn/2020/12-31/9376097.shtml |website=中新网 |archive-url=https://web.archive.org/web/20210121032802/http://www.chinanews.com/gn/2020/12-31/9376097.shtml |archive-date=2021-01-21 |access-date=2021-01-26 |dead-url=no}}</ref><ref name="报道0211A">{{Cite web |title=最早上报疫情的她，怎样发现这种不一样的肺炎 |url=https://news.china.com/zw/news/13000776/20200209/37780703.html |website=中国网新闻 |language=zh-cn |author=路子康 |archive-url=https://web.archive.org/web/20200302165302/https://news.china.com/zw/news/13000776/20200209/37780703.html |archive-date=2020-03-02 |access-date=2020-02-11 |location=北京 |dead-url=no}}</ref><ref>{{Cite web |title=Pneumonia of unknown cause – China |url=https://www.who.int/csr/don/05-january-2020-pneumonia-of-unkown-cause-china/en/ |date=2020-01-05 |archive-url=https://web.archive.org/web/20200107032945/https://www.who.int/csr/don/05-january-2020-pneumonia-of-unkown-cause-china/en/ |archive-date=2020-01-07 |access-date=2020-03-03 |publisher=World Health Organization |dead-url=no}}</ref>。其后该病在[[武汉市]]出现大规模疫情<ref name="报道0211A" />。2020年3月13日，香港《[[南华早报]]》引述消息来源表示，首宗感染病例发病时间是2019年11月17日<ref>{{Cite web |title=China’s first confirmed Covid-19 case traced back to November 17 |url=https://www.scmp.com/news/china/society/article/3074991/coronavirus-chinas-first-confirmed-covid-19-case-traced-back |website=South China Morning Post |date=2020-03-13 |language=en |archive-url=https://web.archive.org/web/20200313004217/https://www.scmp.com/news/china/society/article/3074991/coronavirus-chinas-first-confirmed-covid-19-case-traced-back |archive-date=2020-03-13 |access-date=2021-10-26 |dead-url=no}}</ref>。2020年1月23日，[[武汉市]][[新型冠状病毒感染的肺炎疫情防控指挥部|新冠肺炎疫情防控指挥部]]<!-- 第1号通告的落款是市指挥部，不是武汉政府也不是中央政府，请勿发表原创研究。 -->宣布[[2019冠狀病毒病中國大陸疫區封鎖措施#武汉市疫区封锁隔离措施|采取疫区封锁隔离措施]]<ref name="武汉交通关闭">{{Cite web |title=市新型冠状病毒感染的肺炎疫情防控指挥部通告（第1号） |url=https://mp.weixin.qq.com/s/SN3UrB8Y9YMbZUIX8Cc6vA |website=武汉发布 |archive-url=https://web.archive.org/web/20200122190058/https://mp.weixin.qq.com/s/SN3UrB8Y9YMbZUIX8Cc6vA |archive-date=2020-01-22 |access-date=2020-01-22 |dead-url=no}}</ref><ref>{{Cite web |title=国务院新闻办就中央赴湖北指导组组织开展疫情防控工作情况举行新闻发布会 |url=http://www.gov.cn/xinwen/2020-02/20/content_5481420.htm#allContent |date=2020-02-20 |archive-url=https://web.archive.org/web/20200223043105/http://www.gov.cn/xinwen/2020-02/20/content_5481420.htm#allContent |archive-date=2020-02-23 |access-date=2020-03-03 |publisher=中国政府网 |dead-url=no}}</ref>，是近代公共衛生史上首次对具有1100万人口的大型城市采取封锁措施<ref>{{Cite news |url=https://www.reuters.com/article/us-china-health-who-idUSKBN1ZM1G9 |title=Wuhan lockdown 'unprecedented', shows commitment to contain virus: WHO representative in China |work=Reuters |date=2020-01-23 |accessdate=2020-01-23 |language=en |dead-url=yes |archive-url=https://web.archive.org/web/20200124203401/https://www.reuters.com/article/us-china-health-who-idUSKBN1ZM1G9 |archive-date=2020-01-24}}</ref>。3月12日，[[中华人民共和国国家卫生健康委员会]]宣布，总体上[[中国大陆]]本轮疫情流行高峰已经过去<ref name="报道0312A">{{Cite web |title=国家卫健委：总体上我国本轮疫情流行高峰已经过去 |url=https://www.guancha.cn/politics/2020_03_12_541304.shtml |website=观察者网 |language=zh-cn |author=刘开雄、田晓航 |archive-url=https://web.archive.org/web/20200315160231/https://www.guancha.cn/politics/2020_03_12_541304.shtml |archive-date=2020-03-15 |access-date=2020-03-12 |location=上海 |dead-url=no}}</ref>。3月23日，[[中华人民共和国国务院总理]]兼[[中央应对新型冠状病毒肺炎疫情工作领导小组|中央应对疫情小组]]组长[[李克强]]宣布，以[[武汉市]]为主战场的[[中华人民共和国|中国]]本土疫情传播已基本阻断<ref>{{Cite web |title=李克強：以武漢市為主戰場的本土疫情傳播已基本阻斷 |url=https://udn.com/news/story/120936/4437898 |website=聯合新聞網 |date=2020-03-23 |archive-url=https://web.archive.org/web/20200324050040/https://udn.com/news/story/120936/4437898 |archive-date=2020-03-24 |access-date=2020-03-24 |dead-url=no}}</ref><ref name="疫情受控">{{Cite web |title=中央应对新冠肺炎疫情工作领导小组：针对疫情变化部署外防输入内防反弹措施-中新网 |url=http://www.chinanews.com/gn/2020/03-23/9135075.shtml |date=2020-03-23 |language=zh-cn |archive-url=https://web.archive.org/web/20200323120858/http://www.chinanews.com/gn/2020/03-23/9135075.shtml |archive-date=2020-03-23 |publisher=央视新闻 |dead-url=no}}</ref>；但此后通过境外输入病例携带病毒、冷链输入病毒等方式，中国大陆各地仍有数起疫情爆发事件。2020年9月7日，中国大陆本土原发病例曾一度清零<ref>{{Cite web |title=本土原发病例昨天清零！ |url=http://news.sina.com.cn/o/2020-09-08/doc-iivhvpwy5495682.shtml |website=新浪 |date=2020-09-07 |archive-url=https://web.archive.org/web/20210416190746/http://news.sina.com.cn/o/2020-09-08/doc-iivhvpwy5495682.shtml |archive-date=2021-04-16 |access-date=2020-09-08 |dead-url=no}}</ref>。
+
+此次疫情是[[中华人民共和国]]成立以来发生的传播速度最快、感染范围最广、防控难度最大的一次重大突发公共卫生事件<ref>{{Cite news |url=http://www.xinhuanet.com/politics/2020-04/06/c_1125819214.htm |title=中国发布新冠肺炎疫情信息、推进疫情防控国际合作纪事 |work=新华社 |date=2020-04-06 |accessdate=2020-09-06 |dead-url=no |archive-date=2020-08-05 |archive-url=https://web.archive.org/web/20200805075842/http://www.xinhuanet.com/politics/2020-04/06/c_1125819214.htm}}</ref>。2021年1月，[[世界衛生組織]]的專家組到訪最先爆發疫情的[[武漢市]]調查[[严重急性呼吸系统综合征冠状病毒2|新冠病毒]]起源<ref>{{Cite web |title=世卫专家进入武汉华南海鲜市场考察 |url=https://www.dw.com/zh/世卫专家进入武汉华南海鲜市场考察/a-56396113 |website=德国之声 |language=zh-hans |archive-url=https://web.archive.org/web/20210528143730/https://www.dw.com/zh/%E4%B8%96%E5%8D%AB%E4%B8%93%E5%AE%B6%E8%BF%9B%E5%85%A5%E6%AD%A6%E6%B1%89%E5%8D%8E%E5%8D%97%E6%B5%B7%E9%B2%9C%E5%B8%82%E5%9C%BA%E8%80%83%E5%AF%9F/a-56396113 |archive-date=2021-05-28 |access-date=2021-01-31 |dead-url=no}}</ref>。2021年2月，[[中华人民共和国|中国]]-[[世界衛生組織]]的專家組召开新闻发布会，认为武汉实验室无SARS-CoV-2，实验室泄漏引起[[2019冠狀病毒病武漢市疫情|武汉疫情]]的可能性微乎其微。<ref>{{Cite news |url=https://www.bbc.com/zhongwen/simp/world-55997370 |title=新冠病毒溯源 世卫与中国联合调查的三大结论与看点 |work=BBC |date=2021-02-09 |accessdate=2021-02-20 |dead-url=no |archive-date=2021-06-03 |archive-url=https://web.archive.org/web/20210603010015/https://www.bbc.com/zhongwen/simp/world-55997370}}</ref>2022年6月，[[世界卫生组织]]工作组表示，由于[[中华人民共和国|中国]]报告中存在的信息空白使其难以确定疫情出现的时间地点，需要更多的中国数据来研究[[严重急性呼吸系统综合征冠状病毒2流行病学溯源|新冠病毒的起源]]，不排除[[2019冠状病毒病武汉实验室释放与泄露论|实验室泄漏]]也是因素之一。<ref>{{Cite news |url=https://cn.nytimes.com/science/20220610/covid-origins-who-report-china/ |title=世卫最新报告称新冠起源仍存疑，需要更多中国数据 |first=Benjamin |work=纽约时报中文网 |date=2022-06-10 |last2=Zimmer |first2=Carl |accessdate=2022-06-16 |language=zh-hans |dead-url=no |last1=Mueller |archive-date=2022-08-03 |archive-url=https://web.archive.org/web/20220803131229/https://cn.nytimes.com/science/20220610/covid-origins-who-report-china/}}</ref>
+
+自2022年3月底[[2022年3月上海市2019冠状病毒病聚集性疫情|上海封城]]后，对[[党和国家机构|党政机关]]实施的动态清零政策的反对声音逐渐变大，最终在[[2022年新疆乌鲁木齐高层住宅楼火灾|乌鲁木齐火灾]]后引发了[[白紙運動|全国范围的抗议]]。2022年12月1日，[[中国共产党中央委员会总书记|中共中央总书记]][[习近平]]在会见欧洲理事会主席[[夏尔·米歇尔]]时表示[[白紙運動|国内示威]]是源于[[2019冠状病毒病疫情|新冠疫情]]抗疫三年民众感到沮丧，承认现流行的[[嚴重急性呼吸道症候群冠狀病毒2型Omicron變異株|奥密克戎株]]远不如[[嚴重急性呼吸道症候群冠狀病毒2型Delta變異株|德尔塔株]]致命<ref>{{Cite news |url=https://www.zaobao.com/news/china/story20221203-1339763 |title=习近平：奥密克戎变异株弱化 为中国放宽防疫开路 |publisher=联合早报 |date=2022-12-03 |accessdate=2022-12-03 |author1=于泽远}}</ref>。在[[2019冠状病毒病疫情引发的经济衰退|经济衰退]]和[[白紙運動|群众压力下]]，中国政府被迫作出改变，在12月7日发布了[[新十条]]，事实上结束了持续近三年的[[清零政策]]<ref>{{Cite news |url=https://www.voachinese.com/a/china-on-twitter-xi-protests-20221202/6860356.html |title=推特上的中国：“白纸运动”起效果？习近平据报首度承认疫情导致了抗议 |work=美国之音 |date=2022-12-03 |accessdate=2022-12-03 |dead-url=no |archive-date=2022-12-09 |archive-url=https://web.archive.org/web/20221209053529/https://www.voachinese.com/a/china-on-twitter-xi-protests-20221202/6860356.html}}</ref>。中國在2022年冬季結束清零政策後，不可避免地出现了医疗挤兑现象：醫院人滿為患，[[殯儀館]][[焚化爐|焚尸爐]]日夜運作，尸體需要等待数天才能火化，甚至有長者遺體因無處安放而暫厝家中，相關[[退烧药|退燒藥]]和抗原也出現緊缺，<ref>{{Cite web |title=外媒曝北京放鬆防疫！反變「無人死城」 遺體火化燒不完 |url=https://tw.news.yahoo.com/%E5%A4%96%E5%AA%92%E6%9B%9D%E5%8C%97%E4%BA%AC%E6%94%BE%E9%AC%86%E9%98%B2%E7%96%AB-%E5%8F%8D%E8%AE%8A-%E7%84%A1%E4%BA%BA%E6%AD%BB%E5%9F%8E-%E9%81%BA%E9%AB%94%E7%81%AB%E5%8C%96%E7%87%92%E4%B8%8D%E5%AE%8C-065830972.html |archive-url=https://web.archive.org/web/20221219213838/https://tw.news.yahoo.com/%E5%A4%96%E5%AA%92%E6%9B%9D%E5%8C%97%E4%BA%AC%E6%94%BE%E9%AC%86%E9%98%B2%E7%96%AB-%E5%8F%8D%E8%AE%8A-%E7%84%A1%E4%BA%BA%E6%AD%BB%E5%9F%8E-%E9%81%BA%E9%AB%94%E7%81%AB%E5%8C%96%E7%87%92%E4%B8%8D%E5%AE%8C-065830972.html |archive-date=2022-12-19 |access-date=2022-12-24 |dead-url=no}}</ref><ref>{{Cite news |url=https://news.tvbs.com.tw/china/1990547?utm_source=Yahoo&utm_medium=Yahoo_news&utm_campaign=newsid_1991070 |title=北京染疫病故年長者大增　冰櫃、焚化爐嚴重不足 |accessdate=2022-12-24 |dead-url=no |archive-date=2022-12-20 |archive-url=https://web.archive.org/web/20221220232401/https://news.tvbs.com.tw/china/1990547?utm_source=Yahoo&utm_medium=Yahoo_news&utm_campaign=newsid_1991070}}</ref>中國境內人士的海外亲友帮忙抢药，导致[[港澳地區|港澳]]、[[澳大利亚]]多地缺药，<ref>{{Cite news |url=https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20221218-%E6%B8%AF%E5%AA%92%E7%BD%95%E6%8F%AD%E4%B8%AD%E5%9B%BD%E7%96%AB%E6%83%85%E9%A3%99%E5%8D%87%E7%96%AB%E6%AD%BB%E5%A2%9E%E5%A4%9A-%E4%BB%85-%E5%8C%97%E4%BA%AC%E6%9F%93%E7%96%AB%E5%9C%A8%E5%AE%B6%E8%BA%AB%E4%BA%A1%E5%B0%B1%E6%9C%892700%E5%A4%9A |title=港媒罕揭中国疫情飙升疫死增多 仅“北京染疫在家身亡就有2700多” |accessdate=2022-12-24 |dead-url=no |archive-date=2022-12-21 |archive-url=https://web.archive.org/web/20221221071532/https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20221218-%E6%B8%AF%E5%AA%92%E7%BD%95%E6%8F%AD%E4%B8%AD%E5%9B%BD%E7%96%AB%E6%83%85%E9%A3%99%E5%8D%87%E7%96%AB%E6%AD%BB%E5%A2%9E%E5%A4%9A-%E4%BB%85-%E5%8C%97%E4%BA%AC%E6%9F%93%E7%96%AB%E5%9C%A8%E5%AE%B6%E8%BA%AB%E4%BA%A1%E5%B0%B1%E6%9C%892700%E5%A4%9A}}</ref>[[中华人民共和国|中国]]一些地方还宣布对退热药零拆销售，并采取限购措施。<ref>{{Cite news |url=https://www.dw.com/zh/%E4%B8%AD%E5%9C%8B%E5%90%84%E5%9C%B0%E6%8E%A8%E9%99%90%E8%B3%BC%E4%BB%A4-%E6%90%B6%E8%97%A5%E6%BD%AE%E8%94%93%E5%BB%B6%E6%B8%AF%E5%8F%B0%E6%B3%B0/a-64161009 |title=中国各地推限购令 抢药潮蔓延港台泰 |work=德国之声中文网 |date=2022-12-20 |accessdate=2022-12-22 |dead-url=no |archive-date=2023-01-11 |archive-url=https://web.archive.org/web/20230111234140/https://www.dw.com/zh/%E4%B8%AD%E5%9C%8B%E5%90%84%E5%9C%B0%E6%8E%A8%E9%99%90%E8%B3%BC%E4%BB%A4-%E6%90%B6%E8%97%A5%E6%BD%AE%E8%94%93%E5%BB%B6%E6%B8%AF%E5%8F%B0%E6%B3%B0/a-64161009}}</ref>2023年1月14日下午，[[国务院联防联控机制]]召开新闻发布会，[[国家卫健委]]医政司司长焦雅辉披露，通过分析显示，37天（从2022年12月8日-2023年1月12日）全国医疗机构累计发生在院[[严重急性呼吸综合征冠状病毒2|新冠病毒]]感染相关死亡病例59938例，其中[[严重急性呼吸综合征冠状病毒2|新冠病毒]]感染导致呼吸功能衰竭死亡病例5503例，基础疾病合并[[2019冠状病毒病疫情|新冠病毒]]感染死亡病例54435例，死亡病例平均年龄80.3岁，65岁及以上约占90.1%，其中80岁及以上约占56.5%，死亡病例90%以上合并有基础疾病，主要合并[[心血管疾病]]、晚期肿瘤、[[腦血管疾病|脑血管疾病]]、[[呼吸系统疾病]]、[[代謝疾病|代谢性疾病]]及肾功能不全等<ref name="wjw202301death">[https://3g.163.com/dy/article/HR2J52PN0514FGV8.html?spss=adap_pc 163.com https://www.163.com › article 国家卫健委通报去年12月8日至今年1月12日全国新冠死亡病例数] {{Wayback|url=https://3g.163.com/dy/article/HR2J52PN0514FGV8.html?spss=adap_pc |date=20230114125145 }}，2023/1/14，网易</ref>。
+
+因应全国多地爆发反对[[清零政策]]的“[[白纸运动]]”，2022年12月26日深夜，国家卫健委宣布，将“[[新型冠状病毒肺炎]]”更名为“新型冠状病毒感染”；自2023年1月8日起，解除对新型冠状病毒感染采取的《[[中华人民共和国传染病防治法]]》规定的甲类传染病预防、控制措施；新型冠状病毒感染不再纳入《中华人民共和国国境卫生检疫法》规定的检疫传染病管理<ref>{{Cite news |url=http://www.nhc.gov.cn/xcs/zhengcwj/202212/6630916374874368b9fea6c2253289e1.shtml |title=公告 |work=中华人民共和国国家卫生健康委员会 |date=2022-12-26 |accessdate=2022-12-26 |dead-url=no |archive-date=2022-12-26 |archive-url=https://web.archive.org/web/20221226154146/http://www.nhc.gov.cn/xcs/zhengcwj/202212/6630916374874368b9fea6c2253289e1.shtml}}</ref>。至此，[[2019冠状病毒]]病结束了在中国大陆近三年的“乙类甲管”的历史。2023年2月16日的[[中国共产党中央政治局常务委员会|中共中央政治局常委会]]上，官方宣布中国已经走出COVID-19大流行。
+
+== 病例 ==
+{{main|2019冠狀病毒病中國大陸病例}}
+在疫情-{zh-hans:暴发;zh-hant:爆發}-初期，[[基本傳染數]]據先前預計為1.4到2.5之間<ref>{{Cite web |title=Coronavirus: How worried should we be? |url=https://www.bbc.com/news/health-51048366 |dead-url=no |access-date=2020-01-25 |archive-url=https://web.archive.org/web/20200111005810/https://www.bbc.com/news/health-51048366 |archive-date=2020-01-11 }}</ref>（另有[[香港中文大學]]研究認為新型冠狀病毒肺炎基本傳染數為2.24到3.58之間<ref name="期刊33">{{Cite journal |title=Preliminary estimation of the basic reproduction number of novel coronavirus (2019-nCoV) in China, from 2019 to 2020: A data-driven analysis in the early phase of the outbreak |url=https://www.sciencedirect.com/science/article/pii/S1201971220300539 |first=Shi |last2=Lin |first2=Qianyin |date=2020-01-30 |journal=International Journal of Infectious Diseases |language=en |issn=1201-9712 |last3=Ran |first3=Jinjun |last4=Musa |first4=Salihu S |last5=Yang |first5=Guangpu |last6=Wang |first6=Weiming |last7=Lou |first7=Yijun |last8=Gao |first8=Daozhou |last9=Yang |first9=Lin |last1=Zhao |last10=He |first10=Daihai |last11=Wang |first11=Maggie H |access-date=2020-02-10 |archive-url=https://web.archive.org/web/20200131140211/https://www.sciencedirect.com/science/article/pii/S1201971220300539 |archive-date=2020-01-31 |dead-url=no }}</ref>）。[[倫敦帝國學院|倫敦帝國理工學院]]院根據截至2020年1月24日的數據，統計得出基本傳染數[[中位數]]為2.6，95%[[置信區間]]為2.1-3.5。<ref name="網站1" />根據[[蘭開斯特大學]]研究人員Jonathan M Read所領導的研究小組於2020年1月28日發表的預印本認為，此病毒的''R<sub>0</sub>'' 係數為3.11（95%置信度區間（95%CI）為2.39-4.13)，在武漢，此傳染系数确定为5.0。<ref>{{Cite journal |title=Novel coronavirus 2019-nCoV: early estimation of epidemiological parameters and epidemic predictions |url=https://www.medrxiv.org/content/10.1101/2020.01.23.20018549v2 |last=Read |first=Jonathan M |journal=preprint |doi=10.1101/2020.01.23.20018549 |language=en |trans-title=新型冠狀病毒2019-nCoV：流行病學參數的早期估計和流行病預測 |access-date=2020-01-29 |archive-url=https://web.archive.org/web/20211216135346/https://www.medrxiv.org/content/10.1101/2020.01.23.20018549v2 |archive-date=2021-12-16 |dead-url=no }}</ref>而根據[[西安交通大學]]Tang Biao領導的研究小組與2020年1月24日所發表的文章認為：''R<sub>0</sub>'' 係數可能高達6.47。<ref>{{Cite journal |title=Estimation of the transmission risk of 2019-nCov and its implication for public health interventions |url=https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3525558 |last=Tang |first=Biao |journal=SSRN |language=en |trans-title=2019-nCov的傳播風險估計及其對公共衛生干預措施的意義 |access-date=2020-01-27 |archive-date=2022-01-08 |archive-url=https://web.archive.org/web/20220108172938/https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3525558 |dead-url=no }}</ref>[[哈佛大學]][[流行病學]][[專家]]丁亮（Eric Ding）根據各方的公開信息，估計傳染指數目前介於2.6與2.9之間<ref>{{Cite news |url=https://www.bbc.com/zhongwen/trad/world-51275557 |title=世界衛生組織調整新型冠狀病毒的全球危險程度為「高」 |date=2020-01-28 |newspaper=BBC News 中文 |accessdate=2020-01-28 |language=zh-Hant |archive-date=2020-10-31 |archive-url=https://web.archive.org/web/20201031110131/https://www.bbc.com/zhongwen/trad/world-51275557 |dead-url=no }}</ref>。基于至2020年1月22日的所有病例报告，[[中国疾控中心]]的研究者认为''R<sub>0</sub>'' 系数应当为2.2，95%置信区间为1.4-3.9。<ref name=":5" >{{Cite web|title=谁是“零号病人”？新冠病毒的解与未解|url=http://www.bjnews.com.cn/news/2020/02/23/693805.html|accessdate=|author=许雯|date=2020-02-23|format=|publisher=新京报|language=zh-hans|dead-url=no|archiveurl=https://web.archive.org/web/20200227023516/http://www.bjnews.com.cn/news/2020/02/23/693805.html|archivedate=2020-02-27}}</ref>1月23日，英國[[蘭開斯特大學]]、[[格拉斯哥大學]]及美國[[佛羅里達大學]]推出論文，如果疫情不受控制，估計2月4日單單在[[武漢市]]感染人數將會在13萬人至27萬人之間<ref>{{Cite web |title=Novel coronavirus 2019-nCoV: early estimation of epidemiological parameters and epidemic predictions |url=https://www.medrxiv.org/content/10.1101/2020.01.23.20018549v1 |dead-url=no |access-date=2020-01-24 |archive-url=https://web.archive.org/web/20200127102015/https://www.medrxiv.org/content/10.1101/2020.01.23.20018549v1 |archive-date=2020-01-27 }}</ref>。2月1日，[[梁卓偉]]與研究團隊在醫學期刊《[[刺胳針]]》發表報告，以模型推算1月25日前，武漢已經有75800多人感染新型肺炎，其後傳播至重慶、北京、上海、廣州和深圳；若病毒傳播能力不減，武漢疫情將在4月到達高峰，中國多個主要城市可能持續有本地-{zh-hans:暴发;zh-hant:爆發}-，會隨武漢疫情高峰期後1、2星期後進入高峰<ref>{{Cite web |title=港大推算武漢農曆年前已逾7.5萬新型肺炎個案 |url=https://news.now.com/home/local/player?newsId=378886 |accessdate=2020-02-02 |work=Now 新聞 |language=zh-hk |archive-url=https://web.archive.org/web/20200202074914/https://news.now.com/home/local/player%3FnewsId%3D378886 |archive-date=2020-02-02 |dead-url=no }}</ref><ref>{{Cite news |url=https://news.rthk.hk/rthk/ch/component/k2/1506031-20200201.htm |title=港大團隊推算武漢已有7.5萬個案 疫情4月達頂點 |work=RTHK |language=zh-hk |access-date=2020-02-03 |archive-url=https://web.archive.org/web/20200202125553/https://news.rthk.hk/rthk/ch/component/k2/1506031-20200201.htm |archive-date=2020-02-02 |dead-url=no }}</ref>。
+
+截至2020年4月14日，中国大陆累计报告无症状感染者6764例，其中境外输入588例；累计转归为确诊病例1297例，其中境外输入251例；累计解除医学观察4444例，其中来自境外输入109例；尚在医学观察的无症状感染者1023例，其中境外输入228例<ref>{{Cite web|title=国家卫健委：全国累计报告无症状感染者6764例|url=http://www.bjnews.com.cn/news/2020/04/15/717194.html|accessdate=2020-04-15|work=新京报|archive-date=2020-05-06|archive-url=https://web.archive.org/web/20200506092756/http://www.bjnews.com.cn/news/2020/04/15/717194.html|dead-url=no}}</ref>。
+
+2022年12月取消常态化核酸检测和多地呼吁市民非必要不去医院后，由于病例数仅为就医或核酸检测后确诊的统计数，可能会远小于实际的感染数量。据一份网上流传的文件估计，12月1日至20日感染者（含无症状感染者）有2.48亿人。<ref>{{cite news|title=驚！中國官方文件流出 揭全國20天近2.5億人染疫|url=https://tw.news.yahoo.com/%E9%A9%9A-%E4%B8%AD%E5%9C%8B%E5%AE%98%E6%96%B9%E6%96%87%E4%BB%B6%E6%B5%81%E5%87%BA-%E6%8F%AD%E5%85%A8%E5%9C%8B20%E5%A4%A9%E8%BF%912-5%E5%84%84%E4%BA%BA%E6%9F%93%E7%96%AB-140905533.html|work=tw.news.yahoo.com|language=zh-TW|accessdate=2022-12-23|archive-date=2022-12-23|archive-url=https://web.archive.org/web/20221223094707/https://tw.news.yahoo.com/%E9%A9%9A-%E4%B8%AD%E5%9C%8B%E5%AE%98%E6%96%B9%E6%96%87%E4%BB%B6%E6%B5%81%E5%87%BA-%E6%8F%AD%E5%85%A8%E5%9C%8B20%E5%A4%A9%E8%BF%912-5%E5%84%84%E4%BA%BA%E6%9F%93%E7%96%AB-140905533.html|dead-url=no|author=[[民視新聞網]]}}</ref><!--有第二手报道后请替换成第二手报道-->
+
+<gallery widths="272" heights="204" perrow="3">
+File:COVID-19 cases in mainland China by Prefectures.png|各地级行政区确诊病例（不包括藏南地区等未实际控制领土）
+File:COVID-19 attack rate in Mainland China.svg|各省[[罹患率]]（每10万人中境内原发病例数）
+</gallery>
+{{2019冠狀病毒病中国大陆各省病例}}
+{{center|{{Graph:Chart|width=700|height=240|type=line|xGrid=|yGrid=|xAxisTitle=日期|yAxisTitle=数量|xAxisAngle=-60|legend=圖例
+|x=A31,B3,B5,B10,B11,B12,B13,B14,B15,B16,B17,B18,B19,B20,B21,B22,B23,B24,B25,B26,B27,B28,B29,B30,B31,C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23,C24,C25,C26,C27,C28,C29,D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11,D12,D13,D14,D15,D16,D17,D18,D19,D20,D21,D22,D23,D24,D26,D27,D28,D29,D30,E1,E2,E3,E4,E5,E6,E7,E8,E9,E10,E11,E12,E13,E14,E15
+|y1=0,0,0,1,1,1,1,1,1,2,2,3,6,6,9,17,24,39,52,76,100,125,162,204,249,294,350,414,479,549,618,699,780,871,974,1068,1310,1426,1457,1596,1696,1789,1921,2029,2144,2250,2346,2495,2563,2615,2641,2682,2727,2761,2803,2834,2871,2902,2931,2959,2986,3007,3024,3046,3056,3062,3075,3085,3099,3111,3122,3130,3132,3139,3144,3153,3160,3163,3169,3174,3177,3182,3186,3187,3193,3199,3203,3207,3210,3212,3213,3213,3215,3216,3219,3219,3221,3221,3222,3222
+|y2= , , , , , , , , , , ,9,12,12,23,24,23,57,57,57,69,127,228,277,290,338,444,478,576,711,756,841,1007,1154,1236,1298,1517,1437,1685,1876,1957,1773,1853,1957,2050,2018,2492,1845,1654,1585,1486,1403,1363,1314,1249,1226,1186,1137,1041,996,964,934,890,846,799,727,697,647,612,572,539,503,465,441,406,393,371,336,318,287,245,227,195,174,147,124,120,110,109,96,85,74,73,67,49,44,43,37,32,33,20
+|y3=7,7,7,7,7,7,6,6,6,5,8,35,51,51,65,71,106,100,129,221,563,671,711,804,956,1118,1223,1567,1809,2328,3161,4188,4093,4269,5046,5124,5647,7593,8276,8439,8024,9117,9289,9128,8979,8400,8583,7776,7090,6840,6581,6270,6056,5858,5646,5407,5095,4747,4592,4395,4206,4101,3855,3613,3453,3251,2896,2551,2403,2243,2077,1809,1657,1521,1419,1343,1203,1050,914,754,659,515,427,350,311,280,239,194,171,149,70,54,51,50,38,37,24,18
+|y4=20,33,52,31,27,27,27,27,22,33,126,164,236,250,250,304,365,501,829,1013,1877,2450,3346,4392,5444,7003,7917,8847,10107,11320,11802,14640,15746,16655,18743,18879, , , , , , , ,32225,32567,29944,29699,29643,29221,27916,26994,25245,23694,21805,20029,18457,16807,14977,14170,13159,11938,10835,10256,9300,8589,7860,6912,6213,5828,5222,4756,4362,3918,3496,3201,2879,2661,2404,2230,1897,1640,1344,1132,964,848,732,638,531,381,343,334,290,264,248,225,210,169,150,122,108
+|y5= , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , ,18879,26609,27441,27955,29051,32993,31059,
+|y6=0,0,0,2,6,6,7,7,7,12,19,25,25,25,28,28,31,32,42,44,47,80,90,116,166,215,295,396,520,633,817,1115,1439,1795,2222,2639,3441,4131,4774,5623,6639,7862,9128,10337,11788,13557,15299,16738,18854,20912,23200,26403,28895,31187,33757,36167,38556,40479,41996,43468,45011,46433,47585,49056,50298,51553,52943,54278,55094,55987,56883,57678,58381,58942,59432,59879,60323,60810,61201,61731,62098,62565,62882,63153,63326,63471,63612,63762,63945,64014,64073,64142,64187,64236,64264,64281,64338,64363,64402,64435
+|y1Title=死亡
+|y2Title=危重症
+|y3Title=重症
+|y4Title=輕症及普通
+|y5Title=輕症、普通及臨床診斷
+|y6Title=治愈出院
+|colors=#7f7f7f,#d62728,#ff7f0e,#1f77b4,#17becf,#2ca02c
+}}}}
+{{center|湖北省确诊病例在院治疗状态分布变化<br />（截至2020年4月12日）}}
+{{center|{{small|（注1：1月22日以前仅统计武汉市数据。注2：1月11日武汉市累计病例有减少之情形係為武汉市卫健委針對患者标本进行重新检测。注3：1月18日起卫生部门新设“危重症”分类。注4：2月12日至17日卫生部门统计数据增设“临床诊断”分类，係指疑似病例具有肺炎影像学特征者，此类疑似患者依确诊病例标准治疗之。自2月12日至17日，本表“轻症及普通”改为“轻症、普通及临床诊断”，指除危重症、重症病例外在院治疗之病例（含在院治疗的临床诊断病例）。2月19日改进核酸检测方法后，取消“临床诊断”分类，本表恢复“轻症及普通”，指除危重症、重症病例外在院治疗之病例。注5：2019年12月以A表示；2020年1月以B表示；2020年2月以C表示；2020年3月以D表示；2020年4月以E表示，如A31即12月31日。）}}}}
+{| class="wikitable"
+|+中国大陆2019冠状病毒病疫情期间主要疫情轮次及聚集性疫情略况汇总
+!疫情阶段
+!期间
+!确诊病例
+!死亡病例
+!死亡率(%)
+!病例分布
+!爆发地
+!数据截止时间
+|-
+|第一轮疫情
+|2019.12 - 2020.03
+|81,071
+|4,633
+|5.71
+|全国31省、市、区均有分布
+|湖北省武汉市（不详）
+|2020-04-03
+|-
+|哈尔滨聚集性疫情
+|2020.04 - 2020.05
+|80
+|0
+|0
+|黑龙江、内蒙古、辽宁
+|黑龙江省哈尔滨市哈医大一院、哈尔滨市二院（[[院内感染]]）
+|2020-05-10
+|-
+|吉林聚集性疫情
+|2020.05
+|45
+|1
+|2.22
+|吉林、辽宁
+|吉林省吉林市舒兰市（不详）
+|2020-05-22
+|-
+|其他散发病例
+|2020.04 - 2020.05
+|59
+|0
+|0
+|湖北、广东、北京、上海、山东、山西、四川
+|（散发）
+|2020-05-22
+|-
+|[[2020年北京新发地农产品批发市场冠状病毒病聚集性疫情|北京聚集性疫情]]
+|2020.06 - 2020.07
+|363
+|0
+|0
+|北京、河北、辽宁、天津、四川、浙江
+|北京市丰台区[[北京新发地农产品批发市场|新发地农产品批发市场]]
+|2020-07-06
+|-
+|乌鲁木齐聚集性疫情
+|2020.07 - 2020.08
+|826
+|0
+|0
+|新疆
+|新疆维吾尔自治区乌鲁木齐市天山区（不详）
+|2020-08-21
+|-
+|大连聚集性疫情
+|2020.07 - 2020.08
+|99
+|0
+|0
+|辽宁、北京、吉林
+|辽宁省大连市凯洋世界海鲜股份有限公司
+|2020-08-21
+|-
+|其他散发病例
+|2020.06 - 2020.08
+|6
+|0
+|0
+|吉林、黑龙江、上海、海南、广东
+|（散发）
+|2020-08-21
+|-
+|青岛聚集性疫情
+|2020.10
+|14
+|0
+|0
+|山东
+|山东省青岛市胸科医院（院内感染）
+|2020-10-31
+|-
+|喀什聚集性疫情
+|2020.10 - 2020.11
+|78
+|0
+|0
+|新疆
+|新疆维吾尔自治区喀什市（不详）
+|2020-11-07
+|-
+|第二轮疫情
+|2020.11 - 2021.02
+|2,262
+|2
+|0.09
+|河北、黑龙江、吉林、北京、辽宁、四川等14省、市、区
+|（多处）
+|2021-02-16
+|-
+|瑞丽2021年3月聚集性疫情
+|2021.03 - 2021.04
+|93
+|0
+|0
+|云南
+|云南省瑞丽市瑞丽口岸
+|2021-04-21
+|-
+|其他散发病例
+|2021.03
+|2
+|0
+|0
+|江西、陕西
+|（散发）
+|2021-04-30
+|-
+|营口·六安聚集性疫情
+|2021.05
+|24
+|0
+|0
+|辽宁、安徽
+|辽宁省营口市营口港
+|2021-06-04
+|-
+|[[2021年廣州市2019冠狀病毒病聚集性疫情|广州聚集性疫情]]
+|2021.05 - 2021.06
+|170
+|0
+|0
+|广东
+|广东省广州市荔湾区又一间茶点轩
+|2021-06-20
+|-
+|'''瑞丽2021年7月聚集性疫情'''
+|2021.07 - 
+|108
+|0
+|0
+|云南
+|云南省瑞丽市瑞丽口岸
+|2021-08-07
+|-
+|[[2021年南京禄口国际机场2019冠状病毒病聚集性疫情|'''南京·张家界聚集性疫情''']]
+|2021.07 - 
+|762
+|0
+|0
+|江苏、湖南、湖北、北京、山东、重庆等14省、市、区
+|南京禄口国际机场
+|2021-08-08
+|-
+|'''郑州聚集性疫情'''
+|2021.07 - 
+|90
+|0
+|0
+|河南
+|[[郑州市第六人民医院]]（院内感染）
+|2021-08-08
+|-
+|'''[[:Category:2022年中国大陆2019冠状病毒病聚集性疫情|第四轮疫情]]'''<br>奥密克戎变异株疫情爆发
+|2021.12 - 
+|28000
+|2
+|
+|全国26个省份
+|西安灞桥区境外人员隔离酒店
+|2022-03-14
+|-
+|小计
+|(2019.12 - 2021.08)
+|86,152
+|4,636
+|5.38
+|
+|
+|2021-08-08
+|-
+|境外输入病例
+|(2020.02 - 2021.08)
+|7,674
+|0
+|0
+|
+|
+|2021-08-08
+|-
+|总计
+|(2019.12 - 2021.08)
+|93,826
+|4,636
+|4.94
+|
+|
+|2021-08-08
+|}
+
+<!-- == 进程 == -->
+
+==过程==
+{{main|2019冠状病毒病中国大陆疫情时间轴}}
+
+== 影响 ==
+{{main|2019冠狀病毒病中國大陸反應與影響}}
+
+==慰问==
+2020年1月24日，美國總統[[特朗普]]在[[Twitter]]上代表美國人感謝中國領導人[[習近平]]，特朗普表示中國正非常努力控制新冠病毒，美國非常感激中國的努力和透明度<ref>{{cite web|date=25 January 2020|title=Trump praises China 'efforts and transparency' on Wuhan virus|url=https://www.straitstimes.com/world/united-states/trump-praises-china-efforts-and-transparency-on-wuhan-virus|url-status=live|archive-url=https://web.archive.org/web/20200127163253/https://www.straitstimes.com/world/united-states/trump-praises-china-efforts-and-transparency-on-wuhan-virus|archive-date=27 January 2020|access-date=28 January 2020|work=[[The Straits Times]]}}</ref>。2020年2月13日，[[马来西亚首相]][[马哈迪·莫哈末]]与[[中华人民共和国最高领导人|中国领导人]][[习近平]]通电话。马哈迪代表[[马来西亚政府]]对中国政府和人民遭遇新冠肺炎疫情表示慰问<ref>{{Cite web|title=敦马与习近平互通电话 向中国表达慰问 国内|url=https://www.orientaldaily.com.my/index.php/news/nation/2020/02/13/326627|accessdate=2021-01-23|work=東方網 馬來西亞東方日報|language=zh-Hans|archive-date=2021-11-24|archive-url=https://web.archive.org/web/20211124220841/https://www.orientaldaily.com.my/index.php/news/nation/2020/02/13/326627|dead-url=no}}</ref><ref>{{Cite web|title=敦馬致電習近平 慰問中國疫情|url=https://guangming.com.my/%e6%95%a6%e9%a6%ac%e8%87%b4%e9%9b%bb%e7%bf%92%e8%bf%91%e5%b9%b3-%e6%85%b0%e5%95%8f%e4%b8%ad%e5%9c%8b%e7%96%ab%e6%83%85|accessdate=2021-02-24|work=光明日报|language=zh-TW|archive-date=2021-05-20|archive-url=https://web.archive.org/web/20210520160753/https://guangming.com.my/%e6%95%a6%e9%a6%ac%e8%87%b4%e9%9b%bb%e7%bf%92%e8%bf%91%e5%b9%b3-%e6%85%b0%e5%95%8f%e4%b8%ad%e5%9c%8b%e7%96%ab%e6%83%85|dead-url=no}}</ref><ref>{{Cite web|title=习近平同马来西亚总理马哈蒂尔通电话-新华网|url=http://www.xinhuanet.com/politics/2020-02/13/c_1125570892.htm|accessdate=2021-02-24|work=www.xinhuanet.com|archive-date=2021-04-26|archive-url=https://web.archive.org/web/20210426212106/http://www.xinhuanet.com/politics/2020-02/13/c_1125570892.htm|dead-url=no}}</ref><ref>{{Cite web|title=Dr M expresses solidarity with China in half hour call to President Xi|url=https://www.malaysiakini.com/news/510780|accessdate=2021-02-24|date=2020-02-14|work=Malaysiakini|language=en|archive-date=2021-05-20|archive-url=https://web.archive.org/web/20210520154632/https://www.malaysiakini.com/news/510780|dead-url=no}}</ref>。
+
+== 援助 ==
+[[俄罗斯]]为援助中国最早和最多的国家，其中2020年2月5日飞抵武汉便一次性提供了23吨的医疗物资<ref>{{Cite web|title=刚刚，俄方为中国做了一件特别的事|url=https://world.huanqiu.com/article/9CaKrnKplrC|access-date=2021年5月15日|date=2020-02-13|publisher=环球时报|archive-date=2021-05-14|archive-url=https://web.archive.org/web/20210514231945/https://world.huanqiu.com/article/9CaKrnKplrC|dead-url=no}}</ref>。
+
+[[日本]]也是最早援助中国疫情物资的国家之一。因为日本也使用汉字，日本援助物资箱子上贴的“山川异域，风月同天”，“岂曰无衣，与子同裳”等诗句也感动了中国人<ref>{{Cite web|title=日本援助物资里的诗词|url=https://news.ifeng.com/c/7tyh4TZm5QG|access-date=2021-05-14|work=news.ifeng.com|archive-date=2021-05-14|archive-url=https://web.archive.org/web/20210514231945/https://news.ifeng.com/c/7tyh4TZm5QG|dead-url=no}}</ref>。中国外交部以及官方媒体新华社也特别提及诗词并致以感谢。
+
+== 争议 ==
+{{main|2019冠状病毒病中国大陆疫情相关争议|2019冠状病毒病疫情相关错误信息|2019冠状病毒病阴谋论}}
+* 在2022年10月[[中国共产党第二十次全国代表大会|中共二十大]]召開和[[習近平]]順利再次連任[[中国共产党中央委员会总书记|中共中央總書記]]前，習近平本人和相關黨政官員多次強調「[[清零政策|動態清零不動搖]]」<ref name="不动摇-1">{{cite news |title=中共二十大开幕：习近平称“坚持动态清零不动摇” 提出“中国式现代化” |url=https://www.bbc.com/zhongwen/simp/chinese-news-63274958 |accessdate=2022-10-16 |archive-date=2022-10-16 |archive-url=https://web.archive.org/web/20221016141101/https://www.bbc.com/zhongwen/simp/chinese-news-63274958 |dead-url=no }}</ref>。
+* 2022年以来，[[嚴重急性呼吸道症候群冠狀病毒2型Omicron變異株|奥密克戎变异株]]传播速度较快但毒性较温和的特点使中国大陆的[[清零政策]]面临更多质疑，有人质疑清零政策产生的经济成本过高，造成了方方面面的人造次生灾难。<ref>{{cite news |title=中国坚持动态清零 网民抱怨：越清越不灵 |url=https://www.dw.com/zh/中国坚持动态清零-网民抱怨越清越不灵/a-61340003 |accessdate=2022-04-02 |agency=德国之声 |date=2022-04-02 |archive-date=2022-04-22 |archive-url=https://web.archive.org/web/20220422132740/https://www.dw.com/zh/%E4%B8%AD%E5%9B%BD%E5%9D%9A%E6%8C%81%E5%8A%A8%E6%80%81%E6%B8%85%E9%9B%B6-%E7%BD%91%E6%B0%91%E6%8A%B1%E6%80%A8%E8%B6%8A%E6%B8%85%E8%B6%8A%E4%B8%8D%E7%81%B5/a-61340003 |deadurl=no}}</ref><ref>{{cite news |title=新冠疫情：奥密克戎重击上海深圳，中国坚持清零的经济成本有多高 |url=https://www.bbc.com/zhongwen/simp/chinese-news-60951944 |accessdate=2022-04-02 |work=BBC News 中文 |date=2022-04-01 |archive-date=2022-04-26 |archive-url=https://web.archive.org/web/20220426023635/https://www.bbc.com/zhongwen/simp/chinese-news-60951944 |deadurl=no}}</ref><ref>{{cite news |title=陈破空：上海突然封城，习近平动态清零政策是否还灵验？ |url=https://www.rfi.fr/cn/专栏检索/公民论坛/20220401-陈破空-上海突然封城，习近平动态清零政策是否还灵验 |accessdate=2022-04-02 |work=法国国际广播电台 |date=2022-04-01 |archive-date=2022-04-22 |archive-url=https://web.archive.org/web/20220422145825/https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E5%85%AC%E6%B0%91%E8%AE%BA%E5%9D%9B/20220401-%E9%99%88%E7%A0%B4%E7%A9%BA-%E4%B8%8A%E6%B5%B7%E7%AA%81%E7%84%B6%E5%B0%81%E5%9F%8E%EF%BC%8C%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%8A%A8%E6%80%81%E6%B8%85%E9%9B%B6%E6%94%BF%E7%AD%96%E6%98%AF%E5%90%A6%E8%BF%98%E7%81%B5%E9%AA%8C |deadurl=no}}</ref><ref>{{cite news |author1=许波 |title=时事大家谈：精准防疫难撼动态清零，上海封城意味着什么？ |url=https://www.voachinese.com/a/voaweishi-2022330-voaio-what-does-the-lockdown-of-shanghai-mean/6508172.html |accessdate=2022-04-02 |work=美国之音 |date=2022-03-31 |archive-date=2022-04-22 |archive-url=https://web.archive.org/web/20220422234641/https://www.voachinese.com/a/voaweishi-2022330-voaio-what-does-the-lockdown-of-shanghai-mean/6508172.html/ |deadurl=no}}</ref><ref name="voa0405jinzhe">{{cite news |author1=金哲 |title=中国网络观察：“一尊”与防疫不惜一切代价 |url=https://www.voachinese.com/a/china-media-watch-supreme-leader-and-zero-covid-policy-at-all-costs-20220405/6515708.html |accessdate=2022-04-05 |work=美国之音 |date=2022-04-05 |archive-date=2022-04-29 |archive-url=https://web.archive.org/web/20220429013116/https://www.voachinese.com/a/china-media-watch-supreme-leader-and-zero-covid-policy-at-all-costs-20220405/6515708.html/ |deadurl=no}}</ref>
+* 2022年11月下旬，[[白紙運動]]在全国各地爆发，党政机关被迫放弃清零政策，开始放宽疫情的限制。这也导致新冠感染和间接死亡人数激增。同時政府取消了全员核酸，提倡自我康復和非必要不檢測，又更改判定新冠確診和死亡的標準，導致疫情报告的实际感染人数和死亡人數不再准确。
+* 随着疫情防控的逐步宽松，美国<ref>{{cite news |title=美国要求这些中国乘客提供新冠检测报告 |url=https://www.yicai.com/news/101636145.html |work=第一财经 |date=2022-12-29 |access-date=2026-03-30 |archive-date=2026-04-19 |archive-url=https://web.archive.org/web/20260419070742/https://www.yicai.com/news/101636145.html |url-status=live }}</ref>，韩国<ref>{{cite news |title=韩国加强对自中国入境人员的检疫标准 |url=https://new.qq.com/rain/a/20221227A00WW300 |accessdate=2022-12-30 |work=腾讯网 |date=n.d. |archive-date=2022-12-31 |archive-url=https://web.archive.org/web/20221231025818/https://new.qq.com/rain/a/20221227A00WW300 |dead-url=no }}</ref>，意大利<ref>{{cite news |title=意大利：对所有自中国入境旅客进行新冠核酸检测 |url=http://yaowen.fubaore.com/yaowen/20221228/1001179411.html |accessdate=2022-12-30 |work=财富中文网 |date=2022-12-28 |archive-date=2022-12-31 |archive-url=https://web.archive.org/web/20221231025825/http://yaowen.fubaore.com/yaowen/20221228/1001179411.html |dead-url=no }}</ref>等国要求中国旅客入境后进行快速检测核酸，印度和日本<ref>{{cite news |title=日本30日起对中国入境人员落地检，检出阳性隔离七天 |url=https://www.cqcb.com/huanqiuyan/2022-12-27/5127595_pc.html |accessdate=2022-12-30 |work=上游新闻 |date=2022-12-27 |archive-date=2022-12-31 |archive-url=https://web.archive.org/web/20221231025826/https://www.cqcb.com/huanqiuyan/2022-12-27/5127595_pc.html |dead-url=no }}</ref>要求隔离阳性旅客，马来西亚<ref>{{cite news|title=马来西亚卫生部长：将对自中国在内所有入境旅客检查体温|url=https://www.guancha.cn/internation/2022_12_30_673497.shtml|work=观察者网|date=2022-12-30|access-date=2026-03-30|archive-date=2026-04-19|archive-url=https://web.archive.org/web/20260419000247/https://www.guancha.cn/internation/2022_12_30_673497.shtml|url-status=live}}</ref>要对中国旅客测量体温。对此[[中华人民共和国外交部|中国外交部]]表示只要不影响人员往来和交流合作，管控在科学范围，中国政府不会有任何严肃的怨言和抗议，但还是建议不对中国旅客采取入境限制<ref>{{cite news |title=世界有些地方对来自中国的旅行者实施限制措施，外交部回应 |url=https://world.huanqiu.com/article/4B4P3ePRWPK |accessdate=2022-12-30 |work=环球网 |date=2022-12-29 |archive-date=2026-04-28 |archive-url=https://web.archive.org/web/20260428154032/https://world.huanqiu.com/article/4B4P3ePRWPK |url-status=live }}</ref>。此举引发国际讨论。世界上绝大多数国家早已采取[[与病毒共存]]策略，而共存政策对中国大陆来说是初来乍到，并且中国旅客人流量庞大且密度大。这便涉及到对流动人员管控的公平性。下面列出三个主流观点：
+#不限制： [[歐洲疾病預防控制中心|欧洲疾控中心]]认为没有理由限制中国游客<ref>{{cite news|title=EU calls screening of travellers from China unjustified|url=https://www.bbc.com/news/world-europe-64119080|accessdate=2022-12-30|work=BBC|date=2022-12-29|archive-date=2023-01-12|archive-url=https://web.archive.org/web/20230112082737/https://www.bbc.com/news/world-europe-64119080|dead-url=no}}</ref>；
+#适当限制：[[世界卫生组织]]总干事[[谭德塞]]认为目前一些国家的对来自中国大陆的旅客的防疫措施可以理解<ref>{{cite news|title=谭德塞称多国对中国入境旅客施加限制措施可理解，外交部回应|url=https://www.thepaper.cn/newsDetail_forward_21366361|accessdate=2022-12-30|work=澎湃新聞|date=2022-12-30|archive-date=2026-04-23|archive-url=https://web.archive.org/web/20260423224753/https://www.thepaper.cn/newsDetail_forward_21366361|url-status=live}}</ref>；
+#观望：英国等国决定目前密切关注中国疫情走向，之后再做出判断。
+* 2023年2月后，对中国大陆旅客作出限制的国家和地区纷纷解除限制。
+
+== 注释 ==
+{{NoteFoot}}
+
+== 参见 ==
+{{Wikisourcehas|新型冠状病毒肺炎诊疗方案|新型冠状病毒肺炎防控方案}}
+{{wikinewscat|中國新冠疫情}}
+* [[2019冠状病毒病]]
+** [[严重急性呼吸综合征冠状病毒2]]
+** [[2019冠状病毒病疫情]]
+** [[2019冠状病毒病香港疫情]]
+*** [[2019冠狀病毒病疫情相關爭議]]
+{{Portal|2019冠状病毒病|病毒|中华人民共和国|湖北|武汉}}
+
+== 参考文献 ==
+{{reflist|30em|refs=
+<ref name="源头02">{{cite web|title=肺炎疫情：模糊不清的“零号病人”与病毒来源争议|publisher=BBC中文|date=2020-02-18|url=https://www.bbc.com/zhongwen/simp/chinese-news-51540821|access-date=2020-03-03|archive-url=https://web.archive.org/web/20200302121506/https://www.bbc.com/zhongwen/simp/chinese-news-51540821|archive-date=2020-03-02|dead-url=no}}</ref>
+<ref name="網站1">{{Cite web |title=News/Wuhan Coronavirus |url=https://www.imperial.ac.uk/mrc-global-infectious-disease-analysis/news--wuhan-coronavirus/ |accessdate=2020-01-25 |publisher=Imperial College London |dead-url=no |archive-url=https://web.archive.org/web/20200125095230/http://www.imperial.ac.uk/mrc-global-infectious-disease-analysis/news--wuhan-coronavirus/ |archive-date=2020-01-25 }}</ref>
+}}
+
+== 外部連結 ==
+* [https://web.archive.org/web/20200131132807/http://www.nhc.gov.cn/xcs/xxgzbd/gzbd_index.shtml 新型冠状病毒肺炎疫情防控] - [[中華人民共和國國家衛生健康委員會]]
+*[http://bmfw.www.gov.cn/yqfxdjcx/risk.html 疫情风险等级查询-中高风险等级地区] {{Wayback|url=http://bmfw.www.gov.cn/yqfxdjcx/risk.html |date=20211221094245 }} - 中華人民共和國國家衛生健康委員會 - [[中国政府网]]
+
+{{-}}
+{{COVID-19}}
+{{2019冠狀病毒病中國大陸疫情}}
+{{中国卫生}}
+[[Category:2019冠狀病毒病中國大陸疫情| ]]
+[[Category:中华人民共和国传染病爆发流行事件]]
+[[Category:21世纪中国灾难]]

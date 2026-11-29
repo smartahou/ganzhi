@@ -1,0 +1,124 @@
+{{多個問題|
+{{Globalize|time=2024-05-05T13:34:55+00:00}}
+{{Refimprove|time=2022-10-02T22:42:49+00:00}}
+{{Missing information|現代指南針歷史}}
+}}
+[[File:2016 Busola.JPG|thumb|200px|現代的軍用羅盤]]
+[[File:Baseplatecompass.jpg|thumb|200px|一個平板式指南针，透明膠底板的設計方便於放在地圖之上量度方位，距離和劃線，指向針常在指向北方的一端漆上紅顏色標記。]]
+[[File:司南 - panoramio.jpg|thumb|200px|[[王振鐸]]所假想的司南模型，因無出土實物佐證，已不再展出]]
+[[File:Flush mount compass.jpg|thumb|200px|一枚在[[船]]隻上的平鑲式指南針]]
+[[File:Liquid filled compass.jpg|thumb|200px|作戰用透鏡式指南針]]
+[[File:Compasses orienteering.jpg|thumb|200px|[[野外定向]]專用的姆指式指南針（左）]]
+'''指南针'''，又稱'''羅盤'''、'''羅經'''、'''司南'''和'''指北針'''，是一种用于指示方向的工具，广泛应用于各種方向判讀，譬如[[航海]]、[[野外探险]]、城市道路、地圖閱讀等领域。
+
+指南針又稱指北針，因為當代指向針常在指向北方的一端漆上顏色標記，以便使用者尋找北方。
+
+越是靠近[[兩極地區]]，指南針就越沒辦法發揮功效：在[[北極點]]時，地表上的不能夠在任何方向都可以被視為南方；在[[南極點]]時，地表上的任何方向都可以被視為北方。
+
+== 历史 ==
+
+===天然磁石===
+已知最早提到磁石磁性特性的文献之一出现在公元前6世纪，由希腊哲学家[[泰勒斯]]（Thales of Miletus）提及，<ref>{{cite web | last = Brand | first = Mike | author2 = Sharon Neaves | author3 = Emily Smith | title = Lodestone | work = Museum of Electricity and Magnetism, Mag Lab U | publisher = US National High Magnetic Field Laboratory | year = 1995 | url = http://www.magnet.fsu.edu/education/tutorials/museum/lodestone.html | access-date = 2009-06-21 | archive-url = https://web.archive.org/web/20090501063207/http://www.magnet.fsu.edu/education/tutorials/museum/lodestone.html | archive-date = 2009-05-01 | url-status = dead }}</ref> 他被古希腊人认为发现了磁石吸引铁和其他磁石的特性。<ref>{{cite book | last = Keithley | first = Joseph F. | title = The Story of Electrical and Magnetic Measurements: From 500 B.C. to the 1940s | publisher = John Wiley and Sons | year = 1999 | pages = 2 | url = https://books.google.com/books?id=uwgNAtqSHuQC | isbn = 0-7803-1193-0}}</ref> 「[[磁铁]]」这个名称可能来源于在[[小亚细亚]]的[[马格尼西亚]]（Magnesia）发现的磁石。<ref>The [[Ancient Greek|Greek]] term μαγνῆτις λίθος ''magnētis lithos'' (see [[iarchive:bub_gb_BkS2KW7u76MC|''Platonis Opera'']], Meyer and Zeller, 1839, p. 989) means "Magnesian stone". It is uncertain whether the adjective μαγνῆτις "of Magnesia" should be taken to refer to the city ''Magnesia ad Sipylum'' in [[Lydia]] (modern-day [[Manisa, Turkey]]) or after the Greek region of [[Magnesia (regional unit)|Magnesia]] itself (whence came the colonist who founded the Lydian city); see, for example, {{cite web |title=Magnet |url=http://www.languagehat.com/archives/001914.php |work=Language Hat blog |date=28 May 2005 |dead-url=no |archive-url=https://web.archive.org/web/20120519140810/http://www.languagehat.com/archives/001914.php |archive-date=2012-05-19 |access-date=22 March 2013}} See also: Paul Hewitt, ''Conceptual Physics''. 10th ed. (2006), p. 458.</ref> [[印度历史|古印度]]中的医学著作《[[善論]]》(Sushruta Samhita)描述了用磁石的磁性从人体中取出嵌入的箭头。{{citation needed|date=July 2024}}
+
+<!-- 以下内容部分与 [[Magnetism#History]] 相同 -->
+中国最早提到磁性的文献出现在公元前4世纪的《鬼谷子》中。<ref>The section "Fanying 2" ([[s:鬼谷子|反應第二]]) of ''The [[Guiguzi]]'': "{{lang|zh|其察言也，不失若磁石之取鍼，舌之取燔骨}}".</ref> 公元前2世纪的《[[吕氏春秋]]》明确指出「磁石能使[[铁]]来，或引之」。<ref>{{Cite book |title=Encyclopedia of Chinese History |last= Dillon |first= Michael |publisher= Routledge |year=2017 |isbn=978-0415426992 |pages=98}}</ref><ref name=Li54>{{cite journal |last=Li |first=Shu-hua |title=Origine de la Boussole II. Aimant et Boussole |journal=Isis |volume=45 |number=2 |year=1954 |pages=175–196|jstor=227361|doi=10.1086/348315|s2cid=143585290 | quote = un passage dans le ''[[Lüshi Chunqiu|Liu-che-tch'ouen-ts'ieou]]'' [...]: “La pierre d'aimant fait venir le fer ou elle l'attire.” | language = fr}}<br /> From the section "''Jingtong''" ({{lang|zh|精通}}) of the "Almanac of the Last Autumn Month" ({{lang|zh|季秋紀}}): "{{lang|zh|慈石召鐵，或引之也}}]"</ref>
+
+===人工指南针===
+[[File:Model Si Nan of Han Dynasty.jpg|thumb|汉代磁石指南模型]]
+一些说法认为古代[[汉代]]中国最早的罗盘是用[[磁石]]制成的，这是一种天然磁化的铁矿石。<ref name="cambridge1">{{cite book |last=Lowrie |first=William |title=Fundamentals of Geophysics |publisher=Cambridge University Press |year=2007 |isbn=978-0-521-67596-3 |edition=2nd |location=London |pages=281 |quote=Early in the Han dynasty, between 300 and 200 BC, the Chinese fashioned a rudimentary compass out of lodestone ... This compass may have been used in the search for gems and in the selection of sites for houses ... Their directive power led to the use of compasses for navigation... }}</ref><ref name="guarnieri 7-1">{{Cite journal|last=Guarnieri|first=M.|year=2014|title=Once Upon a Time, the Compass|journal=IEEE Industrial Electronics Magazine|volume=8|issue=2|pages=60–63|doi=10.1109/MIE.2014.2316044|s2cid=11949042}}</ref> 最早提到磁针吸引力的文献是公元20至100年间的《[[论衡]]》：“磁石引针”。<ref>In the section "[https://archive.org/stream/lunheng02wang#page/350/mode/1up A Last Word on Dragons]" ({{lang|zh|亂龍篇}} ''Luanlong'') of the ''[[Lunheng]]'': "[[Amber]] takes up straws, and a load-stone attracts needles" ({{lang|zh|頓牟掇芥，磁石引針}}).</ref> 在公元前2世纪，中国[[风水]]家尝试用磁石制作“指南勺”进行占卜。当指南勺放在光滑的青铜板上时，它总是会旋转到南北轴线。<ref>{{Cite book |title=Echoes from Old China: Life, Legends, and Lore of the Middle Kingdom |url=https://archive.org/details/echoesfromoldchi0000tomk |last=Tom |first=K. S. |publisher=University of Hawaii Press |year=1989 |pages=[https://archive.org/details/echoesfromoldchi0000tomk/page/108 108]}}</ref><ref>{{Cite book |title=Chinese Fans: Artistry and Aesthetics |url=https://archive.org/details/chinesefansartis0000qian |last= Qian |first= Gonglin |publisher=Long River Press |year=2000 |isbn= 978-1592650200 |pages=98}}</ref><ref>{{Cite book |title=The History of China: (The Greenwood Histories of the Modern Nations) |url=https://archive.org/details/historyofchina00wrig |last=Curtis Wright |first=David |publisher=Greenwood Publishing Group |year=2001 |pages=[https://archive.org/details/historyofchina00wrig/page/n67 42]}}</ref> 虽然这被证明是可行的，但考古学家尚未在汉墓中发现由磁铁矿制成的实际指南勺。<ref>Joseph Needham, ''Clerks and Craftsmen in China and the West: Lectures and Addresses on the History of Science and Technology''. Cambridge: University Press, 1970, p. 241.</ref>
+
+湿罗盘在公元4世纪传入[[南印度]]。<ref>{{cite book |title=Encyclopaedia of the History of Science, Technology, and Medicine in Non-Western Cultures |publisher=Springer |year=2008 |isbn=978-1-4020-4559-2 |editor=Helaine Selin |page=197}}</ref><ref>{{cite book |url=https://books.google.com/books?id=HUAPAAAAIAAJ&q=%22matsya+yantra%22 |title=The American Journal of Science |year=1919 |accessdate=2009-06-30}}</ref> 后来的罗盘由铁针制成，通过用磁石敲击磁化。这种罗盘在[[宋代]]，由[[沈括]]在《[[梦溪笔谈]]》中描述，于1088年在中国出现。<ref name=merrill>{{cite book|last=Merrill|first=Ronald T.|title=The Earth's magnetic field: Its history, origin and planetary perspective|year=1983|publisher=Academic press|location=San Francisco|isbn=978-0-12-491242-7|page=[https://archive.org/details/earthsmagneticfi00merr/page/1 1]|edition=2nd printing|author2=McElhinny, Michael W.|url=https://archive.org/details/earthsmagneticfi00merr/page/1}}</ref> 干罗盘大约在1300年开始出现在[[中世纪欧洲]]和[[伊斯兰世界]]。<ref name="Lane, p. 615"/><ref name=OEPST /> 到20世纪初，液体填充磁罗盘取代了这些干罗盘。<ref name="W. H. Creak 238-239">{{cite journal|author=Creak, W.H. |title=The History of the Liquid Compass|url=https://archive.org/details/sim_geographical-journal_1920-09_56_3/page/n86 |journal=The Geographical Journal|volume=56|issue=3 |year=1920|pages=238–239|doi=10.2307/1781554|jstor=1781554|bibcode=1920GeogJ..56..238C }}</ref>
+
+== 司南 ==
+司南一詞最早出現於[[戰國時期|戰國]]韓非子[[韓非子|有度篇]]。但「司南」一詞含義、功能與造型，由於缺乏直接實際文物，依不同文獻與考古論證，各方有著「指南說」、「北斗七星說」、「官職說」等主張與争议。
+
+===指南說===
+认为“司南”一詞等同指南针的，以東漢[[王充]]《[[論衡]]·是應篇》「司南之杓，投之於地，其柢指南」為據；並依《论衡》以及唐韦肇《瓢赋》的记载，[[王振铎]]認為司南为[[湯勺|勺型]]的天然磁石配合地盘底座<ref>王振铎《司南指南针与罗经盘》，《中国考古学报》第3册，1948</ref>。
+
+将司南理解为「磁勺」从古文献考证及[[实验]]方面在学术界一直存有异议。雖有[[南陽文物保護單位列表|河南南阳东汉墓]]出土「司南勺图」描繪勺形司南，至今尚无實物出土，加上1950年代[[钱临照]]试图以天然磁石復原勺形司南，亦未能成功<ref>李志超《再议司南》。http://lizhichao35.bokee.com/view.b?diaryId=10098399 {{Wayback|url=http://lizhichao35.bokee.com/view.b?diaryId=10098399 |date=20190519005958 }}</ref>。
+
+其中[[东北师范大学]]刘秉正教授於1956年考证出「指南鱼」是中国人最早地进行[[磁|人工磁化]]的应用，对「司南是磁性指南工具」提出[[质疑]]<ref>刘秉正《我国古代关于磁现象的发现》。《物理通报》，1956第8期。{{cite web |url=http://www.ylss.cn/lsqk/201101/20110121.htm |title=存档副本 |accessdate=2011-05-18 |deadurl=yes |archiveurl=https://web.archive.org/web/20131101160315/http://www.ylss.cn/lsqk/201101/20110121.htm |archivedate=2013-11-01 }}</ref>。2005年[[中国国家博物馆]]研究员[[孙机]]根据國博藏品《论衡》(宋残本) 认定“司南之杓”的「杓」实为「酌」字<ref>{{cite journal |author1=闻人军 |title=再论“司南酌”(删节版) |journal=www.fdgwz.org.cn |url=http://www.fdgwz.org.cn/Web/Show/4352 |accessdate=2023-04-24 |archive-date=2023-04-24 |archive-url=https://web.archive.org/web/20230424144637/http://www.fdgwz.org.cn/Web/Show/4352 |dead-url=no }}</ref>。故“其柢指南”實際亦非[[勺子|湯勺]]而是「[[北斗七星|斗杓]]」<ref>孙机 《简论“司南”兼及“司南佩”》。《中国历史文物》，2005，第4期</ref><ref>{{cite web |title=漢字「杓」:基本資料 |url=https://chardb.iis.sinica.edu.tw/char/13177 |website=chardb.iis.sinica.edu.tw |accessdate=2023-04-24 |archive-date=2020-01-19 |archive-url=https://web.archive.org/web/20200119202604/http://chardb.iis.sinica.edu.tw/char/13177 |dead-url=no }}</ref>。
+
+===北斗七星說===
+劉秉正近年提出《论衡》及《瓢赋》中的「司南」為[[北斗七星]]之意。故延伸出《[[鬼谷子]]》為指南车之意、《抱朴子·外篇·疾谬》為[[規则|行事准则]]之意、《韓非子》為[[官职]]、[[法律]]與[[朝會|君王聽政]]之意、杜甫《咏鸡》為[[時間]]之意<ref>刘秉正《再论司南是磁勺吗？》。《自然科学史研究》，2006，第25卷第三期。http://www.ylss.cn/lsqk/201101/20110127.htm {{Wayback|url=http://www.ylss.cn/lsqk/201101/20110127.htm |date=20200528064705 }}</ref>。
+
+以「司南」借代北斗七星常見於古文中：[[北魏]]温子升《定国寺碑》{{noteTag|幽隐长夜，未睹山北之烛；沉迷远路，讵见司南之机。}}與[[梁]]吴均的《酬萧新浦王洗马诗二首》{{noteTag|独对东风酒，谁举指南酌}}中的“司南”釋義均為「北斗七星」。其他古文中的「司南」更有不同含義：包括[[元稹]]《加裴度幽镇两道招抚使制》{{noteTag|不懼不惑，挺然披攘，苟無司南，允罔能濟？}}中的司南意指[[官职]]、宋·释正觉《颂古》{{noteTag|妙握司南造化柄，水云器具在甄陶。}}中的司南代表[[权力]]、唐·宋暠《獬廌赋》{{noteTag|守法者仰之以司南，疾恶者投之於有北。}}的司南則為[[法律]]之意、而张九龄《祭张燕公文》中的「司南」則象徵[[大人 (消歧義)|德高望重之人]]。
+
+由於[[證據|论据]]远不充分，故「司南」實際多用於借代[[北斗七星]]，而非[[指南針|磁性指南工具]]<ref>刘亦丰, 刘亦未, 刘秉正 《司南指南文献新考》 自然辩证法通讯 2010年05期。</ref>。
+
+== 指南魚 ==
+[[File:武经总要 (888).jpg|thumb|right|300px|《武经总要》指南鱼]]
+[[曾公亮]]成书于1044年的《[[武经总要]]》前集卷十五中有关于水浮[[指南鱼]]的记载：{{quote|若遇天景曀霾，夜色螟黑，又不能辨方向，则当纵老马前行，令识道路，或出指南车或指南鱼以辨所向。指南车法世不传。鱼法以薄铁叶剪裁，长二寸、阔五分，首尾锐如鱼形，置炭火中烧之，候通赤，以铁钤钤鱼首出火，以尾正对子位，蘸水盆中，没尾数分则止，以密器收之。用时，置水碗于无风处，平放鱼在水而令浮，其首常南向午也。}}李约瑟指出，铁皮从高于[[居里点]]（600℃-700℃）的温度急速降温，就会被地磁场磁化成为磁铁。这种利用[[地磁|地磁场]]制作[[磁铁]]的方法，虽然磁性较弱，但具有不需天然磁铁的优点<ref>[[李约瑟]]著，王玲协助 鲁宾孙 特别协助《中国科学技术史》第四卷 第一分册《物理学》235页 科学出版社2003 ISBN 7-03-011232-6</ref>。上文中的“道路”、“指南鱼以辨所向”等字句，说明指南针在1044年已经用于陆路交通了。
+
+世界上最早的关于用天然磁石磨钢针的方法造磁针，以及人造磁针指南的记载，出现在[[北宋]][[沈括]]《[[梦溪笔谈]]》<ref>[[沈括]]《[[梦溪笔谈]]》卷二十四 杂志一</ref>：{{quote|方家以磁石磨针锋，则能指南，然常微偏东，不全南也。水浮多荡摇。指爪及碗唇上皆可为之，运转尤速，但坚滑易坠，不若缕悬为最善。其法取新纩中独茧缕，以芥子许蜡，缀于针腰，无风处悬之，则针常指南。其中有磨而指北者。余家指南、北者皆有之。}}
+
+其中记载：
+* 方家用磁石磨针锋，制造指南针。
+* 四种支撑磁针的方法：水浮（水磁针）、放在指甲上、放在碗边，用一根蚕丝悬挂磁针（旱磁针）。
+* 磁偏角现象。
+* 亦有人制造指北针
+
+== 旱罗盘 ==
+[[羅經讀數|旱罗盘]]即现代指南针基本形式，為水平安裝或懸掛的磁針，相對水浮罗盘，更便於航海上使用。
+
+指南針經阿拉伯人有效改进后传入欧洲，此後歐洲的指南針技術開始發展並回傳阿拉伯，阿拉伯语中指南针（al-konbas）一词也似源于古意大利语。欧洲现存关于旱罗盘的记载為於1269年，法國學者Petrus Peregrinus著作Epistola de magnete描述了航海使用的旱羅盤<ref name=Schmidl>{{cite journal|title=Two Early Arabic Sources On The Magnetic Compass|first=Petra G.|last=Schmidl|journal=Journal of Arabic and Islamic Studies|year=1996–97|volume=1|pages=81–132}} http://www.uib.no/jais/v001ht/01-081-132schmidl1.htm#_ftn4 {{Webarchive|url=https://web.archive.org/web/20140902060243/http://www.uib.no/jais/v001ht/01-081-132schmidl1.htm#_ftn4 |date=2014-09-02 }}</ref>。
+
+近年考古發現中国或在12世纪已经出現旱羅盤，江西临川一座葬于公元1198年的宋墓裡发现一俑（标写“[[张仙]]人”），手持一似风水罗盘或旱罗盘物，有观点认为旱罗盘中国也可能早于西方使用，但可能先发明于江南沿海（如泉、广）一带应用。内陆后世旱罗盘则多用于风水罗盘和校时罗盘，如[[曾三异]]《同话录》“地螺，或有子午正针，或用子午丙壬间缝针。天地南北之正，当用于午。”“地螺”可能是一种校时罗盘，主要用途是校时。但在歐洲的旱罗盘傳入中國前，旱罗盘並未於中國航海上有所使用。
+
+[[File:放在士林公民會館永福磁石上而狀態相反的指北針.jpg|thumb|能使指針相反的[[永福磁石]]<ref name="呂一銘">{{Cite news|url=|title=反經石怪而不奇 勞動了兩位博士 固體物理學家趕往現場求證 祇是一堆小磁鐵組成的石頭|author=呂一銘|language=zh-tw|publisher=《聯合報》|date=1974-09-23|accessdate=}}</ref>。]]
+
+元初《[[事林广记]]》记载<ref>[[李约瑟]]原著 柯林·罗南改编 《中华科学文明史》 3 上海交通大学科学史系翻译 上海人民出版社 16-17页 ISBN 7-208-03966</ref>：{{quote|以木刻鱼子，如拇指大，陷好磁石一块子，却以蜡填满，用针一半佥从鱼子口中钩入，令没水中，自然指南。以手拨转，又复如此。以木刻龟子一个，一如前发制造，但于尾边敲针入去，用小板子，上安以竹钉子，如箸尾大，龟腹下微陷一穴，安钉子上，拨转常指北。}}
+
+== 宋，元，明航海罗盘的運用 ==
+[[File:郑和航海图五.jpg|thumb|250px|郑和航海图五针路]]
+最早见于航海用途的指南针记载于[[北宋]][[朱彧]]撰寫的《[[萍洲可谈]]》<ref>《[[萍洲可談]]》卷二</ref>：{{quote|[[舟师]]识地理，夜则观星，昼则观日，阴晦观指南针，或以十丈繩鉤，取海底泥嗅之，便知所至。海中無雨，凡有雨則近山矣。……}}《萍洲可谈》成书於1111年-1117年间，但所叙述的是1086年的事<ref>《中华科学文明史》第三卷，[[李约瑟]]原著，柯林，罗南改编，上海[[交通大学]][[科学史]]系译ISBN 7-208-03966-6</ref>。这比Alexander Neckam可能写於1190年的《论器具（De naturis rerum）》中说法：航海时“白天云遮太阳，或夜间黑暗不辨方向时，使用磁铁摩擦铁针，针停时指南北，”早约一个世纪。与英国几乎同时法国和稍晚一点的意大利也有了首次指南针的记载。
+
+1123年宋朝派遣使臣取海路出使朝鲜，《宣和奉使高丽图经》记载用水浮指南针导航<ref>[[李约瑟]]原著 柯林·罗南改编 上海交通大学科学史系翻译 第3卷 第33 页 上海人民出版社 2002 ISBN 7-208-03966-6</ref>：{{quote|是夜洋中不可住，维观星斗前迈。 若晦冥，则用指南浮针， 以揆南北。}}
+
+宋代的航海指南针，除“南北”，还未见有其他方位，如：東、西、西北等方向。
+
+四十八方位罗盘用于航海的文献纪录，最早见于元代[[周达观]]《[[真腊风土记]]<ref>元代[[周达观]]《[[真腊风土记]]》总序15页 中华书局2006 ISBN 7-101-02028-3</ref>》：{{quote|自温州开洋，行[[海道针经#双针罗经|丁未针]]。历闽、广海外诸州港口，过[[七洲洋]]，经交趾洋到[[占城]]。又自占城顺风可半月到[[真蒲]]。又自真蒲行坤申针，过昆仑洋入港。}}其中丁未针= 202.5°、坤申针= 232.5°<ref>同上 25页，夏鼐注⑤</ref>。
+
+明朝[[永乐]]年间随[[郑和下西洋]]的[[巩珍]]在《[[西洋番国志]]》的《自序》中叙述应用水浮罗盘的情况<ref>明[[龚珍]]《[[西洋番国志]]·自序》 向达校注本 第5页 中华书局 2000 ISBN 7-101-02025-9</ref>：{{quote|往还三年，经济大海，绵邈弥茫，水天连接，四望迥然，绝无纤翳之隐蔽。惟日月升坠，以辨西东，星头高低，度量远近。斫木为盘，书刻干支之字，浮针于水，指向行舟。}}
+
+《[[郑和航海图]]》中纪录109道[[海道针经|航海针路]]。例如：
+* “[[太仓港|太仓]]港口开船，用丹乙针，一更，船平[[吴淞江]]。用乙卯针，一更，船到[[南汇]]嘴。平[[镇海县|招宝]]”。（郑和航海图五）
+* “[[苏门答腊]]开船，用[[海道针经#双针罗经|乾戌针]]，十二更，船平[[龙涎屿]]。四十更，船又用辛酉针。五十更，船见[[锡兰山]]”；（郑和航海图十八 乾戌= 307.5° ，辛酉= 277.5°）
+* “[[官溜屿]]用庚酉针，船收[[木骨都束]]”。（郑和航海图二十。庚酉= 262.5°）
+明代《[[顺风相送]]》、《[[指南正法]]》、《[[东西洋考]]》等文献都有针路记录：
+* [[广东]]往[[磨六甲]]：南亭门放洋，用坤未针 （217.5°）五更船取乌头山。用单坤针（西南 225°）十三更取七洲洋。坤未 （217.5°）针 七更船平独猪山。……乾亥 （322.5°）针五更船平昆宋屿，单亥针（330°）五更船取前屿，乾（315°）针五更取五屿；沿山使取磨六甲。<ref>[[向达]]校注 《[[顺风相送]]》 55页 中华书局 ISBN 7-101-02025-9</ref>
+* [[台湾]]往[[日本]]从[[大港]]出。东南风可用丁未 （202.5°）及单未 （210°）过茄老湾线。南到青水乌水乾，可牵舵及用壬（345°）及壬子（352.5°），转变取[[澎湖]]东过。<ref>向达校注 《指南正法》 133页 中华书局 ISBN 7-101-02025-9</ref>。
+* [[七洲洋]]用坤未针，三更取铜鼓山。<ref>明[[张燮]]东西洋考 173页 中华书局 ISBN 7-101-02029-1</ref>
+
+明代[[舟师]]使用的罗盘，用水浮针，有一定的规矩<ref>向达校注 《[[顺风相送]]》 25页 ISBN 7-101-02025-9</ref>：{{quote|取水下针，务要阳水，不取阴水”，“安罗经，下指南（针），须从乾宫下”。下针之前，舟师必须诵读《地罗经下针神文》，拜[[周公]]圣人，[[李淳风]]仙师，定针童子、转针神郎、换水神君、下针力士、走针神兵、罗经坐向守护尊神、护国庇民妙灵昭应明著[[天妃]]等神灵，祈求“今日良辰下针，青龙下海永无灾。}}
+
+近来曾在青岛和海南发现明代瓷质水浮指南针，尺寸大至为：最大外径9.5厘米；上有盛水同心圆孔径4.4厘米，孔深2.3厘米，外围青花釉绘刻度，底座、四壁厚实坚固，估计是去水收藏，用时加水。现代液体罗盘基本原理类似，不过改进采用了密封技术。
+
+== 现代指南针 ==
+現代的指南針變得十分多樣化，有很多不同的款式。
+
+== 参考文献 ==
+{{Reflist|30em}}
+
+== 註釋 ==
+{{Reflist|2|list={{noteFoot}}}}
+
+==研究書目==
+*潘吉星：《中國古代四大發明——源流、外傳及世界影響》（合肥：中國科學技術大學出版社，2002）。
+
+== 外部链接 ==
+{{Commons+cat}}
+
+== 参见 ==
+* [[指南车]]
+* [[海道针经]]
+
+{{-}}
+{{Sensors}}
+{{航空器部件}}
+{{Authority control}}
+
+[[Category:中国古代发明]]
+[[Category:方位]]
+[[Category:度量仪器]]
+[[Category:導航設備]]

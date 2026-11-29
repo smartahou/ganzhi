@@ -1,0 +1,229 @@
+    ev(id="EVT-0065", name="刘备称帝(蜀汉建立)", period="三国", category="政治", score=0,
+       rationale="三国鼎立格局正式形成之一环；政权更替节点",
+       orig="章武元年四月，刘备即皇帝位于成都", prec="year", s=(221, None, None), cal="gregorian",
+       sources=[book("三国志", "卷三十二·先主传"), wiki("刘备", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0067", name="孙权称帝(孙吴建立)", period="三国", category="政治", score=0,
+       rationale="三国鼎立最终定型",
+       orig="黄龙元年四月，孙权称帝于武昌", prec="year", s=(229, None, None), cal="gregorian",
+       sources=[book("三国志", "卷四十七·吴主传"), wiki("孙权", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0074", name="隋灭陈统一", period="隋", category="战争", score=1,
+       contested=True, rationale="结束近三百年分裂；战争破坏相对有限",
+       orig="开皇九年正月，隋军入建康，陈亡", prec="year", s=(589, None, None), cal="gregorian",
+       sources=[book("隋书", "卷二·高祖纪"), wiki("隋滅陳之戰", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0077", name="澶渊之盟", period="北宋", category="外交", score=-1,
+       contested=True, rationale="岁币换和平，宋辽百余年无大战；屈辱外交争议并存",
+       orig="景德元年十二月，宋辽订澶渊之盟", prec="year", s=(1005, None, None), cal="gregorian",
+       sources=[book("宋史", "卷七·真宗纪"), wiki("澶渊之盟", checked=False)],
+       notes="仅年精度；盟约实际订立于1005年1月(景德元年十二月)。"),
+
+    ev(id="EVT-0080", name="采石之战", period="南宋", category="战争", score=1,
+       contested=True, rationale="虞允文大败金军，保全南宋；金主完颜亮死于内变",
+       orig="绍兴三十一年十一月，采石之战", prec="year", s=(1161, None, None), cal="gregorian",
+       sources=[book("宋史", "卷三八三·虞允文传"), wiki("采石之战", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0082", name="临安降元", period="南宋", category="战争", score=-2,
+       rationale="南宋朝廷投降，抗元进入尾声",
+       orig="德祐二年正月，临安降元", prec="year", s=(1276, None, None), cal="gregorian",
+       sources=[book("宋史", "卷四十七·瀛国公纪"), wiki("宋恭帝", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0085", name="迁都北京", period="明", category="政治", score=1,
+       contested=True, rationale="天子守国门，奠定北京六百年首都地位；营建耗资巨大",
+       orig="永乐十九年正月，正式迁都北京", prec="year", s=(1421, None, None), cal="gregorian",
+       sources=[book("明史", "卷七·成祖纪"), wiki("明成祖", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0166", name="神龙政变", period="唐", category="政治", score=0,
+       contested=True, rationale="武则天退位、唐朝复辟；宫廷政变方式有争议",
+       orig="神龙元年正月，张柬之等发动政变", prec="year", s=(705, None, None), cal="gregorian",
+       sources=[book("旧唐书", "卷九十一·张柬之传"), wiki("神龙政变", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0168", name="两税法推行", period="唐", category="改革", score=1,
+       contested=True, rationale="赋税制度重大改革，确立此后千余年税制方向",
+       orig="建中元年正月，行两税法", prec="year", s=(780, None, None), cal="gregorian",
+       sources=[book("旧唐书", "卷一一八·杨炎传"), wiki("杨炎", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0171", name="甘露之变", period="唐", category="政治", score=-2,
+       rationale="宦官集团屠杀朝臣，中晚唐宦官操纵皇权定型",
+       orig="太和九年十一月，甘露之变", prec="year", s=(835, None, None), cal="gregorian",
+       sources=[book("旧唐书", "卷一六九·李训传"), wiki("甘露之变", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0172", name="黄巢入长安称帝", period="唐", category="战争", score=-1,
+       contested=True, rationale="唐都陷落、生灵涂炭；亦彻底摧毁门阀士族",
+       orig="广明元年十二月，黄巢入长安称大齐皇帝", prec="year", s=(880, None, None), cal="gregorian",
+       sources=[book("旧唐书", "卷二〇〇下·黄巢传"), wiki("黄巢", checked=False)],
+       notes="仅年精度；广明元年十二月已跨公历881年初，不补足。"),
+
+    ev(id="EVT-0173", name="后唐灭后梁", period="唐末五代", category="战争", score=0,
+       rationale="五代首次政权更替，中原进入新一轮混战",
+       orig="同光元年十月，李存勖灭梁", prec="year", s=(923, None, None), cal="gregorian",
+       sources=[book("旧五代史", "卷二十九·唐庄宗纪"), wiki("后唐", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0179", name="西夏建立", period="北宋", category="政治", score=0,
+       contested=True, rationale="党项称帝建国，宋夏对峙格局形成",
+       orig="宝元元年十月，元昊称帝，国号大夏", prec="year", s=(1038, None, None), cal="gregorian",
+       sources=[book("宋史", "卷四八五·夏国传上"), wiki("西夏", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0183", name="郾城大捷", period="南宋", category="战争", score=1,
+       contested=True, rationale="岳飞大破金军主力；旋即班师，战果付之东流",
+       orig="绍兴十年七月，岳飞败金兀术于郾城", prec="year", s=(1140, None, None), cal="gregorian",
+       sources=[book("宋史", "卷三六五·岳飞传"), wiki("郾城之戰", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0184", name="野狐岭之战", period="金", category="战争", score=-1,
+       rationale="蒙古军大破金军主力，金朝由盛转衰",
+       orig="太祖六年八月，蒙古败金军于野狐岭", prec="year", s=(1211, None, None), cal="gregorian",
+       sources=[book("元史", "卷一·太祖纪"), wiki("野狐嶺戰役", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0185", name="蒙古攻占金中都", period="金", category="战争", score=-1,
+       rationale="金室南迁、中都陷落，华北易手",
+       orig="太祖十年五月，蒙古取金中都", prec="year", s=(1215, None, None), cal="gregorian",
+       sources=[book("元史", "卷一·太祖纪"), wiki("金朝", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0190", name="红巾军起义", period="元", category="战争", score=-2,
+       rationale="元末大起义，元朝统治全面崩溃的开端",
+       historical_arc={
+           "immediate": "1351年红巾军起于颍州，元末大规模民变全面爆发。",
+           "assessment": "当年：元末大乱开端；元亡明兴链，共识较强。",
+           "chains": [
+               {"horizon": "短期", "years": "1351-1356", "events": "红巾诸部并起，元廷调动失败", "impact": "地方权力真空，群雄并起。"},
+               {"horizon": "中期", "years": "1356-1367", "events": "朱元璋占据集庆（1367灭张士诚）", "impact": "朱元璋集团实力领先（相关事件另有独立条目）。"},
+               {"horizon": "远期", "years": "1368", "events": "明朝建立", "impact": "红巾军余部主导建立新王朝（明朝建立另有独立条目）。"}
+           ],
+           "causal_status": "元亡明兴链（共识较强）"
+       },
+       orig="至正十一年五月，红巾军起于颍州", prec="year", s=(1351, None, None), cal="gregorian",
+       sources=[book("元史", "卷四十二·顺帝纪五"), wiki("红巾军", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0192", name="朱元璋灭张士诚", period="元", category="战争", score=1,
+       contested=True, rationale="平定江南最强割据势力，为北伐奠基",
+       orig="至正二十七年九月，平江破，张士诚亡", prec="year", s=(1367, None, None), cal="gregorian",
+       sources=[book("明史", "卷一·太祖纪一"), wiki("张士诚", checked=False)],
+       notes="仅年精度；丁未年。"),
+
+    ev(id="EVT-0193", name="胡惟庸案", period="明", category="政治", score=-1,
+       contested=True, rationale="废丞相、诛三万人，皇权空前集中；罪名本身存疑",
+       orig="洪武十三年正月，诛丞相胡惟庸", prec="year", s=(1380, None, None), cal="gregorian",
+       sources=[book("明史", "卷三〇八·胡惟庸传"), wiki("胡惟庸案", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0196", name="庚戌之变", period="明", category="战争", score=-1,
+       contested=True, rationale="俺答围北京，明廷震动；暴露京师防务废弛",
+       orig="嘉靖二十九年八月，俺答犯京师", prec="year", s=(1550, None, None), cal="gregorian",
+       sources=[book("明史", "卷十八·世宗纪二"), wiki("庚戌之变", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0198", name="萨尔浒之战", period="明", category="战争", score=-2,
+       contested=True, rationale="明军精锐覆没，明清兴亡转折",
+       historical_arc={
+           "immediate": "1619年明四路大军围剿后金，三路覆没，损失精锐约四万五千，辽东攻势破产。",
+           "assessment": "当年：决定性的军事惨败。",
+           "chains": [
+               {"horizon": "短期", "years": "1619-1621", "events": "后金连下沈阳、辽阳", "impact": "辽河以东尽失，明朝退守辽西。"},
+               {"horizon": "中期", "years": "1636-1644", "events": "后金改国号大清；李自成入京、吴三桂引清军入关", "impact": "明朝两线作战的军事失衡自萨尔浒始。"},
+               {"horizon": "远期", "years": "1644-1683", "events": "清朝统一全国，明郑归降", "impact": "关外政权入主中原的军事路径由这一战打开。"}
+           ],
+           "causal_status": "兴亡天平的决定性转折"
+       },
+       orig="万历四十七年二月至三月，萨尔浒之战", prec="year", s=(1619, None, None), cal="gregorian",
+       sources=[book("明史", "卷二五九·杨镐传"), wiki("萨尔浒之战", checked=False)],
+       notes="仅年精度；战役自二月末至三月初。"),
+
+    ev(id="EVT-0199", name="改国号大清", period="明", category="政治", score=1,
+       contested=True, rationale="皇太极称帝改元，清朝立国制度化",
+       orig="崇德元年四月，皇太极称帝，改国号大清", prec="year", s=(1636, None, None), cal="gregorian",
+       sources=[book("清史稿", "卷三·太宗本纪"), wiki("清朝", checked=False)],
+       notes="仅年精度。"),
+
+    ev(id="EVT-0225", name="黄河铜瓦厢决口改道", period="清", category="灾害", score=-2,
+       contested=True, rationale="黄河在铜瓦厢决口并长期改道入大清河，华北水系与漕运格局剧变",
+       orig="咸丰五年六月，黄河铜瓦厢决口，改道入大清河", prec="year", s=(1855, None, None), cal="gregorian",
+       sources=[wiki("黄河改道", checked=False)],
+       notes="仅年精度；灾害与河道变迁事件，具体决口日待正式库核对。"),
+
+    ev(id="EVT-0240", name="洪洞大地震", period="元", category="灾害", score=-2,
+       rationale="元大德七年山西洪洞赵城强震，中国历史上首个有明确记载的8级地震，死亡极众",
+       orig="大德七年八月，晋宁路地震", prec="year", s=(1303, None, None), cal="gregorian",
+       sources=[book("元史", "卷五十·五行志"), wiki("洪洞赵城地震", checked=False)],
+       notes="仅年精度；震级为现代研究估算值。"),
+
+    ev(id="EVT-0242", name="郯城大地震", period="清", category="灾害", score=-2,
+       rationale="康熙七年山东郯城8.5级地震，中国东部有记载的最大地震，波及范围极广",
+       orig="康熙七年六月十七日，郯城地震", prec="year", s=(1668, None, None), cal="gregorian",
+       sources=[book("清史稿", "卷四十四·灾异志五"), wiki("郯城大地震", checked=False)],
+       notes="仅年精度；原史料载六月十七日（农历），公历为1668年7月25日，日精度待原文复核后补入。"),
+
+    ev(id="EVT-0243", name="宋神宗即位(王安石入对)", period="北宋", category="政治", score=0,
+       contested=True, rationale="新君即位、改革议题进入决策中心；当年本身并非灾祸，而是深远脉络的起点",
+       historical_arc={
+           "immediate": "1067年正月英宗崩，神宗即位；王安石自江宁被召入对，主张变风俗、立法度。当年并无“乱象”，朝野视之为振作之机。",
+           "assessment": "当年：中性/改革起点；中期：高争议；远期：北宋政治结构长期失衡的背景链之一。",
+           "chains": [
+               {"horizon": "短期", "years": "1069", "events": "王安石参知政事，青苗、募役、市易等新法次第推行", "impact": "财政与行政改革强化，但触动既得利益，朝野迅速分裂。"},
+               {"horizon": "中期", "years": "1070-1100", "events": "新旧党争反复，元祐更化、绍圣绍述相继", "impact": "政策随党争翻覆，官僚体系内耗，政治共识瓦解。"},
+               {"horizon": "远期", "years": "1126-1127", "events": "靖康之变，北宋灭亡", "impact": "只能作为复杂背景链之一；史学界对变法与亡国之间的因果强度仍有争论。"}
+           ],
+           "causal_status": "深远脉络起点；因果强度有争议"
+       },
+       orig="治平四年正月，英宗崩，神宗即位", prec="year", s=(1067, None, None), cal="gregorian",
+       sources=[book("宋史", "卷十四·神宗纪"), book("宋史", "卷三二七·王安石传"), book("续资治通鉴长编", "治平四年")],
+       notes="丁未年。本条示范“深远因果”建模：评分为当年即时状态(中性)，远期影响见历史脉络块。"),
+
+    ev(id="EVT-0247", name="孝宗即位(弘治中兴)", period="明", category="政治", score=1,
+       contested=True, rationale="宪宗崩后孝宗即位，除弊政、任贤能，史称弘治中兴",
+       historical_arc={
+           "immediate": "1487年宪宗崩，18岁的朱祐樘即位；即位即除传奉官、斥佞幸，整肃朝政。",
+           "assessment": "当年：新君即位；中长期：弘治中兴，善政链共识较强。",
+           "chains": [
+               {"horizon": "短期", "years": "1487-1505", "events": "孝宗勤政纳谏，任用王恕、马文升、刘大夏", "impact": "政治清明，经济复苏，史称“中兴”。"},
+               {"horizon": "中期", "years": "1505-1521", "events": "孝宗崩，武宗即位，刘瑾专权", "impact": "弘治成果部分被侵蚀，朝政再度败坏。"},
+               {"horizon": "远期", "years": "1521-1560", "events": "嘉靖大礼议、严嵩专权", "impact": "明代政治中枢持续恶化，为晚明衰败埋下伏笔。"}
+           ],
+           "causal_status": "善政—回摆链（共识较强）"
+       },
+       orig="成化二十三年八月，宪宗崩，孝宗即位", prec="year", s=(1487, None, None), cal="gregorian",
+       sources=[book("明史", "卷十五·孝宗本纪")],
+       notes="仅年精度；丁未年。"),
+
+    ev(id="EVT-0248", name="乾隆帝去世(嘉庆亲政)", period="清", category="政治", score=0,
+       contested=True, rationale="太上皇驾崩，嘉庆亲政并迅速处置和珅；清朝由盛转衰的标志性节点",
+       historical_arc={
+           "immediate": "1799年正月初三乾隆帝崩，嘉庆帝亲政；随即赐死和珅，抄没家产。",
+           "assessment": "当年：政权交接与整肃；由盛转衰的节点，共识较强。",
+           "chains": [
+               {"horizon": "短期", "years": "1799-1800", "events": "和珅案清查，嘉庆帝试图刷新政治", "impact": "短期内整肃吏治，释放改革信号。"},
+               {"horizon": "中期", "years": "1799-1820", "events": "白莲教起义耗饷、吏治腐败积重", "impact": "清朝由盛转衰，史称“嘉道中衰”。"},
+               {"horizon": "远期", "years": "1820-1840", "events": "内政积弊与鸦片输入", "impact": "构成鸦片战争前的衰落背景（鸦片战争另有独立条目）。"}
+           ],
+           "causal_status": "由盛转衰的节点（共识较强）"
+       },
+       orig="嘉庆四年正月初三，乾隆帝崩", prec="year", s=(1799, None, None), cal="gregorian",
+       sources=[book("清史稿", "卷十五·高宗本纪")],
+       notes="仅年精度；驾崩日为嘉庆四年正月初三（1799-02-07）。"),
+
+    ev(id="EVT-0252", name="王羲之《兰亭序》", period="东晋", category="文化", score=1,
+       rationale="“天下第一行书”，书法艺术巅峰，魏晋风度的标志",
+       orig="永和九年三月初三，会稽山阴兰亭雅集", prec="year", s=(353, None, None), cal="gregorian",
+       sources=[wiki("兰亭集序", checked=False)],
+       notes="仅年精度；雅集于永和九年癸丑三月上巳，公历对应日期待正式库核对。"),
+
+    ev(id="EVT-0256", name="雕版印刷《金刚经》", period="唐", category="科技", score=1,
+       rationale="现存最早有明确纪年的雕版印刷品，印刷术实用化标志",
+       orig="咸通九年四月十五日，王玠刻《金刚经》", prec="year", s=(868, None, None), cal="gregorian",
+       sources=[wiki("金刚经 (敦煌本)", checked=False)],
+       notes="仅年精度；原件藏大英图书馆，卷末有咸通九年题记。"),

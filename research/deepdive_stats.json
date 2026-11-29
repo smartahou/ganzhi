@@ -1,0 +1,44 @@
+{
+ "meta": {
+  "version": "v3-auditfix-20260616",
+  "window_default": [-840, 2022],
+  "method": "专题库独立分析：率比 95% 区间用年份块自助（块长 47，4000 次）；无关联检验用块内循环移位随机化（块长 60，9999 次；120/180 为敏感性）。旧的块自助 p 不再作为检验。",
+  "note": "专题库与综合主库分开；纪年可信度按 date_kind/precision 判定，不以地点置信度替代。"
+ },
+ "thematic": {
+  "war_explicit_841BCE_1911": {
+   "name": "战争库（明确纪年，前841—1911）",
+   "n": 3702,
+   "window": [-840, 1911],
+   "global_randomization_60": {"observed_chi2": 95.07, "p_value": 0.4718},
+   "targets": {
+    "丙午": {"events_in": 55, "years_in": 46, "ratio": 0.887, "block_ci": [0.701, 1.088], "perm_p_60": 0.5117, "perm_q_family_thematic": 0.6427},
+    "丁未": {"events_in": 57, "years_in": 46, "ratio": 0.920, "block_ci": [0.639, 1.235], "perm_p_60": 0.6520, "perm_q_family_thematic": 0.6520},
+    "丙午丁未": {"events_in": 112, "years_in": 92, "ratio": 0.902, "block_ci": [0.701, 1.131], "perm_p_60": 0.4812, "perm_q_family_thematic": 0.6427}
+   }
+  },
+  "noaa_earthquake_1000_1911": {
+   "name": "NOAA/NCEI 地震库（1000—1911）",
+   "n": 229,
+   "window": [1000, 1911],
+   "global_randomization_60": {"observed_chi2": 53.96, "p_value": null},
+   "targets": {
+    "丙午": {"events_in": 8, "years_in": 16, "ratio": 2.027, "block_ci": [0.329, 3.753], "perm_p_60": 0.1654, "perm_q_family_thematic": 0.4962},
+    "丁未": {"events_in": 2, "years_in": 16, "ratio": 0.493, "block_ci": [0.0, 1.438], "perm_p_60": 0.4827, "perm_q_family_thematic": 0.6427},
+    "丙午丁未": {"events_in": 10, "years_in": 32, "ratio": 1.256, "block_ci": [0.413, 2.149], "perm_p_60": 0.5539, "perm_q_family_thematic": 0.6427}
+   }
+  },
+  "earthquake_1583_1911": {
+   "name": "地震记录子集（1583—1911）",
+   "n": 156,
+   "window": [1583, 1911],
+   "global_randomization_60": {"observed_chi2": 68.39, "p_value": 0.4115},
+   "targets": {
+    "丙午": {"events_in": 7, "years_in": 6, "ratio": 2.529, "block_ci": [0.0, 4.684], "perm_p_60": 0.1027, "perm_q_family_thematic": 0.4622},
+    "丁未": {"events_in": 0, "years_in": 6, "ratio": 0.0, "block_ci": [0.0, 0.0], "perm_p_60": 0.0462, "perm_q_family_thematic": 0.4158},
+    "丙午丁未": {"events_in": 7, "years_in": 12, "ratio": 1.241, "block_ci": [0.0, 2.324], "perm_p_60": 0.5713, "perm_q_family_thematic": 0.6427}
+   }
+  },
+  "family": "thematic_focal_3libraries_x_3targets"
+ }
+}
