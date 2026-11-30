@@ -34,7 +34,7 @@ REG=[
  ("北凉",397,439,"十六国"),("西凉",400,421,"十六国"),
  ("宋",420,479,"南"),("齐",479,502,"南"),("梁",502,557,"南"),("陈",557,589,"南"),
  ("北魏",386,534,"北"),("东魏",534,550,"北"),("西魏",535,557,"北"),("北齐",550,577,"北"),("北周",557,581,"北"),
- ("隋",581,618,"中原"),
+ ("隋",581,618,"中原"),("唐",618,663,"中原"),
 ]
 def clip_regimes():
     out=[]
@@ -103,10 +103,12 @@ EV=[
  ("东魏",550,"孝静帝禅北齐","高"),("西魏",557,"恭帝禅北周","高"),
  # 北齐
  ("北齐",560,"高演废高殷","高"),("北齐",577,"后主幼主被俘·北齐亡","高"),
- # 北周
- ("北周",560,"宇文护废孝闵","高"),("北周",581,"静帝禅隋·北周亡","高"),
+ # 北周（核实：孝闵帝557被宇文护废，明帝560被宇文护毒弑，宣帝579内禅，静帝581禅隋）
+ ("北周",557,"宇文护废孝闵帝","高"),("北周",560,"宇文护弑明帝","高"),("北周",579,"宣帝内禅静帝","中"),("北周",581,"静帝禅隋·北周亡","高"),
  # 隋
  ("隋",604,"文帝崩(疑弑,杨广)","中"),
+ # 唐(618–663窗内)
+ ("唐",626,"玄武门之变(高祖内禅,太宗立)","高"),
 ]
 EV=[e for e in EV if 304<=e[1]<=663]
 
@@ -168,11 +170,40 @@ RES["日历年_排除点名年"]=cal_year(ev_years,"排除439/528/576/577",EXCL)
 RES["政权年_全普查"]=regime_year(EV,"全普查")
 RES["政权年_仅高置信"]=regime_year(hi_events,"仅高置信")
 RES["政权年_排除点名年"]=regime_year(EV,"排除439/528/576/577",EXCL)
-OUT={"说明":"304–663 君主更替完整普查（明确废/弑/逼禅/武装终止），人工依据正史整理，含置信分级。",
+# 完整周期相位平移（六十年组同步圆周移位，再截 304–663）
+def shift_trig(k):
+    s=set()
+    for (nm,lo,up,start) in GROUPS:
+        c0=IDX[gv(lo,up)]
+        for off in range(60):
+            if L[(c0+off+k)%60] in TRIG_VALS: s.add(start+off)
+    return {y for y in s if 304<=y<=663}
+def phase_cal(evset,obs):
+    ev=set(evset); hs=[len(shift_trig(k)&ev) for k in range(1,60)]
+    ge=sum(1 for h in hs if h>=obs)
+    return {"备择相位":59,"命中min":min(hs),"max":max(hs),"mean":round(sum(hs)/len(hs),2),
+            "达到或超过观测的相位":ge,"经验P(>=obs)":round((ge+1)/60,3)}
+PH_FULL=phase_cal(ev_years,RES["日历年_全普查"]["命中"])
+PH_HI=phase_cal(hi_years,RES["日历年_仅高置信"]["命中"])
+# 同年政权间相关性
+from collections import Counter as _C
+yc=_C(e[1] for e in EV)
+multi=sorted([y for y,c in yc.items() if c>=2])
+CLUSTER={"事件年数":len(yc),"含≥2政权更替的事件年数":len(multi),"多重年示例":multi[:12],
+         "说明":"同年多政权更替高度相关。政权-年口径会重复计权(反保守);故以日历年(每年1次判定)为主口径,政权-年二级参考。"}
+
+OUT={"说明":"304–663 君主更替完整普查(明确废/弑/逼禅/武装终止),正史人工整理,含置信分级;北周年代已核实(孝闵557废/明帝560弑),并补唐618-663。",
      "政权数":len(REGC),"政权-年_总":RES["政权年_全普查"]["N"],
      "触发年数":len(TRIG),"事件年_全":len(ev_years),"事件年_高置信":len(hi_years),
-     "事件条数":len(EV),"事件年列表":ev_years,"排除后点名年":sorted(EXCL),"结果":RES}
+     "事件条数":len(EV),"北周事件":[e for e in EV if e[0]=="北周"],
+     "事件年列表":ev_years,"排除后点名年":sorted(EXCL),
+     "相位平移_日历年_全":PH_FULL,"相位平移_日历年_高置信":PH_HI,
+     "同年相关性":CLUSTER,"结果":RES}
 json.dump(OUT,open(os.path.join(ROOT,"research","E-HJ02咸运普查.json"),"w",encoding="utf-8"),ensure_ascii=False,indent=1)
 print("政权数",len(REGC),"政权-年",OUT["政权-年_总"],"触发年",len(TRIG))
 print("事件年(全)",len(ev_years),"事件年(高置信)",len(hi_years),"事件条",len(EV))
+print("北周事件:",OUT["北周事件"])
+print("相位平移_全:",PH_FULL)
+print("相位平移_高置信:",PH_HI)
+print("同年相关性:",CLUSTER["含≥2政权更替的事件年数"],"/",CLUSTER["事件年数"],CLUSTER["多重年示例"])
 for k,v in RES.items(): print("\n",k,":",v)
