@@ -1,4 +1,4 @@
-﻿# 数据质量修复记录 · 2026-06-16（v0.7.1 → v0.7.2）
+# 数据质量修复记录 · 2026-06-16（v0.7.1 → v0.7.2）
 
 暂停扩充，集中修复数据质量。所有修改落实于生成源
 (build_sample.py / gen_main_augment.py / zhengshi_batch.py / ganzhi.py / audit.py)，
