@@ -49,12 +49,18 @@ def wx_status(day_el, season_main):  # 王0 相1 休-1 囚-2 死2 —— 返回�
     if ke(day_el)==season_main: return "囚"
     if ke(season_main)==day_el: return "死"
     return "?"
-def sanhe_group(*brs):
-    s=set(brs)
+def sanhe_pair_same(b1, b2):
+    """两支(不同)是否同属一个三合局——仅称‘半合’，不代表三合完整。"""
+    if b1 == b2: return False
     for k in SANHE_IDX:
-        if s<=set(k) and len(s&set(k))>=2: 
-            return SANHE_IDX[k] if s<=set(k) else None
-    return None
+        if b1 in k and b2 in k: return True
+    return False
+def sanhe_full3(b1, b2, b3):
+    """三支(互异)全在同一三合局，才算‘三柱完整三合’。"""
+    if len({b1, b2, b3}) < 3: return False
+    for k in SANHE_IDX:
+        if {b1, b2, b3} <= set(k): return True
+    return False
 
 def parse2(p):
     if not p or len(p)<2: return None
@@ -88,8 +94,8 @@ def rel_flags(r):
     f["日月刑"]= (XING.get(db)==mb) or (XING.get(mb)==db) or (db==mb and XING.get(db)==db)
     f["日年刑"]= (XING.get(db)==yb) or (XING.get(yb)==db) or (db==yb and XING.get(db)==db)
     f["年月冲(O)"]= (O(mb)==yb)
-    f["日月三合"]= (db!=mb and sanhe_group(db,mb) is not None)
-    f["三柱三合"]= (sanhe_group(db,mb,yb) is not None)
+    f["日月半合(两支同局)"]= sanhe_pair_same(db,mb)
+    f["三柱完整三合(三支互异同局)"]= sanhe_full3(db,mb,yb)
     f["日支克月支"]= (ke(BR_EL[BR[db]])==BR_EL[BR[mb]])
     f["日干克年干"]= (ke(ST_EL[ST[ds]])==ST_EL[ST[ys]])
     f["日干年干五合"]= ((ds+5)%10==ys)
@@ -170,16 +176,25 @@ def bh_fdr(pvals):  # 返回 q 值
 
 # ---- 规则冗余验证（六害派生、三合=生壮死、刑重叠） ----
 def redundancy(rows):
-    he_indep=0; he_total=0; examples=[]
+    """两点须分开：(a) 恒等式 H(b)=O(L(b)) 是映射层定义，非统计冗余；
+    (b) 同一(日,月)对上，合/冲/害是互斥的类别（一对至多居其一），故作为布尔特征各为独立类别。"""
+    ident=0; total=0
+    cat={"合(L)":0,"冲(O)":0,"害(H)":0,"无":0}; overlap=0
     for r in rows:
-        yb=r["Y"][1]; mb=r["M"][1]; db=r["D"][1]
-        if db!=mb:
-            he_total+=1
-            h=(H(db)==mb); comp=(O(L(db))==mb)  # 合再对位
-            if h==comp: he_indep+=1
-            elif len(examples)<3: examples.append((db,mb))
-    return {"日月对(day!=month)样本":he_total,"其中 H 与 O∘L 一致":he_indep,
-            "一致率":(round(he_indep/he_total,3) if he_total else None)}
+        mb=r["M"][1]; db=r["D"][1]
+        if db==mb:
+            cat["无"]+=1; continue
+        total+=1
+        if H(db)==O(L(db)): ident+=1          # 恒等式（对任意 b 恒真）
+        isL=(L(db)==mb); isO=(O(db)==mb); isH=(H(db)==mb)
+        if sum([isL,isO,isH])>1: overlap+=1    # 同对多关系重叠计数
+        if isH: cat["害(H)"]+=1
+        elif isO: cat["冲(O)"]+=1
+        elif isL: cat["合(L)"]+=1
+        else: cat["无"]+=1
+    return {"异支对数":total,"恒等式H=O∘L成立":ident,
+            "同对类别分布":cat,"同对多关系重叠(应为0)":overlap,
+            "说明":"H=O∘L 为定义恒等式(非‘零新增信息’)；同一对上合/冲/害互斥，各为独立类别，但共用同一支算术来源。"}
 
 def main():
     results={}
@@ -214,7 +229,7 @@ def main():
     for lab,res in results.items():
         if lab.startswith("_"): continue
         print("==",lab,"n=",res["n"],"base_neg=",res["base_neg"],"base_meansign=",res["base_meansign"],"base_turb=",res["base_turb"])
-    print("冗余:",red)
+    print("冗余/互斥:",red)
 
 if __name__=="__main__":
     main()

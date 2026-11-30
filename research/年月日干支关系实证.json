@@ -17,7 +17,7 @@
     "neg_without": 0.181,
     "diff_neg": -0.023,
     "p_neg": 1.0,
-    "q_sign_BH": 0.814
+    "q_sign_BH": 0.8181
    },
    "日月冲(O)": {
     "n_with": 23,
@@ -30,7 +30,7 @@
     "neg_without": 0.186,
     "diff_neg": -0.055,
     "p_neg": 0.5808,
-    "q_sign_BH": 0.7413
+    "q_sign_BH": 0.7801
    },
    "日年合(L)": {
     "n_with": 17,
@@ -43,7 +43,7 @@
     "neg_without": 0.191,
     "diff_neg": -0.132,
     "p_neg": 0.2193,
-    "q_sign_BH": 0.589
+    "q_sign_BH": 0.6597
    },
    "日月合(L)": {
     "n_with": 10,
@@ -69,7 +69,7 @@
     "neg_without": 0.184,
     "diff_neg": -0.059,
     "p_neg": 0.7534,
-    "q_sign_BH": 0.814
+    "q_sign_BH": 0.8181
    },
    "日月刑": {
     "n_with": 28,
@@ -82,7 +82,7 @@
     "neg_without": 0.185,
     "diff_neg": -0.042,
     "p_neg": 0.6171,
-    "q_sign_BH": 0.589
+    "q_sign_BH": 0.6597
    },
    "日年刑": {
     "n_with": 20,
@@ -95,7 +95,7 @@
     "neg_without": 0.182,
     "diff_neg": -0.032,
     "p_neg": 0.7817,
-    "q_sign_BH": 0.814
+    "q_sign_BH": 0.8181
    },
    "年月冲(O)": {
     "n_with": 25,
@@ -108,9 +108,9 @@
     "neg_without": 0.188,
     "diff_neg": -0.068,
     "p_neg": 0.5661,
-    "q_sign_BH": 0.589
+    "q_sign_BH": 0.6597
    },
-   "日月三合": {
+   "日月半合(两支同局)": {
     "n_with": 34,
     "n_without": 156,
     "mean_sign_with": 0.353,
@@ -123,20 +123,11 @@
     "p_neg": 1.0,
     "diff_turb": 0.193,
     "p_turb": 0.7031,
-    "q_sign_BH": 0.6292
+    "q_sign_BH": 0.6658
    },
-   "三柱三合": {
-    "n_with": 15,
-    "n_without": 175,
-    "mean_sign_with": 0.067,
-    "mean_sign_without": 0.514,
-    "diff_sign": -0.448,
-    "p_sign": 0.042,
-    "neg_with": 0.333,
-    "neg_without": 0.166,
-    "diff_neg": 0.168,
-    "p_neg": 0.1416,
-    "q_sign_BH": 0.589
+   "三柱完整三合(三支互异同局)": {
+    "n_with": 5,
+    "note": "组过小(<8)不检验"
    },
    "日支克月支": {
     "n_with": 35,
@@ -144,14 +135,14 @@
     "mean_sign_with": 0.429,
     "mean_sign_without": 0.49,
     "diff_sign": -0.062,
-    "p_sign": 0.7294,
+    "p_sign": 0.7231,
     "neg_with": 0.2,
     "neg_without": 0.174,
     "diff_neg": 0.026,
-    "p_neg": 0.8074,
+    "p_neg": 0.8031,
     "diff_turb": 0.412,
-    "p_turb": 0.4943,
-    "q_sign_BH": 0.814
+    "p_turb": 0.4898,
+    "q_sign_BH": 0.8181
    },
    "日干克年干": {
     "n_with": 35,
@@ -159,12 +150,12 @@
     "mean_sign_with": 0.657,
     "mean_sign_without": 0.439,
     "diff_sign": 0.218,
-    "p_sign": 0.1576,
+    "p_sign": 0.139,
     "neg_with": 0.086,
     "neg_without": 0.2,
     "diff_neg": -0.114,
-    "p_neg": 0.1403,
-    "q_sign_BH": 0.589
+    "p_neg": 0.1363,
+    "q_sign_BH": 0.6597
    },
    "日干年干五合": {
     "n_with": 24,
@@ -172,12 +163,12 @@
     "mean_sign_with": 0.583,
     "mean_sign_without": 0.464,
     "diff_sign": 0.119,
-    "p_sign": 0.4942,
+    "p_sign": 0.5015,
     "neg_with": 0.125,
     "neg_without": 0.187,
     "diff_neg": -0.062,
-    "p_neg": 0.5855,
-    "q_sign_BH": 0.7413
+    "p_neg": 0.5738,
+    "q_sign_BH": 0.7801
    },
    "日干得令(王相)": {
     "n_with": 68,
@@ -185,14 +176,14 @@
     "mean_sign_with": 0.559,
     "mean_sign_without": 0.434,
     "diff_sign": 0.124,
-    "p_sign": 0.3356,
+    "p_sign": 0.3329,
     "neg_with": 0.132,
     "neg_without": 0.205,
     "diff_neg": -0.073,
-    "p_neg": 0.2463,
+    "p_neg": 0.2436,
     "diff_turb": -0.126,
-    "p_turb": 0.8036,
-    "q_sign_BH": 0.6292
+    "p_turb": 0.8076,
+    "q_sign_BH": 0.6658
    },
    "日干失令(囚死)": {
     "n_with": 86,
@@ -200,14 +191,14 @@
     "mean_sign_with": 0.558,
     "mean_sign_without": 0.413,
     "diff_sign": 0.145,
-    "p_sign": 0.2329,
+    "p_sign": 0.2203,
     "neg_with": 0.174,
     "neg_without": 0.183,
     "diff_neg": -0.008,
     "p_neg": 1.0,
     "diff_turb": -0.532,
-    "p_turb": 0.2459,
-    "q_sign_BH": 0.589
+    "p_turb": 0.2529,
+    "q_sign_BH": 0.6597
    }
   }
  },
@@ -314,7 +305,7 @@
     "diff_neg": -0.048,
     "p_neg": 0.7604
    },
-   "日月三合": {
+   "日月半合(两支同局)": {
     "n_with": 34,
     "n_without": 156,
     "mean_sign_with": 0.353,
@@ -328,17 +319,9 @@
     "diff_turb": 0.193,
     "p_turb": 0.7031
    },
-   "三柱三合": {
-    "n_with": 14,
-    "n_without": 176,
-    "mean_sign_with": 0.143,
-    "mean_sign_without": 0.506,
-    "diff_sign": -0.363,
-    "p_sign": 0.1123,
-    "neg_with": 0.286,
-    "neg_without": 0.17,
-    "diff_neg": 0.115,
-    "p_neg": 0.4628
+   "三柱完整三合(三支互异同局)": {
+    "n_with": 4,
+    "note": "组过小(<8)不检验"
    },
    "日支克月支": {
     "n_with": 35,
@@ -346,13 +329,13 @@
     "mean_sign_with": 0.429,
     "mean_sign_without": 0.49,
     "diff_sign": -0.062,
-    "p_sign": 0.7154,
+    "p_sign": 0.7208,
     "neg_with": 0.2,
     "neg_without": 0.174,
     "diff_neg": 0.026,
-    "p_neg": 0.8107,
+    "p_neg": 0.8024,
     "diff_turb": 0.412,
-    "p_turb": 0.4993
+    "p_turb": 0.4888
    },
    "日干克年干": {
     "n_with": 35,
@@ -360,11 +343,11 @@
     "mean_sign_with": 0.6,
     "mean_sign_without": 0.452,
     "diff_sign": 0.148,
-    "p_sign": 0.3386,
+    "p_sign": 0.3329,
     "neg_with": 0.114,
     "neg_without": 0.194,
     "diff_neg": -0.079,
-    "p_neg": 0.3266
+    "p_neg": 0.3279
    },
    "日干年干五合": {
     "n_with": 24,
@@ -372,7 +355,7 @@
     "mean_sign_with": 0.5,
     "mean_sign_without": 0.476,
     "diff_sign": 0.024,
-    "p_sign": 0.9027,
+    "p_sign": 0.8894,
     "neg_with": 0.167,
     "neg_without": 0.181,
     "diff_neg": -0.014,
@@ -384,13 +367,13 @@
     "mean_sign_with": 0.559,
     "mean_sign_without": 0.434,
     "diff_sign": 0.124,
-    "p_sign": 0.3259,
+    "p_sign": 0.3369,
     "neg_with": 0.132,
     "neg_without": 0.205,
     "diff_neg": -0.073,
-    "p_neg": 0.2519,
+    "p_neg": 0.2439,
     "diff_turb": -0.126,
-    "p_turb": 0.8246
+    "p_turb": 0.7921
    },
    "日干失令(囚死)": {
     "n_with": 86,
@@ -398,13 +381,13 @@
     "mean_sign_with": 0.558,
     "mean_sign_without": 0.413,
     "diff_sign": 0.145,
-    "p_sign": 0.2253,
+    "p_sign": 0.2169,
     "neg_with": 0.174,
     "neg_without": 0.183,
     "diff_neg": -0.008,
     "p_neg": 1.0,
     "diff_turb": -0.532,
-    "p_turb": 0.2634
+    "p_turb": 0.2509
    }
   }
  },
@@ -430,7 +413,7 @@
     "neg_without": 0.383,
     "diff_neg": -0.11,
     "p_neg": 0.5348,
-    "q_sign_BH": 0.834
+    "q_sign_BH": 0.895
    },
    "日年合(L)": {
     "n_with": 9,
@@ -443,7 +426,7 @@
     "neg_without": 0.398,
     "diff_neg": -0.286,
     "p_neg": 0.146,
-    "q_sign_BH": 0.464
+    "q_sign_BH": 0.638
    },
    "日月合(L)": {
     "n_with": 4,
@@ -492,7 +475,7 @@
     "p_neg": 1.0,
     "q_sign_BH": 1.0
    },
-   "日月三合": {
+   "日月半合(两支同局)": {
     "n_with": 22,
     "n_without": 70,
     "mean_sign_with": 0.091,
@@ -507,18 +490,9 @@
     "p_turb": 1.0,
     "q_sign_BH": 1.0
    },
-   "三柱三合": {
-    "n_with": 9,
-    "n_without": 83,
-    "mean_sign_with": -0.444,
-    "mean_sign_without": 0.12,
-    "diff_sign": -0.565,
-    "p_sign": 0.079,
-    "neg_with": 0.556,
-    "neg_without": 0.349,
-    "diff_neg": 0.206,
-    "p_neg": 0.2769,
-    "q_sign_BH": 0.464
+   "三柱完整三合(三支互异同局)": {
+    "n_with": 3,
+    "note": "组过小(<8)不检验"
    },
    "日支克月支": {
     "n_with": 21,
@@ -526,13 +500,13 @@
     "mean_sign_with": 0.095,
     "mean_sign_without": 0.056,
     "diff_sign": 0.039,
-    "p_sign": 0.8927,
+    "p_sign": 0.8814,
     "neg_with": 0.333,
     "neg_without": 0.38,
     "diff_neg": -0.047,
     "p_neg": 0.8001,
     "diff_turb": 0.172,
-    "p_turb": 0.7756,
+    "p_turb": 0.7796,
     "q_sign_BH": 1.0
    },
    "日干克年干": {
@@ -541,12 +515,12 @@
     "mean_sign_with": 0.444,
     "mean_sign_without": -0.027,
     "diff_sign": 0.471,
-    "p_sign": 0.0536,
+    "p_sign": 0.0596,
     "neg_with": 0.167,
     "neg_without": 0.419,
     "diff_neg": -0.252,
-    "p_neg": 0.059,
-    "q_sign_BH": 0.464
+    "p_neg": 0.054,
+    "q_sign_BH": 0.638
    },
    "日干年干五合": {
     "n_with": 11,
@@ -554,12 +528,12 @@
     "mean_sign_with": 0.273,
     "mean_sign_without": 0.037,
     "diff_sign": 0.236,
-    "p_sign": 0.4838,
+    "p_sign": 0.4858,
     "neg_with": 0.273,
     "neg_without": 0.383,
     "diff_neg": -0.11,
-    "p_neg": 0.5328,
-    "q_sign_BH": 0.834
+    "p_neg": 0.5372,
+    "q_sign_BH": 0.895
    },
    "日干得令(王相)": {
     "n_with": 29,
@@ -567,14 +541,14 @@
     "mean_sign_with": 0.172,
     "mean_sign_without": 0.016,
     "diff_sign": 0.157,
-    "p_sign": 0.4515,
+    "p_sign": 0.4612,
     "neg_with": 0.31,
     "neg_without": 0.397,
     "diff_neg": -0.086,
-    "p_neg": 0.4882,
+    "p_neg": 0.4878,
     "diff_turb": 0.043,
     "p_turb": 1.0,
-    "q_sign_BH": 0.834
+    "q_sign_BH": 0.895
    },
    "日干失令(囚死)": {
     "n_with": 42,
@@ -582,14 +556,14 @@
     "mean_sign_with": 0.143,
     "mean_sign_without": 0.0,
     "diff_sign": 0.143,
-    "p_sign": 0.4865,
+    "p_sign": 0.4882,
     "neg_with": 0.357,
     "neg_without": 0.38,
     "diff_neg": -0.023,
-    "p_neg": 0.8237,
+    "p_neg": 0.8367,
     "diff_turb": -0.852,
-    "p_turb": 0.055,
-    "q_sign_BH": 0.834
+    "p_turb": 0.0545,
+    "q_sign_BH": 0.895
    }
   }
  },
@@ -632,12 +606,12 @@
     "n_with": 3,
     "note": "组过小(<8)不检验"
    },
-   "日月三合": {
+   "日月半合(两支同局)": {
     "n_with": 7,
     "note": "组过小(<8)不检验"
    },
-   "三柱三合": {
-    "n_with": 4,
+   "三柱完整三合(三支互异同局)": {
+    "n_with": 2,
     "note": "组过小(<8)不检验"
    },
    "日支克月支": {
@@ -781,7 +755,7 @@
     "diff_neg": -0.066,
     "p_neg": 0.5435
    },
-   "日月三合": {
+   "日月半合(两支同局)": {
     "n_with": 27,
     "n_without": 129,
     "mean_sign_with": 0.444,
@@ -795,17 +769,9 @@
     "diff_turb": 0.456,
     "p_turb": 0.4663
    },
-   "三柱三合": {
-    "n_with": 11,
-    "n_without": 145,
-    "mean_sign_with": 0.182,
-    "mean_sign_without": 0.586,
-    "diff_sign": -0.404,
-    "p_sign": 0.0896,
-    "neg_with": 0.273,
-    "neg_without": 0.138,
-    "diff_neg": 0.135,
-    "p_neg": 0.3709
+   "三柱完整三合(三支互异同局)": {
+    "n_with": 3,
+    "note": "组过小(<8)不检验"
    },
    "日支克月支": {
     "n_with": 28,
@@ -813,11 +779,11 @@
     "mean_sign_with": 0.393,
     "mean_sign_without": 0.594,
     "diff_sign": -0.201,
-    "p_sign": 0.1906,
+    "p_sign": 0.1903,
     "neg_with": 0.214,
     "neg_without": 0.133,
     "diff_neg": 0.081,
-    "p_neg": 0.3862
+    "p_neg": 0.3785
    },
    "日干克年干": {
     "n_with": 29,
@@ -825,11 +791,11 @@
     "mean_sign_with": 0.655,
     "mean_sign_without": 0.535,
     "diff_sign": 0.12,
-    "p_sign": 0.4955,
+    "p_sign": 0.4848,
     "neg_with": 0.103,
     "neg_without": 0.157,
     "diff_neg": -0.054,
-    "p_neg": 0.5771
+    "p_neg": 0.5785
    },
    "日干年干五合": {
     "n_with": 21,
@@ -837,7 +803,7 @@
     "mean_sign_with": 0.619,
     "mean_sign_without": 0.548,
     "diff_sign": 0.071,
-    "p_sign": 0.7594,
+    "p_sign": 0.7684,
     "neg_with": 0.143,
     "neg_without": 0.148,
     "diff_neg": -0.005,
@@ -849,11 +815,11 @@
     "mean_sign_with": 0.632,
     "mean_sign_without": 0.515,
     "diff_sign": 0.116,
-    "p_sign": 0.3709,
+    "p_sign": 0.3702,
     "neg_with": 0.105,
     "neg_without": 0.172,
     "diff_neg": -0.066,
-    "p_neg": 0.3466
+    "p_neg": 0.3565
    },
    "日干失令(囚死)": {
     "n_with": 73,
@@ -861,20 +827,27 @@
     "mean_sign_with": 0.603,
     "mean_sign_without": 0.518,
     "diff_sign": 0.085,
-    "p_sign": 0.5118,
+    "p_sign": 0.5092,
     "neg_with": 0.164,
     "neg_without": 0.133,
     "diff_neg": 0.032,
-    "p_neg": 0.6538,
+    "p_neg": 0.6371,
     "diff_turb": -0.143,
-    "p_turb": 0.8921
+    "p_turb": 0.8946
    }
   }
  },
  "_redundancy": {
-  "日月对(day!=month)样本": 173,
-  "其中 H 与 O∘L 一致": 173,
-  "一致率": 1.0
+  "异支对数": 173,
+  "恒等式H=O∘L成立": 173,
+  "同对类别分布": {
+   "合(L)": 10,
+   "冲(O)": 23,
+   "害(H)": 16,
+   "无": 141
+  },
+  "同对多关系重叠(应为0)": 0,
+  "说明": "H=O∘L 为定义恒等式(非‘零新增信息’)；同一对上合/冲/害互斥，各为独立类别，但共用同一支算术来源。"
  },
  "_meta": {
   "样本筛选": "日精度+节气月computed_exact+已评分",
