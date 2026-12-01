@@ -1,0 +1,1986 @@
+{
+  "note": "现代形式复核。逐式输出不推定实际候象。",
+  "gua": {
+    "preconditions": "初至上。十个非纯消息卦作根，一次异性爻互易，十二原消息不进目标分母。",
+    "counts_non_message": {
+      "2": 16,
+      "1": 34,
+      "0": 2
+    },
+    "rows": [
+      {
+        "lines": "000000",
+        "yang_count": 0,
+        "is_message_or_pure": true,
+        "one_exchange": [],
+        "name": "坤"
+      },
+      {
+        "lines": "000001",
+        "yang_count": 1,
+        "is_message_or_pure": true,
+        "one_exchange": [
+          {
+            "root": "復",
+            "yang_from": 1,
+            "yang_to": 6
+          }
+        ]
+      },
+      {
+        "lines": "000010",
+        "yang_count": 1,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "復",
+            "yang_from": 1,
+            "yang_to": 5
+          },
+          {
+            "root": "剝",
+            "yang_from": 6,
+            "yang_to": 5
+          }
+        ]
+      },
+      {
+        "lines": "000011",
+        "yang_count": 2,
+        "is_message_or_pure": true,
+        "one_exchange": []
+      },
+      {
+        "lines": "000100",
+        "yang_count": 1,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "復",
+            "yang_from": 1,
+            "yang_to": 4
+          },
+          {
+            "root": "剝",
+            "yang_from": 6,
+            "yang_to": 4
+          }
+        ]
+      },
+      {
+        "lines": "000101",
+        "yang_count": 2,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "觀",
+            "yang_from": 5,
+            "yang_to": 4
+          }
+        ]
+      },
+      {
+        "lines": "000110",
+        "yang_count": 2,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "觀",
+            "yang_from": 6,
+            "yang_to": 4
+          }
+        ]
+      },
+      {
+        "lines": "000111",
+        "yang_count": 3,
+        "is_message_or_pure": true,
+        "one_exchange": []
+      },
+      {
+        "lines": "001000",
+        "yang_count": 1,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "復",
+            "yang_from": 1,
+            "yang_to": 3
+          },
+          {
+            "root": "剝",
+            "yang_from": 6,
+            "yang_to": 3
+          }
+        ]
+      },
+      {
+        "lines": "001001",
+        "yang_count": 2,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "觀",
+            "yang_from": 5,
+            "yang_to": 3
+          }
+        ]
+      },
+      {
+        "lines": "001010",
+        "yang_count": 2,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "觀",
+            "yang_from": 6,
+            "yang_to": 3
+          }
+        ]
+      },
+      {
+        "lines": "001011",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "否",
+            "yang_from": 4,
+            "yang_to": 3
+          }
+        ]
+      },
+      {
+        "lines": "001100",
+        "yang_count": 2,
+        "is_message_or_pure": false,
+        "one_exchange": [],
+        "name": "小過"
+      },
+      {
+        "lines": "001101",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "否",
+            "yang_from": 5,
+            "yang_to": 3
+          }
+        ]
+      },
+      {
+        "lines": "001110",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "否",
+            "yang_from": 6,
+            "yang_to": 3
+          }
+        ]
+      },
+      {
+        "lines": "001111",
+        "yang_count": 4,
+        "is_message_or_pure": true,
+        "one_exchange": []
+      },
+      {
+        "lines": "010000",
+        "yang_count": 1,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "復",
+            "yang_from": 1,
+            "yang_to": 2
+          },
+          {
+            "root": "剝",
+            "yang_from": 6,
+            "yang_to": 2
+          }
+        ]
+      },
+      {
+        "lines": "010001",
+        "yang_count": 2,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "臨",
+            "yang_from": 1,
+            "yang_to": 6
+          },
+          {
+            "root": "觀",
+            "yang_from": 5,
+            "yang_to": 2
+          }
+        ]
+      },
+      {
+        "lines": "010010",
+        "yang_count": 2,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "臨",
+            "yang_from": 1,
+            "yang_to": 5
+          },
+          {
+            "root": "觀",
+            "yang_from": 6,
+            "yang_to": 2
+          }
+        ]
+      },
+      {
+        "lines": "010011",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "否",
+            "yang_from": 4,
+            "yang_to": 2
+          }
+        ]
+      },
+      {
+        "lines": "010100",
+        "yang_count": 2,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "臨",
+            "yang_from": 1,
+            "yang_to": 4
+          }
+        ]
+      },
+      {
+        "lines": "010101",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "否",
+            "yang_from": 5,
+            "yang_to": 2
+          }
+        ]
+      },
+      {
+        "lines": "010110",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "否",
+            "yang_from": 6,
+            "yang_to": 2
+          }
+        ]
+      },
+      {
+        "lines": "010111",
+        "yang_count": 4,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "遯",
+            "yang_from": 3,
+            "yang_to": 2
+          }
+        ]
+      },
+      {
+        "lines": "011000",
+        "yang_count": 2,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "臨",
+            "yang_from": 1,
+            "yang_to": 3
+          }
+        ]
+      },
+      {
+        "lines": "011001",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "泰",
+            "yang_from": 1,
+            "yang_to": 6
+          }
+        ],
+        "name": "蠱"
+      },
+      {
+        "lines": "011010",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "泰",
+            "yang_from": 1,
+            "yang_to": 5
+          }
+        ]
+      },
+      {
+        "lines": "011011",
+        "yang_count": 4,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "遯",
+            "yang_from": 4,
+            "yang_to": 2
+          }
+        ]
+      },
+      {
+        "lines": "011100",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "泰",
+            "yang_from": 1,
+            "yang_to": 4
+          }
+        ]
+      },
+      {
+        "lines": "011101",
+        "yang_count": 4,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "大壯",
+            "yang_from": 1,
+            "yang_to": 6
+          },
+          {
+            "root": "遯",
+            "yang_from": 5,
+            "yang_to": 2
+          }
+        ]
+      },
+      {
+        "lines": "011110",
+        "yang_count": 4,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "大壯",
+            "yang_from": 1,
+            "yang_to": 5
+          },
+          {
+            "root": "遯",
+            "yang_from": 6,
+            "yang_to": 2
+          }
+        ],
+        "name": "大過"
+      },
+      {
+        "lines": "011111",
+        "yang_count": 5,
+        "is_message_or_pure": true,
+        "one_exchange": [
+          {
+            "root": "夬",
+            "yang_from": 1,
+            "yang_to": 6
+          }
+        ]
+      },
+      {
+        "lines": "100000",
+        "yang_count": 1,
+        "is_message_or_pure": true,
+        "one_exchange": [
+          {
+            "root": "剝",
+            "yang_from": 6,
+            "yang_to": 1
+          }
+        ]
+      },
+      {
+        "lines": "100001",
+        "yang_count": 2,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "臨",
+            "yang_from": 2,
+            "yang_to": 6
+          },
+          {
+            "root": "觀",
+            "yang_from": 5,
+            "yang_to": 1
+          }
+        ]
+      },
+      {
+        "lines": "100010",
+        "yang_count": 2,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "臨",
+            "yang_from": 2,
+            "yang_to": 5
+          },
+          {
+            "root": "觀",
+            "yang_from": 6,
+            "yang_to": 1
+          }
+        ],
+        "name": "屯"
+      },
+      {
+        "lines": "100011",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "否",
+            "yang_from": 4,
+            "yang_to": 1
+          }
+        ]
+      },
+      {
+        "lines": "100100",
+        "yang_count": 2,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "臨",
+            "yang_from": 2,
+            "yang_to": 4
+          }
+        ]
+      },
+      {
+        "lines": "100101",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "否",
+            "yang_from": 5,
+            "yang_to": 1
+          }
+        ]
+      },
+      {
+        "lines": "100110",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "否",
+            "yang_from": 6,
+            "yang_to": 1
+          }
+        ],
+        "name": "隨"
+      },
+      {
+        "lines": "100111",
+        "yang_count": 4,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "遯",
+            "yang_from": 3,
+            "yang_to": 1
+          }
+        ]
+      },
+      {
+        "lines": "101000",
+        "yang_count": 2,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "臨",
+            "yang_from": 2,
+            "yang_to": 3
+          }
+        ]
+      },
+      {
+        "lines": "101001",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "泰",
+            "yang_from": 2,
+            "yang_to": 6
+          }
+        ]
+      },
+      {
+        "lines": "101010",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "泰",
+            "yang_from": 2,
+            "yang_to": 5
+          }
+        ]
+      },
+      {
+        "lines": "101011",
+        "yang_count": 4,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "遯",
+            "yang_from": 4,
+            "yang_to": 1
+          }
+        ]
+      },
+      {
+        "lines": "101100",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "泰",
+            "yang_from": 2,
+            "yang_to": 4
+          }
+        ]
+      },
+      {
+        "lines": "101101",
+        "yang_count": 4,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "大壯",
+            "yang_from": 2,
+            "yang_to": 6
+          },
+          {
+            "root": "遯",
+            "yang_from": 5,
+            "yang_to": 1
+          }
+        ]
+      },
+      {
+        "lines": "101110",
+        "yang_count": 4,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "大壯",
+            "yang_from": 2,
+            "yang_to": 5
+          },
+          {
+            "root": "遯",
+            "yang_from": 6,
+            "yang_to": 1
+          }
+        ]
+      },
+      {
+        "lines": "101111",
+        "yang_count": 5,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "夬",
+            "yang_from": 2,
+            "yang_to": 6
+          },
+          {
+            "root": "姤",
+            "yang_from": 2,
+            "yang_to": 1
+          }
+        ]
+      },
+      {
+        "lines": "110000",
+        "yang_count": 2,
+        "is_message_or_pure": true,
+        "one_exchange": []
+      },
+      {
+        "lines": "110001",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "泰",
+            "yang_from": 3,
+            "yang_to": 6
+          }
+        ]
+      },
+      {
+        "lines": "110010",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "泰",
+            "yang_from": 3,
+            "yang_to": 5
+          }
+        ]
+      },
+      {
+        "lines": "110011",
+        "yang_count": 4,
+        "is_message_or_pure": false,
+        "one_exchange": [],
+        "name": "中孚"
+      },
+      {
+        "lines": "110100",
+        "yang_count": 3,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "泰",
+            "yang_from": 3,
+            "yang_to": 4
+          }
+        ]
+      },
+      {
+        "lines": "110101",
+        "yang_count": 4,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "大壯",
+            "yang_from": 3,
+            "yang_to": 6
+          }
+        ]
+      },
+      {
+        "lines": "110110",
+        "yang_count": 4,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "大壯",
+            "yang_from": 3,
+            "yang_to": 5
+          }
+        ]
+      },
+      {
+        "lines": "110111",
+        "yang_count": 5,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "夬",
+            "yang_from": 3,
+            "yang_to": 6
+          },
+          {
+            "root": "姤",
+            "yang_from": 3,
+            "yang_to": 1
+          }
+        ]
+      },
+      {
+        "lines": "111000",
+        "yang_count": 3,
+        "is_message_or_pure": true,
+        "one_exchange": []
+      },
+      {
+        "lines": "111001",
+        "yang_count": 4,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "大壯",
+            "yang_from": 4,
+            "yang_to": 6
+          }
+        ]
+      },
+      {
+        "lines": "111010",
+        "yang_count": 4,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "大壯",
+            "yang_from": 4,
+            "yang_to": 5
+          }
+        ]
+      },
+      {
+        "lines": "111011",
+        "yang_count": 5,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "夬",
+            "yang_from": 4,
+            "yang_to": 6
+          },
+          {
+            "root": "姤",
+            "yang_from": 4,
+            "yang_to": 1
+          }
+        ]
+      },
+      {
+        "lines": "111100",
+        "yang_count": 4,
+        "is_message_or_pure": true,
+        "one_exchange": []
+      },
+      {
+        "lines": "111101",
+        "yang_count": 5,
+        "is_message_or_pure": false,
+        "one_exchange": [
+          {
+            "root": "夬",
+            "yang_from": 5,
+            "yang_to": 6
+          },
+          {
+            "root": "姤",
+            "yang_from": 5,
+            "yang_to": 1
+          }
+        ]
+      },
+      {
+        "lines": "111110",
+        "yang_count": 5,
+        "is_message_or_pure": true,
+        "one_exchange": [
+          {
+            "root": "姤",
+            "yang_from": 6,
+            "yang_to": 1
+          }
+        ]
+      },
+      {
+        "lines": "111111",
+        "yang_count": 6,
+        "is_message_or_pure": true,
+        "one_exchange": [],
+        "name": "乾"
+      }
+    ]
+  },
+  "yunqi": {
+    "anchor": "甲子从指数0起，所有交刻用相对甲子起刻的正余数，非现代即时钟点。",
+    "rule": "天符是中运同司天，岁会是中运合年支规定，同天或同岁会另依在泉和太少，太乙是天符岁会重合。",
+    "mark_counts": {
+      "歲會": 8,
+      "同天符": 6,
+      "同歲會": 6,
+      "天符": 12,
+      "太乙天符": 4
+    },
+    "year_union_count": 26,
+    "pairs_split_by_suihui": [
+      [
+        "丁卯",
+        "丁酉"
+      ],
+      [
+        "丙子",
+        "丙午"
+      ],
+      [
+        "乙酉",
+        "乙卯"
+      ],
+      [
+        "戊子",
+        "戊午"
+      ]
+    ],
+    "base_groups": 30,
+    "after_suihui": 34,
+    "after_phase": 60,
+    "rows": [
+      {
+        "index_from_jiazi": 0,
+        "year": "甲子",
+        "annual_movement": "土",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陰君火",
+        "lower_qi": "陽明燥金",
+        "guest_steps": [
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 1,
+        "year": "乙丑",
+        "annual_movement": "金",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "太陰濕土",
+        "lower_qi": "太陽寒水",
+        "guest_steps": [
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 2,
+        "year": "丙寅",
+        "annual_movement": "水",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陽相火",
+        "lower_qi": "厥陰風木",
+        "guest_steps": [
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 3,
+        "year": "丁卯",
+        "annual_movement": "木",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "陽明燥金",
+        "lower_qi": "少陰君火",
+        "guest_steps": [
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": [
+          "歲會"
+        ]
+      },
+      {
+        "index_from_jiazi": 4,
+        "year": "戊辰",
+        "annual_movement": "火",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "太陽寒水",
+        "lower_qi": "太陰濕土",
+        "guest_steps": [
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 5,
+        "year": "己巳",
+        "annual_movement": "土",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "厥陰風木",
+        "lower_qi": "少陽相火",
+        "guest_steps": [
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 6,
+        "year": "庚午",
+        "annual_movement": "金",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陰君火",
+        "lower_qi": "陽明燥金",
+        "guest_steps": [
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": [
+          "同天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 7,
+        "year": "辛未",
+        "annual_movement": "水",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "太陰濕土",
+        "lower_qi": "太陽寒水",
+        "guest_steps": [
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": [
+          "同歲會"
+        ]
+      },
+      {
+        "index_from_jiazi": 8,
+        "year": "壬申",
+        "annual_movement": "木",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陽相火",
+        "lower_qi": "厥陰風木",
+        "guest_steps": [
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": [
+          "同天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 9,
+        "year": "癸酉",
+        "annual_movement": "火",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "陽明燥金",
+        "lower_qi": "少陰君火",
+        "guest_steps": [
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": [
+          "同歲會"
+        ]
+      },
+      {
+        "index_from_jiazi": 10,
+        "year": "甲戌",
+        "annual_movement": "土",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "太陽寒水",
+        "lower_qi": "太陰濕土",
+        "guest_steps": [
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": [
+          "歲會",
+          "同天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 11,
+        "year": "乙亥",
+        "annual_movement": "金",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "厥陰風木",
+        "lower_qi": "少陽相火",
+        "guest_steps": [
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 12,
+        "year": "丙子",
+        "annual_movement": "水",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陰君火",
+        "lower_qi": "陽明燥金",
+        "guest_steps": [
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": [
+          "歲會"
+        ]
+      },
+      {
+        "index_from_jiazi": 13,
+        "year": "丁丑",
+        "annual_movement": "木",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "太陰濕土",
+        "lower_qi": "太陽寒水",
+        "guest_steps": [
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 14,
+        "year": "戊寅",
+        "annual_movement": "火",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陽相火",
+        "lower_qi": "厥陰風木",
+        "guest_steps": [
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": [
+          "天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 15,
+        "year": "己卯",
+        "annual_movement": "土",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "陽明燥金",
+        "lower_qi": "少陰君火",
+        "guest_steps": [
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 16,
+        "year": "庚辰",
+        "annual_movement": "金",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "太陽寒水",
+        "lower_qi": "太陰濕土",
+        "guest_steps": [
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 17,
+        "year": "辛巳",
+        "annual_movement": "水",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "厥陰風木",
+        "lower_qi": "少陽相火",
+        "guest_steps": [
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 18,
+        "year": "壬午",
+        "annual_movement": "木",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陰君火",
+        "lower_qi": "陽明燥金",
+        "guest_steps": [
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 19,
+        "year": "癸未",
+        "annual_movement": "火",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "太陰濕土",
+        "lower_qi": "太陽寒水",
+        "guest_steps": [
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 20,
+        "year": "甲申",
+        "annual_movement": "土",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陽相火",
+        "lower_qi": "厥陰風木",
+        "guest_steps": [
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 21,
+        "year": "乙酉",
+        "annual_movement": "金",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "陽明燥金",
+        "lower_qi": "少陰君火",
+        "guest_steps": [
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": [
+          "天符",
+          "歲會",
+          "太乙天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 22,
+        "year": "丙戌",
+        "annual_movement": "水",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "太陽寒水",
+        "lower_qi": "太陰濕土",
+        "guest_steps": [
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": [
+          "天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 23,
+        "year": "丁亥",
+        "annual_movement": "木",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "厥陰風木",
+        "lower_qi": "少陽相火",
+        "guest_steps": [
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": [
+          "天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 24,
+        "year": "戊子",
+        "annual_movement": "火",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陰君火",
+        "lower_qi": "陽明燥金",
+        "guest_steps": [
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": [
+          "天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 25,
+        "year": "己丑",
+        "annual_movement": "土",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "太陰濕土",
+        "lower_qi": "太陽寒水",
+        "guest_steps": [
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": [
+          "天符",
+          "歲會",
+          "太乙天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 26,
+        "year": "庚寅",
+        "annual_movement": "金",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陽相火",
+        "lower_qi": "厥陰風木",
+        "guest_steps": [
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 27,
+        "year": "辛卯",
+        "annual_movement": "水",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "陽明燥金",
+        "lower_qi": "少陰君火",
+        "guest_steps": [
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 28,
+        "year": "壬辰",
+        "annual_movement": "木",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "太陽寒水",
+        "lower_qi": "太陰濕土",
+        "guest_steps": [
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 29,
+        "year": "癸巳",
+        "annual_movement": "火",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "厥陰風木",
+        "lower_qi": "少陽相火",
+        "guest_steps": [
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": [
+          "同歲會"
+        ]
+      },
+      {
+        "index_from_jiazi": 30,
+        "year": "甲午",
+        "annual_movement": "土",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陰君火",
+        "lower_qi": "陽明燥金",
+        "guest_steps": [
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 31,
+        "year": "乙未",
+        "annual_movement": "金",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "太陰濕土",
+        "lower_qi": "太陽寒水",
+        "guest_steps": [
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 32,
+        "year": "丙申",
+        "annual_movement": "水",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陽相火",
+        "lower_qi": "厥陰風木",
+        "guest_steps": [
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 33,
+        "year": "丁酉",
+        "annual_movement": "木",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "陽明燥金",
+        "lower_qi": "少陰君火",
+        "guest_steps": [
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 34,
+        "year": "戊戌",
+        "annual_movement": "火",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "太陽寒水",
+        "lower_qi": "太陰濕土",
+        "guest_steps": [
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 35,
+        "year": "己亥",
+        "annual_movement": "土",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "厥陰風木",
+        "lower_qi": "少陽相火",
+        "guest_steps": [
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 36,
+        "year": "庚子",
+        "annual_movement": "金",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陰君火",
+        "lower_qi": "陽明燥金",
+        "guest_steps": [
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": [
+          "同天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 37,
+        "year": "辛丑",
+        "annual_movement": "水",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "太陰濕土",
+        "lower_qi": "太陽寒水",
+        "guest_steps": [
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": [
+          "同歲會"
+        ]
+      },
+      {
+        "index_from_jiazi": 38,
+        "year": "壬寅",
+        "annual_movement": "木",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陽相火",
+        "lower_qi": "厥陰風木",
+        "guest_steps": [
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": [
+          "同天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 39,
+        "year": "癸卯",
+        "annual_movement": "火",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "陽明燥金",
+        "lower_qi": "少陰君火",
+        "guest_steps": [
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": [
+          "同歲會"
+        ]
+      },
+      {
+        "index_from_jiazi": 40,
+        "year": "甲辰",
+        "annual_movement": "土",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "太陽寒水",
+        "lower_qi": "太陰濕土",
+        "guest_steps": [
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": [
+          "歲會",
+          "同天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 41,
+        "year": "乙巳",
+        "annual_movement": "金",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "厥陰風木",
+        "lower_qi": "少陽相火",
+        "guest_steps": [
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 42,
+        "year": "丙午",
+        "annual_movement": "水",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陰君火",
+        "lower_qi": "陽明燥金",
+        "guest_steps": [
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 43,
+        "year": "丁未",
+        "annual_movement": "木",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "太陰濕土",
+        "lower_qi": "太陽寒水",
+        "guest_steps": [
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 44,
+        "year": "戊申",
+        "annual_movement": "火",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陽相火",
+        "lower_qi": "厥陰風木",
+        "guest_steps": [
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": [
+          "天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 45,
+        "year": "己酉",
+        "annual_movement": "土",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "陽明燥金",
+        "lower_qi": "少陰君火",
+        "guest_steps": [
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 46,
+        "year": "庚戌",
+        "annual_movement": "金",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "太陽寒水",
+        "lower_qi": "太陰濕土",
+        "guest_steps": [
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 47,
+        "year": "辛亥",
+        "annual_movement": "水",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "厥陰風木",
+        "lower_qi": "少陽相火",
+        "guest_steps": [
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 48,
+        "year": "壬子",
+        "annual_movement": "木",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陰君火",
+        "lower_qi": "陽明燥金",
+        "guest_steps": [
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 49,
+        "year": "癸丑",
+        "annual_movement": "火",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "太陰濕土",
+        "lower_qi": "太陽寒水",
+        "guest_steps": [
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 50,
+        "year": "甲寅",
+        "annual_movement": "土",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陽相火",
+        "lower_qi": "厥陰風木",
+        "guest_steps": [
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 51,
+        "year": "乙卯",
+        "annual_movement": "金",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "陽明燥金",
+        "lower_qi": "少陰君火",
+        "guest_steps": [
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": [
+          "天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 52,
+        "year": "丙辰",
+        "annual_movement": "水",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "太陽寒水",
+        "lower_qi": "太陰濕土",
+        "guest_steps": [
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": [
+          "天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 53,
+        "year": "丁巳",
+        "annual_movement": "木",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "厥陰風木",
+        "lower_qi": "少陽相火",
+        "guest_steps": [
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": [
+          "天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 54,
+        "year": "戊午",
+        "annual_movement": "火",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陰君火",
+        "lower_qi": "陽明燥金",
+        "guest_steps": [
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": [
+          "天符",
+          "歲會",
+          "太乙天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 55,
+        "year": "己未",
+        "annual_movement": "土",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "太陰濕土",
+        "lower_qi": "太陽寒水",
+        "guest_steps": [
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": [
+          "天符",
+          "歲會",
+          "太乙天符"
+        ]
+      },
+      {
+        "index_from_jiazi": 56,
+        "year": "庚申",
+        "annual_movement": "金",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "少陽相火",
+        "lower_qi": "厥陰風木",
+        "guest_steps": [
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木"
+        ],
+        "seasonal_stage_phase_ke": 0,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 57,
+        "year": "辛酉",
+        "annual_movement": "水",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "陽明燥金",
+        "lower_qi": "少陰君火",
+        "guest_steps": [
+          "太陰濕土",
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火"
+        ],
+        "seasonal_stage_phase_ke": 25,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 58,
+        "year": "壬戌",
+        "annual_movement": "木",
+        "excess_or_deficiency": "太過",
+        "upper_qi": "太陽寒水",
+        "lower_qi": "太陰濕土",
+        "guest_steps": [
+          "少陽相火",
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土"
+        ],
+        "seasonal_stage_phase_ke": 50,
+        "year_alignments": []
+      },
+      {
+        "index_from_jiazi": 59,
+        "year": "癸亥",
+        "annual_movement": "火",
+        "excess_or_deficiency": "不及",
+        "upper_qi": "厥陰風木",
+        "lower_qi": "少陽相火",
+        "guest_steps": [
+          "陽明燥金",
+          "太陽寒水",
+          "厥陰風木",
+          "少陰君火",
+          "太陰濕土",
+          "少陽相火"
+        ],
+        "seasonal_stage_phase_ke": 75,
+        "year_alignments": [
+          "同歲會"
+        ]
+      }
+    ]
+  }
+}
