@@ -1,0 +1,337 @@
+{
+  "type": "数学抽象。原典只供状态和先后规则，以下算式不估计历史或自然参数。",
+  "messages": {
+    "orbit": [
+      {
+        "phase": 0,
+        "gua": "復",
+        "bits": "100000",
+        "yang": 1,
+        "prior_yang": 0,
+        "next_gua": "臨",
+        "next_yang": 2
+      },
+      {
+        "phase": 1,
+        "gua": "臨",
+        "bits": "110000",
+        "yang": 2,
+        "prior_yang": 1,
+        "next_gua": "泰",
+        "next_yang": 3
+      },
+      {
+        "phase": 2,
+        "gua": "泰",
+        "bits": "111000",
+        "yang": 3,
+        "prior_yang": 2,
+        "next_gua": "大壯",
+        "next_yang": 4
+      },
+      {
+        "phase": 3,
+        "gua": "大壯",
+        "bits": "111100",
+        "yang": 4,
+        "prior_yang": 3,
+        "next_gua": "夬",
+        "next_yang": 5
+      },
+      {
+        "phase": 4,
+        "gua": "夬",
+        "bits": "111110",
+        "yang": 5,
+        "prior_yang": 4,
+        "next_gua": "乾",
+        "next_yang": 6
+      },
+      {
+        "phase": 5,
+        "gua": "乾",
+        "bits": "111111",
+        "yang": 6,
+        "prior_yang": 5,
+        "next_gua": "姤",
+        "next_yang": 5
+      },
+      {
+        "phase": 6,
+        "gua": "姤",
+        "bits": "011111",
+        "yang": 5,
+        "prior_yang": 6,
+        "next_gua": "遯",
+        "next_yang": 4
+      },
+      {
+        "phase": 7,
+        "gua": "遯",
+        "bits": "001111",
+        "yang": 4,
+        "prior_yang": 5,
+        "next_gua": "否",
+        "next_yang": 3
+      },
+      {
+        "phase": 8,
+        "gua": "否",
+        "bits": "000111",
+        "yang": 3,
+        "prior_yang": 4,
+        "next_gua": "觀",
+        "next_yang": 2
+      },
+      {
+        "phase": 9,
+        "gua": "觀",
+        "bits": "000011",
+        "yang": 2,
+        "prior_yang": 3,
+        "next_gua": "剝",
+        "next_yang": 1
+      },
+      {
+        "phase": 10,
+        "gua": "剝",
+        "bits": "000001",
+        "yang": 1,
+        "prior_yang": 2,
+        "next_gua": "坤",
+        "next_yang": 0
+      },
+      {
+        "phase": 11,
+        "gua": "坤",
+        "bits": "000000",
+        "yang": 0,
+        "prior_yang": 1,
+        "next_gua": "復",
+        "next_yang": 1
+      }
+    ],
+    "next_yang_options": {
+      "0": [
+        1
+      ],
+      "1": [
+        0,
+        2
+      ],
+      "2": [
+        1,
+        3
+      ],
+      "3": [
+        2,
+        4
+      ],
+      "4": [
+        3,
+        5
+      ],
+      "5": [
+        4,
+        6
+      ],
+      "6": [
+        5
+      ]
+    }
+  },
+  "minimal_routes": {
+    "start": "110000",
+    "goal": "001100",
+    "routes": [
+      {
+        "intermediate": "011000",
+        "moves": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "intermediate": "010100",
+        "moves": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "intermediate": "101000",
+        "moves": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "intermediate": "100100",
+        "moves": [
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      }
+    ]
+  },
+  "equal_year_5x6": {
+    "grid_denominator": 30,
+    "unit_days": 12.175,
+    "fixed_offset_in_years": {
+      "boundary_coincidence": "30δ ∈ ℤ",
+      "coincident_boundaries_if_aligned": 1,
+      "coincident_boundaries_if_unaligned": 0,
+      "distinct_pairs_if_aligned": 10,
+      "distinct_pairs_if_unaligned": 11
+    },
+    "joint_segments": [
+      {
+        "lo": 0,
+        "hi": 5,
+        "movement": 1,
+        "qi": 1,
+        "length_days": 60.875
+      },
+      {
+        "lo": 5,
+        "hi": 6,
+        "movement": 1,
+        "qi": 2,
+        "length_days": 12.175
+      },
+      {
+        "lo": 6,
+        "hi": 10,
+        "movement": 2,
+        "qi": 2,
+        "length_days": 48.7
+      },
+      {
+        "lo": 10,
+        "hi": 12,
+        "movement": 2,
+        "qi": 3,
+        "length_days": 24.35
+      },
+      {
+        "lo": 12,
+        "hi": 15,
+        "movement": 3,
+        "qi": 3,
+        "length_days": 36.525
+      },
+      {
+        "lo": 15,
+        "hi": 18,
+        "movement": 3,
+        "qi": 4,
+        "length_days": 36.525
+      },
+      {
+        "lo": 18,
+        "hi": 20,
+        "movement": 4,
+        "qi": 4,
+        "length_days": 24.35
+      },
+      {
+        "lo": 20,
+        "hi": 24,
+        "movement": 4,
+        "qi": 5,
+        "length_days": 48.7
+      },
+      {
+        "lo": 24,
+        "hi": 25,
+        "movement": 5,
+        "qi": 5,
+        "length_days": 12.175
+      },
+      {
+        "lo": 25,
+        "hi": 30,
+        "movement": 5,
+        "qi": 6,
+        "length_days": 60.875
+      }
+    ]
+  },
+  "delay_synthetic": {
+    "initial_states": [
+      "1",
+      "1"
+    ],
+    "gain_series": {
+      "1/2": [
+        "1",
+        "1",
+        "1/2",
+        "0",
+        "-1/4",
+        "-1/4",
+        "-1/8",
+        "0",
+        "1/16",
+        "1/16",
+        "1/32",
+        "0",
+        "-1/64"
+      ],
+      "1": [
+        "1",
+        "1",
+        "0",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "-1",
+        "-1",
+        "0",
+        "1"
+      ],
+      "5/4": [
+        "1",
+        "1",
+        "-1/4",
+        "-3/2",
+        "-19/16",
+        "11/16",
+        "139/64",
+        "21/16",
+        "-359/256",
+        "-779/256",
+        "-1321/1024",
+        "1287/512",
+        "16901/4096"
+      ]
+    }
+  }
+}
