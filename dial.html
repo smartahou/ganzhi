@@ -65,6 +65,7 @@
   .sector:hover { fill: rgba(201,168,106,0.07); }
   #tip {
     position: fixed; pointer-events: auto; z-index: 10; max-width: 330px;
+    max-height: calc(100vh - 36px); overflow-y: auto;
     background: #1c2029; border: 1px solid var(--gold-dim); border-radius: 7px;
     padding: 9px 12px; font-size: 12.5px; line-height: 1.65; display: none;
     box-shadow: 0 6px 24px rgba(0,0,0,.5);
@@ -269,6 +270,12 @@ const DATA = {"meta": {"title": "历史干支实验室·历史事件样本", "ve
     }, g);
     dot._ev = ev;
   }
+  for (const gz of Object.keys(slotEvents)) {
+    slotEvents[gz].sort((a, b) => {
+      const sa = a.gregorian.start, sb = b.gregorian.start;
+      return (sa.year - sb.year) || ((sa.month || 0) - (sb.month || 0)) || ((sa.day || 0) - (sb.day || 0));
+    });
+  }
 
   // 提示框
   function showTip(ev, x, y, list) {
@@ -304,7 +311,9 @@ const DATA = {"meta": {"title": "历史干支实验室·历史事件样本", "ve
       '<div class="t-line">' + ev.period + ' · ' + ev.category + ' · ' + (s === "?" ? "未评价（score=null：进事实频率、不进吉凶统计）" : "评分 " + s + " " + sn) + '</div>' +
       (ev.historical_arc ? '<div class="t-line" style="margin-top:3px;color:#8d8676">脉络：' + ev.historical_arc.causal_status + '（详见表格视图）</div>' : "") +
       (tags.length ? '<div style="margin-top:4px">' + tags.join("") + '</div>' : "") +
-      listHtml;
+      listHtml +
+      '<div class="t-link" style="margin-top:5px;border-top:1px solid #2a2f3a;padding-top:5px">' +
+      '<a href="research.html#eventEntry" style="color:inherit">去研究工作台按事件或日期检索 →</a></div>';
     tip.style.display = "block";
     const pad = 14;
     let left = x + pad, top = y + pad;
@@ -358,7 +367,7 @@ const DATA = {"meta": {"title": "历史干支实验室·历史事件样本", "ve
       const first = list[0];
       const rect = svg.getBoundingClientRect();
       showTip(first, clientX != null ? clientX : rect.left + rect.width / 2,
-        clientY != null ? clientY : rect.top + 60, list);
+        clientY != null ? clientY : rect.top + rect.height / 2, list);
     } else if (!selectedGz) {
       pinned = false;
       tip.style.display = "none";
@@ -449,6 +458,12 @@ const DATA = {"meta": {"title": "历史干支实验室·历史事件样本", "ve
     " · 未评价 " + (count["?"] || 0) +
     " · 覆盖年干支 " + new Set(DATA.events.map(e => e.ganzhi.year).filter(Boolean)).size + "/60" +
     " · 数据 v" + meta.version + "（" + meta.generated_at + "）";
+
+  // 深链：dial.html?gz=甲子
+  const gzParam = new URLSearchParams(location.search).get("gz");
+  if (gzParam && gzIndex(gzParam) >= 0) {
+    requestAnimationFrame(() => selectSector(gzParam, null, null));
+  }
 })();
 </script>
 </body>

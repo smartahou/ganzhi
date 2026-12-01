@@ -2483,6 +2483,10 @@ TEMPLATE = r"""<!DOCTYPE html>
   .cycle-detail .k { color: var(--faint); font-size: 10.5px; }
   .cycle-detail .v { color: var(--gold-soft); font-family: var(--serif); font-size: 18px; }
   .cycle-detail .s { color: var(--muted); font-size: 10.5px; }
+  .mech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 10px; }
+  .mech-card { background: var(--panel2); padding: 10px 12px; min-width: 0; }
+  .mech-card .k { color: var(--gold-dim); font-size: 10.5px; letter-spacing: .08em; }
+  .mech-card p { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
 
   .delay-chart { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-top: 12px; }
   .delay-chart svg { width: 100%; height: auto; display: block; }
@@ -2593,6 +2597,18 @@ TEMPLATE = r"""<!DOCTYPE html>
   .event-data .s { color: var(--muted); font-size: 10px; line-height: 1.5; }
   .event-links { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 8px; }
   .event-links b { color: var(--faint); font-size: 10.5px; font-weight: 400; }
+  .event-timeline { margin: 8px 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg2); padding: 4px 8px 2px; }
+  .event-timeline svg { width: 100%; height: auto; display: block; }
+  .event-timeline .tl-axis { stroke: var(--line2); stroke-width: 1; }
+  .event-timeline .tl-tick { stroke: #5c6373; stroke-width: 1.4; opacity: .75; }
+  .event-timeline .tl-ev { cursor: pointer; }
+  .event-timeline .tl-ev:hover .tl-tick { stroke: var(--gold); opacity: 1; }
+  .event-timeline .tl-ev:focus-visible { outline: none; }
+  .event-timeline .tl-ev:focus-visible .tl-tick { stroke: var(--gold); stroke-width: 2.4; }
+  .event-timeline .tl-ev.cur .tl-tick { stroke: var(--gold); stroke-width: 2.6; opacity: 1; }
+  .event-timeline .tl-dot { fill: var(--gold); }
+  .event-timeline .tl-label { fill: var(--faint); font-size: 9px; font-family: var(--mono); }
+  .event-timeline .tl-cap { color: var(--faint); font-size: 10px; padding: 0 2px 4px; }
   .event-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
   .event-col { border-top: 1px solid var(--line); padding-top: 8px; min-width: 0; }
   .event-col h4 { margin: 0 0 5px; font-size: 10.5px; color: var(--gold-dim); font-family: var(--mono); letter-spacing: .08em; font-weight: 400; }
@@ -2805,6 +2821,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .yq-grid { grid-template-columns: repeat(6, 1fr); }
     .hyp-metrics { grid-template-columns: 1fr; }
     .cycle-detail { grid-template-columns: 1fr 1fr; }
+    .mech-grid { grid-template-columns: 1fr; }
     .phase-stats { grid-template-columns: 1fr 1fr; }
     .ph-grid { grid-template-columns: repeat(6, 1fr); }
     .scope-flow { grid-template-columns: 1fr; }
@@ -2920,6 +2937,7 @@ TEMPLATE = r"""<!DOCTYPE html>
         <div class="event-picks" id="eventPicks"></div>
       </div>
       <div class="fine" id="eventCount" style="margin-top:-4px;"></div>
+      <div class="event-timeline" id="eventTimeline"></div>
       <div class="event-matches" id="eventMatches"></div>
       <div id="eventResult"></div>
     </div>
@@ -3068,6 +3086,26 @@ TEMPLATE = r"""<!DOCTYPE html>
             这只是等步模型，不代作非均匀现代定气或实测物候。
           </div>
         </div>
+        <details class="appendix" style="margin-top:14px;">
+          <summary>多层周期与历史状态演变 · 理论机制（未实证）</summary>
+          <div class="appendix-body">
+            <div class="mech-grid">
+              <div class="mech-card">
+                <div class="k">周期叠加</div>
+                <p>年、月、日柱各有独立的六十甲子相位；把多条周期叠在一起，只能先得到记号层面的对齐与错位，是否对应可检验的历史效应尚未验证。</p>
+              </div>
+              <div class="mech-card">
+                <div class="k">历史事件序列</div>
+                <p>把已索引事件按日期排序，可观察相邻事件在干支、评价与争议标记上的承接或反转；序列邻接本身不是因果链，页面只提供浏览与定位。</p>
+              </div>
+              <div class="mech-card">
+                <div class="k">压力累积</div>
+                <p>若把连续负面评价或争议视作“压力”，须先定义窗口、权重与阈值，并预先固定判据；目前尚未定义，故不展示任何累积读数或结果。</p>
+              </div>
+            </div>
+            <p class="fine" style="margin:10px 0 0;">以上是后续研究的设计假设与展示边界，不是已经完成的实验结果；不进入实证统计，也不改变现有 A/B/C 与主库结论。</p>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -3297,6 +3335,12 @@ TEMPLATE = r"""<!DOCTYPE html>
     </div>
 
     <div class="stat-strip" id="empStatStrip"></div>
+
+    <div class="notice-block">
+      <b>统计指标口径（全页统一）：</b>覆盖率 = 覆盖 / 可判 N；全体准确率 = 正确 / 可判 N（弃判计为未中）；
+      平衡准确率 =（TPR + TNR）/ 2，<strong>仅基于覆盖样本</strong>，覆盖外不计；覆盖准确率 = 正确 / 覆盖。
+      多数类基线覆盖全部可判样本，因此覆盖率 100%、平衡准确率 50%。部分覆盖模型的覆盖准确率不能替代全体准确率。
+    </div>
 
     <h3 class="subhead">主库六十甲子：全局随机化检验</h3>
     <div class="table-wrap" id="cohortTable"></div>
@@ -3569,6 +3613,36 @@ const D = __PAYLOAD__;
       '</span></div><div class="chain-steps">' + steps + "</div></div>";
   }
 
+  function renderEventTimeline(currentId) {
+    const list = EVENT_ENTRY.events;
+    const years = list.map((e) => parseInt(e.dateKey.slice(0, 4), 10));
+    const minY = Math.min.apply(null, years), maxY = Math.max.apply(null, years);
+    const W = 1000, H = 62, L = 24, R = 24, TOP = 16, BOT = 40;
+    const x = (y) => L + (y - minY) / Math.max(1, maxY - minY) * (W - L - R);
+    const ticks = list.map((e) => {
+      const cur = e.id === currentId;
+      const xx = x(parseInt(e.dateKey.slice(0, 4), 10)).toFixed(1);
+      return '<g class="tl-ev' + (cur ? " cur" : "") + '" data-event="' + esc(e.id) +
+        '" tabindex="0" role="button" aria-label="' + esc(e.name + " " + e.dateKey) + '">' +
+        "<title>" + esc(e.dateKey + " · " + e.name) + "</title>" +
+        '<line class="tl-tick" x1="' + xx + '" y1="' + TOP + '" x2="' + xx + '" y2="' + BOT + '"></line>' +
+        (cur ? '<circle class="tl-dot" cx="' + xx + '" cy="' + (TOP - 5) + '" r="3"></circle>' : "") +
+        "</g>";
+    }).join("");
+    const step = maxY - minY > 1400 ? 500 : 200;
+    let labels = "";
+    for (let y = Math.ceil(minY / step) * step; y <= maxY; y += step) {
+      labels += '<text class="tl-label" x="' + x(y).toFixed(1) + '" y="' + (H - 4) +
+        '" text-anchor="middle">' + (y <= 0 ? "前" + (-y) : y) + "</text>";
+    }
+    $("#eventTimeline").innerHTML =
+      '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="A 级日精度事件时间轴">' +
+      '<line class="tl-axis" x1="' + L + '" y1="' + BOT + '" x2="' + (W - R) + '" y2="' + BOT + '"></line>' +
+      ticks + labels + "</svg>" +
+      '<div class="tl-cap">' + list.length + " 条已索引事件的时序位置（公元 " + minY + "–" + maxY +
+      "）· 点击刻度切换事件；仅示先后，不作密度或因果结论。</div>";
+  }
+
   function renderEventResult(e) {
     if (!e) return;
     const research = e.research.length ? refLinks(e.research) :
@@ -3605,10 +3679,13 @@ const D = __PAYLOAD__;
       "</div>" +
       '<div class="event-links"><b>原文入口</b>' +
       (e.sources.length ? refLinks(eventSources(e)) : '<span class="event-blank">未登记</span>') +
-      '<a href="' + esc(e.viewer) + '">数据视图 · 同年记录 →</a></div>' +
+      '<a href="' + esc(e.viewer) + '">数据视图 · 同年记录 →</a>' +
+      (e.year && e.year !== "—" ? '<a href="dial.html?gz=' + encodeURIComponent(e.year) + '">圆盘 · 该年干支 →</a>' : "") +
+      "</div>" +
       '<div class="event-cols"><div class="event-col"><h4>适用规则</h4>' + rules +
       '</div><div class="event-col"><h4>相关研究</h4>' + research + "</div></div>" +
       review + eventChainHtml(e) + jump + nav;
+    renderEventTimeline(e.id);
   }
 
   function renderEventEmpty(dateKey) {
@@ -3627,6 +3704,7 @@ const D = __PAYLOAD__;
       '<button class="chip" data-event="' + esc(prev.id) + '">← ' + esc(prev.name) + " · " + esc(prev.dateKey) + "</button>" +
       '<button class="chip" data-event="' + esc(next.id) + '">' + esc(next.name) + " · " + esc(next.dateKey) + " →</button></div>" +
       '<div class="event-links"><a href="index.html">打开数据视图 →</a></div>';
+    renderEventTimeline(null);
   }
 
   function selectEvent(eid) {
@@ -3652,8 +3730,17 @@ const D = __PAYLOAD__;
       EVENT_ENTRY.event_total + " 条 · " + EVENT_ENTRY.criteria + " · 公元 " +
       EVENT_ENTRY.date_range + " 年 · 日期为推算格里历";
     selectEvent(EVENT_ENTRY.default);
+    const wanted = new URLSearchParams(location.search).get("event");
+    if (wanted && EVENT_ENTRY.events.some((x) => x.id === wanted)) selectEvent(wanted);
 
     sel.addEventListener("change", function () { selectEvent(this.value); });
+    $("#eventTimeline").addEventListener("keydown", (ev) => {
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      const g = ev.target.closest("[data-event]");
+      if (!g) return;
+      ev.preventDefault();
+      selectEvent(g.getAttribute("data-event"));
+    });
     $("#eventDate").addEventListener("change", function () {
       const key = this.value;
       const matches = EVENT_ENTRY.events.filter((e) => e.dateKey === key);
@@ -4927,7 +5014,7 @@ const D = __PAYLOAD__;
       { name: "C 合成", coverage: cm.coverage, accuracy: cm.accuracy,
         balanced: cm.covered_balanced, abstain: cm.abstain }
     ], mm.n_scorable, mm.majority);
-    $("#tyScoreNote").innerHTML = "统一口径：全体准确率 = 正确 / 可判 N，弃判计为未中；平衡准确率按覆盖行计；覆盖率与弃判单列。" +
+    $("#tyScoreNote").innerHTML = "统一口径：全体准确率 = 正确 / 可判 N，弃判计为未中；平衡准确率 = (TPR+TNR)/2，仅基于覆盖样本（覆盖外不计）；覆盖率与弃判单列。" +
       " 多数类行按全判多数类计，平衡准确率 50.0%。原报告的覆盖准确率保留：A " +
       pct(am.covered_accuracy) + "、B " + pct(bm.covered_accuracy) + "、C " + pct(cm.covered_accuracy) +
       "；原报告整体（/64）A " + am.correct + "/64、B " + bm.correct + "/64，C 派生 " + cm.correct +
@@ -4960,7 +5047,7 @@ const D = __PAYLOAD__;
       renderTaiyi();
     }));
     const yset = yf.by_mode[tyMode].subsets[tyYinSubset];
-    $("#tyYinMeta").textContent = "统一口径：全体准确率按可判 N 计（弃判=未中） · 平衡准确率按覆盖行计 · 可评分 " +
+    $("#tyYinMeta").textContent = "统一口径：全体准确率按可判 N 计（弃判=未中） · 平衡准确率仅基于覆盖样本 · 可判 N " +
       yset.n + " · 多数类 " + pct(yset.majority) + "（" + yset.negatives + "/" + yset.n + " 全判无） · " +
       (tyMode === "any" ? "含委办" : "亲任");
     const yRows = ["A", "B", "C"].map((k) => ({
@@ -4973,7 +5060,7 @@ const D = __PAYLOAD__;
     $("#tyYindun").innerHTML = taiyiTable(yRows, yset.n, yset.majority);
     const yTotal = yf.by_mode[tyMode].subsets["合计72"];
     $("#tyYindunNote").textContent = "全体准确率按可判 " + yTotal.n +
-      " 计（弃判=未中），平衡准确率按覆盖行计。E-TF02 已暂结：合计 A/B/C 全体 " +
+      " 计（弃判=未中），平衡准确率仅基于覆盖样本（覆盖外不计）。E-TF02 已暂结：合计 A/B/C 全体 " +
       pct(yTotal.models.A.accuracy) + "/" + pct(yTotal.models.B.accuracy) + "/" +
       pct(yTotal.models.C.accuracy) + "，均不高于多数类 " + pct(yTotal.majority) +
       "；覆盖 " + yTotal.models.A.coverage + "/" + yTotal.models.B.coverage + "/" +
@@ -4985,7 +5072,7 @@ const D = __PAYLOAD__;
       '<p class="fine">当前显示：' + esc(modeLabel) + "。A/C 覆盖 " + am.coverage + "/" + mm.n_scorable +
       "，B 覆盖 " + bm.coverage + "/" + mm.n_scorable + "；B 的覆盖落在 A 的可判范围内，C 不增加覆盖。</p>" +
       '<div class="notice">C 是在看过现有 64 例及评分定义后形成的机械合成；阳遁没有独立留出，阴遁初录虽已出现，仍待第二方盲录。38/43 不是留出表现，也不能据此说 A 可以解释原文矛盾。</div>' +
-      '<div class="ph-note"><b>统一计分</b>：全体准确率按可判 N 计（弃判=未中），平衡准确率按覆盖行计，覆盖率单列。C 全体 ' +
+      '<div class="ph-note"><b>统一计分</b>：全体准确率按可判 N 计（弃判=未中），平衡准确率仅基于覆盖样本，覆盖率单列。C 全体 ' +
       pct(cm.accuracy) + " 对多数类 " + pct(mm.majority) + "；平衡 " + pct(cm.covered_balanced) +
       "；覆盖 " + cm.coverage + "/" + mm.n_scorable +
       "。多数类覆盖全样本，不能与部分覆盖模型直接等同。</div>" +

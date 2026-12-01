@@ -183,6 +183,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .kv .v { font-size: 13.5px; }
   .block { border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 12px; }
   .block h4 { margin: 0 0 6px; font-size: 13px; color: #d9d3c5; }
+  .cross-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; }
   .src-item { margin: 4px 0; font-size: 12.5px; color: #c8c2b4; }
   .src-item .role { color: var(--muted); }
   .src-item .vmark { font-size: 11px; padding: 0 4px; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); margin-left: 6px; }
@@ -877,6 +878,18 @@ function openDetail(id) {
   const altScores = (evl.alt_scores || []).map((a) =>
     "<span class='tag'>备选 " + scoreText(a.score) + "：" + esc(a.reason) + "</span>").join(" ");
 
+  const gzYear = gz.year || "";
+  const indexedInResearch = ev.evidence_grade === "A" && g.precision === "day" && ev.date_kind === "exact";
+  const crossHtml =
+    '<div class="block"><h4>跨视图关联</h4><div class="cross-links">' +
+    (gzYear
+      ? '<a href="dial.html?gz=' + encodeURIComponent(gzYear) + '">六十甲子圆盘 · 看 ' + esc(gzYear) + ' 年扇区 →</a>'
+      : '<span class="role">年干支缺失，圆盘无对应扇区</span>') +
+    (indexedInResearch
+      ? '<a href="research.html?event=' + encodeURIComponent(ev.id) + '">研究工作台 · 该事件 →</a>'
+      : '<a href="research.html#eventEntry">研究工作台 · 按日期或事件检索 →</a>') +
+    '</div><div class="role" style="margin-top:5px;font-size:11.5px;">只做跨页定位，不改变本页筛选与底层数据。</div></div>';
+
   const arcHtml = ev.historical_arc ? (() => {
     const arc = ev.historical_arc;
     const rows = (arc.chains || []).map((c) =>
@@ -931,6 +944,7 @@ function openDetail(id) {
         ev.evidence_grade + "</span>" +
         (hasVerified ? " 含已核对来源" : " 尚无已核对来源") + "</span>" +
     "</div></div>" +
+    crossHtml +
 
     '<div class="block"><h4>② 原始史料纪日</h4>' +
     '<div class="kv"><span class="k">史料原文日期</span><span class="v">' + esc(ev.original_date.text) + "</span></div>" +
