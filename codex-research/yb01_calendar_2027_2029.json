@@ -1,0 +1,28 @@
+{
+  "ephemeris_sha256": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+  "utc_grid_first": "2026-12-10T00:00:00+00:00",
+  "utc_grid_last": "2030-01-23T00:00:00+00:00",
+  "hourly_points": 27361,
+  "assumed_tai_minus_utc_s": 37,
+  "star_ra_deg": 68.98016279166666,
+  "star_dec_deg": 16.50930236111111,
+  "closest_minimum_to_threshold_deg": 6.80341987,
+  "closest_minimum_to_threshold_utc": "2030-01-15T18:00:00+00:00",
+  "annual_minima_hong_kong": {
+    "2027": {
+      "utc": "2027-12-12T22:00:00+00:00",
+      "angle_deg": 9.56385718
+    },
+    "2028": {
+      "utc": "2028-12-02T02:00:00+00:00",
+      "angle_deg": 8.3542601
+    },
+    "2029": {
+      "utc": "2029-11-22T04:00:00+00:00",
+      "angle_deg": 6.83001383
+    }
+  },
+  "groups_in_window": 0,
+  "events": [],
+  "excluded_by_window": []
+}

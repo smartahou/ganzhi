@@ -1,0 +1,1124 @@
+{
+  "study": "E-FY01 historical exploration only",
+  "station": "WGL",
+  "window": [
+    "1991-01-01",
+    "2020-12-31"
+  ],
+  "data_url": "https://data.weather.gov.hk/weatherAPI/cis/csvfile/WGL/ALL/daily_WGL_PDIR_ALL.csv",
+  "historical_wind_file_sha256": "d85a1e6bd92c0ac078a3e352bc477d5396e88b5e1db79d33ef073feb67ad7e32",
+  "original_flags": {
+    "": 658,
+    "#": 1655,
+    "C": 8645
+  },
+  "clean_days": 8645,
+  "bootstrap_seed": 20261201,
+  "metrics": {
+    "eligible_years": 19,
+    "missing_years": 11,
+    "A": {
+      "delta_mean": 0.021303258145363407,
+      "percentile_95": [
+        -0.021303258145363407,
+        0.06766917293233082
+      ]
+    },
+    "B": {
+      "delta_mean": 0.0137844611528822,
+      "percentile_95": [
+        -0.040100250626566414,
+        0.07142857142857142
+      ]
+    },
+    "A_minus_B": {
+      "delta_mean": 0.007518796992481207,
+      "percentile_95": [
+        -0.05388471177944862,
+        0.08270676691729323
+      ]
+    }
+  },
+  "groups": [
+    {
+      "year": 1991,
+      "winter_solstice": "1990-12-22",
+      "A": {
+        "center_date": "1991-04-06",
+        "center": {
+          "n": 2,
+          "se": 0
+        },
+        "before": {
+          "n": 1,
+          "se": 0
+        },
+        "after": {
+          "n": 1,
+          "se": 0
+        },
+        "delta": null
+      },
+      "B": {
+        "center_date": "1991-05-06",
+        "center": {
+          "n": 0,
+          "se": 0
+        },
+        "before": {
+          "n": 3,
+          "se": 0
+        },
+        "after": {
+          "n": 5,
+          "se": 2
+        },
+        "delta": null
+      }
+    },
+    {
+      "year": 1992,
+      "winter_solstice": "1991-12-22",
+      "A": {
+        "center_date": "1992-04-05",
+        "center": {
+          "n": 2,
+          "se": 0
+        },
+        "before": {
+          "n": 4,
+          "se": 1
+        },
+        "after": {
+          "n": 2,
+          "se": 0
+        },
+        "delta": null
+      },
+      "B": {
+        "center_date": "1992-05-05",
+        "center": {
+          "n": 4,
+          "se": 1
+        },
+        "before": {
+          "n": 3,
+          "se": 0
+        },
+        "after": {
+          "n": 0,
+          "se": 0
+        },
+        "delta": null
+      }
+    },
+    {
+      "year": 1993,
+      "winter_solstice": "1992-12-21",
+      "A": {
+        "center_date": "1993-04-05",
+        "center": {
+          "n": 0,
+          "se": 0
+        },
+        "before": {
+          "n": 0,
+          "se": 0
+        },
+        "after": {
+          "n": 3,
+          "se": 0
+        },
+        "delta": null
+      },
+      "B": {
+        "center_date": "1993-05-05",
+        "center": {
+          "n": 0,
+          "se": 0
+        },
+        "before": {
+          "n": 6,
+          "se": 0
+        },
+        "after": {
+          "n": 4,
+          "se": 1
+        },
+        "delta": null
+      }
+    },
+    {
+      "year": 1994,
+      "winter_solstice": "1993-12-22",
+      "A": {
+        "center_date": "1994-04-06",
+        "center": {
+          "n": 5,
+          "se": 1
+        },
+        "before": {
+          "n": 4,
+          "se": 0
+        },
+        "after": {
+          "n": 3,
+          "se": 0
+        },
+        "delta": null
+      },
+      "B": {
+        "center_date": "1994-05-06",
+        "center": {
+          "n": 0,
+          "se": 0
+        },
+        "before": {
+          "n": 3,
+          "se": 0
+        },
+        "after": {
+          "n": 2,
+          "se": 0
+        },
+        "delta": null
+      }
+    },
+    {
+      "year": 1995,
+      "winter_solstice": "1994-12-22",
+      "A": {
+        "center_date": "1995-04-06",
+        "center": {
+          "n": 3,
+          "se": 0
+        },
+        "before": {
+          "n": 2,
+          "se": 0
+        },
+        "after": {
+          "n": 1,
+          "se": 0
+        },
+        "delta": null
+      },
+      "B": {
+        "center_date": "1995-05-06",
+        "center": {
+          "n": 2,
+          "se": 0
+        },
+        "before": {
+          "n": 2,
+          "se": 0
+        },
+        "after": {
+          "n": 2,
+          "se": 0
+        },
+        "delta": null
+      }
+    },
+    {
+      "year": 1996,
+      "winter_solstice": "1995-12-22",
+      "A": {
+        "center_date": "1996-04-05",
+        "center": {
+          "n": 1,
+          "se": 0
+        },
+        "before": {
+          "n": 4,
+          "se": 0
+        },
+        "after": {
+          "n": 0,
+          "se": 0
+        },
+        "delta": null
+      },
+      "B": {
+        "center_date": "1996-05-05",
+        "center": {
+          "n": 0,
+          "se": 0
+        },
+        "before": {
+          "n": 0,
+          "se": 0
+        },
+        "after": {
+          "n": 2,
+          "se": 0
+        },
+        "delta": null
+      }
+    },
+    {
+      "year": 1997,
+      "winter_solstice": "1996-12-21",
+      "A": {
+        "center_date": "1997-04-05",
+        "center": {
+          "n": 0,
+          "se": 0
+        },
+        "before": {
+          "n": 0,
+          "se": 0
+        },
+        "after": {
+          "n": 2,
+          "se": 0
+        },
+        "delta": null
+      },
+      "B": {
+        "center_date": "1997-05-05",
+        "center": {
+          "n": 0,
+          "se": 0
+        },
+        "before": {
+          "n": 1,
+          "se": 0
+        },
+        "after": {
+          "n": 2,
+          "se": 0
+        },
+        "delta": null
+      }
+    },
+    {
+      "year": 1998,
+      "winter_solstice": "1997-12-22",
+      "A": {
+        "center_date": "1998-04-06",
+        "center": {
+          "n": 2,
+          "se": 0
+        },
+        "before": {
+          "n": 4,
+          "se": 0
+        },
+        "after": {
+          "n": 6,
+          "se": 0
+        },
+        "delta": null
+      },
+      "B": {
+        "center_date": "1998-05-06",
+        "center": {
+          "n": 1,
+          "se": 0
+        },
+        "before": {
+          "n": 2,
+          "se": 0
+        },
+        "after": {
+          "n": 1,
+          "se": 0
+        },
+        "delta": null
+      }
+    },
+    {
+      "year": 1999,
+      "winter_solstice": "1998-12-22",
+      "A": {
+        "center_date": "1999-04-06",
+        "center": {
+          "n": 5,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 6,
+          "se": 0
+        },
+        "delta": 0.0
+      },
+      "B": {
+        "center_date": "1999-05-06",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 2
+        },
+        "after": {
+          "n": 5,
+          "se": 0
+        },
+        "delta": -0.16666666666666666
+      }
+    },
+    {
+      "year": 2000,
+      "winter_solstice": "1999-12-22",
+      "A": {
+        "center_date": "2000-04-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 4,
+          "se": 0
+        },
+        "after": {
+          "n": 6,
+          "se": 0
+        },
+        "delta": null
+      },
+      "B": {
+        "center_date": "2000-05-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 3,
+          "se": 0
+        },
+        "delta": null
+      }
+    },
+    {
+      "year": 2001,
+      "winter_solstice": "2000-12-21",
+      "A": {
+        "center_date": "2001-04-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      },
+      "B": {
+        "center_date": "2001-05-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "year": 2002,
+      "winter_solstice": "2001-12-22",
+      "A": {
+        "center_date": "2002-04-06",
+        "center": {
+          "n": 7,
+          "se": 1
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 1
+        },
+        "delta": 0.07142857142857142
+      },
+      "B": {
+        "center_date": "2002-05-06",
+        "center": {
+          "n": 7,
+          "se": 1
+        },
+        "before": {
+          "n": 7,
+          "se": 1
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.07142857142857142
+      }
+    },
+    {
+      "year": 2003,
+      "winter_solstice": "2002-12-22",
+      "A": {
+        "center_date": "2003-04-06",
+        "center": {
+          "n": 5,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 3,
+          "se": 0
+        },
+        "delta": null
+      },
+      "B": {
+        "center_date": "2003-05-06",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "year": 2004,
+      "winter_solstice": "2003-12-22",
+      "A": {
+        "center_date": "2004-04-05",
+        "center": {
+          "n": 0,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 6,
+          "se": 0
+        },
+        "delta": null
+      },
+      "B": {
+        "center_date": "2004-05-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "year": 2005,
+      "winter_solstice": "2004-12-21",
+      "A": {
+        "center_date": "2005-04-05",
+        "center": {
+          "n": 7,
+          "se": 1
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.14285714285714285
+      },
+      "B": {
+        "center_date": "2005-05-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 6,
+          "se": 0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "year": 2006,
+      "winter_solstice": "2005-12-22",
+      "A": {
+        "center_date": "2006-04-06",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      },
+      "B": {
+        "center_date": "2006-05-06",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "year": 2007,
+      "winter_solstice": "2006-12-22",
+      "A": {
+        "center_date": "2007-04-06",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 5,
+          "se": 1
+        },
+        "after": {
+          "n": 7,
+          "se": 1
+        },
+        "delta": -0.16666666666666666
+      },
+      "B": {
+        "center_date": "2007-05-06",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 5,
+          "se": 0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "year": 2008,
+      "winter_solstice": "2007-12-22",
+      "A": {
+        "center_date": "2008-04-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      },
+      "B": {
+        "center_date": "2008-05-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 6,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "year": 2009,
+      "winter_solstice": "2008-12-21",
+      "A": {
+        "center_date": "2009-04-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 6,
+          "se": 0
+        },
+        "delta": 0.0
+      },
+      "B": {
+        "center_date": "2009-05-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "year": 2010,
+      "winter_solstice": "2009-12-22",
+      "A": {
+        "center_date": "2010-04-06",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      },
+      "B": {
+        "center_date": "2010-05-06",
+        "center": {
+          "n": 7,
+          "se": 1
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.14285714285714285
+      }
+    },
+    {
+      "year": 2011,
+      "winter_solstice": "2010-12-22",
+      "A": {
+        "center_date": "2011-04-06",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      },
+      "B": {
+        "center_date": "2011-05-06",
+        "center": {
+          "n": 7,
+          "se": 1
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.14285714285714285
+      }
+    },
+    {
+      "year": 2012,
+      "winter_solstice": "2011-12-22",
+      "A": {
+        "center_date": "2012-04-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 6,
+          "se": 0
+        },
+        "delta": 0.0
+      },
+      "B": {
+        "center_date": "2012-05-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "year": 2013,
+      "winter_solstice": "2012-12-21",
+      "A": {
+        "center_date": "2013-04-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      },
+      "B": {
+        "center_date": "2013-05-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 1
+        },
+        "delta": -0.07142857142857142
+      }
+    },
+    {
+      "year": 2014,
+      "winter_solstice": "2013-12-22",
+      "A": {
+        "center_date": "2014-04-06",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 1
+        },
+        "delta": -0.07142857142857142
+      },
+      "B": {
+        "center_date": "2014-05-06",
+        "center": {
+          "n": 6,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 6,
+          "se": 0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "year": 2015,
+      "winter_solstice": "2014-12-22",
+      "A": {
+        "center_date": "2015-04-06",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 1
+        },
+        "delta": -0.07142857142857142
+      },
+      "B": {
+        "center_date": "2015-05-06",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "year": 2016,
+      "winter_solstice": "2015-12-22",
+      "A": {
+        "center_date": "2016-04-05",
+        "center": {
+          "n": 7,
+          "se": 1
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.14285714285714285
+      },
+      "B": {
+        "center_date": "2016-05-05",
+        "center": {
+          "n": 7,
+          "se": 1
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.14285714285714285
+      }
+    },
+    {
+      "year": 2017,
+      "winter_solstice": "2016-12-21",
+      "A": {
+        "center_date": "2017-04-05",
+        "center": {
+          "n": 7,
+          "se": 1
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.14285714285714285
+      },
+      "B": {
+        "center_date": "2017-05-05",
+        "center": {
+          "n": 7,
+          "se": 3
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 1
+        },
+        "delta": 0.3571428571428571
+      }
+    },
+    {
+      "year": 2018,
+      "winter_solstice": "2017-12-22",
+      "A": {
+        "center_date": "2018-04-06",
+        "center": {
+          "n": 7,
+          "se": 2
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.2857142857142857
+      },
+      "B": {
+        "center_date": "2018-05-06",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 1
+        },
+        "after": {
+          "n": 7,
+          "se": 2
+        },
+        "delta": -0.21428571428571427
+      }
+    },
+    {
+      "year": 2019,
+      "winter_solstice": "2018-12-22",
+      "A": {
+        "center_date": "2019-04-06",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      },
+      "B": {
+        "center_date": "2019-05-06",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 0
+        },
+        "delta": 0.0
+      }
+    },
+    {
+      "year": 2020,
+      "winter_solstice": "2019-12-22",
+      "A": {
+        "center_date": "2020-04-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 0
+        },
+        "after": {
+          "n": 7,
+          "se": 1
+        },
+        "delta": -0.07142857142857142
+      },
+      "B": {
+        "center_date": "2020-05-05",
+        "center": {
+          "n": 7,
+          "se": 0
+        },
+        "before": {
+          "n": 7,
+          "se": 1
+        },
+        "after": {
+          "n": 7,
+          "se": 1
+        },
+        "delta": -0.14285714285714285
+      }
+    }
+  ]
+}
