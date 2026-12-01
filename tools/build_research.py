@@ -13,6 +13,8 @@
 输出: research.html（单文件，可双击打开）
 """
 
+import datetime
+import hashlib
 import json
 import math
 import os
@@ -52,6 +54,118 @@ MAIN_QI = ["厥陰風木", "少陰君火", "少陽相火", "太陰濕土", "陽�
 
 # 十二消息月建（R26：子复起，逐月自初向上增阳至巳乾，再增阴至亥坤）
 MESSAGE_BRANCHES = list("子丑寅卯辰巳午未申酉戌亥")
+
+# 候选理论 v0.1 的六种规则表读取口径。名称只作界面标签，
+# 具体输入与计算见 64-术数学候选理论v0.1.md 与 候选理论v0.1复算.json。
+CAND_SCHEMES = [
+    {"key": "desk", "label": "年干 + 司天", "hint": "同盘键：只看年干与司天"},
+    {"key": "desk_plus_suihui", "label": "同盘键 + 岁会", "hint": "再看岁会有无"},
+    {"key": "suihui_only", "label": "仅岁会", "hint": "只看岁会有无"},
+    {"key": "five_mark_set", "label": "五类岁标集合", "hint": "天符 / 岁会 / 太乙天符 / 同天符 / 同岁会"},
+    {"key": "quarter_day_phase_only", "label": "交刻相位", "hint": "四年交刻的相位（4 组）"},
+    {"key": "desk_plus_quarter_day_phase", "label": "同盘键 + 交刻", "hint": "同盘键加交刻相位"},
+]
+
+# 作用范围案例：只摘录原典或复核案例已有的层次与输出，不新增学术判断。
+SCOPES = [
+    {
+        "id": "TY42",
+        "label": "太乙四十二局",
+        "summary": "全方许大举，但主大直囚、乘囚；原文只给委办许可。",
+        "layers": [
+            {"name": "全方", "status": "允许大举", "tone": "allow",
+             "note": "卷中方计允许大举。"},
+            {"name": "原将", "status": "仅运筹遣将", "tone": "limited",
+             "note": "主大直囚、乘囚；未许本人亲任。"},
+            {"name": "委办 / 策应", "status": "委办他将", "tone": "limited",
+             "note": "原文仅给委办许可，未复得一位具名、已行动的受命者。"},
+        ],
+        "auto_invalid": "把“全方允许大举”直接当作“原将可亲任”",
+        "lesson": "集体可执行 ∃i 不推出指定原将合格，也不推出人人合格；大举、委办、亲任须分开。",
+        "refs": [
+            {"label": "64-术数学候选理论v0.1.md", "href": "codex-research/64-术数学候选理论v0.1.md"},
+            {"label": "知识库 K21", "href": "#node-K21"},
+            {"label": "35-旺衰制化与救应的适用边界.md", "href": "codex-research/35-旺衰制化与救应的适用边界.md"},
+        ],
+    },
+    {
+        "id": "TY19",
+        "label": "太乙十九局",
+        "summary": "不许方级大举，但仍可许主参有限策应。",
+        "layers": [
+            {"name": "全方", "status": "不许大举", "tone": "deny",
+             "note": "方级行动被否定。"},
+            {"name": "原将", "status": "未明", "tone": "unknown",
+             "note": "原将是否亲任未由该条直接给出。"},
+            {"name": "主参 / 策应", "status": "有限策应", "tone": "limited",
+             "note": "十九局反向说明：不许方级大举仍可许主参有限策应。"},
+        ],
+        "auto_invalid": "把“全方不许大举”自动下传为“所有层级一律禁止”",
+        "lesson": "高层否定不自动等于各层禁止；有限动作、执行者与阶段须另判。",
+        "refs": [
+            {"label": "64-术数学候选理论v0.1.md", "href": "codex-research/64-术数学候选理论v0.1.md"},
+            {"label": "知识库 K04", "href": "#node-K04"},
+        ],
+    },
+    {
+        "id": "TY39",
+        "label": "太乙三十九局",
+        "summary": "明示发，但乘囚气；原断只许陈兵拒敌、禁远出。",
+        "layers": [
+            {"name": "发 / 气", "status": "明示发，乘囚气", "tone": "limited",
+             "note": "“发”不等同于无限行动许可。"},
+            {"name": "原将", "status": "无远出亲任许可", "tone": "deny",
+             "note": "只许陈兵拒敌，禁远出。"},
+            {"name": "策应", "status": "未许", "tone": "unknown",
+             "note": "该条未给策应许可。"},
+        ],
+        "auto_invalid": "把“明示发”直接读成“可亲任远出”",
+        "lesson": "发、规模、执行者是不同输出；K21 将此列为狭义强式的明确反例。",
+        "refs": [
+            {"label": "知识库 K21", "href": "#node-K21"},
+            {"label": "E-GT02 研究检验", "href": "#hyp-E-GT02"},
+        ],
+    },
+    {
+        "id": "XJ",
+        "label": "协纪铺注",
+        "summary": "宜、忌都可撤，专忌仍留；开市与立券交易可连带处理。",
+        "layers": [
+            {"name": "日课整体", "status": "宜 / 忌俱撤", "tone": "allow",
+             "note": "原书明示某些事项可以连带处理。"},
+            {"name": "专忌事项", "status": "仍忌", "tone": "deny",
+             "note": "撤忌不等于宜；专忌保留。"},
+            {"name": "关联事项", "status": "可连带", "tone": "limited",
+             "note": "如开市与立券交易；跨事项传递须原文明示。"},
+        ],
+        "auto_invalid": "把“撤忌”直接读成“宜”或“全部无忌”",
+        "lesson": "宜、忌、专忌与未刊注是不同状态；跨事项传递另需明文条件。",
+        "refs": [
+            {"label": "64-术数学候选理论v0.1.md", "href": "codex-research/64-术数学候选理论v0.1.md"},
+            {"label": "16-协纪宜忌与条件冲突.md", "href": "codex-research/16-协纪宜忌与条件冲突.md"},
+            {"label": "知识库 K07", "href": "#node-K07"},
+        ],
+    },
+    {
+        "id": "LR",
+        "label": "六壬迍福",
+        "summary": "中传克末，末巳获救后生初未；书仍保留先忧。",
+        "layers": [
+            {"name": "初传", "status": "先忧", "tone": "limited",
+             "note": "书保留先忧的判断。"},
+            {"name": "中传", "status": "克末", "tone": "deny",
+             "note": "中传子克末巳。"},
+            {"name": "末传", "status": "获救后生初", "tone": "allow",
+             "note": "末巳获救后生初未；救援与阶段分别记录。"},
+        ],
+        "auto_invalid": "把“末传获救”直接读成“先忧不存在”",
+        "lesson": "作用指向与阶段条件分开；后续救应不抹去先前判断。",
+        "refs": [
+            {"label": "44-有限救应与前瞻检验.md", "href": "codex-research/44-有限救应与前瞻检验.md"},
+            {"label": "知识库 K22", "href": "#node-K22"},
+        ],
+    },
+]
 
 LAYERS = [
     {
@@ -167,6 +281,7 @@ def build_core():
             "延迟校正序列不一致 a=%s" % key
 
     return {
+        "updated_at": kb.get("更新日期", ""),
         "structures": structures,
         "structure_notes": notes,
         "rules": rules,
@@ -905,6 +1020,77 @@ def build_hypotheses(stats, core):
                                        "href": "#node-%s" % hid}]
         out.append(h)
 
+    # 研究状态总表（独立实证负责人）对部分命题的状态校准。
+    # 只转写项目最新状态，不替研究人员改结论；原始 KB 状态仍保留在节点详情。
+    exw_path = os.path.join(ROOT, "research", "exw01_result_20260616.json")
+    exw = load("research/exw01_result_20260616.json") if os.path.exists(exw_path) else {}
+    exw_w = (exw.get("wuchen_wuxu") or {})
+    exw_f = (exw.get("falsify") or {})
+    status_supp = {
+        "E-XW01": {
+            "executed": True,
+            "kind": "独立形式复验",
+            "title": "独立重排运气六十格：v0.1 读取窗口是否可复现",
+            "status_tag": "executed",
+            "status": "独立复算已运行：五项读取窗口与 v0.1 表一致；戊辰/戊戌第 9 次分出；逐年 8 格 57 组、隔三年 40 组（研究状态总表：理论未被证伪）",
+            "metrics": [
+                metric("读取口径", "5 / 5 一致", "同盘 / 同盘+岁会 / 仅岁会 / 五标集合 / 同盘+交刻"),
+                metric("同盘+岁会", "60 组 @9 次", "隔三年 40 组 @3 次"),
+                metric("仅岁会", "60 组 @18 次", "隔三年 26 组 @12 次"),
+                metric("戊辰 / 戊戌", "第 %s 次分出" % exw_w.get("first_n_distinguish", "—"),
+                       "读至丙子 / 丙午"),
+                metric("证伪检查", "逐年 8 格 %s 组" % exw_f.get("year8_groups", "—"),
+                       "隔三年最多 %s 组" % exw_f.get("d3_max_groups", "—")),
+            ],
+            "coverage": [{"label": "读取窗口复现", "hit": 5, "total": 5}],
+            "limitations": [
+                "独立复算只检验规则表与读取窗口；不证明岁会对自然或人事的效应。",
+                "算法复验与传本文字分别建证据；原典未声称以九年辨相位。",
+            ],
+            "refs": [
+                {"label": "候选理论 v0.1 交互", "href": "#candidate"},
+                {"label": "exw01_result_20260616.json", "href": "research/exw01_result_20260616.json"},
+                {"label": "exw01_yunqi60.py", "href": "tools/exw01_yunqi60.py"},
+                {"label": "研究状态总表", "href": "research/研究状态总表_20260616.md"},
+                {"label": "知识库 E-XW01", "href": "#node-E-XW01"},
+            ],
+            "note": "KB 原状态为“Claude 独立重排待执行”；本卡片按研究状态总表更新。",
+        },
+        "E-ST01": {
+            "status_tag": "insufficient",
+            "status": "样本不足：仅 1 例可分析（<4 门槛），无双盲；未确立",
+            "metrics": [metric("可分析例", "1 / 4", "低于预设门槛"),
+                        metric("盲评", 0, "未执行")],
+            "limitations": ["样本不足，不能估计方向或幅度；不以个别例作结论。"],
+            "refs": [{"label": "研究状态总表", "href": "research/研究状态总表_20260616.md"},
+                     {"label": "知识库 E-ST01", "href": "#node-E-ST01"}],
+        },
+        "E-SZ01": {
+            "status_tag": "insufficient",
+            "status": "样本不足：仅 3 个试例，且《长编》文本本地不可得；未确立",
+            "metrics": [metric("试例", 3, "未达可比样本"), metric("文本", "本地不可得", "未完成独立编码")],
+            "limitations": ["仅关于可见审查与行政处分；不能推到民户负担或行政因果。"],
+            "refs": [{"label": "研究状态总表", "href": "research/研究状态总表_20260616.md"},
+                     {"label": "知识库 E-SZ01", "href": "#node-E-SZ01"}],
+        },
+        "E-JD01": {
+            "status_tag": "notrun",
+            "status": "未执行：四库本月表 60 干支 × 4 项目文本未取得，分母未知",
+            "metrics": [metric("月表文本", "未取得", "分母未知"), metric("盲录", "未执行")],
+            "limitations": ["缺候选月表文本；不以零分母判通过。"],
+            "refs": [{"label": "研究状态总表", "href": "research/研究状态总表_20260616.md"},
+                     {"label": "知识库 E-JD01", "href": "#node-E-JD01"}],
+        },
+        "E-FB01": {
+            "status_tag": "notrun",
+            "status": "未执行：文本可定位，但需逐条编码具名工址的首日期指令 A/C/B；尚未完成",
+            "metrics": [metric("编码", "未完成", "需独立方核 C 与动作"), metric("合格文书", "未知")],
+            "limitations": ["可能零分母；不以计划替代实际编码结果。"],
+            "refs": [{"label": "研究状态总表", "href": "research/研究状态总表_20260616.md"},
+                     {"label": "知识库 E-FB01", "href": "#node-E-FB01"}],
+        },
+    }
+
     # 知识库新增而本脚本未专门展开的假说，自动兜底登记，避免漏项
     covered = {h["id"] for h in out}
     for hid, src in kb_hyps.items():
@@ -928,10 +1114,18 @@ def build_hypotheses(stats, core):
         h["refs"] = refs
         out.append(h)
 
+    # 应用研究状态总表的校准，再进入统一排序
+    for h in out:
+        if h["id"] in status_supp:
+            h.update(status_supp[h["id"]])
+            if not h.get("note"):
+                h["note"] = "状态按 research/研究状态总表_20260616.md 校准；原 KB 状态仍保留在知识库节点。"
+
     # 组别、排序
     executed_ids = {
         "E-GT01", "E-GT02", "E-GT03", "E-ZY01", "E-HJ01", "E-TY01",
         "E-HJ02", "E-TY03", "E-XJ01", "E-FY01", "E-YB01", "E-YB02",
+        "E-XW01",
     }
     for h in out:
         h.setdefault("bars", [])
@@ -972,10 +1166,311 @@ def status_tag(text):
     return "pending"
 
 
+def candidate_reading(row, scheme):
+    """候选理论 v0.1 的规则表读取口径。返回值只作签名字符串。"""
+    stem = row["year"][0]
+    upper = row["upper_qi"]
+    marks = row.get("year_alignments", []) or []
+    suihui = any(x in ("歲會", "岁会") for x in marks)
+    phase = row.get("seasonal_stage_phase_ke")
+    if scheme == "desk":
+        return stem + "|" + upper
+    if scheme == "desk_plus_suihui":
+        return stem + "|" + upper + "|" + ("岁会" if suihui else "无岁会")
+    if scheme == "suihui_only":
+        return "岁会" if suihui else "无岁会"
+    if scheme == "five_mark_set":
+        return "+".join(sorted(marks)) if marks else "无标记"
+    if scheme == "quarter_day_phase_only":
+        return str(phase)
+    if scheme == "desk_plus_quarter_day_phase":
+        return stem + "|" + upper + "|" + str(phase)
+    raise ValueError("未知读取方案: %s" % scheme)
+
+
+def candidate_group_count(rows, scheme, stride, n):
+    groups = set()
+    for t in range(len(rows)):
+        sig = tuple(candidate_reading(rows[(t + k * stride) % len(rows)], scheme)
+                    for k in range(n))
+        groups.add(sig)
+    return len(groups)
+
+
+def open_closed_series(a, r, eps, n=16):
+    """候选理论 v0.1 的开环 / 闭环同轨迹反例（浮点）。"""
+    ref = [1.0, 1.0]
+    for t in range(1, n - 1):
+        ref.append(ref[t] - a * ref[t - 1])
+    # 开环：动作由参考轨迹预先给定；未扰动时与闭环逐步相同
+    open_loop = [1.0, 1.0]
+    for t in range(1, n - 1):
+        action = -a * ref[t - 1]
+        open_loop.append(open_loop[t] + action)
+    closed = list(ref)
+    if 0 <= r < n:
+        open_loop[r] += eps
+        closed[r] += eps
+        for t in range(r, n - 1):
+            action = -a * ref[t - 1]
+            open_loop[t + 1] = open_loop[t] + action
+            closed[t + 1] = closed[t] - a * closed[t - 1]
+    return ref, open_loop, closed
+
+
+def recovery_sets(transition, target, horizons):
+    """有限自治转移下，持续保持在目标集合内的前向不变集合。"""
+    target = set(target)
+    sets = [sorted(target)]
+    cur = set(target)
+    for _ in range(horizons):
+        nxt = {s for s in cur if transition.get(s) in cur}
+        if nxt == cur:
+            break
+        cur = nxt
+        sets.append(sorted(cur))
+    return sets
+
+
+def build_candidate(core):
+    raw = load("codex-research/候选理论v0.1复算.json")
+    rows = core["yunqi"]["rows"]
+    n_rows = len(rows)
+    assert n_rows == 60
+
+    # 1) 十二消息：只留阳数的聚合分组
+    msg_groups = []
+    for n in range(1, 5):
+        groups = set()
+        for i in range(12):
+            sig = tuple(core["messages"]["orbit"][(i + k) % 12]["yang"] for k in range(n))
+            groups.add(sig)
+        msg_groups.append(len(groups))
+    stored_msg = raw["messages_yang"]
+    assert msg_groups[:2] == stored_msg["groups_by_observation_count_until_stable"], \
+        "十二消息归约与仓库复算不一致: %s vs %s" % (
+            msg_groups, stored_msg["groups_by_observation_count_until_stable"])
+    assert msg_groups[1] == stored_msg["stable_group_count"] == 12
+
+    # 2) 六种读取口径 × 八个步长：逐项复核仓库给出的分组数
+    projection_checked = 0
+    for scheme, items in raw["yunqi_fixed_stride_by_projection"].items():
+        for item in items:
+            target = item["groups_by_observation_count_until_stable"]
+            got = [candidate_group_count(rows, scheme, item["stride"], n)
+                   for n in range(1, len(target) + 1)]
+            assert got == target, "候选理论投影不一致 %s stride=%s: %s vs %s" % (
+                scheme, item["stride"], got, target)
+            projection_checked += 1
+
+    # 3) 开环 / 闭环反例
+    loop = raw["identical_trajectory_counterexample"]
+    a = float(FractionStr(loop["one_step_delayed_gain"]))
+    eps = float(FractionStr(loop["additive_disturbance"]))
+    ref, op, cl = open_closed_series(a, loop["disturbance_at_index"], eps, 10)
+    assert [format_frac(x) for x in ref] == loop["unperturbed_both"], "开环参考轨迹不一致"
+    assert [format_frac(x) for x in op] == loop["perturbed_open_loop"], "开环扰动轨迹不一致"
+    assert [format_frac(x) for x in cl] == loop["perturbed_closed_loop"], "闭环扰动轨迹不一致"
+
+    # 4) 持续恢复：前向不变集合
+    rec = raw["sustained_recovery_synthetic"]
+    rec_sets = recovery_sets(rec["transition"], rec["instant_target"], 3)
+    assert rec_sets == rec["sets_by_horizon_until_stability"], \
+        "持续恢复集合不一致: %s vs %s" % (rec_sets, rec["sets_by_horizon_until_stability"])
+
+    return {
+        "purpose": raw["purpose"],
+        "history_definition": raw["history_definition"],
+        "input_sources": raw["input_sources"],
+        "messages_yang": raw["messages_yang"],
+        "messages_groups": msg_groups,
+        "projections": raw["yunqi_fixed_stride_by_projection"],
+        "witnesses": raw["suihui_within_desk_pairs"],
+        "loop": raw["identical_trajectory_counterexample"],
+        "recovery": raw["sustained_recovery_synthetic"],
+        "schemes": CAND_SCHEMES,
+        "scope_cases": SCOPES,
+        "checked": {
+            "projections": projection_checked,
+            "messages": True,
+            "loop": True,
+            "recovery": True,
+        },
+    }
+
+
+def FractionStr(s):
+    from fractions import Fraction
+    return Fraction(s)
+
+
+def file_sha(rel, n=12):
+    h = hashlib.sha256()
+    with open(os.path.join(ROOT, rel), "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()[:n]
+
+
+def build_audit(core, stats, hyps, candidate):
+    local = {}
+    external = set()
+
+    def add(href, label):
+        if not href:
+            return
+        if href.startswith("#"):
+            return
+        if href.startswith("http://") or href.startswith("https://"):
+            external.add(href)
+            return
+        local.setdefault(href, label)
+
+    def add_codex(href, label):
+        if href and not href.startswith(("#", "http://", "https://", "codex-research/")):
+            href = "codex-research/" + href
+        add(href, label)
+
+    for r in core["rules"]:
+        add(r.get("原文入口"), "规则 " + r["编号"])
+    for c in core["cases"]:
+        for key in ("原文入口", "补例原文", "论文"):
+            add(c.get(key), "案例 " + c["编号"] + " " + key)
+        for key in ("复核数据", "出处"):
+            add_codex(c.get(key), "案例 " + c["编号"] + " " + key)
+    for h in core["kb_hypotheses"]:
+        add_codex(h.get("出处"), "假说 " + h["编号"] + " 出处")
+    for h in hyps:
+        for ref in h.get("refs", []):
+            add(ref.get("href"), "假说 " + h["id"])
+    add("codex-research/64-术数学候选理论v0.1.md", "候选理论 v0.1")
+    add("codex-research/候选理论v0.1复算.json", "候选理论复算")
+    add("codex-research/象数与运气状态复核.json", "运气状态复核")
+    add("codex-research/象数动力复算.json", "象数动力复算")
+
+    missing = []
+    for href, label in local.items():
+        if not os.path.exists(os.path.join(ROOT, href)):
+            missing.append({"href": href, "label": label})
+
+    sources = [
+        {
+            "path": "events.sample.json", "role": "事件正本",
+            "version": "v" + build_meta()["version"],
+            "date": build_meta()["generated_at"],
+            "counts": "%d 条 · A %d · 已核验 %d" % (
+                build_meta()["counts"]["total"],
+                build_meta()["counts"]["grade"].get("A", 0),
+                build_meta()["counts"].get("stats_verified", 0)),
+            "used": "正本元信息与样本口径",
+        },
+        {
+            "path": "research/formal_research_stats.json", "role": "正式统计",
+            "version": stats["formal"]["version"],
+            "date": "2026-06-16",
+            "counts": "有效 %d · A 级 %d · 战争 %d · 地震 %d" % (
+                stats["formal"]["n_events_effective"],
+                next((c["n"] for c in stats["formal"]["cohorts"] if c["key"] == "VERIFIED"), 0),
+                next((t["n"] for t in stats["thematic"] if t["key"] == "war_explicit_841BCE_1911"), 0),
+                next((t["n"] for t in stats["thematic"] if t["key"] == "noaa_earthquake_1000_1911"), 0),
+            ),
+            "used": "主库与专题统计",
+        },
+        {
+            "path": "research/research_stats.json", "role": "早期专题统计",
+            "version": "无版本字段", "date": "—",
+            "counts": "战争 3735 · 地震 229 · 合计 3964",
+            "used": "存档，不混入本页",
+        },
+        {
+            "path": "research/systems_research.json", "role": "早期干支分布",
+            "version": "systems_v1_20260616", "date": "2026-06-16",
+            "counts": "主库 943",
+            "used": "存档，不混入本页",
+        },
+        {
+            "path": "codex-research/术数学核心理论知识库.json", "role": "知识库",
+            "version": "更新 " + (core.get("updated_at") or "—"),
+            "date": core.get("updated_at") or "—",
+            "counts": "%d 规则 · %d 案例 · %d 抽象 · %d 假说" % (
+                len(core["rules"]), len(core["cases"]), len(core["math"]),
+                len(core["kb_hypotheses"])),
+            "used": "图谱、规则与假说",
+        },
+        {
+            "path": "codex-research/候选理论v0.1复算.json", "role": "候选理论 v0.1",
+            "version": "v0.1", "date": "2026-12-01",
+            "counts": "%d 组投影复算 · %d 对逐年见证" % (
+                candidate["checked"]["projections"],
+                len(candidate["witnesses"]["one_year_stride_witnesses"])),
+            "used": "候选理论交互",
+        },
+        {
+            "path": "codex-research/候选理论v0.2复算.json", "role": "候选理论 v0.2（新）",
+            "version": "v0.2", "date": "2026-12-02",
+            "counts": "协纪 / 六壬 / 太乙回算",
+            "used": "存档；本页暂未接入",
+        },
+        {
+            "path": "research/exw01_result_20260616.json", "role": "E-XW01 独立复算",
+            "version": "2026-12-02", "date": "2026-12-02",
+            "counts": "5/5 读取窗口一致 · 8 格 57 组 · 隔三年 40 组",
+            "used": "候选理论独立复验",
+        },
+        {
+            "path": "research/研究状态总表_20260616.md", "role": "研究状态总表",
+            "version": "2026-06-16", "date": "2026-12-02",
+            "counts": "E-XW01 完成 · ST01/SZ01 样本不足 · JD01/FB01 未执行",
+            "used": "命题状态校准",
+        },
+    ]
+    for s in sources:
+        if os.path.exists(os.path.join(ROOT, s["path"])):
+            s["sha"] = file_sha(s["path"])
+        else:
+            s["sha"] = "缺失"
+
+    master = build_meta()
+    formal = stats["formal"]
+    verified = next((c["n"] for c in formal["cohorts"] if c["key"] == "VERIFIED"), None)
+
+    def has_link(rel, target):
+        p = os.path.join(ROOT, rel)
+        if not os.path.exists(p):
+            return False
+        with open(p, encoding="utf-8", errors="ignore") as f:
+            return target in f.read()
+
+    nav = {
+        "index": has_link("index.html", "research.html"),
+        "dial": has_link("dial.html", "research.html"),
+        "research": has_link("research.html", "index.html") and has_link("research.html", "dial.html"),
+    }
+    return {
+        "built_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "sources": sources,
+        "local_refs": len(local),
+        "missing": missing,
+        "external_refs": len(external),
+        "nav": nav,
+        "formal_vs_master": {
+            "formal": {"n": formal["n_events_effective"], "a": verified},
+            "master": {
+                "total": master["counts"]["total"],
+                "eligible": master["counts"].get("stats_eligible"),
+                "verified": master["counts"].get("stats_verified"),
+            },
+        },
+        "candidate_checked": candidate["checked"],
+    }
+
+
 def build_payload():
     core = build_core()
     stats = build_stats()
     hyps = build_hypotheses(stats, core)
+    candidate = build_candidate(core)
+    audit = build_audit(core, stats, hyps, candidate)
     payload = {
         "meta": build_meta(),
         "layers": LAYERS,
@@ -987,7 +1482,9 @@ def build_payload():
         "math": core["math"],
         "hypotheses": hyps,
         "deduction": build_deduction(core),
+        "candidate": candidate,
         "stats": stats,
+        "audit": audit,
         "gua_names": GUA_NAMES,
         "notes_index": core["notes_index"],
     }
@@ -1069,14 +1566,14 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   .layers { max-width: 1220px; margin: 0 auto; padding: 0 22px; }
   .layers-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .layer { background: var(--bg2); padding: 18px 18px 17px; }
+  .layer { background: var(--bg2); padding: 14px 16px 13px; }
   .layer .tag { display: inline-block; font-size: 10.5px; letter-spacing: .08em; border: 1px solid; border-radius: 999px; padding: 1px 8px; }
   .layer.classic .tag { color: var(--gold); border-color: var(--gold-dim); }
   .layer.math .tag { color: var(--jade); border-color: var(--jade-dim); }
   .layer.hypothesis .tag { color: var(--steel); border-color: var(--steel-dim); }
   .layer.empirical .tag { color: var(--bronze); border-color: var(--bronze-dim); }
-  .layer h3 { font-size: 15px; margin: 10px 0 4px; color: #ddd7c8; }
-  .layer p { margin: 0; color: var(--faint); font-size: 11.5px; line-height: 1.7; }
+  .layer h3 { font-size: 14px; margin: 8px 0 3px; color: #ddd7c8; }
+  .layer p { margin: 0; color: var(--faint); font-size: 11px; line-height: 1.6; }
 
   .tabs { position: sticky; top: 0; z-index: 30; margin-top: 30px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(11,13,17,.86); backdrop-filter: blur(12px); }
   .tabs-inner { max-width: 1220px; margin: 0 auto; padding: 0 22px; display: flex; gap: 4px; overflow-x: auto; }
@@ -1242,6 +1739,71 @@ TEMPLATE = r"""<!DOCTYPE html>
   .delay-readout .box p { margin: 0; color: #c8c2b4; font-size: 12px; }
   .delay-readout .box .v { font-family: var(--mono); color: var(--gold-soft); }
 
+  .phase-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 12px 0; }
+  .phase-stats .cell { background: var(--panel2); padding: 9px 11px; }
+  .phase-stats .k { color: var(--faint); font-size: 10px; }
+  .phase-stats .v { color: var(--gold-soft); font-family: var(--serif); font-size: 18px; }
+  .phase-stats .s { color: var(--muted); font-size: 10px; }
+  .ph-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+  .ph-cell { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 5px 1px; text-align: center; font-family: var(--serif); font-size: 10.5px; color: var(--muted); cursor: pointer; }
+  .ph-cell:hover { border-color: var(--gold-dim); }
+  .ph-cell.start { background: var(--gold); border-color: var(--gold); color: #15120c; }
+  .ph-cell.cand { border-color: var(--jade); color: #bfd7cf; background: rgba(127,169,155,.11); }
+  .ph-cell.out { opacity: .42; }
+  .ph-note { border-top: 1px solid var(--line); padding: 7px 0; font-size: 11px; color: #bdb7a9; }
+  .ph-note:first-of-type { border-top: 0; }
+  .ph-note b { color: var(--gold-soft); font-weight: 400; }
+  .mini-chart { margin-top: 8px; }
+  .mini-chart svg { width: 100%; height: auto; display: block; }
+
+  .red-card { position: relative; }
+  .red-card .grp { display: block; font-family: var(--mono); font-size: 9px; color: var(--faint); }
+  .red-card.dim { opacity: .3; }
+  .red-card.g0 { border-left: 2px solid var(--gold); }
+  .red-card.g1 { border-left: 2px solid var(--jade); }
+  .red-card.g2 { border-left: 2px solid var(--steel); }
+  .red-card.g3 { border-left: 2px solid var(--bronze); }
+  .red-group-list { display: grid; gap: 4px; margin-top: 8px; }
+  .red-group { display: flex; gap: 8px; align-items: baseline; border-top: 1px solid var(--line); padding: 5px 0; font-size: 11.5px; color: var(--muted); }
+  .red-group .gid { font-family: var(--mono); color: var(--gold-dim); font-size: 10px; min-width: 28px; }
+  .red-group .gn { color: #d8d2c4; font-family: var(--serif); }
+
+  .scope-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 18px; align-items: start; }
+  .scope-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 7px; align-items: stretch; margin-top: 14px; }
+  .scope-card { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 11px; min-height: 120px; }
+  .scope-card h4 { margin: 0 0 7px; font-family: var(--serif); font-size: 14px; color: #ddd7c8; }
+  .scope-card .st { display: inline-block; border: 1px solid; border-radius: 999px; padding: 0 7px; font-size: 10px; margin-bottom: 7px; }
+  .scope-card.allow { border-color: var(--jade-dim); }
+  .scope-card.allow .st { color: var(--jade); border-color: var(--jade-dim); }
+  .scope-card.limited { border-color: var(--gold-dim); }
+  .scope-card.limited .st { color: var(--gold-soft); border-color: var(--gold-dim); }
+  .scope-card.deny { border-color: var(--bronze-dim); }
+  .scope-card.deny .st { color: var(--bronze); border-color: var(--bronze-dim); }
+  .scope-card.unknown .st { color: var(--steel); border-color: var(--steel-dim); }
+  .scope-card p { margin: 0; color: var(--muted); font-size: 10.5px; line-height: 1.65; }
+  .scope-arrow { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; color: var(--faint); font-size: 9px; text-align: center; min-width: 46px; }
+  .scope-arrow .a { font-family: var(--mono); font-size: 16px; }
+  .scope-arrow.invalid { color: var(--bronze); }
+  .scope-warning { border-left: 2px solid var(--bronze-dim); background: rgba(176,138,99,.06); padding: 8px 11px; color: #cbbfa9; font-size: 11.5px; border-radius: 0 4px 4px 0; margin-top: 10px; }
+  .switch { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11.5px; cursor: pointer; }
+
+  .rec-flow { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .rec-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .rec-node { width: 46px; height: 46px; border: 1px solid var(--line2); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 15px; color: var(--muted); }
+  .rec-node.in { border-color: var(--jade); background: rgba(127,169,155,.1); color: var(--jade); }
+  .rec-node.target { outline: 1px solid var(--gold-dim); outline-offset: 2px; }
+  .rec-node.dim { opacity: .3; }
+  .rec-arrow { color: var(--faint); font-family: var(--mono); font-size: 14px; }
+  .rec-legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--faint); font-size: 10.5px; margin-top: 10px; }
+
+  .appendix { border: 1px solid var(--line); border-radius: 7px; background: var(--panel); margin-top: 24px; }
+  .appendix > summary { padding: 12px 15px; cursor: pointer; color: var(--muted); font-size: 12px; list-style: none; }
+  .appendix > summary::-webkit-details-marker { display: none; }
+  .appendix > summary::before { content: "＋"; color: var(--gold-dim); margin-right: 8px; font-family: var(--mono); }
+  .appendix[open] > summary::before { content: "－"; }
+  .appendix > summary:hover { color: var(--gold-soft); }
+  .appendix-body { padding: 0 15px 15px; }
+
   .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 22px 0 14px; }
   .stat { background: var(--bg2); padding: 14px 16px 12px; }
   .stat .k { color: var(--faint); font-size: 10.5px; }
@@ -1272,6 +1834,9 @@ TEMPLATE = r"""<!DOCTYPE html>
   .hyp-group-title span { color: var(--faint); font-size: 11px; }
   .hyp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .hyp-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 17px 18px 15px; scroll-margin-top: 80px; }
+  .hyp-card.compact { padding: 13px 15px 12px; }
+  .hyp-card.compact h3 { font-size: 16px; margin: 7px 0 4px; }
+  .hyp-card.compact .hyp-prop { font-size: 11.5px; margin-bottom: 8px; }
   .hyp-card:hover { border-color: #333c4b; }
   .hyp-top { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
   .hyp-id { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: .08em; }
@@ -1279,6 +1844,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   .st-unsettled { color: #d6b77e; border-color: #6e5b3b; }
   .st-counter { color: #c9a07a; border-color: #705841; }
   .st-noinput { color: #9aa6b8; border-color: #46536a; }
+  .st-insufficient { color: #aeb8c7; border-color: #4d5a6e; }
+  .st-notrun { color: #8f97a5; border-color: #3f4653; }
   .st-sealed { color: #8fa8bf; border-color: #41566a; }
   .st-executed { color: #8fb7a8; border-color: #42645a; }
   .st-pending { color: #9aa1ae; border-color: #3d4451; }
@@ -1349,7 +1916,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .hero { grid-template-columns: 1fr; gap: 24px; }
     .hero-side { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
     .layers-inner { grid-template-columns: 1fr 1fr; }
-    .graph-grid, .ded-grid { grid-template-columns: 1fr; }
+    .graph-grid, .ded-grid, .scope-layout { grid-template-columns: 1fr; }
     .detail { position: static; max-height: none; }
     .hyp-grid { grid-template-columns: 1fr; }
     .two-col { grid-template-columns: 1fr; }
@@ -1364,6 +1931,10 @@ TEMPLATE = r"""<!DOCTYPE html>
     .yq-grid { grid-template-columns: repeat(6, 1fr); }
     .hyp-metrics { grid-template-columns: 1fr; }
     .cycle-detail { grid-template-columns: 1fr 1fr; }
+    .phase-stats { grid-template-columns: 1fr 1fr; }
+    .ph-grid { grid-template-columns: repeat(6, 1fr); }
+    .scope-flow { grid-template-columns: 1fr; }
+    .scope-arrow { flex-direction: row; min-height: 22px; }
     .delay-readout { grid-template-columns: 1fr; }
     .search-wrap { margin-left: 0; width: 100%; }
     .search-wrap input { width: 100%; }
@@ -1397,7 +1968,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     </p>
   </div>
   <aside class="hero-side">
-    <div class="hero-note">当前载入 · <span id="heroVersion" class="mono">—</span></div>
+    <div class="hero-note">当前载入 · <span id="heroVersion" class="mono">—</span> · <a href="#auditPanel" id="auditJump">版本与审计 ↓</a></div>
     <div id="heroCounts"></div>
   </aside>
 </header>
@@ -1410,8 +1981,9 @@ TEMPLATE = r"""<!DOCTYPE html>
   <div class="tabs-inner">
     <a href="#graph" class="on"><span class="idx">01</span>知识图谱</a>
     <a href="#deduction"><span class="idx">02</span>交互推演</a>
-    <a href="#empirical"><span class="idx">03</span>实证成果</a>
-    <a href="#limits"><span class="idx">04</span>研究局限</a>
+    <a href="#candidate"><span class="idx">03</span>候选理论</a>
+    <a href="#empirical"><span class="idx">04</span>实证成果</a>
+    <a href="#limits"><span class="idx">05</span>研究局限</a>
   </div>
 </nav>
 
@@ -1561,9 +2133,124 @@ TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </section>
 
+  <section class="section" id="candidate">
+    <div class="sec-head">
+      <div class="sec-index">03 / THEORY</div>
+      <div class="sec-title">
+        <h2>候选理论 v0.1</h2>
+        <p class="sec-desc">
+          只操作 v0.1 已冻结的规则表与数学例：<strong>相位辨识、状态归约、规则作用范围、开环/闭环扰动</strong>与恢复判据。
+          每项都显示模型边界；这里的读数与轨迹不是自然现象或历史结局。
+        </p>
+      </div>
+      <span class="sec-layer">形式复算 · 待独立检验</span>
+    </div>
+
+    <div class="notice-block" style="margin-top:18px;">
+      <b>读法：</b>v0.1 只提出两条研究原则——状态只在同一问题与同一后续判断下合并；规则先落实到对象、事项和阶段。
+      页面中的分组、候选集与偏差均由规则表或明示递推计算；改变参数可观察模型内变化，但不替研究人员判断古说是否成立。
+      <span class="fine" style="display:block;margin-top:5px;">版本：本区只展示 v0.1；知识库已新增 v0.2 条目，未接入本页，版本与哈希见页脚审计。</span>
+    </div>
+
+    <div class="subtabs" id="candTabs">
+      <button data-cpanel="phase" class="on">相位辨识</button>
+      <button data-cpanel="reduce">状态归约</button>
+      <button data-cpanel="scope">作用范围</button>
+      <button data-cpanel="loop">开环 / 闭环</button>
+      <button data-cpanel="recover">恢复判据</button>
+    </div>
+
+    <div class="panel on" id="cpanel-phase">
+      <div class="panel-box">
+        <h3>规则表内的相位辨识</h3>
+        <p class="fine">选择读取口径、间隔与起始年，观察候选集合如何随读数收缩。读数只来自规则表；改变间隔或字段，才可能拆开某些永久同读的相位。</p>
+        <div class="controls">
+          <label>读取</label><select id="phScheme"></select>
+          <label>间隔</label><select id="phStride"></select>
+          <label>起始年</label><select id="phStart"></select>
+          <label>读数 n</label><input id="phN" type="range" min="1" max="20" step="1" value="8">
+          <span class="mono" id="phNVal"></span>
+        </div>
+        <div class="phase-stats" id="phStats"></div>
+        <div class="ph-grid" id="phGrid"></div>
+        <p class="fine" style="margin-top:8px;">金色 = 起始年；青色 = 与起始年读数相同的候选；暗色 = 已排除。候选多于 1 个，表示当前读数还不能区分这些相位。</p>
+      </div>
+      <div class="ded-grid" style="margin-top:14px;">
+        <div class="panel-box" id="phReadout"></div>
+        <aside class="panel-box" id="phNotes"></aside>
+      </div>
+    </div>
+
+    <div class="panel" id="cpanel-reduce">
+      <div class="ded-grid">
+        <div class="panel-box">
+          <h3>十二消息：状态归约</h3>
+          <p class="fine">当前输出只取阳数。先把相同输出放入同组，再看后续一步是否分开；只有保留同一当前与后续判断时，状态才可合并。</p>
+          <div class="controls">
+            <label>观察长度 n</label>
+            <input id="redN" type="range" min="1" max="4" step="1" value="1">
+            <span class="mono" id="redNVal"></span>
+          </div>
+          <div class="msg-grid" id="redGrid"></div>
+        </div>
+        <aside class="panel-box" id="redReadout"></aside>
+      </div>
+    </div>
+
+    <div class="panel" id="cpanel-scope">
+      <div class="scope-layout">
+        <div class="panel-box">
+          <h3>作用范围：先定位，再裁决</h3>
+          <p class="fine">选择案例，观察全方、原将、委办/策应各自保留的输出。勾选“自动下传”只用于显示被原典或案例排除的推断，不改变各层原始输出。</p>
+          <div class="controls">
+            <label>案例</label><select id="scopeCase"></select>
+            <label class="switch"><input id="scopeAuto" type="checkbox"> 把上层许可自动下传</label>
+          </div>
+          <div id="scopeFlow" class="scope-flow"></div>
+        </div>
+        <aside class="panel-box" id="scopeDetail"></aside>
+      </div>
+    </div>
+
+    <div class="panel" id="cpanel-loop">
+      <div class="panel-box">
+        <h3>开环 / 闭环：同一轨迹的可辨识性</h3>
+        <p class="fine">参考轨迹相同；扰动前两模型逐步一致。扰动后可比较开环（预设动作）与闭环（迟一格反馈）的偏差。参数是合成假设，不是从史料估得。</p>
+        <div class="controls">
+          <label>增益 a</label><input id="loopA" type="range" min="0.1" max="1.9" step="0.01" value="0.5">
+          <span class="mono" id="loopAVal"></span>
+          <label>扰动 r</label><input id="loopR" type="range" min="2" max="12" step="1" value="3">
+          <span class="mono" id="loopRVal"></span>
+          <label>扰动 ε</label><input id="loopE" type="range" min="0.05" max="0.5" step="0.05" value="0.25">
+          <span class="mono" id="loopEVal"></span>
+          <label class="switch"><input id="loopRef" type="checkbox" checked> 显示未扰动参考</label>
+        </div>
+        <div class="delay-chart" id="loopChart"></div>
+        <div class="delay-readout" id="loopReadout"></div>
+        <div class="notice" style="margin-top:14px;">M05 / K58：完全合成的数学例，古书没有可用来估计这些参数的资料；仅见原轨迹不能识别反馈，扰动后才可比较。</div>
+      </div>
+    </div>
+
+    <div class="panel" id="cpanel-recover">
+      <div class="ded-grid">
+        <div class="panel-box">
+          <h3>恢复判据：进入 ≠ 持续保持</h3>
+          <p class="fine">目标集合 B 事先给定；R<sub>H</sub> 是在 B 内还能维持 H 步的前向不变集合。有限状态下它会逐轮缩小并停定。</p>
+          <div class="controls">
+            <label>保持步数 H</label>
+            <input id="recH" type="range" min="0" max="3" step="1" value="0">
+            <span class="mono" id="recHVal"></span>
+          </div>
+          <div id="recFlow" class="rec-flow"></div>
+        </div>
+        <aside class="panel-box" id="recDetail"></aside>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="empirical">
     <div class="sec-head">
-      <div class="sec-index">03 / EVIDENCE</div>
+      <div class="sec-index">04 / EVIDENCE</div>
       <div class="sec-title">
         <h2>实证成果</h2>
         <p class="sec-desc">
@@ -1591,21 +2278,24 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="hyp-toolbar" id="hypFilters"></div>
     <div id="hypGroups"></div>
 
-    <h3 class="subhead">分层、检验族与模拟校准</h3>
-    <div class="two-col" id="statsExtra"></div>
+    <p class="fine" style="margin-top:16px;">预判案例簿四类（古代事前 / 古代事后 / 现代回溯 / 行为效应）禁止混算；本簿“独立事前文书”为 0。明细见下方附录。</p>
 
-    <h3 class="subhead">预判案例簿与先秦普查</h3>
-    <div id="casebook"></div>
-
-    <div class="notice-block">
-      <b>四类禁止混算：</b>古代事前预判、古代事后解释、现代回溯推演、行为效应各有自己的分母与证据等级。
-      本簿“独立事前文书”为 0——所有“事前”均为史书编次，成文晚于事件，天然受已知结果筛选。
-    </div>
+    <details class="appendix" id="researchAppendix">
+      <summary>研究附录：分层、检验族、模拟校准、案例簿与先秦普查</summary>
+      <div class="appendix-body">
+        <div class="two-col" id="statsExtra"></div>
+        <div id="casebook" style="margin-top:18px;"></div>
+        <div class="notice-block">
+          <b>四类禁止混算：</b>古代事前预判、古代事后解释、现代回溯推演、行为效应各有自己的分母与证据等级。
+          本簿“独立事前文书”为 0——所有“事前”均为史书编次，成文晚于事件，天然受已知结果筛选。
+        </div>
+      </div>
+    </details>
   </section>
 
   <section class="section" id="limits">
     <div class="sec-head">
-      <div class="sec-index">04 / LIMITS</div>
+      <div class="sec-index">05 / LIMITS</div>
       <div class="sec-title">
         <h2>研究局限</h2>
         <p class="sec-desc">
@@ -1626,6 +2316,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       <span class="mono">codex-research/术数学核心理论知识库.json</span> · 结构 / 规则 / 案例 / 数学抽象 / 假说<br>
       <span class="mono">codex-research/象数动力复算.json</span> · 十二消息 / 最短路径 / 五六步叠加 / 延迟校正<br>
       <span class="mono">codex-research/象数与运气状态复核.json</span> · 六十四卦一格 / 六十甲子运气<br>
+      <span class="mono">codex-research/候选理论v0.1复算.json</span> · 相位辨识 / 状态归约 / 开环闭环 / 恢复<br>
+      <span class="mono">codex-research/候选理论v0.2复算.json</span> · 新版本存档，未接入本页<br>
       <span class="mono">research/formal_research_stats.json</span> · 主库正式统计（v0.9.0 审计修复版）<br>
       <span class="mono">research/</span> 下的 E-GT01 / E-HJ02 / E-TY03 / 三假说 / 案例簿 / 先秦普查等<br>
       <span class="mono">events.sample.json</span> · 正本元信息与样本口径<br>
@@ -1639,6 +2331,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <b>导航</b> · <a href="index.html">数据视图</a> · <a href="dial.html">六十甲子圆盘</a> · <a href="research.html">研究工作台</a>
     </div>
   </div>
+  <details id="auditPanel" class="hyp-details" style="margin-top:18px;"></details>
 </footer>
 
 <script>
@@ -1688,6 +2381,7 @@ const D = __PAYLOAD__;
   };
   const STATUS_LABEL = {
     unsettled: "未确立", counter: "出现反例", noinput: "无法检验",
+    insufficient: "样本不足", notrun: "未执行",
     sealed: "已封存", executed: "已执行", pending: "待执行"
   };
 
@@ -2034,6 +2728,7 @@ const D = __PAYLOAD__;
       h += "<h3>" + esc(o.title || o["命题"]) + '</h3><div class="sub">' +
         (o.group === "research" ? "研究检验" : "知识库假说") + " · " + esc(o.kind || "") + "</div>";
       h += "<p>" + esc(o.proposition || o["命题"]) + "</p>";
+      if (o.note) h += '<p class="fine">' + esc(o.note) + "</p>";
       h += '<dl class="kv"><dt>状态</dt><dd>' + esc(o.status || o["状态"]) + "</dd>" +
         "<dt>比较范围</dt><dd>" + esc(o.scope || o["比较范围"]) + "</dd>" +
         "<dt>反证条件</dt><dd>" + esc(o.counter || o["反证"]) + "</dd></dl>";
@@ -2497,6 +3192,442 @@ const D = __PAYLOAD__;
   /* ------------------------------------------------------------------ */
   /* 实证：主库、森林图、假说台账                                       */
   /* ------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------ */
+  /* 候选理论 v0.1                                                      */
+  /* ------------------------------------------------------------------ */
+  const CAND = D.candidate;
+  const YROWS = D.deduction.yunqi.rows;
+  const Y_NAMES = YROWS.map((r) => r.year);
+  const CAND_SCHEMES = CAND.schemes;
+
+  function candRead(row, scheme) {
+    const stem = row.year[0], upper = row.upper_qi;
+    const marks = row.year_alignments || [];
+    const suihui = marks.some((x) => x === "歲會" || x === "岁会");
+    const phase = row.seasonal_stage_phase_ke;
+    if (scheme === "desk") return stem + "|" + upper;
+    if (scheme === "desk_plus_suihui") return stem + "|" + upper + "|" + (suihui ? "岁会" : "无岁会");
+    if (scheme === "suihui_only") return suihui ? "岁会" : "无岁会";
+    if (scheme === "five_mark_set") return marks.length ? marks.slice().sort().join("+") : "无标记";
+    if (scheme === "quarter_day_phase_only") return String(phase);
+    if (scheme === "desk_plus_quarter_day_phase") return stem + "|" + upper + "|" + phase;
+    return "";
+  }
+
+  function candSig(t, scheme, stride, n) {
+    const arr = [];
+    for (let k = 0; k < n; k++) arr.push(candRead(YROWS[(t + k * stride) % 60], scheme));
+    return arr.join("‖");
+  }
+
+  function candCandidates(t0, scheme, stride, n) {
+    const target = candSig(t0, scheme, stride, n);
+    const out = [];
+    for (let t = 0; t < 60; t++) if (candSig(t, scheme, stride, n) === target) out.push(t);
+    return out;
+  }
+
+  function candGroupCount(scheme, stride, n) {
+    const set = new Set();
+    for (let t = 0; t < 60; t++) set.add(candSig(t, scheme, stride, n));
+    return set.size;
+  }
+
+  function candProjection(scheme, stride) {
+    return (CAND.projections[scheme] || []).find((x) => x.stride === stride) || null;
+  }
+
+  function candDisplay(sig) {
+    return String(sig).split("|").join(" · ");
+  }
+
+  let phScheme = "desk_plus_suihui", phStride = 1, phStart = 4, phN = 8;
+
+  function setupPhase() {
+    $("#phScheme").innerHTML = CAND_SCHEMES.map((s) =>
+      '<option value="' + s.key + '">' + esc(s.label) + "</option>").join("");
+    $("#phStride").innerHTML = [1, 2, 3, 5, 6, 10, 15, 30].map((d) =>
+      '<option value="' + d + '">' + d + " 年</option>").join("");
+    $("#phStart").innerHTML = YROWS.map((r, i) =>
+      '<option value="' + i + '">' + esc(r.year) + "</option>").join("");
+    $("#phScheme").value = phScheme;
+    $("#phStride").value = String(phStride);
+    $("#phStart").value = String(phStart);
+    $("#phN").value = String(phN);
+    $("#phScheme").addEventListener("change", function () { phScheme = this.value; renderPhase(); });
+    $("#phStride").addEventListener("change", function () { phStride = Number(this.value); renderPhase(); });
+    $("#phStart").addEventListener("change", function () { phStart = Number(this.value); renderPhase(); });
+    $("#phN").addEventListener("input", function () { phN = Number(this.value); renderPhase(); });
+    renderPhase();
+  }
+
+  function phaseMiniChart(proj, n) {
+    if (!proj) return "";
+    const counts = proj.groups_by_observation_count_until_stable;
+    const W = 360, H = 92, padL = 22, padR = 8, padT = 10, padB = 18;
+    const maxN = Math.max(counts.length, n);
+    const x = (i) => padL + (i / Math.max(1, maxN - 1)) * (W - padL - padR);
+    const y = (v) => padT + (1 - v / 60) * (H - padT - padB);
+    let s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="分组数随读数变化">';
+    [0, 30, 60].forEach((v) => {
+      s += '<line x1="' + padL + '" y1="' + y(v) + '" x2="' + (W - padR) + '" y2="' + y(v) + '" stroke="#242b37"></line>';
+      s += '<text x="' + (padL - 6) + '" y="' + (y(v) + 3) + '" text-anchor="end" fill="#6f7887" font-size="8">' + v + "</text>";
+    });
+    s += '<path d="' + counts.map((v, i) => (i ? "L" : "M") + x(i) + "," + y(v)).join(" ") +
+      '" fill="none" stroke="#c9a96e" stroke-width="1.3"></path>';
+    counts.forEach((v, i) => {
+      s += '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="2" fill="#c9a96e"></circle>';
+    });
+    const ci = Math.min(n, counts.length) - 1;
+    if (ci >= 0) {
+      s += '<line x1="' + x(ci) + '" y1="' + padT + '" x2="' + x(ci) + '" y2="' + (H - padB) +
+        '" stroke="#7fa99b" stroke-dasharray="3 3"></line>';
+      s += '<text x="' + x(ci) + '" y="' + (H - 5) + '" text-anchor="middle" fill="#7fa99b" font-size="8">' +
+        (n > counts.length ? "n=" + n + "（稳定）" : "n=" + n) + "</text>";
+    }
+    s += "</svg>";
+    return s;
+  }
+
+  function renderPhase() {
+    const cands = candCandidates(phStart, phScheme, phStride, phN);
+    const proj = candProjection(phScheme, phStride);
+    const groupsNow = candGroupCount(phScheme, phStride, phN);
+    const stable = proj ? proj.stable_group_count : "—";
+    const first = proj ? proj.first_observation_count_at_stability : "—";
+    $("#phNVal").textContent = "n = " + phN;
+    $("#phStats").innerHTML =
+      '<div class="cell"><div class="k">候选 / 60</div><div class="v">' + cands.length +
+      '</div><div class="s">当前读数下不可区分</div></div>' +
+      '<div class="cell"><div class="k">本页分组</div><div class="v">' + groupsNow +
+      '</div><div class="s">60 个相位</div></div>' +
+      '<div class="cell"><div class="k">仓库稳定</div><div class="v">' + stable +
+      '</div><div class="s">该口径最终组数</div></div>' +
+      '<div class="cell"><div class="k">首次稳定</div><div class="v">n=' + first +
+      '</div><div class="s">最少读数</div></div>';
+
+    $("#phGrid").innerHTML = YROWS.map((r, i) => {
+      const isStart = i === phStart;
+      const isCand = cands.indexOf(i) >= 0;
+      return '<button class="ph-cell' + (isStart ? " start" : (isCand ? " cand" : " out")) +
+        '" data-i="' + i + '" title="' + esc(r.year) + " · " +
+        esc(candDisplay(candRead(r, phScheme))) + '">' + esc(r.year) + "</button>";
+    }).join("");
+    $$("#phGrid .ph-cell").forEach((b) => b.addEventListener("click", () => {
+      phStart = Number(b.getAttribute("data-i"));
+      $("#phStart").value = String(phStart);
+      renderPhase();
+    }));
+
+    let rows = "";
+    for (let k = 0; k < phN; k++) {
+      const idx = (phStart + k * phStride) % 60;
+      rows += "<tr><td class=\"mono\">" + (k + 1) + "</td><td>" + esc(Y_NAMES[idx]) +
+        '</td><td class="mono">' + esc(candDisplay(candRead(YROWS[idx], phScheme))) + "</td></tr>";
+    }
+    const listed = cands.slice(0, 30).map((i) => Y_NAMES[i]).join("、");
+    const more = cands.length > 30 ? "…共 " + cands.length + " 个" : "";
+    $("#phReadout").innerHTML = "<h3>读数与候选</h3>" +
+      '<p class="fine">起始 ' + esc(Y_NAMES[phStart]) + " · 间隔 " + phStride +
+      " 年 · 读数 " + phN + " 次。每次读数对应一个已知间隔的格位，不含现实时间估计。</p>" +
+      '<div class="table-wrap"><table class="table"><thead><tr><th>#</th><th>年</th><th>读取值</th></tr></thead><tbody>' +
+      rows + "</tbody></table></div>" +
+      '<p class="fine" style="margin-top:8px;">候选：' + esc(listed + more) + "</p>";
+
+    let witness = "";
+    if (phScheme === "desk_plus_suihui" && phStride === 1) {
+      const w = CAND.witnesses.one_year_stride_witnesses.find((x) =>
+        x.start_indices.indexOf(phStart) >= 0);
+      if (w) {
+        witness = '<div class="ph-note"><b>仓库见证</b>：' + esc(w.start_year_names.join(" / ")) +
+          "，第 " + (w.first_year_offset_with_different_suihui + 1) + " 次读至 " +
+          esc(w.witness_year_names.join(" / ")) + " 才分出岁会与否。</div>";
+      }
+    }
+    $("#phNotes").innerHTML = "<h3>口径与边界</h3>" +
+      '<div class="ph-note"><b>当前候选</b>：' + (cands.length === 1
+        ? "已唯一识别。" : "仍有 " + cands.length + " 个相位同签名；增加读数、改变间隔或增加字段才可能拆开。") + "</div>" +
+      '<div class="ph-note"><b>规则表</b>：' + esc((CAND_SCHEMES.find((s) => s.key === phScheme) || {}).hint || "") + "</div>" +
+      witness +
+      '<div class="ph-note"><b>仓库复算</b>：' + CAND.checked.projections +
+      " 组“读取口径 × 步长”已由构建脚本逐项核对；本页分组数应与仓库一致。</div>" +
+      '<div class="ph-note"><b>独立复算</b>：E-XW01 脚本已运行，五项读取窗口与 v0.1 表一致；' +
+      '戊辰/戊戌第 9 次分出，逐年 8 格仅 57 组、隔三年 40 组。独立确认不等于自然或人事效应。</div>' +
+      '<div class="ph-note"><b>关联</b>：<a href="#node-K61">K61</a>（同盘 + 岁会识别） · ' +
+      '<a href="#node-K62">K62</a>（恢复） · <a href="#hyp-E-XW01">E-XW01</a>（独立重排） · ' +
+      '<a href="#node-R29">R29</a>（运气规则）</div>' +
+      '<div class="mini-chart">' + phaseMiniChart(proj, phN) + "</div>" +
+      '<div class="notice jade" style="margin-top:10px;">这里辨识的是规则表内的相位，不是自然相位或人事结局；未定义的表项不作补设。</div>';
+  }
+
+  let redN = 1, redSel = null;
+  function messageSignature(i, n) {
+    const a = [];
+    for (let k = 0; k < n; k++) a.push(MSG[(i + k) % 12].yang);
+    return a.join(",");
+  }
+
+  function renderReduce() {
+    const groups = new Map();
+    const gid = [];
+    for (let i = 0; i < 12; i++) {
+      const sig = messageSignature(i, redN);
+      if (!groups.has(sig)) groups.set(sig, groups.size);
+      gid[i] = groups.get(sig);
+    }
+    $("#redNVal").textContent = "n = " + redN;
+    $("#redGrid").innerHTML = MSG.map((m, i) => {
+      const g = gid[i];
+      const dim = redSel != null && redSel !== g ? " dim" : "";
+      return '<button class="msg-card red-card g' + (g % 4) + dim + '" data-i="' + i +
+        '" data-g="' + g + '">' + glyph(m.bits) +
+        '<span class="nm">' + esc(m.gua) + '</span><span class="br">阳' + m.yang +
+        '</span><span class="grp">组 ' + (g + 1) + "</span></button>";
+    }).join("");
+    $$("#redGrid .red-card").forEach((b) => b.addEventListener("click", () => {
+      const g = Number(b.getAttribute("data-g"));
+      redSel = redSel === g ? null : g;
+      renderReduce();
+    }));
+
+    let list = "";
+    groups.forEach((g, sig) => {
+      const names = [];
+      for (let i = 0; i < 12; i++) if (gid[i] === g) names.push(MSG[i].gua);
+      list += '<div class="red-group"><span class="gid">组 ' + (g + 1) + '</span><span class="gn">' +
+        esc(names.join(" · ")) + "</span></div>";
+    });
+    const selectedYang = redSel == null ? null : MSG.find((m, i) => gid[i] === redSel);
+    const opts = selectedYang ? (D.deduction.messages.next_yang_options[String(selectedYang.yang)] || []) : null;
+    $("#redReadout").innerHTML = "<h3>归约结果</h3>" +
+      '<p class="fine">初始只看阳数：7 组；再看一步后继：12 组并稳定（仓库复算 [7, 12]）。</p>' +
+      '<div class="phase-stats" style="grid-template-columns:1fr 1fr;">' +
+      '<div class="cell"><div class="k">当前 n</div><div class="v">' + groups.size +
+      '</div><div class="s">组</div></div>' +
+      '<div class="cell"><div class="k">稳定</div><div class="v">12</div><div class="s">每状态一组</div></div></div>' +
+      '<div class="red-group-list">' + list + "</div>" +
+      (selectedYang ? '<div class="notice" style="margin-top:10px;">选中组阳数 ' + selectedYang.yang +
+        "；若只保留阳数，下一阳数可为 " + opts.join(" 或 ") + "。具体后继仍需爻位与操作规则（K56 / M01）。</div>" : "") +
+      '<div class="ph-note"><b>关联</b>：<a href="#node-K56">K56</a> · <a href="#node-M01">M01</a> · ' +
+      '<a href="#hyp-E-BY01">E-BY01</a></div>' +
+      '<p class="fine" style="margin-top:10px;">当前输出相同的状态只有在保留同一后续判断时才可合并；改变问题、操作表或观测尺度须重算。</p>';
+  }
+
+  let scopeId = "TY42", scopeAuto = false;
+  function setupScope() {
+    $("#scopeCase").innerHTML = CAND.scope_cases.map((x) =>
+      '<option value="' + x.id + '">' + esc(x.label) + "</option>").join("");
+    $("#scopeCase").value = scopeId;
+    $("#scopeCase").addEventListener("change", function () { scopeId = this.value; renderScope(); });
+    $("#scopeAuto").addEventListener("change", function () { scopeAuto = this.checked; renderScope(); });
+    renderScope();
+  }
+
+  function renderScope() {
+    const c = CAND.scope_cases.find((x) => x.id === scopeId) || CAND.scope_cases[0];
+    let flow = "";
+    c.layers.forEach((l, i) => {
+      if (i) {
+        flow += '<div class="scope-arrow' + (scopeAuto ? " invalid" : "") + '"><span class="a">→</span><span>' +
+          (scopeAuto ? "自动下传" : "逐层核验") + "</span></div>";
+      }
+      flow += '<div class="scope-card ' + esc(l.tone) + '"><h4>' + esc(l.name) +
+        '</h4><span class="st">' + esc(l.status) + "</span><p>" + esc(l.note) + "</p></div>";
+    });
+    flow += scopeAuto
+      ? '<div class="scope-warning" style="grid-column:1 / -1;">无效推断：' + esc(c.auto_invalid) + "。原典或案例保留各层自己的输出，不把上层许可自动下推。</div>"
+      : '<div class="notice jade" style="grid-column:1 / -1;margin:10px 0 0;">有效读法：各层分别核验；未明、专忌与资料不足均单独记录。</div>';
+    $("#scopeFlow").innerHTML = flow;
+    $("#scopeDetail").innerHTML = "<h3>" + esc(c.label) + "</h3><p>" + esc(c.summary) + "</p>" +
+      '<div class="notice">' + esc(c.lesson) + "</div>" +
+      "<h4>状态口径</h4><div class=\"chips\">" +
+      '<span class="hyp-kind" style="color:var(--jade);border-color:var(--jade-dim);">可判 / 允许</span>' +
+      '<span class="hyp-kind" style="color:var(--gold-soft);border-color:var(--gold-dim);">有限</span>' +
+      '<span class="hyp-kind" style="color:var(--bronze);border-color:var(--bronze-dim);">明示不适用</span>' +
+      '<span class="hyp-kind" style="color:var(--steel);border-color:var(--steel-dim);">未明 / 资料不足</span></div>' +
+      '<div class="block"><h4>原始资料</h4>' + refLinks(c.refs) + "</div>";
+  }
+
+  let loopA = 0.5, loopR = 3, loopE = 0.25, loopShowRef = true;
+  function loopSeries(a, r, eps, n) {
+    const ref = [1, 1], open = [1, 1];
+    for (let t = 1; t < n - 1; t++) ref.push(ref[t] - a * ref[t - 1]);
+    for (let t = 1; t < n - 1; t++) open.push(open[t] - a * ref[t - 1]);
+    const closed = ref.slice();
+    if (r >= 0 && r < n) {
+      open[r] += eps; closed[r] += eps;
+      for (let t = r; t < n - 1; t++) {
+        open[t + 1] = open[t] - a * ref[t - 1];
+        closed[t + 1] = closed[t] - a * closed[t - 1];
+      }
+    }
+    return { ref: ref, open: open, closed: closed };
+  }
+
+  function renderLoop() {
+    const n = 16;
+    const s = loopSeries(loopA, loopR, loopE, n);
+    $("#loopAVal").textContent = loopA.toFixed(2);
+    $("#loopRVal").textContent = "r=" + loopR;
+    $("#loopEVal").textContent = "ε=" + loopE.toFixed(2);
+    const all = s.open.concat(s.closed, loopShowRef ? s.ref : []);
+    const maxAbs = Math.max(1.3, Math.min(8, Math.max.apply(null, all.map(Math.abs))));
+    const W = 680, H = 260, padL = 44, padR = 16, padT = 14, padB = 28;
+    const x = (i) => padL + i * (W - padL - padR) / (n - 1);
+    const y = (v) => padT + (maxAbs - Math.max(-maxAbs, Math.min(maxAbs, v))) / (2 * maxAbs) * (H - padT - padB);
+    let svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="开环与闭环扰动轨迹">';
+    [-maxAbs, 0, maxAbs].forEach((v) => {
+      svg += '<line x1="' + padL + '" y1="' + y(v) + '" x2="' + (W - padR) + '" y2="' + y(v) +
+        '" stroke="' + (v === 0 ? "#4a5262" : "#242b37") + '" stroke-width="' + (v === 0 ? 1.2 : 0.8) + '"></line>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (y(v) + 3) + '" text-anchor="end" fill="#6f7887" font-size="9">' + fmt(v, 1) + "</text>";
+    });
+    [0, 5, 10, 15].forEach((i) => {
+      svg += '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#6f7887" font-size="9">t=' + i + "</text>";
+    });
+    svg += '<line x1="' + x(loopR) + '" y1="' + padT + '" x2="' + x(loopR) + '" y2="' + (H - padB) +
+      '" stroke="#b08a63" stroke-dasharray="3 3"></line>';
+    svg += '<text x="' + (x(loopR) + 4) + '" y="' + (padT + 10) + '" fill="#b08a63" font-size="8.5">扰动 r</text>';
+    if (loopShowRef) {
+      svg += '<path d="' + s.ref.map((v, i) => (i ? "L" : "M") + x(i) + "," + y(v)).join(" ") +
+        '" fill="none" stroke="#6f7887" stroke-width="1.1" stroke-dasharray="3 3"></path>';
+    }
+    svg += '<path d="' + s.open.map((v, i) => (i ? "L" : "M") + x(i) + "," + y(v)).join(" ") +
+      '" fill="none" stroke="#c9a96e" stroke-width="1.4"></path>';
+    svg += '<path d="' + s.closed.map((v, i) => (i ? "L" : "M") + x(i) + "," + y(v)).join(" ") +
+      '" fill="none" stroke="#7fa99b" stroke-width="1.6"></path>';
+    svg += "</svg>";
+    $("#loopChart").innerHTML = svg +
+      '<div class="forest-legend"><span><i style="background:#6f7887;"></i>未扰动参考</span>' +
+      '<span><i style="background:#c9a96e;"></i>开环（预设动作）</span>' +
+      '<span><i style="background:#7fa99b;"></i>闭环（迟一格反馈）</span></div>';
+
+    const d1o = s.open[loopR + 1] - s.ref[loopR + 1];
+    const d1c = s.closed[loopR + 1] - s.ref[loopR + 1];
+    const d2o = s.open[loopR + 2] - s.ref[loopR + 2];
+    const d2c = s.closed[loopR + 2] - s.ref[loopR + 2];
+    $("#loopReadout").innerHTML =
+      '<div class="box"><h4>扰动前</h4><p>两模型与参考轨迹逐步一致；仅见原轨迹不能识别是否存在反馈。</p>' +
+      '<p class="v">max |开环−参考| = 0</p><p class="fine">对应 M05：开环与闭环的同轨迹不可辨识例。</p></div>' +
+      '<div class="box"><h4>扰动后偏差</h4><p>r+1：开环 ' + fmt(d1o, 3) + " · 闭环 " + fmt(d1c, 3) +
+      '</p><p>r+2：开环 ' + fmt(d2o, 3) + " · 闭环 " + fmt(d2c, 3) + "</p>" +
+      '<p class="fine">理论值：r+1 均为 ε；r+2 开环 ε，闭环 (1−a)ε。样本参数为合成假设，不作史料估计。</p></div>' +
+      '<div class="ph-note" style="grid-column:1 / -1;"><b>关联</b>：<a href="#node-M05">M05</a> · ' +
+      '<a href="#node-K58">K58</a> · <a href="#node-K62">K62</a> · <a href="#hyp-E-FB01">E-FB01</a></div>';
+  }
+
+  let recH = 0;
+  function renderRecover() {
+    const sets = CAND.recovery.sets_by_horizon_until_stability;
+    const target = sets[0];
+    const stable = sets[sets.length - 1];
+    const current = sets[Math.min(recH, sets.length - 1)];
+    const rows = [["a", "b", "c"], ["d", "e"]];
+    let flow = "";
+    rows.forEach((row) => {
+      flow += '<div class="rec-row">';
+      row.forEach((state, i) => {
+        if (i) flow += '<span class="rec-arrow">→</span>';
+        const inSet = current.indexOf(state) >= 0;
+        const isTarget = target.indexOf(state) >= 0;
+        flow += '<span class="rec-node' + (inSet ? " in" : " dim") + (isTarget ? " target" : "") +
+          '">' + state + "</span>";
+      });
+      flow += "</div>";
+    });
+    flow += '<div class="rec-legend"><span>青 = 当前 R<sub>H</sub></span><span>金环 = 目标 B</span><span>暗 = 已不在 R<sub>H</sub></span></div>';
+    $("#recHVal").textContent = "H = " + recH;
+    $("#recFlow").innerHTML = flow;
+    $("#recDetail").innerHTML = "<h3>前向不变集合</h3>" +
+      '<p class="fine">目标 B = {' + esc(target.join(", ")) + "}；H 增加时只保留“下一 state 仍在 B 内”的状态。</p>" +
+      '<div class="phase-stats" style="grid-template-columns:1fr 1fr;">' +
+      '<div class="cell"><div class="k">当前 R<sub>H</sub></div><div class="v" style="font-size:16px;">{' +
+      esc(current.join(", ")) + '}</div><div class="s">H=' + recH + " · " + current.length + " 个状态</div></div>" +
+      '<div class="cell"><div class="k">稳定集合</div><div class="v" style="font-size:16px;">{' +
+      esc(stable.join(", ")) + '}</div><div class="s">两个状态</div></div></div>' +
+      '<p>进入 B 不等于可以一直保持；数学结论只在给定转移、容差和观察期下成立。真实个案缺后续记录时，不能按此填成不变。</p>' +
+      '<div class="notice">转移：' + esc(Object.keys(CAND.recovery.transition || {}).map((k) =>
+        k + "→" + CAND.recovery.transition[k]).join(" · ")) +
+      "。这是有限合成转移，不对应具体历史事件。</div>" +
+      '<div class="ph-note"><b>关联</b>：<a href="#node-M06">M06</a> · <a href="#node-K62">K62</a> · ' +
+      '<a href="#hyp-E-HF01">E-HF01</a></div>';
+  }
+
+  function initCandidate() {
+    $("#candidate").addEventListener("click", (e) => {
+      const a = e.target.closest("a[href^='#node-']");
+      if (!a) return;
+      e.preventDefault();
+      const id = a.getAttribute("href").slice(6);
+      const n = nodeById(id);
+      if (n) {
+        selectNode(n.type, id);
+        $("#graph").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    $$("#candTabs button").forEach((b) => b.addEventListener("click", () => {
+      $$("#candTabs button").forEach((x) => x.classList.toggle("on", x === b));
+      $$("#panel-msg, #cpanel-phase, #cpanel-reduce, #cpanel-scope, #cpanel-loop, #cpanel-recover").forEach((p) => {
+        if (p.id.indexOf("cpanel-") === 0) p.classList.toggle("on", p.id === "cpanel-" + b.getAttribute("data-cpanel"));
+      });
+    }));
+    setupPhase();
+    $("#redN").addEventListener("input", function () { redN = Number(this.value); redSel = null; renderReduce(); });
+    renderReduce();
+    setupScope();
+    $("#loopA").addEventListener("input", function () { loopA = Number(this.value); renderLoop(); });
+    $("#loopR").addEventListener("input", function () { loopR = Number(this.value); renderLoop(); });
+    $("#loopE").addEventListener("input", function () { loopE = Number(this.value); renderLoop(); });
+    $("#loopRef").addEventListener("change", function () { loopShowRef = this.checked; renderLoop(); });
+    renderLoop();
+    $("#recH").addEventListener("input", function () { recH = Number(this.value); renderRecover(); });
+    renderRecover();
+  }
+
+  function renderAudit() {
+    const a = D.audit;
+    const rows = a.sources.map((s) =>
+      "<tr><td>" + esc(s.role) + '<div class="fine mono">' + esc(s.path) + "</div></td>" +
+      "<td>" + esc(s.version) + '<div class="fine">' + esc(s.date) + "</div></td>" +
+      "<td>" + esc(s.counts) + "</td><td>" + esc(s.used) + "</td>" +
+      '<td class="mono">' + esc(s.sha) + "</td></tr>").join("");
+    const missing = a.missing.length
+      ? '<div class="notice">缺失本地引用：' + a.missing.map((m) =>
+        esc(m.href) + "（" + esc(m.label) + "）").join("；") + "</div>"
+      : '<div class="notice jade">本地引用全部存在；外部链接未逐条抓取，仅保留仓库记录。</div>';
+    const navOk = Object.keys(a.nav).filter((k) => a.nav[k]).length;
+    $("#auditPanel").innerHTML = "<summary>版本与数据审计 · 本地引用 " +
+      (a.local_refs - a.missing.length) + "/" + a.local_refs + " · 外部 " + a.external_refs +
+      " · 导航 " + navOk + "/3 · 构建 " + esc(a.built_at) + "</summary>" +
+      '<div class="appendix-body">' +
+      '<div class="table-wrap"><table class="table"><thead><tr><th>文件 / 角色</th><th>版本</th><th>计数</th><th>用途</th><th>sha256</th></tr></thead><tbody>' +
+      rows + "</tbody></table></div>" + missing +
+      '<p class="fine" style="margin-top:8px;">导航检查：数据视图 ' + (a.nav.index ? "✓" : "✗") +
+      " · 六十甲子圆盘 " + (a.nav.dial ? "✓" : "✗") +
+      " · 研究工作台 " + (a.nav.research ? "✓" : "✗") + "。</p>" +
+      '<p class="fine" style="margin-top:8px;">正式统计 ' + a.formal_vs_master.formal.n +
+      " / A级 " + a.formal_vs_master.formal.a + "；当前正本 " +
+      a.formal_vs_master.master.total + " / 扩展 " + a.formal_vs_master.master.eligible +
+      " / 已核验 " + a.formal_vs_master.master.verified +
+      "。两者生成时点不同，本页分别保存、并列展示，不重跑、不合并分母。</p>" +
+      '<p class="fine">候选理论复算核对：投影 ' + a.candidate_checked.projections +
+      " 组 · 消息归约 · 开环闭环 · 持续恢复均通过构建期断言。</p>" +
+      '<p class="fine">构建期断言：' + D.rules.length + " 规则 · " + D.cases.length + " 案例 · " +
+      D.math.length + " 抽象 · " + D.hypotheses.length + " 假说 · " +
+      D.deduction.gua_rows.length + " 卦 · " + D.deduction.yunqi.rows.length +
+      " 运气年 · 本地引用 " + (a.local_refs - a.missing.length) + "/" + a.local_refs + "。</p>" +
+      '<p class="fine">假说卡片：知识库 ' +
+      D.hypotheses.filter((h) => h.group === "kb").length + " + 研究检验 " +
+      D.hypotheses.filter((h) => h.group === "research").length + " = " +
+      D.hypotheses.length + "。</p></div>";
+    const jump = document.getElementById("auditJump");
+    if (jump) jump.addEventListener("click", (e) => {
+      e.preventDefault();
+      const d = document.getElementById("auditPanel");
+      d.open = true;
+      d.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
   function renderEmpirical() {
     const f = D.stats.formal;
     const all = f.cohorts[0];
@@ -2639,7 +3770,7 @@ const D = __PAYLOAD__;
       "<h4>功效（10pp 效应，SD≈0.49）</h4><table class=\"power-table\">" +
       '<tr><td>组数</td>' + h.power.map((p) => "<td>" + p.n + "</td>").join("") + "</tr>" +
       '<tr><td>功效</td>' + h.power.map((p) => "<td>" + p.power.toFixed(2) + "</td>").join("") + "</tr></table>" : "";
-    return '<article class="hyp-card" id="' + esc(h.anchor) + '" data-kind="' + esc(h.kind) +
+    return '<article class="hyp-card' + (h.executed ? "" : " compact") + '" id="' + esc(h.anchor) + '" data-kind="' + esc(h.kind) +
       '" data-status="' + esc(h.status_tag) + '">' +
       '<div class="hyp-top"><span class="hyp-id">' + esc(h.id) + '</span>' +
       '<span class="hyp-kind">' + esc(h.kind) + '</span>' +
@@ -2648,6 +3779,7 @@ const D = __PAYLOAD__;
       "<h3>" + esc(h.title) + "</h3>" +
       '<p class="hyp-prop">' + esc(h.proposition) + "</p>" +
       '<p class="hyp-status">' + esc(h.status) + "</p>" +
+      (h.note ? '<p class="fine">' + esc(h.note) + "</p>" : "") +
       '<div class="hyp-metrics">' + metrics + "</div>" +
       (bars ? '<div style="margin-top:12px;">' + bars + "</div>" : "") +
       (coverage ? '<div style="margin-top:10px;">' + coverage + "</div>" : "") +
@@ -2750,16 +3882,22 @@ const D = __PAYLOAD__;
 
     const links = $$("#tabs a");
     const secs = links.map((a) => $(a.getAttribute("href")));
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          const idx = secs.indexOf(en.target);
-          if (idx >= 0) links.forEach((a, i) => a.classList.toggle("on", i === idx));
-        });
-      }, { rootMargin: "-25% 0px -62% 0px", threshold: 0 });
-      secs.forEach((s) => { if (s) io.observe(s); });
-    }
+    let raf = 0;
+    const update = () => {
+      const y = window.scrollY + window.innerHeight * 0.28;
+      let idx = 0;
+      secs.forEach((s, i) => {
+        if (s && s.getBoundingClientRect().top + window.scrollY <= y) idx = i;
+      });
+      links.forEach((a, i) => a.classList.toggle("on", i === idx));
+    };
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => { raf = 0; update(); });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
   }
 
   /* ------------------------------------------------------------------ */
@@ -2787,6 +3925,8 @@ const D = __PAYLOAD__;
     renderDelay();
   }));
 
+  initCandidate();
+  renderAudit();
   renderEmpirical();
   renderLimits();
   initTabs();

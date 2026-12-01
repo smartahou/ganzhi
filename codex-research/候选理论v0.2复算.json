@@ -1,0 +1,1024 @@
+{
+  "method": "Exact text-table reconstruction and a retrospective count from Claude. No real outcome scores.",
+  "xieji": {
+    "grade_codes": {
+      "0": "从宜",
+      "1": "宜忌并列，铺注按事项处理",
+      "2": "从忌",
+      "3": "诸事皆忌"
+    },
+    "ordinary_source_table_rows": [
+      {
+        "rank": 0,
+        "virtue_applies": false,
+        "source_grade": 0,
+        "threshold_grade": 0,
+        "uniform_step_grade": 0
+      },
+      {
+        "rank": 0,
+        "virtue_applies": true,
+        "source_grade": 0,
+        "threshold_grade": 0,
+        "uniform_step_grade": 0
+      },
+      {
+        "rank": 1,
+        "virtue_applies": false,
+        "source_grade": 1,
+        "threshold_grade": 1,
+        "uniform_step_grade": 1
+      },
+      {
+        "rank": 1,
+        "virtue_applies": true,
+        "source_grade": 0,
+        "threshold_grade": 0,
+        "uniform_step_grade": 0
+      },
+      {
+        "rank": 2,
+        "virtue_applies": false,
+        "source_grade": 2,
+        "threshold_grade": 2,
+        "uniform_step_grade": 2
+      },
+      {
+        "rank": 2,
+        "virtue_applies": true,
+        "source_grade": 0,
+        "threshold_grade": 0,
+        "uniform_step_grade": 1
+      },
+      {
+        "rank": 3,
+        "virtue_applies": false,
+        "source_grade": 2,
+        "threshold_grade": 2,
+        "uniform_step_grade": 2
+      },
+      {
+        "rank": 3,
+        "virtue_applies": true,
+        "source_grade": 1,
+        "threshold_grade": 1,
+        "uniform_step_grade": 1
+      },
+      {
+        "rank": 4,
+        "virtue_applies": false,
+        "source_grade": 3,
+        "threshold_grade": 3,
+        "uniform_step_grade": 3
+      },
+      {
+        "rank": 4,
+        "virtue_applies": true,
+        "source_grade": 2,
+        "threshold_grade": 2,
+        "uniform_step_grade": 2
+      },
+      {
+        "rank": 5,
+        "virtue_applies": false,
+        "source_grade": 3,
+        "threshold_grade": 3,
+        "uniform_step_grade": 3
+      },
+      {
+        "rank": 5,
+        "virtue_applies": true,
+        "source_grade": 3,
+        "threshold_grade": 3,
+        "uniform_step_grade": 2
+      }
+    ],
+    "best_constant_reduction_with_virtue_matches_out_of_six": 4,
+    "constant_reduction_matches": {
+      "0": 2,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "synthetic_annotation_checks": [
+      {
+        "case": "有宜",
+        "protected_taboo_applies": false,
+        "final_note_flags": [
+          1,
+          0
+        ]
+      },
+      {
+        "case": "有宜",
+        "protected_taboo_applies": true,
+        "final_note_flags": [
+          0,
+          1
+        ]
+      },
+      {
+        "case": "宜忌相抵",
+        "protected_taboo_applies": false,
+        "final_note_flags": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "宜忌相抵",
+        "protected_taboo_applies": true,
+        "final_note_flags": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "liuren": {
+    "source_chapter": "六壬大全卷五伏吟课、杜传格",
+    "duchuan_source_cases": [
+      {
+        "day": "壬辰",
+        "source_initial_anchor": "日",
+        "stem_palace": "亥",
+        "source_transmissions": "亥辰戌",
+        "course_pairs": [
+          [
+            "壬",
+            "亥"
+          ],
+          [
+            "亥",
+            "亥"
+          ],
+          [
+            "辰",
+            "辰"
+          ],
+          [
+            "辰",
+            "辰"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "亥",
+        "middle": "辰",
+        "detects_return_via_zi_mao": false,
+        "final": "戌",
+        "without_return_check": "亥辰戌",
+        "generic_equal_pan_rotation": "亥亥亥"
+      },
+      {
+        "day": "壬午",
+        "source_initial_anchor": "日",
+        "stem_palace": "亥",
+        "source_transmissions": "亥午子",
+        "course_pairs": [
+          [
+            "壬",
+            "亥"
+          ],
+          [
+            "亥",
+            "亥"
+          ],
+          [
+            "午",
+            "午"
+          ],
+          [
+            "午",
+            "午"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "亥",
+        "middle": "午",
+        "detects_return_via_zi_mao": false,
+        "final": "子",
+        "without_return_check": "亥午子",
+        "generic_equal_pan_rotation": "亥亥亥"
+      },
+      {
+        "day": "乙亥",
+        "source_initial_anchor": "日",
+        "stem_palace": "辰",
+        "source_transmissions": "辰亥巳",
+        "course_pairs": [
+          [
+            "乙",
+            "辰"
+          ],
+          [
+            "辰",
+            "辰"
+          ],
+          [
+            "亥",
+            "亥"
+          ],
+          [
+            "亥",
+            "亥"
+          ]
+        ],
+        "directed_relation": "下贼上",
+        "first": "辰",
+        "middle": "亥",
+        "detects_return_via_zi_mao": false,
+        "final": "巳",
+        "without_return_check": "辰亥巳",
+        "generic_equal_pan_rotation": "辰辰辰"
+      },
+      {
+        "day": "乙酉",
+        "source_initial_anchor": "日",
+        "stem_palace": "辰",
+        "source_transmissions": "辰酉卯",
+        "course_pairs": [
+          [
+            "乙",
+            "辰"
+          ],
+          [
+            "辰",
+            "辰"
+          ],
+          [
+            "酉",
+            "酉"
+          ],
+          [
+            "酉",
+            "酉"
+          ]
+        ],
+        "directed_relation": "下贼上",
+        "first": "辰",
+        "middle": "酉",
+        "detects_return_via_zi_mao": false,
+        "final": "卯",
+        "without_return_check": "辰酉卯",
+        "generic_equal_pan_rotation": "辰辰辰"
+      },
+      {
+        "day": "丁卯",
+        "source_initial_anchor": "支",
+        "stem_palace": "未",
+        "source_transmissions": "卯子午",
+        "course_pairs": [
+          [
+            "丁",
+            "未"
+          ],
+          [
+            "未",
+            "未"
+          ],
+          [
+            "卯",
+            "卯"
+          ],
+          [
+            "卯",
+            "卯"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "卯",
+        "middle": "子",
+        "detects_return_via_zi_mao": true,
+        "final": "午",
+        "without_return_check": "卯子卯",
+        "generic_equal_pan_rotation": "卯卯卯"
+      },
+      {
+        "day": "己卯",
+        "source_initial_anchor": "支",
+        "stem_palace": "未",
+        "source_transmissions": "卯子午",
+        "course_pairs": [
+          [
+            "己",
+            "未"
+          ],
+          [
+            "未",
+            "未"
+          ],
+          [
+            "卯",
+            "卯"
+          ],
+          [
+            "卯",
+            "卯"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "卯",
+        "middle": "子",
+        "detects_return_via_zi_mao": true,
+        "final": "午",
+        "without_return_check": "卯子卯",
+        "generic_equal_pan_rotation": "卯卯卯"
+      },
+      {
+        "day": "辛卯",
+        "source_initial_anchor": "支",
+        "stem_palace": "戌",
+        "source_transmissions": "卯子午",
+        "course_pairs": [
+          [
+            "辛",
+            "戌"
+          ],
+          [
+            "戌",
+            "戌"
+          ],
+          [
+            "卯",
+            "卯"
+          ],
+          [
+            "卯",
+            "卯"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "卯",
+        "middle": "子",
+        "detects_return_via_zi_mao": true,
+        "final": "午",
+        "without_return_check": "卯子卯",
+        "generic_equal_pan_rotation": "卯卯卯"
+      },
+      {
+        "day": "壬申",
+        "source_initial_anchor": "日",
+        "stem_palace": "亥",
+        "source_transmissions": "亥申寅",
+        "course_pairs": [
+          [
+            "壬",
+            "亥"
+          ],
+          [
+            "亥",
+            "亥"
+          ],
+          [
+            "申",
+            "申"
+          ],
+          [
+            "申",
+            "申"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "亥",
+        "middle": "申",
+        "detects_return_via_zi_mao": false,
+        "final": "寅",
+        "without_return_check": "亥申寅",
+        "generic_equal_pan_rotation": "亥亥亥"
+      },
+      {
+        "day": "壬戌",
+        "source_initial_anchor": "日",
+        "stem_palace": "亥",
+        "source_transmissions": "亥戌未",
+        "course_pairs": [
+          [
+            "壬",
+            "亥"
+          ],
+          [
+            "亥",
+            "亥"
+          ],
+          [
+            "戌",
+            "戌"
+          ],
+          [
+            "戌",
+            "戌"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "亥",
+        "middle": "戌",
+        "detects_return_via_zi_mao": false,
+        "final": "未",
+        "without_return_check": "亥戌未",
+        "generic_equal_pan_rotation": "亥亥亥"
+      },
+      {
+        "day": "壬子",
+        "source_initial_anchor": "日",
+        "stem_palace": "亥",
+        "source_transmissions": "亥子卯",
+        "course_pairs": [
+          [
+            "壬",
+            "亥"
+          ],
+          [
+            "亥",
+            "亥"
+          ],
+          [
+            "子",
+            "子"
+          ],
+          [
+            "子",
+            "子"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "亥",
+        "middle": "子",
+        "detects_return_via_zi_mao": false,
+        "final": "卯",
+        "without_return_check": "亥子卯",
+        "generic_equal_pan_rotation": "亥亥亥"
+      },
+      {
+        "day": "壬寅",
+        "source_initial_anchor": "日",
+        "stem_palace": "亥",
+        "source_transmissions": "亥寅巳",
+        "course_pairs": [
+          [
+            "壬",
+            "亥"
+          ],
+          [
+            "亥",
+            "亥"
+          ],
+          [
+            "寅",
+            "寅"
+          ],
+          [
+            "寅",
+            "寅"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "亥",
+        "middle": "寅",
+        "detects_return_via_zi_mao": false,
+        "final": "巳",
+        "without_return_check": "亥寅巳",
+        "generic_equal_pan_rotation": "亥亥亥"
+      },
+      {
+        "day": "乙丑",
+        "source_initial_anchor": "日",
+        "stem_palace": "辰",
+        "source_transmissions": "辰丑戌",
+        "course_pairs": [
+          [
+            "乙",
+            "辰"
+          ],
+          [
+            "辰",
+            "辰"
+          ],
+          [
+            "丑",
+            "丑"
+          ],
+          [
+            "丑",
+            "丑"
+          ]
+        ],
+        "directed_relation": "下贼上",
+        "first": "辰",
+        "middle": "丑",
+        "detects_return_via_zi_mao": false,
+        "final": "戌",
+        "without_return_check": "辰丑戌",
+        "generic_equal_pan_rotation": "辰辰辰"
+      },
+      {
+        "day": "乙未",
+        "source_initial_anchor": "日",
+        "stem_palace": "辰",
+        "source_transmissions": "辰未丑",
+        "course_pairs": [
+          [
+            "乙",
+            "辰"
+          ],
+          [
+            "辰",
+            "辰"
+          ],
+          [
+            "未",
+            "未"
+          ],
+          [
+            "未",
+            "未"
+          ]
+        ],
+        "directed_relation": "下贼上",
+        "first": "辰",
+        "middle": "未",
+        "detects_return_via_zi_mao": false,
+        "final": "丑",
+        "without_return_check": "辰未丑",
+        "generic_equal_pan_rotation": "辰辰辰"
+      },
+      {
+        "day": "乙巳",
+        "source_initial_anchor": "日",
+        "stem_palace": "辰",
+        "source_transmissions": "辰巳申",
+        "course_pairs": [
+          [
+            "乙",
+            "辰"
+          ],
+          [
+            "辰",
+            "辰"
+          ],
+          [
+            "巳",
+            "巳"
+          ],
+          [
+            "巳",
+            "巳"
+          ]
+        ],
+        "directed_relation": "下贼上",
+        "first": "辰",
+        "middle": "巳",
+        "detects_return_via_zi_mao": false,
+        "final": "申",
+        "without_return_check": "辰巳申",
+        "generic_equal_pan_rotation": "辰辰辰"
+      },
+      {
+        "day": "乙卯",
+        "source_initial_anchor": "日",
+        "stem_palace": "辰",
+        "source_transmissions": "辰卯子",
+        "course_pairs": [
+          [
+            "乙",
+            "辰"
+          ],
+          [
+            "辰",
+            "辰"
+          ],
+          [
+            "卯",
+            "卯"
+          ],
+          [
+            "卯",
+            "卯"
+          ]
+        ],
+        "directed_relation": "下贼上",
+        "first": "辰",
+        "middle": "卯",
+        "detects_return_via_zi_mao": false,
+        "final": "子",
+        "without_return_check": "辰卯子",
+        "generic_equal_pan_rotation": "辰辰辰"
+      },
+      {
+        "day": "丁酉",
+        "source_initial_anchor": "支",
+        "stem_palace": "未",
+        "source_transmissions": "酉未丑",
+        "course_pairs": [
+          [
+            "丁",
+            "未"
+          ],
+          [
+            "未",
+            "未"
+          ],
+          [
+            "酉",
+            "酉"
+          ],
+          [
+            "酉",
+            "酉"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "酉",
+        "middle": "未",
+        "detects_return_via_zi_mao": false,
+        "final": "丑",
+        "without_return_check": "酉未丑",
+        "generic_equal_pan_rotation": "酉酉酉"
+      },
+      {
+        "day": "己酉",
+        "source_initial_anchor": "支",
+        "stem_palace": "未",
+        "source_transmissions": "酉未丑",
+        "course_pairs": [
+          [
+            "己",
+            "未"
+          ],
+          [
+            "未",
+            "未"
+          ],
+          [
+            "酉",
+            "酉"
+          ],
+          [
+            "酉",
+            "酉"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "酉",
+        "middle": "未",
+        "detects_return_via_zi_mao": false,
+        "final": "丑",
+        "without_return_check": "酉未丑",
+        "generic_equal_pan_rotation": "酉酉酉"
+      },
+      {
+        "day": "辛酉",
+        "source_initial_anchor": "支",
+        "stem_palace": "戌",
+        "source_transmissions": "酉戌未",
+        "course_pairs": [
+          [
+            "辛",
+            "戌"
+          ],
+          [
+            "戌",
+            "戌"
+          ],
+          [
+            "酉",
+            "酉"
+          ],
+          [
+            "酉",
+            "酉"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "酉",
+        "middle": "戌",
+        "detects_return_via_zi_mao": false,
+        "final": "未",
+        "without_return_check": "酉戌未",
+        "generic_equal_pan_rotation": "酉酉酉"
+      },
+      {
+        "day": "丁亥",
+        "source_initial_anchor": "支",
+        "stem_palace": "未",
+        "source_transmissions": "亥未丑",
+        "course_pairs": [
+          [
+            "丁",
+            "未"
+          ],
+          [
+            "未",
+            "未"
+          ],
+          [
+            "亥",
+            "亥"
+          ],
+          [
+            "亥",
+            "亥"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "亥",
+        "middle": "未",
+        "detects_return_via_zi_mao": false,
+        "final": "丑",
+        "without_return_check": "亥未丑",
+        "generic_equal_pan_rotation": "亥亥亥"
+      },
+      {
+        "day": "己亥",
+        "source_initial_anchor": "支",
+        "stem_palace": "未",
+        "source_transmissions": "亥未丑",
+        "course_pairs": [
+          [
+            "己",
+            "未"
+          ],
+          [
+            "未",
+            "未"
+          ],
+          [
+            "亥",
+            "亥"
+          ],
+          [
+            "亥",
+            "亥"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "亥",
+        "middle": "未",
+        "detects_return_via_zi_mao": false,
+        "final": "丑",
+        "without_return_check": "亥未丑",
+        "generic_equal_pan_rotation": "亥亥亥"
+      },
+      {
+        "day": "辛亥",
+        "source_initial_anchor": "支",
+        "stem_palace": "戌",
+        "source_transmissions": "亥戌未",
+        "course_pairs": [
+          [
+            "辛",
+            "戌"
+          ],
+          [
+            "戌",
+            "戌"
+          ],
+          [
+            "亥",
+            "亥"
+          ],
+          [
+            "亥",
+            "亥"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "亥",
+        "middle": "戌",
+        "detects_return_via_zi_mao": false,
+        "final": "未",
+        "without_return_check": "亥戌未",
+        "generic_equal_pan_rotation": "亥亥亥"
+      }
+    ],
+    "ordinary_cases_separate_from_duchuan_count": [
+      {
+        "day": "丙辰",
+        "source_initial_anchor": "日",
+        "stem_palace": "巳",
+        "source_transmissions": "巳申寅",
+        "course_pairs": [
+          [
+            "丙",
+            "巳"
+          ],
+          [
+            "巳",
+            "巳"
+          ],
+          [
+            "辰",
+            "辰"
+          ],
+          [
+            "辰",
+            "辰"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "巳",
+        "middle": "申",
+        "detects_return_via_zi_mao": false,
+        "final": "寅",
+        "without_return_check": "巳申寅",
+        "generic_equal_pan_rotation": "巳巳巳"
+      },
+      {
+        "day": "癸巳",
+        "source_initial_anchor": "日",
+        "stem_palace": "丑",
+        "source_transmissions": "丑戌未",
+        "course_pairs": [
+          [
+            "癸",
+            "丑"
+          ],
+          [
+            "丑",
+            "丑"
+          ],
+          [
+            "巳",
+            "巳"
+          ],
+          [
+            "巳",
+            "巳"
+          ]
+        ],
+        "directed_relation": "上克下",
+        "first": "丑",
+        "middle": "戌",
+        "detects_return_via_zi_mao": false,
+        "final": "未",
+        "without_return_check": "丑戌未",
+        "generic_equal_pan_rotation": "丑丑丑"
+      },
+      {
+        "day": "丁丑",
+        "source_initial_anchor": "支",
+        "stem_palace": "未",
+        "source_transmissions": "丑戌未",
+        "course_pairs": [
+          [
+            "丁",
+            "未"
+          ],
+          [
+            "未",
+            "未"
+          ],
+          [
+            "丑",
+            "丑"
+          ],
+          [
+            "丑",
+            "丑"
+          ]
+        ],
+        "directed_relation": "无克",
+        "first": "丑",
+        "middle": "戌",
+        "detects_return_via_zi_mao": false,
+        "final": "未",
+        "without_return_check": "丑戌未",
+        "generic_equal_pan_rotation": "丑丑丑"
+      }
+    ],
+    "without_return_check_wrong_days": [
+      "丁卯",
+      "己卯",
+      "辛卯"
+    ],
+    "distinct_middles": 12,
+    "middle_and_final_distinct_states": 13,
+    "while_at_middle_sufficient_states": 13,
+    "forward_rotation_on_normal_plane_examples": [
+      {
+        "case": "癸酉午时亥将",
+        "first": "未",
+        "offset": 5,
+        "transmissions": "未子巳"
+      },
+      {
+        "case": "戊子戌时卯将",
+        "first": "巳",
+        "offset": 5,
+        "transmissions": "巳戌卯"
+      },
+      {
+        "case": "乙酉申将加酉时",
+        "first": "申",
+        "offset": -1,
+        "transmissions": "申未午"
+      },
+      {
+        "case": "乙未申将加午时",
+        "first": "申",
+        "offset": 2,
+        "transmissions": "申戌子"
+      }
+    ]
+  },
+  "taiyi_retrospective": {
+    "source": "../research/E-GT01完整复核.json",
+    "counts": {
+      "any": {
+        "source_row_denominator": 64,
+        "a_correct": 31,
+        "b_correct": 26,
+        "a_covered": 57,
+        "b_covered": 29,
+        "shared_a_correct": 19,
+        "shared_b_correct": 26,
+        "priority_b_fallback_a_covered": 57,
+        "priority_b_fallback_a_correct": 38,
+        "not_covered_out_of_64_including_one_unscorable_reference": 7
+      },
+      "self": {
+        "source_row_denominator": 64,
+        "a_correct": 36,
+        "b_correct": 29,
+        "a_covered": 57,
+        "b_covered": 29,
+        "shared_a_correct": 22,
+        "shared_b_correct": 29,
+        "priority_b_fallback_a_covered": 57,
+        "priority_b_fallback_a_correct": 43,
+        "not_covered_out_of_64_including_one_unscorable_reference": 7
+      }
+    },
+    "qualification": "Replacement based on overlap counts only, using the previously seen 64 cases and score definitions. Independent frozen trial not executed."
+  },
+  "taiyi_scoped_examples": {
+    "scope": "Selected permissions from the personally scoped and side-wide clauses; no assumptions from unresolved weather signs.",
+    "source": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第695卷",
+    "scoped_decisions": [
+      {
+        "case": 42,
+        "stage": "已定盘",
+        "subject": "主方",
+        "action": "整体大举",
+        "source_permit": true
+      },
+      {
+        "case": 42,
+        "stage": "已定盘",
+        "subject": "主大将",
+        "action": "本人出兵攻战",
+        "source_permit": false
+      },
+      {
+        "case": 42,
+        "stage": "已定盘",
+        "subject": "主大将",
+        "action": "运筹遣将",
+        "source_permit": true
+      },
+      {
+        "case": 42,
+        "stage": "已定盘",
+        "subject": "未具名受遣者",
+        "action": "本人出兵攻战",
+        "source_permit": null
+      },
+      {
+        "case": 51,
+        "stage": "未见专条所称已胜",
+        "subject": "客方",
+        "action": "整体大举",
+        "source_permit": false
+      },
+      {
+        "case": 51,
+        "stage": "未见专条所称已胜",
+        "subject": "客大将",
+        "action": "本人率兵迎敌",
+        "source_permit": true
+      },
+      {
+        "case": 51,
+        "stage": "未见专条所称已胜",
+        "subject": "客参将",
+        "action": "策应客大将",
+        "source_permit": true
+      },
+      {
+        "case": 51,
+        "stage": "未见专条所称已胜",
+        "subject": "客参将",
+        "action": "自行攻战",
+        "source_permit": false
+      },
+      {
+        "case": 51,
+        "stage": "客大将已胜",
+        "subject": "客大将",
+        "action": "再次进展",
+        "source_permit": false
+      }
+    ],
+    "scorable_count": 8,
+    "upper_bound_for_one_binary_per_case": 5
+  }
+}

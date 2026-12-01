@@ -1,0 +1,59 @@
+{
+ "table": {
+  "key": {
+   "d1_groups": 30,
+   "d1_minN": 1,
+   "d3_groups": 30,
+   "d3_minN": 1
+  },
+  "key+sui": {
+   "d1_groups": 60,
+   "d1_minN": 9,
+   "d3_groups": 40,
+   "d3_minN": 3
+  },
+  "sui": {
+   "d1_groups": 60,
+   "d1_minN": 18,
+   "d3_groups": 26,
+   "d3_minN": 12
+  },
+  "set5": {
+   "d1_groups": 60,
+   "d1_minN": 9,
+   "d3_groups": 40,
+   "d3_minN": 8
+  },
+  "key+ke": {
+   "d1_groups": 60,
+   "d1_minN": 1,
+   "d3_groups": 60,
+   "d3_minN": 1
+  }
+ },
+ "suihui_diff_base_pairs": [
+  3,
+  12,
+  21,
+  24
+ ],
+ "suihui_spacings": [
+  9,
+  9,
+  3,
+  9
+ ],
+ "wuchen_wuxu": {
+  "t_wuchen": 4,
+  "t_wuxu": 34,
+  "first_n_distinguish": 9,
+  "cells": [
+   12,
+   42
+  ]
+ },
+ "falsify": {
+  "year8_groups": 57,
+  "d3_max_groups": 40
+ }
+}
