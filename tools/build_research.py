@@ -1,0 +1,2816 @@
+# -*- coding: utf-8 -*-
+"""
+生成 research.html：历史干支实验室 · 研究工作台
+
+只读现有仓库数据，不修改主库、不重算实证结论：
+  - codex-research/术数学核心理论知识库.json   （结构/规则/案例/数学抽象/假说）
+  - codex-research/象数动力复算.json           （十二消息、最短路径、五六步叠加、延迟校正）
+  - codex-research/象数与运气状态复核.json      （六十四卦一格、六十甲子五运六气）
+  - codex-research/yb01/yb02/fy01 数据          （前瞻登记与历史校准）
+  - research/ 下的正式统计、假说检验、案例簿    （实证结果）
+
+运行: python tools/build_research.py
+输出: research.html（单文件，可双击打开）
+"""
+
+import json
+import math
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "research.html")
+
+
+def load(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+        return json.load(f)
+
+
+# 通行本六十四卦名。仅用于界面显示，不参与任何统计或结论；
+# 构建时会与仓库内已有卦名逐条核对，不一致即报错。
+GUA_NAMES = {
+    "111111": "乾", "000000": "坤", "100010": "屯", "010001": "蒙",
+    "111010": "需", "010111": "訟", "010000": "師", "000010": "比",
+    "111011": "小畜", "110111": "履", "111000": "泰", "000111": "否",
+    "101111": "同人", "111101": "大有", "001000": "謙", "000100": "豫",
+    "100110": "隨", "011001": "蠱", "110000": "臨", "000011": "觀",
+    "100101": "噬嗑", "101001": "賁", "000001": "剝", "100000": "復",
+    "100111": "無妄", "111001": "大畜", "100001": "頤", "011110": "大過",
+    "010010": "坎", "101101": "離", "001110": "咸", "011100": "恆",
+    "001111": "遯", "111100": "大壯", "000101": "晉", "101000": "明夷",
+    "101011": "家人", "110101": "睽", "001010": "蹇", "010100": "解",
+    "110001": "損", "100011": "益", "111110": "夬", "011111": "姤",
+    "000110": "萃", "011000": "升", "010110": "困", "011010": "井",
+    "101110": "革", "011101": "鼎", "100100": "震", "001001": "艮",
+    "001011": "漸", "110100": "歸妹", "101100": "豐", "001101": "旅",
+    "011011": "巽", "110110": "兌", "010011": "渙", "110010": "節",
+    "110011": "中孚", "001100": "小過", "101010": "既濟", "010101": "未濟",
+}
+
+# 六气主气固定次序（R29：主气从木起，不随司天换）
+MAIN_QI = ["厥陰風木", "少陰君火", "少陽相火", "太陰濕土", "陽明燥金", "太陽寒水"]
+
+# 十二消息月建（R26：子复起，逐月自初向上增阳至巳乾，再增阴至亥坤）
+MESSAGE_BRANCHES = list("子丑寅卯辰巳午未申酉戌亥")
+
+LAYERS = [
+    {
+        "key": "classic",
+        "tag": "古代学说",
+        "title": "原典规则",
+        "desc": "有明确原文入口、输入与适用条件的术数规则。只陈述古说及其版本边界，不把它们当作已验证的因果。",
+        "count_key": "rules",
+    },
+    {
+        "key": "math",
+        "tag": "数学证明",
+        "title": "形式复算",
+        "desc": "在明示假定下可重复计算的结论。数学反例只否定模型内的全称命题，不转作历史或自然的实测。",
+        "count_key": "math",
+    },
+    {
+        "key": "hypothesis",
+        "tag": "实验假说",
+        "title": "待验命题",
+        "desc": "已写明比较范围、输出与反证条件的命题。未执行或未确立之前，不称“已证明”“已证伪”。",
+        "count_key": "hyps",
+    },
+    {
+        "key": "empirical",
+        "tag": "经验研究结果",
+        "title": "样本与效应",
+        "desc": "来自历史样本或现代观测的结果。样本量、效应量、置信区间、覆盖率与反例必须同时列出。",
+        "count_key": "empirical",
+    },
+]
+
+
+def pct(x, digits=1):
+    return None if x is None else round(x * 100, digits)
+
+
+def build_core():
+    kb = load("codex-research/术数学核心理论知识库.json")
+    dyn = load("codex-research/象数动力复算.json")
+    state = load("codex-research/象数与运气状态复核.json")
+
+    structures = kb["共同结构"]
+    notes = kb["共同结构续证"]
+    rules = kb["原典规则"]
+    cases = kb["复核案例"]
+    math_abs = kb["数学抽象"]
+    kb_hyps = kb["待验假说"]
+
+    rule_ids = {r["编号"] for r in rules}
+    case_ids = {c["编号"] for c in cases}
+    kt_ids = {s["编号"] for s in structures}
+    assert len(rule_ids) == len(rules), "原典规则编号重复"
+    assert len(case_ids) == len(cases), "复核案例编号重复"
+
+    for s in structures:
+        for rid in s.get("规则", []):
+            assert rid in rule_ids, "结构 %s 引用未知规则 %s" % (s["编号"], rid)
+        for kid in s.get("案例", []):
+            assert kid in case_ids, "结构 %s 引用未知案例 %s" % (s["编号"], kid)
+    for n in notes:
+        assert n["结构"] in kt_ids, "续证引用未知结构 %s" % n["结构"]
+        for rid in n.get("规则", []):
+            assert rid in rule_ids, "续证引用未知规则 %s" % rid
+        for kid in n.get("案例", []):
+            assert kid in case_ids, "续证引用未知案例 %s" % kid
+    for c in cases:
+        for rid in c.get("依据", []):
+            assert rid in rule_ids, "案例 %s 引用未知规则 %s" % (c["编号"], rid)
+    for m in math_abs:
+        for kid in m.get("已复算", []):
+            assert kid in case_ids, "数学抽象 %s 引用未知案例 %s" % (m["编号"], kid)
+    for h in kb_hyps:
+        for kid in h.get("阶段证据", []) + h.get("依据", []):
+            assert kid in case_ids, "假说 %s 引用未知案例 %s" % (h["编号"], kid)
+
+    # 卦名与仓库内已有名称核对
+    rows = state["gua"]["rows"]
+    assert len(rows) == 64, "六十四卦表应有 64 行"
+    assert len({r["lines"] for r in rows}) == 64, "六十四卦爻画重复"
+    for r in rows:
+        assert r["lines"] in GUA_NAMES, "未知爻画 %s" % r["lines"]
+        assert r["yang_count"] == r["lines"].count("1"), "阳数不一致 %s" % r["lines"]
+        if r.get("name"):
+            assert r["name"] == GUA_NAMES[r["lines"]], "卦名不一致 %s: %s" % (
+                r["lines"], r["name"])
+    for phase in dyn["messages"]["orbit"]:
+        assert GUA_NAMES[phase["bits"]] == phase["gua"], "消息卦名不一致 %s" % phase["gua"]
+        assert phase["yang"] == phase["bits"].count("1")
+
+    # 五运六气 60 年
+    yunqi = state["yunqi"]
+    yrows = yunqi["rows"]
+    assert len(yrows) == 60, "五运六气表应有 60 年"
+    assert [r["index_from_jiazi"] for r in yrows] == list(range(60))
+    assert len({r["year"] for r in yrows}) == 60
+    for r in yrows:
+        assert len(r["guest_steps"]) == 6
+        assert r["annual_movement"] in "木火土金水"
+        assert r["excess_or_deficiency"] in ("太過", "不及")
+
+    # 最短路径：复核仓库给出的临→小过 4 条路径
+    routes = enumerate_routes("110000", "001100")
+    assert len(routes) == 4, "临→小过最短路径应为 4 条"
+    repo_routes = {r["intermediate"] for r in dyn["minimal_routes"]["routes"]}
+    assert {p[1] for p in routes} == repo_routes, "最短路径中间态与仓库不一致"
+    assert total_route_count(2) == 4
+
+    # 延迟校正：复核 K58 的三组预设
+    for a, key in ((0.5, "1/2"), (1.0, "1"), (1.25, "5/4")):
+        computed = [format_frac(x) for x in delay_series(a, 13)]
+        assert computed == dyn["delay_synthetic"]["gain_series"][key], \
+            "延迟校正序列不一致 a=%s" % key
+
+    return {
+        "structures": structures,
+        "structure_notes": notes,
+        "rules": rules,
+        "cases": cases,
+        "math": math_abs,
+        "kb_hypotheses": kb_hyps,
+        "evidence_types": kb["证据类型"],
+        "notes_index": kb["笔记"],
+        "messages": dyn["messages"],
+        "minimal_routes": dyn["minimal_routes"],
+        "equal_year_5x6": dyn["equal_year_5x6"],
+        "delay_synthetic": dyn["delay_synthetic"],
+        "gua_rows": [dict(r, name=GUA_NAMES[r["lines"]]) for r in rows],
+        "yunqi": {
+            "anchor": yunqi["anchor"],
+            "rule": yunqi["rule"],
+            "mark_counts": yunqi["mark_counts"],
+            "year_union_count": yunqi["year_union_count"],
+            "pairs_split_by_suihui": yunqi["pairs_split_by_suihui"],
+            "base_groups": yunqi["base_groups"],
+            "after_suihui": yunqi["after_suihui"],
+            "after_phase": yunqi["after_phase"],
+            "rows": yrows,
+        },
+        "main_qi": MAIN_QI,
+        "message_branches": MESSAGE_BRANCHES,
+    }
+
+
+def format_frac(x):
+    from fractions import Fraction
+    f = Fraction(x).limit_denominator(4096)
+    return str(f.numerator) if f.denominator == 1 else "%d/%d" % (f.numerator, f.denominator)
+
+
+def delay_series(a, n):
+    """K58：e_t = e_{t-1} - a e_{t-2}，e0=e1=1。"""
+    out = [1.0, 1.0]
+    for _ in range(2, n):
+        out.append(out[-1] - a * out[-2])
+    return out
+
+
+def enumerate_routes(start, goal, limit=48):
+    """一次交换一阴一阳；返回所有最短路径（中间态序列，含起点与终点）。"""
+    assert len(start) == len(goal) == 6
+    if start.count("1") != goal.count("1"):
+        return []
+    surplus = [i for i in range(6) if start[i] == "1" and goal[i] == "0"]
+    deficit = [i for i in range(6) if start[i] == "0" and goal[i] == "1"]
+    m = len(surplus)
+    if m == 0:
+        return [[start]]
+    assert m == len(deficit)
+    routes = []
+
+    def rec2(cur, used_s, used_d, mids):
+        if len(routes) >= limit:
+            return
+        if len(mids) == m:
+            # 第 m 次交换后的状态即 goal，不再重复附加
+            routes.append([start] + mids[:-1] + [goal])
+            return
+        for si, s in enumerate(surplus):
+            if si in used_s:
+                continue
+            for di, d in enumerate(deficit):
+                if di in used_d:
+                    continue
+                arr = list(cur)
+                arr[s], arr[d] = "0", "1"
+                rec2("".join(arr), used_s | {si}, used_d | {di}, mids + ["".join(arr)])
+
+    rec2(start, set(), set(), [])
+    return routes
+
+
+def total_route_count(m):
+    return math.factorial(m) ** 2 if m >= 0 else 0
+
+
+def build_meta():
+    meta = load("events.sample.json")["meta"]
+    return {
+        "title": meta["title"],
+        "version": meta["version"],
+        "generated_at": meta["generated_at"],
+        "time_range": meta["time_range"],
+        "counts": meta["counts"],
+        "conventions": {
+            k: meta["conventions"][k]
+            for k in ("calendar", "precision", "ganzhi_year", "ganzhi_month",
+                      "ganzhi_day", "evaluation", "strict_stats")
+            if k in meta["conventions"]
+        },
+    }
+
+
+def build_deduction(core):
+    yb02 = load("codex-research/yb02_calendar_2030_2037.json")
+    seasons = {"DJF": 0, "MAM": 0, "JJA": 0, "SON": 0}
+    for ev in yb02["events"]:
+        seasons[ev["season"]] += 1
+    return {
+        "messages": core["messages"],
+        "message_branches": core["message_branches"],
+        "gua_rows": core["gua_rows"],
+        "minimal_routes": core["minimal_routes"],
+        "equal_year_5x6": core["equal_year_5x6"],
+        "delay_synthetic": core["delay_synthetic"],
+        "yunqi": core["yunqi"],
+        "main_qi": core["main_qi"],
+        "yb02_seasons": seasons,
+        "route_total_by_m": {str(m): total_route_count(m) for m in range(0, 7)},
+    }
+
+
+def rate(label, est, lo, hi, unit="RR", p=None, n=None, source="", note=""):
+    return {
+        "label": label, "est": est, "lo": lo, "hi": hi,
+        "unit": unit, "p": p, "n": n, "source": source, "note": note,
+    }
+
+
+def metric(label, value, note=""):
+    return {"label": label, "value": value, "note": note}
+
+
+def build_stats():
+    formal = load("research/formal_research_stats.json")
+    census = load("research/E-HJ02咸运普查.json")
+    survey = load("research/术数对照统计.json")
+    casebook = load("research/术数预判案例簿.json")
+    gt01 = load("research/E-GT01完整复核.json")
+    hj02 = load("research/E-HJ02咸运实证.json")
+    ty03 = load("research/E-TY03双窗宜忌实证.json")
+    three = load("research/交Claude三假说实证.json")
+    yb01 = load("codex-research/yb01_calendar_2027_2029.json")
+    yb02 = load("codex-research/yb02_calendar_2030_2037.json")
+    fy01 = load("codex-research/fy01_calibration_1991_2020.json")
+
+    global_q = {
+        t["key"]: t["q"]
+        for t in formal["families"]["cohort_global_primary_60"]["tests"]
+    }
+    focal_q = {
+        t["key"]: t["q"]
+        for t in formal["families"]["focal_randomization_comprehensive"]["tests"]
+    }
+    cohort_rows = []
+    for key in ("ALL", "ELIGIBLE", "VERIFIED", "ORIG300", "NEW703"):
+        c = formal["cohorts"][key]
+        g = c["global_randomization"]["60"]
+        f = c["focal"]["综合"]["丙午丁未"]
+        cohort_rows.append({
+            "key": key,
+            "label": c["label"],
+            "n": c["effective_n"],
+            "total": c["total_records"],
+            "chi2": round(g["observed_chi2"], 2),
+            "p": g["p_value"],
+            "q": global_q.get(key),
+            "focal_ratio": round(f["ratio"], 4),
+            "focal_ci": [round(x, 4) for x in f["block_ci"]],
+            "focal_p": f["perm_p_60"],
+            "focal_q": focal_q.get("%s|综合|丙午丁未" % key),
+        })
+
+    strata = []
+    for s in formal["stratified"]["strata"]:
+        strata.append({
+            "group": s["group"], "period": s["period"], "n": s["n"],
+            "global_p": s["global_p"], "global_q": s["global_q"],
+            "focal_ratio": round(s["focal_ratio"], 3),
+            "focal_ci": [round(x, 3) for x in s["focal_ci"]],
+            "focal_p": s["focal_p"], "focal_q": s["focal_q"],
+        })
+
+    families = []
+    for k, v in formal["families"].items():
+        families.append({
+            "key": k, "desc": v.get("description", ""),
+            "m": v.get("m"), "nq": v.get("n_q_lt_0.05"),
+        })
+
+    thematic = []
+    for key, lib in formal["thematic"]["libraries"].items():
+        for target in ("丙午", "丁未", "丙午丁未"):
+            t = lib["targets"][target]
+            thematic.append({
+                "library": lib["name"], "key": key, "target": target,
+                "n": lib["n"], "window": lib["window"],
+                "events_in": t["events_in"], "years_in": t["years_in"],
+                "ratio": round(t["ratio"], 3),
+                "ci": [round(x, 3) for x in t["block_ci"]],
+                "p": t["perm_p_60"], "q": t["perm_q_family_thematic"],
+            })
+
+    sim = []
+    for key, label in (("null_uniform", "无关联·均匀"), ("null_clustered", "无关联·时间聚簇"),
+                       ("weak", "弱关联（×1.5）"), ("strong", "强关联（×4.0）")):
+        row = {"label": label}
+        for bl in ("60", "120", "180"):
+            row[bl] = formal["simulations"][key][bl]["rejection_rate"]
+        sim.append(row)
+
+    forest = []
+    focal_all = formal["cohorts"]["ALL"]["focal"]["综合"]["丙午丁未"]
+    focal_new = formal["cohorts"]["NEW703"]["focal"]["综合"]["丙午丁未"]
+    focal_orig = formal["cohorts"]["ORIG300"]["focal"]["综合"]["丙午丁未"]
+    for label, f, note in (
+        ("主库·丙午丁未（全部综合）", focal_all, "p=0.3561 · q=0.5017"),
+        ("主库·丙午丁未（原始300）", focal_orig, "p=0.2691 · q=0.5017"),
+        ("主库·丙午丁未（新增703）", focal_new, "p=0.0525 · q=0.2625"),
+    ):
+        forest.append({
+            "label": label, "est": round(f["ratio"], 4),
+            "lo": round(f["block_ci"][0], 4), "hi": round(f["block_ci"][1], 4),
+            "note": note, "group": "主库",
+        })
+    war = formal["thematic"]["libraries"]["war_explicit_841BCE_1911"]["targets"]["丙午丁未"]
+    quake = formal["thematic"]["libraries"]["noaa_earthquake_1000_1911"]["targets"]["丙午丁未"]
+    forest.append({
+        "label": "战争库·丙午丁未", "est": round(war["ratio"], 4),
+        "lo": round(war["block_ci"][0], 4), "hi": round(war["block_ci"][1], 4),
+        "note": "p=0.4812 · q=0.6427 · n=3702", "group": "专题库",
+    })
+    forest.append({
+        "label": "地震库·丙午丁未", "est": round(quake["ratio"], 4),
+        "lo": round(quake["block_ci"][0], 4), "hi": round(quake["block_ci"][1], 4),
+        "note": "p=0.5539 · q=0.6427 · n=229", "group": "专题库",
+    })
+    for label, key, note in (
+        ("咸运·日历年全普查", "日历年_全普查", "P=0.40 · n=69"),
+        ("咸运·政权-年高置信", "政权年_仅高置信", "P=0.061 · 反保守口径"),
+    ):
+        r = census["结果"][key]
+        forest.append({
+            "label": label, "est": r["RR"], "lo": r["RR95CI"][0], "hi": r["RR95CI"][1],
+            "note": note, "group": "历史回溯",
+        })
+
+    return {
+        "formal": {
+            "version": formal["meta"]["version"],
+            "window": formal["meta"]["window"],
+            "n_years": formal["meta"]["n_years"],
+            "n_events_total": formal["meta"]["n_events_total"],
+            "n_events_effective": formal["meta"]["n_events_effective"],
+            "seed": formal["meta"]["seed"],
+            "cohorts": cohort_rows,
+            "strata": strata,
+            "families": families,
+            "simulations": sim,
+            "method_note": formal["meta"]["method_note"],
+            "forest": forest,
+        },
+        "thematic": thematic,
+        "survey": survey,
+        "casebook": casebook,
+        "gt01": gt01,
+        "hj02": {"query": hj02, "census": census},
+        "ty03": ty03,
+        "three": three,
+        "yb01": yb01,
+        "yb02": {"calendar": yb02, "seasons": {
+            s: sum(1 for e in yb02["events"] if e["season"] == s)
+            for s in ("DJF", "MAM", "JJA", "SON")
+        }},
+        "fy01": fy01,
+    }
+
+
+def power_table():
+    from math import erf, sqrt
+    z = 1.6448536269514722
+
+    def power(n, delta=0.10, sd=0.49):
+        return 0.5 * (1.0 + erf((delta * sqrt(n) / sd - z) / sqrt(2.0)))
+
+    return [{"n": n, "power": round(power(n), 2)} for n in (15, 20, 30, 50, 100, 150, 200)]
+
+
+def build_hypotheses(stats, core):
+    kb_hyps = {h["编号"]: h for h in core["kb_hypotheses"]}
+    gt01 = stats["gt01"]
+    census = stats["hj02"]["census"]
+    hj02q = stats["hj02"]["query"]
+    ty03 = stats["ty03"]
+    three = stats["three"]
+    yb01 = stats["yb01"]
+    yb02 = stats["yb02"]["calendar"]
+    fy01 = stats["fy01"]
+
+    def kb_base(hid):
+        h = kb_hyps[hid]
+        return {
+            "id": hid,
+            "title": short_prop(h.get("命题", hid)),
+            "group": "kb",
+            "kind": "文本复现" if hid.startswith("E-GT") else (
+                "前瞻预注册" if hid in ("E-YB01", "E-YB02") else "文献核验"),
+            "status": h.get("状态", ""),
+            "status_tag": status_tag(h.get("状态", "")),
+            "proposition": h.get("命题", ""),
+            "scope": h.get("比较范围", ""),
+            "counter": h.get("反证", ""),
+            "stage": h.get("阶段证据", []) + h.get("依据", []),
+            "metrics": [],
+            "bars": [],
+            "coverage": [],
+            "effects": [],
+            "counterexamples": [],
+            "limitations": [],
+            "refs": [],
+            "note": "",
+        }
+
+    out = []
+
+    # ---- E-GT01 太乙成局文本复现 ----
+    h = kb_base("E-GT01")
+    h["title"] = "太乙成局：有限救应模型能否复现原书断语"
+    h["status_tag"] = "unsettled"
+    h["status"] = "共同可判项有改善，但覆盖明显降低（B 29/64），整体准确率 B 反低于 A；跨书与历史预测待验"
+    h["metrics"] = [
+        metric("原断行", gt01["N"], "有效原文角色 63/64"),
+        metric("A 覆盖", "%d/%d" % (gt01["any"]["A"]["覆盖"], gt01["N"]), "只看旺相"),
+        metric("B 覆盖", "%d/%d" % (gt01["any"]["B"]["覆盖"], gt01["N"]),
+               "弃判 %d；K16 另记 %d 行本有主动许可" % (
+                   gt01["any"]["B"]["弃判"], 13)),
+        metric("整体准确 A", "%.1f%%" % (gt01["any"]["A"]["整体准确率(正确/64)"] * 100),
+               "any 口径；self 口径 %.1f%%" % (gt01["self"]["A"]["整体准确率(正确/64)"] * 100)),
+        metric("整体准确 B", "%.1f%%" % (gt01["any"]["B"]["整体准确率(正确/64)"] * 100),
+               "any 口径；self 口径 %.1f%%" % (gt01["self"]["B"]["整体准确率(正确/64)"] * 100)),
+    ]
+    h["bars"] = [
+        {"label": "A · 整体准确率 (any)", "value": gt01["any"]["A"]["整体准确率(正确/64)"],
+         "note": "31/64"},
+        {"label": "B · 整体准确率 (any)", "value": gt01["any"]["B"]["整体准确率(正确/64)"],
+         "note": "26/64；覆盖仅 29/64"},
+        {"label": "A · 覆盖准确率", "value": gt01["any"]["A"]["覆盖准确率"], "note": "31/57"},
+        {"label": "B · 覆盖准确率", "value": gt01["any"]["B"]["覆盖准确率"],
+         "note": "26/29；弃判后子集，不可当整体"},
+    ]
+    h["coverage"] = [
+        {"label": "A 覆盖", "hit": gt01["any"]["A"]["覆盖"], "total": gt01["N"]},
+        {"label": "B 覆盖", "hit": gt01["any"]["B"]["覆盖"], "total": gt01["N"]},
+    ]
+    h["counterexamples"] = [
+        "B 错例 30 客大 / 34 主大 / 36 客大：原断均为“本人守而遣人”（委办口径）。",
+        "B 在覆盖子集上 26/29=89.7%，但弃判 34 行；整体准确率反低于 A，不能以子集准确率代替整体。",
+    ]
+    h["limitations"] = [
+        "文本复现检验的是“规则能否重现已有断语”，不是现实预测；二者不可互代。",
+        "只限《图书集成》卷六九四时计成局 64 行；跨书、跨卷与历史预测未验。",
+    ]
+    h["refs"] = [
+        {"label": "E-GT01完整复核.json", "href": "research/E-GT01完整复核.json"},
+        {"label": "E-GT01完整复核.md", "href": "research/E-GT01完整复核.md"},
+        {"label": "知识库 K16/K21", "href": "#node-K16"},
+    ]
+    out.append(h)
+
+    # ---- E-GT02 ----
+    k21 = next(c for c in core["cases"] if c["编号"] == "K21")["可核输出"]
+    h = kb_base("E-GT02")
+    h["title"] = "明示“发”能否识别行动入口"
+    h["status_tag"] = "counter"
+    h["metrics"] = [
+        metric("明示发角色", k21.get("明示发数"), "卷六九五 37–54 局文本段"),
+        metric("有主动许可", k21.get("严定义有主动许可"), "严定义"),
+        metric("宽防务口径", "16/16", "仅敏感性，不作强式证据"),
+        metric("共同样本", k21.get("共同样本发版"),
+               "旺相法 %s；发法多正确 %s 条" % (
+                   k21.get("共同样本旺相版"),
+                   (k21.get("共同样本发版") or 0) - (k21.get("共同样本旺相版") or 0))),
+    ]
+    h["coverage"] = [{"label": "明示发 → 主动许可",
+                      "hit": k21.get("严定义有主动许可"), "total": k21.get("明示发数")}]
+    h["counterexamples"] = [
+        "39 局客参：明示发、乘囚气，原断只许陈兵拒敌、禁远出——狭义强式的明确反例。",
+        "另有 15 条未明示发却许主动动作，说明“发”不是主动许可的必要条件。",
+    ]
+    h["limitations"] = [
+        "狭义强式出现反例；宽义在本段暂未被反驳，但共同可判样本只多正确 2 条。",
+        "旺衰对阶段权限的增量仍待独立留出。",
+    ]
+    h["refs"] = [{"label": "知识库 K21", "href": "#node-K21"},
+                 {"label": "E-GT02_LJ01_ZY01留出检验.md",
+                  "href": "research/E-GT02_LJ01_ZY01留出检验.md"}]
+    out.append(h)
+
+    # ---- E-GT03 ----
+    k33 = next(c for c in core["cases"] if c["编号"] == "K33")["可核输出"]
+    h = kb_base("E-GT03")
+    h["title"] = "全方许大举而大将受制：是否存在亲任许可"
+    h["status_tag"] = "noinput"
+    h["metrics"] = [
+        metric("时局", k33.get("时局数"), "卷六九六 55–72，排除 69"),
+        metric("方数", k33.get("方数")),
+        metric("严格合取为真", k33.get("严格合取为真"), "无合格输入，不能判通过"),
+        metric("不合 / 规模未明", "%s / %s" % (k33.get("不合"), k33.get("规模未明"))),
+        metric("宽读限守 / 执行人未明 / 亲任",
+               "%s / %s / %s" % (k33.get("宽读限守"), k33.get("宽读执行人未明"), k33.get("宽读亲任"))),
+    ]
+    h["counterexamples"] = ["严格口径下没有任何一行同时满足“全方许大举 + 本大将居囚/被掩”。"]
+    h["limitations"] = [
+        "无合格输入不等于命题成立；宽口径只作敏感性。",
+        "岁计不外推，卷六九六只作时计文本段。",
+    ]
+    h["refs"] = [{"label": "知识库 K33", "href": "#node-K33"}]
+    out.append(h)
+
+    # ---- E-ZY01（知识库登记 + 研究执行补充）----
+    h = kb_base("E-ZY01")
+    h["title"] = "灾异定位对象与针对性措施（建始三年）"
+    h["status_tag"] = "executed"
+    h["status"] = "已执行：可核政策行为成立；具体继嗣后果不可核（知识库原登记为待独立核验）"
+    h["metrics"] = [
+        metric("主案", "汉成帝建始三年（前29）", "十二月戊申朔日食 + 夜殿震"),
+        metric("对照", "文帝二年（前178）/ 昭公七年（前535）"),
+        metric("可核政策行为", "责许后、节用、求言、举贤良等", "针对性措施有史可核"),
+        metric("具体继嗣后果", "不可核", "许后、赵昭仪、定陶王的时间与对象皆不符"),
+    ]
+    h["counterexamples"] = [
+        "把“许后生男女皆失 / 赵昭仪害皇子 / 绥和立定陶王”归给建始对策不成立：当事者与年代皆不符。",
+    ]
+    h["limitations"] = [
+        "可见结果=行为，不可见=预测；两者分账。",
+        "史书编次的事前发言不等于独立事前文书（本簿独立文书=0）。",
+    ]
+    h["refs"] = [{"label": "E-GT02_LJ01_ZY01留出检验.md",
+                  "href": "research/E-GT02_LJ01_ZY01留出检验.md"},
+                 {"label": "知识库 K18", "href": "#node-K18"}]
+    out.append(h)
+
+    # ---- E-HJ01 ----
+    hj = three["E-HJ01"]
+    h = {
+        "id": "E-HJ01", "group": "research", "kind": "历史回溯",
+        "title": "皇极年卦触发是否标出强制中枢更替（960–1023）",
+        "status": "无正向证据；960 陈桥逼禅为明确反例；976 存疑，功效低",
+        "status_tag": "counter",
+        "proposition": "皇极经世年卦落入十二象触发集时，是否对应强制中枢更替。",
+        "scope": hj["判定"],
+        "counter": "明确强制更替落在非触发年即反驳；争议事件单列，不计入命中。",
+        "stage": ["K39", "K42"],
+        "metrics": [
+            metric("观察窗", "960–1023"),
+            metric("触发年", len(hj["触发年"]), "13 个"),
+            metric("明确强制 / 争议", "1 / 1", "960 陈桥兵变；976 烛影斧声"),
+            metric("命中", 0, "13 个触发年均无强制中枢更替"),
+            metric("相位对照", "12/59", "960、976 各自在 59 个平移相位中的可命中数"),
+        ],
+        "bars": [], "coverage": [{"label": "触发年覆盖", "hit": 13, "total": 64}],
+        "effects": [],
+        "counterexamples": [
+            "960 陈桥兵变（周恭帝逼禅于赵匡胤）：年卦“升”，非触发年——明确反例。",
+            "976 太祖之崩：争议事件，年卦非触发，不并入明确命中。",
+        ],
+        "limitations": [
+            "明确事件仅 2 例，功效极低；0 命中在随机相位下约占 69.5%，不能强证伪。",
+            "年卦推导涉及圆图值序、剔除四正与注家取法，版本边界须随结论保留。",
+        ],
+        "refs": [{"label": "交Claude三假说实证.json",
+                  "href": "research/交Claude三假说实证.json"},
+                 {"label": "太乙综合裁决与年卦相位实证.md",
+                  "href": "research/太乙综合裁决与年卦相位实证.md"}],
+        "note": "",
+    }
+    out.append(h)
+
+    # ---- E-TY01 ----
+    ty = three["E-TY01"]
+    h = {
+        "id": "E-TY01", "group": "research", "kind": "历史回溯",
+        "title": "太乙十七局是否稳定预测“先起不利”",
+        "status": "无一致方向：1 命中、1 反例、1 混合、1 未知",
+        "status_tag": "counter",
+        "proposition": "同一太乙岁局下，先行动一方的败局是否可被稳定预测。",
+        "scope": ty["判定"],
+        "counter": "同一局出现相反结局，或主动方达成初始目标，即反驳“先起必不利”。",
+        "stage": ["K39"],
+        "metrics": [
+            metric("触发年", 4, "332 / 404 / 476 / 548"),
+            metric("命中 / 反例", "1 / 1", "476 景素败；404 刘裕胜"),
+            metric("混合 / 未知", "1 / 1", "548 跨 180/365 窗；332 无符合事件"),
+            metric("同局异结局", "Q17", "404 与 476 同为局 17，主动方结局相反"),
+        ],
+        "bars": [], "coverage": [], "effects": [],
+        "counterexamples": [
+            "404 刘裕讨桓玄：约 90–120 日逐桓玄、安帝复位，主动方达成目标。",
+            "404 与 476 同为 Q17，结局相反；单凭局号不能定向。",
+        ],
+        "limitations": [
+            "4 个触发年、样本极小；548 的结果依赖 180/365 窗口选择。",
+            "触发年无事件（332）不能算命中，也不能算落空。",
+        ],
+        "refs": [{"label": "交Claude三假说实证.json",
+                  "href": "research/交Claude三假说实证.json"}],
+        "note": "",
+    }
+    out.append(h)
+
+    # ---- E-HJ02 ----
+    res = census["结果"]
+    h = {
+        "id": "E-HJ02", "group": "research", "kind": "历史回溯",
+        "title": "皇极咸运触发与明确强制更替（304–663）",
+        "status": "未确立：方向略正、幅度小、区间含 1；排除事后点名年后 RR≈1.0",
+        "status_tag": "unsettled",
+        "proposition": "咸运逐年触发是否对应明确废、弑、逼禅或武装终止。",
+        "scope": "30 个政权、1147 政权-年、80 条明确更替（69 事件年，高置信 54）；72 个触发年。",
+        "counter": "主口径率比区间含 1；排除事后点名年后关联消失；相位平移不显著。",
+        "stage": ["K39", "K42"],
+        "metrics": [
+            metric("政权 / 政权-年", "30 / 1147"),
+            metric("明确更替 / 事件年", "80 / 69", "高置信 54"),
+            metric("触发年", 72, "12 象触发集，实得 72"),
+            metric("主口径命中", "%d / %d" % (res["日历年_全普查"]["命中"], res["日历年_全普查"]["事件年"]),
+                   "日历年；期望 13.8"),
+        ],
+        "bars": [], "coverage": [{"label": "触发年占 360 年", "hit": 72, "total": 360}],
+        "effects": [
+            rate("日历年·全普查", 1.11, 0.67, 1.85, p=0.40, n=69,
+                 source="E-HJ02咸运普查.json"),
+            rate("日历年·仅高置信", 1.14, 0.64, 2.06, p=0.30, n=54,
+                 source="E-HJ02咸运普查.json"),
+            rate("日历年·排除事后年", 1.00, 0.58, 1.73, p=0.556, n=66,
+                 source="E-HJ02咸运普查.json"),
+            rate("政权-年·仅高置信", 1.62, 0.94, 2.80, p=0.061, n=59,
+                 source="E-HJ02咸运普查.json",
+                 note="同年多政权相关，口径反保守"),
+        ],
+        "counterexamples": [
+            "排除事后点名的 439/528/576/577 后，日历年 RR=1.00 [0.58,1.73]。",
+            "上一轮“8 命中 / 超几何 P=0.065”主要来自事件枚举不全；完整普查后不再成立。",
+        ],
+        "limitations": [
+            "主口径为日历年（每年 1 次判定），掩盖同年多政权结构；政权-年口径反保守。",
+            "事件据正史人工整理；十六国载记年份、并立归属与“被俘 vs 亡国”有裁量。",
+            "不写作“已证伪”：正确表述是方向略正、幅度小、未达确立。",
+        ],
+        "refs": [{"label": "E-HJ02咸运实证.md", "href": "research/E-HJ02咸运实证.md"},
+                 {"label": "E-HJ02咸运普查.json", "href": "research/E-HJ02咸运普查.json"}],
+        "note": "",
+    }
+    out.append(h)
+
+    # ---- E-TY03 ----
+    h = {
+        "id": "E-TY03", "group": "research", "kind": "历史回溯",
+        "title": "太乙综合裁决：胜负预测与行动宜忌分开检验",
+        "status": "胜负≈随机（9/18）；宜忌只有方向提示（RR≈2.0，n=3），未确立",
+        "status_tag": "unsettled",
+        "proposition": "助主客能否预测胜负；将发/旺衰/关囚能否预测行动宜忌。",
+        "scope": "317–589 中央权力争夺 18 例；主=在位，客=发起公开行动的挑战方。",
+        "counter": "胜负命中不高于多数类基线；宜忌判别在可判样本上无增量。",
+        "stage": ["K10", "K16"],
+        "metrics": [
+            metric("样本", 18),
+            metric("A 胜负命中", "9/18 = 50.0%", "全猜客基线 10/18 = 55.6%"),
+            metric("综合可判", "6/18", "4/6 命中；二项 p≈0.34，不显著"),
+            metric("客 can_act", 3, "453/494/499"),
+            metric("宜忌判别", "2/3 vs 5/15", "RR≈2.0；Fisher p≈0.5"),
+        ],
+        "bars": [
+            {"label": "A 胜负命中", "value": 0.5, "baseline": 10 / 18,
+             "note": "9/18；基线为全猜客"},
+            {"label": "B 宜忌整体", "value": 12 / 18, "baseline": 11 / 18,
+             "note": "12/18；基线为全猜 N"},
+            {"label": "P(客达成 | can_act)", "value": 2 / 3,
+             "baseline": 5 / 15, "note": "n=3；高度不确定"},
+        ],
+        "coverage": [{"label": "综合可判覆盖", "hit": 6, "total": 18}],
+        "effects": [
+            rate("can_act → 客 180 日达成", 2.0, None, None, p=0.5, n=3,
+                 source="E-TY03双窗宜忌实证.json",
+                 note="RR≈2.0；Fisher p≈0.5；无 CI"),
+        ],
+        "counterexamples": [
+            "322 王敦之乱：简单预测主，实际客；576 周灭齐：简单预测主，实际客。",
+            "404 与 476 同为 Q17，胜负相反；439 北魏“局判不宜大举而仍成功”是宜忌≠败的反例。",
+        ],
+        "limitations": [
+            "can_act 仅用大将一档，未纳掩、迫、提挟与三门具；不是完整太乙理论验证。",
+            "n=18，综合可判仅 6；多为“未显示”，不是强证伪。",
+            "胜负与宜忌分母不同，禁止合并算命中率。",
+        ],
+        "refs": [{"label": "E-TY03双窗宜忌实证.json",
+                  "href": "research/E-TY03双窗宜忌实证.json"},
+                 {"label": "太乙综合裁决与年卦相位实证.md",
+                  "href": "research/太乙综合裁决与年卦相位实证.md"}],
+        "note": "",
+    }
+    out.append(h)
+
+    # ---- E-XJ01 ----
+    h = {
+        "id": "E-XJ01", "group": "research", "kind": "文献核验",
+        "title": "协纪宜忌是否改变清代修缮择日",
+        "status": "未知（材料不足）：规则层已复算，行为层不可检验",
+        "status_tag": "noinput",
+        "proposition": "清代宫室修缮择日是否因避忌/取德而改变候选日。",
+        "scope": "清代内务府/工部修缮档案；需计划日、改期日、实作日三类日期。",
+        "counter": "缺档案则不能以完工好坏替代择日行为。",
+        "stage": ["K07"],
+        "metrics": [
+            metric("规则算例", 4, "申月乙亥/癸亥/丁亥，亥月丙寅"),
+            metric("行为档案", 0, "本库无清代修缮择日档案"),
+        ],
+        "bars": [], "coverage": [], "effects": [],
+        "counterexamples": [],
+        "limitations": [
+            "规则层已复算，行为层不可检验；不以完工好坏替代择日行为。",
+            "待档案到位后按“平日遇德与否 vs 亥月平日”比较候选日比例。",
+        ],
+        "refs": [{"label": "交Claude三假说实证.json",
+                  "href": "research/交Claude三假说实证.json"}],
+        "note": "",
+    }
+    out.append(h)
+
+    # ---- E-FY01 ----
+    m = fy01["metrics"]
+    h = kb_base("E-FY01")
+    h["title"] = "冬至后第 105/135 日东南风是否增量（横澜岛历史校准）"
+    h["status_tag"] = "unsettled"
+    h["status"] = "历史校准完成：19 个完整年，三组区间均含 0，未见清楚增量；未来正式检验待定"
+    h["metrics"] = [
+        metric("完整年 / 总年", "%d / %d" % (m["eligible_years"],
+               m["eligible_years"] + m["missing_years"]), "缺测 11 年"),
+        metric("A 早序增量", "%.2f pp" % (m["A"]["delta_mean"] * 100),
+               "95%% 区间 [%.2f, %.2f] pp" % tuple(x * 100 for x in m["A"]["percentile_95"])),
+        metric("B 晚序增量", "%.2f pp" % (m["B"]["delta_mean"] * 100),
+               "95%% 区间 [%.2f, %.2f] pp" % tuple(x * 100 for x in m["B"]["percentile_95"])),
+        metric("A − B", "%.2f pp" % (m["A_minus_B"]["delta_mean"] * 100),
+               "95%% 区间 [%.2f, %.2f] pp" % tuple(x * 100 for x in m["A_minus_B"]["percentile_95"])),
+    ]
+    h["bars"] = [
+        {"label": "A 早序 +", "value": m["A"]["delta_mean"], "baseline": 0.0,
+         "scale": 0.10, "unit": "pp", "note": "pp 增量；区间含 0"},
+        {"label": "B 晚序 +", "value": m["B"]["delta_mean"], "baseline": 0.0,
+         "scale": 0.10, "unit": "pp", "note": "pp 增量；区间含 0"},
+        {"label": "A − B", "value": m["A_minus_B"]["delta_mean"], "baseline": 0.0,
+         "scale": 0.10, "unit": "pp", "note": "候选间差；区间含 0"},
+    ]
+    h["limitations"] = [
+        "只适用横澜岛本站与既有日风档口径；未来检验尚未运行。",
+        "同一古序与现代定气存在日差；“清明风”两种日序不可合并成一个日期。",
+        "候选未来日期已算，但正式登记与验证待定。",
+    ]
+    h["refs"] = [{"label": "fy01_calibration_1991_2020.json",
+                  "href": "codex-research/fy01_calibration_1991_2020.json"},
+                 {"label": "知识库 K36", "href": "#node-K36"}]
+    out.append(h)
+
+    # ---- E-YB01 ----
+    h = kb_base("E-YB01")
+    h["title"] = "月近毕宿五后香港日雨≥10mm 是否增加（2027–2029）"
+    h["status_tag"] = "sealed"
+    h["status"] = "预注册已封存；原窗双算零触发，雨量检验不启动。“零事件”是未生成/未观测，不等于观测为零"
+    h["metrics"] = [
+        metric("窗口", "2027–2029", "未来验证期"),
+        metric("逐时网格", yb01["hourly_points"], "UTC 小时"),
+        metric("窗口内事件组", yb01["groups_in_window"], "双算一致"),
+        metric("最近角距", "%.2f°" % yb01["closest_minimum_to_threshold_deg"],
+               "阈值 6°；未触发"),
+    ]
+    h["power"] = power_table()
+    h["counterexamples"] = []
+    h["limitations"] = [
+        "零触发使雨量检验无法启动；这是覆盖失败，不是“术数无效”的证据。",
+        "若未来窗口约 15–25 组，对 10pp 效应仅约 20–30% 功效；需约 150 组才达 80%。",
+        "在线 Horizons 与独立封存哈希的确认仍待补。",
+    ]
+    h["refs"] = [{"label": "yb01_calendar_2027_2029.json",
+                  "href": "codex-research/yb01_calendar_2027_2029.json"},
+                 {"label": "48-E-YB01正式预注册.md",
+                  "href": "codex-research/48-E-YB01正式预注册.md"}]
+    out.append(h)
+
+    # ---- E-YB02 ----
+    h = kb_base("E-YB02")
+    h["title"] = "月近毕宿五后香港日雨≥10mm 是否增加（2030–2037）"
+    h["status_tag"] = "sealed"
+    h["status"] = "预注册已封存；主窗 100 组、2030–2032 子窗 33 组；两套星历逐组日期与小时一致，雨量待未来"
+    season = stats["yb02"]["seasons"]
+    h["metrics"] = [
+        metric("主窗事件组", yb02["groups_in_window"], "2030–2037"),
+        metric("描述子窗", 33, "2030–2032"),
+        metric("季节分布", "DJF %d / MAM %d / JJA %d / SON %d" % (
+            season["DJF"], season["MAM"], season["JJA"], season["SON"])),
+        metric("最近角距", "%.3f°" % yb02["closest_minimum_to_threshold_deg"],
+               "阈值 6°"),
+        metric("逐时网格", yb02["hourly_points"], "UTC 小时"),
+    ]
+    h["power"] = power_table()
+    h["counterexamples"] = []
+    h["limitations"] = [
+        "主窗与子窗不是独立验证：子窗是主窗子集。",
+        "100 组对 10pp 约 0.65 功效，仍不足 80%；宜检出 ≥15–20pp 的中大效应。",
+        "原外部 Swiss 日期表未见；算法与输入一致性须继续保留核对记录。",
+    ]
+    h["refs"] = [{"label": "yb02_calendar_2030_2037.json",
+                  "href": "codex-research/yb02_calendar_2030_2037.json"},
+                 {"label": "51-E-YB02正式预注册.md",
+                  "href": "codex-research/51-E-YB02正式预注册.md"}]
+    out.append(h)
+
+    # ---- 待执行假说 ----
+    for hid in ("E-LJ01", "E-ST01", "E-SZ01", "E-BY01", "E-LQ01", "E-HF01"):
+        h = kb_base(hid)
+        h["status_tag"] = "pending"
+        h["metrics"] = [metric("阶段证据", ", ".join(h["stage"]) if h["stage"] else "—",
+                               "尚无可报告的独立结果")]
+        h["limitations"] = [h.get("counter", "")]
+        if hid == "E-LJ01":
+            h["title"] = "同题未决是否更易追加一种占筮"
+            h["limitations"] = ["《左传》襄公 1–15 原典本地无、外网不可达；协议已冻结，未执行。",
+                                "不以训练段冒充留出；不以结局反推当时判断是否已定。"]
+            h["refs"] = [{"label": "E-GT02_LJ01_ZY01留出检验.md",
+                          "href": "research/E-GT02_LJ01_ZY01留出检验.md"}]
+        elif hid == "E-ST01":
+            h["title"] = "先秦相对时限数：首尾兼数是否优于单位差"
+        elif hid == "E-SZ01":
+            h["title"] = "青苗案中局部调整是否更易获准"
+        elif hid == "E-BY01":
+            h["title"] = "彖传刚柔语句能否缩小卦变来源集合"
+        elif hid == "E-LQ01":
+            h["title"] = "具注历断简能否复现大衍发敛位置"
+        elif hid == "E-HF01":
+            h["title"] = "封口前未解风险能否提高同址再决辨识"
+        h["refs"] = h.get("refs") or [{"label": "知识库 %s" % hid,
+                                       "href": "#node-%s" % hid}]
+        out.append(h)
+
+    # 知识库新增而本脚本未专门展开的假说，自动兜底登记，避免漏项
+    covered = {h["id"] for h in out}
+    for hid, src in kb_hyps.items():
+        if hid in covered:
+            continue
+        h = kb_base(hid)
+        h["kind"] = src.get("类型") or h["kind"]
+        h["title"] = short_prop(src.get("命题", hid))
+        h["status_tag"] = "pending"
+        h["metrics"] = [
+            metric("类型", src.get("类型", "待验假说")),
+            metric("阶段证据", ", ".join(h["stage"]) if h["stage"] else "—",
+                   "尚无可报告的独立结果"),
+        ]
+        h["limitations"] = [src.get("反证", "")]
+        refs = []
+        if src.get("出处"):
+            refs.append({"label": src["出处"],
+                         "href": "codex-research/" + src["出处"]})
+        refs.append({"label": "知识库 %s" % hid, "href": "#node-%s" % hid})
+        h["refs"] = refs
+        out.append(h)
+
+    # 组别、排序
+    executed_ids = {
+        "E-GT01", "E-GT02", "E-GT03", "E-ZY01", "E-HJ01", "E-TY01",
+        "E-HJ02", "E-TY03", "E-XJ01", "E-FY01", "E-YB01", "E-YB02",
+    }
+    for h in out:
+        h.setdefault("bars", [])
+        h.setdefault("coverage", [])
+        h.setdefault("effects", [])
+        h.setdefault("counterexamples", [])
+        h.setdefault("limitations", [])
+        h.setdefault("refs", [])
+        h.setdefault("note", "")
+        h["executed"] = h["id"] in executed_ids
+        for b in h["bars"]:
+            b.setdefault("scale", 1.0)
+            b.setdefault("unit", "ratio")
+        h["anchor"] = "hyp-" + h["id"]
+    order = {"E-GT01": 0, "E-GT02": 1, "E-GT03": 2, "E-ZY01": 3,
+             "E-HJ01": 4, "E-TY01": 5, "E-HJ02": 6, "E-TY03": 7,
+             "E-XJ01": 8, "E-FY01": 9, "E-YB01": 10, "E-YB02": 11}
+    out.sort(key=lambda x: (0 if x["group"] == "research" else 1, order.get(x["id"], 99)))
+    return out
+
+
+def short_prop(text, limit=22):
+    t = text.strip().replace("\n", "")
+    return t if len(t) <= limit else t[:limit] + "…"
+
+
+def status_tag(text):
+    if any(k in text for k in ("反例", "反驳", "削弱")):
+        return "counter"
+    if any(k in text for k in ("无法评估", "无合格", "材料不足", "不可检验", "未知")):
+        return "noinput"
+    if any(k in text for k in ("封存", "零触发", "预注册")):
+        return "sealed"
+    if any(k in text for k in ("未确立", "未显示", "方向略正", "待验")):
+        return "unsettled"
+    if any(k in text for k in ("已执行", "已查", "可核")):
+        return "executed"
+    return "pending"
+
+
+def build_payload():
+    core = build_core()
+    stats = build_stats()
+    hyps = build_hypotheses(stats, core)
+    payload = {
+        "meta": build_meta(),
+        "layers": LAYERS,
+        "evidence_types": core["evidence_types"],
+        "structures": core["structures"],
+        "structure_notes": core["structure_notes"],
+        "rules": core["rules"],
+        "cases": core["cases"],
+        "math": core["math"],
+        "hypotheses": hyps,
+        "deduction": build_deduction(core),
+        "stats": stats,
+        "gua_names": GUA_NAMES,
+        "notes_index": core["notes_index"],
+    }
+    return payload
+
+
+TEMPLATE = r"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>历史干支实验室 · 研究工作台</title>
+<style>
+  :root {
+    --bg: #0b0d11;
+    --bg2: #0f1218;
+    --panel: #131720;
+    --panel2: #181d27;
+    --line: #242b37;
+    --line2: #303848;
+    --text: #e7e2d6;
+    --muted: #99a1ae;
+    --faint: #6f7887;
+    --gold: #c9a96e;
+    --gold-soft: #e0c894;
+    --gold-dim: #7d6743;
+    --jade: #7fa99b;
+    --jade-dim: #4f7168;
+    --steel: #7f94ad;
+    --steel-dim: #4f6076;
+    --bronze: #b08a63;
+    --bronze-dim: #755c43;
+    --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+    background:
+      radial-gradient(1100px 520px at 16% -12%, rgba(201,169,110,.065), transparent 62%),
+      radial-gradient(900px 480px at 92% -4%, rgba(127,169,155,.045), transparent 58%),
+      var(--bg);
+  }
+  h1, h2, h3, h4, .serif { font-family: var(--serif); font-weight: 500; }
+  a { color: var(--gold); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  button { font: inherit; }
+  .mono { font-family: var(--mono); }
+  .fine { color: var(--faint); font-size: 11.5px; line-height: 1.8; }
+  .muted { color: var(--muted); }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 22px; }
+
+  .topline { border-bottom: 1px solid var(--line); }
+  .topbar { max-width: 1220px; margin: 0 auto; padding: 13px 22px; display: flex; align-items: center; gap: 18px; }
+  .brand { font-family: var(--serif); font-size: 15px; letter-spacing: .16em; color: var(--gold); }
+  .brand small { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--faint); margin-left: 10px; }
+  .nav { margin-left: auto; display: flex; gap: 18px; font-size: 12.5px; }
+  .nav a { color: var(--muted); }
+  .nav a:hover { color: var(--gold); text-decoration: none; }
+
+  .hero { max-width: 1220px; margin: 0 auto; padding: 54px 22px 34px; display: grid; grid-template-columns: 1.45fr .8fr; gap: 44px; align-items: end; }
+  .eyebrow { font-family: var(--mono); font-size: 10.5px; letter-spacing: .22em; color: var(--gold-dim); text-transform: uppercase; }
+  .hero h1 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.14; margin: 12px 0 16px; letter-spacing: .06em; }
+  .hero h1 .thin { color: var(--muted); }
+  .lead { color: var(--muted); max-width: 660px; font-size: 14px; }
+  .lead b { color: #d9d3c4; font-weight: 500; }
+  .hero-side { border-left: 1px solid var(--line); padding-left: 26px; }
+  .hero-note { color: var(--faint); font-size: 11.5px; margin-bottom: 14px; }
+  .hero-stat { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(36,43,55,.7); }
+  .hero-stat:last-child { border-bottom: 0; }
+  .hero-stat .n { font-family: var(--serif); font-size: 22px; color: var(--gold-soft); min-width: 42px; text-align: right; }
+  .hero-stat .k { color: var(--muted); font-size: 12px; }
+  .hero-stat .k em { display: block; color: var(--faint); font-style: normal; font-size: 10.5px; }
+
+  .layers { max-width: 1220px; margin: 0 auto; padding: 0 22px; }
+  .layers-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .layer { background: var(--bg2); padding: 18px 18px 17px; }
+  .layer .tag { display: inline-block; font-size: 10.5px; letter-spacing: .08em; border: 1px solid; border-radius: 999px; padding: 1px 8px; }
+  .layer.classic .tag { color: var(--gold); border-color: var(--gold-dim); }
+  .layer.math .tag { color: var(--jade); border-color: var(--jade-dim); }
+  .layer.hypothesis .tag { color: var(--steel); border-color: var(--steel-dim); }
+  .layer.empirical .tag { color: var(--bronze); border-color: var(--bronze-dim); }
+  .layer h3 { font-size: 15px; margin: 10px 0 4px; color: #ddd7c8; }
+  .layer p { margin: 0; color: var(--faint); font-size: 11.5px; line-height: 1.7; }
+
+  .tabs { position: sticky; top: 0; z-index: 30; margin-top: 30px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(11,13,17,.86); backdrop-filter: blur(12px); }
+  .tabs-inner { max-width: 1220px; margin: 0 auto; padding: 0 22px; display: flex; gap: 4px; overflow-x: auto; }
+  .tabs a { flex: none; padding: 13px 14px 11px; font-size: 12.5px; color: var(--muted); border-bottom: 2px solid transparent; }
+  .tabs a:hover { color: var(--gold-soft); text-decoration: none; }
+  .tabs a.on { color: var(--gold); border-bottom-color: var(--gold); }
+  .tabs .idx { font-family: var(--mono); font-size: 9.5px; color: var(--faint); margin-right: 6px; }
+
+  .section { max-width: 1220px; margin: 0 auto; padding: 54px 22px 16px; }
+  .sec-head { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 18px; align-items: start; border-top: 1px solid var(--line); padding-top: 26px; }
+  .sec-index { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; color: var(--gold-dim); padding-top: 7px; }
+  .sec-title h2 { font-size: 27px; margin: 0 0 6px; letter-spacing: .08em; }
+  .sec-desc { color: var(--muted); max-width: 820px; font-size: 13px; margin: 0; }
+  .sec-desc b { color: #d4cec0; font-weight: 500; }
+  .sec-layer { font-size: 10.5px; color: var(--faint); border: 1px solid var(--line); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+
+  .subtabs { display: flex; flex-wrap: wrap; gap: 2px; margin: 24px 0 18px; border-bottom: 1px solid var(--line); }
+  .subtabs button { background: none; border: 0; border-bottom: 1px solid transparent; color: var(--muted); padding: 9px 13px; cursor: pointer; font-size: 12.5px; }
+  .subtabs button:hover { color: var(--gold-soft); }
+  .subtabs button.on { color: var(--gold); border-bottom-color: var(--gold); }
+  .panel { display: none; }
+  .panel.on { display: block; }
+
+  .graph-toolbar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin: 24px 0 14px; }
+  .chip { background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 4px 10px; border-radius: 999px; font-size: 11.5px; cursor: pointer; white-space: nowrap; }
+  .chip:hover { color: var(--gold-soft); border-color: var(--gold-dim); }
+  .chip.on { color: var(--gold); border-color: var(--gold-dim); background: rgba(201,169,110,.08); }
+  .search-wrap { margin-left: auto; position: relative; }
+  .search-wrap input { width: 280px; background: var(--panel2); border: 1px solid var(--line); color: var(--text); padding: 7px 11px; border-radius: 5px; font-size: 12px; outline: none; }
+  .search-wrap input:focus { border-color: var(--gold-dim); }
+  .search-results { position: absolute; top: calc(100% + 4px); right: 0; width: 360px; max-height: 330px; overflow: auto; background: var(--panel2); border: 1px solid var(--line2); border-radius: 6px; z-index: 40; display: none; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+  .search-results.on { display: block; }
+  .search-item { padding: 8px 12px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 12px; color: var(--muted); }
+  .search-item:last-child { border-bottom: 0; }
+  .search-item:hover { background: rgba(201,169,110,.07); color: var(--text); }
+  .search-item b { color: var(--gold-soft); font-weight: 500; font-family: var(--mono); font-size: 11px; margin-right: 8px; }
+
+  .graph-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(330px, .85fr); gap: 18px; }
+  .graph-stage { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px; overflow-x: auto; }
+  .graph-stage svg { width: 100%; min-width: 720px; height: auto; display: block; }
+  .gnode { cursor: pointer; }
+  .gnode rect { fill: #171c25; stroke: #2b3341; stroke-width: 1; }
+  .gnode:hover rect { stroke: var(--gold-dim); }
+  .gnode.sel rect { stroke: var(--gold); fill: #1d212b; }
+  .gnode .nid { fill: var(--gold); font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em; }
+  .gnode .nt { fill: #ddd7c8; font-size: 11.5px; }
+  .gnode .ns { fill: #77808f; font-size: 9.5px; }
+  .gedge { fill: none; stroke: #2a3240; stroke-width: 1.1; }
+  .gedge.rule { stroke: rgba(201,169,110,.34); }
+  .gedge.right { stroke: rgba(127,169,155,.34); }
+  .gedge.active { stroke: var(--gold); stroke-width: 1.7; }
+  .gcol { fill: #6f7887; font-size: 10px; letter-spacing: .16em; }
+  .hub rect { fill: #1a1e27; stroke: var(--gold-dim); }
+  .hub .hid { fill: var(--gold); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; }
+  .hub .ht { fill: #e2dccd; font-family: var(--serif); font-size: 16px; letter-spacing: .16em; }
+  .hub .hs { fill: var(--faint); font-size: 9.5px; }
+
+  .detail { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px; max-height: 660px; overflow: auto; position: sticky; top: 64px; }
+  .detail::-webkit-scrollbar { width: 8px; }
+  .detail::-webkit-scrollbar-thumb { background: #2a3240; border-radius: 4px; }
+  .pill { display: inline-block; font-size: 10.5px; letter-spacing: .08em; color: var(--gold); border: 1px solid var(--gold-dim); border-radius: 999px; padding: 1px 9px; }
+  .detail h3 { font-size: 20px; margin: 10px 0 4px; line-height: 1.45; letter-spacing: .03em; }
+  .detail .sub { color: var(--faint); font-size: 11.5px; margin-bottom: 14px; }
+  .detail h4 { font-size: 12px; color: #d3cdbf; margin: 18px 0 7px; letter-spacing: .06em; }
+  .detail p { margin: 6px 0 10px; color: #c8c2b4; font-size: 12.5px; }
+  .kv { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 7px 13px; margin: 10px 0 4px; }
+  .kv dt { color: var(--faint); font-size: 11px; padding-top: 2px; }
+  .kv dd { margin: 0; color: #d4cec0; font-size: 12.5px; }
+  .block { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 4px; }
+  .notice { border-left: 2px solid var(--bronze-dim); background: rgba(176,138,99,.055); padding: 9px 12px; color: #cbbfa9; font-size: 12px; border-radius: 0 4px 4px 0; margin: 10px 0; }
+  .notice.jade { border-left-color: var(--jade-dim); background: rgba(127,169,155,.05); color: #b7c7c1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+  .node-chip { background: transparent; border: 1px solid var(--line2); color: var(--muted); padding: 2px 8px; border-radius: 4px; font-size: 11px; cursor: pointer; font-family: var(--mono); }
+  .node-chip:hover { color: var(--gold-soft); border-color: var(--gold-dim); }
+  .node-chip.case { font-family: inherit; }
+  .refs { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .refs a { font-size: 11.5px; }
+  .output-table { width: 100%; border-collapse: collapse; margin: 8px 0 2px; }
+  .output-table th { text-align: left; vertical-align: top; font-weight: 400; color: var(--faint); font-size: 11px; padding: 4px 10px 4px 0; width: 42%; border-bottom: 1px solid var(--line); }
+  .output-table td { color: #cfc9bb; font-size: 11.5px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .src-list { margin: 0; padding: 0; list-style: none; }
+  .src-list li { font-size: 11.5px; color: #bdb7a9; padding: 3px 0; }
+  .src-list li::before { content: "·"; color: var(--gold-dim); margin-right: 7px; }
+
+  .ded-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, .75fr); gap: 18px; align-items: start; }
+  .panel-box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+  .panel-box h3 { font-size: 16px; margin: 0 0 4px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 10px 0 14px; }
+  .controls label { color: var(--faint); font-size: 11.5px; }
+  select { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 5px; padding: 6px 9px; font-size: 12px; outline: none; max-width: 220px; }
+  select:focus { border-color: var(--gold-dim); }
+  input[type=range] { accent-color: var(--gold); width: 230px; }
+  .ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 5px 10px; font-size: 11.5px; cursor: pointer; }
+  .ghost:hover { color: var(--gold); border-color: var(--gold-dim); }
+  .ghost.on { color: var(--gold); border-color: var(--gold-dim); background: rgba(201,169,110,.07); }
+
+  .msg-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+  .msg-card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 4px 8px; cursor: pointer; text-align: center; color: #bbb5a7; }
+  .msg-card:hover { border-color: var(--gold-dim); }
+  .msg-card.on { border-color: var(--gold); background: rgba(201,169,110,.075); color: var(--text); }
+  .glyph { display: block; color: currentColor; }
+  .glyph rect { fill: currentColor; }
+  .msg-card .glyph { width: 36px; height: 36px; margin: 0 auto 6px; color: #a49d8d; }
+  .msg-card.on .glyph { color: var(--gold-soft); }
+  .msg-card .nm { display: block; font-family: var(--serif); font-size: 15px; color: #ded8c9; line-height: 1.3; }
+  .msg-card .br { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--faint); }
+  .chart-box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin-top: 10px; }
+  .chart-box svg { width: 100%; height: auto; display: block; }
+  .msg-detail { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+  .msg-detail .glyph { width: 100px; height: 100px; color: var(--gold); }
+  .msg-detail h3 { font-size: 28px; margin: 0 0 4px; letter-spacing: .1em; }
+  .msg-detail .phase { font-family: var(--mono); font-size: 10.5px; color: var(--gold-dim); letter-spacing: .12em; }
+  .msg-detail .kv { grid-template-columns: 64px minmax(0, 1fr); }
+
+  .path-view { margin-top: 8px; }
+  .path-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .75fr); gap: 18px; align-items: start; }
+  .path-aside { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+  .path-aside h4 { margin: 0 0 6px; font-family: var(--mono); font-size: 10.5px; color: var(--gold-dim); letter-spacing: .1em; font-weight: 400; }
+  .path-aside p { margin: 0 0 8px; color: #bdb7a9; font-size: 11.5px; }
+  @media (max-width: 900px) { .path-layout { grid-template-columns: 1fr; } }
+  .path-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; margin: 12px 0 16px; }
+  .path-stats b { color: var(--gold-soft); font-family: var(--mono); font-weight: 400; }
+  .path-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .path-step { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; text-align: center; min-width: 76px; }
+  .path-step .glyph { width: 40px; height: 40px; margin: 0 auto 4px; color: #b9b2a2; }
+  .path-step .nm { display: block; font-family: var(--serif); font-size: 13px; color: #ddd7c8; }
+  .path-step .bits { display: block; font-family: var(--mono); font-size: 9px; color: var(--faint); }
+  .path-step.goal { border-color: var(--gold-dim); }
+  .path-step.goal .glyph { color: var(--gold); }
+  .arrow { color: var(--gold-dim); font-family: var(--mono); font-size: 14px; }
+  .moves { margin-top: 12px; color: var(--muted); font-size: 12px; }
+
+  .yq-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+  .yq-cell { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 6px 2px; text-align: center; font-family: var(--serif); font-size: 12px; color: var(--muted); cursor: pointer; }
+  .yq-cell:hover { border-color: var(--gold-dim); }
+  .yq-cell.has { color: var(--gold-soft); border-color: var(--gold-dim); }
+  .yq-cell.on { background: var(--gold); color: #15120c; border-color: var(--gold); }
+  .yq-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 12px 0 14px; }
+  .yq-summary .cell { background: var(--panel2); padding: 10px 12px; }
+  .yq-summary .k { color: var(--faint); font-size: 10.5px; }
+  .yq-summary .v { color: var(--gold-soft); font-family: var(--serif); font-size: 18px; }
+  .yq-summary .s { color: var(--muted); font-size: 10.5px; }
+  .yq-steps { width: 100%; border-collapse: collapse; }
+  .yq-steps th { text-align: left; font-weight: 400; color: var(--faint); font-size: 10.5px; padding: 6px 8px; border-bottom: 1px solid var(--line2); }
+  .yq-steps td { padding: 6px 8px; border-bottom: 1px solid var(--line); font-size: 12px; color: #d3cdbf; }
+  .yq-steps tr.step3 td { background: rgba(201,169,110,.055); }
+  .yq-steps td.mono { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .legend-inline { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--faint); font-size: 10.5px; }
+
+  .cycle-stage { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
+  .cycle-stage svg { width: 100%; min-width: 760px; height: auto; display: block; }
+  .cycle-detail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 14px 0; }
+  .cycle-detail .cell { background: var(--panel2); padding: 10px 12px; }
+  .cycle-detail .k { color: var(--faint); font-size: 10.5px; }
+  .cycle-detail .v { color: var(--gold-soft); font-family: var(--serif); font-size: 18px; }
+  .cycle-detail .s { color: var(--muted); font-size: 10.5px; }
+
+  .delay-chart { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-top: 12px; }
+  .delay-chart svg { width: 100%; height: auto; display: block; }
+  .delay-readout { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  .delay-readout .box { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .delay-readout .box h4 { margin: 0 0 4px; font-family: var(--mono); font-size: 10.5px; color: var(--gold-dim); letter-spacing: .1em; }
+  .delay-readout .box p { margin: 0; color: #c8c2b4; font-size: 12px; }
+  .delay-readout .box .v { font-family: var(--mono); color: var(--gold-soft); }
+
+  .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 22px 0 14px; }
+  .stat { background: var(--bg2); padding: 14px 16px 12px; }
+  .stat .k { color: var(--faint); font-size: 10.5px; }
+  .stat .v { color: var(--gold-soft); font-family: var(--serif); font-size: 24px; line-height: 1.35; }
+  .stat .n { color: var(--muted); font-size: 10.5px; }
+  .subhead { font-size: 16px; margin: 30px 0 10px; color: #ddd7c8; letter-spacing: .04em; }
+  .table-wrap { border: 1px solid var(--line); border-radius: 7px; overflow: auto; background: var(--panel); }
+  .table { width: 100%; border-collapse: collapse; min-width: 620px; }
+  .table th { text-align: left; font-weight: 400; color: var(--faint); font-size: 10.5px; padding: 9px 11px; border-bottom: 1px solid var(--line2); white-space: nowrap; }
+  .table td { padding: 8px 11px; border-bottom: 1px solid var(--line); font-size: 12px; color: #d0cabc; vertical-align: top; }
+  .table tr:last-child td { border-bottom: 0; }
+  .table td.num, .table th.num { text-align: right; font-family: var(--mono); font-size: 11px; white-space: nowrap; }
+  .table tr.hl td { background: rgba(201,169,110,.045); }
+  .table .muted { color: var(--faint); }
+  .cross1 { color: var(--bronze); }
+  .cross0 { color: var(--jade); }
+
+  .forest { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 16px 10px; overflow-x: auto; }
+  .forest svg { width: 100%; min-width: 700px; height: auto; display: block; }
+  .forest-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--faint); font-size: 10.5px; padding: 6px 2px 0; }
+  .forest-legend i { display: inline-block; width: 14px; height: 2px; background: var(--steel); vertical-align: middle; margin-right: 5px; }
+
+  .hyp-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 16px 0 12px; }
+  .hyp-toolbar .sep { color: var(--line2); margin: 0 4px; }
+  .hyp-group { margin-top: 22px; }
+  .hyp-group-title { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 12px; }
+  .hyp-group-title h3 { font-size: 15px; margin: 0; color: #d8d2c4; }
+  .hyp-group-title span { color: var(--faint); font-size: 11px; }
+  .hyp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .hyp-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 17px 18px 15px; scroll-margin-top: 80px; }
+  .hyp-card:hover { border-color: #333c4b; }
+  .hyp-top { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+  .hyp-id { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: .08em; }
+  .status { margin-left: auto; font-size: 10px; border: 1px solid; border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+  .st-unsettled { color: #d6b77e; border-color: #6e5b3b; }
+  .st-counter { color: #c9a07a; border-color: #705841; }
+  .st-noinput { color: #9aa6b8; border-color: #46536a; }
+  .st-sealed { color: #8fa8bf; border-color: #41566a; }
+  .st-executed { color: #8fb7a8; border-color: #42645a; }
+  .st-pending { color: #9aa1ae; border-color: #3d4451; }
+  .hyp-kind { font-size: 10px; color: var(--faint); border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; }
+  .hyp-card h3 { font-size: 18px; margin: 8px 0 6px; line-height: 1.45; letter-spacing: .02em; }
+  .hyp-prop { color: #bdb7a9; font-size: 12px; margin: 0 0 12px; }
+  .hyp-status { color: var(--faint); font-size: 11px; margin: 0 0 10px; }
+  .hyp-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 14px; border-top: 1px solid var(--line); padding-top: 11px; }
+  .hm .k { color: var(--faint); font-size: 10.5px; }
+  .hm .v { color: #ded8c9; font-size: 12.5px; font-family: var(--mono); line-height: 1.45; }
+  .hm .n { color: var(--faint); font-size: 10.5px; line-height: 1.5; }
+  .bar-row { display: grid; grid-template-columns: 138px minmax(0,1fr) 68px; gap: 8px; align-items: center; margin: 5px 0; font-size: 11px; }
+  .bar-label { color: var(--muted); }
+  .bar-track { height: 6px; background: rgba(255,255,255,.05); border-radius: 2px; position: relative; }
+  .bar-fill { height: 100%; background: var(--gold); opacity: .72; border-radius: 2px; }
+  .bar-base { position: absolute; top: -3px; bottom: -3px; width: 1px; background: #9aa1ae; }
+  .bar-val { text-align: right; color: var(--muted); font-family: var(--mono); font-size: 10.5px; }
+  .coverage-row { display: grid; grid-template-columns: 138px minmax(0,1fr) 68px; gap: 8px; align-items: center; margin: 5px 0; font-size: 11px; }
+  .coverage-track { height: 6px; background: rgba(255,255,255,.05); border-radius: 2px; overflow: hidden; }
+  .coverage-fill { height: 100%; background: var(--jade); opacity: .65; }
+  .coverage-val { text-align: right; color: var(--muted); font-family: var(--mono); font-size: 10.5px; }
+  .effect-row { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 5px 0; border-top: 1px solid rgba(36,43,55,.6); font-size: 11.5px; }
+  .effect-row .lab { color: var(--muted); min-width: 150px; }
+  .effect-row .val { color: var(--gold-soft); font-family: var(--mono); }
+  .effect-row .note { color: var(--faint); font-size: 10.5px; }
+  .hyp-details { margin-top: 11px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .hyp-details summary { cursor: pointer; color: var(--faint); font-size: 11px; outline: none; }
+  .hyp-details summary:hover { color: var(--gold-soft); }
+  .hyp-details h4 { font-size: 10.5px; color: var(--faint); margin: 12px 0 4px; letter-spacing: .08em; font-weight: 400; }
+  .hyp-details ul { margin: 4px 0 0; padding-left: 17px; }
+  .hyp-details li { font-size: 11.5px; color: #bdb7a9; margin: 3px 0; }
+  .hyp-details li::marker { color: var(--bronze); }
+  .hyp-details .refs { margin-top: 8px; }
+  .evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 22px; margin-top: 8px; }
+  .evidence-grid .e { border-top: 1px solid var(--line); padding: 7px 0 5px; }
+  .evidence-grid .k { color: var(--gold-soft); font-size: 11.5px; }
+  .evidence-grid .v { color: var(--muted); font-size: 11px; line-height: 1.65; }
+  @media (max-width: 720px) { .evidence-grid { grid-template-columns: 1fr; } }
+  .power-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  .power-table td { padding: 3px 6px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 10px; color: var(--muted); }
+  .power-table td:first-child { color: var(--faint); }
+
+  .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .two-col > * { min-width: 0; }
+  .two-col .panel-box { padding: 15px 16px; }
+  .two-col h4 { margin: 0 0 8px; font-size: 12px; color: #d3cdbf; }
+  .case-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 12px 0 14px; }
+  .case-cell { background: var(--bg2); padding: 12px 14px; }
+  .case-cell .k { color: var(--faint); font-size: 10.5px; }
+  .case-cell .v { color: var(--gold-soft); font-family: var(--serif); font-size: 19px; }
+  .case-cell .s { color: var(--muted); font-size: 10px; }
+  .notice-block { border: 1px dashed var(--gold-dim); background: rgba(201,169,110,.045); border-radius: 7px; padding: 12px 15px; color: #d0c6b0; font-size: 12px; margin: 12px 0; }
+  .limits-list { counter-reset: lim; display: grid; grid-template-columns: 1fr 1fr; gap: 1px 30px; }
+  .limits-list article { border-top: 1px solid var(--line); padding: 14px 0 12px; counter-increment: lim; }
+  .limits-list article::before { content: counter(lim, decimal-leading-zero); font-family: var(--mono); font-size: 9.5px; color: var(--gold-dim); display: block; margin-bottom: 3px; }
+  .limits-list h4 { margin: 0 0 4px; font-size: 13.5px; color: #d8d2c4; }
+  .limits-list p { margin: 0; color: var(--muted); font-size: 11.5px; }
+
+  footer { max-width: 1220px; margin: 40px auto 0; padding: 24px 22px 50px; border-top: 1px solid var(--line); color: var(--faint); font-size: 11px; line-height: 1.9; }
+  footer b { color: var(--muted); font-weight: 400; }
+  footer .cols { display: grid; grid-template-columns: 1.2fr .8fr; gap: 30px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--gold); }
+
+  :focus-visible { outline: 1px solid var(--gold-dim); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  @media (max-width: 1040px) {
+    .hero { grid-template-columns: 1fr; gap: 24px; }
+    .hero-side { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+    .layers-inner { grid-template-columns: 1fr 1fr; }
+    .graph-grid, .ded-grid { grid-template-columns: 1fr; }
+    .detail { position: static; max-height: none; }
+    .hyp-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .limits-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .hero { padding-top: 36px; }
+    .layers-inner { grid-template-columns: 1fr; }
+    .stat-strip { grid-template-columns: 1fr 1fr; }
+    .case-grid { grid-template-columns: 1fr 1fr; }
+    .msg-grid { grid-template-columns: repeat(4, 1fr); }
+    .yq-grid { grid-template-columns: repeat(6, 1fr); }
+    .hyp-metrics { grid-template-columns: 1fr; }
+    .cycle-detail { grid-template-columns: 1fr 1fr; }
+    .delay-readout { grid-template-columns: 1fr; }
+    .search-wrap { margin-left: 0; width: 100%; }
+    .search-wrap input { width: 100%; }
+    .search-results { width: 100%; }
+    .hero-side { grid-template-columns: 1fr; }
+    footer .cols { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topline">
+  <div class="topbar">
+    <div class="brand">历史干支实验室<small>RESEARCH WORKBENCH</small></div>
+    <nav class="nav">
+      <a href="index.html">数据视图</a>
+      <a href="dial.html">六十甲子圆盘</a>
+      <a href="research.html" class="on">研究工作台</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">CHINESE DIVINATION · KNOWLEDGE &amp; EVIDENCE</div>
+    <h1>术数知识、<span class="thin">推演</span>与实证</h1>
+    <p class="lead">
+      本工作台把仓库中的<strong>原典规则、形式复算、待验假说与经验研究</strong>放在同一张桌面上：
+      先看结构与依据，再在明示假定下操作模型，最后核对样本量、效应量、区间、反例与覆盖率。
+      古代学说、数学证明、实验假说与经验结果<strong>分层标注，不互相冒充</strong>。
+    </p>
+  </div>
+  <aside class="hero-side">
+    <div class="hero-note">当前载入 · <span id="heroVersion" class="mono">—</span></div>
+    <div id="heroCounts"></div>
+  </aside>
+</header>
+
+<div class="layers">
+  <div class="layers-inner" id="layers"></div>
+</div>
+
+<nav class="tabs" id="tabs">
+  <div class="tabs-inner">
+    <a href="#graph" class="on"><span class="idx">01</span>知识图谱</a>
+    <a href="#deduction"><span class="idx">02</span>交互推演</a>
+    <a href="#empirical"><span class="idx">03</span>实证成果</a>
+    <a href="#limits"><span class="idx">04</span>研究局限</a>
+  </div>
+</nav>
+
+<main>
+  <section class="section" id="graph">
+    <div class="sec-head">
+      <div class="sec-index">01 / GRAPH</div>
+      <div class="sec-title">
+        <h2>术数学知识图谱</h2>
+        <p class="sec-desc">
+          以九项<strong>共同结构</strong>为入口，两跳查看它们关联的<strong>原典规则、复核案例、数学抽象与研究假说</strong>。
+          点击节点查看依据、适用条件与原始资料；顶部检索可直达任一编号。
+        </p>
+      </div>
+      <span class="sec-layer">跨层 · 结构比较</span>
+    </div>
+    <div class="graph-toolbar">
+      <div id="ktChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      <div class="search-wrap">
+        <input id="nodeSearch" type="search" placeholder="检索编号 / 主题 / 原典 / 关键词…" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+    <div class="graph-grid">
+      <div class="graph-stage" id="graphStage"></div>
+      <aside class="detail" id="graphDetail"></aside>
+    </div>
+    <p class="fine" style="margin-top:10px;">
+      图示只展开当前结构的两跳关系，不声称是完整知识网络。左列为原典规则（R），中列为复核案例（K），右列为数学抽象（M）或待验假说（E）；
+      边表示结构归属、案例依据或证据引用。节点位置由布局算法决定，不承载额外含义。
+    </p>
+    <details class="hyp-details" id="evidenceLegend" style="margin-top:12px;"></details>
+  </section>
+
+  <section class="section" id="deduction">
+    <div class="sec-head">
+      <div class="sec-index">02 / MODEL</div>
+      <div class="sec-title">
+        <h2>术数交互推演</h2>
+        <p class="sec-desc">
+          以下均为<strong>仓库已有规则或形式模型</strong>的可操作呈现。十二消息与卦变路径用于观察状态与最短路径；
+          五运六气按年干支读取；周期叠加与迟一格校正展示模型内的算术关系。推演结果不是历史预测。
+        </p>
+      </div>
+      <span class="sec-layer">原典规则 · 形式复算</span>
+    </div>
+    <div class="subtabs" id="dedTabs">
+      <button data-panel="msg" class="on">十二消息</button>
+      <button data-panel="path">卦变路径</button>
+      <button data-panel="yunqi">五运六气</button>
+      <button data-panel="cycle">周期叠加</button>
+      <button data-panel="delay">动态校正</button>
+    </div>
+
+    <div class="panel on" id="panel-msg">
+      <div class="ded-grid">
+        <div>
+          <div class="panel-box">
+            <h3>十二消息卦</h3>
+            <p class="fine">子复起，逐月自初向上增阳至巳乾，再自初向上增阴至亥坤（R26）。点击任一相位查看爻画、阳数与后继。</p>
+            <div class="msg-grid" id="msgGrid"></div>
+            <div class="chart-box" id="yangChart"></div>
+          </div>
+        </div>
+        <div id="msgDetail"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-path">
+      <div class="panel-box">
+        <h3>卦变最短路径</h3>
+        <p class="fine">按 M01 的模型：每步交换一条阴爻与一条阳爻，保持阳数。选择同阳数的起讫两卦，查看最少步数与全部最短路径。</p>
+        <div class="path-layout">
+          <div>
+            <div class="controls">
+              <label>起点</label><select id="pathStart"></select>
+              <label>终点</label><select id="pathGoal"></select>
+              <button class="ghost" id="pathPrev">上一条</button>
+              <button class="ghost" id="pathNext">下一条</button>
+            </div>
+            <div class="path-view" id="pathView"></div>
+          </div>
+          <aside class="path-aside">
+            <h4>模型边界 · K56 / M01</h4>
+            <p>最短路径数只据“每步交换一阴一阳”的明定模型；它不还原古注的实际卦变路径，也不证明某条路径在史事中被采用。</p>
+            <p>只保留阳数会丢失爻位：阳数 1–5 各有两种可能后继。不同本卦与动位也可产生同一之卦。</p>
+            <p>当两个端点阳数不同，模型不适用；页面会直接提示，不强行给路径。</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-yunqi">
+      <div class="ded-grid">
+        <div class="panel-box">
+          <h3>六十甲子 · 五运六气</h3>
+          <p class="fine">按干取中运，按支定司天与在泉，客气随司天旋转；主气从木起不换（R29）。金色边框表示该年带岁会/天符类标记。</p>
+          <div class="yq-grid" id="yqGrid"></div>
+          <div class="legend-inline" style="margin-top:10px;">
+            <span>天符 = 中运同司天</span><span>岁会 = 中运合年支规定</span>
+            <span>太乙天符 = 天符 + 岁会</span><span>同天符 / 同岁会另依在泉与太少（R36）</span>
+          </div>
+        </div>
+        <div class="panel-box" id="yqDetail"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-cycle">
+      <div class="panel-box">
+        <h3>五运 / 六气同周年叠加</h3>
+        <p class="fine">把 365.25 日周年 30 等分：五运每 6 格切换（73.05 日），六气每 5 格切换（60.875 日）。点击任一格或拖动滑块查看联合段。</p>
+        <div class="cycle-stage" id="cycleStage"></div>
+        <div class="controls" style="margin-top:10px;">
+          <label for="cycleRange">位置</label>
+          <input id="cycleRange" type="range" min="0" max="29" value="0">
+          <span class="mono muted" id="cycleReadout">—</span>
+        </div>
+        <div class="cycle-detail" id="cycleDetail"></div>
+        <div class="ded-grid">
+          <div class="table-wrap" id="cycleTable"></div>
+          <div class="notice jade" style="margin:0;">
+            M02 / K57：同起点时，30 格中只有 0 与 30 两条交界完全重合；五运与六气形成 10 个联合段（固定偏移下可能 11 个配对）。
+            这只是等步模型，不代作非均匀现代定气或实测物候。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-delay">
+      <div class="panel-box">
+        <h3>迟一格校正的稳定性对照</h3>
+        <p class="fine">M03 / K58：即时校正 e<sub>t+1</sub> = (1−a)e<sub>t</sub>；迟一格 e<sub>t+1</sub> = e<sub>t</sub> − a·e<sub>t−1</sub>，初值 e<sub>0</sub>=e<sub>1</sub>=1。拖动增益 a 观察轨迹。</p>
+        <div class="controls">
+          <label for="gainRange">增益 a</label>
+          <input id="gainRange" type="range" min="0" max="2" step="0.01" value="1">
+          <span class="mono" id="gainValue" style="color:var(--gold-soft);">1.00</span>
+          <button class="ghost" data-gain="0.5">a = 1/2</button>
+          <button class="ghost" data-gain="1">a = 1</button>
+          <button class="ghost" data-gain="1.25">a = 5/4</button>
+        </div>
+        <div class="delay-chart" id="delayChart"></div>
+        <div class="delay-readout" id="delayReadout"></div>
+        <div class="notice" style="margin-top:14px;">
+          K58：这是完全合成的数学示例，古书没有可用来估计这些参数的资料；单次过零不是稳定证据。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="empirical">
+    <div class="sec-head">
+      <div class="sec-index">03 / EVIDENCE</div>
+      <div class="sec-title">
+        <h2>实证成果</h2>
+        <p class="sec-desc">
+          主库统计、专题库、假说检验、预判案例簿分账呈现。所有结果<strong>保留方向、效应量、区间、覆盖率与反例</strong>；
+          区间含 1 或未达预注册阈值时，一律写作“未确立”，不写作“已证伪”。
+        </p>
+      </div>
+      <span class="sec-layer">经验研究 · 待验假说</span>
+    </div>
+
+    <div class="stat-strip" id="empStatStrip"></div>
+
+    <h3 class="subhead">主库六十甲子：全局随机化检验</h3>
+    <div class="table-wrap" id="cohortTable"></div>
+    <p class="fine" id="versionNote" style="margin-top:8px;"></p>
+
+    <h3 class="subhead">焦点率比：森林图</h3>
+    <div class="forest" id="forest"></div>
+    <p class="fine" style="margin-top:8px;">
+      森林图只并列展示率比，不合并不同样本或检验族。竖线 = 1（无关联）；区间跨过 1 即未确立。
+      主库为“收录事件记录率”，不是历史事件真实发生率。
+    </p>
+
+    <h3 class="subhead">假说台账</h3>
+    <div class="hyp-toolbar" id="hypFilters"></div>
+    <div id="hypGroups"></div>
+
+    <h3 class="subhead">分层、检验族与模拟校准</h3>
+    <div class="two-col" id="statsExtra"></div>
+
+    <h3 class="subhead">预判案例簿与先秦普查</h3>
+    <div id="casebook"></div>
+
+    <div class="notice-block">
+      <b>四类禁止混算：</b>古代事前预判、古代事后解释、现代回溯推演、行为效应各有自己的分母与证据等级。
+      本簿“独立事前文书”为 0——所有“事前”均为史书编次，成文晚于事件，天然受已知结果筛选。
+    </div>
+  </section>
+
+  <section class="section" id="limits">
+    <div class="sec-head">
+      <div class="sec-index">04 / LIMITS</div>
+      <div class="sec-title">
+        <h2>研究局限</h2>
+        <p class="sec-desc">
+          以下限制适用于本页所有结果。它们不是脚注，而是判读结论的前提；
+          任何“某干支更吉/更凶”的断言，缺一项即未成立。
+        </p>
+      </div>
+      <span class="sec-layer">跨研究 · 判读前提</span>
+    </div>
+    <div class="limits-list" id="limitsList"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="cols">
+    <div>
+      <b>数据来源（只读）</b><br>
+      <span class="mono">codex-research/术数学核心理论知识库.json</span> · 结构 / 规则 / 案例 / 数学抽象 / 假说<br>
+      <span class="mono">codex-research/象数动力复算.json</span> · 十二消息 / 最短路径 / 五六步叠加 / 延迟校正<br>
+      <span class="mono">codex-research/象数与运气状态复核.json</span> · 六十四卦一格 / 六十甲子运气<br>
+      <span class="mono">research/formal_research_stats.json</span> · 主库正式统计（v0.9.0 审计修复版）<br>
+      <span class="mono">research/</span> 下的 E-GT01 / E-HJ02 / E-TY03 / 三假说 / 案例簿 / 先秦普查等<br>
+      <span class="mono">events.sample.json</span> · 正本元信息与样本口径<br>
+      六十四卦名（通行本）与六气主气次序仅作界面标签；卦名与仓库内已有名称的一致性由构建脚本校验，不参与统计或结论。
+    </div>
+    <div>
+      <b>重建</b><br>
+      <span class="mono">python tools\build_research.py</span><br>
+      输出 <span class="mono">research.html</span>。本页不修改正本、规则与实证结论；<br>
+      统计报告与当前正本生成时点不同，样本数以各自文件为准，不合并分母。<br><br>
+      <b>导航</b> · <a href="index.html">数据视图</a> · <a href="dial.html">六十甲子圆盘</a> · <a href="research.html">研究工作台</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const D = __PAYLOAD__;
+</script>
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------ */
+  /* 基础工具                                                           */
+  /* ------------------------------------------------------------------ */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+  const fmt = (x, d) => (x == null || Number.isNaN(Number(x))) ? "—" : Number(x).toFixed(d == null ? 2 : d);
+  const pct = (x, d) => (x == null) ? "—" : (Number(x) * 100).toFixed(d == null ? 1 : d) + "%";
+  const fmtP = (p) => {
+    if (p == null) return "—";
+    const n = Number(p);
+    if (n < 0.001) return "<0.001";
+    const s = String(n);
+    const dec = (s.split(".")[1] || "").length;
+    return dec < 2 ? n.toFixed(2) : s;
+  };
+  const trunc = (s, n) => {
+    s = String(s == null ? "" : s).replace(/\s+/g, " ");
+    return s.length > n ? s.slice(0, n) + "…" : s;
+  };
+  const POS = ["初", "二", "三", "四", "五", "上"];
+
+  function fmtVal(v) {
+    if (v == null) return "—";
+    if (typeof v === "boolean") return v ? "是" : "否";
+    if (Array.isArray(v)) return v.map(fmtVal).join("；");
+    if (typeof v === "object") {
+      return Object.keys(v).map((k) => k + "：" + fmtVal(v[k])).join("；");
+    }
+    return String(v);
+  }
+
+  const TYPE_LABEL = {
+    kt: "共同结构", rule: "原典规则", case: "复核案例",
+    math: "数学抽象", hyp: "待验假说"
+  };
+  const STATUS_LABEL = {
+    unsettled: "未确立", counter: "出现反例", noinput: "无法检验",
+    sealed: "已封存", executed: "已执行", pending: "待执行"
+  };
+
+  function typeLabel(type, obj) {
+    if (type === "hyp") return obj && obj.executed ? "研究检验" : "待验假说";
+    return TYPE_LABEL[type];
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 节点索引与关系                                                     */
+  /* ------------------------------------------------------------------ */
+  const nodes = new Map();
+
+  function register(type, obj, title, sub, text) {
+    const key = obj["编号"] || obj.id;
+    nodes.set(key, {
+      type: type, obj: obj, title: title || key,
+      sub: sub || "", text: text || JSON.stringify(obj)
+    });
+  }
+
+  function caseLabel(c) {
+    const keys = Object.keys(c["可核输出"] || {});
+    if (keys.length) return keys.slice(0, 2).join(" / ");
+    return trunc(c["输入"] || "复核案例", 12);
+  }
+
+  D.structures.forEach((s) => register("kt", s, s["主题"], s["比较结论"],
+    [s["编号"], s["主题"], s["比较结论"], s["失配警示"], (s["规则"] || []).join(" "), (s["案例"] || []).join(" ")].join(" ")));
+  D.rules.forEach((r) => register("rule", r, r["体系"], r["原典"],
+    [r["编号"], r["体系"], r["原典"], r["输入"], r["规则与适用"]].join(" ")));
+  D.cases.forEach((c) => register("case", c, caseLabel(c), (c["依据"] || []).join(" · ") || "独立案例",
+    [c["编号"], c["输入"], JSON.stringify(c["可核输出"] || {}), (c["证据"] || []).join(" "), c["限制"]].join(" ")));
+  D.math.forEach((m) => register("math", m, m["名称"], "已复算 " + (m["已复算"] || []).join(" · "),
+    [m["编号"], m["名称"], m["假定"], m["判据"], m["限制"]].join(" ")));
+  D.hypotheses.forEach((h) => register("hyp", h, h.title || h["命题"], h.status || "",
+    [h.id, h.title, h.proposition, h.scope, h.counter, h.status, (h.stage || []).join(" ")].join(" ")));
+
+  function nodeById(id) { return nodes.get(id); }
+
+  function ktViaCases(cases) {
+    for (const s of D.structures) {
+      if ((cases || []).some((k) => (s["案例"] || []).indexOf(k) >= 0)) return s["编号"];
+    }
+    return null;
+  }
+
+  function ktOf(type, id) {
+    if (type === "kt") return id;
+    if (type === "rule") {
+      const s = D.structures.find((x) => (x["规则"] || []).indexOf(id) >= 0);
+      return s ? s["编号"] : null;
+    }
+    if (type === "case") {
+      const s = D.structures.find((x) => (x["案例"] || []).indexOf(id) >= 0);
+      return s ? s["编号"] : null;
+    }
+    if (type === "math") {
+      const m = D.math.find((x) => x["编号"] === id);
+      return m ? ktViaCases(m["已复算"]) : null;
+    }
+    if (type === "hyp") {
+      const h = D.hypotheses.find((x) => x.id === id);
+      return h ? ktViaCases([].concat(h.stage || [], h["依据"] || [])) : null;
+    }
+    return null;
+  }
+
+  function refLinks(refs) {
+    if (!refs || !refs.length) return '<span class="fine">未登记</span>';
+    return '<div class="refs">' + refs.map((r) => {
+      const href = r.href || "#";
+      const ext = /^https?:/i.test(href);
+      return '<a href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+        esc(r.label || href) + "</a>";
+    }).join("") + "</div>";
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 页首与分层说明                                                     */
+  /* ------------------------------------------------------------------ */
+  function renderEvidenceLegend() {
+    const entries = Object.keys(D.evidence_types || {});
+    $("#evidenceLegend").innerHTML = "<summary>证据类型定义（" + entries.length + " 类）</summary>" +
+      '<div class="evidence-grid">' + entries.map((k) =>
+        '<div class="e"><div class="k">' + esc(k) + '</div><div class="v">' +
+        esc(D.evidence_types[k]) + "</div></div>").join("") + "</div>";
+  }
+
+  function renderHero() {
+    $("#heroVersion").textContent = "v" + D.meta.version + " · " + D.meta.time_range;
+    const rows = [
+      ["原典规则", D.rules.length, "含原文入口与适用条件"],
+      ["复核案例", D.cases.length, "可核输出与限制"],
+      ["数学抽象", D.math.length, "假定、判据与反例"],
+      ["研究假说", D.hypotheses.length, "含已执行与待执行"]
+    ];
+    $("#heroCounts").innerHTML = rows.map((r) =>
+      '<div class="hero-stat"><span class="n">' + r[1] + "</span><span class=\"k\">" +
+      esc(r[0]) + "<em>" + esc(r[2]) + "</em></span></div>").join("");
+
+    const counts = {
+      classic: D.rules.length + " 条规则",
+      math: D.math.length + " 项抽象",
+      hypothesis: D.hypotheses.length + " 个命题",
+      empirical: D.stats.formal.n_events_effective + " 条主库样本"
+    };
+    $("#layers").innerHTML = D.layers.map((l) =>
+      '<div class="layer ' + l.key + '"><span class="tag">' + esc(l.tag) + "</span>" +
+      "<h3>" + esc(l.title) + " · " + esc(counts[l.key] || "") + "</h3>" +
+      "<p>" + esc(l.desc) + "</p></div>").join("");
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 知识图谱                                                           */
+  /* ------------------------------------------------------------------ */
+  let currentKT = D.structures[0]["编号"];
+  let selected = { type: "kt", id: currentKT };
+
+  function renderKtChips() {
+    $("#ktChips").innerHTML = D.structures.map((s) =>
+      '<button class="chip' + (s["编号"] === currentKT ? " on" : "") +
+      '" data-kt="' + esc(s["编号"]) + '">' + esc(s["编号"]) + " · " + esc(s["主题"]) + "</button>").join("");
+    $$("#ktChips .chip").forEach((b) => b.addEventListener("click", () => {
+      currentKT = b.getAttribute("data-kt");
+      selected = { type: "kt", id: currentKT };
+      renderKtChips(); renderGraph(); renderDetail("kt", currentKT);
+    }));
+  }
+
+  function nodeSvg(type, obj, x, y) {
+    const id = obj["编号"] || obj.id;
+    const n = nodeById(id) || { title: id, sub: "" };
+    let title, sub;
+    if (type === "rule") { title = obj["体系"]; sub = trunc(obj["原典"], 18); }
+    else if (type === "case") { title = caseLabel(obj); sub = (obj["依据"] || []).join(" · ") || "独立案例"; }
+    else if (type === "math") { title = obj["名称"]; sub = "已复算 " + (obj["已复算"] || []).join(" · "); }
+    else { title = obj.title || obj["命题"]; sub = STATUS_LABEL[obj.status_tag] || trunc(obj["状态"] || "", 12); }
+    const sel = (selected.id === id ? " sel" : "");
+    const aria = typeLabel(type, obj) + " " + id + " " + title;
+    return '<g class="gnode' + sel + '" data-type="' + type + '" data-id="' + esc(id) +
+      '" tabindex="0" role="button" aria-label="' + esc(aria) + '">' +
+      "<title>" + esc(typeLabel(type, obj) + " " + id + " · " + title) + "</title>" +
+      '<rect x="' + (x - 80) + '" y="' + (y - 22) + '" width="160" height="44" rx="5"></rect>' +
+      '<text x="' + (x - 70) + '" y="' + (y - 4) + '"><tspan class="nid">' + esc(id) +
+      '</tspan><tspan dx="7" class="nt">' + esc(trunc(title, 10)) + "</tspan></text>" +
+      '<text x="' + (x - 70) + '" y="' + (y + 12) + '" class="ns">' + esc(trunc(sub, 13)) + "</text></g>";
+  }
+
+  function edgePath(x1, y1, x2, y2) {
+    const mx = (x1 + x2) / 2;
+    return "M" + x1 + "," + y1 + " C" + mx + "," + y1 + " " + mx + "," + y2 + " " + x2 + "," + y2;
+  }
+
+  function renderGraph() {
+    const kt = D.structures.find((s) => s["编号"] === currentKT);
+    const ruleItems = (kt["规则"] || []).map((id) => nodeById(id)).filter(Boolean).map((n) => n.obj);
+    const caseItems = (kt["案例"] || []).map((id) => nodeById(id)).filter(Boolean).map((n) => n.obj);
+    const rightAll = [];
+    D.math.forEach((m) => {
+      if ((m["已复算"] || []).some((k) => (kt["案例"] || []).indexOf(k) >= 0)) rightAll.push({ type: "math", obj: m });
+    });
+    D.hypotheses.forEach((h) => {
+      const ks = [].concat(h.stage || [], h["依据"] || []);
+      if (ks.some((k) => (kt["案例"] || []).indexOf(k) >= 0)) rightAll.push({ type: "hyp", obj: h });
+    });
+    const seen = {};
+    const rightItems = [];
+    rightAll.forEach((x) => {
+      const id = x.obj["编号"] || x.obj.id;
+      const key = x.type + ":" + id;
+      if (!seen[key]) { seen[key] = 1; rightItems.push(x); }
+    });
+    rightItems.sort((a, b) => (a.type === b.type ? 0 : (a.type === "math" ? -1 : 1)));
+    const rightShown = rightItems.slice(0, 5);
+    const overflow = rightItems.length - rightShown.length;
+
+    const W = 760, H = 500, top = 160, bottom = 468;
+    const cols = [
+      { x: 112, items: ruleItems, type: "rule" },
+      { x: 380, items: caseItems, type: "case" },
+      { x: 650, items: rightShown.map((x) => x.obj), type: "right" }
+    ];
+    const maxRows = Math.max(ruleItems.length, caseItems.length, rightShown.length, 1);
+    const step = maxRows > 1 ? Math.min(62, (bottom - top) / (maxRows - 1)) : 0;
+    const startY = top + (bottom - top - (maxRows - 1) * step) / 2;
+    const yOf = (i, n) => n <= 1 ? (top + bottom) / 2 : startY + i * step;
+
+    let svg = '<svg viewBox="0 0 760 500" role="img" aria-label="知识图谱：' + esc(kt["主题"]) + '">';
+
+    // 结构中心
+    svg += '<g class="hub gnode' + (selected.type === "kt" ? " sel" : "") + '" data-type="kt" data-id="' +
+      esc(kt["编号"]) + '" tabindex="0" role="button" aria-label="共同结构 ' + esc(kt["编号"]) + ' ' + esc(kt["主题"]) + '">' +
+      "<title>" + esc("共同结构 " + kt["编号"] + " · " + kt["主题"]) + "</title>" +
+      '<rect x="300" y="20" width="160" height="70" rx="7"></rect>' +
+      '<text x="380" y="44" text-anchor="middle" class="hid">' + esc(kt["编号"]) + "</text>" +
+      '<text x="380" y="62" text-anchor="middle" class="ht">' + esc(kt["主题"]) + "</text>" +
+      '<text x="380" y="80" text-anchor="middle" class="hs">共同结构</text></g>';
+
+    const rulePos = {};
+    ruleItems.forEach((r, i) => { rulePos[r["编号"]] = yOf(i, ruleItems.length); });
+    caseItems.forEach((c, i) => {
+      const y = yOf(i, caseItems.length);
+      // 中心 → 案例
+      svg += '<path class="gedge" data-a="' + esc(kt["编号"]) + '" data-b="' + esc(c["编号"]) +
+        '" d="M380,90 C380,112 380,112 380,' + (y - 22) + '"></path>';
+      // 案例 → 规则（仅本结构列出的规则）
+      (c["依据"] || []).forEach((rid) => {
+        if (rulePos[rid] != null) {
+          svg += '<path class="gedge rule" data-a="' + esc(c["编号"]) + '" data-b="' + esc(rid) +
+            '" d="' + edgePath(300, y, 190, rulePos[rid]) + '"></path>';
+        }
+      });
+    });
+    ruleItems.forEach((r, i) => {
+      const y = yOf(i, ruleItems.length);
+      svg += '<path class="gedge" data-a="' + esc(kt["编号"]) + '" data-b="' + esc(r["编号"]) +
+        '" d="M380,90 C380,114 112,114 112,' + (y - 22) + '"></path>';
+    });
+
+    // 右侧节点与连线
+    rightShown.forEach((x, i) => {
+      const y = yOf(i, rightShown.length);
+      const id = x.obj["编号"] || x.obj.id;
+      const linked = x.type === "math" ? (x.obj["已复算"] || []) : [].concat(x.obj.stage || [], x.obj["依据"] || []);
+      caseItems.forEach((c, ci) => {
+        if (linked.indexOf(c["编号"]) >= 0) {
+          svg += '<path class="gedge right" data-a="' + esc(c["编号"]) + '" data-b="' + esc(id) +
+            '" d="' + edgePath(460, yOf(ci, caseItems.length), 570, y) + '"></path>';
+        }
+      });
+    });
+
+    // 节点
+    ruleItems.forEach((r, i) => { svg += nodeSvg("rule", r, 112, yOf(i, ruleItems.length)); });
+    caseItems.forEach((c, i) => { svg += nodeSvg("case", c, 380, yOf(i, caseItems.length)); });
+    rightShown.forEach((x, i) => { svg += nodeSvg(x.type, x.obj, 650, yOf(i, rightShown.length)); });
+
+    if (!rightShown.length) {
+      svg += '<text x="650" y="' + yOf(0, 1) + '" text-anchor="middle" class="gcol" style="letter-spacing:0;">暂无直接关联</text>';
+    }
+    if (overflow > 0) {
+      svg += '<text x="650" y="496" text-anchor="middle" class="gcol" style="letter-spacing:0;">另有 ' + overflow + ' 个节点未展开</text>';
+    }
+    svg += "</svg>";
+    $("#graphStage").innerHTML = svg;
+
+    $$("#graphStage .gnode").forEach((g) => {
+      g.addEventListener("click", () => selectNode(g.getAttribute("data-type"), g.getAttribute("data-id")));
+      g.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectNode(g.getAttribute("data-type"), g.getAttribute("data-id"));
+        }
+      });
+    });
+    highlightGraph();
+  }
+
+  function highlightGraph() {
+    $$("#graphStage .gnode").forEach((g) => {
+      g.classList.toggle("sel", g.getAttribute("data-id") === selected.id);
+    });
+    $$("#graphStage .gedge").forEach((p) => {
+      p.classList.toggle("active",
+        p.getAttribute("data-a") === selected.id || p.getAttribute("data-b") === selected.id);
+    });
+  }
+
+  function nodeChip(id, type, label) {
+    return '<button class="node-chip' + (type === "case" ? " case" : "") +
+      '" data-node-type="' + type + '" data-node-id="' + esc(id) + '">' + esc(label || id) + "</button>";
+  }
+
+  function outputTable(obj) {
+    const keys = Object.keys(obj || {});
+    if (!keys.length) return '<p class="fine">无逐项输出。</p>';
+    return '<table class="output-table">' + keys.map((k) =>
+      "<tr><th>" + esc(k) + "</th><td>" + esc(fmtVal(obj[k])) + "</td></tr>").join("") + "</table>";
+  }
+
+  function renderDetail(type, id) {
+    const n = nodeById(id);
+    if (!n) { $("#graphDetail").innerHTML = '<p class="fine">未找到节点 ' + esc(id) + "。</p>"; return; }
+    const o = n.obj;
+    let h = '<div class="pill">' + typeLabel(type, o) + " · " + esc(id) + "</div>";
+
+    if (type === "kt") {
+      h += "<h3>" + esc(o["主题"]) + '</h3><div class="sub">共同结构 · 比较归纳</div>';
+      h += "<h4>比较结论</h4><p>" + esc(o["比较结论"]) + "</p>";
+      h += '<div class="notice">' + esc(o["失配警示"]) + "</div>";
+      h += "<h4>关联规则</h4><div class=\"chips\">" +
+        (o["规则"] || []).map((x) => nodeChip(x, "rule", x)).join("") + "</div>";
+      h += "<h4>复核案例</h4><div class=\"chips\">" +
+        (o["案例"] || []).map((x) => nodeChip(x, "case", x)).join("") + "</div>";
+      const notes = D.structure_notes.filter((x) => x["结构"] === id);
+      if (notes.length) {
+        h += '<div class="block"><h4>共同结构续证</h4>' + notes.map((x) =>
+          "<p>" + esc(x["归纳"]) + '</p><div class="legend-inline">' +
+          (x["规则"] || []).map((r) => nodeChip(r, "rule", r)).join("") +
+          (x["案例"] || []).map((k) => nodeChip(k, "case", k)).join("") + "</div>").join("") + "</div>";
+      }
+      h += '<div class="block"><h4>说明</h4><p class="fine">共同结构是项目对读后的比较归纳，不指单一原典；具体判断须回到下列规则与案例的版本、输入和适用条件。</p></div>';
+    } else if (type === "rule") {
+      h += "<h3>" + esc(o["体系"]) + '</h3><div class="sub">' + esc(o["原典"]) + "</div>";
+      h += '<dl class="kv"><dt>输入</dt><dd>' + esc(o["输入"]) + "</dd>" +
+        "<dt>规则与适用</dt><dd>" + esc(o["规则与适用"]) + "</dd></dl>";
+      const cs = D.cases.filter((c) => (c["依据"] || []).indexOf(id) >= 0);
+      h += "<h4>引用此规则的案例</h4><div class=\"chips\">" +
+        (cs.length ? cs.map((c) => nodeChip(c["编号"], "case", c["编号"])).join("") : '<span class="fine">暂无</span>') + "</div>";
+      h += '<div class="block"><h4>原始资料</h4>' + refLinks(o["原文入口"] ? [{ label: "原文入口", href: o["原文入口"] }] : []) + "</div>";
+    } else if (type === "case") {
+      h += "<h3>" + esc(caseLabel(o)) + '</h3><div class="sub">复核案例 · ' + esc(o["编号"]) + "</div>";
+      h += '<dl class="kv"><dt>依据</dt><dd><div class="chips">' +
+        ((o["依据"] || []).length ? o["依据"].map((r) => nodeChip(r, "rule", r)).join("") : '<span class="fine">无直接规则</span>') +
+        "</div></dd><dt>输入</dt><dd>" + esc(o["输入"]) + "</dd></dl>";
+      h += "<h4>可核输出</h4>" + outputTable(o["可核输出"]);
+      h += "<h4>证据类型</h4><div class=\"chips\">" +
+        (o["证据"] || []).map((e) => '<span class="hyp-kind">' + esc(e) + "</span>").join("") + "</div>";
+      h += "<h4>限制</h4><p>" + esc(o["限制"]) + "</p>";
+      const refs = [];
+      if (o["原文入口"]) refs.push({ label: "原文入口", href: o["原文入口"] });
+      if (o["补例原文"]) refs.push({ label: "补例原文", href: o["补例原文"] });
+      if (o["复核数据"]) refs.push({ label: o["复核数据"], href: "codex-research/" + o["复核数据"] });
+      if (o["论文"]) refs.push({ label: "论文", href: o["论文"] });
+      if (o["出处"]) refs.push({ label: o["出处"], href: "codex-research/" + o["出处"] });
+      h += '<div class="block"><h4>原始资料</h4>' + refLinks(refs) + "</div>";
+      const hs = D.hypotheses.filter((x) => [].concat(x.stage || [], x["依据"] || []).indexOf(id) >= 0);
+      if (hs.length) {
+        h += "<h4>涉及假说</h4><div class=\"chips\">" +
+          hs.map((x) => nodeChip(x.id, "hyp", x.id)).join("") + "</div>";
+      }
+    } else if (type === "math") {
+      h += "<h3>" + esc(o["名称"]) + '</h3><div class="sub">数学抽象 · ' + esc(o["编号"]) + "</div>";
+      h += '<dl class="kv"><dt>假定</dt><dd>' + esc(o["假定"]) + "</dd>" +
+        "<dt>判据</dt><dd>" + esc(o["判据"]) + "</dd>" +
+        "<dt>限制</dt><dd>" + esc(o["限制"]) + "</dd></dl>";
+      h += "<h4>已复算</h4><div class=\"chips\">" +
+        (o["已复算"] || []).map((k) => nodeChip(k, "case", k)).join("") + "</div>";
+      const refs = [];
+      if (o["现代出处"]) refs.push({ label: "现代出处", href: o["现代出处"] });
+      h += '<div class="block"><h4>原始资料</h4>' + refLinks(refs) + "</div>";
+    } else if (type === "hyp") {
+      h += "<h3>" + esc(o.title || o["命题"]) + '</h3><div class="sub">' +
+        (o.group === "research" ? "研究检验" : "知识库假说") + " · " + esc(o.kind || "") + "</div>";
+      h += "<p>" + esc(o.proposition || o["命题"]) + "</p>";
+      h += '<dl class="kv"><dt>状态</dt><dd>' + esc(o.status || o["状态"]) + "</dd>" +
+        "<dt>比较范围</dt><dd>" + esc(o.scope || o["比较范围"]) + "</dd>" +
+        "<dt>反证条件</dt><dd>" + esc(o.counter || o["反证"]) + "</dd></dl>";
+      h += "<h4>阶段证据</h4><div class=\"chips\">" +
+        ((o.stage || []).length ? o.stage.map((k) => nodeChip(k, "case", k)).join("") : '<span class="fine">暂无</span>') + "</div>";
+      h += '<div class="block"><h4>原始资料</h4>' + refLinks(o.refs) +
+        '<p style="margin-top:8px;"><a href="#' + esc(o.anchor || ("hyp-" + o.id)) + '">在实证台账中查看此命题 →</a></p></div>';
+    }
+    $("#graphDetail").innerHTML = h;
+    $$("#graphDetail [data-node-type]").forEach((b) => {
+      b.addEventListener("click", () => selectNode(b.getAttribute("data-node-type"), b.getAttribute("data-node-id")));
+    });
+    $$('#graphDetail a[href^="#node-"]').forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const id2 = a.getAttribute("href").slice(6);
+        const n2 = nodeById(id2);
+        if (n2) selectNode(n2.type, id2);
+      });
+    });
+  }
+
+  function selectNode(type, id) {
+    selected = { type: type, id: id };
+    if (type === "kt") {
+      currentKT = id;
+      renderKtChips(); renderGraph();
+    } else {
+      const kt = ktOf(type, id);
+      if (kt && kt !== currentKT) {
+        currentKT = kt;
+        renderKtChips(); renderGraph();
+      } else {
+        highlightGraph();
+      }
+    }
+    renderDetail(type, id);
+  }
+
+  function initSearch() {
+    const input = $("#nodeSearch");
+    const box = $("#searchResults");
+    const items = Array.from(nodes.values());
+    input.addEventListener("input", function () {
+      const q = input.value.trim().toLowerCase();
+      if (!q) { box.classList.remove("on"); box.innerHTML = ""; return; }
+      const rank = (n) => {
+        const id = String(n.obj["编号"] || n.obj.id || "").toLowerCase();
+        if (id === q) return 0;
+        if (id.indexOf(q) === 0) return 1;
+        if (n.title.toLowerCase().indexOf(q) === 0) return 2;
+        if (n.title.toLowerCase().indexOf(q) >= 0) return 3;
+        return 4;
+      };
+      const hits = items.filter((n) =>
+        (n.obj["编号"] || n.obj.id || "").toLowerCase().indexOf(q) >= 0 ||
+        n.title.toLowerCase().indexOf(q) >= 0 ||
+        n.sub.toLowerCase().indexOf(q) >= 0 ||
+        n.text.toLowerCase().indexOf(q) >= 0
+      ).sort((a, b) => rank(a) - rank(b)).slice(0, 14);
+      box.innerHTML = hits.length ? hits.map((n) =>
+        '<div class="search-item" data-type="' + n.type + '" data-id="' +
+        esc(n.obj["编号"] || n.obj.id) + '"><b>' + esc(n.obj["编号"] || n.obj.id) + "</b>" +
+        esc(typeLabel(n.type, n.obj)) + " · " + esc(trunc(n.title, 26)) + "</div>").join("")
+        : '<div class="search-item">没有匹配项</div>';
+      box.classList.add("on");
+      $$(".search-item", box).forEach((el) => el.addEventListener("click", () => {
+        const type = el.getAttribute("data-type");
+        const id = el.getAttribute("data-id");
+        if (type) {
+          selectNode(type, id);
+          $("#graph").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        box.classList.remove("on");
+        input.value = "";
+      }));
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-wrap")) box.classList.remove("on");
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 十二消息                                                           */
+  /* ------------------------------------------------------------------ */
+  const MSG = D.deduction.messages.orbit;
+  let msgIndex = 0;
+
+  function glyph(bits) {
+    let s = '<svg class="glyph" viewBox="0 0 44 44" aria-hidden="true">';
+    for (let i = 0; i < 6; i++) {
+      const y = 38 - i * 7;
+      if (bits[i] === "1") {
+        s += '<rect x="4" y="' + y + '" width="36" height="3" rx="1.2"></rect>';
+      } else {
+        s += '<rect x="4" y="' + y + '" width="15.5" height="3" rx="1.2"></rect>';
+        s += '<rect x="24.5" y="' + y + '" width="15.5" height="3" rx="1.2"></rect>';
+      }
+    }
+    return s + "</svg>";
+  }
+
+  function renderMsgGrid() {
+    $("#msgGrid").innerHTML = MSG.map((m, i) =>
+      '<button class="msg-card' + (i === msgIndex ? " on" : "") + '" data-i="' + i +
+      '" aria-pressed="' + (i === msgIndex) + '">' + glyph(m.bits) +
+      '<span class="nm">' + esc(m.gua) + '</span><span class="br">' +
+      esc(D.deduction.message_branches[i]) + " · 阳" + m.yang + "</span></button>").join("");
+    $$("#msgGrid .msg-card").forEach((b) => b.addEventListener("click", () => selectMsg(Number(b.getAttribute("data-i")))));
+  }
+
+  function renderMsgDetail() {
+    const m = MSG[msgIndex];
+    const prev = MSG[(msgIndex + 11) % 12];
+    const next = MSG[(msgIndex + 1) % 12];
+    const opts = D.deduction.messages.next_yang_options[String(m.yang)] || [];
+    $("#msgDetail").innerHTML = '<div class="msg-detail">' +
+      "<div>" + glyph(m.bits) + "</div>" +
+      "<div><div class=\"phase\">PHASE " + String(msgIndex).padStart(2, "0") +
+      " · 月建 " + esc(D.deduction.message_branches[msgIndex]) + "</div>" +
+      "<h3>" + esc(m.gua) + "</h3>" +
+      '<div class="fine mono">爻画 ' + m.bits + "（初至上） · 阳数 " + m.yang + "</div>" +
+      '<dl class="kv"><dt>前一位</dt><dd>' + esc(prev.gua) + "（阳" + prev.yang + "）</dd>" +
+      "<dt>后一位</dt><dd>" + esc(next.gua) + "（阳" + next.yang + "）</dd>" +
+      "<dt>阳数后继</dt><dd>" + (opts.length ? opts.join(" 或 ") : "—") + "</dd></dl>" +
+      '<div class="notice" style="margin-top:12px;">只保留阳数时，阳数 ' + m.yang +
+      " 对应 " + opts.length + " 个可能后继；具体是哪一卦，须由爻位与操作规则决定（K56 / M01）。</div>" +
+      '<div class="controls" style="margin-top:12px;"><button class="ghost" id="msgPrev">← 上一相位</button>' +
+      '<button class="ghost" id="msgNext">下一相位 →</button></div></div></div>';
+    $("#msgPrev").addEventListener("click", () => selectMsg((msgIndex + 11) % 12));
+    $("#msgNext").addEventListener("click", () => selectMsg((msgIndex + 1) % 12));
+  }
+
+  function renderYangChart() {
+    const W = 640, H = 150, padL = 32, padR = 14, padT = 14, padB = 28;
+    const step = (W - padL - padR) / 11;
+    const pts = MSG.map((m, i) => ({
+      x: padL + i * step,
+      y: H - padB - (m.yang / 6) * (H - padT - padB)
+    }));
+    let s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="十二消息阳数轨迹">';
+    [0, 3, 6].forEach((v) => {
+      const y = H - padB - (v / 6) * (H - padT - padB);
+      s += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y +
+        '" stroke="#242b37" stroke-width="1"></line>';
+      s += '<text x="' + (padL - 8) + '" y="' + (y + 3) + '" text-anchor="end" fill="#6f7887" font-size="9">' + v + "</text>";
+    });
+    s += '<path d="' + pts.map((p, i) => (i ? "L" : "M") + p.x + "," + p.y).join(" ") +
+      '" fill="none" stroke="#c9a96e" stroke-width="1.4"></path>';
+    pts.forEach((p, i) => {
+      const on = i === msgIndex;
+      s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (on ? 4 : 2.4) +
+        '" fill="' + (on ? "#e0c894" : "#8f8878") + '"></circle>';
+      s += '<text x="' + p.x + '" y="' + (H - 10) + '" text-anchor="middle" fill="' +
+        (on ? "#e0c894" : "#6f7887") + '" font-size="9">' + esc(MSG[i].gua) + "</text>";
+    });
+    s += "</svg>";
+    $("#yangChart").innerHTML = s;
+  }
+
+  function selectMsg(i) {
+    msgIndex = (i + 12) % 12;
+    renderMsgGrid(); renderMsgDetail(); renderYangChart();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 卦变最短路径                                                       */
+  /* ------------------------------------------------------------------ */
+  const GUAS = Object.keys(D.gua_names).map((bits) => ({ bits: bits, name: D.gua_names[bits] }));
+  function popcount(bits) { return bits.split("").filter((x) => x === "1").length; }
+  function nameOf(bits) { return D.gua_names[bits] || bits; }
+  let pathIndex = 0;
+  let lastPathInfo = null;
+
+  function setupPathSelects() {
+    const startSel = $("#pathStart"), goalSel = $("#pathGoal");
+    startSel.innerHTML = GUAS.map((g) => '<option value="' + g.bits + '">' + g.name + " · " + g.bits + "</option>").join("");
+    startSel.value = "110000";
+    syncGoalOptions();
+    goalSel.value = "001100";
+    startSel.addEventListener("change", () => { pathIndex = 0; syncGoalOptions(); renderPath(); });
+    goalSel.addEventListener("change", () => { pathIndex = 0; renderPath(); });
+    $("#pathPrev").addEventListener("click", () => { if (lastPathInfo) { pathIndex = (pathIndex + lastPathInfo.paths.length - 1) % lastPathInfo.paths.length; renderPath(); } });
+    $("#pathNext").addEventListener("click", () => { if (lastPathInfo) { pathIndex = (pathIndex + 1) % lastPathInfo.paths.length; renderPath(); } });
+  }
+
+  function syncGoalOptions() {
+    const start = $("#pathStart").value;
+    const n = popcount(start);
+    const goalSel = $("#pathGoal");
+    const old = goalSel.value;
+    const list = GUAS.filter((g) => popcount(g.bits) === n);
+    goalSel.innerHTML = list.map((g) => '<option value="' + g.bits + '">' + g.name + " · " + g.bits + "</option>").join("");
+    if (list.some((g) => g.bits === old)) goalSel.value = old;
+    else goalSel.value = list.filter((g) => g.bits !== start)[0] ? list.filter((g) => g.bits !== start)[0].bits : list[0].bits;
+  }
+
+  function routeData(start, goal) {
+    const surplus = [], deficit = [];
+    for (let i = 0; i < 6; i++) {
+      if (start[i] === "1" && goal[i] === "0") surplus.push(i);
+      if (start[i] === "0" && goal[i] === "1") deficit.push(i);
+    }
+    const m = surplus.length;
+    const total = D.deduction.route_total_by_m[String(m)] || 0;
+    if (m === 0) return { m: m, total: 1, paths: [[start]], cap: 36, surplus: surplus, deficit: deficit };
+    const paths = [];
+    const cap = 36;
+    function rec(cur, usedS, usedD, mids) {
+      if (paths.length >= cap) return;
+      if (mids.length === m) {
+        paths.push([start].concat(mids.slice(0, -1), [goal]));
+        return;
+      }
+      for (let si = 0; si < surplus.length; si++) {
+        if (usedS[si]) continue;
+        for (let di = 0; di < deficit.length; di++) {
+          if (usedD[di]) continue;
+          const arr = cur.split("");
+          arr[surplus[si]] = "0"; arr[deficit[di]] = "1";
+          const usedS2 = usedS.slice(); usedS2[si] = 1;
+          const usedD2 = usedD.slice(); usedD2[di] = 1;
+          rec(arr.join(""), usedS2, usedD2, mids.concat([arr.join("")]));
+        }
+      }
+    }
+    rec(start, [], [], []);
+    return { m: m, total: total, paths: paths, cap: cap, surplus: surplus, deficit: deficit };
+  }
+
+  function renderPath() {
+    const start = $("#pathStart").value, goal = $("#pathGoal").value;
+    const view = $("#pathView");
+    if (popcount(start) !== popcount(goal)) {
+      lastPathInfo = null;
+      view.innerHTML = '<div class="notice">两卦阳数不同，不在“一次交换一阴一阳”的模型内；请选择同阳数的终点。</div>';
+      return;
+    }
+    const info = routeData(start, goal);
+    lastPathInfo = info;
+    if (pathIndex >= info.paths.length) pathIndex = 0;
+    const path = info.paths[pathIndex] || [start];
+    const bitsLabel = path.map((b) => nameOf(b)).join(" → ");
+    let flow = "";
+    path.forEach((b, i) => {
+      if (i) flow += '<span class="arrow">→</span>';
+      flow += '<div class="path-step' + (i === path.length - 1 ? " goal" : "") + '">' +
+        glyph(b) + '<span class="nm">' + esc(nameOf(b)) + '</span><span class="bits">' + b + "</span></div>";
+    });
+    const moveLabels = [];
+    for (let i = 1; i < path.length; i++) {
+      const a = path[i - 1], b = path[i];
+      const changed = [];
+      for (let j = 0; j < 6; j++) if (a[j] !== b[j]) changed.push(j);
+      if (changed.length === 2) moveLabels.push(POS[changed[0]] + "↔" + POS[changed[1]]);
+    }
+    view.innerHTML = '<div class="path-stats">' +
+      "<span>阳数 <b>" + popcount(start) + "</b></span>" +
+      "<span>最少 <b>" + info.m + "</b> 步</span>" +
+      "<span>最短路径 <b>" + info.total + "</b> 条</span>" +
+      "<span>当前第 <b>" + (pathIndex + 1) + "</b> / " + info.paths.length + " 条</span>" +
+      (info.total > info.cap ? "<span>仅展开前 <b>" + info.cap + "</b> 条</span>" : "") +
+      '</div><div class="fine" style="margin-bottom:10px;">' + esc(bitsLabel) + "</div>" +
+      '<div class="path-flow">' + flow + "</div>" +
+      '<div class="moves">交换位置：' + moveLabels.join(" · ") +
+      '（初 = 最下，上 = 最上）</div>' +
+      (start === "110000" && goal === "001100"
+        ? '<div class="notice jade" style="margin-top:12px;">K56 复核：临 → 小过，最少 2 步，共 4 条最短路径；此处与仓库数据一致。</div>'
+        : "");
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 五运六气                                                           */
+  /* ------------------------------------------------------------------ */
+  const YQ = D.deduction.yunqi.rows;
+  let yqIndex = 0;
+
+  function renderYqGrid() {
+    $("#yqGrid").innerHTML = YQ.map((r, i) =>
+      '<button class="yq-cell' + (r.year_alignments && r.year_alignments.length ? " has" : "") +
+      (i === yqIndex ? " on" : "") + '" data-i="' + i + '" title="' +
+      esc(r.year + " · " + r.annual_movement + r.excess_or_deficiency + " · " + r.upper_qi) + '">' +
+      esc(r.year) + "</button>").join("");
+    $$("#yqGrid .yq-cell").forEach((b) => b.addEventListener("click", () => selectYq(Number(b.getAttribute("data-i")))));
+  }
+
+  function renderYqDetail() {
+    const r = YQ[yqIndex];
+    const third = r.guest_steps[2] || "";
+    let thirdNote;
+    if (third.indexOf("少陰君火") >= 0 || third.indexOf("少阴君火") >= 0) {
+      thirdNote = "第三步客为少阴君火，主气为少阳相火：君临相，不是相居原位。";
+    } else if (third.indexOf("少陽相火") >= 0 || third.indexOf("少阳相火") >= 0) {
+      thirdNote = "第三步客为少阳相火，与主气同气：相居原位。";
+    } else {
+      thirdNote = "第三步客为" + third + "；与主气少阳相火不同气。";
+    }
+    const aligns = (r.year_alignments || []).map((a) =>
+      '<span class="hyp-kind" style="color:var(--gold-soft);border-color:var(--gold-dim);">' + esc(a) + "</span>").join("");
+    let rows = "";
+    for (let i = 0; i < 6; i++) {
+      rows += '<tr class="' + (i === 2 ? "step3" : "") + '"><td class="mono">' + (i + 1) +
+        "</td><td>" + esc(D.deduction.main_qi[i]) + "</td><td>" + esc(r.guest_steps[i]) + "</td></tr>";
+    }
+    $("#yqDetail").innerHTML = "<h3>" + esc(r.year) + '</h3><div class="sub">甲子序位 ' + r.index_from_jiazi + "</div>" +
+      '<div class="yq-summary">' +
+      '<div class="cell"><div class="k">中运</div><div class="v">' + esc(r.annual_movement) +
+      '</div><div class="s">' + esc(r.excess_or_deficiency) + "</div></div>" +
+      '<div class="cell"><div class="k">司天</div><div class="v" style="font-size:15px;">' + esc(r.upper_qi) + "</div></div>" +
+      '<div class="cell"><div class="k">在泉</div><div class="v" style="font-size:15px;">' + esc(r.lower_qi) + "</div></div></div>" +
+      "<h4>会合标记</h4>" + (aligns ? '<div class="chips">' + aligns + "</div>" : '<p class="fine">本年无岁会/天符类标记。</p>') +
+      '<table class="yq-steps"><thead><tr><th>步</th><th>主气（固定）</th><th>客气（随司天）</th></tr></thead><tbody>' +
+      rows + "</tbody></table>" +
+      '<div class="notice" style="margin-top:12px;">' + esc(thirdNote) + "</div>" +
+      '<p class="fine" style="margin-top:8px;">' + esc(D.deduction.yunqi.rule) + "</p>";
+  }
+
+  function selectYq(i) {
+    yqIndex = (i + 60) % 60;
+    renderYqGrid(); renderYqDetail();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 周期叠加                                                           */
+  /* ------------------------------------------------------------------ */
+  const EQ = D.deduction.equal_year_5x6;
+  const SEGS = EQ.joint_segments;
+  const UNIT = EQ.unit_days;
+  let cycleIndex = 0;
+
+  function segAt(i) {
+    for (const s of SEGS) if (i >= s.lo && i < s.hi) return s;
+    return SEGS[SEGS.length - 1];
+  }
+
+  function renderCycle() {
+    const W = 900, left = 54, right = 14, top = 34, ch = 38, cellW = (W - left - right) / 30;
+    let s = '<svg viewBox="0 0 900 170" role="img" aria-label="五运六气三十格叠加">';
+    s += '<text x="6" y="' + (top + 20) + '" fill="#7d6743" font-size="9.5">五运</text>';
+    s += '<text x="6" y="' + (top + ch + 22) + '" fill="#4f7168" font-size="9.5">六气</text>';
+    for (let i = 0; i < 30; i++) {
+      const seg = segAt(i);
+      const x = left + i * cellW;
+      const mf = "rgba(201,169,110," + (0.07 + seg.movement * 0.055).toFixed(3) + ")";
+      const qf = "rgba(127,169,155," + (0.07 + seg.qi * 0.05).toFixed(3) + ")";
+      s += '<rect x="' + x + '" y="' + top + '" width="' + cellW + '" height="' + ch + '" fill="' + mf + '" stroke="#242b37" stroke-width="0.6"></rect>';
+      s += '<text x="' + (x + cellW / 2) + '" y="' + (top + 24) + '" text-anchor="middle" fill="#d8d2c4" font-size="8.5">M' + seg.movement + "</text>";
+      s += '<rect x="' + x + '" y="' + (top + ch) + '" width="' + cellW + '" height="' + ch + '" fill="' + qf + '" stroke="#242b37" stroke-width="0.6"></rect>';
+      s += '<text x="' + (x + cellW / 2) + '" y="' + (top + ch + 24) + '" text-anchor="middle" fill="#b7c7c1" font-size="8.5">Q' + seg.qi + "</text>";
+      s += '<rect class="cyc-hit" data-i="' + i + '" x="' + x + '" y="' + top + '" width="' + cellW + '" height="' + (ch * 2) + '" fill="transparent" style="cursor:pointer"></rect>';
+    }
+    const hl = left + cycleIndex * cellW;
+    s += '<rect x="' + hl + '" y="' + (top - 3) + '" width="' + cellW + '" height="' + (ch * 2 + 6) + '" fill="none" stroke="#c9a96e" stroke-width="1.6" pointer-events="none"></rect>';
+    [0, 5, 6, 10, 12, 15, 18, 20, 24, 25, 30].forEach((b) => {
+      const x = left + b * cellW;
+      s += '<line x1="' + x + '" y1="' + (top - 6) + '" x2="' + x + '" y2="' + (top + ch * 2 + 4) + '" stroke="' + (b % 5 === 0 ? "#4a5262" : "#333b49") + '" stroke-width="' + (b % 5 === 0 ? 1.1 : 0.7) + '"></line>';
+      s += '<text x="' + x + '" y="155" text-anchor="middle" fill="#6f7887" font-size="8.5">' + b + "</text>";
+    });
+    s += '<text x="' + (left + 15 * cellW) + '" y="167" text-anchor="middle" fill="#4f5868" font-size="8">格（每格 ' + UNIT + " 日）</text>";
+    s += "</svg>";
+    $("#cycleStage").innerHTML = s;
+    $$("#cycleStage .cyc-hit").forEach((el) => el.addEventListener("click", () => selectCycle(Number(el.getAttribute("data-i")))));
+  }
+
+  function renderCycleDetail() {
+    const seg = segAt(cycleIndex);
+    const days = (seg.hi - seg.lo) * UNIT;
+    $("#cycleDetail").innerHTML =
+      '<div class="cell"><div class="k">当前格</div><div class="v">' + cycleIndex + '</div><div class="s">第 ' + (cycleIndex + 1) + " / 30 格</div></div>" +
+      '<div class="cell"><div class="k">五运</div><div class="v">第 ' + seg.movement + ' 步</div><div class="s">73.05 日 / 步</div></div>' +
+      '<div class="cell"><div class="k">六气</div><div class="v">第 ' + seg.qi + ' 步</div><div class="s">60.875 日 / 步</div></div>' +
+      '<div class="cell"><div class="k">联合段</div><div class="v">' + seg.lo + "–" + seg.hi + '</div><div class="s">' + fmt(days, 2) + " 日</div></div>";
+    $("#cycleReadout").textContent = "格 " + cycleIndex + " · 五运 " + seg.movement + " · 六气 " + seg.qi;
+    $("#cycleRange").value = cycleIndex;
+
+    let rows = "";
+    SEGS.forEach((s, i) => {
+      rows += '<tr class="' + (s.lo === seg.lo ? "hl" : "") + '" data-lo="' + s.lo + '" style="cursor:pointer;">' +
+        '<td class="mono">' + s.lo + "–" + s.hi + "</td><td>第 " + s.movement + " 步</td><td>第 " + s.qi +
+        ' 步</td><td class="num">' + fmt(s.length_days, 2) + "</td></tr>";
+    });
+    $("#cycleTable").innerHTML = '<table class="table"><thead><tr><th>格区间</th><th>五运</th><th>六气</th><th class="num">日数</th></tr></thead><tbody>' + rows + "</tbody></table>";
+    $$("#cycleTable tr[data-lo]").forEach((tr) => tr.addEventListener("click", () => selectCycle(Number(tr.getAttribute("data-lo")))));
+  }
+
+  function selectCycle(i) {
+    cycleIndex = Math.max(0, Math.min(29, i));
+    renderCycle(); renderCycleDetail();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 迟一格校正                                                         */
+  /* ------------------------------------------------------------------ */
+  let gain = 1.0;
+
+  function immediateSeries(a, n) {
+    const out = []; let v = 1;
+    for (let i = 0; i < n; i++) { out.push(v); v *= (1 - a); }
+    return out;
+  }
+
+  function delayedSeries(a, n) {
+    const out = [1, 1];
+    for (let i = 2; i < n; i++) out.push(out[out.length - 1] - a * out[out.length - 2]);
+    return out;
+  }
+
+  function classifyImmediate(a) {
+    if (a === 0) return "无校正：偏差保持";
+    if (a > 0 && a < 1) return "单调收敛（0 < a < 1）";
+    if (a === 1) return "一步归零（a = 1）";
+    if (a > 1 && a < 2) return "交替衰减（1 < a < 2）";
+    if (a === 2) return "交替等幅（a = 2）";
+    return "振幅增长（a > 2）";
+  }
+
+  function classifyDelayed(a) {
+    if (a === 0) return "无校正：偏差保持";
+    if (a > 0 && a < 1) return "衰减振荡 / 过零后收敛（0 < a < 1）";
+    if (a === 1) return "等幅周期 6（临界）";
+    return "包络增长（a > 1）";
+  }
+
+  function renderDelay() {
+    $("#gainValue").textContent = gain.toFixed(2);
+    const n = 30;
+    const imm = immediateSeries(gain, n);
+    const del = delayedSeries(gain, n);
+    const maxAbs = Math.max(1.3, Math.min(8, Math.max.apply(null,
+      imm.map(Math.abs).concat(del.map(Math.abs)))));
+    const W = 680, H = 250, padL = 44, padR = 16, padT = 14, padB = 28;
+    const x = (i) => padL + i * (W - padL - padR) / (n - 1);
+    const y = (v) => padT + (maxAbs - Math.max(-maxAbs, Math.min(maxAbs, v))) / (2 * maxAbs) * (H - padT - padB);
+    let s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="即时与迟一格校正轨迹">';
+    [-maxAbs, 0, maxAbs].forEach((v) => {
+      s += '<line x1="' + padL + '" y1="' + y(v) + '" x2="' + (W - padR) + '" y2="' + y(v) +
+        '" stroke="' + (v === 0 ? "#4a5262" : "#242b37") + '" stroke-width="' + (v === 0 ? 1.2 : 0.8) + '"></line>';
+      s += '<text x="' + (padL - 8) + '" y="' + (y(v) + 3) + '" text-anchor="end" fill="#6f7887" font-size="9">' + fmt(v, 1) + "</text>";
+    });
+    [0, 10, 20, 29].forEach((i) => {
+      s += '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#6f7887" font-size="9">t=' + i + "</text>";
+    });
+    s += '<path d="' + imm.map((v, i) => (i ? "L" : "M") + x(i) + "," + y(v)).join(" ") +
+      '" fill="none" stroke="#c9a96e" stroke-width="1.3" stroke-dasharray="4 3"></path>';
+    s += '<path d="' + del.map((v, i) => (i ? "L" : "M") + x(i) + "," + y(v)).join(" ") +
+      '" fill="none" stroke="#7fa99b" stroke-width="1.5"></path>';
+    s += "</svg>";
+    $("#delayChart").innerHTML = s +
+      '<div class="forest-legend"><span><i style="background:#c9a96e;"></i>即时 (1−a)t</span>' +
+      '<span><i style="background:#7fa99b;"></i>迟一格 e<sub>t</sub>=e<sub>t−1</sub>−a·e<sub>t−2</sub></span></div>';
+
+    $("#delayReadout").innerHTML =
+      '<div class="box"><h4>即时校正</h4><p>' + esc(classifyImmediate(gain)) + '</p>' +
+      '<p class="v">e10 = ' + fmt(imm[10], 3) + " · e20 = " + fmt(imm[20], 3) + "</p>" +
+      '<p class="fine">稳定条件 0 &lt; a &lt; 2；a = 1 时一步归零。</p></div>' +
+      '<div class="box"><h4>迟一格校正</h4><p>' + esc(classifyDelayed(gain)) + '</p>' +
+      '<p class="v">e10 = ' + fmt(del[10], 3) + " · e20 = " + fmt(del[20], 3) + "</p>" +
+      '<p class="fine">稳定条件 0 &lt; a &lt; 1；a = 1 反复过零且周期 6。</p></div>';
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 实证：主库、森林图、假说台账                                       */
+  /* ------------------------------------------------------------------ */
+  function renderEmpirical() {
+    const f = D.stats.formal;
+    const all = f.cohorts[0];
+    $("#empStatStrip").innerHTML = [
+      ["正本记录", D.meta.counts.total, "v" + D.meta.version + " · " + D.meta.generated_at],
+      ["有年干支", f.n_events_effective, "窗口 " + f.window[0] + "—" + f.window[1]],
+      ["六十甲子全局 p", all.p, "χ²=" + all.chi2 + " · 块长 60"],
+      ["队列族 q<0.05", "0", "5 个队列 · BH 校正"]
+    ].map((r) =>
+      '<div class="stat"><div class="k">' + esc(r[0]) + '</div><div class="v">' + esc(r[1]) +
+      '</div><div class="n">' + esc(r[2]) + "</div></div>").join("");
+
+    $("#cohortTable").innerHTML = '<table class="table"><thead><tr><th>队列</th><th class="num">有效 n</th>' +
+      '<th class="num">χ²</th><th class="num">p (60)</th><th class="num">q</th>' +
+      '<th class="num">丙午丁未 RR [95% CI]</th><th class="num">焦点 p</th></tr></thead><tbody>' +
+      f.cohorts.map((c) =>
+        "<tr><td>" + esc(c.label) + '<span class="fine"> · ' + esc(c.key) + "</span></td>" +
+        '<td class="num">' + c.n + '</td><td class="num">' + fmt(c.chi2, 2) + "</td>" +
+        '<td class="num">' + fmtP(c.p) + '</td><td class="num">' + fmtP(c.q) + "</td>" +
+        '<td class="num">' + fmt(c.focal_ratio, 2) + " [" + fmt(c.focal_ci[0], 2) + ", " + fmt(c.focal_ci[1], 2) + "]</td>" +
+        '<td class="num">' + fmtP(c.focal_p) + "</td></tr>").join("") + "</tbody></table>";
+
+    $("#versionNote").textContent = "正式统计 " + f.version + "（" + f.n_events_total +
+      " 条，有效 " + f.n_events_effective + "）与当前正本 v" + D.meta.version + "（" +
+      D.meta.counts.total + " 条，已核验 " + D.meta.counts.stats_verified +
+      "）生成时点不同；本页并列标注，不合并分母、不重算。";
+
+    renderForest();
+    renderHypotheses();
+    renderStatsExtra();
+    renderCasebook();
+  }
+
+  function renderForest() {
+    const rows = D.stats.formal.forest;
+    const W = 900, rowH = 34, top = 44, left = 260, right = 700;
+    const H = top + rows.length * rowH + 26;
+    const x = (v) => left + (v / 3) * (right - left);
+    let s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="焦点率比森林图">';
+    [0, 0.5, 1, 1.5, 2, 2.5, 3].forEach((v) => {
+      s += '<line x1="' + x(v) + '" y1="' + (top - 12) + '" x2="' + x(v) + '" y2="' + (H - 20) +
+        '" stroke="' + (v === 1 ? "#6e5b3b" : "#242b37") + '" stroke-width="' + (v === 1 ? 1.2 : 0.7) +
+        '" stroke-dasharray="' + (v === 1 ? "4 4" : "0") + '"></line>';
+      s += '<text x="' + x(v) + '" y="' + (H - 6) + '" text-anchor="middle" fill="#6f7887" font-size="9">' + v + "</text>";
+    });
+    rows.forEach((r, i) => {
+      const yy = top + i * rowH;
+      const crosses = (r.lo <= 1 && r.hi >= 1);
+      const color = crosses ? "#7f94ad" : "#c9a96e";
+      s += '<text x="0" y="' + (yy + 4) + '" fill="#bdb7a9" font-size="11">' + esc(r.label) + "</text>";
+      s += '<line x1="' + x(r.lo) + '" y1="' + (yy - 1) + '" x2="' + x(r.hi) + '" y2="' + (yy - 1) +
+        '" stroke="' + color + '" stroke-width="1.5"></line>';
+      s += '<line x1="' + x(r.lo) + '" y1="' + (yy - 5) + '" x2="' + x(r.lo) + '" y2="' + (yy + 3) +
+        '" stroke="' + color + '" stroke-width="1"></line>';
+      s += '<line x1="' + x(r.hi) + '" y1="' + (yy - 5) + '" x2="' + x(r.hi) + '" y2="' + (yy + 3) +
+        '" stroke="' + color + '" stroke-width="1"></line>';
+      s += '<circle cx="' + x(r.est) + '" cy="' + (yy - 1) + '" r="3.4" fill="' + color + '">' +
+        "<title>" + esc(r.label + " · RR " + r.est + " [" + r.lo + ", " + r.hi + "] · " + r.note) + "</title></circle>";
+      s += '<text x="' + (right + 6) + '" y="' + (yy + 4) + '" fill="#8f8878" font-size="9.5">' +
+        fmt(r.est, 2) + " [" + fmt(r.lo, 2) + ", " + fmt(r.hi, 2) + "]</text>";
+    });
+    s += '<text x="0" y="20" fill="#6f7887" font-size="10" letter-spacing="1">率比（RR）· 95% 区间 · 竖线 = 1</text>';
+    s += "</svg>";
+    $("#forest").innerHTML = s +
+      '<div class="forest-legend"><span><i style="background:#7f94ad;"></i>区间含 1（未确立）</span>' +
+      '<span><i style="background:#c9a96e;"></i>区间不含 1（仍属探索性，需独立复现）</span></div>';
+  }
+
+  let hypKindFilter = "all";
+  let hypStatusFilter = "all";
+
+  function renderHypotheses() {
+    const kinds = [];
+    D.hypotheses.forEach((h) => { if (kinds.indexOf(h.kind) < 0) kinds.push(h.kind); });
+    const statuses = [];
+    D.hypotheses.forEach((h) => { if (statuses.indexOf(h.status_tag) < 0) statuses.push(h.status_tag); });
+    let toolbar = '<button class="chip' + (hypKindFilter === "all" ? " on" : "") + '" data-kind="all">全部类型</button>';
+    toolbar += kinds.map((k) => '<button class="chip' + (hypKindFilter === k ? " on" : "") + '" data-kind="' + esc(k) + '">' + esc(k) + "</button>").join("");
+    toolbar += '<span class="sep">|</span>';
+    toolbar += '<button class="chip' + (hypStatusFilter === "all" ? " on" : "") + '" data-status="all">全部状态</button>';
+    toolbar += statuses.map((s) => '<button class="chip' + (hypStatusFilter === s ? " on" : "") + '" data-status="' + s + '">' + (STATUS_LABEL[s] || s) + "</button>").join("");
+    $("#hypFilters").innerHTML = toolbar;
+    $$("#hypFilters .chip").forEach((b) => b.addEventListener("click", () => {
+      if (b.hasAttribute("data-kind")) hypKindFilter = b.getAttribute("data-kind");
+      if (b.hasAttribute("data-status")) hypStatusFilter = b.getAttribute("data-status");
+      renderHypotheses();
+    }));
+
+    const filtered = D.hypotheses.filter((h) =>
+      (hypKindFilter === "all" || h.kind === hypKindFilter) &&
+      (hypStatusFilter === "all" || h.status_tag === hypStatusFilter));
+    const groups = [
+      { title: "已执行 / 已登记检验", note: "有样本、效应或明确的不可检验结论", items: filtered.filter((h) => h.executed) },
+      { title: "待执行命题", note: "协议与反证条件已冻结，尚无独立结果", items: filtered.filter((h) => !h.executed) }
+    ];
+    $("#hypGroups").innerHTML = groups.map((g) =>
+      '<div class="hyp-group"><div class="hyp-group-title"><h3>' + esc(g.title) + "</h3><span>" +
+      esc(g.note) + " · " + g.items.length + " 项</span></div>" +
+      (g.items.length ? '<div class="hyp-grid">' + g.items.map(hypCard).join("") + "</div>" :
+        '<p class="fine">当前筛选下无条目。</p>') + "</div>").join("");
+  }
+
+  function hypCard(h) {
+    const metrics = (h.metrics || []).map((m) =>
+      '<div class="hm"><div class="k">' + esc(m.label) + '</div><div class="v">' + esc(fmtVal(m.value)) +
+      '</div><div class="n">' + esc(m.note || "") + "</div></div>").join("");
+    const bars = (h.bars || []).map((b) => {
+      const scale = b.scale || 1;
+      const w = Math.max(0, Math.min(100, Math.abs(b.value) / scale * 100));
+      const base = (b.baseline == null) ? "" : '<span class="bar-base" style="left:' +
+        Math.max(0, Math.min(100, b.baseline / scale * 100)) + '%"></span>';
+      const val = b.unit === "pp" ? (b.value * 100).toFixed(2) + "pp" : (b.value * 100).toFixed(1) + "%";
+      return '<div class="bar-row"><span class="bar-label">' + esc(b.label) + '</span>' +
+        '<span class="bar-track">' + base + '<span class="bar-fill" style="width:' + w + '%"></span></span>' +
+        '<span class="bar-val">' + val + "</span></div>" +
+        (b.note ? '<div class="fine" style="margin:-2px 0 4px 146px;">' + esc(b.note) + "</div>" : "");
+    }).join("");
+    const coverage = (h.coverage || []).map((c) => {
+      const w = c.total ? Math.min(100, c.hit / c.total * 100) : 0;
+      return '<div class="coverage-row"><span class="bar-label">' + esc(c.label) + '</span>' +
+        '<span class="coverage-track"><span class="coverage-fill" style="display:block;width:' + w + '%"></span></span>' +
+        '<span class="coverage-val">' + c.hit + "/" + c.total + "</span></div>";
+    }).join("");
+    const effects = (h.effects || []).map((e) => {
+      let val;
+      if (e.lo == null || e.hi == null) {
+        val = (e.unit === "RR" ? "RR ≈ " : "") + fmt(e.est, 2) + (e.n != null ? " · n=" + e.n : "");
+      } else {
+        val = (e.unit === "RR" ? "RR " : "") + fmt(e.est, 2) + " · 95% CI [" + fmt(e.lo, 2) + ", " + fmt(e.hi, 2) + "]" +
+          (e.n != null ? " · n=" + e.n : "");
+      }
+      return '<div class="effect-row"><span class="lab">' + esc(e.label) + '</span><span class="val">' +
+        esc(val) + '</span><span class="note">' + (e.p != null ? "P=" + fmtP(e.p) + " " : "") + esc(e.note || "") + "</span></div>";
+    }).join("");
+    const counters = (h.counterexamples || []).length ?
+      "<h4>反例 / 反证</h4><ul>" + h.counterexamples.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "";
+    const limits = (h.limitations || []).length ?
+      "<h4>适用条件与局限</h4><ul>" + h.limitations.filter(Boolean).map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "";
+    const power = (h.power || []).length ?
+      "<h4>功效（10pp 效应，SD≈0.49）</h4><table class=\"power-table\">" +
+      '<tr><td>组数</td>' + h.power.map((p) => "<td>" + p.n + "</td>").join("") + "</tr>" +
+      '<tr><td>功效</td>' + h.power.map((p) => "<td>" + p.power.toFixed(2) + "</td>").join("") + "</tr></table>" : "";
+    return '<article class="hyp-card" id="' + esc(h.anchor) + '" data-kind="' + esc(h.kind) +
+      '" data-status="' + esc(h.status_tag) + '">' +
+      '<div class="hyp-top"><span class="hyp-id">' + esc(h.id) + '</span>' +
+      '<span class="hyp-kind">' + esc(h.kind) + '</span>' +
+      ((h.counterexamples || []).length ? '<span class="hyp-kind" style="color:var(--bronze);border-color:var(--bronze-dim);">反例 ' + h.counterexamples.length + "</span>" : "") +
+      '<span class="status st-' + esc(h.status_tag) + '">' + esc(STATUS_LABEL[h.status_tag] || h.status_tag) + "</span></div>" +
+      "<h3>" + esc(h.title) + "</h3>" +
+      '<p class="hyp-prop">' + esc(h.proposition) + "</p>" +
+      '<p class="hyp-status">' + esc(h.status) + "</p>" +
+      '<div class="hyp-metrics">' + metrics + "</div>" +
+      (bars ? '<div style="margin-top:12px;">' + bars + "</div>" : "") +
+      (coverage ? '<div style="margin-top:10px;">' + coverage + "</div>" : "") +
+      (effects ? '<div style="margin-top:10px;">' + effects + "</div>" : "") +
+      '<details class="hyp-details"><summary>反例、适用条件与原始资料</summary>' +
+      counters + limits + power + '<h4>原始资料</h4>' + refLinks(h.refs) + "</details></article>";
+  }
+
+  function renderStatsExtra() {
+    const f = D.stats.formal;
+    const famRows = f.families.map((x) =>
+      "<tr><td>" + esc(x.key) + '<div class="fine">' + esc(trunc(x.desc, 42)) + "</div></td>" +
+      '<td class="num">' + (x.m == null ? "—" : x.m) + '</td><td class="num">' + (x.nq == null ? "—" : x.nq) + "</td></tr>").join("");
+    const simRows = f.simulations.map((x) =>
+      "<tr><td>" + esc(x.label) + '</td><td class="num">' + pct(x["60"]) + '</td><td class="num">' +
+      pct(x["120"]) + '</td><td class="num">' + pct(x["180"]) + "</td></tr>").join("");
+    const strataRows = f.strata.map((x) =>
+      "<tr><td>" + esc(x.group) + '</td><td>' + esc(x.period) + '</td><td class="num">' + x.n +
+      '</td><td class="num">' + fmtP(x.global_p) + '</td><td class="num">' + fmt(x.focal_ratio, 2) +
+      " [" + fmt(x.focal_ci[0], 2) + ", " + fmt(x.focal_ci[1], 2) + ']</td><td class="num">' +
+      fmtP(x.focal_p) + '</td><td class="num">' + fmtP(x.focal_q) + "</td></tr>").join("");
+    $("#statsExtra").innerHTML =
+      '<div class="panel-box"><h4>检验族与 BH-FDR</h4><div class="table-wrap"><table class="table"><thead><tr><th>族</th><th class="num">m</th><th class="num">q&lt;0.05</th></tr></thead><tbody>' +
+      famRows + '</tbody></table></div><p class="fine" style="margin-top:8px;">各族分别校正，不互相套用 q 值。六十甲子逐格族使用渐近泊松近似，稀疏小组（天灾 n=36、A级人祸）的单格结果不稳定，不作为结论。</p></div>' +
+      '<div class="panel-box"><h4>模拟校准：拒绝率</h4><div class="table-wrap"><table class="table"><thead><tr><th>场景</th><th class="num">60</th><th class="num">120</th><th class="num">180</th></tr></thead><tbody>' +
+      simRows + '</tbody></table></div><p class="fine" style="margin-top:8px;">无关联场景应接近 α=0.05；弱关联（×1.5）功效仅 7.5–12.5%。强关联场景功效高，说明检验对强信号有效、对稀疏弱信号有限。</p></div>' +
+      '<div style="grid-column:1 / -1;"><details class="hyp-details"><summary>展开 12 个分层（历史时期 × 事件类别）</summary><div class="table-wrap" style="margin-top:8px;"><table class="table"><thead><tr><th>组</th><th>时期</th><th class="num">n</th><th class="num">全局 p</th><th class="num">丙午丁未 RR [CI]</th><th class="num">焦点 p</th><th class="num">焦点 q</th></tr></thead><tbody>' +
+      strataRows + "</tbody></table></div></details></div>";
+  }
+
+  function renderCasebook() {
+    const cb = D.stats.casebook;
+    const st = cb["统计_去重"];
+    const survey = D.stats.survey;
+    const early = st["古代事前预判"];
+    const later = st["古代事后解释"];
+    const modern = st["现代回溯推演"];
+    const behavior = st["行为效应"];
+    let rows = (cb["案例"] || []).map((c) =>
+      "<tr><td class=\"mono\">" + esc(c.id) + "</td><td>" + esc(c["类别"]) + "</td><td>" +
+      esc(trunc(c["对象"], 26)) + "</td><td>" + esc(c["分类"]) + '</td><td class="num">' +
+      esc(c["证据"]) + "</td></tr>").join("");
+    $("#casebook").innerHTML =
+      '<div class="case-grid">' +
+      '<div class="case-cell"><div class="k">古代事前预判</div><div class="v">' + early["应验"] + " / " + early["事件群"] +
+      '</div><div class="s">事件群；独立事前文书 ' + early["独立事前文书"] + "</div></div>" +
+      '<div class="case-cell"><div class="k">古代事后解释</div><div class="v">' + later["条"] +
+      '</div><div class="s">条；全部无法验证</div></div>' +
+      '<div class="case-cell"><div class="k">现代回溯推演</div><div class="v">' + modern["应验"] + " 应验 / " + modern["落空"] +
+      ' 落空</div><div class="s">争议 ' + modern["争议"] + " · 无法验证 " + modern["无法验证"] + "</div></div>" +
+      '<div class="case-cell"><div class="k">行为效应</div><div class="v">' + behavior["条"] +
+      '</div><div class="s">条；核行为，不核预测</div></div></div>' +
+      '<div class="two-col"><div class="panel-box"><h4>先秦至晋 35 例对照</h4><div class="table-wrap"><table class="table"><tbody>' +
+      "<tr><td>纯术数应验</td><td class=\"num\">" + survey["纯术数应验"][0] + " / " + survey["纯术数应验"][1] + "</td></tr>" +
+      "<tr><td>现实 + 综合应验</td><td class=\"num\">" + survey["现实综合应验"][0] + " / " + survey["现实综合应验"][1] + "</td></tr>" +
+      "<tr><td>Fisher p</td><td class=\"num\">" + survey["Fisher_p"] + "</td></tr>" +
+      "<tr><td>术数独立增量 = 是</td><td class=\"num\">" + (survey["应验且术数独立增量"] || []).length + "</td></tr>" +
+      "<tr><td>增量 否 / 不可判 / 争议</td><td class=\"num\">" + survey["术数增量"]["否"] + " / " +
+      survey["术数增量"]["不可判"] + " / " + survey["术数增量"]["争议"] + "</td></tr>" +
+      '</tbody></table></div><p class="fine" style="margin-top:8px;">不同事件应验率比较不能证明术数增量；分类与判定为主观编码，非独立测量。</p></div>' +
+      '<div class="panel-box"><h4>文书类型</h4><ul class="src-list">' +
+      Object.keys(cb["文书类型定义"] || {}).map((k) => "<li><b>" + esc(k) + "</b>：" + esc(cb["文书类型定义"][k]) + "</li>").join("") +
+      '</ul><p class="fine" style="margin-top:8px;">本簿“独立事前文书”为 0；史书编次的事前发言不能当作当时独立原件。</p></div></div>' +
+      '<details class="hyp-details" style="margin-top:14px;"><summary>展开 ' + (cb["案例"] || []).length + ' 条案例明细</summary>' +
+      '<div class="table-wrap" style="margin-top:8px;"><table class="table"><thead><tr><th>编号</th><th>类别</th><th>对象</th><th>分类</th><th class="num">证据</th></tr></thead><tbody>' +
+      rows + "</tbody></table></div></details>";
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 研究局限                                                           */
+  /* ------------------------------------------------------------------ */
+  const formalForLimits = D.stats.formal;
+  const verifiedCohort = formalForLimits.cohorts.find((c) => c.key === "VERIFIED");
+  const LIMITS = [
+    ["记录率 ≠ 发生率", "主库统计的是“本库收录的事件记录率”，受史料留存、编纂取舍与近现代记录膨胀影响；不能把记录多寡直接读成历史发生频率。"],
+    ["样本量与功效", "天灾 n=36、人祸 n=96，单格期望低；弱关联模拟功效仅 7.5–12.5%。不显著不能反推无关联，强结论需要更大独立样本。"],
+    ["统计报告与正本版本差", "正式统计报告生成于 2026-06-16（全部 " + formalForLimits.n_events_effective + "；A 级已核验 " + (verifiedCohort ? verifiedCohort.n : "—") + "），当前正本 v" + D.meta.version + " 的扩展探索 / 已核验为 " + D.meta.counts.stats_eligible + " / " + D.meta.counts.stats_verified + "。本页并列标注，不合并分母，也不以旧报告替代正本口径。"],
+    ["多重比较与族选择", "本版按检验族分别 BH 校正，但“族如何划分”仍是研究者自由度；单格名义 p 值不能直接作为结论。"],
+    ["史书编次的事前发言", "所有“事前”案例均为史书重编，成文晚于事件，天然受已知结果筛选；独立事前文书为 0。可见的是行为，不可见的是预测。"],
+    ["纪年精度与历法口径", "年精度事件不能排除年内日期与干支月的混淆；1582 年前来源历法、建子/建寅岁界、立春年与公历年三种口径须先声明再比较。"],
+    ["简化模型与一档冻结", "E-TY03 的 can_act 仅用大将，未纳掩、迫、提挟与三门具；E-HJ02 的年卦推导依赖圆图值序与剔除四正。结论只适用于该冻结口径，不外推到完整体系。"],
+    ["行为可核、预测不可核", "灾异进言、择日、迁都、撤军等行为有史可核；具体继嗣、胜负、雨量等预测后果多不可核。两类结果必须分账。"],
+    ["盲评层仍是机器草案", "当前盲评层为样例（7 条），完整 1003 条尚待人工复核；不能用于干支推断，也不替代原始评分与个人评分层。"],
+    ["数学反例不外推", "M01–M06 的反例只在明示假定下成立；输入可为假设，结论不转作历史或自然的实测，也不用于估计现实参数。"]
+  ];
+
+  function renderLimits() {
+    $("#limitsList").innerHTML = LIMITS.map((x) =>
+      "<article><h4>" + esc(x[0]) + "</h4><p>" + esc(x[1]) + "</p></article>").join("");
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 子页签与滚动定位                                                   */
+  /* ------------------------------------------------------------------ */
+  function initTabs() {
+    $$("#dedTabs button").forEach((b) => b.addEventListener("click", () => {
+      $$("#dedTabs button").forEach((x) => x.classList.toggle("on", x === b));
+      $$(".panel").forEach((p) => p.classList.toggle("on", p.id === "panel-" + b.getAttribute("data-panel")));
+    }));
+
+    const links = $$("#tabs a");
+    const secs = links.map((a) => $(a.getAttribute("href")));
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          const idx = secs.indexOf(en.target);
+          if (idx >= 0) links.forEach((a, i) => a.classList.toggle("on", i === idx));
+        });
+      }, { rootMargin: "-25% 0px -62% 0px", threshold: 0 });
+      secs.forEach((s) => { if (s) io.observe(s); });
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 启动                                                               */
+  /* ------------------------------------------------------------------ */
+  renderHero();
+  renderKtChips();
+  renderGraph();
+  renderDetail("kt", currentKT);
+  renderEvidenceLegend();
+  initSearch();
+
+  renderMsgGrid(); renderMsgDetail(); renderYangChart();
+  setupPathSelects(); renderPath();
+  renderYqGrid(); renderYqDetail();
+  renderCycle(); renderCycleDetail();
+  renderDelay();
+  $("#cycleRange").addEventListener("input", function () { selectCycle(Number(this.value)); });
+  $("#gainRange").addEventListener("input", function () {
+    gain = Number(this.value); renderDelay();
+  });
+  $$("[data-gain]").forEach((b) => b.addEventListener("click", () => {
+    gain = Number(b.getAttribute("data-gain"));
+    $("#gainRange").value = gain;
+    renderDelay();
+  }));
+
+  renderEmpirical();
+  renderLimits();
+  initTabs();
+})();
+</script>
+</body>
+</html>
+"""
+
+
+def main():
+    payload = build_payload()
+    html = TEMPLATE.replace("__PAYLOAD__", json.dumps(payload, ensure_ascii=False))
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(html)
+    print("写入 %s" % os.path.abspath(OUT))
+    print("  structures %d · rules %d · cases %d · math %d · hypotheses %d" % (
+        len(payload["structures"]), len(payload["rules"]), len(payload["cases"]),
+        len(payload["math"]), len(payload["hypotheses"])))
+    print("  gua %d · yunqi %d · payload %.1f KB · html %.1f KB" % (
+        len(payload["deduction"]["gua_rows"]), len(payload["deduction"]["yunqi"]["rows"]),
+        len(json.dumps(payload, ensure_ascii=False)) / 1024.0,
+        len(html.encode("utf-8")) / 1024.0))
+
+
+if __name__ == "__main__":
+    main()
