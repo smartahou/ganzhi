@@ -1,0 +1,16 @@
+{
+ "calibration": {
+  "POS": 40,
+  "NEG_COMPETING": 155,
+  "SURVIVED": 21,
+  "UNK": 0,
+  "NOMATCH": 0
+ },
+ "holdout": {
+  "POS": 40,
+  "NEG_COMPETING": 100,
+  "SURVIVED": 51,
+  "UNK": 1,
+  "NOMATCH": 0
+ }
+}

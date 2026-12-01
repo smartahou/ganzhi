@@ -1948,6 +1948,9 @@ def build_event_index(history_chains):
     raw = load("events.sample.json")
     events = raw["events"] if isinstance(raw, dict) else raw
     chain_by_event = {c["event"]["id"]: c for c in history_chains["chains"]}
+    three_raw = load("research/three_dim_extended.json")["events"]
+    three_by_id = {r["id"]: r for r in three_raw}
+    assert len(three_raw) == 154, "三维底表应为 154 条"
 
     month_note = {
         "computed_exact": "节气月 · 精确",
@@ -1999,6 +2002,10 @@ def build_event_index(history_chains):
             "year_alt": "同年" if same_year else "立春 " + yl + " / 农历 " + ylu,
             "grade": e.get("evidence_grade") or "—",
             "stats_verified": bool(e.get("stats_verified")),
+            "score": (e.get("evaluation") or {}).get("score"),
+            "impact_weight": e.get("impact_weight"),
+            "contested": bool((e.get("evaluation") or {}).get("contested")),
+            "three": three_by_id.get(e["id"]),
             "sources": sources(e),
             "viewer": "index.html?gz=" + (gz.get("year") or "") + "&dim=year",
             "rules": [], "research": [], "review": None, "deduction": None,
@@ -2045,6 +2052,16 @@ def build_event_index(history_chains):
     rows.sort(key=lambda r: (r["dateKey"], r["id"]))
     assert rows, "事件入口不得为空"
     assert any(r["id"] == "EVT-0020" for r in rows)
+    ev_by_id = {e["id"]: e for e in events}
+    for r in three_raw:
+        ev = ev_by_id.get(r["id"])
+        assert ev is not None, "三维底表引用未知事件 %s" % r["id"]
+        sc = ev["evaluation"]["score"]
+        sign = 0 if sc is None else (1 if sc > 0 else (-1 if sc < 0 else 0))
+        assert r["sign"] == sign, "三维方向与主库评分不一致: %s" % r["id"]
+        assert r["magnitude"] == ev.get("impact_weight"), "三维规模与影响权重不一致: %s" % r["id"]
+        assert 1 <= int(r["turbulence"]) <= 5
+        assert r["basis"] in ("manual", "evidence", "heuristic")
     years = [int(r["dateKey"][:4]) for r in rows]
     return {
         "criteria": "A 级 · 日精度 · 精确日期",
@@ -2055,6 +2072,14 @@ def build_event_index(history_chains):
         "quick": ["EVT-0020", "EVT-0182", "EVT-0195"],
         "date_min": "0001-01-01",
         "date_max": "9999-12-31",
+        "three_meta": {
+            "registered": len(three_raw),
+            "index_registered": sum(1 for r in rows if r.get("three")),
+            "index_total": len(rows),
+            "score_known": sum(1 for r in rows if r.get("score") is not None),
+            "impact_known": sum(1 for r in rows if r.get("impact_weight") is not None),
+            "total": len(events),
+        },
         "events": rows,
     }
 
@@ -2148,6 +2173,12 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx
     add("codex-research/E-ZX两题口径审计.json", "E-ZX 规格复核")
     add("codex-research/E-ZX02-MADA2010输入.json", "E-ZX02 气候输入")
     add("codex-research/交Claude实证复核.md", "Codex 实证复核")
+    add("research/three_dim_extended.json", "事件级过程剧烈度底表")
+    add("research/three_dim_extended.md", "事件级过程剧烈度说明")
+    add("research/三维评价与影响归属.md", "旧三轴定义与归属")
+    add("research/动荡度量_三维修正_20260616.md", "三维修正口径")
+    add("research/动荡度量_数据覆盖与功效评估_20260616.md", "动荡度量覆盖评估")
+    add("research/turning_points_3d.json", "重大转折三维")
     add("codex-research/主库复核记录.md", "事件入口原典对读")
     add("research/研究状态总表_20260616.md", "研究状态总表")
     for c in history_chains["chains"]:
@@ -2303,6 +2334,30 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx
             "version": "MADA 2010", "date": "2026-12-02",
             "counts": "534 格点 · 101 路径 11 地区年 / 10 年",
             "used": "干旱路径分母与精度界",
+        },
+        {
+            "path": "research/three_dim_extended.json", "role": "事件级过程剧烈度底表",
+            "version": "arc ∪ 权重≥4", "date": "2026-11-30",
+            "counts": "154 条 · evidence 73 / manual 81 · 过程仅此范围",
+            "used": "事件级方向 / 规模 / 过程剧烈度",
+        },
+        {
+            "path": "research/三维评价与影响归属.md", "role": "旧三轴定义与归属",
+            "version": "2026-11-30", "date": "2026-11-30",
+            "counts": "方向 / 规模 / 过程 · 母子去重",
+            "used": "旧三轴口径；动荡维度由三维修正版重定义",
+        },
+        {
+            "path": "research/动荡度量_三维修正_20260616.md", "role": "三维修正口径",
+            "version": "三维修正版", "date": "2026-06-16",
+            "counts": "方向 / 规模 / 动荡独立；动荡=区域-时间",
+            "used": "事件级过程 ≠ 社会动荡的边界",
+        },
+        {
+            "path": "research/动荡度量_数据覆盖与功效评估_20260616.md", "role": "动荡度量覆盖评估",
+            "version": "评估稿", "date": "2026-06-16",
+            "counts": "数据覆盖 / 功效 / 竞争基准",
+            "used": "第 4 节被三维修正版取代",
         },
         {
             "path": "research/研究状态总表_20260616.md", "role": "研究状态总表",
@@ -2738,6 +2793,20 @@ TEMPLATE = r"""<!DOCTYPE html>
   .event-data .k { color: var(--faint); font-size: 10px; }
   .event-data .v { color: var(--gold-soft); font-family: var(--serif); font-size: 21px; line-height: 1.3; }
   .event-data .s { color: var(--muted); font-size: 10px; line-height: 1.5; }
+  .event-three { margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); padding: 10px 12px; }
+  .event-three-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .event-three-head b { font-size: 11px; color: #d8d2c4; letter-spacing: .04em; }
+  .event-three-head span { color: var(--faint); font-size: 10px; }
+  .event-three-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 8px; }
+  .et-cell { background: var(--panel2); padding: 8px 10px; min-width: 0; }
+  .et-cell .k { color: var(--faint); font-size: 10px; }
+  .et-cell .v { font-size: 18px; line-height: 1.35; color: var(--gold-soft); font-family: var(--serif); }
+  .et-cell .v.neg { color: var(--bronze); }
+  .et-cell .v.pos { color: var(--jade); }
+  .et-cell .v.neu { color: var(--muted); }
+  .et-cell .v.unknown { color: var(--faint); font-size: 15px; }
+  .et-cell .s { color: var(--muted); font-size: 10px; line-height: 1.5; }
+  .et-note { color: var(--faint); font-size: 10.5px; line-height: 1.7; margin-top: 7px; }
   .event-links { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 8px; }
   .event-links b { color: var(--faint); font-size: 10.5px; font-weight: 400; }
   .event-timeline { margin: 8px 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg2); padding: 4px 8px 2px; }
@@ -3019,6 +3088,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .v2-status, .cont-strip { grid-template-columns: 1fr; }
     .event-picks { margin-left: 0; }
     .event-data { grid-template-columns: 1fr 1fr; }
+    .event-three-grid { grid-template-columns: 1fr 1fr; }
     .lr-days { grid-template-columns: repeat(5, 1fr); }
     .lr-courses { grid-template-columns: 1fr; }
     footer .cols { grid-template-columns: 1fr; }
@@ -3110,7 +3180,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 
     <h3 class="subhead">史事入口：从日期或事件进入</h3>
     <p class="fine" style="margin-top:-4px;">
-      只索引正本中 <strong>A 级、日精度、exact</strong> 的事件。年/月/日干支按记录原样读取；适用规则或研究未登记的，留空并明确标注，不自动补设，也不生成历史吉凶结论。
+      只索引正本中 <strong>A 级、日精度、exact</strong> 的事件。年/月/日干支按记录原样读取；方向与规模由评分/影响权重直接读取，过程剧烈度为事件级旧底表，社会动荡按区域-时间口径未登记；未登记项保持未知。适用规则或研究未登记的，留空并明确标注，不自动补设，也不生成历史吉凶结论。
     </p>
     <div class="panel-box event-entry" id="eventEntry">
       <div class="controls">
@@ -3850,6 +3920,52 @@ const D = __PAYLOAD__;
     $("#eventNearby").innerHTML = '<span class="lbl">邻近</span>' + out.join("");
   }
 
+  const ET_DIR = { "-1": "负向", "0": "中性", "1": "正向" };
+  const ET_MAG = { 1: "轻微", 2: "较小", 3: "中等", 4: "较大", 5: "决定性" };
+  const ET_TURB = { 1: "平缓", 2: "较平缓", 3: "中等", 4: "较剧烈", 5: "剧烈断裂" };
+  const ET_BASIS = { manual: "人工脉络", evidence: "史实逐条", heuristic: "启发式待核", derived: "评分/权重直读" };
+
+  function etCell(k, v, cls, s) {
+    return '<div class="et-cell"><div class="k">' + esc(k) + '</div><div class="v ' + (cls || "") +
+      '">' + esc(v) + '</div><div class="s">' + esc(s) + "</div></div>";
+  }
+
+  function eventThreeHtml(e) {
+    const reg = e.three || null;
+    const sc = e.score;
+    const sign = sc == null ? null : (sc > 0 ? 1 : sc < 0 ? -1 : 0);
+    const s = reg ? reg.sign : sign;
+    const mag = reg ? reg.magnitude : e.impact_weight;
+    const turb = reg ? reg.turbulence : null;
+    const basis = reg ? reg.basis : "derived";
+    const meta = EVENT_ENTRY.three_meta || {};
+    const dir = s == null ? "未知" : ET_DIR[s];
+    const dirCls = s === -1 ? "neg" : s === 1 ? "pos" : s === 0 ? "neu" : "unknown";
+    const basisNote = reg
+      ? "依据：" + (ET_BASIS[basis] || basis) + (reg.turb_note ? " · " + reg.turb_note : "") +
+        " · 过程已登记 " + (meta.index_registered == null ? 0 : meta.index_registered) +
+        "/" + (meta.index_total == null ? 0 : meta.index_total)
+      : "过程评级未登记；方向/规模由研究默认评分与影响权重直接读取，不推断。";
+    return '<div class="event-three">' +
+      '<div class="event-three-head"><b>三维影响</b><span>方向 · 规模 · 过程 · 社会动荡；证据等级单列</span></div>' +
+      '<div class="event-three-grid">' +
+        etCell("方向", dir, dirCls, "净后果" + (e.contested ? " · 评分有争议" : "")) +
+        etCell("影响规模", mag == null ? "—" : mag + "/5", mag == null ? "unknown" : "",
+          mag == null ? "未评估" : (ET_MAG[mag] || "") + " · 长期影响") +
+        etCell("过程剧烈度", turb == null ? "未登记" : turb + "/5", turb == null ? "unknown" : "",
+          turb == null ? "不推断" : (ET_TURB[turb] || "") + " · 事件级过程") +
+        etCell("社会动荡", "未登记", "unknown", "区域-时间口径 · 待构造") +
+      "</div>" +
+      '<div class="et-note">过程是事件级旧底表，不等于社会动荡；社会动荡按修正版区域-时间口径尚未登记。' +
+        esc(basisNote) + "</div>" +
+      '<div class="et-note">证据等级 ' + esc(e.grade) +
+        " 只表示来源/日期可靠性，不是历史重要性。</div>" +
+      '<div class="et-note"><a href="research/动荡度量_三维修正_20260616.md" target="_blank" rel="noopener">三维修正口径</a> · ' +
+        '<a href="research/三维评价与影响归属.md" target="_blank" rel="noopener">旧三轴定义</a> · ' +
+        '<a href="research/three_dim_extended.md" target="_blank" rel="noopener">事件级底表</a></div>' +
+      "</div>";
+  }
+
   function renderEventResult(e) {
     if (!e) return;
     const research = e.research.length ? refLinks(e.research) :
@@ -3884,6 +4000,7 @@ const D = __PAYLOAD__;
       eventCell("日干支", e.day, e.day === "—" ? "未计算" : "JDN 连续日序") +
       eventCell("纪年差异", e.year_alt, "公历年 / 立春年 / 农历年") +
       "</div>" +
+      eventThreeHtml(e) +
       '<div class="event-links"><b>原文入口</b>' +
       (e.sources.length ? refLinks(eventSources(e)) : '<span class="event-blank">未登记</span>') +
       '<a href="' + esc(e.viewer) + '">数据视图 · 同年记录 →</a>' +

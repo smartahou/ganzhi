@@ -158,6 +158,27 @@ TEMPLATE = r"""<!DOCTYPE html>
   .score.sm1 { background: rgba(192,106,94,.15); color: #d8a29a; }
   .score.sm2 { background: rgba(192,106,94,.28); color: #e2aca4; }
   .score.snull { background: transparent; color: var(--muted); border: 1px dashed var(--line); }
+  .th-sub { display: block; color: var(--muted); font-size: 10px; font-weight: 400; white-space: nowrap; }
+  .three-mini { display: inline-flex; flex-direction: column; gap: 0; white-space: nowrap; line-height: 1.45; font-size: 11.5px; }
+  .tm-dir { font-weight: 600; }
+  .tm-dir.neg { color: var(--red); }
+  .tm-dir.pos { color: var(--green); }
+  .tm-dir.neu { color: var(--muted); }
+  .tm-sub { color: var(--muted); font-size: 10px; }
+  .tm-sub b { color: #d9d3c5; font-weight: 500; font-family: var(--mono); }
+  .tm-sub .unknown { color: var(--muted); border-bottom: 1px dashed var(--line); }
+  .tm-k { color: var(--muted); font-size: 10.5px; }
+  .tm-v { color: #d9d3c5; font-family: var(--mono); }
+  .tm-v.unknown { color: var(--muted); border-bottom: 1px dashed var(--line); }
+  .three-none { color: var(--muted); }
+  .three-mobile { display: none; }
+  .tm-label { color: var(--faint); font-size: 9.5px; margin-right: 3px; }
+  @media (max-width: 720px) {
+    .three-col { display: none; }
+    .three-mobile { display: inline-flex; align-items: center; gap: 2px; margin-top: 3px; }
+    .three-mobile .tm-dir { font-size: 12.5px; }
+    .three-mobile .tm-sub { font-size: 10.5px; }
+  }
   .seg.unrev { background: #454c5b; }
   .gz { font-family: "Noto Serif SC", SimSun, serif; }
   .empty { padding: 30px; text-align: center; color: var(--muted); }
@@ -183,8 +204,26 @@ TEMPLATE = r"""<!DOCTYPE html>
   .kv .v { font-size: 13.5px; }
   .block { border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 12px; }
   .block h4 { margin: 0 0 6px; font-size: 13px; color: #d9d3c5; }
+  .three-sub { color: var(--muted); font-size: 11px; font-weight: 400; margin-left: 8px; }
+  .three-axis { display: grid; gap: 7px; margin: 9px 0 7px; }
+  .ta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 12.5px; }
+  .ta-k { width: 54px; color: var(--muted); font-size: 12px; flex: none; }
+  .ta-dir { font-weight: 600; }
+  .ta-dir.neg { color: var(--red); }
+  .ta-dir.pos { color: var(--green); }
+  .ta-dir.neu { color: var(--muted); }
+  .ta-meter { display: inline-flex; gap: 2px; }
+  .ta-meter i { width: 13px; height: 7px; border-radius: 1px; background: rgba(255,255,255,.08); }
+  .ta-meter.mag i.on { background: var(--gold); }
+  .ta-meter.turb i.on { background: var(--blue); }
+  .ta-v { font-family: var(--mono); color: #d9d3c5; font-size: 12px; }
+  .ta-note { color: var(--muted); font-size: 11px; }
+  .ta-unknown { color: var(--muted); font-size: 11.5px; border: 1px dashed var(--line); border-radius: 3px; padding: 0 5px; }
+  .ta-basis { color: var(--muted); font-size: 11.5px; margin-top: 6px; line-height: 1.7; }
+  .ta-note-line { color: var(--muted); font-size: 11px; margin-top: 4px; line-height: 1.7; }
   .cross-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; }
-  .src-item { margin: 4px 0; font-size: 12.5px; color: #c8c2b4; }
+  .src-item { margin: 4px 0; font-size: 12.5px; color: #c8c2b4; overflow-wrap: anywhere; }
+  .src-item a { word-break: break-all; }
   .src-item .role { color: var(--muted); }
   .src-item .vmark { font-size: 11px; padding: 0 4px; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); margin-left: 6px; }
   .src-item .vmark.ok { color: var(--green); border-color: rgba(111,159,122,.4); }
@@ -305,20 +344,22 @@ TEMPLATE = r"""<!DOCTYPE html>
       <h2>事件列表</h2>
       <span class="hint" id="tableHint"></span>
     </div>
+    <p class="fine" id="threeHint" style="margin:-4px 0 10px;"></p>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th data-sort="date">公历日期 <span class="sort-mark"></span></th>
             <th>事件</th>
+            <th class="three-col" title="方向=评分符号；规模=影响权重 1–5；过程=事件级过程剧烈度 1–5（旧底表）；社会动荡按区域-时间口径未登记；证据等级单列">三维影响<span class="th-sub">方向 · 规模/过程</span></th>
             <th>时期</th>
             <th>类别</th>
             <th>精度</th>
             <th>年干支</th>
             <th>月干支</th>
             <th>日干支</th>
-            <th data-sort="grade">等级 <span class="sort-mark"></span></th>
-            <th data-sort="score">评分 <span class="sort-mark"></span></th>
+            <th data-sort="grade" title="证据等级只表示来源与日期可靠性，不是历史重要性">证据等级 <span class="sort-mark"></span></th>
+            <th data-sort="score" title="评分=默认方向与强度；×权重为加权贡献">评分 <span class="sort-mark"></span></th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
@@ -329,7 +370,10 @@ TEMPLATE = r"""<!DOCTYPE html>
   <footer>
     数据文件：events.sample.json（已核验统计与扩展探索样本见页首）· 校验工具：tools/ganzhi.py + tools/audit.py ·
     数据源调查：sources.md · 核验记录：validation.md · 数据修订记录：revision_log.md<br>
-    本页为研究对象视图：评分是可修改的分析标签，不代表唯一历史判断；近似日期不进入已核验/扩展统计。
+    事件级过程底表：research/three_dim_extended.json（154/1003） ·
+    社会动荡按《动荡度量_三维修正》区域-时间口径未登记 ·
+    旧三轴定义：research/三维评价与影响归属.md<br>
+    本页为研究对象视图：评分是可修改的分析标签，不代表唯一历史判断；证据等级不等于历史重要性；近似日期不进入已核验/扩展统计。
   </footer>
 </div>
 
@@ -476,6 +520,56 @@ function scoreClass(score) {
 function scoreText(score) {
   if (score === null || score === undefined) return "未评价";
   return score > 0 ? "+" + score : String(score);
+}
+
+const DIR_LABEL = { "-1": "负向", "0": "中性", "1": "正向" };
+const MAG_LABEL = { 1: "轻微", 2: "较小", 3: "中等", 4: "较大", 5: "决定性" };
+const TURB_LABEL = { 1: "平缓", 2: "较平缓", 3: "中等", 4: "较剧烈", 5: "剧烈断裂" };
+const BASIS_LABEL = { manual: "人工脉络", evidence: "史实逐条", heuristic: "启发式待核", derived: "评分/权重直读" };
+
+function threeInfo(ev) {
+  const sc = ev.evaluation ? ev.evaluation.score : null;
+  const sign = (sc === null || sc === undefined) ? null : (sc > 0 ? 1 : sc < 0 ? -1 : 0);
+  const reg = ev.three || null;
+  return {
+    sign: reg ? reg.sign : sign,
+    magnitude: reg ? reg.magnitude : (typeof ev.impact_weight === "number" ? ev.impact_weight : null),
+    turbulence: reg ? reg.turbulence : null,
+    basis: reg ? reg.basis : "derived",
+    note: reg ? (reg.turb_note || "") : "",
+    registered: !!reg
+  };
+}
+
+function dirClass(sign) {
+  return sign === -1 ? "neg" : sign === 1 ? "pos" : sign === 0 ? "neu" : "unknown";
+}
+
+function threeTitle(ev, t) {
+  return "方向=" + (t.sign == null ? "未知" : DIR_LABEL[t.sign]) +
+    "；规模=" + (t.magnitude == null ? "未知" : t.magnitude + "/5 " + (MAG_LABEL[t.magnitude] || "")) +
+    "；过程=" + (t.turbulence == null ? "未登记" : t.turbulence + "/5 " + (TURB_LABEL[t.turbulence] || "")) +
+    "；社会动荡=未登记（区域-时间口径）；证据等级 " + ev.evidence_grade + " 单列";
+}
+
+function threeCell(ev) {
+  const t = threeInfo(ev);
+  if (t.sign == null && t.magnitude == null) {
+    return '<span class="three-none" title="未登记三维评估；不推断">—</span>';
+  }
+  const dir = t.sign == null ? "未知" : DIR_LABEL[t.sign];
+  return '<span class="three-mini" title="' + esc(threeTitle(ev, t)) + '">' +
+    '<span class="tm-dir ' + dirClass(t.sign) + '">' + dir + "</span>" +
+    '<span class="tm-sub">规模 <b>' + (t.magnitude == null ? "—" : t.magnitude) + "</b> · 过程 " +
+      (t.turbulence == null ? '<span class="unknown">—</span>' : "<b>" + t.turbulence + "</b>") + "</span>" +
+    "</span>";
+}
+
+function meter(n, cls) {
+  if (n == null) return '<span class="ta-unknown">未登记</span>';
+  let s = '<span class="ta-meter ' + cls + '">';
+  for (let i = 1; i <= 5; i++) s += '<i class="' + (i <= n ? "on" : "") + '"></i>';
+  return s + "</span>";
 }
 
 function isScored(ev) {
@@ -763,7 +857,7 @@ function toggleGanzhi(gz) {
 function renderTable(rows) {
   const body = $("tbody");
   if (!rows.length) {
-    body.innerHTML = '<tr><td colspan="10" class="empty">没有符合条件的事件</td></tr>';
+    body.innerHTML = '<tr><td colspan="11" class="empty">没有符合条件的事件</td></tr>';
     return;
   }
   const gradeOrder = { A: 0, B: 1, C: 2 };
@@ -799,14 +893,16 @@ function renderTable(rows) {
     return '<tr data-id="' + ev.id + '" tabindex="0" role="button">' +
       "<td>" + esc(ev.gregorian.display) + "</td>" +
       '<td class="name">' + esc(ev.name) + kindTag + approxTag + discDate + arcTag + mine + '<div class="sub">' +
-        esc(ev.id) + " · " + esc(ev.original_date.text) + "</div></td>" +
+        esc(ev.id) + " · " + esc(ev.original_date.text) + "</div>" +
+        '<span class="three-mobile"><span class="tm-label">三维</span>' + threeCell(ev) + "</span></td>" +
+      '<td class="three-col">' + threeCell(ev) + "</td>" +
       "<td>" + esc(ev.period) + "</td>" +
       "<td>" + esc(ev.category) + "</td>" +
       "<td>" + esc(precZh[ev.gregorian.precision] || ev.gregorian.precision) + "</td>" +
       '<td class="gz">' + esc(ev.ganzhi.year || "—") + "</td>" +
       '<td class="gz">' + esc(ev.ganzhi.month || "—") + "</td>" +
       '<td class="gz">' + esc(ev.ganzhi.day || "—") + "</td>" +
-      '<td><span class="grade ' + grade + '">' + grade + "</span></td>" +
+      '<td><span class="grade ' + grade + '" title="证据等级只表示来源与日期可靠性，不是历史重要性">' + grade + "</span></td>" +
       "<td>" + scoreCell + "</td>" +
     "</tr>";
   }).join("");
@@ -890,6 +986,33 @@ function openDetail(id) {
       : '<a href="research.html#eventEntry">研究工作台 · 按日期或事件检索 →</a>') +
     '</div><div class="role" style="margin-top:5px;font-size:11.5px;">只做跨页定位，不改变本页筛选与底层数据。</div></div>';
 
+  const t = threeInfo(ev);
+  const td = RAW.meta.three_dim || {};
+  const threeNote = t.registered
+    ? "依据：" + (BASIS_LABEL[t.basis] || t.basis) + (t.note ? " · " + esc(t.note) : "")
+    : "方向与规模由研究默认评分、影响权重直接读取；过程剧烈度未登记，保持未知。";
+  const threeHtml =
+    '<div class="block"><h4>三维影响 <span class="three-sub">方向 · 规模 · 过程 · 社会动荡</span></h4>' +
+    '<div class="three-axis">' +
+      '<div class="ta-row"><span class="ta-k">方向</span><span class="ta-dir ' + dirClass(t.sign) + '">' +
+        (t.sign == null ? "未知（未评价）" : DIR_LABEL[t.sign]) + "</span>" +
+        '<span class="ta-note">净后果' + (evl.contested ? " · 评分有争议" : "") + "</span></div>" +
+      '<div class="ta-row"><span class="ta-k">规模</span>' + meter(t.magnitude, "mag") +
+        '<span class="ta-v">' + (t.magnitude == null ? "—" : t.magnitude + "/5") + "</span>" +
+        '<span class="ta-note">' + (t.magnitude == null ? "未评估" : (MAG_LABEL[t.magnitude] || "") + " · 长期历史影响") + "</span></div>" +
+      '<div class="ta-row"><span class="ta-k">过程</span>' + meter(t.turbulence, "turb") +
+        '<span class="ta-v">' + (t.turbulence == null ? "—" : t.turbulence + "/5") + "</span>" +
+        '<span class="ta-note">' + (t.turbulence == null ? "未登记 · 不推断" : (TURB_LABEL[t.turbulence] || "") + " · 事件级过程") + "</span></div>" +
+      '<div class="ta-row"><span class="ta-k">社会动荡</span><span class="ta-unknown">未登记</span>' +
+        '<span class="ta-note">区域-时间多源口径 · 待构造</span></div>' +
+    "</div>" +
+    '<div class="ta-basis">' + threeNote + "</div>" +
+    '<div class="ta-note-line">过程是事件级旧三维底表，不等于社会动荡；社会动荡按修正版区域-时间口径尚未登记。证据等级 <b>' +
+      esc(ev.evidence_grade) + "</b> 只表示来源与日期可靠性，不参与以上各轴；个人评分/权重不改写底表。</div>" +
+    '<div class="ta-note-line"><a href="research/动荡度量_三维修正_20260616.md" target="_blank" rel="noopener">三维修正口径</a> · ' +
+      '<a href="research/三维评价与影响归属.md" target="_blank" rel="noopener">旧三轴定义</a> · 过程已登记 ' +
+      (td.registered == null ? 0 : td.registered) + "/" + (td.total == null ? EVENTS.length : td.total) + "</div></div>";
+
   const arcHtml = ev.historical_arc ? (() => {
     const arc = ev.historical_arc;
     const rows = (arc.chains || []).map((c) =>
@@ -940,10 +1063,12 @@ function openDetail(id) {
           ? '<span style="color:var(--muted)">区间过长，无法确定月柱</span>'
           : '<span style="color:var(--muted)">未计算（日期不足日精度）</span>') +
         "</span>" +
-      "<span class='k'>可信等级</span><span class='v'><span class='grade " + ev.evidence_grade + "'>" +
+      "<span class='k'>证据等级</span><span class='v'><span class='grade " + ev.evidence_grade + "'>" +
         ev.evidence_grade + "</span>" +
-        (hasVerified ? " 含已核对来源" : " 尚无已核对来源") + "</span>" +
+        (hasVerified ? " 含已核对来源" : " 尚无已核对来源") +
+        '<span class="role">（来源/日期可靠性，不是历史重要性）</span></span>' +
     "</div></div>" +
+    threeHtml +
     crossHtml +
 
     '<div class="block"><h4>② 原始史料纪日</h4>' +
@@ -1038,7 +1163,11 @@ function exportStamp() {
 }
 
 function exportJSON() {
-  const out = { ...RAW, _user_layer: userLayer };
+  // 三维影响为当前研究底表的派生展示，不写入导出正本，避免与主库版本脱钩。
+  const out = JSON.parse(JSON.stringify(RAW));
+  out.events.forEach((e) => { delete e.three; });
+  if (out.meta) delete out.meta.three_dim;
+  out._user_layer = userLayer;
   downloadFile("ganzhi-events-" + exportStamp() + ".json", JSON.stringify(out, null, 2), "application/json");
 }
 
@@ -1219,6 +1348,12 @@ function init() {
   $("metaLine").textContent = meta.title + " · 数据格式 v" + meta.version +
     " · 生成于 " + meta.generated_at + (LOADED.imported ? " · 【已载入导入数据】" : "");
 
+  const td = meta.three_dim || {};
+  $("threeHint").innerHTML = "三维影响：方向=研究默认评分的符号（" + (td.score_known == null ? "—" : td.score_known) +
+    "/" + (td.total || meta.counts.total) + "），规模=影响权重（" + (td.impact_known == null ? "—" : td.impact_known) +
+    "/" + (td.total || meta.counts.total) + "），过程=事件级过程剧烈度（" + (td.registered == null ? 0 : td.registered) +
+    "/" + (td.total || meta.counts.total) + " 已登记）；社会动荡=区域-时间口径未登记，保持未知。证据等级 A/B/C 只表示来源/日期可靠性，不是历史重要性；过程剧烈度也不等于社会动荡。";
+
   $("notice").innerHTML =
     "研究对象而非终稿：评分是可修改的分析标签。<b>默认统计模式=扩展探索</b>（非节点·非近似·非C级，" +
     (meta.counts && meta.counts.stats_eligible != null ? meta.counts.stats_eligible : "—") + " 条，仅供探索）；" +
@@ -1263,9 +1398,50 @@ init();
 """
 
 
+def attach_three_dim(data):
+    """把已登记的三维影响并入页面数据；不写回正本，未登记项保持缺失。"""
+    path = os.path.join(ROOT, "research", "three_dim_extended.json")
+    if not os.path.exists(path):
+        data["meta"]["three_dim"] = {"registered": 0, "total": len(data["events"])}
+        return
+    with open(path, encoding="utf-8") as f:
+        raw = json.load(f)
+    rows = raw.get("events", [])
+    by_id = {e["id"]: e for e in data["events"]}
+    assert len(rows) == 154, "三维底表应为 154 条"
+    basis = {}
+    for r in rows:
+        ev = by_id.get(r["id"])
+        assert ev is not None, "三维底表引用未知事件 %s" % r["id"]
+        sc = ev["evaluation"]["score"]
+        sign = 0 if sc is None else (1 if sc > 0 else (-1 if sc < 0 else 0))
+        assert r["sign"] == sign, "三维方向与主库评分不一致: %s" % r["id"]
+        assert r["magnitude"] == ev.get("impact_weight"), "三维规模与影响权重不一致: %s" % r["id"]
+        assert 1 <= int(r["turbulence"]) <= 5, "过程剧烈度越界: %s" % r["id"]
+        assert r["basis"] in ("manual", "evidence", "heuristic"), "未知三维依据: %s" % r["id"]
+        basis[r["basis"]] = basis.get(r["basis"], 0) + 1
+        ev["three"] = {
+            "sign": r["sign"],
+            "magnitude": r["magnitude"],
+            "turbulence": r["turbulence"],
+            "basis": r["basis"],
+            "turb_note": r.get("turb_note") or "",
+        }
+    data["meta"]["three_dim"] = {
+        "registered": len(rows),
+        "total": len(data["events"]),
+        "basis": basis,
+        "score_known": sum(1 for e in data["events"] if e["evaluation"]["score"] is not None),
+        "impact_known": sum(1 for e in data["events"] if e.get("impact_weight") is not None),
+        "source": "research/three_dim_extended.json",
+        "note": "sign=评分符号；magnitude=影响权重；turbulence=事件级过程剧烈度，仅已登记项有值；社会动荡按区域-时间口径未登记。",
+    }
+
+
 def main():
     with open(DATA, encoding="utf-8") as f:
         data = json.load(f)
+    attach_three_dim(data)
     html = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False))
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(html)
