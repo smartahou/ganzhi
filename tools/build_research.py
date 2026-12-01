@@ -1440,7 +1440,7 @@ def build_taiyi_metrics():
 
 
 def build_yindun_fixed():
-    """E-TF02 订正指标：全体准确率按可判 N 计（弃判=未中），平衡按覆盖行计。
+    """E-TF02 订正指标：全体准确率按可判 N 计（弃判=未中），平衡仅基于覆盖样本。
 
     保留委办 main / alt 两套标签；页面表格用 main，alt 摘要单列，不合并为一种。
     """
@@ -1496,6 +1496,107 @@ def build_yindun_fixed():
             assert (m["coverage"], m["accuracy"], m["balanced"]) == exp
     assert by["any|委办main"]["合计72"]["模型"]["C"]["覆盖准确"] == 0.806
     return out
+
+
+def build_ezx():
+    """E-ZX01 / E-ZX02 首轮结果与 Codex 原口径复核。
+
+    只读已归档 JSON；构建期断言关键数值，避免页面与报告漂移。
+    复核是已见首轮结果后的规格敏感性，不是独立留出。
+    """
+    z1 = load("research/E-ZX01_result_20260616.json")
+    z2 = load("research/E-ZX02_result_20260616.json")
+    audit = load("codex-research/E-ZX两题口径审计.json")
+    mada = load("codex-research/E-ZX02-MADA2010输入.json")
+
+    def valid(block):
+        return block["valid"]
+
+    # 首轮报告值：E-ZX01 六个竞争模型的留出对数损失
+    assert abs(valid(z1["B0"]) - 0.6308780415080956) < 1e-9
+    assert abs(valid(z1["ADD"]) - 0.6332610786026168) < 1e-9
+    assert abs(valid(z1["PRODUCT"]) - 0.6326792655693839) < 1e-9
+    assert abs(valid(z1["FREE_k1k11"]) - 0.6336648017945292) < 1e-9
+
+    # 首轮报告值：E-ZX02 连续压力、对比量与配对差分
+    assert abs(z2["Ic"] + 0.5878769533638163) < 1e-9
+    assert abs(z2["Ig"] + 0.19608619284496923) < 1e-9
+    assert abs(valid(z2["logloss"]["M_ind"]) - 0.5157508819303683) < 1e-9
+    assert abs(valid(z2["logloss"]["M_consec"]) - 0.5191574646336233) < 1e-9
+    assert abs(valid(z2["logloss"]["M_cont"]) - 0.5141290468726615) < 1e-9
+    delta = z2["d_consec_minus_ind"]["mean"]
+    delta_ci = z2["d_consec_minus_ind"]["ci"]
+    assert abs(delta - 0.003406582703255001) < 1e-9
+    assert delta_ci[0] > 0 and delta_ci[1] > 0
+
+    # Codex 原口径复核：E-ZX01 按前态分层；E-ZX02 使用完整 011+111 触发
+    p0 = audit["phase_by_previous_record"]["0"]
+    p1 = audit["phase_by_previous_record"]["1"]
+    p2 = audit["path_with_registered_trigger"]
+    assert p0["holdout_n"] == 968 and p1["holdout_n"] == 232
+    assert p2["holdout_n"] == 1200
+    z1_blocks = p1["block_logloss_change_from_first_model"]["product"]
+    z2_blocks = p2["block_logloss_change_from_first_model"]["continuous"]
+    assert len(z1_blocks) == len(z2_blocks) == 5
+    z1_improved = sum(1 for x in z1_blocks if x < 0)
+    assert z1_improved == 2
+    assert all(x < 0 for x in z2_blocks), "连续 PDSI 对照应在 5 块中均优于二值独立滞后"
+    audit_delta = p2["holdout_logloss"]["reset_011_and_111"] - p2["holdout_logloss"]["independent"]
+    assert 0 < audit_delta < 1e-4, "注册触发下的留出差应接近零"
+
+    # 101 路径样本量直接从 MADA 输入计数，不引用二手文字
+    holdout_paths = mada["paths_by_window"]["holdout"]
+    n_101 = sum(v["patterns"]["101"] for v in holdout_paths.values())
+    n_011 = sum(v["patterns"]["011"] for v in holdout_paths.values())
+    years_101 = mada["distinct_years_by_path"]["holdout"]["101"]
+    gap = mada["optimistic_gap_precision"]
+    assert n_101 == 11 and n_011 == 20 and years_101 == 10
+    assert gap["n101"] == n_101
+    assert abs(gap["minimum_asymptotic_95_half_width"] - 1.1819244707448333) < 1e-9
+    assert abs(gap["equivalence_margin_log_odds"] - 0.09531017980432493) < 1e-9
+
+    return {
+        "window": "1604–1903",
+        "audit_scope": audit["scope"],
+        "z1": {
+            "b0": valid(z1["B0"]),
+            "add": valid(z1["ADD"]),
+            "product": valid(z1["PRODUCT"]),
+            "free": valid(z1["FREE_k1k11"]),
+            "audit_holdout_n": p1["holdout_n"],
+            "audit_b0": p1["holdout_logloss"]["baseline"],
+            "audit_product": p1["holdout_logloss"]["product"],
+            "audit_free": p1["holdout_logloss"]["free_both"],
+            "audit_b0_prev0": p0["holdout_logloss"]["baseline"],
+            "audit_product_prev0": p0["holdout_logloss"]["product"],
+            "audit_free_prev0": p0["holdout_logloss"]["free_both"],
+            "audit_blocks_improved": z1_improved,
+            "audit_blocks_total": len(z1_blocks),
+        },
+        "z2": {
+            "ind": valid(z2["logloss"]["M_ind"]),
+            "consec": valid(z2["logloss"]["M_consec"]),
+            "cont": valid(z2["logloss"]["M_cont"]),
+            "delta": delta,
+            "delta_ci": delta_ci,
+            "ic": z2["Ic"],
+            "ig": z2["Ig"],
+            "audit_ic": p2["calibration_contrasts"]["Ic"],
+            "audit_ig": p2["calibration_contrasts"]["Ig"],
+            "audit_unconstrained": p2["calibration_contrasts"]["unconstrained_reset_coefficient"],
+            "audit_ind": p2["holdout_logloss"]["independent"],
+            "audit_reset": p2["holdout_logloss"]["reset_011_and_111"],
+            "audit_cont": p2["holdout_logloss"]["continuous"],
+            "audit_delta": audit_delta,
+            "audit_older": p2["calibration_contrasts"]["older"],
+            "audit_triple": p2["calibration_contrasts"]["triple"],
+            "n_101": n_101,
+            "n_011": n_011,
+            "years_101": years_101,
+            "half_width": gap["minimum_asymptotic_95_half_width"],
+            "near_zero": gap["equivalence_margin_log_odds"],
+        },
+    }
 
 
 def build_candidate_v02():
@@ -1990,7 +2091,7 @@ def file_sha(rel, n=12):
     return h.hexdigest()[:n]
 
 
-def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains):
+def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx):
     local = {}
     external = set()
 
@@ -2039,6 +2140,14 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains):
     add("research/E-TF02_full72_20260616.json", "E-TF02 72 项算数")
     add("research/E-TF02_metrics_fixed_20260616.json", "E-TF02 指标订正")
     add("research/E-TF02_订正与暂结_20260616.md", "E-TF02 订正说明")
+    add("research/E-ZX01_result_20260616.md", "E-ZX01 结果说明")
+    add("research/E-ZX01_result_20260616.json", "E-ZX01 算数")
+    add("research/E-ZX02_result_20260616.md", "E-ZX02 结果说明")
+    add("research/E-ZX02_result_20260616.json", "E-ZX02 算数")
+    add("research/E-ZX_审计吸收与结论修正_20260616.md", "E-ZX 结论修正")
+    add("codex-research/E-ZX两题口径审计.json", "E-ZX 规格复核")
+    add("codex-research/E-ZX02-MADA2010输入.json", "E-ZX02 气候输入")
+    add("codex-research/交Claude实证复核.md", "Codex 实证复核")
     add("codex-research/主库复核记录.md", "事件入口原典对读")
     add("research/研究状态总表_20260616.md", "研究状态总表")
     for c in history_chains["chains"]:
@@ -2164,9 +2273,41 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains):
             "used": "事件入口原典对读",
         },
         {
+            "path": "research/E-ZX01_result_20260616.json", "role": "E-ZX01 首轮结果",
+            "version": "2026-06-16", "date": "2026-12-02",
+            "counts": "验证 1200 地区年 · B0 %.4f · 乘积 %.4f" % (
+                ezx["z1"]["b0"], ezx["z1"]["product"]),
+            "used": "10×12 短层耦合的独立留出",
+        },
+        {
+            "path": "research/E-ZX02_result_20260616.json", "role": "E-ZX02 首轮结果",
+            "version": "2026-06-16", "date": "2026-12-02",
+            "counts": "验证 1200 地区年 · 独立 %.4f · 连续项 %.4f" % (
+                ezx["z2"]["ind"], ezx["z2"]["consec"]),
+            "used": "连续干旱压力的独立留出",
+        },
+        {
+            "path": "codex-research/E-ZX两题口径审计.json", "role": "E-ZX 规格复核",
+            "version": "2026-12-02", "date": "2026-12-02",
+            "counts": "前态分层 232 地区年 · 5 个 60 年块 · 已见首轮",
+            "used": "规格敏感性与原口径对照",
+        },
+        {
+            "path": "research/E-ZX_审计吸收与结论修正_20260616.md", "role": "E-ZX 结论修正",
+            "version": "2026-06-16", "date": "2026-12-02",
+            "counts": "E-ZX01 方向维持 · E-ZX02 撤回证伪改判不可判",
+            "used": "结论表述与规格差异说明",
+        },
+        {
+            "path": "codex-research/E-ZX02-MADA2010输入.json", "role": "E-ZX02 气候输入",
+            "version": "MADA 2010", "date": "2026-12-02",
+            "counts": "534 格点 · 101 路径 11 地区年 / 10 年",
+            "used": "干旱路径分母与精度界",
+        },
+        {
             "path": "research/研究状态总表_20260616.md", "role": "研究状态总表",
             "version": "2026-06-16", "date": "2026-12-02",
-            "counts": "E-XW01 完成 · TF02 初录待盲核 · JD01/FB01 未执行",
+            "counts": "E-XW01 完成 · TF02 初录待盲核 · JD01/FB01 未执行 · ZX01/02 未获支持",
             "used": "命题状态校准",
         },
     ]
@@ -2219,9 +2360,10 @@ def build_payload():
     hyps = build_hypotheses(stats, core)
     candidate = build_candidate(core)
     candidate_v02 = build_candidate_v02()
+    ezx = build_ezx()
     history_chains = build_history_chains()
     event_entry = build_event_index(history_chains)
-    audit = build_audit(core, stats, hyps, candidate, candidate_v02, history_chains)
+    audit = build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx)
     payload = {
         "meta": build_meta(),
         "layers": LAYERS,
@@ -2237,6 +2379,7 @@ def build_payload():
         "candidate_v02": candidate_v02,
         "event_entry": event_entry,
         "stats": stats,
+        "ezx": ezx,
         "audit": audit,
         "gua_names": GUA_NAMES,
         "notes_index": core["notes_index"],
@@ -2601,6 +2744,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .event-timeline svg { width: 100%; height: auto; display: block; }
   .event-timeline .tl-axis { stroke: var(--line2); stroke-width: 1; }
   .event-timeline .tl-tick { stroke: #5c6373; stroke-width: 1.4; opacity: .75; }
+  .event-timeline .tl-hit { stroke: transparent; stroke-width: 8; pointer-events: stroke; }
   .event-timeline .tl-ev { cursor: pointer; }
   .event-timeline .tl-ev:hover .tl-tick { stroke: var(--gold); opacity: 1; }
   .event-timeline .tl-ev:focus-visible { outline: none; }
@@ -2609,6 +2753,10 @@ TEMPLATE = r"""<!DOCTYPE html>
   .event-timeline .tl-dot { fill: var(--gold); }
   .event-timeline .tl-label { fill: var(--faint); font-size: 9px; font-family: var(--mono); }
   .event-timeline .tl-cap { color: var(--faint); font-size: 10px; padding: 0 2px 4px; }
+  .event-nearby { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: -4px 0 10px; }
+  .event-nearby .lbl { color: var(--faint); font-size: 10px; letter-spacing: .08em; margin-right: 2px; }
+  .event-nearby .chip { padding: 3px 9px; font-size: 10.5px; }
+  .event-nearby .chip.cur { cursor: default; }
   .event-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
   .event-col { border-top: 1px solid var(--line); padding-top: 8px; min-width: 0; }
   .event-col h4 { margin: 0 0 5px; font-size: 10.5px; color: var(--gold-dim); font-family: var(--mono); letter-spacing: .08em; font-weight: 400; }
@@ -2777,6 +2925,39 @@ TEMPLATE = r"""<!DOCTYPE html>
   .power-table td { padding: 3px 6px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 10px; color: var(--muted); }
   .power-table td:first-child { color: var(--faint); }
 
+  .ezx-lead { color: #c9c3b4; font-size: 12.5px; line-height: 1.8; margin: 4px 0 12px; }
+  .ezx-status { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 12px 0 14px; }
+  .ezx-s { background: var(--panel2); padding: 10px 12px; min-width: 0; border-top: 2px solid var(--line2); }
+  .ezx-s.unsupported { border-top-color: var(--bronze); }
+  .ezx-s.sample { border-top-color: var(--steel); }
+  .ezx-s.spec { border-top-color: var(--gold-dim); }
+  .ezx-s.formal { border-top-color: var(--jade); }
+  .ezx-s .k { font-size: 10.5px; letter-spacing: .06em; color: #d8d2c4; }
+  .ezx-s.unsupported .k { color: var(--bronze); }
+  .ezx-s.sample .k { color: var(--steel); }
+  .ezx-s.spec .k { color: #d6b77e; }
+  .ezx-s.formal .k { color: var(--jade); }
+  .ezx-s p { margin: 4px 0 0; color: var(--muted); font-size: 10.5px; line-height: 1.65; }
+  .ezx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .ezx-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 15px 17px 13px; min-width: 0; }
+  .ezx-card h4 { margin: 0; font-size: 16px; color: #ded8c9; line-height: 1.5; }
+  .ezx-id { font-family: var(--mono); font-size: 10.5px; color: var(--gold); letter-spacing: .08em; }
+  .ezx-badges { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 8px; }
+  .ezx-badge { font-size: 9.5px; border: 1px solid; border-radius: 999px; padding: 0 7px; line-height: 17px; }
+  .ezx-badge.unsupported { color: var(--bronze); border-color: var(--bronze-dim); }
+  .ezx-badge.sample { color: var(--steel); border-color: var(--steel-dim); }
+  .ezx-badge.spec { color: #d6b77e; border-color: #6e5b3b; }
+  .ezx-badge.formal { color: var(--jade); border-color: var(--jade-dim); }
+  .ezx-conclusion { border-left: 2px solid var(--gold-dim); padding-left: 9px; margin: 8px 0 9px; color: #d3cdbf; font-size: 12px; line-height: 1.7; }
+  .ezx-evidence { list-style: none; margin: 8px 0 0; padding: 0; }
+  .ezx-evidence li { position: relative; padding-left: 12px; margin: 5px 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+  .ezx-evidence li::before { content: "·"; position: absolute; left: 1px; color: var(--gold-dim); }
+  .ezx-evidence b { color: #d8d2c4; font-weight: 400; }
+  .ezx-links { display: flex; flex-wrap: wrap; gap: 4px 11px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; font-size: 10.5px; }
+  .ezx-links a { color: var(--muted); }
+  .ezx-links a:hover { color: var(--gold); }
+  .ezx-note { margin-top: 12px; }
+
   .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .two-col > * { min-width: 0; }
   .two-col .panel-box { padding: 15px 16px; }
@@ -2808,6 +2989,8 @@ TEMPLATE = r"""<!DOCTYPE html>
     .graph-grid, .ded-grid, .scope-layout, .v2-grid { grid-template-columns: 1fr; }
     .detail { position: static; max-height: none; }
     .hyp-grid { grid-template-columns: 1fr; }
+    .ezx-status { grid-template-columns: 1fr 1fr; }
+    .ezx-grid { grid-template-columns: 1fr; }
     .two-col { grid-template-columns: 1fr; }
     .limits-list { grid-template-columns: 1fr; }
     .event-cols { grid-template-columns: 1fr; }
@@ -2816,6 +2999,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .hero { padding-top: 36px; }
     .layers-inner { grid-template-columns: 1fr; }
     .stat-strip { grid-template-columns: 1fr 1fr; }
+    .ezx-status { grid-template-columns: 1fr; }
     .case-grid { grid-template-columns: 1fr 1fr; }
     .msg-grid { grid-template-columns: repeat(4, 1fr); }
     .yq-grid { grid-template-columns: repeat(6, 1fr); }
@@ -2938,6 +3122,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       </div>
       <div class="fine" id="eventCount" style="margin-top:-4px;"></div>
       <div class="event-timeline" id="eventTimeline"></div>
+      <div class="event-nearby" id="eventNearby"></div>
       <div class="event-matches" id="eventMatches"></div>
       <div id="eventResult"></div>
     </div>
@@ -3342,6 +3527,9 @@ TEMPLATE = r"""<!DOCTYPE html>
       多数类基线覆盖全部可判样本，因此覆盖率 100%、平衡准确率 50%。部分覆盖模型的覆盖准确率不能替代全体准确率。
     </div>
 
+    <h3 class="subhead">专题结论：E-ZX01 / E-ZX02（周期耦合与干旱压力）</h3>
+    <div id="ezxBlock"></div>
+
     <h3 class="subhead">主库六十甲子：全局随机化检验</h3>
     <div class="table-wrap" id="cohortTable"></div>
     <p class="fine" id="versionNote" style="margin-top:8px;"></p>
@@ -3625,6 +3813,7 @@ const D = __PAYLOAD__;
       return '<g class="tl-ev' + (cur ? " cur" : "") + '" data-event="' + esc(e.id) +
         '" tabindex="0" role="button" aria-label="' + esc(e.name + " " + e.dateKey) + '">' +
         "<title>" + esc(e.dateKey + " · " + e.name) + "</title>" +
+        '<line class="tl-hit" x1="' + xx + '" y1="10" x2="' + xx + '" y2="46"></line>' +
         '<line class="tl-tick" x1="' + xx + '" y1="' + TOP + '" x2="' + xx + '" y2="' + BOT + '"></line>' +
         (cur ? '<circle class="tl-dot" cx="' + xx + '" cy="' + (TOP - 5) + '" r="3"></circle>' : "") +
         "</g>";
@@ -3641,6 +3830,24 @@ const D = __PAYLOAD__;
       ticks + labels + "</svg>" +
       '<div class="tl-cap">' + list.length + " 条已索引事件的时序位置（公元 " + minY + "–" + maxY +
       "）· 点击刻度切换事件；仅示先后，不作密度或因果结论。</div>";
+  }
+
+  function renderEventNearby(e) {
+    const list = EVENT_ENTRY.events;
+    if (!e) { $("#eventNearby").innerHTML = ""; return; }
+    const i = list.findIndex((x) => x.id === e.id);
+    if (i < 0) { $("#eventNearby").innerHTML = ""; return; }
+    const out = [];
+    for (let k = Math.max(0, i - 2); k <= Math.min(list.length - 1, i + 2); k++) {
+      const x = list[k];
+      const label = x.dateKey.slice(0, 4) + " · " + trunc(x.name, 11);
+      if (x.id === e.id) {
+        out.push('<span class="chip on cur" aria-current="true">' + esc(label) + "</span>");
+      } else {
+        out.push('<button class="chip" data-event="' + esc(x.id) + '">' + esc(label) + "</button>");
+      }
+    }
+    $("#eventNearby").innerHTML = '<span class="lbl">邻近</span>' + out.join("");
   }
 
   function renderEventResult(e) {
@@ -3686,6 +3893,7 @@ const D = __PAYLOAD__;
       '</div><div class="event-col"><h4>相关研究</h4>' + research + "</div></div>" +
       review + eventChainHtml(e) + jump + nav;
     renderEventTimeline(e.id);
+    renderEventNearby(e);
   }
 
   function renderEventEmpty(dateKey) {
@@ -3705,6 +3913,7 @@ const D = __PAYLOAD__;
       '<button class="chip" data-event="' + esc(next.id) + '">' + esc(next.name) + " · " + esc(next.dateKey) + " →</button></div>" +
       '<div class="event-links"><a href="index.html">打开数据视图 →</a></div>';
     renderEventTimeline(null);
+    renderEventNearby(null);
   }
 
   function selectEvent(eid) {
@@ -5218,6 +5427,55 @@ const D = __PAYLOAD__;
     });
   }
 
+  function renderEzx() {
+    const z = D.ezx, z1 = z.z1, z2 = z.z2;
+    const num = (x, d) => fmt(x, d).replace("-", "−");
+    const auditDeltaText = fmt(z2.audit_delta, 5);
+    const status = [
+      { cls: "unsupported", k: "未获支持", p: "E-ZX01 在正确前态分层下仍无迁移增益；E-ZX02 已撤回“证伪”，改判样本不足 / 不可判。" },
+      { cls: "sample", k: "样本不足", p: "E-ZX02 注册触发下 Δ≈+" + auditDeltaText + "（约 5×10⁻⁵）、自由重置系数 " + num(z2.audit_unconstrained, 3) + "；101 路径仅 11 个地区年 / 10 年，等效性不可判。" },
+      { cls: "spec", k: "规格偏差", p: "E-ZX02 首轮仅触发 011、最近中心分区、逐年块、合并前态；修正后负结果撤回。E-ZX01 首轮亦未按前态分层。" },
+      { cls: "formal", k: "形式推导成立", p: "幅相约束与七格饱和对比可复算；约束的形式关系成立，但预测优劣在分层复核中不稳定。只证明模型内关系，不证明历史效应。" }
+    ];
+    const card1 =
+      '<article class="ezx-card">' +
+      '<div class="ezx-id">E-ZX01 · 10×12 短层耦合 → 战事续存</div>' +
+      '<h4>短层耦合未留下可迁移的转移增益</h4>' +
+      '<div class="ezx-badges"><span class="ezx-badge unsupported">未获支持</span><span class="ezx-badge formal">形式成立</span><span class="ezx-badge spec">规格偏差</span></div>' +
+      '<p class="ezx-conclusion">在正确前态分层下，干支谐波及其单项乘积仍未超过“近期战事 + 长期密度”基线；方向维持，不写作已证伪。</p>' +
+      '<ul class="ezx-evidence">' +
+      '<li><b>首轮留出</b>：B0 ' + num(z1.b0, 4) + ' / PRODUCT ' + num(z1.product, 4) + ' / ADD ' + num(z1.add, 4) + '；配对差分区间均跨零。</li>' +
+      '<li><b>原口径复核</b>：prev=1（' + z1.audit_holdout_n + ' 地区年）PRODUCT ' + num(z1.audit_product, 4) + ' vs B0 ' + num(z1.audit_b0, 4) + '；prev=0（968 地区年）B0 ' + num(z1.audit_b0_prev0, 4) + ' 最优；prev=1 的 ' + z1.audit_blocks_total + ' 块中仅 ' + z1.audit_blocks_improved + ' 块改善。</li>' +
+      '<li><b>形式</b>：乘积约束参数更少；首轮 ' + num(z1.product, 4) + ' vs 自由 ' + num(z1.free, 4) + '，分层复核 prev=1 ' + num(z1.audit_product, 4) + ' vs ' + num(z1.audit_free, 4) + '、prev=0 ' + num(z1.audit_product_prev0, 4) + ' vs ' + num(z1.audit_free_prev0, 4) + '，互有胜负，均未超过基线。</li>' +
+      '<li><b>保持未知</b>：政权岁龄、史源阶段未独立编码，同年条件似然未评分；这些项不补设结论。</li>' +
+      '</ul>' +
+      '<div class="ezx-links"><a href="research/E-ZX01_result_20260616.md" target="_blank" rel="noopener">首轮结果</a><a href="codex-research/E-ZX两题口径审计.json" target="_blank" rel="noopener">规格复核</a><a href="research/E-ZX_审计吸收与结论修正_20260616.md" target="_blank" rel="noopener">结论修正</a><a href="codex-research/65-术数学候选理论v0.2.md" target="_blank" rel="noopener">v0.2 正文</a></div>' +
+      '</article>';
+    const card2 =
+      '<article class="ezx-card">' +
+      '<div class="ezx-id">E-ZX02 · 连续干旱压力 → 次年交战</div>' +
+      '<h4>连续压力项不可判：样本不足，方向混杂</h4>' +
+      '<div class="ezx-badges"><span class="ezx-badge sample">样本不足</span><span class="ezx-badge spec">规格偏差</span></div>' +
+      '<p class="ezx-conclusion">注册触发（011∧111）下，加入连续中断项后的留出损失几乎不变（Δ≈+' + auditDeltaText + '，约 5×10⁻⁵），自由重置系数 ' + num(z2.audit_unconstrained, 3) + '；当前样本量不足以确认或证伪连续压力额外效应。</p>' +
+      '<ul class="ezx-evidence">' +
+      '<li><b>注册触发</b>：independent ' + num(z2.audit_ind, 5) + ' / reset 011∧111 ' + num(z2.audit_reset, 5) + '（Δ≈+' + auditDeltaText + '）；自由重置系数 ' + num(z2.audit_unconstrained, 3) + '≈0。</li>' +
+      '<li><b>校准对比</b>：I_c ' + num(z2.audit_ic, 3) + '、I_g +' + fmt(z2.audit_ig, 3) + '、older +' + fmt(z2.audit_older, 3) + '、triple +' + fmt(z2.audit_triple, 3) + '；方向混杂、不确定度大 → 不可判。</li>' +
+      '<li><b>首轮实现（结论已撤回）</b>：Δ +' + fmt(z2.delta, 5) + '，95%CI [+' + fmt(z2.delta_ci[0], 5) + ', +' + fmt(z2.delta_ci[1], 5) + ']；但仅触发 011、最近中心分区、逐年块、合并前态，不能作为规格正确结果。</li>' +
+      '<li><b>样本</b>：101 路径仅 ' + z2.n_101 + ' 个地区年（' + z2.years_101 + ' 个年份）；理想二项 95% 半宽下界约 ' + fmt(z2.half_width, 2) + '，远大于原近零阈值 ' + fmt(z2.near_zero, 3) + ' → 等效性不可判。</li>' +
+      '<li><b>对照</b>：连续 PDSI ' + num(z2.audit_cont, 5) + ' 略优于独立滞后 ' + num(z2.audit_ind, 5) + '，但块间变异同量级；保留为主要对照，不足以确认机制。</li>' +
+      '</ul>' +
+      '<div class="ezx-links"><a href="research/E-ZX02_result_20260616.md" target="_blank" rel="noopener">首轮结果</a><a href="codex-research/E-ZX两题口径审计.json" target="_blank" rel="noopener">规格复核</a><a href="research/E-ZX_审计吸收与结论修正_20260616.md" target="_blank" rel="noopener">结论修正</a><a href="codex-research/E-ZX02-MADA2010输入.json" target="_blank" rel="noopener">气候输入</a><a href="research/研究状态总表_20260616.md" target="_blank" rel="noopener">状态总表</a></div>' +
+      '</article>';
+    $("#ezxBlock").innerHTML =
+      '<p class="ezx-lead">先看结论：E-ZX01 在正确分层下仍未获支持；E-ZX02 从首轮“显著变差”撤回为“样本不足、不可判”；首轮实现存在规格偏差；形式约束/对比可复算，但不等于历史效应成立。</p>' +
+      '<div class="ezx-status">' + status.map((s) =>
+        '<div class="ezx-s ' + s.cls + '"><div class="k">' + s.k + '</div><p>' + s.p + '</p></div>').join("") + '</div>' +
+      '<div class="ezx-grid">' + card1 + card2 + '</div>' +
+      '<div class="notice-block ezx-note"><b>共同边界：</b>两题验证窗均为 ' + z.window +
+      '，重叠，不能计作两次独立复制；Codex 复核是已见首轮结果后的规格敏感性，不是独立留出。' +
+      'E-ZX02 的“不可判”不写作“无效应”或“已证伪”；未登记项保持未知。</div>';
+  }
+
   function renderEmpirical() {
     const f = D.stats.formal;
     const all = f.cohorts[0];
@@ -5245,6 +5503,7 @@ const D = __PAYLOAD__;
       D.meta.counts.total + " 条，已核验 " + D.meta.counts.stats_verified +
       "）生成时点不同；本页并列标注，不合并分母、不重算。";
 
+    renderEzx();
     renderForest();
     renderHypotheses();
     renderStatsExtra();

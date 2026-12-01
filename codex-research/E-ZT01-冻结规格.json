@@ -1,0 +1,87 @@
+{
+  "experiment_id": "E-ZT01",
+  "spec_version": "1.0",
+  "frozen_date": "2026-12-02",
+  "status": "frozen_before_outcome_linkage",
+  "hypothesis": "一次常规交接后仍可能承接上次非惯例上台留下的风险。在相同历时与既有交接节律下，第二次或以后常规交接提供可迁移的短期控制权稳定信息。",
+  "source": {
+    "name": "Archigos 4.1 (1 March 2016), original Stata 14 file",
+    "url": "https://www.rochester.edu/college/faculty/hgoemans/Archigos_4.1_stata14.dta",
+    "sha256": "3e3b4092a7ac5a7e78cd86df6e6287c69027bf6fe60c9396adf136a39b1943ad",
+    "fields": ["obsid", "ccode", "startdate", "enddate", "entry", "exit"],
+    "source_rows": 3409,
+    "last_observation_date": "2015-12-31",
+    "unit": "同一ccode下有效领导人的连续一次任期，以obsid识别。重复上台是不同任期。"
+  },
+  "cohort": {
+    "file": "E-ZT01覆盖与名册.json",
+    "sha256": "be8b1ff531c57bb265313eca5838356086b6b97e06f5af768fdc03435caf0df7",
+    "audit_code": "E-ZT01覆盖核算.py",
+    "anchor": {"entry": "Irregular", "time": "startdate"},
+    "prediction_date": "此后一次合格的Regular入任日",
+    "ordinary_predecessor_exit": ["Regular", "Natural Death", "Retired Due to Ill Health"],
+    "max_documented_gap_days": 30,
+    "same_day_start_ties": "顺序不明，终止已知链。后续从可认定的新Irregular起重计。",
+    "reset": "新Irregular重新锚定。不能接上的常规段、外力接管或未知次序清掉旧锚，不记已恢复。",
+    "max_elapsed_anniversaries_exclusive": 15,
+    "elapsed_band_anniversaries": [0, 2, 5, 10, 15],
+    "date_rule": "使用源ISO日期并以公历周年比较；非闰年2月29日改2月28日。步骤计数含当前常规交接。",
+    "calibration_inclusive": ["1890-01-01", "1949-12-31"],
+    "holdout_inclusive": ["1960-01-01", "2005-12-31"],
+    "embargo_reason": "1950–1959不作拟合或评分预测起点，防止十年结局跨入留出；既有任期仍可形成后续可知前史。",
+    "scope": "跨国历史对照。指定版本中国子样本仅供口径示例。中国古代事实库只助核历史节点。"
+  },
+  "features_available_by_prediction": {
+    "elapsed": "T=锚定日到当前日期的日数/365.2425。模型用T/5及(T/5)^2。",
+    "cadence": "锚定前十周年窗口的已证实常规交接次数C。连续记录不足十年则C取0且缺值标记取1，模型用C/3及缺值标记。",
+    "state": "校准中出现的ccode作全套指示项；未见国家指示项全0。",
+    "rule_stage": "G为锚定后至当前已证实常规交接次数，1为首次，2及以上为重复转移。",
+    "prohibited_features": ["本任离任日或离任方式", "未来的交接记录", "用后来局势复填交接状态", "事后挑选岁界或干支"]
+  },
+  "endpoints": {
+    "primary": {
+      "id": "irregular_exit_current_spell_by_5y",
+      "horizon_anniversaries": 5,
+      "positive_exit": ["Irregular"],
+      "competing_exits": ["Regular", "Natural Death", "Retired Due to Ill Health", "Foreign"],
+      "coding": "本任在入任日至第五周年日（含）有Irregular退出记1。可知任期跨过期界或期内出现竞争退出记0，并分别保存竞争类别。本任早期结局Unknown、Suicide、证据覆盖不足记未知。仅知某事件与入任同日且无法排序时记未知。"
+    },
+    "secondary_descriptive": {
+      "id": "state_path_has_no_irregular_or_foreign_disruption_by_10y",
+      "horizon_anniversaries": 10,
+      "coding": "从预测入任跟踪同一ccode的任期链至第十周年日（含）。见Irregular、Foreign退出或新Irregular、Foreign Imposition入任记0。期间每次确认为常规、可追至期末则记1。超过30日断口、重叠或顺序不明、未定退出且不能确定之前已发生断裂时记未知。",
+      "interpretation": "政权序列所见的交接延续。单列消亡、外力接管与资料中止，不解释为国力、制度收益或社会恢复。"
+    }
+  },
+  "models": [
+    {"id": "B_time", "terms": "截距 + T/5 + (T/5)^2 + C/3 + cadence_missing + country"},
+    {"id": "M_gate", "terms": "B_time + I(G>=2)", "expected_sign": "negative"},
+    {"id": "M_steps", "terms": "B_time + log2(G)", "role": "逐步累积竞争解释"}
+  ],
+  "fitting": {
+    "loss": "以已知校准主结局做二项logit，最小化未除以样本数的负对数似然加0.5*sum(lambda_j*beta_j^2)。",
+    "ridge_lambda": {"intercept": 0, "country": 5, "other": 1},
+    "tuning": "不调参。若拟合不能收敛，保存失败诊断。冻结系数后仅一次计算原定留出。"
+  },
+  "assessment": {
+    "primary": "同一留出可判项的Brier差，M_gate减B_time；按校准冻结的相同预测概率另列M_steps和对数损失。概率截到[1e-6,1-1e-6]仅用于对数损失。",
+    "direction": "同一ccode和历时带下按共同单元等权汇总首次减重复的观测风险差，主预期大于0。另报各历时带、政权码未见与已见、共同国家支持。",
+    "uncertainty": {"resample": "留出时按ccode完整抽样，保留同一历史链的全部任期。共同单元也随国家整组带入。区间只反映冻结预测的留出抽样。", "repetitions": 2000, "seed": 20261202, "interval": "percentile_95"},
+    "robustness": "另按每个锚定事件等权平均得分，复报两组在前史节律已知子集的方向。按第2次和第3次以上报告分母及预测。按周年报仍在任分母、非惯例及竞争退出，检查总体风险下降是否主要来自更早的常规离任。",
+    "conclusions": {
+      "supports": "M_gate减B_time的留出Brier差95%上端低于0，校准系数为负，且共同支持中首次减重复的风险差95%下端大于0。要区分阶跃和逐步，M_gate减M_steps的Brier差95%上端也须低于0，否则只记步数可能有信息。",
+      "contradicts": "达到覆盖门槛后，若M_gate减B_time的Brier差95%下端大于0，或共同支持里首次减重复风险差的95%上端小于0，则限制该候选。若只有M_steps改善，限缩阶跃解释。",
+      "inconclusive": "覆盖不足、方向不稳、区间宽或各模型未能区分。当前设计无权以无增益断言首次交接完成恢复。"
+    }
+  },
+  "feasibility_before_scoring": {
+    "calibration_first_later": [76, 140],
+    "holdout_first_later": [92, 100],
+    "holdout_within_same_country_and_elapsed_band_first_later": [35, 33],
+    "overlap_cells": 26,
+    "overlap_countries": 20,
+    "holdout_second_third_plus": [48, 52],
+    "scope_after_audit": "可比较较大效果及预测性能。按独立二项p=0.5的规划算例，粗差率95%半宽约0.142，严格共同支持约0.238；国别聚类可再降低精度。",
+    "review_before_inference": "先报可评分、竞争退出和未知。若同国家同历时带可判低于各25任期或15国，不作确认阶跃推断，记录为覆盖不足。"
+  }
+}
