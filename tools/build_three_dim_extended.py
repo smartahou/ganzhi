@@ -1,23 +1,23 @@
 # -*- coding: utf-8 -*-
-"""三维评价扩展批次：覆盖 arc ∪ 权重>=4 约 154 条重大事件。
+"""事件级三维扩展批次：覆盖 arc ∪ 权重>=4；条数由输入动态计算。
 sign 由 score 落符号；magnitude=impact_weight；turbulence 过程剧烈度(1平缓-5断裂)，与正负正交。
 basis：manual(arc 人工) / evidence(逐条依据史实) / heuristic(仅当无法证据化时，本轮已基本清零)。
 动荡与正负正交；不预设吉凶。输出 research/three_dim_extended.json 与 .md。
 """
+import hashlib
 import json, os
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-E = json.load(open(os.path.join(ROOT, "events.sample.json"), encoding="utf-8"))["events"]
+EV = json.load(open(os.path.join(ROOT, "events.sample.json"), encoding="utf-8"))
+E = EV["events"]
 IW = json.load(open(os.path.join(HERE, "impact_weights.json"), encoding="utf-8"))
 T71 = json.load(open(os.path.join(ROOT, "research", "turning_points_3d.json"), encoding="utf-8"))
 MANUAL = {r["id"]: r["turbulence"] for r in T71["events"]}
 
 # 知名非 arc 事件人工(arc 之外)动荡覆盖
 OVR = {"EVT-0028":4,"EVT-0063":4,"EVT-0070":5,"EVT-0013":5,"EVT-0176":2,"EVT-0328":2,"EVT-0193":3,"EVT-0062":3,"EVT-0214":4,"EVT-0099":4,"EVT-0174":3,"EVT-0180":3}
-CAT_BASE = {"战争":4,"社会":4,"灾害":4,"外交":3,"政治":3,"改革":2,"经济":2,"科技":1,"文化":1,"工程":1}
-
-# 逐条证据化动荡评级（替换上一轮 heuristic 的 73 条）——值=(turbulence, 史实理由)
+# 逐条证据化过程剧烈度评级（不是社会动荡）——值=(turbulence, 史实理由)
 EVID = {
  "EVT-0001":(2,"贵族摄政(周召共和)，非战乱，过程平缓"),
  "EVT-0002":(3,"迁都因犬戎之祸、王纲下移、东周肇始；迁都本身平"),
@@ -95,12 +95,20 @@ EVID = {
 }
 
 def sign_of(sc):
-    return 0 if sc is None else (1 if sc>0 else (-1 if sc<0 else 0))
+    """空评分必须保持 None，不能写成中性 0。"""
+    return None if sc is None else (1 if sc>0 else (-1 if sc<0 else 0))
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 rows=[]
 for e in E:
-    w=(IW.get(e['id']) or {}).get('weight',0)
-    if not (e.get('historical_arc') or w>=4):
+    w=(IW.get(e['id']) or {}).get('weight')
+    if not (e.get('historical_arc') or (w is not None and w>=4)):
         continue
     eid=e['id']; sc=e['evaluation']['score']
     note=None
@@ -111,34 +119,102 @@ for e in E:
     elif eid in EVID:
         t,note=EVID[eid]; basis='evidence'
     else:
-        t=CAT_BASE.get(e['category'],3); basis='heuristic'
-    rows.append({"id":eid,"name":e['name'],"period":e['period'],"category":e['category'],
-                 "sign":sign_of(sc),"magnitude":int(w) if w else None,"turbulence":t,"basis":basis,
-                 "turb_note":note,"score":sc,"rationale":e['evaluation'].get('rationale',''),
+        # 没有逐条依据时保持未知；不用类别回填“动荡”。
+        t=None; basis='unregistered'
+    direction = sign_of(sc)
+    scale = int(w) if w is not None else None
+    rows.append({
+                 "id":eid,"name":e['name'],"period":e['period'],"category":e['category'],
+                 # 新口径字段
+                 "impact_direction":direction,
+                 "impact_scale":scale,
+                 "turmoil_proxy":t,
+                 "turmoil_proxy_note":"事件级过程剧烈度；不是区域-时间社会动荡",
+                 "scored":sc is not None,
+                 # 旧字段别名（兼容既有脚本与文档）
+                 "sign":direction,"magnitude":scale,"turbulence":t,
+                 "basis":basis,"turb_note":note,"score":sc,
+                 "rationale":e['evaluation'].get('rationale',''),
                  "precision":e['gregorian']['precision']})
 
-out={"schema":"three_dim_extended/1",
-     "note":"sign 由 score 落符号；magnitude=impact_weight；turbulence 1平缓-5断裂，与正负正交；basis=manual/evidence/heuristic，evidence 附 turb_note 史实理由。未预设吉凶。",
-     "coverage":"arc ∪ impact_weight>=4","count":len(rows),"events":rows}
-json.dump(out, open(os.path.join(ROOT,"research","three_dim_extended.json"),"w",encoding="utf-8"),ensure_ascii=False,indent=1)
+ids=[r['id'] for r in rows]
+ev_ids={e['id'] for e in E}
+checks={
+ "rows":len(rows),
+ "duplicate_ids":len(ids)-len(set(ids)),
+ "missing_event_ids":len(set(ids)-ev_ids),
+ "score_missing":sum(1 for r in rows if r['score'] is None),
+ "direction_missing":sum(1 for r in rows if r['impact_direction'] is None),
+ "scale_missing":sum(1 for r in rows if r['impact_scale'] is None),
+ "turmoil_proxy_missing":sum(1 for r in rows if r['turmoil_proxy'] is None),
+ "sign_unknown":sum(1 for r in rows if r['sign'] is None),
+ "magnitude_unknown":sum(1 for r in rows if r['magnitude'] is None),
+ "process_unknown":sum(1 for r in rows if r['turbulence'] is None),
+ "score_sign_mismatch":sum(1 for r in rows
+     if r['sign'] != (None if r['score'] is None else (1 if r['score']>0 else (-1 if r['score']<0 else 0)))),
+ "magnitude_weight_mismatch":sum(1 for r in rows
+     if r['magnitude'] != (IW.get(r['id']) or {}).get('weight')),
+}
+assert checks["duplicate_ids"] == 0 and checks["missing_event_ids"] == 0
+assert checks["score_sign_mismatch"] == 0 and checks["magnitude_weight_mismatch"] == 0
+
+out={"schema":"three_dim_extended/3",
+     "generated_at":"2026-12-02",
+     "note":"事件级三维：impact_direction 由 score 落符号（空评分=None，不并入中性）；impact_scale=impact_weight；turmoil_proxy=事件过程剧烈度（1平缓-5断裂），**不是区域-时间社会动荡**。旧字段 sign/magnitude/turbulence 为兼容别名。",
+     "concept_independent":True,
+     "concept_independent_note":"概念独立不等于统计不相关；相关性须另算另报。",
+     "turmoil_proxy_scope":"event",
+     "turmoil_proxy_is_social_turmoil":False,
+     "social_turmoil":{
+        "status":"unregistered",
+        "observation_unit":"region-time",
+        "missing_ratio":1.0,
+        "record_density":None,
+        "note":"区域-时间多源口径；当前未构造，不作事件第四项评分。",
+     },
+     "coverage":"arc ∪ impact_weight>=4",
+     "source":{
+        "events":"events.sample.json",
+        "events_version":(EV.get("meta") or {}).get("version",""),
+        "events_sha256":sha256(os.path.join(ROOT,"events.sample.json")),
+        "impact_weights":"tools/impact_weights.json",
+        "impact_weights_sha256":sha256(os.path.join(HERE,"impact_weights.json")),
+        "turning_points":"research/turning_points_3d.json",
+        "turning_points_sha256":sha256(os.path.join(ROOT,"research","turning_points_3d.json")),
+     },
+     "checks":checks,
+     "count":len(rows),
+     "events":rows}
+with open(os.path.join(ROOT,"research","three_dim_extended.json"),"w",encoding="utf-8") as f:
+    json.dump(out,f,ensure_ascii=False,indent=1)
 
 by_basis=Counter(r['basis'] for r in rows); by_cat=Counter(r['category'] for r in rows)
-def avg(rs,k): return round(sum(x[k] for x in rs)/len(rs),2) if rs else None
-neg=[r for r in rows if r['sign']<0]; pos=[r for r in rows if r['sign']>0]; neu=[r for r in rows if r['sign']==0]
-lines=["# 三维评价扩展批次（arc ∪ 权重≥4，%d 条）\n"%len(rows),
- "> sign=由 score 落符号；magnitude=影响权重；turbulence=过程剧烈度(1平缓-5断裂)，与正负正交。",
- "> basis：manual(arc 人工)/evidence(逐条史实)/heuristic(仅余无法证据化者)。**本轮已将启发式基本清零**。未预设吉凶。\n",
+def avg(rs,k):
+    xs=[x[k] for x in rs if x.get(k) is not None]
+    return round(sum(xs)/len(xs),2) if xs else None
+neg=[r for r in rows if r['sign'] is not None and r['sign']<0]
+pos=[r for r in rows if r['sign'] is not None and r['sign']>0]
+neu=[r for r in rows if r['sign']==0]
+unk=[r for r in rows if r['sign'] is None]
+lines=["# 事件级三维扩展批次（arc ∪ 权重≥4，%d 条）\n"%len(rows),
+ "> 新口径字段：`impact_direction`（方向，空评分=None）、`impact_scale`（影响权重）、`turmoil_proxy`（事件过程剧烈度代理，**不是社会动荡**）；旧 `sign/magnitude/turbulence` 为兼容别名。",
+ "> basis：manual(arc 人工)/evidence(逐条史实)/unregistered(无逐条依据，保持未知)。未预设吉凶。概念独立不等于统计不相关。\n",
  "## 覆盖","| basis | 条数 |","|---|---:|"]
 for k,v in by_basis.items(): lines.append("| %s | %d |"%(k,v))
-lines+=["","## 三轴关系","| 组 | 条数 | 平均动荡 | 平均影响 |","|---|---:|---:|---:|",
+lines+=["","## 校验","| 项 | 值 |","|---|---:|"]
+for k in ("rows","duplicate_ids","missing_event_ids","score_missing","direction_missing","scale_missing","turmoil_proxy_missing"):
+    lines.append("| %s | %s |"%(k,checks[k]))
+lines+=["","## 事件级三维关系","| 组 | 条数 | 平均过程 | 平均影响 |","|---|---:|---:|---:|",
  "| 负向 | %d | %s | %s |"%(len(neg),avg(neg,'turbulence'),avg(neg,'magnitude')),
  "| 正向 | %d | %s | %s |"%(len(pos),avg(pos,'turbulence'),avg(pos,'magnitude')),
  "| 中性 | %d | %s | %s |"%(len(neu),avg(neu,'turbulence'),avg(neu,'magnitude')),
- "","**高动荡(≥4)含正面**：方向≠动荡的直接反例；**平稳(≤2)含负面**：见下表。",
- "","## 证据化评级明细（sign 不谈，仅列动荡与理由）",
- "| ID | 事件 | 动荡 | 史实理由 |","|---|---|---:|---|"]
-for r in sorted([x for x in rows if x['basis']=='evidence'],key=lambda z:z['id']):
+ "| 未知（空评分） | %d | %s | %s |"%(len(unk),avg(unk,'turbulence'),avg(unk,'magnitude')),
+ "","**高过程(≥4)含正面**：方向≠过程剧烈度的直接反例；**低过程(≤2)含负面**：见下表。",
+ "","## 证据化评级明细（仅列过程剧烈度与理由）",
+ "| ID | 事件 | 过程 | 史实理由 |","|---|---|---:|---|"]
+for r in sorted([x for x in rows if x['basis']=='evidence' and x['turbulence'] is not None],key=lambda z:z['id']):
     lines.append("| %s | %s | %d | %s |"%(r['id'],r['name'][:18],r['turbulence'],r['turb_note']))
-open(os.path.join(ROOT,"research","three_dim_extended.md"),"w",encoding="utf-8").write("\n".join(lines))
-print("扩展三维:",len(rows),"| basis:",dict(by_basis))
-print("负向均动荡",avg(neg,'turbulence'),"正向",avg(pos,'turbulence'))
+with open(os.path.join(ROOT,"research","three_dim_extended.md"),"w",encoding="utf-8") as f:
+    f.write("\n".join(lines))
+print("事件级三维:",len(rows),"| basis:",dict(by_basis),"| unknown sign:",len(unk))
+print("负向均过程",avg(neg,'turbulence'),"正向",avg(pos,'turbulence'))

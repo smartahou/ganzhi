@@ -19,6 +19,10 @@ import json
 import math
 import os
 import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from three_dim import load as load_three  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "research.html")
@@ -397,6 +401,87 @@ def build_deduction(core):
         "main_qi": core["main_qi"],
         "yb02_seasons": seasons,
         "route_total_by_m": {str(m): total_route_count(m) for m in range(0, 7)},
+    }
+
+
+def build_nayin():
+    """纳支合冲的轻量数据：64 盘、六支、整盘类别与两支关系。"""
+    raw = load("codex-research/纳支合冲复算.json")
+    cols = raw["全盘列"]
+    ix = {k: i for i, k in enumerate(cols)}
+    hexes = []
+    for r in raw["全盘"]:
+        hexes.append({
+            "name": r[ix["卦"]],
+            "bits": r[ix["卦画"]],
+            "lower": r[ix["下卦"]],
+            "upper": r[ix["上卦"]],
+            "nayin": r[ix["纳支"]],
+            "palace": r[ix["宫"]],
+            "generation": r[ix["世次"]],
+            "shi": r[ix["世爻"]],
+            "ying": r[ix["应爻"]],
+            "whole": r[ix["整卦合冲"]],
+            "yang": r[ix["阳爻数"]],
+        })
+    assert len(hexes) == 64, "纳支全盘应为 64 卦"
+    assert len({h["name"] for h in hexes}) == 64, "纳支卦名重复"
+    assert len({h["bits"] for h in hexes}) == 64, "纳支卦画重复"
+    for h in hexes:
+        assert len(h["bits"]) == 6 and len(h["nayin"]) == 6
+        assert h["whole"] in ("六冲", "六合", "其余")
+    by_bits = {h["bits"]: h for h in hexes}
+
+    he_pairs = [["子", "丑"], ["寅", "亥"], ["卯", "戌"], ["辰", "酉"], ["巳", "申"], ["午", "未"]]
+    chong_pairs = [["子", "午"], ["丑", "未"], ["寅", "申"], ["卯", "酉"], ["辰", "戌"], ["巳", "亥"]]
+
+    def relation(a, b):
+        if [a, b] in he_pairs or [b, a] in he_pairs:
+            return "合"
+        if [a, b] in chong_pairs or [b, a] in chong_pairs:
+            return "冲"
+        return "—"
+
+    def flip(bits, moving):
+        arr = list(bits)
+        for m in moving:
+            assert 1 <= m <= 6
+            arr[m - 1] = "1" if arr[m - 1] == "0" else "0"
+        return "".join(arr)
+
+    cases = []
+    for name, moving in (("大壮", [4]), ("乾", [4])):
+        h = next(x for x in hexes if x["name"] == name)
+        nh = by_bits[flip(h["bits"], moving)]
+        a, b = h["nayin"][moving[0] - 1], nh["nayin"][moving[0] - 1]
+        cases.append({
+            "name": name, "moving": moving, "changed": nh["name"],
+            "whole_before": h["whole"], "whole_after": nh["whole"],
+            "local": relation(a, b), "branch_before": a, "branch_after": b,
+        })
+    assert cases[0]["changed"] == "泰" and cases[0]["whole_before"] == "六冲" and cases[0]["whole_after"] == "六合"
+    assert cases[1]["changed"] == "小畜" and cases[1]["whole_before"] == "六冲" and cases[1]["whole_after"] == "其余"
+    # 大壮四爻午→丑不在合冲表；乾四爻午→未为合。本入口只判合/冲。
+    assert cases[0]["local"] == "—" and cases[1]["local"] == "合"
+
+    return {
+        "hexagrams": hexes,
+        "he_pairs": he_pairs,
+        "chong_pairs": chong_pairs,
+        "cases": cases,
+        "source": "codex-research/纳支合冲复算.json",
+        "source_urls": raw.get("原始参照", []),
+        "counts": {
+            "hexagrams": len(hexes),
+            "single_move_pairs": len(raw.get("只动一爻的冲合对", [])),
+            "examples": len(raw.get("例证", [])),
+        },
+        "evidence": {
+            "rule": "传统规则：纳支、世应、六冲六合",
+            "formal": "形式推导：全盘三对归约、单爻换类、状态区分下界",
+            "text": "原书例证：大壮之巽、大壮之泰、乾之小畜等",
+            "boundary": "只复原规则与形式关系；不是现实预测，也不是统计检验。",
+        },
     }
 
 
@@ -1948,9 +2033,8 @@ def build_event_index(history_chains):
     raw = load("events.sample.json")
     events = raw["events"] if isinstance(raw, dict) else raw
     chain_by_event = {c["event"]["id"]: c for c in history_chains["chains"]}
-    three_raw = load("research/three_dim_extended.json")["events"]
-    three_by_id = {r["id"]: r for r in three_raw}
-    assert len(three_raw) == 154, "三维底表应为 154 条"
+    dim = load_three(ROOT, events)
+    three_by_id = dim["by_id"]
 
     month_note = {
         "computed_exact": "节气月 · 精确",
@@ -2052,17 +2136,14 @@ def build_event_index(history_chains):
     rows.sort(key=lambda r: (r["dateKey"], r["id"]))
     assert rows, "事件入口不得为空"
     assert any(r["id"] == "EVT-0020" for r in rows)
-    ev_by_id = {e["id"]: e for e in events}
-    for r in three_raw:
-        ev = ev_by_id.get(r["id"])
-        assert ev is not None, "三维底表引用未知事件 %s" % r["id"]
-        sc = ev["evaluation"]["score"]
-        sign = 0 if sc is None else (1 if sc > 0 else (-1 if sc < 0 else 0))
-        assert r["sign"] == sign, "三维方向与主库评分不一致: %s" % r["id"]
-        assert r["magnitude"] == ev.get("impact_weight"), "三维规模与影响权重不一致: %s" % r["id"]
-        assert 1 <= int(r["turbulence"]) <= 5
-        assert r["basis"] in ("manual", "evidence", "heuristic")
     years = [int(r["dateKey"][:4]) for r in rows]
+    three_meta = dict(dim["meta"])
+    three_meta["index_registered"] = sum(
+        1 for r in rows if r.get("three") and r["three"].get("turbulence") is not None)
+    three_meta["index_total"] = len(rows)
+    three_meta["index_score_known"] = sum(1 for r in rows if r.get("score") is not None)
+    three_meta["index_impact_known"] = sum(1 for r in rows if r.get("impact_weight") is not None)
+    three_meta["total"] = len(events)
     return {
         "criteria": "A 级 · 日精度 · 精确日期",
         "event_total": len(events),
@@ -2072,14 +2153,8 @@ def build_event_index(history_chains):
         "quick": ["EVT-0020", "EVT-0182", "EVT-0195"],
         "date_min": "0001-01-01",
         "date_max": "9999-12-31",
-        "three_meta": {
-            "registered": len(three_raw),
-            "index_registered": sum(1 for r in rows if r.get("three")),
-            "index_total": len(rows),
-            "score_known": sum(1 for r in rows if r.get("score") is not None),
-            "impact_known": sum(1 for r in rows if r.get("impact_weight") is not None),
-            "total": len(events),
-        },
+        "three_meta": three_meta,
+        "three_axes": dim["axes"],
         "events": rows,
     }
 
@@ -2116,7 +2191,7 @@ def file_sha(rel, n=12):
     return h.hexdigest()[:n]
 
 
-def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx):
+def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx, three_meta):
     local = {}
     external = set()
 
@@ -2151,6 +2226,8 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx
     add("codex-research/候选理论v0.1复算.json", "候选理论复算")
     add("codex-research/65-术数学候选理论v0.2.md", "候选理论 v0.2")
     add("codex-research/候选理论v0.2复算.json", "候选理论 v0.2 复算")
+    add("codex-research/纳支合冲复算.json", "纳支合冲复算")
+    add("codex-research/60-易占状态与取辞规则.md", "卦变取辞")
     add("codex-research/象数与运气状态复核.json", "运气状态复核")
     add("codex-research/象数动力复算.json", "象数动力复算")
     add("codex-research/30-太乙的分野灾象与分层应期.md", "玄武门研究链")
@@ -2268,6 +2345,12 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx
             "used": "面板读法与边界",
         },
         {
+            "path": "codex-research/纳支合冲复算.json", "role": "纳支合冲复算",
+            "version": "64 卦/14 对", "date": "2026-12-02",
+            "counts": "64 盘 · 14 单爻对 · 7 例",
+            "used": "纳支合冲轻量入口",
+        },
+        {
             "path": "research/E-TF02_result_20260616.json", "role": "E-TF02 阴遁初录",
             "version": "2026-06-16 初录", "date": "2026-12-02",
             "counts": "N=36 · A 23/31 · B 11/11 · C 26/31",
@@ -2337,9 +2420,14 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx
         },
         {
             "path": "research/three_dim_extended.json", "role": "事件级过程剧烈度底表",
-            "version": "arc ∪ 权重≥4", "date": "2026-11-30",
-            "counts": "154 条 · evidence 73 / manual 81 · 过程仅此范围",
-            "used": "事件级方向 / 规模 / 过程剧烈度",
+            "version": three_meta.get("schema", "three_dim_extended/2"),
+            "date": three_meta.get("generated_at", "2026-12-02"),
+            "counts": "%d 条 · 过程已登记 %d · 空评分 %d" % (
+                three_meta.get("counts", {}).get("rows", 0),
+                three_meta.get("counts", {}).get("process_known", 0),
+                three_meta.get("counts", {}).get("sign_unknown", 0)),
+            "used": "事件级方向 / 规模 / 过程剧烈度" +
+                    ("；底表与主库版本需重生成" if three_meta.get("stale") else ""),
         },
         {
             "path": "research/三维评价与影响归属.md", "role": "旧三轴定义与归属",
@@ -2418,7 +2506,8 @@ def build_payload():
     ezx = build_ezx()
     history_chains = build_history_chains()
     event_entry = build_event_index(history_chains)
-    audit = build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx)
+    audit = build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx,
+                        event_entry["three_meta"])
     payload = {
         "meta": build_meta(),
         "layers": LAYERS,
@@ -2430,9 +2519,11 @@ def build_payload():
         "math": core["math"],
         "hypotheses": hyps,
         "deduction": build_deduction(core),
+        "nayin": build_nayin(),
         "candidate": candidate,
         "candidate_v02": candidate_v02,
         "event_entry": event_entry,
+        "three_axes": event_entry.get("three_axes", {}),
         "stats": stats,
         "ezx": ezx,
         "audit": audit,
@@ -2645,6 +2736,44 @@ TEMPLATE = r"""<!DOCTYPE html>
   .path-aside h4 { margin: 0 0 6px; font-family: var(--mono); font-size: 10.5px; color: var(--gold-dim); letter-spacing: .1em; font-weight: 400; }
   .path-aside p { margin: 0 0 8px; color: #bdb7a9; font-size: 11.5px; }
   @media (max-width: 900px) { .path-layout { grid-template-columns: 1fr; } }
+  .ny-controls { gap: 8px 14px; }
+  .ny-line-btns { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ny-line { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: 4px 8px; font-size: 11px; cursor: pointer; }
+  .ny-line:hover { color: var(--gold-soft); border-color: var(--gold-dim); }
+  .ny-line.on { color: var(--gold); border-color: var(--gold-dim); background: rgba(201,169,110,.08); }
+  .ny-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr); gap: 16px; align-items: start; margin-top: 12px; }
+  .ny-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ny-card { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; min-width: 0; }
+  .ny-card h4 { margin: 0; font-size: 14px; color: #ded8c9; }
+  .ny-card .sub { color: var(--faint); font-size: 10.5px; }
+  .ny-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 11px; }
+  .ny-table th { color: var(--faint); font-weight: 400; font-size: 10px; padding: 4px 5px; border-bottom: 1px solid var(--line); text-align: center; }
+  .ny-table td { padding: 4px 5px; border-bottom: 1px solid var(--line); text-align: center; color: #d3cdbf; }
+  .ny-table tr.moving { background: rgba(201,169,110,.07); }
+  .ny-table td.pos { color: var(--faint); font-family: var(--mono); }
+  .ny-rel.he { color: var(--gold-soft); }
+  .ny-rel.chong { color: var(--bronze); }
+  .ny-rel.none { color: var(--faint); }
+  .ny-whole { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 11px; color: var(--muted); }
+  .ny-whole b { color: var(--gold-soft); font-weight: 500; }
+  .ny-side { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .ny-side h4 { margin: 0 0 6px; font-family: var(--mono); font-size: 10.5px; color: var(--gold-dim); letter-spacing: .1em; font-weight: 400; }
+  .ny-side p { margin: 0 0 8px; color: #bdb7a9; font-size: 11.5px; line-height: 1.75; }
+  .ny-case { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .ny-case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ny-case-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; }
+  .ny-case-card .k { color: var(--gold-dim); font-family: var(--mono); font-size: 10px; letter-spacing: .08em; }
+  .ny-case-card p { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+  .evidence-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+  .ev-tag { font-size: 9.5px; border: 1px solid; border-radius: 999px; padding: 0 7px; line-height: 17px; }
+  .ev-tag.rule { color: var(--gold); border-color: var(--gold-dim); }
+  .ev-tag.math { color: var(--jade); border-color: var(--jade-dim); }
+  .ev-tag.text { color: var(--steel); border-color: var(--steel-dim); }
+  .ev-tag.none { color: var(--faint); border-color: var(--line2); }
+  @media (max-width: 900px) {
+    .ny-layout { grid-template-columns: 1fr; }
+    .ny-pair, .ny-case-grid { grid-template-columns: 1fr; }
+  }
   .path-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; margin: 12px 0 16px; }
   .path-stats b { color: var(--gold-soft); font-family: var(--mono); font-weight: 400; }
   .path-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -3257,7 +3386,8 @@ TEMPLATE = r"""<!DOCTYPE html>
         <h2>推演术数：规则如何运行</h2>
         <p class="sec-desc">
           以下均为<strong>仓库已有规则或形式模型</strong>的可操作呈现。十二消息与卦变路径用于观察状态与最短路径；
-          五运六气按年干支读取；周期叠加与迟一格校正展示模型内的算术关系。推演结果不是历史预测。
+          五运六气按年干支读取；周期叠加与迟一格校正展示模型内的算术关系。本区只展示传统规则与形式模型；
+          原创候选假说见候选理论区，现实实证见实证区。推演结果不是历史预测，形式推导不能当作现实预测已经成立。
         </p>
       </div>
       <span class="sec-layer">推演术数 · 规则模型</span>
@@ -3265,6 +3395,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="subtabs" id="dedTabs">
       <button data-panel="msg" class="on">十二消息</button>
       <button data-panel="path">卦变路径</button>
+      <button data-panel="nayin">纳支合冲</button>
       <button data-panel="yunqi">五运六气</button>
       <button data-panel="cycle">周期叠加</button>
       <button data-panel="delay">动态校正</button>
@@ -3305,6 +3436,27 @@ TEMPLATE = r"""<!DOCTYPE html>
             <p>当两个端点阳数不同，模型不适用；页面会直接提示，不强行给路径。</p>
           </aside>
         </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-nayin">
+      <div class="panel-box">
+        <h3>纳支合冲：整盘与局部</h3>
+        <p class="fine">选本卦与动爻，查看六爻纳支、变卦、整卦合冲与动爻本位的局部关系。纳支与六冲六合是传统规则；全盘归约与换类约束是形式推导；原书案例只复原作者的判断，不是现实预测。</p>
+        <div class="evidence-strip">
+          <span class="ev-tag rule">传统规则</span><span class="ev-tag math">形式推导</span>
+          <span class="ev-tag text">原书例证</span><span class="ev-tag none">非现实预测</span>
+        </div>
+        <div class="controls ny-controls">
+          <label for="nyHex">本卦</label><select id="nyHex"></select>
+          <div class="ny-line-btns" id="nyLines"></div>
+          <button class="ghost" id="nyClear">清除动爻</button>
+        </div>
+        <div class="ny-layout">
+          <div id="nyBoard"></div>
+          <aside class="ny-side" id="nySide"></aside>
+        </div>
+        <div class="ny-case" id="nyCase"></div>
       </div>
     </div>
 
@@ -3920,10 +4072,11 @@ const D = __PAYLOAD__;
     $("#eventNearby").innerHTML = '<span class="lbl">邻近</span>' + out.join("");
   }
 
-  const ET_DIR = { "-1": "负向", "0": "中性", "1": "正向" };
-  const ET_MAG = { 1: "轻微", 2: "较小", 3: "中等", 4: "较大", 5: "决定性" };
-  const ET_TURB = { 1: "平缓", 2: "较平缓", 3: "中等", 4: "较剧烈", 5: "剧烈断裂" };
-  const ET_BASIS = { manual: "人工脉络", evidence: "史实逐条", heuristic: "启发式待核", derived: "评分/权重直读" };
+  const AX3 = D.three_axes || {};
+  const ET_DIR = (AX3.direction || {}).labels || {};
+  const ET_MAG = (AX3.scale || {}).labels || {};
+  const ET_TURB = (AX3.process || {}).labels || {};
+  const ET_BASIS = (AX3.basis || {}).labels || {};
 
   function etCell(k, v, cls, s) {
     return '<div class="et-cell"><div class="k">' + esc(k) + '</div><div class="v ' + (cls || "") +
@@ -3941,7 +4094,7 @@ const D = __PAYLOAD__;
     const meta = EVENT_ENTRY.three_meta || {};
     const dir = s == null ? "未知" : ET_DIR[s];
     const dirCls = s === -1 ? "neg" : s === 1 ? "pos" : s === 0 ? "neu" : "unknown";
-    const basisNote = reg
+    const basisNote = (reg && turb != null)
       ? "依据：" + (ET_BASIS[basis] || basis) + (reg.turb_note ? " · " + reg.turb_note : "") +
         " · 过程已登记 " + (meta.index_registered == null ? 0 : meta.index_registered) +
         "/" + (meta.index_total == null ? 0 : meta.index_total)
@@ -3949,14 +4102,15 @@ const D = __PAYLOAD__;
     return '<div class="event-three">' +
       '<div class="event-three-head"><b>三维影响</b><span>方向 · 规模 · 过程 · 社会动荡；证据等级单列</span></div>' +
       '<div class="event-three-grid">' +
-        etCell("方向", dir, dirCls, "净后果" + (e.contested ? " · 评分有争议" : "")) +
+        etCell("方向", dir, dirCls, sc == null ? "未评价 · 不并入中性" :
+          "净后果" + (e.contested ? " · 评分有争议" : "")) +
         etCell("影响规模", mag == null ? "—" : mag + "/5", mag == null ? "unknown" : "",
           mag == null ? "未评估" : (ET_MAG[mag] || "") + " · 长期影响") +
         etCell("过程剧烈度", turb == null ? "未登记" : turb + "/5", turb == null ? "unknown" : "",
           turb == null ? "不推断" : (ET_TURB[turb] || "") + " · 事件级过程") +
         etCell("社会动荡", "未登记", "unknown", "区域-时间口径 · 待构造") +
       "</div>" +
-      '<div class="et-note">过程是事件级旧底表，不等于社会动荡；社会动荡按修正版区域-时间口径尚未登记。' +
+      '<div class="et-note">空评分记未知，不并入中性；过程是事件级旧底表，不等于社会动荡；社会动荡按修正版区域-时间口径尚未登记；概念独立不等于统计不相关。' +
         esc(basisNote) + "</div>" +
       '<div class="et-note">证据等级 ' + esc(e.grade) +
         " 只表示来源/日期可靠性，不是历史重要性。</div>" +
@@ -4620,6 +4774,108 @@ const D = __PAYLOAD__;
   /* ------------------------------------------------------------------ */
   const YQ = D.deduction.yunqi.rows;
   let yqIndex = 0;
+
+  const NY = D.nayin || { hexagrams: [], he_pairs: [], chong_pairs: [], cases: [], counts: {} };
+  const NY_BY_BITS = {}, NY_BY_NAME = {};
+  NY.hexagrams.forEach((h) => { NY_BY_BITS[h.bits] = h; NY_BY_NAME[h.name] = h; });
+  let nyName = NY.cases.length ? NY.cases[0].name : (NY.hexagrams[0] || {}).name;
+  const nyMoving = new Set(NY.cases.length ? NY.cases[0].moving : [4]);
+  const NY_POS = ["初", "二", "三", "四", "五", "上"];
+
+  function nyRelation(a, b) {
+    const hit = (p) => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a);
+    if ((NY.he_pairs || []).some(hit)) return { t: "合", cls: "he" };
+    if ((NY.chong_pairs || []).some(hit)) return { t: "冲", cls: "chong" };
+    return { t: "—", cls: "none" };
+  }
+
+  function nyFlip(bits, moving) {
+    const arr = bits.split("");
+    moving.forEach((m) => { arr[m - 1] = arr[m - 1] === "1" ? "0" : "1"; });
+    return arr.join("");
+  }
+
+  function nyCard(h, label) {
+    return '<div class="ny-card"><h4>' + esc(h.name) + ' <span class="sub">' + esc(label) + "</span></h4>" +
+      '<div class="sub">' + esc(h.palace) + "宫 · " + esc(h.generation) + " · 世 " + h.shi + " 应 " + h.ying + "</div>" +
+      '<div class="sub" style="margin-top:4px;">卦画（初→上）<span class="mono">' + esc(h.bits) + "</span></div>" +
+      '<div class="sub">纳支（初→上）<span class="serif">' + esc(h.nayin.split("").join(" ")) + "</span></div>" +
+      '<div class="sub">整盘 <b style="color:var(--gold-soft);font-weight:400;">' + esc(h.whole) +
+      "</b> · 阳爻 " + h.yang + "</div></div>";
+  }
+
+  function renderNayin() {
+    if (!NY.hexagrams.length) return;
+    const h = NY_BY_NAME[nyName] || NY.hexagrams[0];
+    const moving = Array.from(nyMoving).sort((a, b) => a - b);
+    const nh = NY_BY_BITS[nyFlip(h.bits, moving)] || h;
+
+    $("#nyLines").innerHTML = NY_POS.map((p, i) => {
+      const n = i + 1;
+      return '<button class="ny-line' + (nyMoving.has(n) ? " on" : "") + '" data-line="' + n +
+        '" aria-pressed="' + (nyMoving.has(n) ? "true" : "false") + '">' + p + "爻</button>";
+    }).join("");
+
+    const rows = [6, 5, 4, 3, 2, 1].map((n) => {
+      const i = n - 1, isMoving = nyMoving.has(n);
+      const rel = isMoving ? nyRelation(h.nayin[i], nh.nayin[i]) : { t: "—", cls: "none" };
+      return '<tr class="' + (isMoving ? "moving" : "") + '"><td class="pos">' + NY_POS[i] + "</td>" +
+        "<td>" + esc(h.nayin[i]) + "</td><td>" + (isMoving ? "动" : "—") + "</td>" +
+        "<td>" + esc(nh.nayin[i]) + '</td><td class="ny-rel ' + rel.cls + '">' + rel.t + "</td></tr>";
+    }).join("");
+
+    $("#nyBoard").innerHTML =
+      '<div class="ny-pair">' + nyCard(h, "本卦") + nyCard(nh, moving.length ? "变卦" : "同盘") + "</div>" +
+      '<div class="ny-whole">整盘：<b>' + esc(h.whole) + "</b> → <b>" + esc(nh.whole) +
+      "</b> · 动爻 " + (moving.length ? moving.map((n) => NY_POS[n - 1]).join("、") : "无") + "</div>" +
+      '<table class="ny-table"><thead><tr><th>爻位</th><th>本卦纳支</th><th>动</th><th>变卦纳支</th><th>局部</th></tr></thead><tbody>' +
+      rows + "</tbody></table>";
+
+    $("#nySide").innerHTML = "<h4>读法 · 规则与边界</h4>" +
+      "<p>整盘合冲看三对同位纳支：任一对相冲则整盘六冲，任一对相合则整盘六合，其余为单盘“其余”。</p>" +
+      "<p>动爻只翻转本爻阴阳；变卦重取六位。局部关系只看本爻地支与变爻地支。</p>" +
+      "<p>同动四爻也可能落到不同整盘类别；类别不能由当前标签与动爻数唯一推出。本入口只判合/冲，其余标为非合冲，不细分六害等关系。</p>" +
+      '<div class="fine">' + (NY.counts.hexagrams || "—") + " 盘 · " +
+      (NY.counts.single_move_pairs || "—") + " 对单爻冲合 · " +
+      (NY.counts.examples || "—") + " 条原书例证。传统规则 + 形式推导 + 文本例证；不含原创候选假说或现实实证结论。" +
+      '<br>来源：<a href="codex-research/纳支合冲复算.json" target="_blank" rel="noopener">纳支合冲复算.json</a> · ' +
+      '<a href="codex-research/65-术数学候选理论v0.2.md" target="_blank" rel="noopener">v0.2 第十四节</a></div>';
+
+    $("#nyCase").innerHTML = '<div class="ny-case-grid">' + NY.cases.map((c) =>
+      '<button class="ny-case-card" data-ny-case="' + esc(c.name) + '" style="text-align:left;cursor:pointer;color:inherit;font:inherit">' +
+      '<div class="k">' + esc(c.name) + " · 四爻动</div>" +
+      "<p>" + esc(c.name) + " → " + esc(c.changed) + "：" + esc(c.whole_before) + " → " + esc(c.whole_after) +
+      "；四爻 " + esc(c.branch_before) + "→" + esc(c.branch_after) + "，局部 " +
+      (c.local === "—" ? "非合冲" : esc(c.local)) + "。</p>" +
+      '<span class="fine">载入此例 →</span></button>').join("") + "</div>" +
+      '<p class="fine" style="margin:8px 0 0;">两例同动四爻，整盘一为六合、一为其余；局部一为非合冲、一为合。整盘类别不能由单爻关系或动爻数推出，局部也不能替代整盘。</p>';
+  }
+
+  function setupNayin() {
+    const sel = $("#nyHex");
+    if (!sel || !NY.hexagrams.length) return;
+    sel.innerHTML = NY.hexagrams.map((h) =>
+      '<option value="' + esc(h.name) + '">' + esc(h.name) + " · " + esc(h.upper) + "上" + esc(h.lower) + "下</option>").join("");
+    sel.value = nyName;
+    sel.addEventListener("change", function () { nyName = this.value; renderNayin(); });
+    $("#nyClear").addEventListener("click", () => { nyMoving.clear(); renderNayin(); });
+    $("#nyLines").addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-line]");
+      if (!b) return;
+      const n = Number(b.getAttribute("data-line"));
+      if (nyMoving.has(n)) nyMoving.delete(n); else nyMoving.add(n);
+      renderNayin();
+    });
+    $("#nyCase").addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-ny-case]");
+      if (!b) return;
+      nyName = b.getAttribute("data-ny-case");
+      nyMoving.clear(); nyMoving.add(4);
+      sel.value = nyName;
+      renderNayin();
+    });
+    renderNayin();
+  }
 
   function renderYqGrid() {
     $("#yqGrid").innerHTML = YQ.map((r, i) =>
@@ -5888,6 +6144,7 @@ const D = __PAYLOAD__;
 
   renderMsgGrid(); renderMsgDetail(); renderYangChart();
   setupPathSelects(); renderPath();
+  setupNayin();
   renderYqGrid(); renderYqDetail();
   renderCycle(); renderCycleDetail();
   renderDelay();

@@ -11,6 +11,10 @@
 
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from three_dim import AXES as THREE_AXES, attach as attach_three, load as load_three  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DATA = os.path.join(ROOT, "events.sample.json")
@@ -164,6 +168,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .tm-dir.neg { color: var(--red); }
   .tm-dir.pos { color: var(--green); }
   .tm-dir.neu { color: var(--muted); }
+  .tm-dir.unknown { color: var(--faint); border-bottom: 1px dashed var(--line); }
   .tm-sub { color: var(--muted); font-size: 10px; }
   .tm-sub b { color: #d9d3c5; font-weight: 500; font-family: var(--mono); }
   .tm-sub .unknown { color: var(--muted); border-bottom: 1px dashed var(--line); }
@@ -212,6 +217,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .ta-dir.neg { color: var(--red); }
   .ta-dir.pos { color: var(--green); }
   .ta-dir.neu { color: var(--muted); }
+  .ta-dir.unknown { color: var(--faint); border-bottom: 1px dashed var(--line); }
   .ta-meter { display: inline-flex; gap: 2px; }
   .ta-meter i { width: 13px; height: 7px; border-radius: 1px; background: rgba(255,255,255,.08); }
   .ta-meter.mag i.on { background: var(--gold); }
@@ -370,7 +376,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   <footer>
     数据文件：events.sample.json（已核验统计与扩展探索样本见页首）· 校验工具：tools/ganzhi.py + tools/audit.py ·
     数据源调查：sources.md · 核验记录：validation.md · 数据修订记录：revision_log.md<br>
-    事件级过程底表：research/three_dim_extended.json（154/1003） ·
+    事件级过程底表：research/three_dim_extended.json ·
     社会动荡按《动荡度量_三维修正》区域-时间口径未登记 ·
     旧三轴定义：research/三维评价与影响归属.md<br>
     本页为研究对象视图：评分是可修改的分析标签，不代表唯一历史判断；证据等级不等于历史重要性；近似日期不进入已核验/扩展统计。
@@ -483,6 +489,18 @@ function loadDataset() {
     if (raw) {
       const d = JSON.parse(raw);
       if (validateDataset(d)) { localStorage.removeItem(DATA_KEY); return { data: EMBEDDED_RAW, imported: false }; }
+      // 三维是当前页面构建期的派生展示，不随导入数据回灌；导入包只保留主库字段。
+      d.events.forEach((e) => { delete e.three; });
+      if (d.meta) {
+        d.meta.three_axes = EMBEDDED_RAW.meta.three_axes;
+        d.meta.three_dim = {
+          loaded: false, stale: false,
+          counts: { rows: 0, sign_known: 0, sign_unknown: 0,
+            magnitude_known: 0, magnitude_unknown: 0,
+            process_known: 0, process_unknown: 0, basis: {} },
+          checks: {}, source: {}
+        };
+      }
       // 旧导入缓存处理：导入数据版本低于页面内嵌版本时自动失效，避免陈旧数据覆盖新库；
       // 个人评分层（USER_KEY）独立存储，不受影响。
       const embeddedV = (EMBEDDED_RAW.meta || {}).version;
@@ -522,10 +540,11 @@ function scoreText(score) {
   return score > 0 ? "+" + score : String(score);
 }
 
-const DIR_LABEL = { "-1": "负向", "0": "中性", "1": "正向" };
-const MAG_LABEL = { 1: "轻微", 2: "较小", 3: "中等", 4: "较大", 5: "决定性" };
-const TURB_LABEL = { 1: "平缓", 2: "较平缓", 3: "中等", 4: "较剧烈", 5: "剧烈断裂" };
-const BASIS_LABEL = { manual: "人工脉络", evidence: "史实逐条", heuristic: "启发式待核", derived: "评分/权重直读" };
+const AX = RAW.meta.three_axes || {};
+const DIR_LABEL = (AX.direction || {}).labels || {};
+const MAG_LABEL = (AX.scale || {}).labels || {};
+const TURB_LABEL = (AX.process || {}).labels || {};
+const BASIS_LABEL = (AX.basis || {}).labels || {};
 
 function threeInfo(ev) {
   const sc = ev.evaluation ? ev.evaluation.score : null;
@@ -988,6 +1007,7 @@ function openDetail(id) {
 
   const t = threeInfo(ev);
   const td = RAW.meta.three_dim || {};
+  const tc = td.counts || {};
   const threeNote = t.registered
     ? "依据：" + (BASIS_LABEL[t.basis] || t.basis) + (t.note ? " · " + esc(t.note) : "")
     : "方向与规模由研究默认评分、影响权重直接读取；过程剧烈度未登记，保持未知。";
@@ -996,7 +1016,8 @@ function openDetail(id) {
     '<div class="three-axis">' +
       '<div class="ta-row"><span class="ta-k">方向</span><span class="ta-dir ' + dirClass(t.sign) + '">' +
         (t.sign == null ? "未知（未评价）" : DIR_LABEL[t.sign]) + "</span>" +
-        '<span class="ta-note">净后果' + (evl.contested ? " · 评分有争议" : "") + "</span></div>" +
+        '<span class="ta-note">' + (t.sign == null ? "未评价 · 不并入中性" :
+          "净后果" + (evl.contested ? " · 评分有争议" : "")) + "</span></div>" +
       '<div class="ta-row"><span class="ta-k">规模</span>' + meter(t.magnitude, "mag") +
         '<span class="ta-v">' + (t.magnitude == null ? "—" : t.magnitude + "/5") + "</span>" +
         '<span class="ta-note">' + (t.magnitude == null ? "未评估" : (MAG_LABEL[t.magnitude] || "") + " · 长期历史影响") + "</span></div>" +
@@ -1011,7 +1032,8 @@ function openDetail(id) {
       esc(ev.evidence_grade) + "</b> 只表示来源与日期可靠性，不参与以上各轴；个人评分/权重不改写底表。</div>" +
     '<div class="ta-note-line"><a href="research/动荡度量_三维修正_20260616.md" target="_blank" rel="noopener">三维修正口径</a> · ' +
       '<a href="research/三维评价与影响归属.md" target="_blank" rel="noopener">旧三轴定义</a> · 过程已登记 ' +
-      (td.registered == null ? 0 : td.registered) + "/" + (td.total == null ? EVENTS.length : td.total) + "</div></div>";
+      (tc.process_known == null ? "—" : tc.process_known) + "/" + (RAW.meta.counts.total || EVENTS.length) +
+      (td.stale ? ' · <span style="color:var(--bronze)">底表与主库版本需重生成</span>' : "") + "</div></div>";
 
   const arcHtml = ev.historical_arc ? (() => {
     const arc = ev.historical_arc;
@@ -1349,10 +1371,16 @@ function init() {
     " · 生成于 " + meta.generated_at + (LOADED.imported ? " · 【已载入导入数据】" : "");
 
   const td = meta.three_dim || {};
-  $("threeHint").innerHTML = "三维影响：方向=研究默认评分的符号（" + (td.score_known == null ? "—" : td.score_known) +
-    "/" + (td.total || meta.counts.total) + "），规模=影响权重（" + (td.impact_known == null ? "—" : td.impact_known) +
-    "/" + (td.total || meta.counts.total) + "），过程=事件级过程剧烈度（" + (td.registered == null ? 0 : td.registered) +
-    "/" + (td.total || meta.counts.total) + " 已登记）；社会动荡=区域-时间口径未登记，保持未知。证据等级 A/B/C 只表示来源/日期可靠性，不是历史重要性；过程剧烈度也不等于社会动荡。";
+  const tc = td.counts || {};
+  const total = meta.counts.total;
+  $("threeHint").innerHTML = td.loaded === false
+    ? "导入数据：方向/规模按导入字段读取；过程剧烈度未登记，社会动荡未登记。证据等级 A/B/C 只表示来源/日期可靠性，不是历史重要性。"
+    : "三维影响：方向=研究默认评分符号（" + (tc.sign_known == null ? "—" : tc.sign_known) +
+      "/" + total + "；空评分 " + (tc.sign_unknown == null ? "—" : tc.sign_unknown) + " 记未知，不并入中性），规模=影响权重（" +
+      (tc.magnitude_known == null ? "—" : tc.magnitude_known) + "/" + total + "），过程=事件级过程剧烈度（" +
+      (tc.process_known == null ? 0 : tc.process_known) + "/" + total +
+      " 已登记）；社会动荡=区域-时间口径未登记，保持未知。证据等级 A/B/C 只表示来源/日期可靠性，不是历史重要性；过程剧烈度也不等于社会动荡；概念独立不等于统计不相关。" +
+      (td.stale ? " 底表与主库版本需重生成。" : "");
 
   $("notice").innerHTML =
     "研究对象而非终稿：评分是可修改的分析标签。<b>默认统计模式=扩展探索</b>（非节点·非近似·非C级，" +
@@ -1399,43 +1427,11 @@ init();
 
 
 def attach_three_dim(data):
-    """把已登记的三维影响并入页面数据；不写回正本，未登记项保持缺失。"""
-    path = os.path.join(ROOT, "research", "three_dim_extended.json")
-    if not os.path.exists(path):
-        data["meta"]["three_dim"] = {"registered": 0, "total": len(data["events"])}
-        return
-    with open(path, encoding="utf-8") as f:
-        raw = json.load(f)
-    rows = raw.get("events", [])
-    by_id = {e["id"]: e for e in data["events"]}
-    assert len(rows) == 154, "三维底表应为 154 条"
-    basis = {}
-    for r in rows:
-        ev = by_id.get(r["id"])
-        assert ev is not None, "三维底表引用未知事件 %s" % r["id"]
-        sc = ev["evaluation"]["score"]
-        sign = 0 if sc is None else (1 if sc > 0 else (-1 if sc < 0 else 0))
-        assert r["sign"] == sign, "三维方向与主库评分不一致: %s" % r["id"]
-        assert r["magnitude"] == ev.get("impact_weight"), "三维规模与影响权重不一致: %s" % r["id"]
-        assert 1 <= int(r["turbulence"]) <= 5, "过程剧烈度越界: %s" % r["id"]
-        assert r["basis"] in ("manual", "evidence", "heuristic"), "未知三维依据: %s" % r["id"]
-        basis[r["basis"]] = basis.get(r["basis"], 0) + 1
-        ev["three"] = {
-            "sign": r["sign"],
-            "magnitude": r["magnitude"],
-            "turbulence": r["turbulence"],
-            "basis": r["basis"],
-            "turb_note": r.get("turb_note") or "",
-        }
-    data["meta"]["three_dim"] = {
-        "registered": len(rows),
-        "total": len(data["events"]),
-        "basis": basis,
-        "score_known": sum(1 for e in data["events"] if e["evaluation"]["score"] is not None),
-        "impact_known": sum(1 for e in data["events"] if e.get("impact_weight") is not None),
-        "source": "research/three_dim_extended.json",
-        "note": "sign=评分符号；magnitude=影响权重；turbulence=事件级过程剧烈度，仅已登记项有值；社会动荡按区域-时间口径未登记。",
-    }
+    """用共享加载层并入三维记录；不写回正本，未知值保持 None。"""
+    dim = load_three(ROOT, data["events"])
+    attach_three(data["events"], dim)
+    data["meta"]["three_dim"] = dim["meta"]
+    data["meta"]["three_axes"] = dim["axes"]
 
 
 def main():

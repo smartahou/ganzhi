@@ -2,6 +2,10 @@
 """生成 dial.html: 六十甲子圆盘视图 (年干支=扇区, 半径=年代, 颜色=评价)"""
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from three_dim import attach as attach_three, load as load_three  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "events.sample.json")
@@ -122,7 +126,7 @@ TEMPLATE = """<!DOCTYPE html>
     <strong>读图：</strong>同一扇区的点 = 同一年干支，相隔 60 年一颗，沿辐条由内向外；外圈刻度与年干支一一对应。
     颜色=五档评价（灰色实心=已评价中性；深灰=未评价）；空心点=节点，细环=评价有争议。悬停查看详情，点击固定提示框；<b>点击扇区</b>可看该干支全部事件并跳转表格筛选；
     <b>滚轮缩放、双击复位</b>。注意：扇区角度与半径均由年份机械决定，排布规律本身不是统计发现。<br>
-    <b>三维：</b>方向=评分符号，规模=影响权重；过程=事件级旧底表（154/1003），社会动荡按<a href="research/动荡度量_三维修正_20260616.md" target="_blank" rel="noopener" style="color:inherit">区域-时间口径</a>未登记；证据等级 A/B/C 只表示来源/日期可靠性，不是历史重要性。
+    <b>三维：</b>方向=评分符号，规模=影响权重；空评分记未知，不并入中性；过程=事件级旧底表（已登记 <span id="threeCoverage">—</span>），社会动荡按<a href="research/动荡度量_三维修正_20260616.md" target="_blank" rel="noopener" style="color:inherit">区域-时间口径</a>未登记；证据等级 A/B/C 只表示来源/日期可靠性，不是历史重要性；概念独立不等于统计不相关。
   </div>
 </div>
 <div id="tip"></div>
@@ -321,9 +325,11 @@ const DATA = {data};
       ' · ' + yr + ' · ' + ev.gregorian.display + '</div>' +
       '<div class="t-line">' + ev.period + ' · ' + ev.category + ' · ' + (s === "?" ? "未评价（score=null：进事实频率、不进吉凶统计）" : "评分 " + s + " " + sn) + '</div>' +
       (() => {
+        const AX = DATA.meta.three_axes || {};
+        const DL = (AX.direction || {}).labels || {};
         const sc = ev.evaluation.score;
         const sign = sc == null ? null : (sc > 0 ? 1 : sc < 0 ? -1 : 0);
-        const dir = sign == null ? "未评价" : (sign < 0 ? "负向" : sign > 0 ? "正向" : "中性") +
+        const dir = (sign == null ? ((AX.direction || {}).unknown || "未知") : (DL[sign] || "")) +
           (ev.evaluation.contested ? "（争议）" : "");
         const mag = ev.impact_weight == null ? "未评估" : ev.impact_weight + "/5";
         const turb = ev.three ? ev.three.turbulence + "/5" : "未登记";
@@ -481,6 +487,10 @@ const DATA = {data};
     " · 覆盖年干支 " + new Set(DATA.events.map(e => e.ganzhi.year).filter(Boolean)).size + "/60" +
     " · 数据 v" + meta.version + "（" + meta.generated_at + "）";
 
+  const tm = DATA.meta.three_dim || {}, tc = tm.counts || {};
+  const cov = document.getElementById("threeCoverage");
+  if (cov) cov.textContent = (tc.process_known == null ? "—" : tc.process_known) + "/" + DATA.events.length;
+
   // 深链：dial.html?gz=甲子
   const gzParam = new URLSearchParams(location.search).get("gz");
   if (gzParam && gzIndex(gzParam) >= 0) {
@@ -497,29 +507,10 @@ def main():
     with open(SRC, encoding="utf-8") as f:
         data = json.load(f)
 
-    three_path = os.path.join(ROOT, "research", "three_dim_extended.json")
-    three_raw = []
-    if os.path.exists(three_path):
-        with open(three_path, encoding="utf-8") as f:
-            three_raw = json.load(f).get("events", [])
-    assert len(three_raw) == 154, "三维底表应为 154 条"
-    three_by_id = {r["id"]: r for r in three_raw}
-    ev_by_id = {e["id"]: e for e in data["events"]}
-    for r in three_raw:
-        ev = ev_by_id.get(r["id"])
-        assert ev is not None, "三维底表引用未知事件 %s" % r["id"]
-        sc = ev["evaluation"]["score"]
-        sign = 0 if sc is None else (1 if sc > 0 else (-1 if sc < 0 else 0))
-        assert r["sign"] == sign, "三维方向与主库评分不一致: %s" % r["id"]
-        assert r["magnitude"] == ev.get("impact_weight"), "三维规模与影响权重不一致: %s" % r["id"]
-        assert 1 <= int(r["turbulence"]) <= 5
-        assert r["basis"] in ("manual", "evidence", "heuristic")
-    data["meta"]["three_dim"] = {
-        "registered": len(three_raw),
-        "total": len(data["events"]),
-        "score_known": sum(1 for e in data["events"] if e["evaluation"]["score"] is not None),
-        "impact_known": sum(1 for e in data["events"] if e.get("impact_weight") is not None),
-    }
+    dim = load_three(ROOT, data["events"])
+    attach_three(data["events"], dim)
+    data["meta"]["three_dim"] = dim["meta"]
+    data["meta"]["three_axes"] = dim["axes"]
 
     payload = {
         "meta": data["meta"],
@@ -542,7 +533,7 @@ def main():
                 "historical_arc": e.get("historical_arc"),
                 "evidence_grade": e["evidence_grade"],
                 "impact_weight": e.get("impact_weight"),
-                "three": three_by_id.get(e["id"]),
+                "three": e.get("three"),
                 "stats_eligible": bool(e.get("stats_eligible")),
                 "date_kind": e.get("date_kind", "exact"),
             }
