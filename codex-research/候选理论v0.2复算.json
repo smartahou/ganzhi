@@ -918,7 +918,635 @@
         "offset": 2,
         "transmissions": "申戌子"
       }
-    ]
+    ],
+    "reachability_60": {
+      "preconditions": "Fixed traditional lodge mapping and the Siku liuren fuyin first-transmission rule; no mixing with other opening modes.",
+      "checked_day_pillars": 60,
+      "already_listed_duchuan_day_pillars": 21,
+      "model_duchuan_day_pillars": 21,
+      "exact_set_and_path_match_to_list": true,
+      "first_transmission_occurrences": {
+        "寅": 6,
+        "辰": 6,
+        "巳": 15,
+        "卯": 3,
+        "申": 6,
+        "未": 3,
+        "亥": 9,
+        "丑": 9,
+        "酉": 3
+      },
+      "initial_self_to_other_anchor_count": 18,
+      "second_self_after_switch_day_pillars": [
+        "乙亥",
+        "壬午",
+        "乙酉",
+        "壬辰"
+      ],
+      "first_is_zi_count": 0,
+      "all_day_pillars": [
+        {
+          "day": "甲子",
+          "first": "寅",
+          "middle": "巳",
+          "last": "申",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "乙丑",
+          "first": "辰",
+          "middle": "丑",
+          "last": "戌",
+          "switch_anchor": true,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "丙寅",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "丁卯",
+          "first": "卯",
+          "middle": "子",
+          "last": "午",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": true,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "戊辰",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "己巳",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "庚午",
+          "first": "申",
+          "middle": "寅",
+          "last": "巳",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "辛未",
+          "first": "未",
+          "middle": "丑",
+          "last": "戌",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "壬申",
+          "first": "亥",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": true,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "癸酉",
+          "first": "丑",
+          "middle": "戌",
+          "last": "未",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "甲戌",
+          "first": "寅",
+          "middle": "巳",
+          "last": "申",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "乙亥",
+          "first": "辰",
+          "middle": "亥",
+          "last": "巳",
+          "switch_anchor": true,
+          "middle_self": true,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "丙子",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "丁丑",
+          "first": "丑",
+          "middle": "戌",
+          "last": "未",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "戊寅",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "己卯",
+          "first": "卯",
+          "middle": "子",
+          "last": "午",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": true,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "庚辰",
+          "first": "申",
+          "middle": "寅",
+          "last": "巳",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "辛巳",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "壬午",
+          "first": "亥",
+          "middle": "午",
+          "last": "子",
+          "switch_anchor": true,
+          "middle_self": true,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "癸未",
+          "first": "丑",
+          "middle": "戌",
+          "last": "未",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "甲申",
+          "first": "寅",
+          "middle": "巳",
+          "last": "申",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "乙酉",
+          "first": "辰",
+          "middle": "酉",
+          "last": "卯",
+          "switch_anchor": true,
+          "middle_self": true,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "丙戌",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "丁亥",
+          "first": "亥",
+          "middle": "未",
+          "last": "丑",
+          "switch_anchor": true,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "戊子",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "己丑",
+          "first": "丑",
+          "middle": "戌",
+          "last": "未",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "庚寅",
+          "first": "申",
+          "middle": "寅",
+          "last": "巳",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "辛卯",
+          "first": "卯",
+          "middle": "子",
+          "last": "午",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": true,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "壬辰",
+          "first": "亥",
+          "middle": "辰",
+          "last": "戌",
+          "switch_anchor": true,
+          "middle_self": true,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "癸巳",
+          "first": "丑",
+          "middle": "戌",
+          "last": "未",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "甲午",
+          "first": "寅",
+          "middle": "巳",
+          "last": "申",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "乙未",
+          "first": "辰",
+          "middle": "未",
+          "last": "丑",
+          "switch_anchor": true,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "丙申",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "丁酉",
+          "first": "酉",
+          "middle": "未",
+          "last": "丑",
+          "switch_anchor": true,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "戊戌",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "己亥",
+          "first": "亥",
+          "middle": "未",
+          "last": "丑",
+          "switch_anchor": true,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "庚子",
+          "first": "申",
+          "middle": "寅",
+          "last": "巳",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "辛丑",
+          "first": "丑",
+          "middle": "戌",
+          "last": "未",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "壬寅",
+          "first": "亥",
+          "middle": "寅",
+          "last": "巳",
+          "switch_anchor": true,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "癸卯",
+          "first": "丑",
+          "middle": "戌",
+          "last": "未",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "甲辰",
+          "first": "寅",
+          "middle": "巳",
+          "last": "申",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "乙巳",
+          "first": "辰",
+          "middle": "巳",
+          "last": "申",
+          "switch_anchor": true,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "丙午",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "丁未",
+          "first": "未",
+          "middle": "丑",
+          "last": "戌",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "戊申",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "己酉",
+          "first": "酉",
+          "middle": "未",
+          "last": "丑",
+          "switch_anchor": true,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "庚戌",
+          "first": "申",
+          "middle": "寅",
+          "last": "巳",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "辛亥",
+          "first": "亥",
+          "middle": "戌",
+          "last": "未",
+          "switch_anchor": true,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "壬子",
+          "first": "亥",
+          "middle": "子",
+          "last": "卯",
+          "switch_anchor": true,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "癸丑",
+          "first": "丑",
+          "middle": "戌",
+          "last": "未",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "甲寅",
+          "first": "寅",
+          "middle": "巳",
+          "last": "申",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "乙卯",
+          "first": "辰",
+          "middle": "卯",
+          "last": "子",
+          "switch_anchor": true,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "丙辰",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "丁巳",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "戊午",
+          "first": "巳",
+          "middle": "申",
+          "last": "寅",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "己未",
+          "first": "未",
+          "middle": "丑",
+          "last": "戌",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "庚申",
+          "first": "申",
+          "middle": "寅",
+          "last": "巳",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "辛酉",
+          "first": "酉",
+          "middle": "戌",
+          "last": "未",
+          "switch_anchor": true,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "壬戌",
+          "first": "亥",
+          "middle": "戌",
+          "last": "未",
+          "switch_anchor": true,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        },
+        {
+          "day": "癸亥",
+          "first": "丑",
+          "middle": "戌",
+          "last": "未",
+          "switch_anchor": false,
+          "middle_self": false,
+          "replace_early_return": false,
+          "reverse_two_cycle": false
+        }
+      ]
+    }
   },
   "taiyi_retrospective": {
     "source": "../research/E-GT01完整复核.json",
@@ -1019,6 +1647,809 @@
       }
     ],
     "scorable_count": 8,
-    "upper_bound_for_one_binary_per_case": 5
+    "upper_bound_for_one_binary_per_case": 5,
+    "claude_yin_provisional": {
+      "source": "../research/E-TF02_result_20260616.json",
+      "registrations": {
+        "full_registered_roles": 72,
+        "claude_initial_roles": 36
+      },
+      "initial_scores": {
+        "A": {
+          "coverage": 31,
+          "correct": 23
+        },
+        "B": {
+          "coverage": 11,
+          "correct": 11
+        },
+        "C": {
+          "coverage": 31,
+          "correct": 26
+        }
+      },
+      "sensitivity_all_guan_or_po_blocks": {
+        "score": {
+          "coverage": 31,
+          "correct": 29
+        },
+        "previous_errors_corrected": [
+          [
+            20,
+            "主大"
+          ],
+          [
+            22,
+            "主大"
+          ],
+          [
+            22,
+            "客大"
+          ],
+          [
+            27,
+            "客大"
+          ]
+        ],
+        "new_errors_created": [
+          [
+            33,
+            "客大"
+          ]
+        ],
+        "scope": "Uses Claude first-pass self labels. This rule change is post hoc."
+      },
+      "source_text_exceptions": [
+        {
+          "局": 20,
+          "将": "客参",
+          "直接关系": "值关主大，乘相",
+          "明示": "宜出兵",
+          "共用对照": "同局主大值关客参，乘相，不宜出兵征战"
+        },
+        {
+          "局": 33,
+          "将": "客大",
+          "直接关系": "值关主参，乘相",
+          "明示": "可以出兵指挥",
+          "亲自率领": "原文未具体分明，原标保留仅作敏感性"
+        }
+      ]
+    }
+  },
+  "layered_year_transition": {
+    "method": "Wang Zhi text quoting Huang Ji, separate from Zhu Mi; Kun chronology stops at the last year in the transmitted table.",
+    "annual_ring_codes": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      31,
+      30,
+      29,
+      28,
+      27,
+      26,
+      25,
+      24,
+      23,
+      22,
+      21,
+      20,
+      19,
+      17,
+      16,
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "kun_scope": [
+      664,
+      959
+    ],
+    "xian_scope": [
+      304,
+      663
+    ],
+    "kun_summary": {
+      "evaluated_transitions": 295,
+      "ring_only_correct": 291,
+      "upper_bound_any_deterministic_next_from_annual_only": 291,
+      "annual_group_count": 60,
+      "present_and_next_occupied_pairs": 64,
+      "annual_and_reset_flag_can_define_single_step_on_this_span": true,
+      "annual_and_reset_flag_occupied_pairs": 64,
+      "reset_log": [
+        {
+          "following_year": 724,
+          "old_last": "睽",
+          "ring_without_reset": "兌",
+          "second_group_start": "萃",
+          "jump_steps_mod_60": 33
+        },
+        {
+          "following_year": 784,
+          "old_last": "否",
+          "ring_without_reset": "萃",
+          "second_group_start": "大過",
+          "jump_steps_mod_60": 37
+        },
+        {
+          "following_year": 844,
+          "old_last": "姤",
+          "ring_without_reset": "大過",
+          "second_group_start": "蒙",
+          "jump_steps_mod_60": 12
+        },
+        {
+          "following_year": 904,
+          "old_last": "渙",
+          "ring_without_reset": "蒙",
+          "second_group_start": "解",
+          "jump_steps_mod_60": 58
+        }
+      ]
+    },
+    "xian_summary": {
+      "evaluated_transitions": 359,
+      "ring_only_correct": 354,
+      "upper_bound_any_deterministic_next_from_annual_only": 354,
+      "annual_group_count": 60,
+      "present_and_next_occupied_pairs": 65,
+      "annual_and_reset_flag_can_define_single_step_on_this_span": true,
+      "annual_and_reset_flag_occupied_pairs": 65,
+      "reset_log": [
+        {
+          "following_year": 364,
+          "old_last": "豐",
+          "ring_without_reset": "革",
+          "second_group_start": "大過",
+          "jump_steps_mod_60": 18
+        },
+        {
+          "following_year": 424,
+          "old_last": "姤",
+          "ring_without_reset": "大過",
+          "second_group_start": "萃",
+          "jump_steps_mod_60": 23
+        },
+        {
+          "following_year": 484,
+          "old_last": "否",
+          "ring_without_reset": "萃",
+          "second_group_start": "蹇",
+          "jump_steps_mod_60": 56
+        },
+        {
+          "following_year": 544,
+          "old_last": "漸",
+          "ring_without_reset": "蹇",
+          "second_group_start": "小過",
+          "jump_steps_mod_60": 58
+        },
+        {
+          "following_year": 604,
+          "old_last": "旅",
+          "ring_without_reset": "小過",
+          "second_group_start": "遯",
+          "jump_steps_mod_60": 57
+        }
+      ]
+    },
+    "kun_group_anchors": [
+      {
+        "year": 664,
+        "group": 1,
+        "root": "兌",
+        "year_anchor": "兌",
+        "offset_in_group": 0,
+        "countdown": 60,
+        "hexagram_code": 54,
+        "year_gua": "兌"
+      },
+      {
+        "year": 724,
+        "group": 2,
+        "root": "萃",
+        "year_anchor": "萃",
+        "offset_in_group": 0,
+        "countdown": 60,
+        "hexagram_code": 6,
+        "year_gua": "萃"
+      },
+      {
+        "year": 784,
+        "group": 3,
+        "root": "大過",
+        "year_anchor": "大過",
+        "offset_in_group": 0,
+        "countdown": 60,
+        "hexagram_code": 30,
+        "year_gua": "大過"
+      },
+      {
+        "year": 844,
+        "group": 4,
+        "root": "坎",
+        "year_anchor": "蒙",
+        "offset_in_group": 0,
+        "countdown": 60,
+        "hexagram_code": 17,
+        "year_gua": "蒙"
+      },
+      {
+        "year": 904,
+        "group": 5,
+        "root": "解",
+        "year_anchor": "解",
+        "offset_in_group": 0,
+        "countdown": 60,
+        "hexagram_code": 20,
+        "year_gua": "解"
+      }
+    ],
+    "xian_group_anchors": [
+      {
+        "year": 304,
+        "group": 1,
+        "root": "革",
+        "year_anchor": "革",
+        "offset_in_group": 0,
+        "countdown": 60,
+        "hexagram_code": 46,
+        "year_gua": "革"
+      },
+      {
+        "year": 364,
+        "group": 2,
+        "root": "大過",
+        "year_anchor": "大過",
+        "offset_in_group": 0,
+        "countdown": 60,
+        "hexagram_code": 30,
+        "year_gua": "大過"
+      },
+      {
+        "year": 424,
+        "group": 3,
+        "root": "萃",
+        "year_anchor": "萃",
+        "offset_in_group": 0,
+        "countdown": 60,
+        "hexagram_code": 6,
+        "year_gua": "萃"
+      },
+      {
+        "year": 484,
+        "group": 4,
+        "root": "蹇",
+        "year_anchor": "蹇",
+        "offset_in_group": 0,
+        "countdown": 60,
+        "hexagram_code": 10,
+        "year_gua": "蹇"
+      },
+      {
+        "year": 544,
+        "group": 5,
+        "root": "小過",
+        "year_anchor": "小過",
+        "offset_in_group": 0,
+        "countdown": 60,
+        "hexagram_code": 12,
+        "year_gua": "小過"
+      },
+      {
+        "year": 604,
+        "group": 6,
+        "root": "遯",
+        "year_anchor": "遯",
+        "offset_in_group": 0,
+        "countdown": 60,
+        "hexagram_code": 15,
+        "year_gua": "遯"
+      }
+    ],
+    "two_jia_ren_traces": [
+      {
+        "steps": 0,
+        "first_year": 741,
+        "second_year": 872,
+        "first": "家人",
+        "second": "家人",
+        "first_countdown": 43,
+        "second_countdown": 32
+      },
+      {
+        "steps": 1,
+        "first_year": 742,
+        "second_year": 873,
+        "first": "豐",
+        "second": "豐",
+        "first_countdown": 42,
+        "second_countdown": 31
+      },
+      {
+        "steps": 2,
+        "first_year": 743,
+        "second_year": 874,
+        "first": "革",
+        "second": "革",
+        "first_countdown": 41,
+        "second_countdown": 30
+      },
+      {
+        "steps": 3,
+        "first_year": 744,
+        "second_year": 875,
+        "first": "同人",
+        "second": "同人",
+        "first_countdown": 40,
+        "second_countdown": 29
+      },
+      {
+        "steps": 4,
+        "first_year": 745,
+        "second_year": 876,
+        "first": "臨",
+        "second": "臨",
+        "first_countdown": 39,
+        "second_countdown": 28
+      },
+      {
+        "steps": 5,
+        "first_year": 746,
+        "second_year": 877,
+        "first": "損",
+        "second": "損",
+        "first_countdown": 38,
+        "second_countdown": 27
+      },
+      {
+        "steps": 6,
+        "first_year": 747,
+        "second_year": 878,
+        "first": "節",
+        "second": "節",
+        "first_countdown": 37,
+        "second_countdown": 26
+      },
+      {
+        "steps": 7,
+        "first_year": 748,
+        "second_year": 879,
+        "first": "中孚",
+        "second": "中孚",
+        "first_countdown": 36,
+        "second_countdown": 25
+      },
+      {
+        "steps": 8,
+        "first_year": 749,
+        "second_year": 880,
+        "first": "歸妹",
+        "second": "歸妹",
+        "first_countdown": 35,
+        "second_countdown": 24
+      },
+      {
+        "steps": 9,
+        "first_year": 750,
+        "second_year": 881,
+        "first": "睽",
+        "second": "睽",
+        "first_countdown": 34,
+        "second_countdown": 23
+      },
+      {
+        "steps": 10,
+        "first_year": 751,
+        "second_year": 882,
+        "first": "兌",
+        "second": "兌",
+        "first_countdown": 33,
+        "second_countdown": 22
+      },
+      {
+        "steps": 11,
+        "first_year": 752,
+        "second_year": 883,
+        "first": "履",
+        "second": "履",
+        "first_countdown": 32,
+        "second_countdown": 21
+      },
+      {
+        "steps": 12,
+        "first_year": 753,
+        "second_year": 884,
+        "first": "泰",
+        "second": "泰",
+        "first_countdown": 31,
+        "second_countdown": 20
+      },
+      {
+        "steps": 13,
+        "first_year": 754,
+        "second_year": 885,
+        "first": "大畜",
+        "second": "大畜",
+        "first_countdown": 30,
+        "second_countdown": 19
+      },
+      {
+        "steps": 14,
+        "first_year": 755,
+        "second_year": 886,
+        "first": "需",
+        "second": "需",
+        "first_countdown": 29,
+        "second_countdown": 18
+      },
+      {
+        "steps": 15,
+        "first_year": 756,
+        "second_year": 887,
+        "first": "小畜",
+        "second": "小畜",
+        "first_countdown": 28,
+        "second_countdown": 17
+      },
+      {
+        "steps": 16,
+        "first_year": 757,
+        "second_year": 888,
+        "first": "大壯",
+        "second": "大壯",
+        "first_countdown": 27,
+        "second_countdown": 16
+      },
+      {
+        "steps": 17,
+        "first_year": 758,
+        "second_year": 889,
+        "first": "大有",
+        "second": "大有",
+        "first_countdown": 26,
+        "second_countdown": 15
+      },
+      {
+        "steps": 18,
+        "first_year": 759,
+        "second_year": 890,
+        "first": "夬",
+        "second": "夬",
+        "first_countdown": 25,
+        "second_countdown": 14
+      },
+      {
+        "steps": 19,
+        "first_year": 760,
+        "second_year": 891,
+        "first": "姤",
+        "second": "姤",
+        "first_countdown": 24,
+        "second_countdown": 13
+      },
+      {
+        "steps": 20,
+        "first_year": 761,
+        "second_year": 892,
+        "first": "大過",
+        "second": "大過",
+        "first_countdown": 23,
+        "second_countdown": 12
+      },
+      {
+        "steps": 21,
+        "first_year": 762,
+        "second_year": 893,
+        "first": "鼎",
+        "second": "鼎",
+        "first_countdown": 22,
+        "second_countdown": 11
+      },
+      {
+        "steps": 22,
+        "first_year": 763,
+        "second_year": 894,
+        "first": "恆",
+        "second": "恆",
+        "first_countdown": 21,
+        "second_countdown": 10
+      },
+      {
+        "steps": 23,
+        "first_year": 764,
+        "second_year": 895,
+        "first": "巽",
+        "second": "巽",
+        "first_countdown": 20,
+        "second_countdown": 9
+      },
+      {
+        "steps": 24,
+        "first_year": 765,
+        "second_year": 896,
+        "first": "井",
+        "second": "井",
+        "first_countdown": 19,
+        "second_countdown": 8
+      },
+      {
+        "steps": 25,
+        "first_year": 766,
+        "second_year": 897,
+        "first": "蠱",
+        "second": "蠱",
+        "first_countdown": 18,
+        "second_countdown": 7
+      },
+      {
+        "steps": 26,
+        "first_year": 767,
+        "second_year": 898,
+        "first": "升",
+        "second": "升",
+        "first_countdown": 17,
+        "second_countdown": 6
+      },
+      {
+        "steps": 27,
+        "first_year": 768,
+        "second_year": 899,
+        "first": "訟",
+        "second": "訟",
+        "first_countdown": 16,
+        "second_countdown": 5
+      },
+      {
+        "steps": 28,
+        "first_year": 769,
+        "second_year": 900,
+        "first": "困",
+        "second": "困",
+        "first_countdown": 15,
+        "second_countdown": 4
+      },
+      {
+        "steps": 29,
+        "first_year": 770,
+        "second_year": 901,
+        "first": "未濟",
+        "second": "未濟",
+        "first_countdown": 14,
+        "second_countdown": 3
+      },
+      {
+        "steps": 30,
+        "first_year": 771,
+        "second_year": 902,
+        "first": "解",
+        "second": "解",
+        "first_countdown": 13,
+        "second_countdown": 2
+      },
+      {
+        "steps": 31,
+        "first_year": 772,
+        "second_year": 903,
+        "first": "渙",
+        "second": "渙",
+        "first_countdown": 12,
+        "second_countdown": 1
+      },
+      {
+        "steps": 32,
+        "first_year": 773,
+        "second_year": 904,
+        "first": "蒙",
+        "second": "解",
+        "first_countdown": 11,
+        "second_countdown": 60
+      },
+      {
+        "steps": 33,
+        "first_year": 774,
+        "second_year": 905,
+        "first": "師",
+        "second": "渙",
+        "first_countdown": 10,
+        "second_countdown": 59
+      }
+    ],
+    "cross_run_boundary_witnesses": [
+      {
+        "years": [
+          423,
+          843
+        ],
+        "common_ending_gua": "姤",
+        "shared_next_year_resets": true,
+        "next_year_hexagrams": [
+          "萃",
+          "蒙"
+        ]
+      },
+      {
+        "years": [
+          483,
+          783
+        ],
+        "common_ending_gua": "否",
+        "shared_next_year_resets": true,
+        "next_year_hexagrams": [
+          "蹇",
+          "大過"
+        ]
+      }
+    ],
+    "source_calibration": "Kun(困) Kan root projected forward to Mong(蒙) before counting annual positions, prior documented collation."
+  },
+  "shengfu_scoped_continuations": {
+    "evidence": "Year clauses in Song editorial notes, not climatic time series.",
+    "directed_cycle": [
+      {
+        "weak": "木",
+        "comes_to_overcome": "金",
+        "child_overcoming_the_winner": "火"
+      },
+      {
+        "weak": "火",
+        "comes_to_overcome": "水",
+        "child_overcoming_the_winner": "土"
+      },
+      {
+        "weak": "土",
+        "comes_to_overcome": "木",
+        "child_overcoming_the_winner": "金"
+      },
+      {
+        "weak": "金",
+        "comes_to_overcome": "火",
+        "child_overcoming_the_winner": "水"
+      },
+      {
+        "weak": "水",
+        "comes_to_overcome": "土",
+        "child_overcoming_the_winner": "木"
+      }
+    ],
+    "paired_year_inputs": [
+      {
+        "label": "乙亥",
+        "deficient_movement": "金",
+        "potential_winner": "火",
+        "potential_counter": "水",
+        "branch_element": "水",
+        "auxiliary_role": "制来胜者",
+        "win_before_normalization": false,
+        "explicit_return_before_normalization": false,
+        "normalization_month": "庚辰",
+        "wording": "火未得王而先平标准支路",
+        "compare_if_auxiliary_supports_victor": false
+      },
+      {
+        "label": "乙巳",
+        "deficient_movement": "金",
+        "potential_winner": "火",
+        "potential_counter": "水",
+        "branch_element": "火",
+        "auxiliary_role": "佐来胜者",
+        "win_before_normalization": true,
+        "explicit_return_before_normalization": false,
+        "normalization_month": "庚辰",
+        "wording": "二月小胜，三月还正前水未复",
+        "compare_if_auxiliary_supports_victor": true
+      },
+      {
+        "label": "癸巳",
+        "deficient_movement": "火",
+        "potential_winner": "水",
+        "potential_counter": "土",
+        "branch_element": "火",
+        "auxiliary_role": "佐本运",
+        "win_before_normalization": false,
+        "explicit_return_before_normalization": null,
+        "normalization_month": "戊午",
+        "wording": "水未得化，五月得戊合",
+        "compare_if_auxiliary_supports_victor": false
+      },
+      {
+        "label": "癸亥",
+        "deficient_movement": "火",
+        "potential_winner": "水",
+        "potential_counter": "土",
+        "branch_element": "水",
+        "auxiliary_role": "佐来胜者",
+        "win_before_normalization": true,
+        "explicit_return_before_normalization": null,
+        "normalization_month": "戊午",
+        "wording": "亥水得年力来胜，五月始平",
+        "compare_if_auxiliary_supports_victor": true
+      }
+    ],
+    "model_one_label_for_branch_best": 2,
+    "phases_in_original_text": [
+      {
+        "label": "乙亥",
+        "original": "金",
+        "known_win": false,
+        "known_counter": false,
+        "counter_known_to_stop": null,
+        "restored_in_month": "庚辰"
+      },
+      {
+        "label": "乙巳",
+        "original": "金",
+        "known_win": true,
+        "known_counter": false,
+        "counter_known_to_stop": null,
+        "restored_in_month": "庚辰"
+      },
+      {
+        "label": "己丑",
+        "original": "土",
+        "known_win": true,
+        "known_counter": true,
+        "counter_known_to_stop": null,
+        "restored_in_month": "甲戌"
+      },
+      {
+        "label": "己卯",
+        "original": "土",
+        "known_win": null,
+        "known_counter": true,
+        "counter_known_to_stop": true,
+        "restored_in_month": "甲戌"
+      }
+    ],
+    "comparison_of_competition_models": {
+      "known_win_and_counter": 3,
+      "if_and_only_if_win_expected_counter_agrees": 2,
+      "known_win_true": 2,
+      "observed_counter_according_to_note_among_known_win_true": 1,
+      "explicit_lack_of_restoration_when_counter_stopped": [
+        "己卯"
+      ]
+    }
   }
 }

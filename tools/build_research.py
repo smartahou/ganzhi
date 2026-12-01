@@ -18,6 +18,7 @@ import hashlib
 import json
 import math
 import os
+import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "research.html")
@@ -1299,6 +1300,297 @@ def build_candidate(core):
     }
 
 
+def xieji_formula(rank, d):
+    """《协纪》六等：g(r,d)=[r≥1+2d]+[r≥2+2d]+[r≥4+d]。"""
+    return (1 if rank >= 1 + 2 * d else 0) + \
+           (1 if rank >= 2 + 2 * d else 0) + \
+           (1 if rank >= 4 + d else 0)
+
+
+def build_candidate_v02():
+    """候选理论 v0.2：只读复算 JSON，并在构建期逐项复核其算术。"""
+    raw = load("codex-research/候选理论v0.2复算.json")
+
+    # 1) 协纪六等：12 行均须与三门槛公式一致；单一减免只作竞争模型。
+    x = raw["xieji"]
+    rows = x["ordinary_source_table_rows"]
+    assert len(rows) == 12, "协纪表应为 12 行"
+    assert sorted({r["rank"] for r in rows}) == list(range(6))
+    for r in rows:
+        d = 1 if r["virtue_applies"] else 0
+        g = xieji_formula(r["rank"], d)
+        assert r["source_grade"] == g, "协纪原文等级与公式不一致: %s" % r
+        assert r["threshold_grade"] == g, "协纪门槛等级与公式不一致: %s" % r
+    reduction = {}
+    for c in range(4):
+        reduction[str(c)] = sum(
+            1 for r in rows
+            if r["virtue_applies"] and max(0, xieji_formula(r["rank"], 0) - c) == r["source_grade"])
+    assert reduction == x["constant_reduction_matches"], \
+        "协纪单一减免试算不一致: %s vs %s" % (reduction, x["constant_reduction_matches"])
+    assert max(reduction.values()) == x["best_constant_reduction_with_virtue_matches_out_of_six"] == 4
+    synth = x["synthetic_annotation_checks"]
+    assert len(synth) == 4
+    synth_map = {(item["case"], item["protected_taboo_applies"]): item["final_note_flags"]
+                 for item in synth}
+    assert synth_map[("有宜", False)] == [1, 0]
+    assert synth_map[("有宜", True)] == [0, 1]
+    assert synth_map[("宜忌相抵", False)] == [0, 0]
+    assert synth_map[("宜忌相抵", True)] == [0, 1]
+
+    # 2) 六壬杜传：21 例逐条核对；简化规则只漏三条子卯回转例。
+    l = raw["liuren"]
+    cases = l["duchuan_source_cases"]
+    assert len(cases) == 21, "杜传原例应为 21 条"
+    wrong = []
+    for c in cases:
+        assert c["first"] + c["middle"] + c["final"] == c["source_transmissions"]
+        assert c["generic_equal_pan_rotation"] == c["first"] * 3, \
+            "常用逐上在同一盘时应三传皆初"
+        simplified = c["first"] + c["middle"] + ("卯" if c["detects_return_via_zi_mao"] else c["final"])
+        assert simplified == c["without_return_check"], \
+            "简化规则重算不一致: %s" % c["day"]
+        if c["without_return_check"] != c["source_transmissions"]:
+            wrong.append(c["day"])
+    assert wrong == l["without_return_check_wrong_days"] == ["丁卯", "己卯", "辛卯"]
+    complete_hits = sum(1 for c in cases if c["first"] + c["middle"] + c["final"] == c["source_transmissions"])
+    simplified_hits = sum(1 for c in cases if c["without_return_check"] == c["source_transmissions"])
+    generic_hits = sum(1 for c in cases if c["generic_equal_pan_rotation"] == c["source_transmissions"])
+    assert (complete_hits, simplified_hits, generic_hits) == (21, 18, 0)
+    middles = {c["middle"] for c in cases}
+    states = {(c["middle"], c["final"]) for c in cases}
+    assert len(middles) == l["distinct_middles"] == 12
+    assert len(states) == l["middle_and_final_distinct_states"] == 13
+    assert l["while_at_middle_sufficient_states"] == 13
+    ordinary = l["ordinary_cases_separate_from_duchuan_count"]
+    assert len(ordinary) == 3
+    for c in ordinary:
+        assert c["first"] + c["middle"] + c["final"] == c["source_transmissions"]
+
+    # 2b) 六十日遍历：模型恰好取到原列 21 个日柱，三传逐项相同。
+    r60 = l["reachability_60"]
+    assert r60["checked_day_pillars"] == 60
+    assert r60["already_listed_duchuan_day_pillars"] == 21
+    assert r60["model_duchuan_day_pillars"] == 21
+    assert r60["exact_set_and_path_match_to_list"] is True
+    assert r60["first_is_zi_count"] == 0
+    assert sum(r60["first_transmission_occurrences"].values()) == 60
+    assert "子" not in r60["first_transmission_occurrences"]
+    assert len(r60["all_day_pillars"]) == 60
+    assert r60["initial_self_to_other_anchor_count"] == 18
+    assert len(r60["second_self_after_switch_day_pillars"]) == 4
+
+    # 3) 太乙 A/B/C：C 为看过 64 例后的机械合成，只校验算数，不当作留出成绩。
+    t = raw["taiyi_retrospective"]
+    for mode in ("any", "self"):
+        m = t["counts"][mode]
+        assert m["priority_b_fallback_a_correct"] == \
+            m["a_correct"] - m["shared_a_correct"] + m["shared_b_correct"], \
+            "太乙 %s C 计数不一致" % mode
+        assert m["priority_b_fallback_a_covered"] == m["a_covered"]
+        assert m["not_covered_out_of_64_including_one_unscorable_reference"] == 64 - m["a_covered"] == 7
+    anyc = t["counts"]["any"]
+    selfc = t["counts"]["self"]
+    assert (anyc["a_correct"], anyc["b_correct"], anyc["shared_a_correct"],
+            anyc["shared_b_correct"], anyc["priority_b_fallback_a_correct"]) == (31, 26, 19, 26, 38)
+    assert (selfc["a_correct"], selfc["b_correct"], selfc["shared_a_correct"],
+            selfc["shared_b_correct"], selfc["priority_b_fallback_a_correct"]) == (36, 29, 22, 29, 43)
+    assert t["counts"]["any"]["a_covered"] == t["counts"]["self"]["a_covered"] == 57
+    assert "not executed" in t["qualification"]
+
+    s = raw["taiyi_scoped_examples"]
+    decisions = s["scoped_decisions"]
+    assert len(decisions) == 9
+    scorable = [d for d in decisions if d["source_permit"] is not None]
+    assert len(scorable) == s["scorable_count"] == 8
+    by_case = {}
+    for d in scorable:
+        by_case.setdefault(d["case"], []).append(bool(d["source_permit"]))
+    upper = sum(max(sum(v), len(v) - sum(v)) for v in by_case.values())
+    assert upper == s["upper_bound_for_one_binary_per_case"] == 5
+    assert any(d["source_permit"] is None for d in decisions)
+
+    # 4) E-TF02 阴遁 19–36：已有单人初录，仍待第二方盲录；只校验初录算数。
+    et = load("research/E-TF02_result_20260616.json")
+    assert et["N"] == 36 and len(et["rows"]) == 36
+    for mode in ("any", "self"):
+        sm = et["score"][mode]
+        assert (sm["A"]["cover"], sm["A"]["correct"], sm["B"]["cover"],
+                sm["B"]["correct"], sm["C"]["cover"], sm["C"]["correct"]) == (31, 23, 11, 11, 31, 26)
+        assert sm["common"] == {"A": 8, "B": 11, "C": 11, "n": 11}
+        assert sm["C"]["correct"] > sm["A"]["correct"]
+        assert round(sm["C"]["overall"], 3) == 0.722
+        assert round(sm["A"]["overall"], 3) == 0.639
+
+    return {
+        "method": raw["method"],
+        "xieji": {
+            "codes": x["grade_codes"],
+            "rows": rows,
+            "formula": "g(r,d) = [r ≥ 1+2d] + [r ≥ 2+2d] + [r ≥ 4+d]",
+            "constant_best": x["best_constant_reduction_with_virtue_matches_out_of_six"],
+            "constant_matches": x["constant_reduction_matches"],
+            "synthetic": synth,
+            "checked": "12/12 与公式一致；单一减免最佳 4/6",
+            "pending": "E-JD01：独立读卷十月表、核事项例外，尚未执行",
+        },
+        "liuren": {
+            "source_chapter": l["source_chapter"],
+            "cases": cases,
+            "ordinary": ordinary,
+            "wrong_days": l["without_return_check_wrong_days"],
+            "distinct_middles": l["distinct_middles"],
+            "states": l["middle_and_final_distinct_states"],
+            "methods": [
+                {"key": "full", "label": "完整规则", "hits": complete_hits,
+                 "note": "初自刑换锚；中自刑取冲；含子卯回转检查"},
+                {"key": "simplified", "label": "删回转检查", "hits": simplified_hits,
+                 "note": "其余同完整规则；漏丁卯、己卯、辛卯"},
+                {"key": "generic", "label": "常用逐上（d=0）", "hits": generic_hits,
+                 "note": "天盘不移动，三传皆初"},
+            ],
+            "rotation_examples": l["forward_rotation_on_normal_plane_examples"],
+            "reachability": {
+                "days": r60["checked_day_pillars"],
+                "model_days": r60["model_duchuan_day_pillars"],
+                "exact": r60["exact_set_and_path_match_to_list"],
+                "first_is_zi": r60["first_is_zi_count"],
+                "switch_anchor": r60["initial_self_to_other_anchor_count"],
+                "second_self": r60["second_self_after_switch_day_pillars"],
+            },
+            "checked": "21/21 文本表重排；60 日遍历恰好 21 个；简化 18/21；常用逐上 0/21",
+            "pending": "独立转录复核 21 条与三类条件；其余 39 日尚未逐日核异本原断",
+        },
+        "taiyi": {
+            "counts": t["counts"],
+            "qualification": t["qualification"],
+            "scoped": decisions,
+            "scorable": s["scorable_count"],
+            "upper": s["upper_bound_for_one_binary_per_case"],
+            "yindun": {
+                "n": et["N"],
+                "score": et["score"],
+                "scope": "仅主大、客大 36 条；未含参将",
+                "status": "单人初录，待 Codex 第二方盲录复核",
+            },
+            "checked": "A/B/C 计数按 64 例回算；42/51 局 8 项可判；阴遁初录 N=36",
+            "pending": "E-TF02 第二方盲录与参将 36 项；E-JD01 独立月表；六壬独立转录",
+        },
+        "checked": {
+            "xieji_rows": 12,
+            "liuren_cases": len(cases),
+            "liuren_simplified": simplified_hits,
+            "liuren_days": r60["checked_day_pillars"],
+            "taiyi_any_c": anyc["priority_b_fallback_a_correct"],
+            "taiyi_self_c": selfc["priority_b_fallback_a_correct"],
+            "taiyi_scoped": len(scorable),
+            "taiyi_yindun": et["N"],
+        },
+    }
+
+
+def build_history_chains():
+    """只把仓库中已有直接文献与事件对上两条研究链，不补造事件与规则映射。"""
+    raw = load("events.sample.json")
+    events = raw["events"] if isinstance(raw, dict) else raw
+    index = {e["id"]: e for e in events}
+
+    def event(eid):
+        e = index[eid]
+        g = e.get("ganzhi") or {}
+        src = []
+        for s in e.get("sources", []):
+            if s.get("url"):
+                src.append({
+                    "label": (s.get("work") or "来源") + (" · " + s["chapter"] if s.get("chapter") else ""),
+                    "href": s["url"],
+                    "verified": bool(s.get("verified")),
+                })
+        return {
+            "id": e["id"],
+            "name": e["name"],
+            "period": e.get("period") or "—",
+            "category": e.get("category") or "—",
+            "display": (e.get("gregorian") or {}).get("display") or "—",
+            "year": g.get("year") or "—",
+            "month": g.get("month") or "—",
+            "day": g.get("day") or "—",
+            "year_lichun": g.get("year_lichun") or "—",
+            "year_lunar": g.get("year_lunar") or "—",
+            "grade": e.get("evidence_grade") or "—",
+            "stats_verified": bool(e.get("stats_verified")),
+            "sources": src,
+            "viewer": "index.html?gz=" + (g.get("year") or "") + "&dim=year",
+        }
+
+    chains = [
+        {
+            "id": "xuanwumen",
+            "title": "玄武门之变：盘算成立，不等于事前预测",
+            "status": "史实已核 · 解释属事后",
+            "tone": "bronze",
+            "event": event("EVT-0020"),
+            "steps": [
+                {"k": "历史事件", "t": "武德九年六月庚申，李世民伏兵玄武门",
+                 "p": "《通鉴》记庚申日事发，癸亥立太子听政，八月甲子太宗即位；日干支与 JDN 重算一致。",
+                 "refs": [{"label": "《资治通鉴》卷191", "href": "https://zh.wikisource.org/wiki/資治通鑑/卷191"}]},
+                {"k": "原典 / 规则", "t": "《宝鉴》卷十六以岁局、星孛解释宫变",
+                 "p": "626 年运爻窗口、太乙九宫巽、文昌乾等可逐步重排；R10 提醒同局可因观测方位不同而给出相反先后。",
+                 "refs": [{"label": "R10 规则节点", "href": "#node-R10"},
+                          {"label": "30-太乙的分野灾象与分层应期.md", "href": "codex-research/30-太乙的分野灾象与分层应期.md"}]},
+                {"k": "复算与边界", "t": "能复算盘面，缺事发前的完整占辞",
+                 "p": "二月星孛到六月宫变相隔 98 日，岁局与政事先后可核；但未见一份事发前把彗星、两地与应期连在一起的太乙占辞。",
+                 "refs": [{"label": "30-太乙的分野灾象与分层应期.md", "href": "codex-research/30-太乙的分野灾象与分层应期.md"}]},
+                {"k": "当前结论", "t": "可作事后解释，不能算独立事前预测",
+                 "p": "同一岁盘在宋《福应经》中另有读法；626 年传位也不等于高祖崩亡。结论停在“盘算成立、事前预测未建立”。",
+                 "refs": [{"label": "候选理论 v0.2 · 太乙边界", "href": "#candidate"}]},
+            ],
+        },
+        {
+            "id": "jingkang",
+            "title": "靖康城陷：丙午丁未的纪年口径与样本",
+            "status": "史实已核 · 周期假说未确立",
+            "tone": "steel",
+            "event": event("EVT-0182"),
+            "steps": [
+                {"k": "历史事件", "t": "靖康元年闰十一月丙辰，汴京城破",
+                 "p": "推算格里历 1127-01-16；《宋史·钦宗纪》原文与 JDN 重算一致。城陷、掳迁与南宋建立是随后不同节点。",
+                 "refs": [{"label": "《宋史》卷23·钦宗纪", "href": "https://zh.wikisource.org/wiki/宋史/卷023"}]},
+                {"k": "原典 / 假说", "t": "洪迈《丙午丁未》把围城与城陷列入该组",
+                 "p": "H19 核对指出：宋代纪年为丙午，现代公元年标签为丁未；同一事件因纪年口径不同会落入不同组。",
+                 "refs": [{"label": "01-洪迈《丙午丁未》.md", "href": "codex-research/01-洪迈《丙午丁未》.md"}]},
+                {"k": "复核与计数", "t": "北宋君主更替：1/6 对 6/162",
+                 "p": "丙午三年 0/3、丁未三年 1/3，合计 1/6；其他年 6/162。作者已注明该计数对窗口、支系与个别皇帝高度敏感。",
+                 "refs": [{"label": "04-北宋君主更替与甲申乙酉.md", "href": "codex-research/04-北宋君主更替与甲申乙酉.md"}]},
+                {"k": "当前结论", "t": "描述性计数成立，周期预测未确立",
+                 "p": "1/6 对 6/162 的分母很小，不能当留出检验或因果证据；本页不把靖康一例升级为“丙午丁未必灾”。",
+                 "refs": [{"label": "实证成果", "href": "#empirical"},
+                          {"label": "研究局限", "href": "#limits"}]},
+            ],
+        },
+    ]
+    return {"chains": chains, "event_total": len(events)}
+
+
+def git_info():
+    """读取当前 Git 状态；失败时返回占位，不阻断构建。"""
+    def run(args):
+        try:
+            p = subprocess.run(["git", "-C", ROOT] + args, stdout=subprocess.PIPE,
+                               stderr=subprocess.DEVNULL, timeout=10)
+            return p.stdout.decode("utf-8", "replace").strip() if p.returncode == 0 else ""
+        except Exception:
+            return ""
+    dirty = run(["status", "--porcelain"])
+    return {
+        "head": run(["rev-parse", "--short", "HEAD"]) or "—",
+        "branch": run(["rev-parse", "--abbrev-ref", "HEAD"]) or "—",
+        "commit_date": run(["log", "-1", "--format=%cI"]) or "—",
+        "dirty": bool(dirty),
+        "dirty_files": len([x for x in dirty.splitlines() if x.strip()]),
+    }
+
+
 def FractionStr(s):
     from fractions import Fraction
     return Fraction(s)
@@ -1312,7 +1604,7 @@ def file_sha(rel, n=12):
     return h.hexdigest()[:n]
 
 
-def build_audit(core, stats, hyps, candidate):
+def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains):
     local = {}
     external = set()
 
@@ -1345,8 +1637,24 @@ def build_audit(core, stats, hyps, candidate):
             add(ref.get("href"), "假说 " + h["id"])
     add("codex-research/64-术数学候选理论v0.1.md", "候选理论 v0.1")
     add("codex-research/候选理论v0.1复算.json", "候选理论复算")
+    add("codex-research/65-术数学候选理论v0.2.md", "候选理论 v0.2")
+    add("codex-research/候选理论v0.2复算.json", "候选理论 v0.2 复算")
     add("codex-research/象数与运气状态复核.json", "运气状态复核")
     add("codex-research/象数动力复算.json", "象数动力复算")
+    add("codex-research/30-太乙的分野灾象与分层应期.md", "玄武门研究链")
+    add("codex-research/01-洪迈《丙午丁未》.md", "靖康研究链")
+    add("codex-research/04-北宋君主更替与甲申乙酉.md", "靖康计数")
+    add("research/E-GT01完整复核.md", "太乙回看复核")
+    add("research/E-GT01完整复核.json", "太乙回看算数")
+    add("research/E-TF02_阴遁与六壬范围_20260616.md", "E-TF02 初录")
+    add("research/E-TF02_result_20260616.json", "E-TF02 算数")
+    add("research/研究状态总表_20260616.md", "研究状态总表")
+    for c in history_chains["chains"]:
+        for s in c["event"]["sources"]:
+            add(s.get("href"), "事件 " + c["event"]["id"])
+        for step in c["steps"]:
+            for r in step.get("refs", []):
+                add(r.get("href"), c["id"] + " " + step["k"])
 
     missing = []
     for href, label in local.items():
@@ -1406,10 +1714,32 @@ def build_audit(core, stats, hyps, candidate):
             "used": "候选理论交互",
         },
         {
-            "path": "codex-research/候选理论v0.2复算.json", "role": "候选理论 v0.2（新）",
+            "path": "codex-research/候选理论v0.2复算.json", "role": "候选理论 v0.2",
             "version": "v0.2", "date": "2026-12-02",
-            "counts": "协纪 / 六壬 / 太乙回算",
-            "used": "存档；本页暂未接入",
+            "counts": "协纪 %d 行 · 六壬 %d 例 · 太乙 C %d/%d" % (
+                candidate_v02["checked"]["xieji_rows"],
+                candidate_v02["checked"]["liuren_cases"],
+                candidate_v02["checked"]["taiyi_any_c"],
+                candidate_v02["checked"]["taiyi_self_c"]),
+            "used": "协纪六等 / 六壬杜传 / 太乙 A/B/C",
+        },
+        {
+            "path": "codex-research/65-术数学候选理论v0.2.md", "role": "候选理论 v0.2 正文",
+            "version": "v0.2", "date": "2026-12-02",
+            "counts": "六节 · 含修订条件",
+            "used": "面板读法与边界",
+        },
+        {
+            "path": "research/E-TF02_result_20260616.json", "role": "E-TF02 阴遁初录",
+            "version": "2026-06-16 初录", "date": "2026-12-02",
+            "counts": "N=36 · A 23/31 · B 11/11 · C 26/31",
+            "used": "太乙阴遁对照；待第二方盲录",
+        },
+        {
+            "path": "research/E-TF02_阴遁与六壬范围_20260616.md", "role": "E-TF02 初录说明",
+            "version": "2026-06-16 初录", "date": "2026-12-02",
+            "counts": "36 行 · 两类反例 · 六壬范围",
+            "used": "初录边界与待核项",
         },
         {
             "path": "research/exw01_result_20260616.json", "role": "E-XW01 独立复算",
@@ -1420,7 +1750,7 @@ def build_audit(core, stats, hyps, candidate):
         {
             "path": "research/研究状态总表_20260616.md", "role": "研究状态总表",
             "version": "2026-06-16", "date": "2026-12-02",
-            "counts": "E-XW01 完成 · ST01/SZ01 样本不足 · JD01/FB01 未执行",
+            "counts": "E-XW01 完成 · TF02 初录待盲核 · JD01/FB01 未执行",
             "used": "命题状态校准",
         },
     ]
@@ -1462,6 +1792,8 @@ def build_audit(core, stats, hyps, candidate):
             },
         },
         "candidate_checked": candidate["checked"],
+        "candidate_v02_checked": candidate_v02["checked"],
+        "git": git_info(),
     }
 
 
@@ -1470,7 +1802,9 @@ def build_payload():
     stats = build_stats()
     hyps = build_hypotheses(stats, core)
     candidate = build_candidate(core)
-    audit = build_audit(core, stats, hyps, candidate)
+    candidate_v02 = build_candidate_v02()
+    history_chains = build_history_chains()
+    audit = build_audit(core, stats, hyps, candidate, candidate_v02, history_chains)
     payload = {
         "meta": build_meta(),
         "layers": LAYERS,
@@ -1483,6 +1817,8 @@ def build_payload():
         "hypotheses": hyps,
         "deduction": build_deduction(core),
         "candidate": candidate,
+        "candidate_v02": candidate_v02,
+        "history_chains": history_chains,
         "stats": stats,
         "audit": audit,
         "gua_names": GUA_NAMES,
@@ -1650,7 +1986,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .node-chip:hover { color: var(--gold-soft); border-color: var(--gold-dim); }
   .node-chip.case { font-family: inherit; }
   .refs { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-  .refs a { font-size: 11.5px; }
+  .refs a { font-size: 11.5px; overflow-wrap: anywhere; }
   .output-table { width: 100%; border-collapse: collapse; margin: 8px 0 2px; }
   .output-table th { text-align: left; vertical-align: top; font-weight: 400; color: var(--faint); font-size: 11px; padding: 4px 10px 4px 0; width: 42%; border-bottom: 1px solid var(--line); }
   .output-table td { color: #cfc9bb; font-size: 11.5px; padding: 4px 0; border-bottom: 1px solid var(--line); }
@@ -1796,6 +2132,107 @@ TEMPLATE = r"""<!DOCTYPE html>
   .rec-arrow { color: var(--faint); font-family: var(--mono); font-size: 14px; }
   .rec-legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--faint); font-size: 10.5px; margin-top: 10px; }
 
+  /* 认识术数 · 历史链 · 术语 */
+  .learn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 20px 0 6px; }
+  .learn-card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 17px 18px 15px; color: inherit; }
+  .learn-card:hover { border-color: var(--gold-dim); text-decoration: none; }
+  .learn-card .num { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; color: var(--gold-dim); }
+  .learn-card h3 { font-size: 17px; margin: 6px 0 5px; color: #e0dacb; }
+  .learn-card p { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.75; }
+  .learn-card .go { display: block; margin-top: 9px; font-family: var(--mono); font-size: 10px; color: var(--gold-dim); letter-spacing: .06em; }
+  .learn-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 18px 0; }
+  .learn-flow .cell { background: var(--bg2); padding: 13px 16px; }
+  .learn-flow .k { color: var(--faint); font-size: 10.5px; }
+  .learn-flow .v { color: var(--gold-soft); font-family: var(--serif); font-size: 19px; }
+  .learn-flow .s { color: var(--muted); font-size: 10.5px; }
+  .chain-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 14px 0 4px; }
+  .chain-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 18px 14px; }
+  .chain-top { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .chain-top h3 { font-size: 18px; margin: 0; color: #e0dacb; line-height: 1.45; }
+  .chain-status { margin-left: auto; font-size: 10px; border: 1px solid; border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+  .chain-status.bronze { color: var(--bronze); border-color: var(--bronze-dim); }
+  .chain-status.steel { color: var(--steel); border-color: var(--steel-dim); }
+  .chain-event { background: var(--panel2); border-left: 2px solid var(--gold-dim); padding: 9px 12px; margin: 11px 0 12px; }
+  .chain-event .ev-name { font-family: var(--serif); font-size: 15px; color: #ded8c9; }
+  .chain-event .ev-meta { color: var(--faint); font-size: 10.5px; line-height: 1.65; }
+  .chain-event .ev-meta b { color: var(--gold-soft); font-weight: 400; font-family: var(--mono); }
+  .chain-steps { margin: 0; }
+  .chain-step { position: relative; padding: 8px 0 8px 17px; border-left: 1px solid var(--line2); }
+  .chain-step::before { content: ""; position: absolute; left: -3.5px; top: 16px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-dim); }
+  .chain-step .sk { font-family: var(--mono); font-size: 9px; letter-spacing: .1em; color: var(--gold-dim); }
+  .chain-step .st { font-size: 12.5px; color: #d8d2c4; margin: 1px 0 2px; }
+  .chain-step p { margin: 0 0 3px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+  .chain-step .refs a { font-size: 10.5px; }
+  .glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+  .glossary .g { border-top: 1px solid var(--line); padding: 7px 0 6px; }
+  .glossary dt { color: var(--gold-soft); font-size: 12px; font-family: var(--serif); }
+  .glossary dd { margin: 1px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+
+  /* 候选理论 v0.2 */
+  .ver-switch { display: flex; gap: 6px; margin: 20px 0 0; }
+  .ver-switch button { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 5px; padding: 6px 13px; font-size: 12px; cursor: pointer; }
+  .ver-switch button:hover { color: var(--gold-soft); border-color: var(--gold-dim); }
+  .ver-switch button.on { color: var(--gold); border-color: var(--gold-dim); background: rgba(201,169,110,.08); }
+  .cand-version { display: none; }
+  .cand-version.on { display: block; }
+  .v2-status { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 16px 0 0; }
+  .v2-item { background: var(--bg2); padding: 10px 14px; }
+  .v2-item b { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; font-weight: 400; }
+  .v2-item.done b { color: var(--jade); }
+  .v2-item.pending b { color: var(--bronze); }
+  .v2-item span { color: var(--muted); font-size: 11.5px; line-height: 1.65; }
+  .v2-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, .7fr); gap: 18px; align-items: start; }
+  .v2-grid > *, .learn-grid > *, .learn-flow > *, .chain-grid > *, .panel-box { min-width: 0; }
+  .grade-out { display: flex; align-items: center; gap: 18px; background: var(--panel2); border: 1px solid var(--line); border-radius: 7px; padding: 13px 16px; margin: 10px 0 14px; }
+  .grade-big { font-family: var(--serif); font-size: 48px; line-height: 1; color: var(--gold-soft); min-width: 60px; text-align: center; }
+  .grade-label { font-family: var(--serif); font-size: 19px; color: #e0dacb; }
+  .grade-formula { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 3px; word-break: break-word; }
+  .rank-btns { display: flex; gap: 4px; flex-wrap: wrap; }
+  .rank-btn { background: var(--panel); border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: 5px 12px; font-family: var(--mono); font-size: 12px; cursor: pointer; }
+  .rank-btn:hover { border-color: var(--gold-dim); color: var(--gold-soft); }
+  .rank-btn.on { background: var(--gold); border-color: var(--gold); color: #15120c; }
+  .table tr.cur td { background: rgba(201,169,110,.08); }
+  .tag-yi, .tag-ji { display: inline-block; border: 1px solid; border-radius: 3px; font-size: 9.5px; padding: 0 4px; margin-right: 2px; }
+  .tag-yi { color: var(--jade); border-color: var(--jade-dim); }
+  .tag-ji { color: var(--bronze); border-color: var(--bronze-dim); }
+  .syn-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; border-top: 1px solid var(--line); padding: 6px 0; font-size: 11px; color: var(--muted); }
+  .syn-row b { color: #d8d2c4; font-weight: 400; }
+  .lr-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 10px 0 14px; }
+  .lr-day { background: var(--panel); border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: 5px 2px; font-family: var(--serif); font-size: 11.5px; cursor: pointer; }
+  .lr-day:hover { border-color: var(--gold-dim); color: var(--gold-soft); }
+  .lr-day.on { background: var(--gold); border-color: var(--gold); color: #15120c; }
+  .lr-day.warn { border-color: var(--bronze-dim); color: #d3b089; }
+  .lr-day.warn.on { background: var(--bronze); border-color: var(--bronze); color: #15120c; }
+  .lr-courses { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0 14px; }
+  .course-card { background: var(--panel2); border: 1px solid var(--line); border-radius: 5px; padding: 7px 10px; }
+  .course-card .ck { color: var(--faint); font-size: 9.5px; }
+  .course-card .cv { font-family: var(--serif); font-size: 17px; color: #ded8c9; }
+  .course-card .cv .arr { color: var(--gold-dim); font-family: var(--mono); font-size: 11px; margin: 0 5px; }
+  .lr-path { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .lr-node { width: 58px; height: 58px; border: 1px solid var(--gold-dim); border-radius: 50%; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(201,169,110,.04); }
+  .lr-node .k { font-size: 9px; color: var(--faint); }
+  .lr-node .v { font-family: var(--serif); font-size: 22px; color: var(--gold-soft); line-height: 1.1; }
+  .lr-arrow { color: var(--gold-dim); font-family: var(--mono); font-size: 15px; }
+  .method-ok { color: var(--jade); }
+  .method-no { color: var(--bronze); }
+  .ty-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 12px 0; }
+  .ty-metrics .cell { background: var(--panel2); padding: 10px 12px; }
+  .ty-metrics .k { color: var(--faint); font-size: 10px; }
+  .ty-metrics .v { color: var(--gold-soft); font-family: var(--serif); font-size: 20px; line-height: 1.3; }
+  .ty-metrics .s { color: var(--muted); font-size: 10px; }
+  .ty-bars { display: grid; gap: 7px; margin: 12px 0; }
+  .ty-bar-row { display: grid; grid-template-columns: 102px minmax(0, 1fr) 92px; gap: 8px; align-items: center; font-size: 11px; color: var(--muted); }
+  .ty-track { height: 8px; background: rgba(255,255,255,.05); border-radius: 2px; overflow: hidden; }
+  .ty-fill { height: 100%; background: var(--jade); opacity: .7; }
+  .ty-fill.a { background: var(--gold); }
+  .ty-fill.b { background: var(--steel); }
+  .ty-fill.c { background: var(--jade); }
+  .ty-val { text-align: right; font-family: var(--mono); font-size: 10.5px; }
+  .ty-formula { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-family: var(--mono); font-size: 11px; color: var(--muted); line-height: 1.8; }
+  .ty-switch { display: flex; gap: 4px; }
+  .ty-switch button { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: 4px 11px; font-size: 11.5px; cursor: pointer; }
+  .ty-switch button.on { color: var(--gold); border-color: var(--gold-dim); background: rgba(201,169,110,.07); }
+
   .appendix { border: 1px solid var(--line); border-radius: 7px; background: var(--panel); margin-top: 24px; }
   .appendix > summary { padding: 12px 15px; cursor: pointer; color: var(--muted); font-size: 12px; list-style: none; }
   .appendix > summary::-webkit-details-marker { display: none; }
@@ -1810,8 +2247,10 @@ TEMPLATE = r"""<!DOCTYPE html>
   .stat .v { color: var(--gold-soft); font-family: var(--serif); font-size: 24px; line-height: 1.35; }
   .stat .n { color: var(--muted); font-size: 10.5px; }
   .subhead { font-size: 16px; margin: 30px 0 10px; color: #ddd7c8; letter-spacing: .04em; }
-  .table-wrap { border: 1px solid var(--line); border-radius: 7px; overflow: auto; background: var(--panel); }
+  .table-wrap { border: 1px solid var(--line); border-radius: 7px; overflow: auto; background: var(--panel); max-width: 100%; }
   .table { width: 100%; border-collapse: collapse; min-width: 620px; }
+  .table.compact { min-width: 0; }
+  .table.compact th, .table.compact td { padding: 7px 7px; }
   .table th { text-align: left; font-weight: 400; color: var(--faint); font-size: 10.5px; padding: 9px 11px; border-bottom: 1px solid var(--line2); white-space: nowrap; }
   .table td { padding: 8px 11px; border-bottom: 1px solid var(--line); font-size: 12px; color: #d0cabc; vertical-align: top; }
   .table tr:last-child td { border-bottom: 0; }
@@ -1916,7 +2355,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .hero { grid-template-columns: 1fr; gap: 24px; }
     .hero-side { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
     .layers-inner { grid-template-columns: 1fr 1fr; }
-    .graph-grid, .ded-grid, .scope-layout { grid-template-columns: 1fr; }
+    .graph-grid, .ded-grid, .scope-layout, .v2-grid, .chain-grid { grid-template-columns: 1fr; }
     .detail { position: static; max-height: none; }
     .hyp-grid { grid-template-columns: 1fr; }
     .two-col { grid-template-columns: 1fr; }
@@ -1940,6 +2379,11 @@ TEMPLATE = r"""<!DOCTYPE html>
     .search-wrap input { width: 100%; }
     .search-results { width: 100%; }
     .hero-side { grid-template-columns: 1fr; }
+    .learn-grid, .learn-flow, .glossary { grid-template-columns: 1fr; }
+    .v2-status { grid-template-columns: 1fr; }
+    .lr-days { grid-template-columns: repeat(5, 1fr); }
+    .lr-courses { grid-template-columns: 1fr; }
+    .ty-metrics { grid-template-columns: 1fr 1fr; }
     footer .cols { grid-template-columns: 1fr; }
   }
 </style>
@@ -1962,8 +2406,9 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="eyebrow">CHINESE DIVINATION · KNOWLEDGE &amp; EVIDENCE</div>
     <h1>术数知识、<span class="thin">推演</span>与实证</h1>
     <p class="lead">
-      本工作台把仓库中的<strong>原典规则、形式复算、待验假说与经验研究</strong>放在同一张桌面上：
-      先看结构与依据，再在明示假定下操作模型，最后核对样本量、效应量、区间、反例与覆盖率。
+      本工作台把仓库中的<strong>原典规则、形式复算、待验假说与经验研究</strong>放在同一张桌面上，
+      并按<strong>认识术数 → 推演术数 → 研究术数</strong>三层展开：
+      先知道这些体系在用什么坐标和规则，再在明示假定下操作模型，最后核对样本量、区间、反例与覆盖率。
       古代学说、数学证明、实验假说与经验结果<strong>分层标注，不互相冒充</strong>。
     </p>
   </div>
@@ -1979,26 +2424,92 @@ TEMPLATE = r"""<!DOCTYPE html>
 
 <nav class="tabs" id="tabs">
   <div class="tabs-inner">
-    <a href="#graph" class="on"><span class="idx">01</span>知识图谱</a>
-    <a href="#deduction"><span class="idx">02</span>交互推演</a>
-    <a href="#candidate"><span class="idx">03</span>候选理论</a>
-    <a href="#empirical"><span class="idx">04</span>实证成果</a>
-    <a href="#limits"><span class="idx">05</span>研究局限</a>
+    <a href="#learn" class="on"><span class="idx">I</span>认识术数</a>
+    <a href="#deduction"><span class="idx">II</span>推演术数</a>
+    <a href="#empirical"><span class="idx">III</span>研究术数</a>
   </div>
 </nav>
 
 <main>
+  <section class="section" id="learn">
+    <div class="sec-head">
+      <div class="sec-index">01 / ORIENT</div>
+      <div class="sec-title">
+        <h2>认识术数：先看它在算什么</h2>
+        <p class="sec-desc">
+          术数不是单一体系，而是一类以<strong>时间坐标</strong>（干支、节气、将时）和<strong>象数关系</strong>为输入，
+          按原典规则给出宜忌、吉凶或局势判断的传统技术。第一次接触可先走下面三步，不必按顺序读完。
+        </p>
+      </div>
+      <span class="sec-layer">认识术数 · 入口</span>
+    </div>
+
+    <div class="learn-grid">
+      <a class="learn-card" href="#learn">
+        <div class="num">STEP 01</div>
+        <h3>认识：坐标、规则、证据</h3>
+        <p>先分清年、月、日、时干支与节气月；再看一条规则读哪些对象、在哪个阶段生效；最后看它属于原典、复算还是经验结果。</p>
+        <span class="go">从术语与阅读路径开始 ↓</span>
+      </a>
+      <a class="learn-card" href="#deduction">
+        <div class="num">STEP 02</div>
+        <h3>推演：在明示假定下操作</h3>
+        <p>十二消息、五运六气、候选理论的协纪/六壬/太乙面板都可改参数。推演只展示模型内的算术与路径，不是历史预测。</p>
+        <span class="go">进入交互推演 →</span>
+      </a>
+      <a class="learn-card" href="#empirical">
+        <div class="num">STEP 03</div>
+        <h3>研究：样本、区间、反例</h3>
+        <p>把模型输出放回史料与样本：看分母、覆盖率、置信区间、未执行状态与反例。区间含 1 或未达阈值时，写作“未确立”。</p>
+        <span class="go">进入实证与局限 →</span>
+      </a>
+    </div>
+
+    <div class="learn-flow">
+      <div class="cell"><div class="k">历史事实</div><div class="v" id="learnEvents">—</div><div class="s">条正本事件 · A 级与已核验分开计</div></div>
+      <div class="cell"><div class="k">原典与结构</div><div class="v" id="learnRules">—</div><div class="s">条规则 · 个复核案例 · 项数学抽象</div></div>
+      <div class="cell"><div class="k">研究检验</div><div class="v" id="learnHyps">—</div><div class="s">张假说卡 · 已执行与待执行分列</div></div>
+    </div>
+
+    <h3 class="subhead">两条真实研究链：事件 → 原典 / 规则 → 复算 → 结论</h3>
+    <p class="fine" style="margin-top:-4px;">
+      只列仓库中已有直接文献与事件记录的两条链。每条都标明哪一步已核、哪一步仍是事后解释或未确立；不把同名案例与主库事件强行配对。
+    </p>
+    <div class="chain-grid" id="chainCards"></div>
+
+    <details class="appendix" style="margin-top:16px;">
+      <summary>术语小词典：干支、节气、五运六气、四课三传、太乙、协纪</summary>
+      <div class="appendix-body">
+        <dl class="glossary">
+          <div class="g"><dt>干支</dt><dd>十天干（甲乙丙丁…）与十二地支（子丑寅…）两两相配，形成 60 个循环标记；年、月、日、时都可标。</dd></div>
+          <div class="g"><dt>六十甲子</dt><dd>干支组合的最小公倍数周期。本页的相位辨识、太乙局与六壬日柱都以它为时间数轴。</dd></div>
+          <div class="g"><dt>节气 / 月建</dt><dd>术数多用节气月而非农历月；月建以寅为正月，节气界决定月干支切换，交节时刻缺记时只能保留候选。</dd></div>
+          <div class="g"><dt>五运六气</dt><dd>以年干定中运、年支定司天与在泉，再按固定次序推岁内气候段；属规则模型，不等于现代气象预报。</dd></div>
+          <div class="g"><dt>四课三传</dt><dd>六壬从日干支与将时起四课，再按贼克、比用等选初传，继取中传、末传；三传是推演路径，不是事件全过程。</dd></div>
+          <div class="g"><dt>太乙</dt><dd>以积年、九宫、主客算与十六神等排局，讨论方国、将帅、许可与应期；同一局可因观测方位或版本不同而异读。</dd></div>
+          <div class="g"><dt>协纪</dt><dd>清代《协纪辨方书》整理择日宜忌；卷十〈平日〉把通用吉凶合参为六等，再由铺注按事项处理。</dd></div>
+          <div class="g"><dt>已复算 / 待验证</dt><dd>“已复算”指按明示表或公式重复计算一致；“待验证”指独立转录、留出试验或事前预测尚未完成。两者不互相代替。</dd></div>
+        </dl>
+      </div>
+    </details>
+
+    <p class="fine" style="margin-top:14px;">
+      想按干支筛选史料：<a href="index.html">打开数据视图</a>；想按周期看分布：<a href="dial.html">打开六十甲子圆盘</a>。
+      本页不修改正本、规则与实证结论。
+    </p>
+  </section>
+
   <section class="section" id="graph">
     <div class="sec-head">
-      <div class="sec-index">01 / GRAPH</div>
+      <div class="sec-index">02 / MAP</div>
       <div class="sec-title">
-        <h2>术数学知识图谱</h2>
+        <h2>结构地图：规则、案例与假说</h2>
         <p class="sec-desc">
           以九项<strong>共同结构</strong>为入口，两跳查看它们关联的<strong>原典规则、复核案例、数学抽象与研究假说</strong>。
           点击节点查看依据、适用条件与原始资料；顶部检索可直达任一编号。
         </p>
       </div>
-      <span class="sec-layer">跨层 · 结构比较</span>
+      <span class="sec-layer">认识术数 · 结构比较</span>
     </div>
     <div class="graph-toolbar">
       <div id="ktChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
@@ -2020,15 +2531,15 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   <section class="section" id="deduction">
     <div class="sec-head">
-      <div class="sec-index">02 / MODEL</div>
+      <div class="sec-index">03 / MODEL</div>
       <div class="sec-title">
-        <h2>术数交互推演</h2>
+        <h2>推演术数：规则如何运行</h2>
         <p class="sec-desc">
           以下均为<strong>仓库已有规则或形式模型</strong>的可操作呈现。十二消息与卦变路径用于观察状态与最短路径；
           五运六气按年干支读取；周期叠加与迟一格校正展示模型内的算术关系。推演结果不是历史预测。
         </p>
       </div>
-      <span class="sec-layer">原典规则 · 形式复算</span>
+      <span class="sec-layer">推演术数 · 规则模型</span>
     </div>
     <div class="subtabs" id="dedTabs">
       <button data-panel="msg" class="on">十二消息</button>
@@ -2135,21 +2646,91 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   <section class="section" id="candidate">
     <div class="sec-head">
-      <div class="sec-index">03 / THEORY</div>
+      <div class="sec-index">04 / THEORY</div>
       <div class="sec-title">
-        <h2>候选理论 v0.1</h2>
+        <h2>候选理论：从规则作用范围到状态转移</h2>
         <p class="sec-desc">
-          只操作 v0.1 已冻结的规则表与数学例：<strong>相位辨识、状态归约、规则作用范围、开环/闭环扰动</strong>与恢复判据。
-          每项都显示模型边界；这里的读数与轨迹不是自然现象或历史结局。
+          v0.2 把 v0.1 的两条主轴合为一个可检验过程：<strong>先定位规则读写哪些对象、在哪个阶段生效，再判断哪些历史在下一阶段可以丢掉</strong>。
+          本区只展开三项重点：协纪六等、六壬杜传与太乙 A/B/C；v0.2 其余条目留在正文与审计。v0.1 的相位、归约与扰动实验仍可切换查看。
         </p>
       </div>
-      <span class="sec-layer">形式复算 · 待独立检验</span>
+      <span class="sec-layer">推演术数 · 已复算 / 待验证</span>
     </div>
 
+    <div class="ver-switch" id="candVer">
+      <button data-ver="v02" class="on">v0.2 · 当前</button>
+      <button data-ver="v01">v0.1 · 保留</button>
+    </div>
+
+    <div class="cand-version on" id="candV02">
+      <div class="v2-status">
+        <div class="v2-item done"><b>已复算</b><span>协纪 12 项与公式一致；六壬 21/18/0 与 60 日遍历 21 个；太乙 any/self 的 C 为 38/43；阴遁初录 C 26/31。均由构建脚本逐项断言。</span></div>
+        <div class="v2-item pending"><b>待验证</b><span>E-JD01 独立月表、六壬独立转录、E-TF02 第二方盲录与参将 36 项尚未完成；C 仍不是留出成绩。</span></div>
+      </div>
+
+      <div class="subtabs" id="candV2Tabs">
+        <button data-v2panel="xieji" class="on">协纪六等</button>
+        <button data-v2panel="liuren">六壬杜传</button>
+        <button data-v2panel="taiyi">太乙 A/B/C</button>
+      </div>
+
+      <div class="panel on" id="v2panel-xieji">
+        <div class="v2-grid">
+          <div class="panel-box">
+            <h3>《协纪》六等：r 与 d 如何合成输出码</h3>
+            <p class="fine">卷十〈平日〉把其余合参归为六等。r=0…5 为原文有序等级；d=1 表示该条确实允许所遇德起作用。输出码 0 从宜、1 宜忌并列、2 从忌、3 诸事皆忌。</p>
+            <div class="controls">
+              <label>原文等级 r</label>
+              <div class="rank-btns" id="xrBtns"></div>
+              <label class="switch"><input id="xD" type="checkbox"> 该条允许德起作用（d=1）</label>
+            </div>
+            <div class="grade-out" id="xOut"></div>
+            <div class="table-wrap"><table class="table compact" id="xTable"></table></div>
+          </div>
+          <aside class="panel-box" id="xNotes"></aside>
+        </div>
+      </div>
+
+      <div class="panel" id="v2panel-liuren">
+        <div class="v2-grid">
+          <div class="panel-box">
+            <h3>六壬杜传：21 组日柱的路径依赖</h3>
+            <p class="fine">伏吟时天盘不移动。初传取自课内克或干上/支上；中、末传按有向刑推进，遇到子卯回转或自刑时另有补条。选择日柱查看四课、三传与三种算法的差异。</p>
+            <div class="lr-days" id="lrDays"></div>
+            <div class="lr-courses" id="lrCourses"></div>
+            <div class="lr-path" id="lrPath"></div>
+            <div class="table-wrap"><table class="table compact" id="lrMethods"></table></div>
+          </div>
+          <aside class="panel-box" id="lrNotes"></aside>
+        </div>
+      </div>
+
+      <div class="panel" id="v2panel-taiyi">
+        <div class="v2-grid">
+          <div class="panel-box">
+            <h3>太乙 A/B/C：回看 64 例的机械对照</h3>
+            <p class="fine">A 为旺相基线，B 为同坐标专断优先；C 是看过现有 64 例后形成的机械合成：B 有预测就用 B，否则用 A。切换“含委办 / 亲任”查看两套输出口径。</p>
+            <div class="controls"><div class="ty-switch" id="tySwitch"></div></div>
+            <div class="ty-metrics" id="tyMetrics"></div>
+            <div class="ty-bars" id="tyBars"></div>
+            <div class="ty-formula" id="tyFormula"></div>
+          </div>
+          <aside class="panel-box" id="tyNotes"></aside>
+        </div>
+        <h3 class="subhead">42 / 51 局：分项许可与单值上界</h3>
+        <div class="table-wrap" id="tyScoped"></div>
+        <p class="fine" style="margin-top:8px;">8 项可判 + 1 项未知。若每局只输出一个“许／禁”并把同一值用于该局全部问题，即使回看挑最佳单值也最多复得 5 项；42 局最多 2 项，51 局最多 3 项。</p>
+        <h3 class="subhead">阴遁 19–36 初录（E-TF02，N=36）</h3>
+        <div class="table-wrap" id="tyYindun"></div>
+        <p class="fine" style="margin-top:8px;">仅主大、客大 36 条，未含参将；单人初录，待 Codex 第二方盲录复核。整体正确率 A .639 / B .306 / C .722，共同可判 11 项中 A 8、B 11、C 11。本样本 any 与 self 分数相同（限项均非委办）。</p>
+      </div>
+    </div>
+
+    <div class="cand-version" id="candV01">
     <div class="notice-block" style="margin-top:18px;">
       <b>读法：</b>v0.1 只提出两条研究原则——状态只在同一问题与同一后续判断下合并；规则先落实到对象、事项和阶段。
       页面中的分组、候选集与偏差均由规则表或明示递推计算；改变参数可观察模型内变化，但不替研究人员判断古说是否成立。
-      <span class="fine" style="display:block;margin-top:5px;">版本：本区只展示 v0.1；知识库已新增 v0.2 条目，未接入本页，版本与哈希见页脚审计。</span>
+      <span class="fine" style="display:block;margin-top:5px;">版本：本区保留 v0.1 冻结内容；v0.2 见上方默认面板，版本与哈希见页脚审计。</span>
     </div>
 
     <div class="subtabs" id="candTabs">
@@ -2246,11 +2827,12 @@ TEMPLATE = r"""<!DOCTYPE html>
         <aside class="panel-box" id="recDetail"></aside>
       </div>
     </div>
+    </div>
   </section>
 
   <section class="section" id="empirical">
     <div class="sec-head">
-      <div class="sec-index">04 / EVIDENCE</div>
+      <div class="sec-index">05 / EVIDENCE</div>
       <div class="sec-title">
         <h2>实证成果</h2>
         <p class="sec-desc">
@@ -2258,7 +2840,7 @@ TEMPLATE = r"""<!DOCTYPE html>
           区间含 1 或未达预注册阈值时，一律写作“未确立”，不写作“已证伪”。
         </p>
       </div>
-      <span class="sec-layer">经验研究 · 待验假说</span>
+      <span class="sec-layer">研究术数 · 样本与效应</span>
     </div>
 
     <div class="stat-strip" id="empStatStrip"></div>
@@ -2295,7 +2877,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   <section class="section" id="limits">
     <div class="sec-head">
-      <div class="sec-index">05 / LIMITS</div>
+      <div class="sec-index">06 / LIMITS</div>
       <div class="sec-title">
         <h2>研究局限</h2>
         <p class="sec-desc">
@@ -2303,7 +2885,7 @@ TEMPLATE = r"""<!DOCTYPE html>
           任何“某干支更吉/更凶”的断言，缺一项即未成立。
         </p>
       </div>
-      <span class="sec-layer">跨研究 · 判读前提</span>
+      <span class="sec-layer">研究术数 · 判读前提</span>
     </div>
     <div class="limits-list" id="limitsList"></div>
   </section>
@@ -2317,8 +2899,10 @@ TEMPLATE = r"""<!DOCTYPE html>
       <span class="mono">codex-research/象数动力复算.json</span> · 十二消息 / 最短路径 / 五六步叠加 / 延迟校正<br>
       <span class="mono">codex-research/象数与运气状态复核.json</span> · 六十四卦一格 / 六十甲子运气<br>
       <span class="mono">codex-research/候选理论v0.1复算.json</span> · 相位辨识 / 状态归约 / 开环闭环 / 恢复<br>
-      <span class="mono">codex-research/候选理论v0.2复算.json</span> · 新版本存档，未接入本页<br>
+      <span class="mono">codex-research/候选理论v0.2复算.json</span> · 协纪六等 / 六壬杜传 / 太乙 A/B/C<br>
+      <span class="mono">codex-research/65-术数学候选理论v0.2.md</span> · 读法、边界与修订条件<br>
       <span class="mono">research/formal_research_stats.json</span> · 主库正式统计（v0.9.0 审计修复版）<br>
+      <span class="mono">research/E-TF02_result_20260616.json</span> · 太乙阴遁初录（单人，待盲核）<br>
       <span class="mono">research/</span> 下的 E-GT01 / E-HJ02 / E-TY03 / 三假说 / 案例簿 / 先秦普查等<br>
       <span class="mono">events.sample.json</span> · 正本元信息与样本口径<br>
       六十四卦名（通行本）与六气主气次序仅作界面标签；卦名与仓库内已有名称的一致性由构建脚本校验，不参与统计或结论。
@@ -2493,6 +3077,49 @@ const D = __PAYLOAD__;
       '<div class="layer ' + l.key + '"><span class="tag">' + esc(l.tag) + "</span>" +
       "<h3>" + esc(l.title) + " · " + esc(counts[l.key] || "") + "</h3>" +
       "<p>" + esc(l.desc) + "</p></div>").join("");
+  }
+
+  function renderLearn() {
+    const m = D.meta.counts;
+    $("#learnEvents").textContent = m.total + " / A " + (m.grade.A || 0) + " / 已核验 " + (m.stats_verified || 0);
+    $("#learnRules").textContent = D.rules.length + " / " + D.cases.length + " / " + D.math.length;
+    $("#learnHyps").textContent = D.hypotheses.length;
+  }
+
+  function renderChains() {
+    const wrap = $("#chainCards");
+    if (!wrap) return;
+    wrap.innerHTML = D.history_chains.chains.map((c) => {
+      const e = c.event;
+      const eventRefs = e.sources.map((s) => ({ label: s.label + (s.verified ? " ✓" : ""), href: s.href }));
+      const steps = c.steps.map((s) =>
+        '<div class="chain-step"><div class="sk">' + esc(s.k) + '</div><div class="st">' + esc(s.t) + "</div>" +
+        "<p>" + esc(s.p) + "</p>" + refLinks(s.refs) + "</div>").join("");
+      return '<article class="chain-card">' +
+        '<div class="chain-top"><h3>' + esc(c.title) + '</h3><span class="chain-status ' + esc(c.tone) + '">' +
+        esc(c.status) + "</span></div>" +
+        '<div class="chain-event"><div class="ev-name">' + esc(e.name) + ' <span class="fine mono">' +
+        esc(e.id) + "</span></div>" +
+        '<div class="ev-meta">' + esc(e.period) + " · " + esc(e.category) + " · <b>" + esc(e.display) +
+        "</b> · 年 " + esc(e.year) + " / 月 " + esc(e.month) + " / 日 " + esc(e.day) +
+        (e.year_lichun !== e.year ? " · 立春年 " + esc(e.year_lichun) : "") +
+        " · " + esc(e.grade) + " 级" + (e.stats_verified ? " · 已核验" : "") + "</div>" +
+        '<div class="refs">' + eventRefs.map((r) =>
+          '<a href="' + esc(r.href) + '" target="_blank" rel="noopener">' + esc(r.label) + "</a>").join("") +
+        '<a href="' + esc(e.viewer) + '">在数据视图查看同年记录 →</a></div></div>' +
+        '<div class="chain-steps">' + steps + "</div></article>";
+    }).join("");
+    wrap.addEventListener("click", (e) => {
+      const a = e.target.closest("a[href^='#node-']");
+      if (!a) return;
+      e.preventDefault();
+      const id = a.getAttribute("href").slice(6);
+      const n = nodeById(id);
+      if (n) {
+        selectNode(n.type, id);
+        $("#graph").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -3552,6 +4179,231 @@ const D = __PAYLOAD__;
       '<a href="#hyp-E-HF01">E-HF01</a></div>';
   }
 
+  /* ------------------------------------------------------------------ */
+  /* 候选理论 v0.2                                                      */
+  /* ------------------------------------------------------------------ */
+  const CV2 = D.candidate_v02;
+  const XV2 = CV2.xieji;
+  const LV2 = CV2.liuren;
+  const TV2 = CV2.taiyi;
+
+  function xiejiGrade(r, d) {
+    return (r >= 1 + 2 * d ? 1 : 0) + (r >= 2 + 2 * d ? 1 : 0) + (r >= 4 + d ? 1 : 0);
+  }
+
+  let xr = 0, xd = 0;
+
+  function renderXieji() {
+    const d = xd;
+    const g = xiejiGrade(xr, d);
+    const label = XV2.codes[String(g)];
+    const row = XV2.rows.find((x) => x.rank === xr && x.virtue_applies === !!d);
+    const terms = [xr >= 1 + 2 * d, xr >= 2 + 2 * d, xr >= 4 + d];
+    $("#xrBtns").innerHTML = [0, 1, 2, 3, 4, 5].map((r) =>
+      '<button class="rank-btn' + (r === xr ? " on" : "") + '" data-r="' + r + '">' + r + "</button>").join("");
+    $$("#xrBtns .rank-btn").forEach((b) => b.addEventListener("click", () => {
+      xr = Number(b.getAttribute("data-r"));
+      renderXieji();
+    }));
+    $("#xOut").innerHTML =
+      '<div class="grade-big">' + g + "</div>" +
+      '<div><div class="grade-label">' + esc(label) + "</div>" +
+      '<div class="grade-formula">r=' + xr + " · d=" + d + " · 门槛 [" +
+      terms.map((t) => t ? "1" : "0").join(" + ") + "] = " + g +
+      " · 原文等级 " + row.source_grade + " / 门槛复算 " + row.threshold_grade +
+      " " + (row.source_grade === g && row.threshold_grade === g ? "✓" : "✗") + "</div></div>";
+
+    let trs = "";
+    XV2.rows.forEach((row) => {
+      const cur = row.rank === xr && row.virtue_applies === !!d;
+      trs += '<tr class="' + (cur ? "cur" : "") + '"><td class="mono">' + row.rank + "</td>" +
+        '<td>' + (row.virtue_applies ? "有德 d=1" : "无德 d=0") + "</td>" +
+        '<td class="num">' + row.source_grade + '</td><td class="num">' + row.threshold_grade +
+        '</td><td>' + esc(XV2.codes[String(row.source_grade)]) + "</td></tr>";
+    });
+    $("#xTable").innerHTML = '<thead><tr><th>r</th><th>德</th>' +
+      '<th class="num">原文 g</th><th class="num">公式 g</th><th>输出码</th></tr></thead><tbody>' + trs + "</tbody>";
+
+    const synth = XV2.synthetic.map((item) => {
+      const flags = item.final_note_flags;
+      return '<div class="syn-row"><b>' + esc(item.case) + "</b><span>专忌" +
+        (item.protected_taboo_applies ? "适用" : "不适用") + "</span><span>宜 " +
+        (flags[0] ? '<span class="tag-yi">保留</span>' : '<span class="fine">撤</span>') + "</span><span>忌 " +
+        (flags[1] ? '<span class="tag-ji">保留</span>' : '<span class="fine">撤</span>') + "</span></div>";
+    }).join("");
+
+    $("#xNotes").innerHTML = "<h3>读法与边界</h3>" +
+      '<p class="fine">输出码只以原文次序和用语为据；《协纪》未给吉凶强度单位，也未规定先数名称求 r。月厌遇月德却从建、专忌例不进入本表。</p>' +
+      '<div class="ph-note"><b>公式</b>：g(r,d) = [r ≥ 1+2d] + [r ≥ 2+2d] + [r ≥ 4+d]。无德过门槛在 1,2,4；有德在 3,4,5。</div>' +
+      '<div class="ph-note"><b>已复算</b>：12 个输出表项均与上式一致；构建期断言通过。减少的是表项，不是上游为每个日期决定 r,d 的知识量。</div>' +
+      '<div class="ph-note"><b>竞争模型</b>：单一减免 max(0,g₀(r)−c) 在有德六项中最佳只合 ' +
+      XV2.constant_best + "/6（c=1）；第 4、5 级在有德时分成 2 与 3，不能由 g₀ 平移得到。</div>" +
+      '<div class="ph-note"><b>写回次序</b>：合成注记只核四个分支——有宜 / 宜忌相抵 × 专忌是否适用。专忌适用时宜可撤、忌保留；不适用时按相抵撤两项。</div>' +
+      '<div class="syn-row" style="border-top:0;padding-top:0;color:var(--faint);">' + synth + "</div>" +
+      '<div class="notice">待验证：E-JD01 仍须独立读卷十月表并核事项例外；若出现清楚反例，优先改溯适用范围，不以额外加分维护公式。</div>' +
+      '<div class="ph-note"><b>关联</b>：<a href="#node-E-JD01">E-JD01</a> · ' +
+      '<a href="codex-research/65-术数学候选理论v0.2.md" target="_blank" rel="noopener">v0.2 正文</a> · ' +
+      '<a href="https://www.shidianguji.com/zh/book/SK1619/chapter/1l9llrodhe0q0" target="_blank" rel="noopener">《协纪》卷十</a></div>';
+  }
+
+  let lrIdx = 0;
+
+  function renderLiuren() {
+    const c = LV2.cases[lrIdx];
+    $("#lrDays").innerHTML = LV2.cases.map((x, i) =>
+      '<button class="lr-day' + (x.detects_return_via_zi_mao ? " warn" : "") +
+      (i === lrIdx ? " on" : "") + '" data-i="' + i + '" title="' +
+      (x.detects_return_via_zi_mao ? "子卯回转补条" : "常规杜传") + '">' + esc(x.day) + "</button>").join("");
+    $$("#lrDays .lr-day").forEach((b) => b.addEventListener("click", () => {
+      lrIdx = Number(b.getAttribute("data-i"));
+      renderLiuren();
+    }));
+
+    const labels = ["一课 · 干上", "二课 · 干上之上", "三课 · 支上", "四课 · 支上之上"];
+    $("#lrCourses").innerHTML = c.course_pairs.map((p, i) =>
+      '<div class="course-card"><div class="ck">' + labels[i] + '</div><div class="cv">' +
+      esc(p[0]) + '<span class="arr">→</span>' + esc(p[1]) + "</div></div>").join("");
+
+    $("#lrPath").innerHTML =
+      '<div class="lr-node"><span class="k">初传</span><span class="v">' + esc(c.first) + "</span></div>" +
+      '<span class="lr-arrow">→</span>' +
+      '<div class="lr-node"><span class="k">中传</span><span class="v">' + esc(c.middle) + "</span></div>" +
+      '<span class="lr-arrow">→</span>' +
+      '<div class="lr-node"><span class="k">末传</span><span class="v">' + esc(c.final) + "</span></div>" +
+      '<span class="fine" style="margin-left:8px;">原文：' + esc(c.source_transmissions) +
+      " · 起于" + esc(c.source_initial_anchor) + " · " + esc(c.directed_relation) +
+      (c.detects_return_via_zi_mao ? " · 触发子卯回转补条" : "") + "</span>";
+
+    const methods = [
+      { label: "完整规则", text: c.first + c.middle + c.final, ok: true, note: "初自刑换锚；中自刑取冲；含子卯回转检查" },
+      { label: "删回转检查", text: c.without_return_check, ok: c.without_return_check === c.source_transmissions,
+        note: c.detects_return_via_zi_mao ? "中传子将回卯，未改取子之冲午" : "与完整规则相同" },
+      { label: "常用逐上（d=0）", text: c.generic_equal_pan_rotation, ok: false, note: "天盘不移动，三传皆初" }
+    ];
+    $("#lrMethods").innerHTML = '<thead><tr><th>算法</th><th>三传</th><th>与原例</th><th>说明</th></tr></thead><tbody>' +
+      methods.map((m) => "<tr><td>" + esc(m.label) + '</td><td class="mono">' + esc(m.text) +
+        '</td><td class="' + (m.ok ? "method-ok" : "method-no") + '">' + (m.ok ? "✓ 合" : "✗ 不合") +
+        "</td><td>" + esc(m.note) + "</td></tr>").join("") + "</tbody>";
+
+    const examples = LV2.rotation_examples.map((x) =>
+      "<tr><td>" + esc(x.case) + '</td><td class="mono">' + esc(x.first) +
+      '</td><td class="mono">' + (x.offset > 0 ? "+" : "") + x.offset +
+      '</td><td class="mono">' + esc(x.transmissions) + "</td></tr>").join("");
+
+    $("#lrNotes").innerHTML = "<h3>路径依赖</h3>" +
+      '<div class="phase-stats" style="grid-template-columns:1fr 1fr;">' +
+      '<div class="cell"><div class="k">完整规则</div><div class="v">21/21</div><div class="s">原例重排</div></div>' +
+      '<div class="cell"><div class="k">删回转检查</div><div class="v">18/21</div><div class="s">漏三例</div></div>' +
+      '<div class="cell"><div class="k">常用逐上</div><div class="v">0/21</div><div class="s">三传皆初</div></div>' +
+      '<div class="cell"><div class="k">六十日遍历</div><div class="v">' + LV2.reachability.model_days +
+      "/" + LV2.reachability.days + '</div><div class="s">与原列完全吻合</div></div></div>' +
+      '<p class="fine">伏吟时 d=0，只留初传不够：壬子与壬寅都从亥起，下步分别转子和寅。中传到末时，21 例出现 12 种中传、13 种中末组合；只在子位保留“来自亥还是卯”的一位信息，就以 13 个状态达到下界。</p>' +
+      '<div class="notice">六十日遍历：按卷五取初规则与寄宫，60 个合法日柱中模型恰好取到原列 21 个，名单与三传逐项相同。该规则取不到子作初传，故“子→卯→子”不在本支课头；反向补条只留在待核范围。</div>' +
+      '<div class="notice">简化规则的三个漏项正是丁卯、己卯、辛卯：卯→子→卯被原书“子卯两刑不复再传”截断，改取子之冲午。反向应用仍须原例校订。</div>' +
+      '<div class="table-wrap" style="margin-top:8px;"><table class="table"><thead><tr><th>常规课</th><th>初传</th>' +
+      '<th>位移 d</th><th>三传</th></tr></thead><tbody>' + examples + "</tbody></table></div>" +
+      '<p class="fine" style="margin-top:6px;">乙酉与乙未都以申发用，位移不同，三传分别为申未午与申戌子：只留初传也不够。</p>' +
+      '<div class="ph-note"><b>已复算</b>：21 组日柱 21/21；60 日遍历恰好取到同一 21 个，三传逐项相同；均由构建脚本断言。</div>' +
+      '<div class="ph-note"><b>待验证</b>：独立转录复核 21 条及“换锚、改冲、不回初”三类条件；其余 39 日尚未逐日核异本原断。</div>' +
+      '<div class="ph-note"><b>关联</b>：<a href="codex-research/65-术数学候选理论v0.2.md" target="_blank" rel="noopener">v0.2 正文</a> · ' +
+      '<a href="https://zh.wikisource.org/wiki/六壬大全_(四庫全書本)/卷05" target="_blank" rel="noopener">《六壬大全》卷五</a></div>';
+  }
+
+  let tyMode = "any";
+
+  function renderTaiyi() {
+    const m = TV2.counts[tyMode];
+    const c = m.priority_b_fallback_a_correct;
+    const modeLabel = tyMode === "any" ? "含委办（any）" : "亲任（self）";
+    $("#tySwitch").innerHTML = [
+      ["any", "含委办"], ["self", "亲任"]
+    ].map((x) => '<button data-m="' + x[0] + '" class="' + (tyMode === x[0] ? "on" : "") + '">' +
+      x[1] + "</button>").join("");
+    $$("#tySwitch button").forEach((b) => b.addEventListener("click", () => {
+      tyMode = b.getAttribute("data-m");
+      renderTaiyi();
+    }));
+
+    $("#tyMetrics").innerHTML =
+      '<div class="cell"><div class="k">A 旺相基线</div><div class="v">' + m.a_correct + "/64" +
+      '</div><div class="s">覆盖 ' + m.a_covered + " · 共同可判 " + m.shared_a_correct + "</div></div>" +
+      '<div class="cell"><div class="k">B 专断优先</div><div class="v">' + m.b_correct + "/64" +
+      '</div><div class="s">覆盖 ' + m.b_covered + " · 共同 " + m.shared_b_correct + "</div></div>" +
+      '<div class="cell"><div class="k">C 机械合成</div><div class="v">' + c + "/64" +
+      '</div><div class="s">覆盖 ' + m.priority_b_fallback_a_covered + "</div></div>" +
+      '<div class="cell"><div class="k">未覆盖</div><div class="v">' + m.not_covered_out_of_64_including_one_unscorable_reference + "/64" +
+      '</div><div class="s">含 1 条原断不可评分</div></div>';
+
+    const rows = [
+      ["A", m.a_correct, m.a_covered, "a"],
+      ["B", m.b_correct, m.b_covered, "b"],
+      ["C", c, m.priority_b_fallback_a_covered, "c"]
+    ];
+    $("#tyBars").innerHTML = rows.map((r) =>
+      '<div class="ty-bar-row"><span>' + r[0] + " 正确 / 64</span>" +
+      '<span class="ty-track"><span class="ty-fill ' + r[3] + '" style="display:block;width:' +
+      (r[1] / 64 * 100).toFixed(1) + '%"></span></span>' +
+      '<span class="ty-val">' + r[1] + " · 覆盖 " + r[2] + "</span></div>").join("");
+
+    $("#tyFormula").innerHTML =
+      "C = A − 共同 A + 共同 B<br>" +
+      "&nbsp;&nbsp;= " + m.a_correct + " − " + m.shared_a_correct + " + " + m.shared_b_correct +
+      " = <b style=\"color:var(--gold-soft);font-weight:400;\">" + c + "</b> / 64<br>" +
+      "覆盖 = A 的 " + m.a_covered + " / 64（B 的 29 条在 A 可判范围内）";
+
+    const scoped = TV2.scoped.map((d) => {
+      const permit = d.source_permit === null ? '<span class="tag-ji" style="color:var(--steel);border-color:var(--steel-dim);">未知</span>'
+        : (d.source_permit ? '<span class="tag-yi">许</span>' : '<span class="tag-ji">禁</span>');
+      return "<tr><td>" + d.case + " 局</td><td>" + esc(d.stage) + "</td><td>" + esc(d.subject) +
+        "</td><td>" + esc(d.action) + "</td><td>" + permit + "</td></tr>";
+    }).join("");
+    $("#tyScoped").innerHTML = '<table class="table"><thead><tr><th>局</th><th>阶段</th><th>主体</th>' +
+      "<th>行动</th><th>原条</th></tr></thead><tbody>" + scoped + "</tbody></table>";
+
+    const yd = TV2.yindun;
+    const ys = yd.score[tyMode];
+    const yModels = [["A 旺相", ys.A], ["B 专断", ys.B], ["C 合成", ys.C]];
+    $("#tyYindun").innerHTML = '<table class="table compact"><thead><tr><th>模型</th><th class="num">覆盖</th>' +
+      '<th class="num">正确</th><th class="num">整体</th><th class="num">假阳</th><th class="num">假阴</th>' +
+      '<th class="num">弃判</th></tr></thead><tbody>' + yModels.map((x) =>
+        "<tr><td>" + x[0] + '</td><td class="num">' + x[1].cover + "/" + yd.n +
+        '</td><td class="num">' + x[1].correct + '</td><td class="num">' + fmt(x[1].overall, 3) +
+        '</td><td class="num">' + x[1].fp + '</td><td class="num">' + x[1].fn +
+        '</td><td class="num">' + x[1].abstain + "</td></tr>").join("") +
+      "</tbody></table>";
+
+    $("#tyNotes").innerHTML = "<h3>回看口径</h3>" +
+      '<p class="fine">当前显示：' + esc(modeLabel) + "。A、B 均可评分覆盖 57 条；B 的 29 条落在 A 的可判范围内，C 不增加覆盖。</p>" +
+      '<div class="notice">C 是在看过现有 64 例及评分定义后形成的机械合成；阳遁没有独立留出，阴遁初录虽已出现，仍待第二方盲录。38/43 不是留出表现，也不能据此说 A 可以解释原文矛盾。</div>' +
+      '<div class="ph-note"><b>错误结构</b>：A、B 的错例集中在委办；订正版区分囚气与居囚、施掩与受掩。含委办与亲任两套分母不可混算。</div>' +
+      '<div class="ph-note"><b>已回算</b>：阳遁 any 口径 A 31 / B 26 / C 38；self 口径 A 36 / B 29 / C 43；两套 C 计数均由构建脚本断言。</div>' +
+      '<div class="ph-note"><b>阴遁初录</b>：E-TF02 的 36 条主大/客大初录中，A 23/31、B 11/11、C 26/31；整体 C .722 > A .639，共同 11 项 A8/B11/C11。增益来自 B 的居囚/受掩专断压过 A 的旺相放行。</div>' +
+      '<div class="ph-note"><b>待验证</b>：该阴遁结果仍是单人初录，未含参将，须第二方盲录复核；两类反例提示“关/迫”可并入阻断、“发+明许”可作限许可，留待 v0.3 评估。</div>' +
+      '<div class="ph-note"><b>分项与单值</b>：42/51 局记录 8 项可判 + 1 项未知；每局只给一个二值最多复得 5 项。旧模型的错误可追到丢失的具体坐标。</div>' +
+      '<div class="ph-note"><b>关联</b>：<a href="#node-R06">R06</a> · ' +
+      '<a href="research/E-TF02_阴遁与六壬范围_20260616.md" target="_blank" rel="noopener">E-TF02 初录</a> · ' +
+      '<a href="research/E-GT01完整复核.md" target="_blank" rel="noopener">E-GT01 完整复核</a> · ' +
+      '<a href="codex-research/65-术数学候选理论v0.2.md" target="_blank" rel="noopener">v0.2 正文</a></div>';
+  }
+
+  function initCandidateV02() {
+    $$("#candVer button").forEach((b) => b.addEventListener("click", () => {
+      const ver = b.getAttribute("data-ver");
+      $$("#candVer button").forEach((x) => x.classList.toggle("on", x === b));
+      $("#candV02").classList.toggle("on", ver === "v02");
+      $("#candV01").classList.toggle("on", ver === "v01");
+    }));
+    $$("#candV2Tabs button").forEach((b) => b.addEventListener("click", () => {
+      $$("#candV2Tabs button").forEach((x) => x.classList.toggle("on", x === b));
+      $$("#candV02 .panel").forEach((p) => p.classList.toggle("on",
+        p.id === "v2panel-" + b.getAttribute("data-v2panel")));
+    }));
+    $("#xD").addEventListener("change", function () { xd = this.checked ? 1 : 0; renderXieji(); });
+    renderXieji();
+    renderLiuren();
+    renderTaiyi();
+  }
+
   function initCandidate() {
     $("#candidate").addEventListener("click", (e) => {
       const a = e.target.closest("a[href^='#node-']");
@@ -3581,6 +4433,7 @@ const D = __PAYLOAD__;
     renderLoop();
     $("#recH").addEventListener("input", function () { recH = Number(this.value); renderRecover(); });
     renderRecover();
+    initCandidateV02();
   }
 
   function renderAudit() {
@@ -3595,9 +4448,12 @@ const D = __PAYLOAD__;
         esc(m.href) + "（" + esc(m.label) + "）").join("；") + "</div>"
       : '<div class="notice jade">本地引用全部存在；外部链接未逐条抓取，仅保留仓库记录。</div>';
     const navOk = Object.keys(a.nav).filter((k) => a.nav[k]).length;
+    const git = a.git || {};
     $("#auditPanel").innerHTML = "<summary>版本与数据审计 · 本地引用 " +
       (a.local_refs - a.missing.length) + "/" + a.local_refs + " · 外部 " + a.external_refs +
-      " · 导航 " + navOk + "/3 · 构建 " + esc(a.built_at) + "</summary>" +
+      " · 导航 " + navOk + "/3 · Git " + esc(git.head || "—") +
+      (git.dirty ? "（未提交 " + git.dirty_files + "）" : "（干净）") +
+      " · 构建 " + esc(a.built_at) + "</summary>" +
       '<div class="appendix-body">' +
       '<div class="table-wrap"><table class="table"><thead><tr><th>文件 / 角色</th><th>版本</th><th>计数</th><th>用途</th><th>sha256</th></tr></thead><tbody>' +
       rows + "</tbody></table></div>" + missing +
@@ -3609,8 +4465,18 @@ const D = __PAYLOAD__;
       a.formal_vs_master.master.total + " / 扩展 " + a.formal_vs_master.master.eligible +
       " / 已核验 " + a.formal_vs_master.master.verified +
       "。两者生成时点不同，本页分别保存、并列展示，不重跑、不合并分母。</p>" +
-      '<p class="fine">候选理论复算核对：投影 ' + a.candidate_checked.projections +
-      " 组 · 消息归约 · 开环闭环 · 持续恢复均通过构建期断言。</p>" +
+      '<p class="fine">Git 追溯：HEAD <span class="mono">' + esc(git.head || "—") +
+      "</span> · 分支 " + esc(git.branch || "—") + " · 提交 " + esc(git.commit_date || "—") +
+      " · 工作区 " + (git.dirty ? "有 " + git.dirty_files + " 项未提交改动" : "干净") +
+      "。页面内嵌 JSON 与下方文件 sha256 可用于复现构建。</p>" +
+      '<p class="fine">候选理论复算核对：v0.1 投影 ' + a.candidate_checked.projections +
+      " 组 · 消息归约 · 开环闭环 · 持续恢复；v0.2 协纪 " + a.candidate_v02_checked.xieji_rows +
+      " 行 · 六壬 " + a.candidate_v02_checked.liuren_cases + " 例（简化 " +
+      a.candidate_v02_checked.liuren_simplified + "/21，六十日遍历 " +
+      a.candidate_v02_checked.liuren_days + " 日）· 太乙 C " +
+      a.candidate_v02_checked.taiyi_any_c + "/" + a.candidate_v02_checked.taiyi_self_c +
+      " · 分项 " + a.candidate_v02_checked.taiyi_scoped + " 项 · 阴遁初录 " +
+      a.candidate_v02_checked.taiyi_yindun + " 条，均通过构建期断言。</p>" +
       '<p class="fine">构建期断言：' + D.rules.length + " 规则 · " + D.cases.length + " 案例 · " +
       D.math.length + " 抽象 · " + D.hypotheses.length + " 假说 · " +
       D.deduction.gua_rows.length + " 卦 · " + D.deduction.yunqi.rows.length +
@@ -3877,17 +4743,25 @@ const D = __PAYLOAD__;
   function initTabs() {
     $$("#dedTabs button").forEach((b) => b.addEventListener("click", () => {
       $$("#dedTabs button").forEach((x) => x.classList.toggle("on", x === b));
-      $$(".panel").forEach((p) => p.classList.toggle("on", p.id === "panel-" + b.getAttribute("data-panel")));
+      $$("#deduction .panel").forEach((p) => p.classList.toggle("on",
+        p.id === "panel-" + b.getAttribute("data-panel")));
     }));
 
     const links = $$("#tabs a");
-    const secs = links.map((a) => $(a.getAttribute("href")));
+    const groups = [
+      { href: "#learn", secs: ["learn", "graph"] },
+      { href: "#deduction", secs: ["deduction", "candidate"] },
+      { href: "#empirical", secs: ["empirical", "limits"] }
+    ];
     let raf = 0;
     const update = () => {
       const y = window.scrollY + window.innerHeight * 0.28;
       let idx = 0;
-      secs.forEach((s, i) => {
-        if (s && s.getBoundingClientRect().top + window.scrollY <= y) idx = i;
+      groups.forEach((g, i) => {
+        g.secs.forEach((id) => {
+          const s = document.getElementById(id);
+          if (s && s.getBoundingClientRect().top + window.scrollY <= y) idx = i;
+        });
       });
       links.forEach((a, i) => a.classList.toggle("on", i === idx));
     };
@@ -3904,6 +4778,8 @@ const D = __PAYLOAD__;
   /* 启动                                                               */
   /* ------------------------------------------------------------------ */
   renderHero();
+  renderLearn();
+  renderChains();
   renderKtChips();
   renderGraph();
   renderDetail("kt", currentKT);

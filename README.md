@@ -52,13 +52,13 @@ events.sample.json      数据正本（v0.8.0，1003 条，含日期语义/争�
 exports/ganzhi_v0.7.1_full.json  正本导出快照（与正本同 sha256）
 index.html              数据视图（筛选/干支统计/事件列表/详情/个人评分/导入导出）
 dial.html               六十甲子圆盘（年干支扇区×年代半径；缩放/扇区筛选/共享筛选）
-research.html           研究工作台（知识图谱/交互推演/候选理论 v0.1/实证成果；只读 codex-research 与 research）
+research.html           研究工作台（认识/推演/研究三层；知识图谱、候选理论 v0.1+v0.2、实证成果；只读 codex-research 与 research）
 tools/
   ganzhi.py             历法换算与干支算法 + 算法自检（28 组正史干支对照）
   build_sample.py       数据源（EVENTS 列表）→ events.sample.json
   build_viewer.py       → index.html
   build_dial.py         → dial.html
-  build_research.py     → research.html（只读研究数据；构建期校验版本/引用/候选理论复算）
+  build_research.py     → research.html（只读研究数据；构建期校验版本/引用/候选理论 v0.1+v0.2 复算、Git 状态）
   audit.py              v0.4.0 数据审计（结构/换算声明/评级/脉络/统计口径）
   verify_sources.py     来源抓取辅助
 README.md               本文件
