@@ -1715,6 +1715,486 @@
           "亲自率领": "原文未具体分明，原标保留仅作敏感性"
         }
       ]
+    },
+    "claude_yin_full_input_audit": {
+      "source": "../research/E-TF02_full72_20260616.json",
+      "script_source": "../tools/etf02_full72.py",
+      "registered_roles": 72,
+      "gold_unknown_by_original_rubric": [
+        [
+          19,
+          "客大"
+        ],
+        [
+          20,
+          "客参"
+        ]
+      ],
+      "prediction_features": [
+        "气",
+        "发",
+        "关系"
+      ],
+      "same_recorder_no_double_blind": true,
+      "changes_of_explicit_delegation_applied_only_to_gold": [
+        [
+          26,
+          "客大"
+        ],
+        [
+          28,
+          "主大"
+        ],
+        [
+          29,
+          "主大"
+        ],
+        [
+          31,
+          "主大"
+        ],
+        [
+          34,
+          "客大"
+        ]
+      ],
+      "scores": {
+        "any_original": {
+          "commanders": {
+            "scorable": 35,
+            "cases_predicted_by_both_A_and_C": 31,
+            "all_no_correct": 30,
+            "all_no_correct_on_A_C_common": 26,
+            "models": {
+              "A": {
+                "covered": 31,
+                "correct": 23,
+                "TP": 4,
+                "FP": 7,
+                "TN": 19,
+                "FN": 1
+              },
+              "B": {
+                "covered": 11,
+                "correct": 11,
+                "TP": 3,
+                "FP": 0,
+                "TN": 8,
+                "FN": 0
+              },
+              "C": {
+                "covered": 31,
+                "correct": 26,
+                "TP": 4,
+                "FP": 4,
+                "TN": 22,
+                "FN": 1
+              }
+            },
+            "changes_A_to_C": [
+              {
+                "局": 26,
+                "将": "主大",
+                "A": true,
+                "C": false,
+                "gold": false
+              },
+              {
+                "局": 28,
+                "将": "主大",
+                "A": true,
+                "C": false,
+                "gold": false
+              },
+              {
+                "局": 30,
+                "将": "客大",
+                "A": true,
+                "C": false,
+                "gold": false
+              }
+            ]
+          },
+          "assistants": {
+            "scorable": 35,
+            "cases_predicted_by_both_A_and_C": 31,
+            "all_no_correct": 23,
+            "all_no_correct_on_A_C_common": 19,
+            "models": {
+              "A": {
+                "covered": 31,
+                "correct": 24,
+                "TP": 10,
+                "FP": 5,
+                "TN": 14,
+                "FN": 2
+              },
+              "B": {
+                "covered": 14,
+                "correct": 13,
+                "TP": 8,
+                "FP": 0,
+                "TN": 5,
+                "FN": 1
+              },
+              "C": {
+                "covered": 31,
+                "correct": 24,
+                "TP": 10,
+                "FP": 5,
+                "TN": 14,
+                "FN": 2
+              }
+            },
+            "changes_A_to_C": []
+          },
+          "all": {
+            "scorable": 70,
+            "cases_predicted_by_both_A_and_C": 62,
+            "all_no_correct": 53,
+            "all_no_correct_on_A_C_common": 45,
+            "models": {
+              "A": {
+                "covered": 62,
+                "correct": 47,
+                "TP": 14,
+                "FP": 12,
+                "TN": 33,
+                "FN": 3
+              },
+              "B": {
+                "covered": 25,
+                "correct": 24,
+                "TP": 11,
+                "FP": 0,
+                "TN": 13,
+                "FN": 1
+              },
+              "C": {
+                "covered": 62,
+                "correct": 50,
+                "TP": 14,
+                "FP": 9,
+                "TN": 36,
+                "FN": 3
+              }
+            },
+            "changes_A_to_C": [
+              {
+                "局": 26,
+                "将": "主大",
+                "A": true,
+                "C": false,
+                "gold": false
+              },
+              {
+                "局": 28,
+                "将": "主大",
+                "A": true,
+                "C": false,
+                "gold": false
+              },
+              {
+                "局": 30,
+                "将": "客大",
+                "A": true,
+                "C": false,
+                "gold": false
+              }
+            ]
+          }
+        },
+        "self": {
+          "commanders": {
+            "scorable": 35,
+            "cases_predicted_by_both_A_and_C": 31,
+            "all_no_correct": 30,
+            "all_no_correct_on_A_C_common": 26,
+            "models": {
+              "A": {
+                "covered": 31,
+                "correct": 23,
+                "TP": 4,
+                "FP": 7,
+                "TN": 19,
+                "FN": 1
+              },
+              "B": {
+                "covered": 11,
+                "correct": 11,
+                "TP": 3,
+                "FP": 0,
+                "TN": 8,
+                "FN": 0
+              },
+              "C": {
+                "covered": 31,
+                "correct": 26,
+                "TP": 4,
+                "FP": 4,
+                "TN": 22,
+                "FN": 1
+              }
+            },
+            "changes_A_to_C": [
+              {
+                "局": 26,
+                "将": "主大",
+                "A": true,
+                "C": false,
+                "gold": false
+              },
+              {
+                "局": 28,
+                "将": "主大",
+                "A": true,
+                "C": false,
+                "gold": false
+              },
+              {
+                "局": 30,
+                "将": "客大",
+                "A": true,
+                "C": false,
+                "gold": false
+              }
+            ]
+          },
+          "assistants": {
+            "scorable": 35,
+            "cases_predicted_by_both_A_and_C": 31,
+            "all_no_correct": 26,
+            "all_no_correct_on_A_C_common": 22,
+            "models": {
+              "A": {
+                "covered": 31,
+                "correct": 23,
+                "TP": 8,
+                "FP": 7,
+                "TN": 15,
+                "FN": 1
+              },
+              "B": {
+                "covered": 14,
+                "correct": 14,
+                "TP": 8,
+                "FP": 0,
+                "TN": 6,
+                "FN": 0
+              },
+              "C": {
+                "covered": 31,
+                "correct": 23,
+                "TP": 8,
+                "FP": 7,
+                "TN": 15,
+                "FN": 1
+              }
+            },
+            "changes_A_to_C": []
+          },
+          "all": {
+            "scorable": 70,
+            "cases_predicted_by_both_A_and_C": 62,
+            "all_no_correct": 56,
+            "all_no_correct_on_A_C_common": 48,
+            "models": {
+              "A": {
+                "covered": 62,
+                "correct": 46,
+                "TP": 12,
+                "FP": 14,
+                "TN": 34,
+                "FN": 2
+              },
+              "B": {
+                "covered": 25,
+                "correct": 25,
+                "TP": 11,
+                "FP": 0,
+                "TN": 14,
+                "FN": 0
+              },
+              "C": {
+                "covered": 62,
+                "correct": 49,
+                "TP": 12,
+                "FP": 11,
+                "TN": 37,
+                "FN": 2
+              }
+            },
+            "changes_A_to_C": [
+              {
+                "局": 26,
+                "将": "主大",
+                "A": true,
+                "C": false,
+                "gold": false
+              },
+              {
+                "局": 28,
+                "将": "主大",
+                "A": true,
+                "C": false,
+                "gold": false
+              },
+              {
+                "局": 30,
+                "将": "客大",
+                "A": true,
+                "C": false,
+                "gold": false
+              }
+            ]
+          }
+        },
+        "any_explicit_delegation_sensitivity": {
+          "commanders": {
+            "scorable": 35,
+            "cases_predicted_by_both_A_and_C": 31,
+            "all_no_correct": 25,
+            "all_no_correct_on_A_C_common": 21,
+            "models": {
+              "A": {
+                "covered": 31,
+                "correct": 20,
+                "TP": 5,
+                "FP": 6,
+                "TN": 15,
+                "FN": 5
+              },
+              "B": {
+                "covered": 11,
+                "correct": 9,
+                "TP": 3,
+                "FP": 0,
+                "TN": 6,
+                "FN": 2
+              },
+              "C": {
+                "covered": 31,
+                "correct": 21,
+                "TP": 4,
+                "FP": 4,
+                "TN": 17,
+                "FN": 6
+              }
+            },
+            "changes_A_to_C": [
+              {
+                "局": 26,
+                "将": "主大",
+                "A": true,
+                "C": false,
+                "gold": false
+              },
+              {
+                "局": 28,
+                "将": "主大",
+                "A": true,
+                "C": false,
+                "gold": true
+              },
+              {
+                "局": 30,
+                "将": "客大",
+                "A": true,
+                "C": false,
+                "gold": false
+              }
+            ]
+          },
+          "assistants": {
+            "scorable": 35,
+            "cases_predicted_by_both_A_and_C": 31,
+            "all_no_correct": 23,
+            "all_no_correct_on_A_C_common": 19,
+            "models": {
+              "A": {
+                "covered": 31,
+                "correct": 24,
+                "TP": 10,
+                "FP": 5,
+                "TN": 14,
+                "FN": 2
+              },
+              "B": {
+                "covered": 14,
+                "correct": 13,
+                "TP": 8,
+                "FP": 0,
+                "TN": 5,
+                "FN": 1
+              },
+              "C": {
+                "covered": 31,
+                "correct": 24,
+                "TP": 10,
+                "FP": 5,
+                "TN": 14,
+                "FN": 2
+              }
+            },
+            "changes_A_to_C": []
+          },
+          "all": {
+            "scorable": 70,
+            "cases_predicted_by_both_A_and_C": 62,
+            "all_no_correct": 48,
+            "all_no_correct_on_A_C_common": 40,
+            "models": {
+              "A": {
+                "covered": 62,
+                "correct": 44,
+                "TP": 15,
+                "FP": 11,
+                "TN": 29,
+                "FN": 7
+              },
+              "B": {
+                "covered": 25,
+                "correct": 22,
+                "TP": 11,
+                "FP": 0,
+                "TN": 11,
+                "FN": 3
+              },
+              "C": {
+                "covered": 62,
+                "correct": 45,
+                "TP": 14,
+                "FP": 9,
+                "TN": 31,
+                "FN": 8
+              }
+            },
+            "changes_A_to_C": [
+              {
+                "局": 26,
+                "将": "主大",
+                "A": true,
+                "C": false,
+                "gold": false
+              },
+              {
+                "局": 28,
+                "将": "主大",
+                "A": true,
+                "C": false,
+                "gold": true
+              },
+              {
+                "局": 30,
+                "将": "客大",
+                "A": true,
+                "C": false,
+                "gold": false
+              }
+            ]
+          }
+        }
+      }
     }
   },
   "layered_year_transition": {
@@ -2450,6 +2930,77 @@
       "explicit_lack_of_restoration_when_counter_stopped": [
         "己卯"
       ]
+    }
+  },
+  "five_principles_comparison": {
+    "scope": "Rule-internal transitions only; no use of target Taiyi readings as predictors.",
+    "year_model": {
+      "n": 654,
+      "annual_only": {
+        "classes": 60,
+        "smallest_perfect_refinement": 69,
+        "upper_bound_deterministic_correct": 645
+      },
+      "annual_with_reset_flag": {
+        "classes": 67,
+        "smallest_perfect_refinement": 69,
+        "upper_bound_deterministic_correct": 652
+      },
+      "scheduled_reset_preempts_normal_step_correct": 654,
+      "incorrectly_advance_after_scheduled_reset_correct": 645,
+      "reset_count": 9,
+      "interior_steps": 645,
+      "cross_window_transition_included": false
+    },
+    "fuyin": {
+      "n": 60,
+      "initial_output_only_classes": 9,
+      "minimal_initial_classes_including_entire_suffix": 21,
+      "middle_only": {
+        "classes": 12,
+        "smallest_perfect_refinement": 13,
+        "upper_bound_deterministic_correct": 59
+      },
+      "middle_and_early_return": {
+        "classes": 13,
+        "smallest_perfect_refinement": 13,
+        "upper_bound_deterministic_correct": 60
+      },
+      "terminal_current_only_classes": 9,
+      "yin_yang_applied_before_clash": "Use only the yin-yang default selector as the first transmission, skipping the higher-priority clash.",
+      "incorrect_priority_initial_count": 11,
+      "incorrect_priority_days": [
+        "乙丑",
+        "癸酉",
+        "乙亥",
+        "癸未",
+        "乙酉",
+        "癸巳",
+        "乙未",
+        "癸卯",
+        "乙巳",
+        "乙卯",
+        "癸亥"
+      ],
+      "initial_with_other_anchor_only_if_self_punishes_classes": 21,
+      "example_of_wrong_priority": {
+        "day": "乙亥",
+        "declared_correct_path": "辰亥巳",
+        "yin_yang_only_first_hypothetical_path": "亥辰戌"
+      }
+    },
+    "seasonal_guard_boundary": {
+      "base_reading": "Use the two matched year pairs in K68 only to describe the relation between the effective branch assistance and the attack on the principal movement.",
+      "out_of_pair_case": "辛巳",
+      "deficient_movement": "水",
+      "annual_branch_element": "火",
+      "attacker_named_by_text": "土",
+      "counter_actor_named_by_text": "木",
+      "strict_categorical_rule_predicts_prior_attack": false,
+      "text_states_prior_attack": true,
+      "attacker_ended_or_counter_ended_proves_restoration": false,
+      "normalization_month": "七月丙申",
+      "evidence_scope": "The transmitted Xuanzhu narrative states earth overcoming water; Song gloss says wood countered earth and water was restored in the seventh month, bingshen. No meteorological observation is inferred."
     }
   }
 }

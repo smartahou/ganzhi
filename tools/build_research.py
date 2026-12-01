@@ -1307,6 +1307,129 @@ def xieji_formula(rank, d):
            (1 if rank >= 4 + d else 0)
 
 
+def build_taiyi_metrics():
+    """按 E-GT01 的 64 行原断逐行补算多数类基准与平衡准确率。
+
+    只读取 codex-research/太乙成局留出核验数据.json 与既有评分定义；
+    弃判在平衡准确率中计为错误，覆盖率单列。结果用于阅读对照，不改变原报告结论。
+    """
+    raw = load("codex-research/太乙成局留出核验数据.json")
+    wang = {"王", "旺", "相"}
+    fei = {"休", "囚", "死"}
+    conf = ("关", "迫", "挟", "格")
+
+    def rel(r):
+        return r.get("关系") or ""
+
+    def juqiu(r):
+        return "囚" in rel(r)
+
+    def shouyan(r):
+        s = rel(r)
+        return ("掩" in s) and ("掩主" not in s) and ("掩客" not in s)
+
+    def conflict(r):
+        return any(k in rel(r) for k in conf)
+
+    def wei(r):
+        return any(k in r["断"] for k in ["遣", "自己不出", "不亲征"])
+
+    rows = []
+    for ju in raw["局"]:
+        for i, zi in enumerate(raw["各将顺序"]):
+            qi, fa, rl, per, line, duan = ju["各将"][i]
+            rows.append({"局": ju["号"], "将": zi, "气": qi, "发": fa, "关系": rl,
+                         "许可": per, "断": duan, "委": wei({"断": duan})})
+
+    def outcome(r, mode):
+        if r["许可"] == "未定":
+            return None
+        if mode == "any":
+            return r["许可"] in ("大", "限")
+        if r["许可"] == "大":
+            return True
+        if r["许可"] == "限":
+            return not r["委"]
+        return False
+
+    def pred_a(r):
+        if r["气"] in wang:
+            return True
+        if r["气"] in fei:
+            return False
+        return None
+
+    def pred_b(r):
+        if juqiu(r) or shouyan(r):
+            return False
+        if r["气"] in wang and r["发"] == 1 and not conflict(r):
+            return True
+        if r["气"] in fei and r["发"] == 0 and not conflict(r):
+            return False
+        return None
+
+    def pred_c(r):
+        b = pred_b(r)
+        return b if b is not None else pred_a(r)
+
+    out = {"n_total": len(rows), "modes": {}}
+    for mode in ("any", "self"):
+        ys = [outcome(r, mode) for r in rows]
+        scorable = [y for y in ys if y is not None]
+        positives = sum(scorable)
+        negatives = len(scorable) - positives
+        majority_correct = max(positives, negatives)
+        models = {}
+        for name, pf in [("A", pred_a), ("B", pred_b), ("C", pred_c)]:
+            tp = tn = fp = fn = abstain = 0
+            for r, y in zip(rows, ys):
+                if y is None:
+                    continue
+                p = pf(r)
+                if p is None:
+                    abstain += 1
+                elif p and y:
+                    tp += 1
+                elif (not p) and (not y):
+                    tn += 1
+                elif p and not y:
+                    fp += 1
+                else:
+                    fn += 1
+            covered = tp + tn + fp + fn
+            balanced = (tp / positives + tn / negatives) / 2
+            covered_balanced = (tp / (tp + fn) + tn / (tn + fp)) / 2 \
+                if (tp + fn) and (tn + fp) else None
+            models[name] = {
+                "coverage": covered,
+                "coverage_rate": round(covered / len(scorable), 3),
+                "correct": tp + tn,
+                "accuracy": round((tp + tn) / len(scorable), 3),
+                "balanced": round(balanced, 3),
+                "covered_balanced": round(covered_balanced, 3) if covered_balanced is not None else None,
+                "tp": tp, "tn": tn, "fp": fp, "fn": fn, "abstain": abstain,
+            }
+        out["modes"][mode] = {
+            "n_scorable": len(scorable),
+            "positives": positives,
+            "negatives": negatives,
+            "majority_correct": majority_correct,
+            "majority": round(majority_correct / len(scorable), 3),
+            "models": models,
+        }
+
+    ref = load("research/E-GT01完整复核.json")
+    for mode in ("any", "self"):
+        m = out["modes"][mode]
+        assert m["models"]["A"]["coverage"] == ref[mode]["A"]["覆盖"]
+        assert m["models"]["A"]["correct"] == ref[mode]["A"]["正确"]
+        assert m["models"]["B"]["coverage"] == ref[mode]["B"]["覆盖"]
+        assert m["models"]["B"]["correct"] == ref[mode]["B"]["正确"]
+    assert out["modes"]["any"]["models"]["C"]["correct"] == 38
+    assert out["modes"]["self"]["models"]["C"]["correct"] == 43
+    return out
+
+
 def build_candidate_v02():
     """候选理论 v0.2：只读复算 JSON，并在构建期逐项复核其算术。"""
     raw = load("codex-research/候选理论v0.2复算.json")
@@ -1422,6 +1545,46 @@ def build_candidate_v02():
         assert round(sm["C"]["overall"], 3) == 0.722
         assert round(sm["A"]["overall"], 3) == 0.639
 
+    # 4b) E-TF02 完整 72 项：单执行人重录，非双盲；补齐参将与合计指标。
+    full = load("research/E-TF02_full72_20260616.json")
+    fa = full["by_mode"]["any"]["合计72"]
+    fs = full["by_mode"]["self"]["合计72"]
+    assert fa["n"] == fs["n"] == 70
+    assert fa["majority_acc(全判无)"] == 0.757
+    assert fs["majority_acc(全判无)"] == 0.8
+    assert (fa["models"]["A"]["覆盖"], fa["models"]["A"]["准确率"],
+            fa["models"]["A"]["平衡准确率"]) == (62, 0.758, 0.778)
+    assert (fa["models"]["B"]["覆盖"], fa["models"]["B"]["平衡准确率"]) == (25, 0.958)
+    assert (fa["models"]["C"]["覆盖"], fa["models"]["C"]["准确率"],
+            fa["models"]["C"]["平衡准确率"]) == (62, 0.806, 0.812)
+    assert (fs["models"]["C"]["覆盖"], fs["models"]["C"]["平衡准确率"]) == (62, 0.814)
+    main_a = full["by_mode"]["any"]["主大客大"]["models"]["A"]
+    main_c = full["by_mode"]["any"]["主大客大"]["models"]["C"]
+    assert (main_a["TP"] + main_a["TN"], main_c["TP"] + main_c["TN"]) == (23, 26)
+
+    # 5) v0.2 续核：年卦转移、胜复边界与阴遁敏感性；只作摘要，不另立面板。
+    lt = raw["layered_year_transition"]
+    kun = lt["kun_summary"]
+    xian = lt["xian_summary"]
+    assert (kun["evaluated_transitions"], kun["ring_only_correct"]) == (295, 291)
+    assert (xian["evaluated_transitions"], xian["ring_only_correct"]) == (359, 354)
+    assert kun["upper_bound_any_deterministic_next_from_annual_only"] == 291
+    assert xian["upper_bound_any_deterministic_next_from_annual_only"] == 354
+    assert kun["annual_and_reset_flag_can_define_single_step_on_this_span"] is True
+    assert xian["annual_and_reset_flag_can_define_single_step_on_this_span"] is True
+    sf = raw["shengfu_scoped_continuations"]
+    assert len(sf["phases_in_original_text"]) == 4
+    assert len(sf["paired_year_inputs"]) == 4
+    assert sf["model_one_label_for_branch_best"] == 2
+    assert sf["comparison_of_competition_models"]["known_win_and_counter"] == 3
+    assert sf["comparison_of_competition_models"]["if_and_only_if_win_expected_counter_agrees"] == 2
+    yin = s["claude_yin_provisional"]
+    assert yin["registrations"] == {"full_registered_roles": 72, "claude_initial_roles": 36}
+    sens = yin["sensitivity_all_guan_or_po_blocks"]
+    assert sens["score"] == {"coverage": 31, "correct": 29}
+    assert [33, "客大"] in sens["new_errors_created"]
+    metrics = build_taiyi_metrics()
+
     return {
         "method": raw["method"],
         "xieji": {
@@ -1467,14 +1630,47 @@ def build_candidate_v02():
             "scoped": decisions,
             "scorable": s["scorable_count"],
             "upper": s["upper_bound_for_one_binary_per_case"],
+            "metrics": metrics,
             "yindun": {
                 "n": et["N"],
                 "score": et["score"],
                 "scope": "仅主大、客大 36 条；未含参将",
                 "status": "单人初录，待 Codex 第二方盲录复核",
             },
-            "checked": "A/B/C 计数按 64 例回算；42/51 局 8 项可判；阴遁初录 N=36",
-            "pending": "E-TF02 第二方盲录与参将 36 项；E-JD01 独立月表；六壬独立转录",
+            "yindun_full": {
+                "n": 72,
+                "scorable": 70,
+                "by_mode": full["by_mode"],
+                "subsets": ["合计72", "主大客大", "参将"],
+                "default": "合计72",
+                "note": "主大客大 36 条为同执行人重录，非双盲；参将 36 条为本轮新录。",
+                "status": "单执行人重录，待第二方盲录复核",
+            },
+            "checked": "A/B/C 计数按 64 例回算；42/51 局 8 项可判；阴遁 72 项单人重录",
+            "pending": "E-TF02 第二方盲录（72 项单人重录）尚未完成；E-JD01 独立月表；六壬独立转录",
+        },
+        "continuations": {
+            "year_transition": {
+                "kun": {"evaluated": kun["evaluated_transitions"], "ring": kun["ring_only_correct"],
+                        "classes": kun["present_and_next_occupied_pairs"]},
+                "xian": {"evaluated": xian["evaluated_transitions"], "ring": xian["ring_only_correct"],
+                         "classes": xian["present_and_next_occupied_pairs"]},
+                "note": "只存今卦的上界；加换组位可复得 295/295，连续计步仍需距换组年数或等价历位。",
+                "href": "codex-research/65-术数学候选理论v0.2.md",
+            },
+            "shengfu": {
+                "cases": len(sf["phases_in_original_text"]),
+                "fixed_best": sf["model_one_label_for_branch_best"],
+                "tracking_note": "正文另记追踪岁支所佐 4/4",
+                "note": "固定胜判断回看最佳 2/4；正文另记追踪岁支之气所佐 4/4。无独立留出。",
+                "href": "codex-research/65-术数学候选理论v0.2.md",
+            },
+            "yindun_sensitivity": {
+                "coverage": sens["score"]["coverage"],
+                "correct": sens["score"]["correct"],
+                "note": "把“关/迫”并入阻断的敏感性：+3 正确、新增 1 反例（33 局客大）；事后规则。",
+                "href": "research/E-TF02_阴遁与六壬范围_20260616.md",
+            },
         },
         "checked": {
             "xieji_rows": 12,
@@ -1485,6 +1681,10 @@ def build_candidate_v02():
             "taiyi_self_c": selfc["priority_b_fallback_a_correct"],
             "taiyi_scoped": len(scorable),
             "taiyi_yindun": et["N"],
+            "taiyi_yindun_full": 72,
+            "taiyi_scorable": metrics["modes"]["any"]["n_scorable"],
+            "taiyi_majority_any": metrics["modes"]["any"]["majority"],
+            "taiyi_majority_self": metrics["modes"]["self"]["majority"],
         },
     }
 
@@ -1572,6 +1772,120 @@ def build_history_chains():
     return {"chains": chains, "event_total": len(events)}
 
 
+def build_event_index(history_chains):
+    """建立 A 级日精度事件入口；规则/研究只挂仓库已有明确对应者。"""
+    raw = load("events.sample.json")
+    events = raw["events"] if isinstance(raw, dict) else raw
+    chain_by_event = {c["event"]["id"]: c for c in history_chains["chains"]}
+
+    month_note = {
+        "computed_exact": "节气月 · 精确",
+        "undetermined": "月干支未定",
+        "insufficient_precision": "精度不足，未定",
+    }
+
+    def sources(e):
+        out = []
+        for s in e.get("sources", []):
+            if s.get("url"):
+                out.append({
+                    "label": (s.get("work") or "来源") + (" · " + s["chapter"] if s.get("chapter") else ""),
+                    "href": s["url"],
+                    "verified": bool(s.get("verified")),
+                })
+        return out
+
+    rows = []
+    for e in events:
+        g = e.get("gregorian") or {}
+        start = g.get("start") or {}
+        if g.get("precision") != "day" or e.get("date_kind") != "exact":
+            continue
+        if e.get("evidence_grade") != "A":
+            continue
+        y, m, d = start.get("year"), start.get("month"), start.get("day")
+        if not (isinstance(y, int) and isinstance(m, int) and isinstance(d, int)):
+            continue
+        gz = e.get("ganzhi") or {}
+        yl, ylu = gz.get("year_lichun") or "—", gz.get("year_lunar") or "—"
+        yg = gz.get("year") or "—"
+        same_year = (yg == yl == ylu)
+        rows.append({
+            "id": e["id"],
+            "name": e["name"],
+            "period": e.get("period") or "—",
+            "category": e.get("category") or "—",
+            "display": g.get("display") or "—",
+            "dateKey": "%04d-%02d-%02d" % (y, m, d),
+            "year": yg,
+            "month": gz.get("month") or "—",
+            "day": gz.get("day") or "—",
+            "month_note": month_note.get(gz.get("month_certainty"), "月干支口径见正本"),
+            "year_lichun": yl,
+            "year_lunar": ylu,
+            "year_note": "公历年、立春年、农历年同" if same_year
+                         else "立春年 " + yl + " · 农历年 " + ylu,
+            "year_alt": "同年" if same_year else "立春 " + yl + " / 农历 " + ylu,
+            "grade": e.get("evidence_grade") or "—",
+            "stats_verified": bool(e.get("stats_verified")),
+            "sources": sources(e),
+            "viewer": "index.html?gz=" + (gz.get("year") or "") + "&dim=year",
+            "rules": [], "research": [], "review": None, "deduction": None,
+        })
+
+    by_id = {r["id"]: r for r in rows}
+
+    def attach(eid, rules=None, research=None, review=None, deduction=None):
+        if eid not in by_id:
+            return
+        r = by_id[eid]
+        r["rules"] = rules or []
+        r["research"] = research or []
+        r["review"] = review
+        r["deduction"] = deduction
+        c = chain_by_event.get(eid)
+        if c:
+            r["chain"] = {"title": c["title"], "status": c["status"],
+                          "tone": c["tone"], "steps": c["steps"]}
+
+    attach("EVT-0020",
+           rules=[{"label": "R10 太岁太乙相格与运爻例", "href": "#node-R10"}],
+           research=[{"label": "30-太乙的分野灾象与分层应期.md",
+                      "href": "codex-research/30-太乙的分野灾象与分层应期.md"}],
+           deduction={"label": "去太乙 A/B/C 面板", "href": "#candidate", "panel": "taiyi"})
+    attach("EVT-0182",
+           research=[{"label": "01-洪迈《丙午丁未》.md",
+                      "href": "codex-research/01-洪迈《丙午丁未》.md"},
+                     {"label": "04-北宋君主更替与甲申乙酉.md",
+                      "href": "codex-research/04-北宋君主更替与甲申乙酉.md"}],
+           deduction={"label": "去实证成果", "href": "#empirical"})
+    review_doc = "codex-research/主库复核记录.md"
+    attach("EVT-0019", review={
+        "label": "主库复核记录 · 《旧唐书·高祖纪》",
+        "href": review_doc,
+        "note": "原文明确五月甲子即位；可补原始日干支，并注明改元后的追称。",
+    })
+    attach("EVT-0195", review={
+        "label": "主库复核记录 · 《明史·英宗后纪》",
+        "href": review_doc,
+        "note": "原文明确正月壬午复辟、丙戌改元、丁亥杀于谦与王文；复辟与五日后清洗分列。",
+    })
+
+    rows.sort(key=lambda r: (r["dateKey"], r["id"]))
+    assert rows, "事件入口不得为空"
+    assert any(r["id"] == "EVT-0020" for r in rows)
+    return {
+        "criteria": "A 级 · 日精度 · 精确日期",
+        "event_total": len(events),
+        "total_indexed": len(rows),
+        "default": "EVT-0020",
+        "quick": ["EVT-0020", "EVT-0182", "EVT-0195"],
+        "date_min": "0001-01-01",
+        "date_max": "9999-12-31",
+        "events": rows,
+    }
+
+
 def git_info():
     """读取当前 Git 状态；失败时返回占位，不阻断构建。"""
     def run(args):
@@ -1646,8 +1960,12 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains):
     add("codex-research/04-北宋君主更替与甲申乙酉.md", "靖康计数")
     add("research/E-GT01完整复核.md", "太乙回看复核")
     add("research/E-GT01完整复核.json", "太乙回看算数")
+    add("codex-research/太乙成局留出核验数据.json", "太乙 64 行原断")
     add("research/E-TF02_阴遁与六壬范围_20260616.md", "E-TF02 初录")
     add("research/E-TF02_result_20260616.json", "E-TF02 算数")
+    add("research/E-TF02_full72_20260616.md", "E-TF02 72 项重录")
+    add("research/E-TF02_full72_20260616.json", "E-TF02 72 项算数")
+    add("codex-research/主库复核记录.md", "事件入口原典对读")
     add("research/研究状态总表_20260616.md", "研究状态总表")
     for c in history_chains["chains"]:
         for s in c["event"]["sources"]:
@@ -1721,7 +2039,13 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains):
                 candidate_v02["checked"]["liuren_cases"],
                 candidate_v02["checked"]["taiyi_any_c"],
                 candidate_v02["checked"]["taiyi_self_c"]),
-            "used": "协纪六等 / 六壬杜传 / 太乙 A/B/C",
+            "used": "协纪六等 / 六壬杜传 / 太乙 A/B/C / 续核摘要",
+        },
+        {
+            "path": "codex-research/太乙成局留出核验数据.json", "role": "太乙 64 行原断",
+            "version": "37 批", "date": "2026-06-16",
+            "counts": "64 行 · 63 可评分",
+            "used": "多数类基准 / 平衡准确率",
         },
         {
             "path": "codex-research/65-术数学候选理论v0.2.md", "role": "候选理论 v0.2 正文",
@@ -1742,10 +2066,22 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains):
             "used": "初录边界与待核项",
         },
         {
+            "path": "research/E-TF02_full72_20260616.json", "role": "E-TF02 72 项重录",
+            "version": "2026-06-16 重录", "date": "2026-12-02",
+            "counts": "72 项 · 70 可评分",
+            "used": "阴遁基准 / 平衡准确率 / 覆盖",
+        },
+        {
             "path": "research/exw01_result_20260616.json", "role": "E-XW01 独立复算",
             "version": "2026-12-02", "date": "2026-12-02",
             "counts": "5/5 读取窗口一致 · 8 格 57 组 · 隔三年 40 组",
             "used": "候选理论独立复验",
+        },
+        {
+            "path": "codex-research/主库复核记录.md", "role": "主库原典复核",
+            "version": "2026-06-16", "date": "2026-06-16",
+            "counts": "逐条复核记录",
+            "used": "事件入口原典对读",
         },
         {
             "path": "research/研究状态总表_20260616.md", "role": "研究状态总表",
@@ -1804,6 +2140,7 @@ def build_payload():
     candidate = build_candidate(core)
     candidate_v02 = build_candidate_v02()
     history_chains = build_history_chains()
+    event_entry = build_event_index(history_chains)
     audit = build_audit(core, stats, hyps, candidate, candidate_v02, history_chains)
     payload = {
         "meta": build_meta(),
@@ -1818,7 +2155,7 @@ def build_payload():
         "deduction": build_deduction(core),
         "candidate": candidate,
         "candidate_v02": candidate_v02,
-        "history_chains": history_chains,
+        "event_entry": event_entry,
         "stats": stats,
         "audit": audit,
         "gua_names": GUA_NAMES,
@@ -2145,8 +2482,6 @@ TEMPLATE = r"""<!DOCTYPE html>
   .learn-flow .k { color: var(--faint); font-size: 10.5px; }
   .learn-flow .v { color: var(--gold-soft); font-family: var(--serif); font-size: 19px; }
   .learn-flow .s { color: var(--muted); font-size: 10.5px; }
-  .chain-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 14px 0 4px; }
-  .chain-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 18px 14px; }
   .chain-top { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
   .chain-top h3 { font-size: 18px; margin: 0; color: #e0dacb; line-height: 1.45; }
   .chain-status { margin-left: auto; font-size: 10px; border: 1px solid; border-radius: 999px; padding: 0 8px; white-space: nowrap; }
@@ -2163,6 +2498,30 @@ TEMPLATE = r"""<!DOCTYPE html>
   .chain-step .st { font-size: 12.5px; color: #d8d2c4; margin: 1px 0 2px; }
   .chain-step p { margin: 0 0 3px; color: var(--muted); font-size: 11px; line-height: 1.7; }
   .chain-step .refs a { font-size: 10.5px; }
+  input[type=date] { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 5px; padding: 5px 8px; font-size: 12px; outline: none; }
+  input[type=date]:focus { border-color: var(--gold-dim); }
+  .event-entry { margin-top: 12px; scroll-margin-top: 64px; }
+  .event-picks { display: flex; flex-wrap: wrap; gap: 5px; margin-left: auto; }
+  .event-matches { display: flex; flex-wrap: wrap; gap: 5px; margin: -2px 0 10px; }
+  .event-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 12px; }
+  .event-head h3 { font-size: 22px; margin: 0; color: #e0dacb; }
+  .event-meta { color: var(--faint); font-size: 11px; margin: 2px 0 11px; }
+  .event-data { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 10px 0 12px; }
+  .event-data .cell { background: var(--panel2); padding: 9px 11px; min-width: 0; }
+  .event-data .k { color: var(--faint); font-size: 10px; }
+  .event-data .v { color: var(--gold-soft); font-family: var(--serif); font-size: 21px; line-height: 1.3; }
+  .event-data .s { color: var(--muted); font-size: 10px; line-height: 1.5; }
+  .event-links { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 8px; }
+  .event-links b { color: var(--faint); font-size: 10.5px; font-weight: 400; }
+  .event-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  .event-col { border-top: 1px solid var(--line); padding-top: 8px; min-width: 0; }
+  .event-col h4 { margin: 0 0 5px; font-size: 10.5px; color: var(--gold-dim); font-family: var(--mono); letter-spacing: .08em; font-weight: 400; }
+  .event-blank { color: var(--faint); font-size: 11px; border: 1px dashed var(--line2); border-radius: 5px; padding: 7px 9px; }
+  .event-chain { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .event-chain .chain-top h3 { font-size: 16px; }
+  .event-jump { margin-top: 10px; }
+  .event-jump a { display: inline-block; border: 1px solid var(--gold-dim); border-radius: 5px; padding: 5px 10px; font-size: 11px; }
+  .event-jump a:hover { background: rgba(201,169,110,.08); text-decoration: none; }
   .glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
   .glossary .g { border-top: 1px solid var(--line); padding: 7px 0 6px; }
   .glossary dt { color: var(--gold-soft); font-size: 12px; font-family: var(--serif); }
@@ -2181,6 +2540,12 @@ TEMPLATE = r"""<!DOCTYPE html>
   .v2-item.done b { color: var(--jade); }
   .v2-item.pending b { color: var(--bronze); }
   .v2-item span { color: var(--muted); font-size: 11.5px; line-height: 1.65; }
+  .cont-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 10px 0 0; }
+  .cont-item { background: var(--bg2); padding: 9px 12px; min-width: 0; }
+  .cont-item .k { color: var(--faint); font-size: 9.5px; letter-spacing: .08em; }
+  .cont-item .v { color: var(--gold-soft); font-family: var(--mono); font-size: 14px; line-height: 1.5; }
+  .cont-item .s { color: var(--muted); font-size: 10px; line-height: 1.55; }
+  .cont-item a { font-size: 9.5px; }
   .v2-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, .7fr); gap: 18px; align-items: start; }
   .v2-grid > *, .learn-grid > *, .learn-flow > *, .chain-grid > *, .panel-box { min-width: 0; }
   .grade-out { display: flex; align-items: center; gap: 18px; background: var(--panel2); border: 1px solid var(--line); border-radius: 7px; padding: 13px 16px; margin: 10px 0 14px; }
@@ -2221,13 +2586,14 @@ TEMPLATE = r"""<!DOCTYPE html>
   .ty-metrics .v { color: var(--gold-soft); font-family: var(--serif); font-size: 20px; line-height: 1.3; }
   .ty-metrics .s { color: var(--muted); font-size: 10px; }
   .ty-bars { display: grid; gap: 7px; margin: 12px 0; }
-  .ty-bar-row { display: grid; grid-template-columns: 102px minmax(0, 1fr) 92px; gap: 8px; align-items: center; font-size: 11px; color: var(--muted); }
-  .ty-track { height: 8px; background: rgba(255,255,255,.05); border-radius: 2px; overflow: hidden; }
+  .ty-bar-row { display: grid; grid-template-columns: 82px minmax(0, 1fr) 142px; gap: 8px; align-items: center; font-size: 11px; color: var(--muted); }
+  .ty-track { height: 8px; background: rgba(255,255,255,.05); border-radius: 2px; position: relative; }
+  .ty-base { position: absolute; top: -3px; bottom: -3px; width: 1px; background: #9aa1ae; opacity: .8; }
   .ty-fill { height: 100%; background: var(--jade); opacity: .7; }
   .ty-fill.a { background: var(--gold); }
   .ty-fill.b { background: var(--steel); }
   .ty-fill.c { background: var(--jade); }
-  .ty-val { text-align: right; font-family: var(--mono); font-size: 10.5px; }
+  .ty-val { text-align: right; font-family: var(--mono); font-size: 9.5px; line-height: 1.5; }
   .ty-formula { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-family: var(--mono); font-size: 11px; color: var(--muted); line-height: 1.8; }
   .ty-switch { display: flex; gap: 4px; }
   .ty-switch button { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: 4px 11px; font-size: 11.5px; cursor: pointer; }
@@ -2355,11 +2721,12 @@ TEMPLATE = r"""<!DOCTYPE html>
     .hero { grid-template-columns: 1fr; gap: 24px; }
     .hero-side { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
     .layers-inner { grid-template-columns: 1fr 1fr; }
-    .graph-grid, .ded-grid, .scope-layout, .v2-grid, .chain-grid { grid-template-columns: 1fr; }
+    .graph-grid, .ded-grid, .scope-layout, .v2-grid { grid-template-columns: 1fr; }
     .detail { position: static; max-height: none; }
     .hyp-grid { grid-template-columns: 1fr; }
     .two-col { grid-template-columns: 1fr; }
     .limits-list { grid-template-columns: 1fr; }
+    .event-cols { grid-template-columns: 1fr; }
   }
   @media (max-width: 720px) {
     .hero { padding-top: 36px; }
@@ -2380,7 +2747,9 @@ TEMPLATE = r"""<!DOCTYPE html>
     .search-results { width: 100%; }
     .hero-side { grid-template-columns: 1fr; }
     .learn-grid, .learn-flow, .glossary { grid-template-columns: 1fr; }
-    .v2-status { grid-template-columns: 1fr; }
+    .v2-status, .cont-strip { grid-template-columns: 1fr; }
+    .event-picks { margin-left: 0; }
+    .event-data { grid-template-columns: 1fr 1fr; }
     .lr-days { grid-template-columns: repeat(5, 1fr); }
     .lr-courses { grid-template-columns: 1fr; }
     .ty-metrics { grid-template-columns: 1fr 1fr; }
@@ -2445,11 +2814,11 @@ TEMPLATE = r"""<!DOCTYPE html>
     </div>
 
     <div class="learn-grid">
-      <a class="learn-card" href="#learn">
+      <a class="learn-card" href="#eventEntry">
         <div class="num">STEP 01</div>
         <h3>认识：坐标、规则、证据</h3>
         <p>先分清年、月、日、时干支与节气月；再看一条规则读哪些对象、在哪个阶段生效；最后看它属于原典、复算还是经验结果。</p>
-        <span class="go">从术语与阅读路径开始 ↓</span>
+        <span class="go">从史事入口与术语开始 ↓</span>
       </a>
       <a class="learn-card" href="#deduction">
         <div class="num">STEP 02</div>
@@ -2471,11 +2840,22 @@ TEMPLATE = r"""<!DOCTYPE html>
       <div class="cell"><div class="k">研究检验</div><div class="v" id="learnHyps">—</div><div class="s">张假说卡 · 已执行与待执行分列</div></div>
     </div>
 
-    <h3 class="subhead">两条真实研究链：事件 → 原典 / 规则 → 复算 → 结论</h3>
+    <h3 class="subhead">史事入口：从日期或事件进入</h3>
     <p class="fine" style="margin-top:-4px;">
-      只列仓库中已有直接文献与事件记录的两条链。每条都标明哪一步已核、哪一步仍是事后解释或未确立；不把同名案例与主库事件强行配对。
+      只索引正本中 <strong>A 级、日精度、exact</strong> 的事件。年/月/日干支按记录原样读取；适用规则或研究未登记的，留空并明确标注，不自动补设，也不生成历史吉凶结论。
     </p>
-    <div class="chain-grid" id="chainCards"></div>
+    <div class="panel-box event-entry" id="eventEntry">
+      <div class="controls">
+        <label for="eventDate">日期</label>
+        <input id="eventDate" type="date" min="0001-01-01" max="9999-12-31">
+        <label for="eventSelect">事件</label>
+        <select id="eventSelect"></select>
+        <div class="event-picks" id="eventPicks"></div>
+      </div>
+      <div class="fine" id="eventCount" style="margin-top:-4px;"></div>
+      <div class="event-matches" id="eventMatches"></div>
+      <div id="eventResult"></div>
+    </div>
 
     <details class="appendix" style="margin-top:16px;">
       <summary>术语小词典：干支、节气、五运六气、四课三传、太乙、协纪</summary>
@@ -2664,9 +3044,10 @@ TEMPLATE = r"""<!DOCTYPE html>
 
     <div class="cand-version on" id="candV02">
       <div class="v2-status">
-        <div class="v2-item done"><b>已复算</b><span>协纪 12 项与公式一致；六壬 21/18/0 与 60 日遍历 21 个；太乙 any/self 的 C 为 38/43；阴遁初录 C 26/31。均由构建脚本逐项断言。</span></div>
-        <div class="v2-item pending"><b>待验证</b><span>E-JD01 独立月表、六壬独立转录、E-TF02 第二方盲录与参将 36 项尚未完成；C 仍不是留出成绩。</span></div>
+        <div class="v2-item done"><b>已复算</b><span>协纪 12 项与公式一致；六壬 21/18/0 与 60 日遍历 21 个；太乙 any/self 的 C 为 38/43；阴遁 72 项单人重录 C 平衡 81.2%/81.4%。均由构建脚本逐项断言。</span></div>
+        <div class="v2-item pending"><b>待验证</b><span>E-JD01 独立月表、六壬独立转录、E-TF02 第二方盲录（72 项单人重录）尚未完成；C 仍不是留出成绩。</span></div>
       </div>
+      <div class="cont-strip" id="v2Cont"></div>
 
       <div class="subtabs" id="candV2Tabs">
         <button data-v2panel="xieji" class="on">协纪六等</button>
@@ -2720,9 +3101,13 @@ TEMPLATE = r"""<!DOCTYPE html>
         <h3 class="subhead">42 / 51 局：分项许可与单值上界</h3>
         <div class="table-wrap" id="tyScoped"></div>
         <p class="fine" style="margin-top:8px;">8 项可判 + 1 项未知。若每局只输出一个“许／禁”并把同一值用于该局全部问题，即使回看挑最佳单值也最多复得 5 项；42 局最多 2 项，51 局最多 3 项。</p>
-        <h3 class="subhead">阴遁 19–36 初录（E-TF02，N=36）</h3>
+        <h3 class="subhead">阴遁 19–36：E-TF02 72 项（单人重录）</h3>
+        <div class="controls">
+          <div class="ty-switch" id="tyYinSwitch"></div>
+          <span class="fine" id="tyYinMeta"></span>
+        </div>
         <div class="table-wrap" id="tyYindun"></div>
-        <p class="fine" style="margin-top:8px;">仅主大、客大 36 条，未含参将；单人初录，待 Codex 第二方盲录复核。整体正确率 A .639 / B .306 / C .722，共同可判 11 项中 A 8、B 11、C 11。本样本 any 与 self 分数相同（限项均非委办）。</p>
+        <p class="fine" id="tyYindunNote" style="margin-top:8px;"></p>
       </div>
     </div>
 
@@ -2903,6 +3288,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       <span class="mono">codex-research/65-术数学候选理论v0.2.md</span> · 读法、边界与修订条件<br>
       <span class="mono">research/formal_research_stats.json</span> · 主库正式统计（v0.9.0 审计修复版）<br>
       <span class="mono">research/E-TF02_result_20260616.json</span> · 太乙阴遁初录（单人，待盲核）<br>
+      <span class="mono">research/E-TF02_full72_20260616.json</span> · 阴遁 72 项单人重录 / 基准<br>
+      <span class="mono">codex-research/太乙成局留出核验数据.json</span> · 64 行原断 / 多数类基准<br>
       <span class="mono">research/</span> 下的 E-GT01 / E-HJ02 / E-TY03 / 三假说 / 案例簿 / 先秦普查等<br>
       <span class="mono">events.sample.json</span> · 正本元信息与样本口径<br>
       六十四卦名（通行本）与六气主气次序仅作界面标签；卦名与仓库内已有名称的一致性由构建脚本校验，不参与统计或结论。
@@ -3086,33 +3473,136 @@ const D = __PAYLOAD__;
     $("#learnHyps").textContent = D.hypotheses.length;
   }
 
-  function renderChains() {
-    const wrap = $("#chainCards");
-    if (!wrap) return;
-    wrap.innerHTML = D.history_chains.chains.map((c) => {
-      const e = c.event;
-      const eventRefs = e.sources.map((s) => ({ label: s.label + (s.verified ? " ✓" : ""), href: s.href }));
-      const steps = c.steps.map((s) =>
-        '<div class="chain-step"><div class="sk">' + esc(s.k) + '</div><div class="st">' + esc(s.t) + "</div>" +
-        "<p>" + esc(s.p) + "</p>" + refLinks(s.refs) + "</div>").join("");
-      return '<article class="chain-card">' +
-        '<div class="chain-top"><h3>' + esc(c.title) + '</h3><span class="chain-status ' + esc(c.tone) + '">' +
-        esc(c.status) + "</span></div>" +
-        '<div class="chain-event"><div class="ev-name">' + esc(e.name) + ' <span class="fine mono">' +
-        esc(e.id) + "</span></div>" +
-        '<div class="ev-meta">' + esc(e.period) + " · " + esc(e.category) + " · <b>" + esc(e.display) +
-        "</b> · 年 " + esc(e.year) + " / 月 " + esc(e.month) + " / 日 " + esc(e.day) +
-        (e.year_lichun !== e.year ? " · 立春年 " + esc(e.year_lichun) : "") +
-        " · " + esc(e.grade) + " 级" + (e.stats_verified ? " · 已核验" : "") + "</div>" +
-        '<div class="refs">' + eventRefs.map((r) =>
-          '<a href="' + esc(r.href) + '" target="_blank" rel="noopener">' + esc(r.label) + "</a>").join("") +
-        '<a href="' + esc(e.viewer) + '">在数据视图查看同年记录 →</a></div></div>' +
-        '<div class="chain-steps">' + steps + "</div></article>";
+  const EVENT_ENTRY = D.event_entry;
+
+  function eventCell(k, v, s) {
+    return '<div class="cell"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) +
+      '</div><div class="s">' + esc(s) + "</div></div>";
+  }
+
+  function eventSources(e) {
+    return e.sources.map((s) => ({ label: s.label + (s.verified ? " ✓" : ""), href: s.href }));
+  }
+
+  function eventChainHtml(e) {
+    if (!e.chain) {
+      return '<div class="event-blank" style="margin-top:12px;">本库尚未登记该事件的规则推演或研究链。' +
+        "年/月/日干支可读取；吉凶判断与推演留空，不自动补设。</div>";
+    }
+    const steps = e.chain.steps.map((s) =>
+      '<div class="chain-step"><div class="sk">' + esc(s.k) + '</div><div class="st">' + esc(s.t) + "</div>" +
+      "<p>" + esc(s.p) + "</p>" + refLinks(s.refs) + "</div>").join("");
+    return '<div class="event-chain"><div class="chain-top"><h3>' + esc(e.chain.title) +
+      '</h3><span class="chain-status ' + esc(e.chain.tone) + '">' + esc(e.chain.status) +
+      '</span></div><div class="chain-steps">' + steps + "</div></div>";
+  }
+
+  function renderEventResult(e) {
+    if (!e) return;
+    const research = e.research.length ? refLinks(e.research) :
+      '<div class="event-blank">本库尚未登记该事件的研究链；不自动生成结论。</div>';
+    const rules = e.rules.length ? refLinks(e.rules) :
+      '<div class="event-blank">本库尚未登记该事件的适用规则；不做自动匹配。</div>';
+    const review = e.review
+      ? '<div class="notice jade"><b>数据复核</b> · <a href="' + esc(e.review.href) +
+        '" target="_blank" rel="noopener">' + esc(e.review.label) + "</a><br>" + esc(e.review.note) + "</div>"
+      : "";
+    const jump = e.deduction
+      ? '<div class="event-jump"><a href="' + esc(e.deduction.href) + '"' +
+        (e.deduction.panel ? ' data-jump-cand="' + esc(e.deduction.panel) + '"' : "") + ">" +
+        esc(e.deduction.label) + " →</a></div>"
+      : "";
+    $("#eventResult").innerHTML =
+      '<div class="event-head"><h3>' + esc(e.name) + '</h3><span class="fine mono">' + esc(e.id) + "</span>" +
+      '<span class="status ' + (e.stats_verified ? "st-executed" : "st-insufficient") + '">A 级' +
+      (e.stats_verified ? " · 已核验" : " · 未入主统计") + "</span></div>" +
+      '<div class="event-meta">' + esc(e.period) + " · " + esc(e.category) + " · " + esc(e.display) +
+      "（推算格里历） · 日期精度 日</div>" +
+      '<div class="event-data">' +
+      eventCell("年干支", e.year, e.year_note) +
+      eventCell("月干支", e.month, e.month_note) +
+      eventCell("日干支", e.day, e.day === "—" ? "未计算" : "JDN 连续日序") +
+      eventCell("纪年差异", e.year_alt, "公历年 / 立春年 / 农历年") +
+      "</div>" +
+      '<div class="event-links"><b>原文入口</b>' +
+      (e.sources.length ? refLinks(eventSources(e)) : '<span class="event-blank">未登记</span>') +
+      '<a href="' + esc(e.viewer) + '">数据视图 · 同年记录 →</a></div>' +
+      '<div class="event-cols"><div class="event-col"><h4>适用规则</h4>' + rules +
+      '</div><div class="event-col"><h4>相关研究</h4>' + research + "</div></div>" +
+      review + eventChainHtml(e) + jump;
+  }
+
+  function renderEventEmpty(dateKey) {
+    $("#eventMatches").innerHTML = "";
+    $("#eventResult").innerHTML =
+      '<div class="event-head"><h3>该日期暂无索引记录</h3></div>' +
+      '<div class="event-meta">' + esc(dateKey) + '</div>' +
+      '<div class="event-blank">本库 A 级、日精度事件中没有这一日期。年/月/日干支不在此处补算，规则与结论留空。' +
+      "可改用事件下拉，或到数据视图检索。</div>" +
+      '<div class="event-links"><a href="index.html">打开数据视图 →</a></div>';
+  }
+
+  function selectEvent(eid) {
+    const e = EVENT_ENTRY.events.find((x) => x.id === eid);
+    if (!e) return;
+    $("#eventSelect").value = eid;
+    $("#eventDate").value = e.dateKey;
+    $("#eventMatches").innerHTML = "";
+    renderEventResult(e);
+  }
+
+  function renderEventEntry() {
+    const sel = $("#eventSelect");
+    sel.innerHTML = EVENT_ENTRY.events.map((e) =>
+      '<option value="' + esc(e.id) + '">' + esc(e.name) + " · " + esc(e.display) + "</option>").join("");
+    $("#eventPicks").innerHTML = EVENT_ENTRY.quick.map((id) => {
+      const e = EVENT_ENTRY.events.find((x) => x.id === id);
+      return e ? '<button class="chip" data-event="' + esc(id) + '">' + esc(e.name) + "</button>" : "";
     }).join("");
-    wrap.addEventListener("click", (e) => {
-      const a = e.target.closest("a[href^='#node-']");
+    $("#eventDate").min = EVENT_ENTRY.date_min;
+    $("#eventDate").max = EVENT_ENTRY.date_max;
+    $("#eventCount").textContent = "已索引 " + EVENT_ENTRY.total_indexed + " / " +
+      EVENT_ENTRY.event_total + " 条 · " + EVENT_ENTRY.criteria + " · 日期为推算格里历";
+    selectEvent(EVENT_ENTRY.default);
+
+    sel.addEventListener("change", function () { selectEvent(this.value); });
+    $("#eventDate").addEventListener("change", function () {
+      const key = this.value;
+      const matches = EVENT_ENTRY.events.filter((e) => e.dateKey === key);
+      if (!matches.length) {
+        renderEventEmpty(key);
+        return;
+      }
+      selectEvent(matches[0].id);
+      $("#eventDate").value = key;
+      if (matches.length > 1) {
+        $("#eventMatches").innerHTML = matches.map((e) =>
+          '<button class="chip" data-event="' + esc(e.id) + '">' + esc(e.name) + "</button>").join("");
+      }
+    });
+    $$("#eventPicks .chip").forEach((b) => b.addEventListener("click", () => {
+      selectEvent(b.getAttribute("data-event"));
+    }));
+    $("#eventMatches").addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-event]");
+      if (b) selectEvent(b.getAttribute("data-event"));
+    });
+
+    $("#eventEntry").addEventListener("click", (ev) => {
+      const jump = ev.target.closest("[data-jump-cand]");
+      if (jump) {
+        ev.preventDefault();
+        const panel = jump.getAttribute("data-jump-cand");
+        const v02 = $("#candVer button[data-ver='v02']");
+        if (v02) v02.click();
+        const tab = $("#candV2Tabs button[data-v2panel='" + panel + "']");
+        if (tab) tab.click();
+        $("#candidate").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      const a = ev.target.closest("a[href^='#node-']");
       if (!a) return;
-      e.preventDefault();
+      ev.preventDefault();
       const id = a.getAttribute("href").slice(6);
       const n = nodeById(id);
       if (n) {
@@ -4310,6 +4800,7 @@ const D = __PAYLOAD__;
   }
 
   let tyMode = "any";
+  let tyYinSubset = "合计72";
 
   function renderTaiyi() {
     const m = TV2.counts[tyMode];
@@ -4324,32 +4815,42 @@ const D = __PAYLOAD__;
       renderTaiyi();
     }));
 
+    const mm = TV2.metrics.modes[tyMode];
+    const am = mm.models.A, bm = mm.models.B, cm = mm.models.C;
+    const pct = (x) => (x * 100).toFixed(1) + "%";
+    const diff = (x) => (x >= 0 ? "+" : "") + (x * 100).toFixed(1) + "pp";
     $("#tyMetrics").innerHTML =
-      '<div class="cell"><div class="k">A 旺相基线</div><div class="v">' + m.a_correct + "/64" +
-      '</div><div class="s">覆盖 ' + m.a_covered + " · 共同可判 " + m.shared_a_correct + "</div></div>" +
-      '<div class="cell"><div class="k">B 专断优先</div><div class="v">' + m.b_correct + "/64" +
-      '</div><div class="s">覆盖 ' + m.b_covered + " · 共同 " + m.shared_b_correct + "</div></div>" +
-      '<div class="cell"><div class="k">C 机械合成</div><div class="v">' + c + "/64" +
-      '</div><div class="s">覆盖 ' + m.priority_b_fallback_a_covered + "</div></div>" +
-      '<div class="cell"><div class="k">未覆盖</div><div class="v">' + m.not_covered_out_of_64_including_one_unscorable_reference + "/64" +
-      '</div><div class="s">含 1 条原断不可评分</div></div>';
+      '<div class="cell"><div class="k">多数类基准</div><div class="v">' + pct(mm.majority) +
+      '</div><div class="s">' + mm.majority_correct + "/" + mm.n_scorable + " 可评分 · 全判多数类</div></div>" +
+      '<div class="cell"><div class="k">C 平衡准确率</div><div class="v">' + pct(cm.balanced) +
+      '</div><div class="s">覆盖内 ' + pct(cm.covered_balanced) + " · 较基准 " + diff(cm.balanced - mm.majority) + "</div></div>" +
+      '<div class="cell"><div class="k">C 覆盖率</div><div class="v">' + cm.coverage + "/" + mm.n_scorable +
+      '</div><div class="s">' + pct(cm.coverage_rate) + " · B " + bm.coverage + "/" + mm.n_scorable + "</div></div>" +
+      '<div class="cell"><div class="k">可评分样本</div><div class="v">' + mm.n_scorable + "/" + TV2.metrics.n_total +
+      '</div><div class="s">1 条原断未定，弃判单列</div></div>';
 
     const rows = [
-      ["A", m.a_correct, m.a_covered, "a"],
-      ["B", m.b_correct, m.b_covered, "b"],
-      ["C", c, m.priority_b_fallback_a_covered, "c"]
+      ["A 旺相", am, "a"],
+      ["B 专断", bm, "b"],
+      ["C 合成", cm, "c"]
     ];
     $("#tyBars").innerHTML = rows.map((r) =>
-      '<div class="ty-bar-row"><span>' + r[0] + " 正确 / 64</span>" +
-      '<span class="ty-track"><span class="ty-fill ' + r[3] + '" style="display:block;width:' +
-      (r[1] / 64 * 100).toFixed(1) + '%"></span></span>' +
-      '<span class="ty-val">' + r[1] + " · 覆盖 " + r[2] + "</span></div>").join("");
+      '<div class="ty-bar-row"><span>' + r[0] + " 平衡</span>" +
+      '<span class="ty-track"><span class="ty-fill ' + r[2] + '" style="display:block;width:' +
+      (r[1].balanced * 100).toFixed(1) + '%"></span>' +
+      '<span class="ty-base" style="left:' + (mm.majority * 100).toFixed(1) + '%"></span></span>' +
+      '<span class="ty-val">' + pct(r[1].balanced) + "<br>覆盖 " + r[1].coverage + "/" + mm.n_scorable +
+      "</span></div>").join("") +
+      '<div class="fine" style="margin-top:2px;">竖线 = 多数类基准 ' + pct(mm.majority) +
+      "；条形 = 平衡准确率（弃判计错）。</div>";
 
     $("#tyFormula").innerHTML =
       "C = A − 共同 A + 共同 B<br>" +
       "&nbsp;&nbsp;= " + m.a_correct + " − " + m.shared_a_correct + " + " + m.shared_b_correct +
       " = <b style=\"color:var(--gold-soft);font-weight:400;\">" + c + "</b> / 64<br>" +
-      "覆盖 = A 的 " + m.a_covered + " / 64（B 的 29 条在 A 可判范围内）";
+      "多数类基准 = " + mm.majority_correct + " / " + mm.n_scorable + " = " + pct(mm.majority) + "<br>" +
+      "平衡准确率 = (TP/P + TN/N) / 2；弃判计错，覆盖率单列。<br>" +
+      "平衡与覆盖率按 " + mm.n_scorable + " 条可评分计；正确数仍列 /64 以对齐原报告。";
 
     const scoped = TV2.scoped.map((d) => {
       const permit = d.source_permit === null ? '<span class="tag-ji" style="color:var(--steel);border-color:var(--steel-dim);">未知</span>'
@@ -4360,30 +4861,62 @@ const D = __PAYLOAD__;
     $("#tyScoped").innerHTML = '<table class="table"><thead><tr><th>局</th><th>阶段</th><th>主体</th>' +
       "<th>行动</th><th>原条</th></tr></thead><tbody>" + scoped + "</tbody></table>";
 
-    const yd = TV2.yindun;
-    const ys = yd.score[tyMode];
-    const yModels = [["A 旺相", ys.A], ["B 专断", ys.B], ["C 合成", ys.C]];
+    const yf = TV2.yindun_full;
+    $("#tyYinSwitch").innerHTML = yf.subsets.map((s) =>
+      '<button data-s="' + esc(s) + '" class="' + (tyYinSubset === s ? "on" : "") + '">' +
+      esc(s === "合计72" ? "合计 72" : s) + "</button>").join("");
+    $$("#tyYinSwitch button").forEach((b) => b.addEventListener("click", () => {
+      tyYinSubset = b.getAttribute("data-s");
+      renderTaiyi();
+    }));
+    const yset = yf.by_mode[tyMode][tyYinSubset];
+    $("#tyYinMeta").textContent = "多数类基准 " + pct(yset["majority_acc(全判无)"]) +
+      "（" + yset["neg(无)"] + "/" + yset.n + " 全判无） · 可评分 " + yset.n +
+      " · " + (tyMode === "any" ? "含委办" : "亲任");
+    const yModels = [["A 旺相", yset.models.A], ["B 专断", yset.models.B], ["C 合成", yset.models.C]];
     $("#tyYindun").innerHTML = '<table class="table compact"><thead><tr><th>模型</th><th class="num">覆盖</th>' +
-      '<th class="num">正确</th><th class="num">整体</th><th class="num">假阳</th><th class="num">假阴</th>' +
+      '<th class="num">覆盖内准确率</th><th class="num">平衡准确率</th><th class="num">TPR / TNR</th>' +
       '<th class="num">弃判</th></tr></thead><tbody>' + yModels.map((x) =>
-        "<tr><td>" + x[0] + '</td><td class="num">' + x[1].cover + "/" + yd.n +
-        '</td><td class="num">' + x[1].correct + '</td><td class="num">' + fmt(x[1].overall, 3) +
-        '</td><td class="num">' + x[1].fp + '</td><td class="num">' + x[1].fn +
-        '</td><td class="num">' + x[1].abstain + "</td></tr>").join("") +
+        "<tr><td>" + x[0] + '</td><td class="num">' + x[1]["覆盖"] + "/" + yset.n +
+        '</td><td class="num">' + pct(x[1]["准确率"]) + '</td><td class="num">' + pct(x[1]["平衡准确率"]) +
+        '</td><td class="num">' + pct(x[1].TPR) + " / " + pct(x[1].TNR) +
+        '</td><td class="num">' + x[1]["弃判"] + "</td></tr>").join("") +
       "</tbody></table>";
+    $("#tyYindunNote").textContent = yf.note + " 合计 " + yf.scorable + " 条可评分；主大/客大子集与 36 项初录的 A/C 覆盖内正确数一致（23/31、26/31）。" +
+      " 本表为单执行人重录，非双盲，待第二方盲录复核。";
 
     $("#tyNotes").innerHTML = "<h3>回看口径</h3>" +
-      '<p class="fine">当前显示：' + esc(modeLabel) + "。A、B 均可评分覆盖 57 条；B 的 29 条落在 A 的可判范围内，C 不增加覆盖。</p>" +
+      '<p class="fine">当前显示：' + esc(modeLabel) + "。A/C 覆盖 " + am.coverage + "/" + mm.n_scorable +
+      "，B 覆盖 " + bm.coverage + "/" + mm.n_scorable + "；B 的覆盖落在 A 的可判范围内，C 不增加覆盖。</p>" +
       '<div class="notice">C 是在看过现有 64 例及评分定义后形成的机械合成；阳遁没有独立留出，阴遁初录虽已出现，仍待第二方盲录。38/43 不是留出表现，也不能据此说 A 可以解释原文矛盾。</div>' +
+      '<div class="ph-note"><b>基准对照</b>：本页按 64 行原断逐行补算。' + esc(modeLabel) +
+      "的多数类基准为 " + pct(mm.majority) + "；C 平衡准确率 " + pct(cm.balanced) +
+      "（较基准 " + diff(cm.balanced - mm.majority) + "）。" +
+      (Math.abs(cm.balanced - mm.majority) < 0.02 ? "两者差距很小，单凭此表不足以证明模型有独立预测力。" : "") + "</div>" +
       '<div class="ph-note"><b>错误结构</b>：A、B 的错例集中在委办；订正版区分囚气与居囚、施掩与受掩。含委办与亲任两套分母不可混算。</div>' +
       '<div class="ph-note"><b>已回算</b>：阳遁 any 口径 A 31 / B 26 / C 38；self 口径 A 36 / B 29 / C 43；两套 C 计数均由构建脚本断言。</div>' +
-      '<div class="ph-note"><b>阴遁初录</b>：E-TF02 的 36 条主大/客大初录中，A 23/31、B 11/11、C 26/31；整体 C .722 > A .639，共同 11 项 A8/B11/C11。增益来自 B 的居囚/受掩专断压过 A 的旺相放行。</div>' +
-      '<div class="ph-note"><b>待验证</b>：该阴遁结果仍是单人初录，未含参将，须第二方盲录复核；两类反例提示“关/迫”可并入阻断、“发+明许”可作限许可，留待 v0.3 评估。</div>' +
+      '<div class="ph-note"><b>阴遁 72 项</b>：合计 70 可评分；多数类基准 75.7%（any）/80.0%（self）。C 平衡 81.2%/81.4%、覆盖 62/70；A 77.8%/78.3%；B 95.8%/100% 但覆盖仅 25/70。C 的增益来自 B 的居囚/受掩专断压掉 A 的旺相误放行（TPR 同 A，TNR 更高）。</div>' +
+      '<div class="ph-note"><b>待验证</b>：72 项为单执行人重录（主大/客大重录非双盲）；两类反例提示“关/迫”可并入阻断、“发+明许”可作限许可，留待 v0.3 评估。</div>' +
       '<div class="ph-note"><b>分项与单值</b>：42/51 局记录 8 项可判 + 1 项未知；每局只给一个二值最多复得 5 项。旧模型的错误可追到丢失的具体坐标。</div>' +
       '<div class="ph-note"><b>关联</b>：<a href="#node-R06">R06</a> · ' +
       '<a href="research/E-TF02_阴遁与六壬范围_20260616.md" target="_blank" rel="noopener">E-TF02 初录</a> · ' +
       '<a href="research/E-GT01完整复核.md" target="_blank" rel="noopener">E-GT01 完整复核</a> · ' +
       '<a href="codex-research/65-术数学候选理论v0.2.md" target="_blank" rel="noopener">v0.2 正文</a></div>';
+  }
+
+  function renderContinuations() {
+    const C = CV2.continuations;
+    const y = C.year_transition, s = C.shengfu, e = C.yindun_sensitivity;
+    const items = [
+      { k: "年际转移", v: y.kun.ring + "/" + y.kun.evaluated + " · " + y.xian.ring + "/" + y.xian.evaluated,
+        s: y.note, href: y.href },
+      { k: "胜复边界", v: s.fixed_best + "/" + s.cases,
+        s: s.note, href: s.href },
+      { k: "阴遁敏感性", v: "C " + e.correct + "/" + e.coverage, s: e.note, href: e.href }
+    ];
+    $("#v2Cont").innerHTML = items.map((x) =>
+      '<div class="cont-item"><div class="k">' + esc(x.k) + '</div><div class="v">' + esc(x.v) +
+      '</div><div class="s">' + esc(x.s) + ' <a href="' + esc(x.href) + '">原文 →</a></div></div>').join("");
   }
 
   function initCandidateV02() {
@@ -4399,6 +4932,7 @@ const D = __PAYLOAD__;
         p.id === "v2panel-" + b.getAttribute("data-v2panel")));
     }));
     $("#xD").addEventListener("change", function () { xd = this.checked ? 1 : 0; renderXieji(); });
+    renderContinuations();
     renderXieji();
     renderLiuren();
     renderTaiyi();
@@ -4475,12 +5009,17 @@ const D = __PAYLOAD__;
       a.candidate_v02_checked.liuren_simplified + "/21，六十日遍历 " +
       a.candidate_v02_checked.liuren_days + " 日）· 太乙 C " +
       a.candidate_v02_checked.taiyi_any_c + "/" + a.candidate_v02_checked.taiyi_self_c +
-      " · 分项 " + a.candidate_v02_checked.taiyi_scoped + " 项 · 阴遁初录 " +
-      a.candidate_v02_checked.taiyi_yindun + " 条，均通过构建期断言。</p>" +
+      " · 分项 " + a.candidate_v02_checked.taiyi_scoped + " 项 · 阴遁 " +
+      a.candidate_v02_checked.taiyi_yindun_full + " 项（单人重录）· 多数类基准 " +
+      (a.candidate_v02_checked.taiyi_majority_any * 100).toFixed(1) + "% / " +
+      (a.candidate_v02_checked.taiyi_majority_self * 100).toFixed(1) +
+      "%，均通过构建期断言。</p>" +
       '<p class="fine">构建期断言：' + D.rules.length + " 规则 · " + D.cases.length + " 案例 · " +
       D.math.length + " 抽象 · " + D.hypotheses.length + " 假说 · " +
       D.deduction.gua_rows.length + " 卦 · " + D.deduction.yunqi.rows.length +
-      " 运气年 · 本地引用 " + (a.local_refs - a.missing.length) + "/" + a.local_refs + "。</p>" +
+      " 运气年 · 事件入口 " + D.event_entry.total_indexed + "/" + D.event_entry.event_total +
+      "（" + esc(D.event_entry.criteria) + "）· 本地引用 " +
+      (a.local_refs - a.missing.length) + "/" + a.local_refs + "。</p>" +
       '<p class="fine">假说卡片：知识库 ' +
       D.hypotheses.filter((h) => h.group === "kb").length + " + 研究检验 " +
       D.hypotheses.filter((h) => h.group === "research").length + " = " +
@@ -4779,7 +5318,7 @@ const D = __PAYLOAD__;
   /* ------------------------------------------------------------------ */
   renderHero();
   renderLearn();
-  renderChains();
+  renderEventEntry();
   renderKtChips();
   renderGraph();
   renderDetail("kt", currentKT);
