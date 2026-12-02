@@ -769,6 +769,61 @@ def build_triad():
     }
 
 
+def build_zhihua():
+    """制化推演：五行生克、旺衰、动静、中介与条件的逐步判定。"""
+    elements = ["木", "火", "土", "金", "水"]
+    states = ["旺", "相", "休", "囚", "死"]
+    season_master = [("春", "木"), ("夏", "火"), ("六月", "土"),
+                     ("秋", "金"), ("冬", "水")]
+    seasons = []
+    for name, master in season_master:
+        m = elements.index(master)
+        table = {
+            elements[m]: "旺", elements[(m + 1) % 5]: "相",
+            elements[(m - 1) % 5]: "休", elements[(m - 2) % 5]: "囚",
+            elements[(m + 2) % 5]: "死",
+        }
+        assert set(table.values()) == set(states)
+        seasons.append({"name": name, "master": master, "states": table})
+    for e in elements:
+        assert len({s["states"][e] for s in seasons}) == 5
+    return {
+        "elements": elements,
+        "states": states,
+        "seasons": seasons,
+        "source": "《五行大义》论四时休王；生克索引为形式整理",
+    }
+
+
+def build_oracle():
+    """原典案例：输入、冻结模型输出与答案分节；页面默认隐藏答案。"""
+    raw = load("research/oracle_eval_20261203.json")
+    inp = load("research/六爻独立验证集_输入_20261203.json")
+    by_id = {c["id"]: c for c in inp["cases"]}
+    cases = []
+    for r in raw["rows"]:
+        c = by_id[r["id"]]
+        cases.append({
+            "id": r["id"], "question": r["question"], "source": r["source"],
+            "yongshen": r["yongshen"], "unknown": r["unknown"],
+            "input": c["h1_input"], "models": r["models"], "judge": r["judge"],
+            "answer": r["answer"], "ablation": r["ablation"],
+        })
+    assert len(cases) == 6
+    assert all(set(c["models"]) == {"M0", "M1", "M2", "M3", "M4", "H1"} for c in cases)
+    return {
+        "cases": cases,
+        "summary": raw["summary"],
+        "rules": raw["model_rules"],
+        "alias": {"M0": "B0", "M1": "B1", "M2": "B2",
+                  "M3": "B3", "M4": "B4", "H1": "H1"},
+        "source": "research/oracle_eval_20261203.json",
+        "input": "research/六爻独立验证集_输入_20261203.json",
+        "answer": "research/六爻独立验证集_答案_20261203.json",
+        "report": "research/原典独立验证与模型取舍_20261203.md",
+    }
+
+
 def rate(label, est, lo, hi, unit="RR", p=None, n=None, source="", note=""):
     return {
         "label": label, "est": est, "lo": lo, "hi": hi,
@@ -2517,6 +2572,16 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx
     add("research/independent_recheck_20261202.json", "纳支与三合独立复算底稿")
     add("research/DeepSeek独立复算_20261202.md", "纳支与三合独立复算报告")
     add("tools/independent_recheck_20261202.py", "纳支与三合独立复算脚本")
+    add("research/h1_countermodels_20261203.json", "H1 竞争模型反例底稿")
+    add("research/H1竞争模型与反例_20261203.md", "H1 竞争模型与反例报告")
+    add("tools/h1_countermodels_20261203.py", "H1 反例搜索脚本")
+    add("research/H1原典案例集_冻结_20260616.json", "H1 冻结协议与规则锚")
+    add("research/H1制化闭包_修订_四层_模型比较_裁决_20260616.md", "H1 四层模型裁决")
+    add("research/六爻独立验证集_输入_20261203.json", "六爻独立验证输入")
+    add("research/六爻独立验证集_答案_20261203.json", "六爻独立验证答案")
+    add("research/oracle_eval_20261203.json", "六爻独立验证评价")
+    add("research/原典独立验证与模型取舍_20261203.md", "原典独立验证报告")
+    add("tools/oracle_eval_20261203.py", "六爻独立验证程序")
     add("research/生克旺衰制化_边界与反例_20260616.md", "生克旺衰边界与反例")
     add("research/竞争理论_状态机关系代数批判与裁决_20260616.md", "竞争理论与裁决")
     add("research/原典复核_卜筮结构与数学派生_20260616.md", "卜筮结构独立复核")
@@ -2822,6 +2887,8 @@ def build_payload():
         "nayin": build_nayin(),
         "scope": build_scope(),
         "triad": build_triad(),
+        "zhihua": build_zhihua(),
+        "oracle": build_oracle(),
         "candidate": candidate,
         "candidate_v02": candidate_v02,
         "event_entry": event_entry,
@@ -3119,6 +3186,23 @@ TEMPLATE = r"""<!DOCTYPE html>
   .tj-result b { color: var(--gold-soft); font-weight: 500; }
   .tj-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr); gap: 16px; margin-top: 12px; align-items: start; }
   #tjPairs table { min-width: 620px; }
+  .zh-controls { gap: 8px 12px; }
+  .zh-flags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 10px; color: var(--muted); font-size: 11.5px; }
+  .zh-flags label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+  .zh-steps { margin-top: 12px; border-top: 1px solid var(--line); }
+  .zh-step { display: grid; grid-template-columns: 92px 76px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 11.5px; color: #c8c1b2; }
+  .zh-step .k { color: var(--gold-dim); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; }
+  .zh-step .s { font-family: var(--mono); font-size: 10.5px; }
+  .zh-step .s.ok { color: var(--jade); }
+  .zh-step .s.block { color: var(--bronze); }
+  .zh-step .s.unknown { color: var(--faint); }
+  .zh-step .n { color: var(--muted); line-height: 1.65; }
+  .zh-verdict { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel2); font-size: 13px; line-height: 1.8; color: #ded8c9; }
+  .zh-verdict b { color: var(--gold-soft); font-weight: 500; }
+  .zh-verdict .fine { display: block; margin-top: 4px; }
+  .or-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr); gap: 16px; margin-top: 12px; align-items: start; }
+  .or-answer { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--bronze-dim); border-radius: 6px; background: rgba(176,138,99,.05); font-size: 11.5px; line-height: 1.75; color: #cbbfa9; }
+  .or-hidden { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 6px; color: var(--faint); font-size: 11.5px; }
   .evidence-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
   .ev-tag { font-size: 9.5px; border: 1px solid; border-radius: 999px; padding: 0 7px; line-height: 17px; }
   .ev-tag.rule { color: var(--gold); border-color: var(--gold-dim); }
@@ -3130,6 +3214,8 @@ TEMPLATE = r"""<!DOCTYPE html>
     .ny-layout { grid-template-columns: 1fr; }
     .ny-pair, .ny-case-grid { grid-template-columns: 1fr; }
     .sc-layout, .sc-relay-grid, .tj-grid { grid-template-columns: 1fr; }
+    .zh-step { grid-template-columns: 72px 60px 1fr; }
+    .or-layout { grid-template-columns: 1fr; }
   }
   .path-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; margin: 12px 0 16px; }
   .path-stats b { color: var(--gold-soft); font-family: var(--mono); font-weight: 400; }
@@ -3755,6 +3841,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       <button data-panel="nayin">纳支合冲</button>
       <button data-panel="scope">作用承变</button>
       <button data-panel="triad">三合补位</button>
+      <button data-panel="zhihua">制化推演</button>
+      <button data-panel="oracle">原典案例</button>
       <button data-panel="yunqi">五运六气</button>
       <button data-panel="cycle">周期叠加</button>
       <button data-panel="delay">动态校正</button>
@@ -3891,6 +3979,58 @@ TEMPLATE = r"""<!DOCTYPE html>
           <div class="table-wrap" id="tjPairs"></div>
           <aside class="sc-side" id="tjSide"></aside>
         </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-zhihua">
+      <div class="panel-box">
+        <h3>制化推演：一条生克路径为何生效或失效</h3>
+        <p class="fine">选择施者、受者、月令、动静、中介与条件，逐步查看路径是否发动、能否传递、是否被护层或直止阻断。输出只判“此路是否入断”，不判吉凶；未定规则标候选或未知。</p>
+        <div class="evidence-strip">
+          <span class="ev-tag rule">传统规则</span>
+          <span class="ev-tag math">形式推导</span>
+          <span class="ev-tag hyp">候选规则</span>
+          <span class="ev-tag none">不判吉凶</span>
+        </div>
+        <div class="controls zh-controls">
+          <label for="zhA">施者</label><select id="zhA"></select>
+          <label for="zhB">受者</label><select id="zhB"></select>
+          <label for="zhSeason">月令</label><select id="zhSeason"></select>
+          <label for="zhAMove">施者动静</label><select id="zhAMove"><option value="动">动</option><option value="静">静</option></select>
+          <label for="zhBMove">受者动静</label><select id="zhBMove"><option value="动">动</option><option value="静">静</option></select>
+          <label for="zhM">中介</label><select id="zhM"></select>
+        </div>
+        <div class="zh-flags">
+          <label><input type="checkbox" id="zhJ"> 护层 J</label>
+          <label><input type="checkbox" id="zhU"> 解护 U</label>
+          <label><input type="checkbox" id="zhD"> 直止 D</label>
+          <label><input type="checkbox" id="zhEmpty"> 空破</label>
+          <label><input type="checkbox" id="zhBound"> 合绊</label>
+        </div>
+        <div class="zh-steps" id="zhSteps"></div>
+        <div class="zh-verdict" id="zhVerdict"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-oracle">
+      <div class="panel-box">
+        <h3>原典案例：检索、复现与模型对照</h3>
+        <p class="fine">6 条《增删卜易·六合章》占例。输入与答案分文件；默认隐藏原文断语与结果，点击揭示后再显示。模型输出只作对照，不作现实预测。</p>
+        <div class="evidence-strip">
+          <span class="ev-tag rule">传统规则</span>
+          <span class="ev-tag math">形式推导</span>
+          <span class="ev-tag text">原典案例</span>
+          <span class="ev-tag none">非现实预测</span>
+        </div>
+        <div class="controls">
+          <label for="orCase">案例</label><select id="orCase"></select>
+          <button class="ghost" id="orReveal">揭示原文与结果</button>
+        </div>
+        <div class="or-layout">
+          <div id="orDetail"></div>
+          <aside class="sc-side" id="orSide"></aside>
+        </div>
+        <div class="table-wrap" id="orSummary"></div>
       </div>
     </div>
 
@@ -5603,6 +5743,216 @@ const D = __PAYLOAD__;
     renderTriad();
   }
 
+  /* ------------------------------------------------------------------ */
+  /* 制化推演                                                           */
+  /* ------------------------------------------------------------------ */
+  const ZH = D.zhihua || { elements: [], seasons: [] };
+  const ZH_REL = ["同", "施生受", "施克受", "受克施", "受生施"];
+
+  function zhRel(a, b) {
+    const d = (ZH.elements.indexOf(b) - ZH.elements.indexOf(a) + 5) % 5;
+    return { d: d, t: ZH_REL[d] };
+  }
+
+  function zhSeasonData() {
+    const name = $("#zhSeason").value;
+    return ZH.seasons.find((s) => s.name === name) || ZH.seasons[0] || { states: {} };
+  }
+
+  function zhStep(k, s, cls, basis, note) {
+    return '<div class="zh-step"><div class="k">' + esc(k) + '</div><div class="s ' + cls + '">' +
+      esc(String(s)) + '</div><div class="n">' + esc(note) +
+      (basis ? ' <span class="fine">[' + esc(basis) + "]</span>" : "") + "</div></div>";
+  }
+
+  function renderZhihua() {
+    if (!ZH.elements.length) return;
+    const a = $("#zhA").value, b = $("#zhB").value, m = $("#zhM").value;
+    if (!a || !b) return;
+    const rel = zhRel(a, b);
+    const season = zhSeasonData();
+    const sa = season.states[a], sb = season.states[b];
+    const aMove = $("#zhAMove").value, bMove = $("#zhBMove").value;
+    const J = $("#zhJ").checked, U = $("#zhU").checked, D = $("#zhD").checked;
+    const empty = $("#zhEmpty").checked, bound = $("#zhBound").checked;
+    const steps = [];
+    const blocks = [];
+
+    steps.push(zhStep("关系", rel.t, rel.d === 2 ? "block" : "ok", "形式推导",
+      a + " → " + b + "；" + (rel.d === 2 ? "克路径" : rel.d === 1 ? "生路径" : "非生克路径")));
+    if (rel.d !== 1 && rel.d !== 2) {
+      $("#zhSteps").innerHTML = steps.join("");
+      $("#zhVerdict").innerHTML = "<b>非生/克路径</b>：本工具只判生克路径是否入断，不对同、被生、被克关系给吉凶。" +
+        '<span class="fine">关系索引为形式推导；原典生克语义另查。</span>';
+      return;
+    }
+
+    steps.push(zhStep("旺衰", sa + " / " + sb, "unknown", "传统规则 + 候选",
+      "施者" + sa + "、受者" + sb + "；旺相者力强，休囚死者力弱。具体权重未定，标候选。"));
+
+    if (aMove === "静" && bMove === "动") {
+      blocks.push("施者静、受者动");
+      steps.push(zhStep("动静", "阻断", "block", "传统规则", "静爻不能主动生克动爻；例外待核。"));
+    } else {
+      steps.push(zhStep("动静", "可发动", "ok", "传统规则",
+        "施者" + aMove + "、受者" + bMove + "；未触发静不生动。"));
+    }
+
+    if (!m) {
+      steps.push(zhStep("中介", "未设", "unknown", "形式推导", "只看直接路径；未设中介时不判通关。"));
+    } else {
+      const am = zhRel(a, m), mb = zhRel(m, b);
+      if (rel.d === 2 && am.d === 1 && mb.d === 1) {
+        steps.push(zhStep("中介", "通关链", "ok", "候选规则",
+          a + "生" + m + "、" + m + "生" + b + "；结构上构成通关，原典准入条件另查。"));
+      } else if (rel.d === 1) {
+        steps.push(zhStep("中介", "传递候选", "unknown", "候选规则",
+          a + "生" + b + "已有直路；" + m + "只作传递候选，不额外改判。"));
+      } else {
+        steps.push(zhStep("中介", "不构成", "unknown", "形式推导",
+          a + "生" + m + "=" + (am.d === 1 ? "是" : "否") + "，" +
+          m + "生" + b + "=" + (mb.d === 1 ? "是" : "否") + "；不构成通关链。"));
+      }
+    }
+
+    if (J && !U) {
+      blocks.push("护层遮蔽");
+      steps.push(zhStep("护层", "阻断", "block", "形式推导", "J=1 且 U=0；护层未解，路径被遮。"));
+    } else if (J && U) {
+      steps.push(zhStep("护层", "已解", "ok", "形式推导", "J=1 且 U=1；护层解除。"));
+    } else {
+      steps.push(zhStep("护层", "无", "ok", "形式推导", "未设护层。"));
+    }
+    if (D) {
+      blocks.push("直止");
+      steps.push(zhStep("直止", "阻断", "block", "形式推导", "D=1；原条确认直止，先于生克关闭此路。"));
+    } else {
+      steps.push(zhStep("直止", "未止", "ok", "形式推导", "D=0。"));
+    }
+    if (empty) {
+      blocks.push("空破");
+      steps.push(zhStep("空破", "阻断", "block", "传统规则", "空破期间此路暂不生效；出空/填实另判。"));
+    }
+    if (bound) {
+      blocks.push("合绊");
+      steps.push(zhStep("合绊", "阻断", "block", "候选规则", "施者被合住则不生克；合绊优先级与例外待核。"));
+    }
+
+    $("#zhSteps").innerHTML = steps.join("");
+    if (blocks.length) {
+      $("#zhVerdict").innerHTML = "<b>此路不入断</b>：阻断项 " + esc(blocks.join("、")) +
+        '。<span class="fine">只判路径，不判吉凶；未列条件不自动补设。</span>';
+    } else {
+      $("#zhVerdict").innerHTML = "<b>此路可入断</b>：关系为" + esc(rel.t) +
+        '，未触发已登记阻断。<span class="fine">这只表示路径在当前条件下可进入判断，不等于吉；旺衰权重、合绊优先级等仍为候选。</span>';
+    }
+  }
+
+  function setupZhihua() {
+    if (!ZH.elements.length) return;
+    const opts = ZH.elements.map((e) => '<option value="' + esc(e) + '">' + esc(e) + "</option>").join("");
+    $("#zhA").innerHTML = opts;
+    $("#zhB").innerHTML = opts;
+    $("#zhM").innerHTML = '<option value="">（无）</option>' + opts;
+    $("#zhSeason").innerHTML = ZH.seasons.map((s) =>
+      '<option value="' + esc(s.name) + '">' + esc(s.name) + "（" + esc(s.master) + "王）</option>").join("");
+    $("#zhA").value = "火";
+    $("#zhB").value = "金";
+    $("#zhSeason").value = "秋";
+    $("#zhM").value = "";
+    ["zhA", "zhB", "zhSeason", "zhAMove", "zhBMove", "zhM"].forEach((id) =>
+      $("#" + id).addEventListener("change", renderZhihua));
+    ["zhJ", "zhU", "zhD", "zhEmpty", "zhBound"].forEach((id) =>
+      $("#" + id).addEventListener("change", renderZhihua));
+    renderZhihua();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 原典案例                                                           */
+  /* ------------------------------------------------------------------ */
+  const OR = D.oracle || { cases: [], summary: {}, rules: {} };
+  const OR_NAMES = { M0: "B0 直接生克", M1: "B1 简单旺衰", M2: "B2 静态可达",
+                     M3: "B3 门控", M4: "B4 顺序", H1: "H1" };
+  let orId = OR.cases.length ? OR.cases[0].id : null;
+  let orRevealed = false;
+
+  function orEl(x) { return x == null ? "—" : esc(String(x)); }
+
+  function renderOracle() {
+    if (!OR.cases.length) return;
+    const c = OR.cases.find((x) => x.id === orId) || OR.cases[0];
+    const inp = c.input || {};
+    const t = inp.T || {}, y = inp.Y || {}, j = inp.J || {}, m = inp.M || {};
+    const modelRows = Object.keys(OR_NAMES).map((k) => {
+      const out = c.models[k] || "—";
+      const jd = c.judge[k] || "—";
+      const cls = jd === "正确" ? "sc-hit" : jd === "错误" ? "sc-miss" : "";
+      return "<tr><td>" + OR_NAMES[k] + "</td><td>" + esc(out) +
+        '</td><td class="' + cls + '">' + esc(jd) + "</td></tr>";
+    }).join("");
+    const inputLine = "T " + orEl(t.element) + "(" + orEl(t.state) + ")" +
+      " · Y " + (y.element ? orEl(y.element) + "(" + orEl(y.state) + ")" : "无") +
+      " · J " + (j.element ? orEl(j.element) + "(" + orEl(j.state) + ")" : "无") +
+      " · M " + (m.element ? orEl(m.element) : "无");
+    $("#orDetail").innerHTML =
+      '<div class="sc-read"><div class="lab">' + esc(c.id) + " · " + esc(c.question) + "</div>" +
+      '<div class="sc-formula">' + esc(c.source) + "</div>" +
+      '<div class="sc-formula">用神：' + esc(c.yongshen) + "</div>" +
+      '<div class="sc-formula">' + inputLine + "</div></div>" +
+      '<table class="sc-table"><thead><tr><th>模型</th><th>输出</th><th>对照原文</th></tr></thead><tbody>' +
+      modelRows + "</tbody></table>" +
+      (orRevealed
+        ? '<div class="or-answer"><b>原文断语</b>：' + esc(c.answer.text) + "<br><b>记载结果</b>：" +
+          esc(c.answer.outcome) + "<br><b>主断</b>：" + esc(c.answer.verdict) +
+          "（" + esc(c.answer.outcome_type) + "）</div>"
+        : '<div class="or-hidden">原文断语与结果已隐藏。先看模型输出，再点“揭示”。</div>') +
+      '<div class="fine" style="margin-top:8px;">未知项：' + esc(c.unknown) + "</div>";
+
+    const s = OR.summary || {};
+    const srows = Object.keys(OR_NAMES).map((k) => {
+      const x = s[k] || {};
+      return "<tr><td>" + OR_NAMES[k] + "</td><td>" + (x.judged || 0) + "/" + (x.n || 0) +
+        "</td><td>" + (x.correct || 0) + "</td><td>" + (x.wrong || 0) + "</td><td>" +
+        (x.abstain || 0) + "</td><td>" + (x.accuracy_judged == null ? "—" : x.accuracy_judged) +
+        "</td></tr>";
+    }).join("");
+    $("#orSide").innerHTML = "<h4>模型对照 · 冻结结果</h4>" +
+      '<div class="table-wrap" style="border:0;background:transparent;"><table class="sc-table"><thead><tr>' +
+      "<th>模型</th><th>可判</th><th>对</th><th>错</th><th>弃</th><th>准确</th></tr></thead><tbody>" +
+      srows + "</tbody></table></div>" +
+      "<p>6 条中 4 条可判。H1 与 B3 输出相同，未显示门控+顺序超出 B3 的增益；样本不足，不作显著性。</p>" +
+      "<p>OC-05 制忌中介、OC-06 三合缺支超出当前 H1 图，弃判。</p>" +
+      '<div class="fine">来源：<a href="' + esc(OR.source) + '" target="_blank" rel="noopener">评价 JSON</a> · ' +
+      '<a href="' + esc(OR.report) + '" target="_blank" rel="noopener">报告</a></div>';
+
+    $("#orSummary").innerHTML = '<table class="sc-table"><thead><tr><th>编号</th><th>所问</th>' +
+      "<th>主断</th><th>B1</th><th>B2</th><th>B3</th><th>H1</th></tr></thead><tbody>" +
+      OR.cases.map((x) => "<tr><td>" + esc(x.id) + "</td><td>" + esc(x.question) + "</td><td>" +
+        (orRevealed ? esc(x.answer.verdict) : "隐藏") + "</td><td>" + esc(x.models.M1) +
+        "</td><td>" + esc(x.models.M2) + "</td><td>" + esc(x.models.M3) + "</td><td>" +
+        esc(x.models.H1) + "</td></tr>").join("") + "</tbody></table>";
+  }
+
+  function setupOracle() {
+    if (!OR.cases.length) return;
+    orId = OR.cases[0].id;
+    $("#orCase").innerHTML = OR.cases.map((c) => '<option value="' + esc(c.id) + '">' +
+      esc(c.id) + " · " + esc(c.question) + "</option>").join("");
+    $("#orCase").value = orId;
+    $("#orCase").addEventListener("change", function () {
+      orId = this.value;
+      orRevealed = false;
+      $("#orReveal").textContent = "揭示原文与结果";
+      renderOracle();
+    });
+    $("#orReveal").addEventListener("click", function () {
+      orRevealed = !orRevealed;
+      this.textContent = orRevealed ? "隐藏原文与结果" : "揭示原文与结果";
+      renderOracle();
+    });
+    renderOracle();
+  }
+
   function renderYqGrid() {
     $("#yqGrid").innerHTML = YQ.map((r, i) =>
       '<button class="yq-cell' + (r.year_alignments && r.year_alignments.length ? " has" : "") +
@@ -6873,6 +7223,8 @@ const D = __PAYLOAD__;
   setupNayin();
   setupScopeModel();
   setupTriad();
+  setupZhihua();
+  setupOracle();
   renderYqGrid(); renderYqDetail();
   renderCycle(); renderCycleDetail();
   renderDelay();

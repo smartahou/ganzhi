@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "frozen_date": "2026-12-03",
+    "source_scope": "《增删卜易·六合章第十九》具体占例；未使用 Claude 冻结协议中的六条规则锚。同书不同条，仍保留共同文本来源风险。",
+    "eligibility": "有明确月建、日辰、卦变、原文断语；记载结果另存答案文件，不参与推演。",
+    "models": ["M0 直接生克", "M1 简单旺衰生克", "M2 拓扑可达", "M3 门控可达", "M4 顺序裁决", "H1 门控+顺序"],
+    "isolation": "本文件不含原文断语、记载结果或吉凶标签；答案在独立文件。",
+    "note": "T 为用神/分析核心，Y 为原神，J 为忌神，M 为中介。state 按《增删卜易·四时旺相章》月令。"
+  },
+  "cases": [
+    {
+      "id": "OC-01",
+      "source": "《增删卜易·六合章第十九》",
+      "url": "https://www.shidianguji.com/zh/book/XYXZSBY/chapter/1lzxsnhrjeo0q",
+      "question": "占岁考",
+      "month": "丑",
+      "day": "戊申",
+      "hex": "坎",
+      "changed": "困",
+      "moving": [4],
+      "yongshen": "世爻子水（原文以世爻为分析核心）",
+      "h1_input": {
+        "T": {"element": "水", "role": "世爻子水", "state": "休", "moving": false, "empty": false, "broken": false, "bound": true},
+        "Y": {"element": "金", "role": "四爻申金父母", "state": "相", "moving": true},
+        "J": {"element": "土", "role": "二爻辰土官鬼", "state": "旺", "moving": false},
+        "M": null,
+        "edges": {
+          "Y->T": {"present": true, "gate": true, "reason": "申金动、申日生世"},
+          "J->T": {"present": true, "gate": false, "reason": "辰土静，静不主动克"},
+          "Y->M": {"present": false, "gate": false},
+          "M->T": {"present": false, "gate": false},
+          "J->M": {"present": false, "gate": false},
+          "T->J": {"present": false, "gate": false}
+        },
+        "D": false
+      },
+      "unknown": "原文未明言岁考取官鬼还是以世爻为主；此处按原文分析核心取世爻。丑月合子，静而逢合为合起，不按阻断处理。"
+    },
+    {
+      "id": "OC-02",
+      "source": "《增删卜易·六合章第十九》",
+      "url": "https://www.shidianguji.com/zh/book/XYXZSBY/chapter/1lzxsnhrjeo0q",
+      "question": "占风水（祖茔）",
+      "month": "卯",
+      "day": "甲寅",
+      "hex": "困",
+      "changed": "节",
+      "moving": [1, 4],
+      "yongshen": "四爻亥水子孙（原文以亥水子孙为分析对象）",
+      "h1_input": {
+        "T": {"element": "水", "role": "四爻亥水子孙", "state": "休", "moving": true, "empty": false, "broken": false, "bound": false},
+        "Y": {"element": "金", "role": "四爻所化申金", "state": "囚", "moving": true},
+        "J": {"element": "土", "role": "二爻辰土父母", "state": "死", "moving": false},
+        "M": null,
+        "edges": {
+          "Y->T": {"present": true, "gate": true, "reason": "亥水化申金回头生"},
+          "J->T": {"present": true, "gate": false, "reason": "辰土静且卯月失令"},
+          "Y->M": {"present": false, "gate": false},
+          "M->T": {"present": false, "gate": false},
+          "J->M": {"present": false, "gate": false},
+          "T->J": {"present": false, "gate": false}
+        },
+        "D": false
+      },
+      "unknown": "初爻寅木动化巳火为旁支，不直接入本图；风水断语含方位/源流，非五行图可全覆。"
+    },
+    {
+      "id": "OC-03",
+      "source": "《增删卜易·六合章第十九》",
+      "url": "https://www.shidianguji.com/zh/book/XYXZSBY/chapter/1lzxsnhrjeo0q",
+      "question": "占子病",
+      "month": "丑",
+      "day": "庚辰",
+      "hex": "剥",
+      "changed": null,
+      "moving": [],
+      "yongshen": "五爻子水子孙",
+      "h1_input": {
+        "T": {"element": "水", "role": "五爻子水子孙", "state": "休", "moving": false, "empty": false, "broken": false, "bound": true},
+        "Y": null,
+        "J": {"element": "土", "role": "上爻戌土，辰日冲暗动；辰日克水", "state": "旺", "moving": false},
+        "M": null,
+        "edges": {
+          "Y->T": {"present": false, "gate": false},
+          "J->T": {"present": true, "gate": true, "reason": "辰日冲戌暗动、辰日克水"},
+          "Y->M": {"present": false, "gate": false},
+          "M->T": {"present": false, "gate": false},
+          "J->M": {"present": false, "gate": false},
+          "T->J": {"present": false, "gate": false}
+        },
+        "D": false
+      },
+      "unknown": "原文‘卦无生扶，言克不言合’；丑月合子不作救应。"
+    },
+    {
+      "id": "OC-04",
+      "source": "《增删卜易·六合章第十九》",
+      "url": "https://www.shidianguji.com/zh/book/XYXZSBY/chapter/1lzxsnhrjeo0q",
+      "question": "占讼事",
+      "month": "戌",
+      "day": "丁卯",
+      "hex": "泰",
+      "changed": null,
+      "moving": [],
+      "yongshen": "三爻辰土兄弟（世爻）",
+      "h1_input": {
+        "T": {"element": "土", "role": "三爻辰土世爻", "state": "旺", "moving": false, "empty": false, "broken": true, "bound": false},
+        "Y": null,
+        "J": {"element": "木", "role": "日辰卯木克世", "state": "旺", "moving": false},
+        "M": null,
+        "edges": {
+          "Y->T": {"present": false, "gate": false},
+          "J->T": {"present": true, "gate": true, "reason": "卯日克世；戌月冲辰为月破"},
+          "Y->M": {"present": false, "gate": false},
+          "M->T": {"present": false, "gate": false},
+          "J->M": {"present": false, "gate": false},
+          "T->J": {"present": false, "gate": false}
+        },
+        "D": false
+      },
+      "unknown": "应爻酉金暗动、月建生之，原文判彼之得志；此属应爻/对方力量，未纳入以世为 T 的单路径图。"
+    },
+    {
+      "id": "OC-05",
+      "source": "《增删卜易·六合章第十九》",
+      "url": "https://www.shidianguji.com/zh/book/XYXZSBY/chapter/1lzxsnhrjeo0q",
+      "question": "占已悔婚还可成否",
+      "month": "未",
+      "day": "丁巳",
+      "hex": "离",
+      "changed": "旅",
+      "moving": [4],
+      "yongshen": "世爻巳火（婚姻看世应；原文以六冲变合为主）",
+      "h1_input": {
+        "T": {"element": "火", "role": "六爻巳火世爻", "state": "休", "moving": false, "empty": false, "broken": false, "bound": false},
+        "Y": {"element": "木", "role": "初爻卯木父母", "state": "囚", "moving": false},
+        "J": {"element": "水", "role": "三爻亥水官鬼（应）", "state": "死", "moving": false},
+        "M": {"element": "土", "role": "四爻戌土子孙，动而克水制忌", "moving": true},
+        "edges": {
+          "Y->T": {"present": true, "gate": false, "reason": "卯木静，未发动"},
+          "J->T": {"present": true, "gate": false, "reason": "亥水静，未发动"},
+          "Y->M": {"present": false, "gate": false},
+          "M->T": {"present": false, "gate": false},
+          "J->M": {"present": false, "gate": false},
+          "T->J": {"present": false, "gate": false}
+        },
+        "control_via_M": true,
+        "D": false
+      },
+      "unknown": "救应来自‘中介克忌’（戌土克亥水），当前 H1 图只含 J→M 阻断，不含 M→J 制忌；标为模型不覆盖。"
+    },
+    {
+      "id": "OC-06",
+      "source": "《增删卜易·六合章第十九》",
+      "url": "https://www.shidianguji.com/zh/book/XYXZSBY/chapter/1lzxsnhrjeo0q",
+      "question": "占功名（选才能之缺）",
+      "month": "巳",
+      "day": "丁酉",
+      "hex": "乾",
+      "changed": "需",
+      "moving": [4, 6],
+      "yongshen": "四爻午火官鬼",
+      "h1_input": {
+        "T": {"element": "火", "role": "四爻午火官鬼", "state": "旺", "moving": true, "empty": false, "broken": false, "bound": false},
+        "Y": {"element": "木", "role": "三合缺寅，待寅日补", "state": "休", "moving": false},
+        "J": {"element": "水", "role": "上爻子水子孙", "state": "囚", "moving": true},
+        "M": null,
+        "edges": {
+          "Y->T": {"present": false, "gate": false, "reason": "寅木缺，待寅日补"},
+          "J->T": {"present": true, "gate": false, "reason": "子水静/动而未成克势，原文以三合为主"},
+          "Y->M": {"present": false, "gate": false},
+          "M->T": {"present": false, "gate": false},
+          "J->M": {"present": false, "gate": false},
+          "T->J": {"present": false, "gate": false}
+        },
+        "sanhe_pending": true,
+        "D": false
+      },
+      "unknown": "寅午戌三合官局缺寅，待寅日补；三合局超出当前 H1 单路径图。"
+    }
+  ]
+}

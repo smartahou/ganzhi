@@ -150,6 +150,42 @@ def recheck_nayin():
     assert sum(1 for t in trans if t["positions"] == [4]) == 7
     assert all(t["positions"] in ([1], [4]) for t in trans)
 
+    # 冲合互变图：18 个冲合卦节点（10 冲 + 8 合），14 条边。
+    # 预期 3 个四节点环 + 2 条独立边 + 2 个孤立点。
+    nodes = sorted(h["name"] for h in HEXES if whole_class(h) in ("六冲", "六合"))
+    adj = {n: set() for n in nodes}
+    for t in trans:
+        adj[t["a"]].add(t["b"])
+        adj[t["b"]].add(t["a"])
+    seen = set()
+    comps = []
+    for n in nodes:
+        if n in seen:
+            continue
+        stack = [n]
+        seen.add(n)
+        comp = []
+        while stack:
+            x = stack.pop()
+            comp.append(x)
+            for y in adj[x]:
+                if y not in seen:
+                    seen.add(y)
+                    stack.append(y)
+        comps.append(sorted(comp))
+    sizes = sorted(len(c) for c in comps)
+    assert len(nodes) == 18, len(nodes)
+    assert sizes == [1, 1, 2, 2, 4, 4, 4], sizes
+    cycles = [c for c in comps if len(c) == 4]
+    pairs = [c for c in comps if len(c) == 2]
+    isolated = [c[0] for c in comps if len(c) == 1]
+    assert sorted(isolated) == ["乾", "巽"], isolated
+    graph = {
+        "nodes": len(nodes), "edges": len(trans),
+        "cycles": cycles, "pairs": pairs, "isolated": isolated,
+        "component_sizes": sizes,
+    }
+
     # 度数分布：冲合互变图与全体一爻转移图。
     deg_all = Counter()
     deg_trans = Counter()
@@ -202,6 +238,7 @@ def recheck_nayin():
         "chong": chong,
         "he": he,
         "transitions_14": trans,
+        "graph": graph,
         "transition_degrees": dict(sorted(deg_trans.items())),
         "columns": {str(k): {"classes": v["classes"],
                              "groups": v["groups"]} for k, v in columns.items()},
@@ -410,11 +447,46 @@ def recheck_z12():
         assert len(hits) == 1, (r, g, hits)
         assert cardinal[hits[0]] == order[r], (r, hits)
 
+    # 12 地支冲∪合图：每支连冲、合两邻居，2-正则、12 边、3 个 C4。
+    adj = {i: set() for i in range(12)}
+    for i in range(12):
+        adj[i].add(chong(i))
+        adj[i].add(he(i))
+    bedges = set()
+    for i in range(12):
+        for j in (chong(i), he(i)):
+            bedges.add(tuple(sorted((i, j))))
+    assert len(bedges) == 12
+    assert all(len(adj[i]) == 2 for i in range(12))
+    seen = set()
+    bcomps = []
+    for i in range(12):
+        if i in seen:
+            continue
+        stack = [i]
+        seen.add(i)
+        comp = []
+        while stack:
+            x = stack.pop()
+            comp.append(x)
+            for y in adj[x]:
+                if y not in seen:
+                    seen.add(y)
+                    stack.append(y)
+        bcomps.append(sorted(comp))
+    assert sorted(len(c) for c in bcomps) == [4, 4, 4], bcomps
+
     return {
         "chong_he_hai": "three involutive perfect matchings, 12/12 unique pairs",
         "triad_groups": [[BRANCHES[i] for i in g] for g in groups],
         "triad_group_names": order,
-        "note": "冲/合/害是二元对合；三合是4个mod4三元陪集，不是每支唯一二元配对",
+        "branch_graph": {
+            "edges": len(bedges),
+            "components": [[BRANCHES[i] for i in c] for c in bcomps],
+            "regular_degree": 2,
+        },
+        "note": "冲/合/害是二元对合；三合是4个mod4三元陪集，不是每支唯一二元配对。"
+                "12地支冲合图与18冲合卦互变图不是同一张图。",
     }
 
 

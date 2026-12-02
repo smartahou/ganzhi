@@ -1,0 +1,313 @@
+{
+ "meta": {
+  "frozen_date": "2026-12-03",
+  "source_scope": "《增删卜易·六合章第十九》具体占例；未使用 Claude 冻结协议中的六条规则锚。同书不同条，仍保留共同文本来源风险。",
+  "eligibility": "有明确月建、日辰、卦变、原文断语；记载结果另存答案文件，不参与推演。",
+  "models": [
+   "M0 直接生克",
+   "M1 简单旺衰生克",
+   "M2 拓扑可达",
+   "M3 门控可达",
+   "M4 顺序裁决",
+   "H1 门控+顺序"
+  ],
+  "isolation": "本文件不含原文断语、记载结果或吉凶标签；答案在独立文件。",
+  "note": "T 为用神/分析核心，Y 为原神，J 为忌神，M 为中介。state 按《增删卜易·四时旺相章》月令。"
+ },
+ "model_rules": {
+  "M0": "J直接克且无Y直接生→凶；Y直接生且无J直接克→吉；其余弃判",
+  "M1": "用神旺相且J未生效→吉；休囚死且J生效且无救→凶；旺相且J生效但有救→吉；其余弃判",
+  "M2": "结构有救应路径→吉；否则J结构存在→凶；否则弃判",
+  "M3": "门控有效救应→吉；否则J门控生效→凶；否则弃判",
+  "M4": "M3，但D直止→凶",
+  "H1": "J生效且无救→凶；有救→吉；J未生效且用神旺相→吉；其余弃判；control_via_M/sanhe_pending 弃判"
+ },
+ "summary": {
+  "M0": {
+   "n": 6,
+   "judged": 3,
+   "correct": 2,
+   "wrong": 1,
+   "abstain": 3,
+   "coverage": 0.5,
+   "accuracy_judged": 0.667
+  },
+  "M1": {
+   "n": 6,
+   "judged": 2,
+   "correct": 2,
+   "wrong": 0,
+   "abstain": 4,
+   "coverage": 0.333,
+   "accuracy_judged": 1.0
+  },
+  "M2": {
+   "n": 6,
+   "judged": 6,
+   "correct": 5,
+   "wrong": 1,
+   "abstain": 0,
+   "coverage": 1.0,
+   "accuracy_judged": 0.833
+  },
+  "M3": {
+   "n": 6,
+   "judged": 4,
+   "correct": 4,
+   "wrong": 0,
+   "abstain": 2,
+   "coverage": 0.667,
+   "accuracy_judged": 1.0
+  },
+  "M4": {
+   "n": 6,
+   "judged": 4,
+   "correct": 4,
+   "wrong": 0,
+   "abstain": 2,
+   "coverage": 0.667,
+   "accuracy_judged": 1.0
+  },
+  "H1": {
+   "n": 6,
+   "judged": 4,
+   "correct": 4,
+   "wrong": 0,
+   "abstain": 2,
+   "coverage": 0.667,
+   "accuracy_judged": 1.0
+  }
+ },
+ "ablation_diff": {
+  "no_gate": [
+   "OC-05",
+   "OC-06"
+  ],
+  "no_mediator": [],
+  "no_order": [],
+  "no_chong_empty": []
+ },
+ "rows": [
+  {
+   "id": "OC-01",
+   "question": "占岁考",
+   "source": "《增删卜易·六合章第十九》",
+   "url": "https://www.shidianguji.com/zh/book/XYXZSBY/chapter/1lzxsnhrjeo0q",
+   "yongshen": "世爻子水（原文以世爻为分析核心）",
+   "unknown": "原文未明言岁考取官鬼还是以世爻为主；此处按原文分析核心取世爻。丑月合子，静而逢合为合起，不按阻断处理。",
+   "models": {
+    "M0": "弃判",
+    "M1": "弃判",
+    "M2": "吉",
+    "M3": "吉",
+    "M4": "吉",
+    "H1": "吉"
+   },
+   "ablation": {
+    "no_gate": "吉",
+    "no_mediator": "吉",
+    "no_order": "吉",
+    "no_chong_empty": "吉"
+   },
+   "answer": {
+    "verdict": "吉",
+    "outcome_type": "先吉后凶",
+    "text": "世爻子水，丑月合之，申日作父母而生世，卦中申金又动，又是六冲变六合，卦之全美，上卷无疑。",
+    "outcome": "果考一等，即于子科高发。后探之变试，考过四等，所以卦得六冲变合，先否后泰之象。"
+   },
+   "judge": {
+    "M0": "弃判",
+    "M1": "弃判",
+    "M2": "正确",
+    "M3": "正确",
+    "M4": "正确",
+    "H1": "正确"
+   }
+  },
+  {
+   "id": "OC-02",
+   "question": "占风水（祖茔）",
+   "source": "《增删卜易·六合章第十九》",
+   "url": "https://www.shidianguji.com/zh/book/XYXZSBY/chapter/1lzxsnhrjeo0q",
+   "yongshen": "四爻亥水子孙（原文以亥水子孙为分析对象）",
+   "unknown": "初爻寅木动化巳火为旁支，不直接入本图；风水断语含方位/源流，非五行图可全覆。",
+   "models": {
+    "M0": "弃判",
+    "M1": "弃判",
+    "M2": "吉",
+    "M3": "吉",
+    "M4": "吉",
+    "H1": "吉"
+   },
+   "ablation": {
+    "no_gate": "吉",
+    "no_mediator": "吉",
+    "no_order": "吉",
+    "no_chong_empty": "吉"
+   },
+   "answer": {
+    "verdict": "吉",
+    "outcome_type": "未载",
+    "text": "亥水子孙化申金生之，申为源流，寅日冲散，若能使水归漕，不至傍流者，明年起用，再拜丹墀，申季定生麟种。……六合化六合，万载安然。",
+    "outcome": "原文未载明确后续结果。"
+   },
+   "judge": {
+    "M0": "弃判",
+    "M1": "弃判",
+    "M2": "正确",
+    "M3": "正确",
+    "M4": "正确",
+    "H1": "正确"
+   }
+  },
+  {
+   "id": "OC-03",
+   "question": "占子病",
+   "source": "《增删卜易·六合章第十九》",
+   "url": "https://www.shidianguji.com/zh/book/XYXZSBY/chapter/1lzxsnhrjeo0q",
+   "yongshen": "五爻子水子孙",
+   "unknown": "原文‘卦无生扶，言克不言合’；丑月合子不作救应。",
+   "models": {
+    "M0": "凶",
+    "M1": "凶",
+    "M2": "凶",
+    "M3": "凶",
+    "M4": "凶",
+    "H1": "凶"
+   },
+   "ablation": {
+    "no_gate": "凶",
+    "no_mediator": "凶",
+    "no_order": "凶",
+    "no_chong_empty": "凶"
+   },
+   "answer": {
+    "verdict": "凶",
+    "outcome_type": "应验",
+    "text": "子水子孙，与月建作合，卦无生扶，言克不言合也。又加日辰克制，辰日又冲动戌上，以克子水，只恐难过辰时。",
+    "outcome": "围至辰时，而乳母哭矣。"
+   },
+   "judge": {
+    "M0": "正确",
+    "M1": "正确",
+    "M2": "正确",
+    "M3": "正确",
+    "M4": "正确",
+    "H1": "正确"
+   }
+  },
+  {
+   "id": "OC-04",
+   "question": "占讼事",
+   "source": "《增删卜易·六合章第十九》",
+   "url": "https://www.shidianguji.com/zh/book/XYXZSBY/chapter/1lzxsnhrjeo0q",
+   "yongshen": "三爻辰土兄弟（世爻）",
+   "unknown": "应爻酉金暗动、月建生之，原文判彼之得志；此属应爻/对方力量，未纳入以世为 T 的单路径图。",
+   "models": {
+    "M0": "凶",
+    "M1": "弃判",
+    "M2": "凶",
+    "M3": "凶",
+    "M4": "凶",
+    "H1": "凶"
+   },
+   "ablation": {
+    "no_gate": "凶",
+    "no_mediator": "凶",
+    "no_order": "凶",
+    "no_chong_empty": "凶"
+   },
+   "answer": {
+    "verdict": "凶",
+    "outcome_type": "应验",
+    "text": "虽系爻逢六合，不宜戌月冲世，卯日克世，而应爻暗动，月建生之，彼之得志，官事必输。",
+    "outcome": "果被杖责。"
+   },
+   "judge": {
+    "M0": "正确",
+    "M1": "弃判",
+    "M2": "正确",
+    "M3": "正确",
+    "M4": "正确",
+    "H1": "正确"
+   }
+  },
+  {
+   "id": "OC-05",
+   "question": "占已悔婚还可成否",
+   "source": "《增删卜易·六合章第十九》",
+   "url": "https://www.shidianguji.com/zh/book/XYXZSBY/chapter/1lzxsnhrjeo0q",
+   "yongshen": "世爻巳火（婚姻看世应；原文以六冲变合为主）",
+   "unknown": "救应来自‘中介克忌’（戌土克亥水），当前 H1 图只含 J→M 阻断，不含 M→J 制忌；标为模型不覆盖。",
+   "models": {
+    "M0": "弃判",
+    "M1": "弃判",
+    "M2": "吉",
+    "M3": "弃判",
+    "M4": "弃判",
+    "H1": "弃判"
+   },
+   "ablation": {
+    "no_gate": "吉",
+    "no_mediator": "弃判",
+    "no_order": "弃判",
+    "no_chong_empty": "弃判"
+   },
+   "answer": {
+    "verdict": "吉",
+    "outcome_type": "应验",
+    "text": "六冲变合，散而复聚，离而必合，此婚一定还成。",
+    "outcome": "果于次年三月仍复成婚。"
+   },
+   "judge": {
+    "M0": "弃判",
+    "M1": "弃判",
+    "M2": "正确",
+    "M3": "弃判",
+    "M4": "弃判",
+    "H1": "弃判"
+   }
+  },
+  {
+   "id": "OC-06",
+   "question": "占功名（选才能之缺）",
+   "source": "《增删卜易·六合章第十九》",
+   "url": "https://www.shidianguji.com/zh/book/XYXZSBY/chapter/1lzxsnhrjeo0q",
+   "yongshen": "四爻午火官鬼",
+   "unknown": "寅午戌三合官局缺寅，待寅日补；三合局超出当前 H1 单路径图。",
+   "models": {
+    "M0": "凶",
+    "M1": "吉",
+    "M2": "凶",
+    "M3": "弃判",
+    "M4": "弃判",
+    "H1": "弃判"
+   },
+   "ablation": {
+    "no_gate": "凶",
+    "no_mediator": "弃判",
+    "no_order": "弃判",
+    "no_chong_empty": "弃判"
+   },
+   "answer": {
+    "verdict": "吉",
+    "outcome_type": "应验",
+    "text": "寅午戌三合官局，内少寅字，须待寅日具呈，管许必得此缺。",
+    "outcome": "果于寅日递呈，特简题用。"
+   },
+   "judge": {
+    "M0": "错误",
+    "M1": "正确",
+    "M2": "错误",
+    "M3": "弃判",
+    "M4": "弃判",
+    "H1": "弃判"
+   }
+  }
+ ],
+ "limits": [
+  "6 条案例、4 条可判；不能作统计显著性。",
+  "主断吉凶二值化；OC-01 另有后续转折，已单列。",
+  "H1 对 control_via_M（中介克忌）与 sanhe_pending（三合缺支）弃判，属模型覆盖不足。"
+ ]
+}

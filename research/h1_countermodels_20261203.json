@@ -1,0 +1,914 @@
+{
+ "model": {
+  "nodes": [
+   "Y 原神",
+   "M 中介",
+   "T 用神",
+   "J 忌神"
+  ],
+  "edges": [
+   [
+    "Y",
+    "M",
+    "生"
+   ],
+   [
+    "M",
+    "T",
+    "生"
+   ],
+   [
+    "Y",
+    "T",
+    "生"
+   ],
+   [
+    "J",
+    "T",
+    "克"
+   ],
+   [
+    "J",
+    "M",
+    "克"
+   ],
+   [
+    "T",
+    "J",
+    "克"
+   ]
+  ],
+  "M2": "结构可达：忽略 gate",
+  "M3": "门控可达：边全 active，且中介未被克",
+  "M4": "M3 且 D=0（直止先于生克）",
+  "H1": "M4 且（无直接威胁或有效救应）"
+ },
+ "counterexamples": {
+  "path_exists_but_inactive": [
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 0
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 0
+    },
+    "D": 1,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 0
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 0
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 0
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 0
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   }
+  ],
+  "topology_yes_gated_no": [
+   {
+    "edges": [
+     [
+      "T",
+      "J",
+      "克"
+     ]
+    ],
+    "gate": {
+     "T→J克": 0
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 0,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 0
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "T",
+      "J",
+      "克"
+     ]
+    ],
+    "gate": {
+     "T→J克": 0
+    },
+    "D": 1,
+    "result": {
+     "struct_relief": 0,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 0
+    },
+    "D": 1,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "T",
+      "J",
+      "克"
+     ]
+    ],
+    "gate": {
+     "T→J克": 0
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 0,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "T",
+      "J",
+      "克"
+     ]
+    ],
+    "gate": {
+     "T→J克": 0
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 0,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   }
+  ],
+  "gated_yes_order_no": [
+   {
+    "edges": [
+     [
+      "T",
+      "J",
+      "克"
+     ]
+    ],
+    "gate": {
+     "T→J克": 1
+    },
+    "D": 1,
+    "result": {
+     "struct_relief": 0,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 1,
+     "M2_topology": 1,
+     "M3_gated": 1,
+     "M4_order": false,
+     "H1": false
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 1
+    },
+    "D": 1,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 1,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 1,
+     "M4_order": false,
+     "H1": false
+    }
+   },
+   {
+    "edges": [
+     [
+      "T",
+      "J",
+      "克"
+     ]
+    ],
+    "gate": {
+     "T→J克": 1
+    },
+    "D": 1,
+    "result": {
+     "struct_relief": 0,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 1,
+     "M2_topology": 1,
+     "M3_gated": 1,
+     "M4_order": false,
+     "H1": false
+    }
+   },
+   {
+    "edges": [
+     [
+      "T",
+      "J",
+      "克"
+     ]
+    ],
+    "gate": {
+     "T→J克": 1
+    },
+    "D": 1,
+    "result": {
+     "struct_relief": 0,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 1,
+     "M2_topology": 1,
+     "M3_gated": 1,
+     "M4_order": false,
+     "H1": false
+    }
+   },
+   {
+    "edges": [
+     [
+      "T",
+      "J",
+      "克"
+     ]
+    ],
+    "gate": {
+     "T→J克": 1
+    },
+    "D": 1,
+    "result": {
+     "struct_relief": 0,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 1,
+     "M2_topology": 1,
+     "M3_gated": 1,
+     "M4_order": false,
+     "H1": false
+    }
+   },
+   {
+    "edges": [
+     [
+      "T",
+      "J",
+      "克"
+     ]
+    ],
+    "gate": {
+     "T→J克": 1
+    },
+    "D": 1,
+    "result": {
+     "struct_relief": 0,
+     "effective_relief": 0,
+     "direct_threat": 0,
+     "control": 1,
+     "M2_topology": 1,
+     "M3_gated": 1,
+     "M4_order": false,
+     "H1": false
+    }
+   }
+  ],
+  "threat_and_path_no_effect": [
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ],
+     [
+      "J",
+      "T",
+      "克"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 0,
+     "J→T克": 1
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 0,
+     "direct_threat": 1,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ],
+     [
+      "J",
+      "T",
+      "克"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 0,
+     "J→T克": 1
+    },
+    "D": 1,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 0,
+     "direct_threat": 1,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ],
+     [
+      "J",
+      "T",
+      "克"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 0,
+     "J→T克": 1
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 0,
+     "direct_threat": 1,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ],
+     [
+      "J",
+      "T",
+      "克"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 0,
+     "J→T克": 1
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 0,
+     "direct_threat": 1,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ],
+     [
+      "J",
+      "T",
+      "克"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 0,
+     "J→T克": 1
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 0,
+     "direct_threat": 1,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "T",
+      "生"
+     ],
+     [
+      "J",
+      "T",
+      "克"
+     ]
+    ],
+    "gate": {
+     "Y→T生": 0,
+     "J→T克": 1
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": 0,
+     "direct_threat": 1,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   }
+  ],
+  "mediator_controlled": [
+   {
+    "edges": [
+     [
+      "Y",
+      "M",
+      "生"
+     ],
+     [
+      "M",
+      "T",
+      "生"
+     ],
+     [
+      "J",
+      "M",
+      "克"
+     ]
+    ],
+    "gate": {
+     "Y→M生": 1,
+     "M→T生": 1,
+     "J→M克": 1
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": false,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "M",
+      "生"
+     ],
+     [
+      "M",
+      "T",
+      "生"
+     ],
+     [
+      "J",
+      "M",
+      "克"
+     ]
+    ],
+    "gate": {
+     "Y→M生": 1,
+     "M→T生": 1,
+     "J→M克": 1
+    },
+    "D": 1,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": false,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "M",
+      "生"
+     ],
+     [
+      "M",
+      "T",
+      "生"
+     ],
+     [
+      "J",
+      "M",
+      "克"
+     ]
+    ],
+    "gate": {
+     "Y→M生": 1,
+     "M→T生": 1,
+     "J→M克": 1
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": false,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "M",
+      "生"
+     ],
+     [
+      "M",
+      "T",
+      "生"
+     ],
+     [
+      "J",
+      "M",
+      "克"
+     ]
+    ],
+    "gate": {
+     "Y→M生": 1,
+     "M→T生": 1,
+     "J→M克": 1
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": false,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "M",
+      "生"
+     ],
+     [
+      "M",
+      "T",
+      "生"
+     ],
+     [
+      "J",
+      "M",
+      "克"
+     ]
+    ],
+    "gate": {
+     "Y→M生": 1,
+     "M→T生": 1,
+     "J→M克": 1
+    },
+    "D": 0,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": false,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   },
+   {
+    "edges": [
+     [
+      "Y",
+      "M",
+      "生"
+     ],
+     [
+      "M",
+      "T",
+      "生"
+     ],
+     [
+      "J",
+      "M",
+      "克"
+     ]
+    ],
+    "gate": {
+     "Y→M生": 1,
+     "M→T生": 1,
+     "J→M克": 1
+    },
+    "D": 1,
+    "result": {
+     "struct_relief": 1,
+     "effective_relief": false,
+     "direct_threat": 0,
+     "control": 0,
+     "M2_topology": 1,
+     "M3_gated": 0,
+     "M4_order": 0,
+     "H1": 0
+    }
+   }
+  ]
+ },
+ "counts": {
+  "path_exists_but_inactive": 6,
+  "topology_yes_gated_no": 6,
+  "gated_yes_order_no": 6,
+  "threat_and_path_no_effect": 6,
+  "mediator_controlled": 6
+ },
+ "counts_all_combinations": {
+  "path_exists_but_inactive": 2784,
+  "topology_yes_gated_no": 2856,
+  "gated_yes_order_no": 1900,
+  "threat_and_path_no_effect": 696,
+  "mediator_controlled": 96
+ },
+ "combinations": 8064,
+ "limits": [
+  "布尔门控只检验可达性是否充分，不测量五行强弱。",
+  "不赋吉凶；H1 与各竞争模型的输出是“路径有效/无效”。",
+  "原典断法、用神取法、月令权重须另由案例集冻结。"
+ ],
+ "transitivity_counterexample": {
+  "edges": [
+   [
+    "Y",
+    "M",
+    "生"
+   ],
+   [
+    "M",
+    "T",
+    "生"
+   ],
+   [
+    "J",
+    "M",
+    "克"
+   ]
+  ],
+  "gate": [
+   1,
+   1,
+   0,
+   0,
+   1,
+   0
+  ],
+  "result": {
+   "struct_relief": 1,
+   "effective_relief": false,
+   "direct_threat": 0,
+   "control": 0,
+   "M2_topology": 1,
+   "M3_gated": 0,
+   "M4_order": 0,
+   "H1": 0
+  },
+  "note": "Y 生 M、M 生 T 结构存在，但 J 克 M 使有效传递失败"
+ }
+}
