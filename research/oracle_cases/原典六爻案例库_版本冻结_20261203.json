@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "date": "2026-12-03",
+    "purpose": "冻结 Claude v2 案例库、留出输入、校勘与模型版本；不覆盖原件与旧实验结果。",
+    "original_preserved": true,
+    "holdout_status": "8条留出已在上一轮阅答案；本轮v2输入修正后仅作复现/诊断，不是严格盲测。"
+  },
+  "files": {
+    "original": {
+      "path": "research/oracle_cases/原典六爻案例库.json",
+      "sha256": "254c66652b5bd61761d6ab78c26416a61ee5efdd30590a01c500c2e6f5d8371b",
+      "n": 30,
+      "role": "原始录入，保留不动"
+    },
+    "v2": {
+      "path": "research/oracle_cases/原典六爻案例库_v2_20260616.json",
+      "sha256": "1f28e812aad88abf8c5317457d60bfe626ec71c64ae6bb8296aa182ba6a21e57",
+      "n": 30,
+      "role": "Claude 独立装卦审计后的订正版；每例含 audit"
+    },
+    "holdout_v2": {
+      "path": "research/oracle_cases/原典六爻案例库_留出输入_v2_20260616.json",
+      "sha256": "211b1f77f229dad195451052b9081b8fa5dae57c2f9022435e4efc303b3f3136",
+      "n": 8,
+      "role": "盲测输入v2；只含客观输入，无原断/结果/mechanism/yongshen"
+    },
+    "errata": {
+      "path": "research/oracle_cases/原典六爻案例库_校勘_20261203.json",
+      "sha256": "b953991ae68752f866e4a070b6eaffc4163bcde3ac95e8665b383cccb0ebee95",
+      "role": "DeepSeek 独立校勘记录"
+    }
+  },
+  "counts": {
+    "total": 30,
+    "calib": 22,
+    "holdout": 8,
+    "field_consistent": 28,
+    "field_unresolved": ["ZX-026", "ZX-029"]
+  },
+  "corrections": {
+    "claude_v2": {
+      "shi_ying": 18,
+      "dong": 1,
+      "ids": ["ZX-002", "ZX-003", "ZX-004", "ZX-006", "ZX-008", "ZX-011",
+              "ZX-013", "ZX-014", "ZX-015", "ZX-018", "ZX-020", "ZX-021",
+              "ZX-023", "ZX-026", "ZX-027", "ZX-028", "ZX-029", "ZX-030"],
+      "note": "18条世应录入错误 + ZX-030 dong 应为[4]；原件保留"
+    },
+    "deepseek_errata": {
+      "ZX-026": "bian/dong/liuyao 内部矛盾，排除主指标，待核原刻本",
+      "ZX-029": "五爻转录妻财巳火 vs 装卦父母酉金，待核；自动轨道不依赖该字段",
+      "ZX-015": "日辰缺干，旬空未知",
+      "ZX-006": "辰日冲动戌土与戊寅日不符，保留为个案"
+    }
+  },
+  "dedupe": {
+    "same_case_groups": [
+      {"ids": ["ZX-017", "OC-05"], "reason": "占已悔婚·离为火→火山旅·未月丁巳；OC-05 原动爻[4]有误，应为[1]"},
+      {"ids": ["ZX-018", "OC-02"], "reason": "占风水·泽水困→水泽节·卯月甲寅；动爻集合一致"}
+    ],
+    "event_clusters": [
+      {"ids": ["ZX-005", "ZX-006"], "reason": "同为卯月戊寅日同一官事事件的两个占问；同在校准组，未跨划分"}
+    ],
+    "policy": "主指标按案例计；同案重复不跨轨道重复计数；事件簇敏感性另记，不把同章共同文本当独立复制。"
+  },
+  "model_freeze": {
+    "version": "B0-B4/H1 v2",
+    "rules": "H1=B4；B1独立简单旺衰；通关为J→Y→T；D不可自动推出；sanhe_pending时B3/B4/H1弃判。",
+    "frozen_at": "2026-12-03",
+    "not_strict_blind": true
+  }
+}

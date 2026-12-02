@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "date": "2026-12-03",
+    "scope": "对 Claude 30 条案例库的独立基础模块校验；不修改原库，只记录校勘与实验处置。",
+    "method": "tools/sixyao.py 独立生成纳支/八宫/世应/六亲，与库中 liuyao 字段逐项比对；ben/bian/dong 自洽性检查。"
+  },
+  "errata": [
+    {
+      "id": "ZX-026",
+      "field": "dong / liuyao 第六爻变",
+      "issue": "震为雷→雷火丰 由下卦震100变离101，应为第三爻动；库中 dong=[6]，且第六爻记动化子孙巳火，与 ben/bian 不一致。",
+      "action": "exclude_primary",
+      "status": "待核原刻本；不作主指标样本"
+    },
+    {
+      "id": "ZX-030",
+      "field": "dong",
+      "issue": "雷泽归妹→地泽临 由上卦震100变坤000，应为第四爻动；库中 dong=[3]，但 liuyao 第四爻标动，二者矛盾。",
+      "action": "use_liuyao_dong",
+      "corrected_dong": [4],
+      "status": "以卦变与 liuyao 一致的第四爻为准；原库保留"
+    },
+    {
+      "id": "ZX-005/ZX-006",
+      "field": "event cluster",
+      "issue": "同为卯月戊寅日、同一官事事件的两个占问；已同置校准组，未跨划分。",
+      "action": "cluster_sensitivity",
+      "status": "主指标按案例计；另报按事件簇去重敏感性"
+    },
+    {
+      "id": "ZX-029",
+      "field": "liuyao 第五爻",
+      "issue": "泽火革属坎宫四世，五爻应为父母酉金；库中作妻财巳火，与宫六亲/纳支不符。ben/bian/dong 自洽，自动轨道仍可用原始卦象编码；人工轨道标注该字段错误。",
+      "action": "manual_track_flag",
+      "status": "待核；自动轨道不依赖 liuyao 字段"
+    }
+  ],
+  "field_check": {
+    "calib_total": 22,
+    "calib_consistent": 20,
+    "calib_inconsistent": ["ZX-026", "ZX-030"],
+    "holdout_total": 8,
+    "holdout_consistent": 7,
+    "holdout_inconsistent": ["ZX-029"],
+    "total_consistent": 27,
+    "total": 30
+  }
+}

@@ -1,0 +1,3175 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "library": "C:\\projects\\ganzhi\\research\\oracle_cases\\原典六爻案例库_v2_20260616.json",
+  "holdout": "C:\\projects\\ganzhi\\research\\oracle_cases\\原典六爻案例库_留出输入_v2_20260616.json",
+  "excluded_primary": [
+   "ZX-026"
+  ],
+  "note": "自动轨道不读答案/推演/mechanism/yongshen/liuyao。"
+ },
+ "auto": [
+  {
+   "id": "ZX-001",
+   "split": "calib",
+   "q": "占父近病",
+   "target": "父母",
+   "T": {
+    "relative": "父母",
+    "branch": "未",
+    "element": "土",
+    "state": "旺",
+    "moving": true,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     4
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "午",
+    "source": "ben",
+    "moving": true
+   },
+   "J": {
+    "element": "木",
+    "branch": "寅",
+    "source": "ben",
+    "moving": false
+   },
+   "R": {
+    "element": "金",
+    "branch": "申",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "R->J": {
+     "present": true,
+     "gate": true,
+     "reason": "静旺"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-002",
+   "split": "calib",
+   "q": "占求财",
+   "target": "妻财",
+   "T": {
+    "relative": "妻财",
+    "branch": "寅",
+    "element": "木",
+    "state": "死",
+    "moving": true,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     1
+    ]
+   },
+   "Y": {
+    "element": "水",
+    "branch": "亥",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "金",
+    "branch": "酉",
+    "source": "ben",
+    "moving": true
+   },
+   "R": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": true
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-003",
+   "split": "calib",
+   "q": "自占病",
+   "target": "世",
+   "T": {
+    "relative": "父母",
+    "branch": "亥",
+    "element": "水",
+    "state": "囚",
+    "moving": false,
+    "shi": true,
+    "ying": false,
+    "ties": []
+   },
+   "Y": {
+    "element": "金",
+    "branch": "酉",
+    "source": "ben",
+    "moving": true
+   },
+   "J": {
+    "element": "土",
+    "branch": "未",
+    "source": "bian",
+    "moving": true
+   },
+   "R": null,
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-004",
+   "split": "calib",
+   "q": "弟占兄已得重罪",
+   "target": "兄弟",
+   "T": {
+    "relative": "兄弟",
+    "branch": "丑",
+    "element": "土",
+    "state": "死",
+    "moving": true,
+    "shi": false,
+    "ying": true,
+    "ties": [
+     4
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "午",
+    "source": "bian",
+    "moving": true
+   },
+   "J": {
+    "element": "木",
+    "branch": "寅",
+    "source": "ben",
+    "moving": false
+   },
+   "R": {
+    "element": "金",
+    "branch": "酉",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空+月破"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-005",
+   "split": "calib",
+   "q": "占父官事已拟重罪",
+   "target": "父母",
+   "T": {
+    "relative": "父母",
+    "branch": "未",
+    "element": "土",
+    "state": "死",
+    "moving": true,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     1,
+     6,
+     6
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "木",
+    "branch": "卯",
+    "source": "bian",
+    "moving": true
+   },
+   "R": {
+    "element": "金",
+    "branch": "酉",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空+月破"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-006",
+   "split": "calib",
+   "q": "妹占兄官事(同案亦拟重罪)",
+   "target": "兄弟",
+   "T": {
+    "relative": "兄弟",
+    "branch": "申",
+    "element": "金",
+    "state": "囚",
+    "moving": false,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     5
+    ]
+   },
+   "Y": {
+    "element": "土",
+    "branch": "辰",
+    "source": "bian",
+    "moving": true
+   },
+   "J": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": true
+   },
+   "R": null,
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-007",
+   "split": "calib",
+   "q": "占弟癌证临危",
+   "target": "兄弟",
+   "T": {
+    "relative": "兄弟",
+    "branch": "亥",
+    "element": "水",
+    "state": "死",
+    "moving": true,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     4
+    ]
+   },
+   "Y": {
+    "element": "金",
+    "branch": "申",
+    "source": "ben",
+    "moving": true
+   },
+   "J": {
+    "element": "土",
+    "branch": "丑",
+    "source": "ben",
+    "moving": false
+   },
+   "R": {
+    "element": "木",
+    "branch": "卯",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-009",
+   "split": "calib",
+   "q": "占谒贵",
+   "target": "官鬼",
+   "T": {
+    "relative": "官鬼",
+    "branch": "酉",
+    "element": "金",
+    "state": "旺",
+    "moving": true,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     3
+    ]
+   },
+   "Y": {
+    "element": "土",
+    "branch": "丑",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "火",
+    "branch": "午",
+    "source": "bian",
+    "moving": true
+   },
+   "R": {
+    "element": "水",
+    "branch": "亥",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-010",
+   "split": "calib",
+   "q": "占官之升迁",
+   "target": "官鬼",
+   "T": {
+    "relative": "官鬼",
+    "branch": "寅",
+    "element": "木",
+    "state": "旺",
+    "moving": false,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     6
+    ]
+   },
+   "Y": {
+    "element": "水",
+    "branch": "子",
+    "source": "bian",
+    "moving": true
+   },
+   "J": {
+    "element": "金",
+    "branch": "申",
+    "source": "ben",
+    "moving": true
+   },
+   "R": {
+    "element": "火",
+    "branch": "午",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "月破"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "月破"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-011",
+   "split": "calib",
+   "q": "占弟被讼吉凶",
+   "target": "兄弟",
+   "T": {
+    "relative": "兄弟",
+    "branch": "酉",
+    "element": "金",
+    "state": "死",
+    "moving": true,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     3,
+     5,
+     5
+    ]
+   },
+   "Y": {
+    "element": "土",
+    "branch": "未",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "火",
+    "branch": "午",
+    "source": "ben",
+    "moving": true
+   },
+   "R": {
+    "element": "水",
+    "branch": "亥",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "合绊"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "合绊"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-012",
+   "split": "calib",
+   "q": "占开铺面",
+   "target": "妻财",
+   "T": {
+    "relative": "妻财",
+    "branch": "子",
+    "element": "水",
+    "state": "休",
+    "moving": false,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     5
+    ]
+   },
+   "Y": {
+    "element": "金",
+    "branch": "酉",
+    "source": "bian",
+    "moving": true
+   },
+   "J": {
+    "element": "土",
+    "branch": "辰",
+    "source": "ben",
+    "moving": true
+   },
+   "R": {
+    "element": "木",
+    "branch": "寅",
+    "source": "ben",
+    "moving": true
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空+合绊"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空+合绊"
+    },
+    "R->J": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-013",
+   "split": "calib",
+   "q": "占妹临产吉凶",
+   "target": "兄弟",
+   "T": {
+    "relative": "兄弟",
+    "branch": "酉",
+    "element": "金",
+    "state": "死",
+    "moving": false,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     4
+    ]
+   },
+   "Y": {
+    "element": "土",
+    "branch": "未",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": false
+   },
+   "R": null,
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "静旺"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "静旺"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "静旺"
+    },
+    "R->J": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-016",
+   "split": "calib",
+   "q": "占出门",
+   "target": "世",
+   "T": {
+    "relative": "官鬼",
+    "branch": "丑",
+    "element": "土",
+    "state": "休",
+    "moving": true,
+    "shi": true,
+    "ying": false,
+    "ties": []
+   },
+   "Y": {
+    "element": "火",
+    "branch": "午",
+    "source": "bian",
+    "moving": true
+   },
+   "J": {
+    "element": "木",
+    "branch": "卯",
+    "source": "ben",
+    "moving": true
+   },
+   "R": {
+    "element": "金",
+    "branch": "酉",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-017",
+   "split": "calib",
+   "q": "占已悔婚还可成否",
+   "target": null,
+   "T": null,
+   "edges": {},
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [
+    "用神未定位"
+   ],
+   "manual": false
+  },
+  {
+   "id": "ZX-018",
+   "split": "calib",
+   "q": "占风水(祖茔)",
+   "target": "父母",
+   "T": {
+    "relative": "父母",
+    "branch": "辰",
+    "element": "土",
+    "state": "死",
+    "moving": false,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     2,
+     6
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "巳",
+    "source": "bian",
+    "moving": true
+   },
+   "J": {
+    "element": "木",
+    "branch": "寅",
+    "source": "ben",
+    "moving": true
+   },
+   "R": {
+    "element": "金",
+    "branch": "申",
+    "source": "bian",
+    "moving": true
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-019",
+   "split": "calib",
+   "q": "两村因田水撕打得",
+   "target": null,
+   "T": null,
+   "edges": {},
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [
+    "用神未定位"
+   ],
+   "manual": false
+  },
+  {
+   "id": "ZX-020",
+   "split": "calib",
+   "q": "占财",
+   "target": "妻财",
+   "T": {
+    "relative": "妻财",
+    "branch": "辰",
+    "element": "土",
+    "state": "相",
+    "moving": false,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     3
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "木",
+    "branch": "寅",
+    "source": "ben",
+    "moving": false
+   },
+   "R": null,
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    },
+    "R->J": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-022",
+   "split": "calib",
+   "q": "占子久出不归生死",
+   "target": "子孙",
+   "T": {
+    "relative": "子孙",
+    "branch": "酉",
+    "element": "金",
+    "state": "旺",
+    "moving": false,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     6
+    ]
+   },
+   "Y": {
+    "element": "土",
+    "branch": "未",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": false
+   },
+   "R": {
+    "element": "水",
+    "branch": "亥",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "R->J": {
+     "present": true,
+     "gate": true,
+     "reason": "静旺"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-025",
+   "split": "calib",
+   "q": "占兄病",
+   "target": "兄弟",
+   "T": {
+    "relative": "兄弟",
+    "branch": "子",
+    "element": "水",
+    "state": "相",
+    "moving": false,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     1,
+     6
+    ]
+   },
+   "Y": {
+    "element": "金",
+    "branch": "申",
+    "source": "ben",
+    "moving": true
+   },
+   "J": {
+    "element": "土",
+    "branch": "戌",
+    "source": "ben",
+    "moving": true
+   },
+   "R": {
+    "element": "木",
+    "branch": "寅",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空+月破"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-026",
+   "split": "calib",
+   "q": "占妻病",
+   "target": "妻财",
+   "T": {
+    "relative": "妻财",
+    "branch": "戌",
+    "element": "土",
+    "state": "相",
+    "moving": true,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     6,
+     6
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "午",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "木",
+    "branch": "寅",
+    "source": "ben",
+    "moving": false
+   },
+   "R": {
+    "element": "金",
+    "branch": "申",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-028",
+   "split": "calib",
+   "q": "占寿",
+   "target": "世",
+   "T": {
+    "relative": "兄弟",
+    "branch": "未",
+    "element": "土",
+    "state": "旺",
+    "moving": false,
+    "shi": true,
+    "ying": false,
+    "ties": []
+   },
+   "Y": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "木",
+    "branch": "卯",
+    "source": "ben",
+    "moving": false
+   },
+   "R": null,
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "R->J": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-030",
+   "split": "calib",
+   "q": "占终身财福(问何事可为)",
+   "target": "世",
+   "T": {
+    "relative": "父母",
+    "branch": "丑",
+    "element": "土",
+    "state": "相",
+    "moving": false,
+    "shi": true,
+    "ying": false,
+    "ties": []
+   },
+   "Y": {
+    "element": "火",
+    "branch": "午",
+    "source": "ben",
+    "moving": true
+   },
+   "J": {
+    "element": "木",
+    "branch": "卯",
+    "source": "ben",
+    "moving": false
+   },
+   "R": {
+    "element": "金",
+    "branch": "申",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-008",
+   "split": "holdout",
+   "q": "占求财",
+   "target": "妻财",
+   "T": {
+    "relative": "妻财",
+    "branch": "寅",
+    "element": "木",
+    "state": "旺",
+    "moving": false,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     2
+    ]
+   },
+   "Y": {
+    "element": "水",
+    "branch": "子",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "金",
+    "branch": "酉",
+    "source": "ben",
+    "moving": false
+   },
+   "R": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    },
+    "R->J": {
+     "present": true,
+     "gate": true,
+     "reason": "静旺"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-014",
+   "split": "holdout",
+   "q": "占病",
+   "target": "官鬼",
+   "T": {
+    "relative": "官鬼",
+    "branch": "午",
+    "element": "火",
+    "state": "囚",
+    "moving": true,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     2
+    ]
+   },
+   "Y": null,
+   "J": {
+    "element": "水",
+    "branch": "亥",
+    "source": "bian",
+    "moving": true
+   },
+   "R": {
+    "element": "土",
+    "branch": "辰",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-015",
+   "split": "holdout",
+   "q": "占仆何日回",
+   "target": "世",
+   "T": {
+    "relative": "子孙",
+    "branch": "酉",
+    "element": "金",
+    "state": "死",
+    "moving": false,
+    "shi": true,
+    "ying": false,
+    "ties": []
+   },
+   "Y": {
+    "element": "土",
+    "branch": "辰",
+    "source": "ben",
+    "moving": true
+   },
+   "J": null,
+   "R": {
+    "element": "水",
+    "branch": "子",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    },
+    "J->Y": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    },
+    "R->J": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": true,
+   "diagnostics": [
+    "日辰缺干，旬空未知"
+   ],
+   "manual": false
+  },
+  {
+   "id": "ZX-021",
+   "split": "holdout",
+   "q": "占出外经商贸易",
+   "target": "妻财",
+   "T": {
+    "relative": "妻财",
+    "branch": "丑",
+    "element": "土",
+    "state": "相",
+    "moving": false,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     1,
+     6
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "巳",
+    "source": "bian",
+    "moving": true
+   },
+   "J": {
+    "element": "木",
+    "branch": "卯",
+    "source": "bian",
+    "moving": true
+   },
+   "R": {
+    "element": "金",
+    "branch": "酉",
+    "source": "ben",
+    "moving": true
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "合绊"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-023",
+   "split": "holdout",
+   "q": "占严师训子",
+   "target": "父母",
+   "T": {
+    "relative": "父母",
+    "branch": "辰",
+    "element": "土",
+    "state": "相",
+    "moving": true,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     3
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": true
+   },
+   "J": {
+    "element": "木",
+    "branch": "卯",
+    "source": "ben",
+    "moving": true
+   },
+   "R": {
+    "element": "金",
+    "branch": "申",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-024",
+   "split": "holdout",
+   "q": "父子七人俱蒙拿问",
+   "target": "父母",
+   "T": {
+    "relative": "父母",
+    "branch": "亥",
+    "element": "水",
+    "state": "相",
+    "moving": true,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     2,
+     5
+    ]
+   },
+   "Y": {
+    "element": "金",
+    "branch": "酉",
+    "source": "bian",
+    "moving": true
+   },
+   "J": {
+    "element": "土",
+    "branch": "丑",
+    "source": "ben",
+    "moving": false
+   },
+   "R": {
+    "element": "木",
+    "branch": "卯",
+    "source": "ben",
+    "moving": true
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-027",
+   "split": "holdout",
+   "q": "占寿",
+   "target": "世",
+   "T": {
+    "relative": "子孙",
+    "branch": "子",
+    "element": "水",
+    "state": "休",
+    "moving": true,
+    "shi": true,
+    "ying": false,
+    "ties": []
+   },
+   "Y": {
+    "element": "金",
+    "branch": "申",
+    "source": "bian",
+    "moving": true
+   },
+   "J": {
+    "element": "土",
+    "branch": "未",
+    "source": "ben",
+    "moving": true
+   },
+   "R": {
+    "element": "木",
+    "branch": "寅",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "月破"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  },
+  {
+   "id": "ZX-029",
+   "split": "holdout",
+   "q": "占终身财福",
+   "target": "世",
+   "T": {
+    "relative": "兄弟",
+    "branch": "亥",
+    "element": "水",
+    "state": "休",
+    "moving": true,
+    "shi": true,
+    "ying": false,
+    "ties": []
+   },
+   "Y": {
+    "element": "金",
+    "branch": "酉",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "土",
+    "branch": "未",
+    "source": "bian",
+    "moving": true
+   },
+   "R": {
+    "element": "木",
+    "branch": "卯",
+    "source": "bian",
+    "moving": true
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空+月破"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": false
+  }
+ ],
+ "manual": [
+  {
+   "id": "ZX-001",
+   "split": "calib",
+   "q": "占父近病",
+   "target": "父母",
+   "T": {
+    "relative": "父母",
+    "branch": "未",
+    "element": "土",
+    "state": "旺",
+    "moving": true,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     4
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "午",
+    "source": "ben",
+    "moving": true
+   },
+   "J": {
+    "element": "木",
+    "branch": "寅",
+    "source": "ben",
+    "moving": false
+   },
+   "R": {
+    "element": "金",
+    "branch": "申",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "R->J": {
+     "present": true,
+     "gate": true,
+     "reason": "静旺"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-002",
+   "split": "calib",
+   "q": "占求财",
+   "target": "妻财",
+   "T": {
+    "relative": "妻财",
+    "branch": "寅",
+    "element": "木",
+    "state": "死",
+    "moving": true,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     1
+    ]
+   },
+   "Y": {
+    "element": "水",
+    "branch": "亥",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "金",
+    "branch": "酉",
+    "source": "ben",
+    "moving": true
+   },
+   "R": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": true
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-003",
+   "split": "calib",
+   "q": "自占病",
+   "target": "父母",
+   "T": {
+    "relative": "父母",
+    "branch": "亥",
+    "element": "水",
+    "state": "囚",
+    "moving": false,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     4
+    ]
+   },
+   "Y": {
+    "element": "金",
+    "branch": "酉",
+    "source": "ben",
+    "moving": true
+   },
+   "J": {
+    "element": "土",
+    "branch": "未",
+    "source": "bian",
+    "moving": true
+   },
+   "R": null,
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-004",
+   "split": "calib",
+   "q": "弟占兄已得重罪",
+   "target": "兄弟",
+   "T": {
+    "relative": "兄弟",
+    "branch": "丑",
+    "element": "土",
+    "state": "死",
+    "moving": true,
+    "shi": false,
+    "ying": true,
+    "ties": [
+     4
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "午",
+    "source": "bian",
+    "moving": true
+   },
+   "J": {
+    "element": "木",
+    "branch": "寅",
+    "source": "ben",
+    "moving": false
+   },
+   "R": {
+    "element": "金",
+    "branch": "酉",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空+月破"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-005",
+   "split": "calib",
+   "q": "占父官事已拟重罪",
+   "target": "父母",
+   "T": {
+    "relative": "父母",
+    "branch": "未",
+    "element": "土",
+    "state": "死",
+    "moving": true,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     1,
+     6,
+     6
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "木",
+    "branch": "卯",
+    "source": "bian",
+    "moving": true
+   },
+   "R": {
+    "element": "金",
+    "branch": "酉",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空+月破"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-006",
+   "split": "calib",
+   "q": "妹占兄官事(同案亦拟重罪)",
+   "target": "兄弟",
+   "T": {
+    "relative": "兄弟",
+    "branch": "申",
+    "element": "金",
+    "state": "囚",
+    "moving": false,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     5
+    ]
+   },
+   "Y": {
+    "element": "土",
+    "branch": "辰",
+    "source": "bian",
+    "moving": true
+   },
+   "J": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": true
+   },
+   "R": null,
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-007",
+   "split": "calib",
+   "q": "占弟癌证临危",
+   "target": "兄弟",
+   "T": {
+    "relative": "兄弟",
+    "branch": "亥",
+    "element": "水",
+    "state": "死",
+    "moving": true,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     4
+    ]
+   },
+   "Y": {
+    "element": "金",
+    "branch": "申",
+    "source": "ben",
+    "moving": true
+   },
+   "J": {
+    "element": "土",
+    "branch": "丑",
+    "source": "ben",
+    "moving": false
+   },
+   "R": {
+    "element": "木",
+    "branch": "卯",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-009",
+   "split": "calib",
+   "q": "占谒贵",
+   "target": "官鬼",
+   "T": {
+    "relative": "官鬼",
+    "branch": "酉",
+    "element": "金",
+    "state": "旺",
+    "moving": true,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     3
+    ]
+   },
+   "Y": {
+    "element": "土",
+    "branch": "丑",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "火",
+    "branch": "午",
+    "source": "bian",
+    "moving": true
+   },
+   "R": {
+    "element": "水",
+    "branch": "亥",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-010",
+   "split": "calib",
+   "q": "占官之升迁",
+   "target": "官鬼",
+   "T": {
+    "relative": "官鬼",
+    "branch": "寅",
+    "element": "木",
+    "state": "旺",
+    "moving": false,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     6
+    ]
+   },
+   "Y": {
+    "element": "水",
+    "branch": "子",
+    "source": "bian",
+    "moving": true
+   },
+   "J": {
+    "element": "金",
+    "branch": "申",
+    "source": "ben",
+    "moving": true
+   },
+   "R": {
+    "element": "火",
+    "branch": "午",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "月破"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "月破"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-011",
+   "split": "calib",
+   "q": "占弟被讼吉凶",
+   "target": "兄弟",
+   "T": {
+    "relative": "兄弟",
+    "branch": "酉",
+    "element": "金",
+    "state": "死",
+    "moving": true,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     3,
+     5,
+     5
+    ]
+   },
+   "Y": {
+    "element": "土",
+    "branch": "未",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "火",
+    "branch": "午",
+    "source": "ben",
+    "moving": true
+   },
+   "R": {
+    "element": "水",
+    "branch": "亥",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "合绊"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "合绊"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-012",
+   "split": "calib",
+   "q": "占开铺面",
+   "target": "官鬼",
+   "T": {
+    "relative": "官鬼",
+    "branch": "寅",
+    "element": "木",
+    "state": "旺",
+    "moving": true,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     6
+    ]
+   },
+   "Y": {
+    "element": "水",
+    "branch": "子",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "金",
+    "branch": "酉",
+    "source": "bian",
+    "moving": true
+   },
+   "R": {
+    "element": "火",
+    "branch": "午",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-013",
+   "split": "calib",
+   "q": "占妹临产吉凶",
+   "target": "兄弟",
+   "T": {
+    "relative": "兄弟",
+    "branch": "酉",
+    "element": "金",
+    "state": "死",
+    "moving": false,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     4
+    ]
+   },
+   "Y": {
+    "element": "土",
+    "branch": "未",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": false
+   },
+   "R": null,
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "静旺"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "静旺"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "静旺"
+    },
+    "R->J": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-016",
+   "split": "calib",
+   "q": "占出门",
+   "target": "子孙",
+   "T": {
+    "relative": "子孙",
+    "branch": "卯",
+    "element": "木",
+    "state": "死",
+    "moving": true,
+    "shi": false,
+    "ying": true,
+    "ties": [
+     1
+    ]
+   },
+   "Y": {
+    "element": "水",
+    "branch": "亥",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "金",
+    "branch": "酉",
+    "source": "ben",
+    "moving": false
+   },
+   "R": {
+    "element": "火",
+    "branch": "午",
+    "source": "bian",
+    "moving": true
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "R->J": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-017",
+   "split": "calib",
+   "q": "占已悔婚还可成否",
+   "target": null,
+   "T": null,
+   "edges": {},
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [
+    "用神未定位"
+   ],
+   "manual": true
+  },
+  {
+   "id": "ZX-018",
+   "split": "calib",
+   "q": "占风水(祖茔)",
+   "target": "父母",
+   "T": {
+    "relative": "父母",
+    "branch": "辰",
+    "element": "土",
+    "state": "死",
+    "moving": false,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     2,
+     6
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "巳",
+    "source": "bian",
+    "moving": true
+   },
+   "J": {
+    "element": "木",
+    "branch": "寅",
+    "source": "ben",
+    "moving": true
+   },
+   "R": {
+    "element": "金",
+    "branch": "申",
+    "source": "bian",
+    "moving": true
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    }
+   },
+   "sanhe_pending": true,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-019",
+   "split": "calib",
+   "q": "两村因田水撕打得",
+   "target": null,
+   "T": null,
+   "edges": {},
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [
+    "用神未定位"
+   ],
+   "manual": true
+  },
+  {
+   "id": "ZX-020",
+   "split": "calib",
+   "q": "占财",
+   "target": "妻财",
+   "T": {
+    "relative": "妻财",
+    "branch": "辰",
+    "element": "土",
+    "state": "相",
+    "moving": false,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     3
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "木",
+    "branch": "寅",
+    "source": "ben",
+    "moving": false
+   },
+   "R": null,
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    },
+    "R->J": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-022",
+   "split": "calib",
+   "q": "占子久出不归生死",
+   "target": "子孙",
+   "T": {
+    "relative": "子孙",
+    "branch": "酉",
+    "element": "金",
+    "state": "旺",
+    "moving": false,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     6
+    ]
+   },
+   "Y": {
+    "element": "土",
+    "branch": "未",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": false
+   },
+   "R": {
+    "element": "水",
+    "branch": "亥",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "R->J": {
+     "present": true,
+     "gate": true,
+     "reason": "静旺"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-025",
+   "split": "calib",
+   "q": "占兄病",
+   "target": "兄弟",
+   "T": {
+    "relative": "兄弟",
+    "branch": "子",
+    "element": "水",
+    "state": "相",
+    "moving": false,
+    "shi": false,
+    "ying": false,
+    "ties": [
+     1,
+     6
+    ]
+   },
+   "Y": {
+    "element": "金",
+    "branch": "申",
+    "source": "ben",
+    "moving": true
+   },
+   "J": {
+    "element": "土",
+    "branch": "戌",
+    "source": "ben",
+    "moving": true
+   },
+   "R": {
+    "element": "木",
+    "branch": "寅",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": true,
+     "reason": "动"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空+月破"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-026",
+   "split": "calib",
+   "q": "占妻病",
+   "target": "妻财",
+   "T": {
+    "relative": "妻财",
+    "branch": "戌",
+    "element": "土",
+    "state": "相",
+    "moving": true,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     6,
+     6
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "午",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "木",
+    "branch": "寅",
+    "source": "ben",
+    "moving": false
+   },
+   "R": {
+    "element": "金",
+    "branch": "申",
+    "source": "ben",
+    "moving": false
+   },
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静不生动"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    },
+    "R->J": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-028",
+   "split": "calib",
+   "q": "占寿",
+   "target": "兄弟",
+   "T": {
+    "relative": "兄弟",
+    "branch": "未",
+    "element": "土",
+    "state": "旺",
+    "moving": false,
+    "shi": true,
+    "ying": false,
+    "ties": [
+     4
+    ]
+   },
+   "Y": {
+    "element": "火",
+    "branch": "巳",
+    "source": "ben",
+    "moving": false
+   },
+   "J": {
+    "element": "木",
+    "branch": "卯",
+    "source": "ben",
+    "moving": false
+   },
+   "R": null,
+   "edges": {
+    "Y->T": {
+     "present": true,
+     "gate": false,
+     "reason": "静衰"
+    },
+    "J->T": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "J->Y": {
+     "present": true,
+     "gate": false,
+     "reason": "旬空"
+    },
+    "R->J": {
+     "present": false,
+     "gate": false,
+     "reason": "缺爻"
+    }
+   },
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [],
+   "manual": true
+  },
+  {
+   "id": "ZX-030",
+   "split": "calib",
+   "q": "占终身财福(问何事可为)",
+   "target": null,
+   "T": null,
+   "edges": {},
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [
+    "用神未定位"
+   ],
+   "manual": true
+  },
+  {
+   "id": "ZX-008",
+   "split": "holdout",
+   "q": "占求财",
+   "target": null,
+   "T": null,
+   "edges": {},
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [
+    "用神未定位"
+   ],
+   "manual": true
+  },
+  {
+   "id": "ZX-014",
+   "split": "holdout",
+   "q": "占病",
+   "target": null,
+   "T": null,
+   "edges": {},
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [
+    "用神未定位"
+   ],
+   "manual": true
+  },
+  {
+   "id": "ZX-015",
+   "split": "holdout",
+   "q": "占仆何日回",
+   "target": null,
+   "T": null,
+   "edges": {},
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": true,
+   "diagnostics": [
+    "用神未定位"
+   ],
+   "manual": true
+  },
+  {
+   "id": "ZX-021",
+   "split": "holdout",
+   "q": "占出外经商贸易",
+   "target": null,
+   "T": null,
+   "edges": {},
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [
+    "用神未定位"
+   ],
+   "manual": true
+  },
+  {
+   "id": "ZX-023",
+   "split": "holdout",
+   "q": "占严师训子",
+   "target": null,
+   "T": null,
+   "edges": {},
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [
+    "用神未定位"
+   ],
+   "manual": true
+  },
+  {
+   "id": "ZX-024",
+   "split": "holdout",
+   "q": "父子七人俱蒙拿问",
+   "target": null,
+   "T": null,
+   "edges": {},
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [
+    "用神未定位"
+   ],
+   "manual": true
+  },
+  {
+   "id": "ZX-027",
+   "split": "holdout",
+   "q": "占寿",
+   "target": null,
+   "T": null,
+   "edges": {},
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [
+    "用神未定位"
+   ],
+   "manual": true
+  },
+  {
+   "id": "ZX-029",
+   "split": "holdout",
+   "q": "占终身财福",
+   "target": null,
+   "T": null,
+   "edges": {},
+   "sanhe_pending": false,
+   "D": false,
+   "D_available": false,
+   "incomplete_day": false,
+   "diagnostics": [
+    "用神未定位"
+   ],
+   "manual": true
+  }
+ ]
+}

@@ -796,31 +796,60 @@ def build_zhihua():
 
 
 def build_oracle():
-    """原典案例：输入、冻结模型输出与答案分节；页面默认隐藏答案。"""
-    raw = load("research/oracle_eval_20261203.json")
-    inp = load("research/六爻独立验证集_输入_20261203.json")
-    by_id = {c["id"]: c for c in inp["cases"]}
+    """原典案例：30 条 v2 自动轨道；答案默认隐藏，v1 结果保留。"""
+    ev = load("research/oracle_v2_v2corpus_eval_20261203.json")
+    feats = load("research/oracle_v2_v2corpus_features_20261203.json")
+    lib = load("research/oracle_cases/原典六爻案例库_v2_20260616.json")
+    by_id = {c["id"]: c for c in lib["cases"]}
+    fa = {f["id"]: f for f in feats["auto"]}
     cases = []
-    for r in raw["rows"]:
-        c = by_id[r["id"]]
-        cases.append({
-            "id": r["id"], "question": r["question"], "source": r["source"],
-            "yongshen": r["yongshen"], "unknown": r["unknown"],
-            "input": c["h1_input"], "models": r["models"], "judge": r["judge"],
-            "answer": r["answer"], "ablation": r["ablation"],
-        })
-    assert len(cases) == 6
-    assert all(set(c["models"]) == {"M0", "M1", "M2", "M3", "M4", "H1"} for c in cases)
+    for split in ("calib", "holdout"):
+        for r in ev["rows"]["auto"][split]:
+            c = by_id[r["id"]]
+            f = fa[r["id"]]
+            src = c.get("source") or {}
+            unknown = list(f.get("diagnostics") or [])
+            if f.get("sanhe_pending"):
+                unknown.append("三合边界")
+            if r["id"] in ("ZX-026", "ZX-029"):
+                unknown.append("校勘待核")
+            if not unknown:
+                unknown = ["无"]
+            cases.append({
+                "id": r["id"], "split": split, "question": r["q"],
+                "source": "%s·%s" % (src.get("book", ""), src.get("chapter", "")),
+                "yongshen": r.get("target") or "未定位",
+                "unknown": "；".join(unknown),
+                "input": {"T": f.get("T"), "Y": f.get("Y"),
+                          "J": f.get("J"), "R": f.get("R"),
+                          "edges": f.get("edges")},
+                "models": r["models"], "judge": r["judge"],
+                "answer": {"verdict": r["verdict"], "outcome_type": "主断/结果",
+                           "text": c.get("原文断", ""), "outcome": c.get("原文结果", "")},
+            })
+    assert len(cases) == 30
+    assert all(set(c["models"]) == {"B0", "B1", "B2", "B3", "B4", "H1"}
+               for c in cases)
+
+    def norm(s):
+        return {"n": s["n_comparable"], "judged": s["judged"],
+                "correct": s["correct"], "wrong": s["wrong"],
+                "abstain": s["abstain"],
+                "accuracy_judged": s["accuracy_judged"]}
+
+    names = ["B0", "B1", "B2", "B3", "B4", "H1"]
+    summary = {m: norm(ev["summary"]["auto"]["calib"][m]) for m in names}
+    holdout = {m: norm(ev["summary"]["auto"]["holdout"][m]) for m in names}
     return {
-        "cases": cases,
-        "summary": raw["summary"],
-        "rules": raw["model_rules"],
-        "alias": {"M0": "B0", "M1": "B1", "M2": "B2",
-                  "M3": "B3", "M4": "B4", "H1": "H1"},
-        "source": "research/oracle_eval_20261203.json",
-        "input": "research/六爻独立验证集_输入_20261203.json",
-        "answer": "research/六爻独立验证集_答案_20261203.json",
-        "report": "research/原典独立验证与模型取舍_20261203.md",
+        "cases": cases, "summary": summary, "holdout": holdout,
+        "meta": {"n": 30, "calib": 22, "holdout": 8,
+                 "version": "v2 corrected corpus",
+                 "agreement": ev["meta"]["auto_manual_target_agreement"],
+                 "note": "自动轨道只读原始卦象/月日/所问；留出答案已阅，本轮为复现/诊断，非严格盲测。"},
+        "source": "research/oracle_v2_v2corpus_eval_20261203.json",
+        "input": "research/oracle_cases/原典六爻案例库_留出输入_v2_20260616.json",
+        "answer": "research/oracle_cases/原典六爻案例库_v2_20260616.json",
+        "report": "research/六爻模型修正与留出诊断_20261203.md",
     }
 
 
@@ -2582,6 +2611,22 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx
     add("research/oracle_eval_20261203.json", "六爻独立验证评价")
     add("research/原典独立验证与模型取舍_20261203.md", "原典独立验证报告")
     add("tools/oracle_eval_20261203.py", "六爻独立验证程序")
+    add("research/oracle_cases/原典六爻案例库.json", "Claude 30 条六爻案例库")
+    add("research/oracle_cases/原典六爻案例库_留出输入.json", "六爻留出输入")
+    add("research/oracle_cases/原典六爻案例库_校勘_20261203.json", "六爻案例校勘")
+    add("research/oracle_v2_features_20261203.json", "六爻 v2 自动编码特征")
+    add("research/oracle_v2_eval_20261203.json", "六爻 v2 评价")
+    add("research/六爻模型修正与留出诊断_20261203.md", "六爻模型修正报告")
+    add("tools/sixyao.py", "六爻基础计算模块")
+    add("tools/oracle_v2.py", "六爻 v2 自动编码与评价")
+    add("tools/test_oracle_v2.py", "六爻 v2 单元测试")
+    add("research/oracle_cases/原典六爻案例库_v2_20260616.json", "Claude 订正案例库 v2")
+    add("research/oracle_cases/原典六爻案例库_留出输入_v2_20260616.json", "留出输入 v2")
+    add("research/oracle_cases/原典六爻案例库_审计报告_v2_20260616.md", "Claude 装卦审计 v2")
+    add("research/oracle_cases/订正日志_v2_20260616.json", "Claude 订正日志 v2")
+    add("research/oracle_cases/原典六爻案例库_版本冻结_20261203.json", "案例库版本冻结")
+    add("research/oracle_v2_v2corpus_features_20261203.json", "v2 订正语料特征")
+    add("research/oracle_v2_v2corpus_eval_20261203.json", "v2 订正语料评价")
     add("research/生克旺衰制化_边界与反例_20260616.md", "生克旺衰边界与反例")
     add("research/竞争理论_状态机关系代数批判与裁决_20260616.md", "竞争理论与裁决")
     add("research/原典复核_卜筮结构与数学派生_20260616.md", "卜筮结构独立复核")
@@ -4015,7 +4060,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="panel" id="panel-oracle">
       <div class="panel-box">
         <h3>原典案例：检索、复现与模型对照</h3>
-        <p class="fine">6 条《增删卜易·六合章》占例。输入与答案分文件；默认隐藏原文断语与结果，点击揭示后再显示。模型输出只作对照，不作现实预测。</p>
+        <p class="fine">30 条《增删卜易》v2 订正案例（校准 22 / 留出 8）；自动轨道只读原始卦象、月日与所问，默认隐藏原文断语与结果。留出答案已阅，本轮为复现/诊断，非严格盲测；v1 六条历史结果保留。</p>
         <div class="evidence-strip">
           <span class="ev-tag rule">传统规则</span>
           <span class="ev-tag math">形式推导</span>
@@ -5871,8 +5916,8 @@ const D = __PAYLOAD__;
   /* 原典案例                                                           */
   /* ------------------------------------------------------------------ */
   const OR = D.oracle || { cases: [], summary: {}, rules: {} };
-  const OR_NAMES = { M0: "B0 直接生克", M1: "B1 简单旺衰", M2: "B2 静态可达",
-                     M3: "B3 门控", M4: "B4 顺序", H1: "H1" };
+  const OR_NAMES = { B0: "B0 直接生克", B1: "B1 简单旺衰", B2: "B2 静态可达",
+                     B3: "B3 门控", B4: "B4 顺序", H1: "H1" };
   let orId = OR.cases.length ? OR.cases[0].id : null;
   let orRevealed = false;
 
@@ -5882,7 +5927,7 @@ const D = __PAYLOAD__;
     if (!OR.cases.length) return;
     const c = OR.cases.find((x) => x.id === orId) || OR.cases[0];
     const inp = c.input || {};
-    const t = inp.T || {}, y = inp.Y || {}, j = inp.J || {}, m = inp.M || {};
+    const t = inp.T || {}, y = inp.Y || {}, j = inp.J || {}, r = inp.R || {};
     const modelRows = Object.keys(OR_NAMES).map((k) => {
       const out = c.models[k] || "—";
       const jd = c.judge[k] || "—";
@@ -5893,12 +5938,17 @@ const D = __PAYLOAD__;
     const inputLine = "T " + orEl(t.element) + "(" + orEl(t.state) + ")" +
       " · Y " + (y.element ? orEl(y.element) + "(" + orEl(y.state) + ")" : "无") +
       " · J " + (j.element ? orEl(j.element) + "(" + orEl(j.state) + ")" : "无") +
-      " · M " + (m.element ? orEl(m.element) : "无");
+      " · R " + (r.element ? orEl(r.element) : "无");
+    const edgeLine = Object.keys(inp.edges || {}).map((k) => {
+      const e = inp.edges[k];
+      return k + " " + (e.present ? (e.gate ? "有效" : "阻断(" + (e.reason || "—") + ")") : "缺");
+    }).join("；");
     $("#orDetail").innerHTML =
       '<div class="sc-read"><div class="lab">' + esc(c.id) + " · " + esc(c.question) + "</div>" +
       '<div class="sc-formula">' + esc(c.source) + "</div>" +
       '<div class="sc-formula">用神：' + esc(c.yongshen) + "</div>" +
-      '<div class="sc-formula">' + inputLine + "</div></div>" +
+      '<div class="sc-formula">' + inputLine + "</div>" +
+      '<div class="sc-formula">作用路径：' + esc(edgeLine) + "</div></div>" +
       '<table class="sc-table"><thead><tr><th>模型</th><th>输出</th><th>对照原文</th></tr></thead><tbody>' +
       modelRows + "</tbody></table>" +
       (orRevealed
@@ -5920,16 +5970,21 @@ const D = __PAYLOAD__;
       '<div class="table-wrap" style="border:0;background:transparent;"><table class="sc-table"><thead><tr>' +
       "<th>模型</th><th>可判</th><th>对</th><th>错</th><th>弃</th><th>准确</th></tr></thead><tbody>" +
       srows + "</tbody></table></div>" +
-      "<p>6 条中 4 条可判。H1 与 B3 输出相同，未显示门控+顺序超出 B3 的增益；样本不足，不作显著性。</p>" +
-      "<p>OC-05 制忌中介、OC-06 三合缺支超出当前 H1 图，弃判。</p>" +
+      "<p>校准 " + (OR.meta.calib || "—") + " 条、留出 " + (OR.meta.holdout || "—") +
+      " 条；自动/人工用神一致 " + esc(OR.meta.agreement || "—") + "。留出为复现/诊断（答案已阅），非严格盲测。</p>" +
+      "<p>留出自动轨道：" + Object.keys(OR_NAMES).map((k) =>
+        OR_NAMES[k] + " " + (OR.holdout[k] ? OR.holdout[k].judged + "/" + OR.holdout[k].correct : "—")
+      ).join("；") + "。</p>" +
+      "<p>H1=B4，与 B3 只差 D；D 自动不可得，顺序模块未检验。三合与多爻竞争超出单路径。</p>" +
       '<div class="fine">来源：<a href="' + esc(OR.source) + '" target="_blank" rel="noopener">评价 JSON</a> · ' +
       '<a href="' + esc(OR.report) + '" target="_blank" rel="noopener">报告</a></div>';
 
-    $("#orSummary").innerHTML = '<table class="sc-table"><thead><tr><th>编号</th><th>所问</th>' +
+    $("#orSummary").innerHTML = '<table class="sc-table"><thead><tr><th>编号</th><th>划分</th><th>所问</th>' +
       "<th>主断</th><th>B1</th><th>B2</th><th>B3</th><th>H1</th></tr></thead><tbody>" +
-      OR.cases.map((x) => "<tr><td>" + esc(x.id) + "</td><td>" + esc(x.question) + "</td><td>" +
-        (orRevealed ? esc(x.answer.verdict) : "隐藏") + "</td><td>" + esc(x.models.M1) +
-        "</td><td>" + esc(x.models.M2) + "</td><td>" + esc(x.models.M3) + "</td><td>" +
+      OR.cases.map((x) => "<tr><td>" + esc(x.id) + "</td><td>" + esc(x.split) +
+        "</td><td>" + esc(x.question) + "</td><td>" +
+        (orRevealed ? esc(x.answer.verdict) : "隐藏") + "</td><td>" + esc(x.models.B1) +
+        "</td><td>" + esc(x.models.B2) + "</td><td>" + esc(x.models.B3) + "</td><td>" +
         esc(x.models.H1) + "</td></tr>").join("") + "</tbody></table>";
   }
 

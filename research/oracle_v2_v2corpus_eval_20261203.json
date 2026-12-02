@@ -1,0 +1,3549 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "models": [
+   "B0",
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "H1"
+  ],
+  "h1_definition": "H1 = B4 = B3 + 顺序；不再另写忽略 D 的 h1()。",
+  "excluded_primary": [
+   "ZX-026"
+  ],
+  "auto_manual_target_agreement": "17/22 (calib)",
+  "labels": "按原文结果冻结短语规则；未用结果调参。"
+ },
+ "summary": {
+  "auto": {
+   "calib": {
+    "B0": {
+     "n_all": 21,
+     "n_comparable": 20,
+     "judged": 0,
+     "correct": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "coverage": 0.0,
+     "accuracy_judged": null,
+     "accuracy_all": 0.0
+    },
+    "B1": {
+     "n_all": 21,
+     "n_comparable": 20,
+     "judged": 8,
+     "correct": 8,
+     "wrong": 0,
+     "abstain": 12,
+     "coverage": 0.4,
+     "accuracy_judged": 1.0,
+     "accuracy_all": 0.381
+    },
+    "B2": {
+     "n_all": 21,
+     "n_comparable": 20,
+     "judged": 19,
+     "correct": 14,
+     "wrong": 5,
+     "abstain": 1,
+     "coverage": 0.95,
+     "accuracy_judged": 0.737,
+     "accuracy_all": 0.667
+    },
+    "B3": {
+     "n_all": 21,
+     "n_comparable": 20,
+     "judged": 10,
+     "correct": 9,
+     "wrong": 1,
+     "abstain": 10,
+     "coverage": 0.5,
+     "accuracy_judged": 0.9,
+     "accuracy_all": 0.429
+    },
+    "B4": {
+     "n_all": 21,
+     "n_comparable": 20,
+     "judged": 10,
+     "correct": 9,
+     "wrong": 1,
+     "abstain": 10,
+     "coverage": 0.5,
+     "accuracy_judged": 0.9,
+     "accuracy_all": 0.429
+    },
+    "H1": {
+     "n_all": 21,
+     "n_comparable": 20,
+     "judged": 10,
+     "correct": 9,
+     "wrong": 1,
+     "abstain": 10,
+     "coverage": 0.5,
+     "accuracy_judged": 0.9,
+     "accuracy_all": 0.429
+    },
+    "common": {
+     "n": 6,
+     "models": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "H1"
+     ],
+     "B1": {
+      "judged": 6,
+      "correct": 6,
+      "accuracy": 1.0
+     },
+     "B2": {
+      "judged": 6,
+      "correct": 6,
+      "accuracy": 1.0
+     },
+     "B3": {
+      "judged": 6,
+      "correct": 6,
+      "accuracy": 1.0
+     },
+     "B4": {
+      "judged": 6,
+      "correct": 6,
+      "accuracy": 1.0
+     },
+     "H1": {
+      "judged": 6,
+      "correct": 6,
+      "accuracy": 1.0
+     }
+    }
+   },
+   "holdout": {
+    "B0": {
+     "n_all": 8,
+     "n_comparable": 8,
+     "judged": 2,
+     "correct": 1,
+     "wrong": 1,
+     "abstain": 6,
+     "coverage": 0.25,
+     "accuracy_judged": 0.5,
+     "accuracy_all": 0.125
+    },
+    "B1": {
+     "n_all": 8,
+     "n_comparable": 8,
+     "judged": 6,
+     "correct": 3,
+     "wrong": 3,
+     "abstain": 2,
+     "coverage": 0.75,
+     "accuracy_judged": 0.5,
+     "accuracy_all": 0.375
+    },
+    "B2": {
+     "n_all": 8,
+     "n_comparable": 8,
+     "judged": 8,
+     "correct": 2,
+     "wrong": 6,
+     "abstain": 0,
+     "coverage": 1.0,
+     "accuracy_judged": 0.25,
+     "accuracy_all": 0.25
+    },
+    "B3": {
+     "n_all": 8,
+     "n_comparable": 8,
+     "judged": 3,
+     "correct": 1,
+     "wrong": 2,
+     "abstain": 5,
+     "coverage": 0.375,
+     "accuracy_judged": 0.333,
+     "accuracy_all": 0.125
+    },
+    "B4": {
+     "n_all": 8,
+     "n_comparable": 8,
+     "judged": 3,
+     "correct": 1,
+     "wrong": 2,
+     "abstain": 5,
+     "coverage": 0.375,
+     "accuracy_judged": 0.333,
+     "accuracy_all": 0.125
+    },
+    "H1": {
+     "n_all": 8,
+     "n_comparable": 8,
+     "judged": 3,
+     "correct": 1,
+     "wrong": 2,
+     "abstain": 5,
+     "coverage": 0.375,
+     "accuracy_judged": 0.333,
+     "accuracy_all": 0.125
+    },
+    "common": {
+     "n": 2,
+     "models": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "H1"
+     ],
+     "B1": {
+      "judged": 2,
+      "correct": 1,
+      "accuracy": 0.5
+     },
+     "B2": {
+      "judged": 2,
+      "correct": 1,
+      "accuracy": 0.5
+     },
+     "B3": {
+      "judged": 2,
+      "correct": 1,
+      "accuracy": 0.5
+     },
+     "B4": {
+      "judged": 2,
+      "correct": 1,
+      "accuracy": 0.5
+     },
+     "H1": {
+      "judged": 2,
+      "correct": 1,
+      "accuracy": 0.5
+     }
+    }
+   }
+  },
+  "manual": {
+   "calib": {
+    "B0": {
+     "n_all": 21,
+     "n_comparable": 20,
+     "judged": 0,
+     "correct": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "coverage": 0.0,
+     "accuracy_judged": null,
+     "accuracy_all": 0.0
+    },
+    "B1": {
+     "n_all": 21,
+     "n_comparable": 20,
+     "judged": 8,
+     "correct": 7,
+     "wrong": 1,
+     "abstain": 12,
+     "coverage": 0.4,
+     "accuracy_judged": 0.875,
+     "accuracy_all": 0.333
+    },
+    "B2": {
+     "n_all": 21,
+     "n_comparable": 20,
+     "judged": 18,
+     "correct": 13,
+     "wrong": 5,
+     "abstain": 2,
+     "coverage": 0.9,
+     "accuracy_judged": 0.722,
+     "accuracy_all": 0.619
+    },
+    "B3": {
+     "n_all": 21,
+     "n_comparable": 20,
+     "judged": 10,
+     "correct": 10,
+     "wrong": 0,
+     "abstain": 10,
+     "coverage": 0.5,
+     "accuracy_judged": 1.0,
+     "accuracy_all": 0.476
+    },
+    "B4": {
+     "n_all": 21,
+     "n_comparable": 20,
+     "judged": 10,
+     "correct": 10,
+     "wrong": 0,
+     "abstain": 10,
+     "coverage": 0.5,
+     "accuracy_judged": 1.0,
+     "accuracy_all": 0.476
+    },
+    "H1": {
+     "n_all": 21,
+     "n_comparable": 20,
+     "judged": 10,
+     "correct": 10,
+     "wrong": 0,
+     "abstain": 10,
+     "coverage": 0.5,
+     "accuracy_judged": 1.0,
+     "accuracy_all": 0.476
+    },
+    "common": {
+     "n": 7,
+     "models": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "H1"
+     ],
+     "B1": {
+      "judged": 7,
+      "correct": 6,
+      "accuracy": 0.857
+     },
+     "B2": {
+      "judged": 7,
+      "correct": 6,
+      "accuracy": 0.857
+     },
+     "B3": {
+      "judged": 7,
+      "correct": 7,
+      "accuracy": 1.0
+     },
+     "B4": {
+      "judged": 7,
+      "correct": 7,
+      "accuracy": 1.0
+     },
+     "H1": {
+      "judged": 7,
+      "correct": 7,
+      "accuracy": 1.0
+     }
+    }
+   },
+   "holdout": {
+    "available": false,
+    "reason": "留出输入按协议不含 yongshen；人工辅助轨道在留出上不可评估。"
+   }
+  }
+ },
+ "ablation": {
+  "auto": {
+   "no_gate": [
+    {
+     "id": "ZX-005",
+     "base": "凶",
+     "alt": "吉"
+    }
+   ],
+   "no_mediator": [
+    {
+     "id": "ZX-002",
+     "base": "吉",
+     "alt": "凶"
+    },
+    {
+     "id": "ZX-029",
+     "base": "吉",
+     "alt": "凶"
+    }
+   ],
+   "no_order": [],
+   "no_chong_empty": [
+    {
+     "id": "ZX-005",
+     "base": "凶",
+     "alt": "吉"
+    },
+    {
+     "id": "ZX-028",
+     "base": "吉",
+     "alt": "凶"
+    }
+   ]
+  },
+  "manual": {
+   "no_gate": [
+    {
+     "id": "ZX-005",
+     "base": "凶",
+     "alt": "吉"
+    },
+    {
+     "id": "ZX-012",
+     "base": "凶",
+     "alt": "吉"
+    }
+   ],
+   "no_mediator": [
+    {
+     "id": "ZX-002",
+     "base": "吉",
+     "alt": "凶"
+    }
+   ],
+   "no_order": [],
+   "no_chong_empty": [
+    {
+     "id": "ZX-005",
+     "base": "凶",
+     "alt": "吉"
+    },
+    {
+     "id": "ZX-028",
+     "base": "吉",
+     "alt": "凶"
+    }
+   ]
+  }
+ },
+ "rows": {
+  "auto": {
+   "calib": [
+    {
+     "id": "ZX-001",
+     "q": "占父近病",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "父母",
+     "T": {
+      "relative": "父母",
+      "branch": "未",
+      "element": "土",
+      "state": "旺",
+      "moving": true,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       4
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "R->J": {
+       "present": true,
+       "gate": true,
+       "reason": "静旺"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-002",
+     "q": "占求财",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "妻财",
+     "T": {
+      "relative": "妻财",
+      "branch": "寅",
+      "element": "木",
+      "state": "死",
+      "moving": true,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       1
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-003",
+     "q": "自占病",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "错误",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "世",
+     "T": {
+      "relative": "父母",
+      "branch": "亥",
+      "element": "水",
+      "state": "囚",
+      "moving": false,
+      "shi": true,
+      "ying": false,
+      "ties": []
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-004",
+     "q": "弟占兄已得重罪",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "正确",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "兄弟",
+     "T": {
+      "relative": "兄弟",
+      "branch": "丑",
+      "element": "土",
+      "state": "死",
+      "moving": true,
+      "shi": false,
+      "ying": true,
+      "ties": [
+       4
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空+月破"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-005",
+     "q": "占父官事已拟重罪",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "凶",
+      "B4": "凶",
+      "H1": "凶"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "错误",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "父母",
+     "T": {
+      "relative": "父母",
+      "branch": "未",
+      "element": "土",
+      "state": "死",
+      "moving": true,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       1,
+       6,
+       6
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空+月破"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-006",
+     "q": "妹占兄官事(同案亦拟重罪)",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "正确",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "兄弟",
+     "T": {
+      "relative": "兄弟",
+      "branch": "申",
+      "element": "金",
+      "state": "囚",
+      "moving": false,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       5
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-007",
+     "q": "占弟癌证临危",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "正确",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "兄弟",
+     "T": {
+      "relative": "兄弟",
+      "branch": "亥",
+      "element": "水",
+      "state": "死",
+      "moving": true,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       4
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-009",
+     "q": "占谒贵",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "官鬼",
+     "T": {
+      "relative": "官鬼",
+      "branch": "酉",
+      "element": "金",
+      "state": "旺",
+      "moving": true,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       3
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-010",
+     "q": "占官之升迁",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "官鬼",
+     "T": {
+      "relative": "官鬼",
+      "branch": "寅",
+      "element": "木",
+      "state": "旺",
+      "moving": false,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       6
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "月破"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "月破"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-011",
+     "q": "占弟被讼吉凶",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "错误",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "兄弟",
+     "T": {
+      "relative": "兄弟",
+      "branch": "酉",
+      "element": "金",
+      "state": "死",
+      "moving": true,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       3,
+       5,
+       5
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "合绊"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "合绊"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-012",
+     "q": "占开铺面",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "错误",
+      "B3": "错误",
+      "B4": "错误",
+      "H1": "错误"
+     },
+     "target": "妻财",
+     "T": {
+      "relative": "妻财",
+      "branch": "子",
+      "element": "水",
+      "state": "休",
+      "moving": false,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       5
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空+合绊"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空+合绊"
+      },
+      "R->J": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-013",
+     "q": "占妹临产吉凶",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "兄弟",
+     "T": {
+      "relative": "兄弟",
+      "branch": "酉",
+      "element": "金",
+      "state": "死",
+      "moving": false,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       4
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "静旺"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "静旺"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "静旺"
+      },
+      "R->J": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-016",
+     "q": "占出门",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "错误",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "世",
+     "T": {
+      "relative": "官鬼",
+      "branch": "丑",
+      "element": "土",
+      "state": "休",
+      "moving": true,
+      "shi": true,
+      "ying": false,
+      "ties": []
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-017",
+     "q": "占已悔婚还可成否",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": null,
+     "T": null,
+     "edges": {},
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-018",
+     "q": "占风水(祖茔)",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "正确",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "父母",
+     "T": {
+      "relative": "父母",
+      "branch": "辰",
+      "element": "土",
+      "state": "死",
+      "moving": false,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       2,
+       6
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-019",
+     "q": "两村因田水撕打得",
+     "verdict": "弃判",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": null,
+     "T": null,
+     "edges": {},
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-020",
+     "q": "占财",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "妻财",
+     "T": {
+      "relative": "妻财",
+      "branch": "辰",
+      "element": "土",
+      "state": "相",
+      "moving": false,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       3
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      },
+      "R->J": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-022",
+     "q": "占子久出不归生死",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "子孙",
+     "T": {
+      "relative": "子孙",
+      "branch": "酉",
+      "element": "金",
+      "state": "旺",
+      "moving": false,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       6
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "R->J": {
+       "present": true,
+       "gate": true,
+       "reason": "静旺"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-025",
+     "q": "占兄病",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "兄弟",
+     "T": {
+      "relative": "兄弟",
+      "branch": "子",
+      "element": "水",
+      "state": "相",
+      "moving": false,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       1,
+       6
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空+月破"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-026",
+     "q": "占妻病",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "妻财",
+     "T": {
+      "relative": "妻财",
+      "branch": "戌",
+      "element": "土",
+      "state": "相",
+      "moving": true,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       6,
+       6
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": true
+    },
+    {
+     "id": "ZX-028",
+     "q": "占寿",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "世",
+     "T": {
+      "relative": "兄弟",
+      "branch": "未",
+      "element": "土",
+      "state": "旺",
+      "moving": false,
+      "shi": true,
+      "ying": false,
+      "ties": []
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "R->J": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-030",
+     "q": "占终身财福(问何事可为)",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "世",
+     "T": {
+      "relative": "父母",
+      "branch": "丑",
+      "element": "土",
+      "state": "相",
+      "moving": false,
+      "shi": true,
+      "ying": false,
+      "ties": []
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    }
+   ],
+   "holdout": [
+    {
+     "id": "ZX-008",
+     "q": "占求财",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "妻财",
+     "T": {
+      "relative": "妻财",
+      "branch": "寅",
+      "element": "木",
+      "state": "旺",
+      "moving": false,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       2
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      },
+      "R->J": {
+       "present": true,
+       "gate": true,
+       "reason": "静旺"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-014",
+     "q": "占病",
+     "verdict": "凶",
+     "models": {
+      "B0": "凶",
+      "B1": "凶",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "正确",
+      "B1": "正确",
+      "B2": "错误",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "官鬼",
+     "T": {
+      "relative": "官鬼",
+      "branch": "午",
+      "element": "火",
+      "state": "囚",
+      "moving": true,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       2
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-015",
+     "q": "占仆何日回",
+     "verdict": "凶",
+     "models": {
+      "B0": "吉",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "错误",
+      "B1": "错误",
+      "B2": "错误",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "世",
+     "T": {
+      "relative": "子孙",
+      "branch": "酉",
+      "element": "金",
+      "state": "死",
+      "moving": false,
+      "shi": true,
+      "ying": false,
+      "ties": []
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      },
+      "J->Y": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      },
+      "R->J": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-021",
+     "q": "占出外经商贸易",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "妻财",
+     "T": {
+      "relative": "妻财",
+      "branch": "丑",
+      "element": "土",
+      "state": "相",
+      "moving": false,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       1,
+       6
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "合绊"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-023",
+     "q": "占严师训子",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "错误",
+      "B2": "错误",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "父母",
+     "T": {
+      "relative": "父母",
+      "branch": "辰",
+      "element": "土",
+      "state": "相",
+      "moving": true,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       3
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-024",
+     "q": "父子七人俱蒙拿问",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "错误",
+      "B2": "错误",
+      "B3": "错误",
+      "B4": "错误",
+      "H1": "错误"
+     },
+     "target": "父母",
+     "T": {
+      "relative": "父母",
+      "branch": "亥",
+      "element": "水",
+      "state": "相",
+      "moving": true,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       2,
+       5
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-027",
+     "q": "占寿",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "错误",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "世",
+     "T": {
+      "relative": "子孙",
+      "branch": "子",
+      "element": "水",
+      "state": "休",
+      "moving": true,
+      "shi": true,
+      "ying": false,
+      "ties": []
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "月破"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-029",
+     "q": "占终身财福",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "错误",
+      "B3": "错误",
+      "B4": "错误",
+      "H1": "错误"
+     },
+     "target": "世",
+     "T": {
+      "relative": "兄弟",
+      "branch": "亥",
+      "element": "水",
+      "state": "休",
+      "moving": true,
+      "shi": true,
+      "ying": false,
+      "ties": []
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空+月破"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    }
+   ]
+  },
+  "manual": {
+   "calib": [
+    {
+     "id": "ZX-001",
+     "q": "占父近病",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "父母",
+     "T": {
+      "relative": "父母",
+      "branch": "未",
+      "element": "土",
+      "state": "旺",
+      "moving": true,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       4
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "R->J": {
+       "present": true,
+       "gate": true,
+       "reason": "静旺"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-002",
+     "q": "占求财",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "妻财",
+     "T": {
+      "relative": "妻财",
+      "branch": "寅",
+      "element": "木",
+      "state": "死",
+      "moving": true,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       1
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-003",
+     "q": "自占病",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "错误",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "父母",
+     "T": {
+      "relative": "父母",
+      "branch": "亥",
+      "element": "水",
+      "state": "囚",
+      "moving": false,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       4
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-004",
+     "q": "弟占兄已得重罪",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "正确",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "兄弟",
+     "T": {
+      "relative": "兄弟",
+      "branch": "丑",
+      "element": "土",
+      "state": "死",
+      "moving": true,
+      "shi": false,
+      "ying": true,
+      "ties": [
+       4
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空+月破"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-005",
+     "q": "占父官事已拟重罪",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "凶",
+      "B4": "凶",
+      "H1": "凶"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "错误",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "父母",
+     "T": {
+      "relative": "父母",
+      "branch": "未",
+      "element": "土",
+      "state": "死",
+      "moving": true,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       1,
+       6,
+       6
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空+月破"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-006",
+     "q": "妹占兄官事(同案亦拟重罪)",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "正确",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "兄弟",
+     "T": {
+      "relative": "兄弟",
+      "branch": "申",
+      "element": "金",
+      "state": "囚",
+      "moving": false,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       5
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-007",
+     "q": "占弟癌证临危",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "正确",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "兄弟",
+     "T": {
+      "relative": "兄弟",
+      "branch": "亥",
+      "element": "水",
+      "state": "死",
+      "moving": true,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       4
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-009",
+     "q": "占谒贵",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "官鬼",
+     "T": {
+      "relative": "官鬼",
+      "branch": "酉",
+      "element": "金",
+      "state": "旺",
+      "moving": true,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       3
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-010",
+     "q": "占官之升迁",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "官鬼",
+     "T": {
+      "relative": "官鬼",
+      "branch": "寅",
+      "element": "木",
+      "state": "旺",
+      "moving": false,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       6
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "月破"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "月破"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-011",
+     "q": "占弟被讼吉凶",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "错误",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "兄弟",
+     "T": {
+      "relative": "兄弟",
+      "branch": "酉",
+      "element": "金",
+      "state": "死",
+      "moving": true,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       3,
+       5,
+       5
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "合绊"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "合绊"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-012",
+     "q": "占开铺面",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "凶",
+      "B4": "凶",
+      "H1": "凶"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "错误",
+      "B2": "错误",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "官鬼",
+     "T": {
+      "relative": "官鬼",
+      "branch": "寅",
+      "element": "木",
+      "state": "旺",
+      "moving": true,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       6
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-013",
+     "q": "占妹临产吉凶",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "兄弟",
+     "T": {
+      "relative": "兄弟",
+      "branch": "酉",
+      "element": "金",
+      "state": "死",
+      "moving": false,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       4
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "静旺"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "静旺"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "静旺"
+      },
+      "R->J": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-016",
+     "q": "占出门",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "错误",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "子孙",
+     "T": {
+      "relative": "子孙",
+      "branch": "卯",
+      "element": "木",
+      "state": "死",
+      "moving": true,
+      "shi": false,
+      "ying": true,
+      "ties": [
+       1
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "R->J": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-017",
+     "q": "占已悔婚还可成否",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": null,
+     "T": null,
+     "edges": {},
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-018",
+     "q": "占风水(祖茔)",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "吉",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "正确",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": "父母",
+     "T": {
+      "relative": "父母",
+      "branch": "辰",
+      "element": "土",
+      "state": "死",
+      "moving": false,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       2,
+       6
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      }
+     },
+     "sanhe_pending": true,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-019",
+     "q": "两村因田水撕打得",
+     "verdict": "弃判",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": null,
+     "T": null,
+     "edges": {},
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-020",
+     "q": "占财",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "妻财",
+     "T": {
+      "relative": "妻财",
+      "branch": "辰",
+      "element": "土",
+      "state": "相",
+      "moving": false,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       3
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      },
+      "R->J": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-022",
+     "q": "占子久出不归生死",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "子孙",
+     "T": {
+      "relative": "子孙",
+      "branch": "酉",
+      "element": "金",
+      "state": "旺",
+      "moving": false,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       6
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "R->J": {
+       "present": true,
+       "gate": true,
+       "reason": "静旺"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-025",
+     "q": "占兄病",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "兄弟",
+     "T": {
+      "relative": "兄弟",
+      "branch": "子",
+      "element": "水",
+      "state": "相",
+      "moving": false,
+      "shi": false,
+      "ying": false,
+      "ties": [
+       1,
+       6
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": true,
+       "reason": "动"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空+月破"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-026",
+     "q": "占妻病",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "妻财",
+     "T": {
+      "relative": "妻财",
+      "branch": "戌",
+      "element": "土",
+      "state": "相",
+      "moving": true,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       6,
+       6
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静不生动"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      },
+      "R->J": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": true
+    },
+    {
+     "id": "ZX-028",
+     "q": "占寿",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "吉",
+      "B2": "吉",
+      "B3": "吉",
+      "B4": "吉",
+      "H1": "吉"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "正确",
+      "B2": "正确",
+      "B3": "正确",
+      "B4": "正确",
+      "H1": "正确"
+     },
+     "target": "兄弟",
+     "T": {
+      "relative": "兄弟",
+      "branch": "未",
+      "element": "土",
+      "state": "旺",
+      "moving": false,
+      "shi": true,
+      "ying": false,
+      "ties": [
+       4
+      ]
+     },
+     "edges": {
+      "Y->T": {
+       "present": true,
+       "gate": false,
+       "reason": "静衰"
+      },
+      "J->T": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "J->Y": {
+       "present": true,
+       "gate": false,
+       "reason": "旬空"
+      },
+      "R->J": {
+       "present": false,
+       "gate": false,
+       "reason": "缺爻"
+      }
+     },
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-030",
+     "q": "占终身财福(问何事可为)",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": null,
+     "T": null,
+     "edges": {},
+     "sanhe_pending": false,
+     "excluded_primary": false
+    }
+   ],
+   "holdout": [
+    {
+     "id": "ZX-008",
+     "q": "占求财",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": null,
+     "T": null,
+     "edges": {},
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-014",
+     "q": "占病",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": null,
+     "T": null,
+     "edges": {},
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-015",
+     "q": "占仆何日回",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": null,
+     "T": null,
+     "edges": {},
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-021",
+     "q": "占出外经商贸易",
+     "verdict": "吉",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": null,
+     "T": null,
+     "edges": {},
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-023",
+     "q": "占严师训子",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": null,
+     "T": null,
+     "edges": {},
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-024",
+     "q": "父子七人俱蒙拿问",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": null,
+     "T": null,
+     "edges": {},
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-027",
+     "q": "占寿",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": null,
+     "T": null,
+     "edges": {},
+     "sanhe_pending": false,
+     "excluded_primary": false
+    },
+    {
+     "id": "ZX-029",
+     "q": "占终身财福",
+     "verdict": "凶",
+     "models": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "judge": {
+      "B0": "弃判",
+      "B1": "弃判",
+      "B2": "弃判",
+      "B3": "弃判",
+      "B4": "弃判",
+      "H1": "弃判"
+     },
+     "target": null,
+     "T": null,
+     "edges": {},
+     "sanhe_pending": false,
+     "excluded_primary": false
+    }
+   ]
+  }
+ },
+ "field_check": {
+  "meta": {
+   "date": "2026-12-03",
+   "scope": "对 Claude 30 条案例库的独立基础模块校验；不修改原库，只记录校勘与实验处置。",
+   "method": "tools/sixyao.py 独立生成纳支/八宫/世应/六亲，与库中 liuyao 字段逐项比对；ben/bian/dong 自洽性检查。"
+  },
+  "errata": [
+   {
+    "id": "ZX-026",
+    "field": "dong / liuyao 第六爻变",
+    "issue": "震为雷→雷火丰 由下卦震100变离101，应为第三爻动；库中 dong=[6]，且第六爻记动化子孙巳火，与 ben/bian 不一致。",
+    "action": "exclude_primary",
+    "status": "待核原刻本；不作主指标样本"
+   },
+   {
+    "id": "ZX-030",
+    "field": "dong",
+    "issue": "雷泽归妹→地泽临 由上卦震100变坤000，应为第四爻动；库中 dong=[3]，但 liuyao 第四爻标动，二者矛盾。",
+    "action": "use_liuyao_dong",
+    "corrected_dong": [
+     4
+    ],
+    "status": "以卦变与 liuyao 一致的第四爻为准；原库保留"
+   },
+   {
+    "id": "ZX-005/ZX-006",
+    "field": "event cluster",
+    "issue": "同为卯月戊寅日、同一官事事件的两个占问；已同置校准组，未跨划分。",
+    "action": "cluster_sensitivity",
+    "status": "主指标按案例计；另报按事件簇去重敏感性"
+   },
+   {
+    "id": "ZX-029",
+    "field": "liuyao 第五爻",
+    "issue": "泽火革属坎宫四世，五爻应为父母酉金；库中作妻财巳火，与宫六亲/纳支不符。ben/bian/dong 自洽，自动轨道仍可用原始卦象编码；人工轨道标注该字段错误。",
+    "action": "manual_track_flag",
+    "status": "待核；自动轨道不依赖 liuyao 字段"
+   }
+  ],
+  "field_check": {
+   "calib_total": 22,
+   "calib_consistent": 20,
+   "calib_inconsistent": [
+    "ZX-026",
+    "ZX-030"
+   ],
+   "holdout_total": 8,
+   "holdout_consistent": 7,
+   "holdout_inconsistent": [
+    "ZX-029"
+   ],
+   "total_consistent": 27,
+   "total": 30
+  }
+ },
+ "limits": [
+  "自动轨道仍依赖问题到六亲的冻结映射；非全自动 NLP。",
+  "D 无法从原始卦象唯一推出，自动轨道 D=0，B4/H1 的顺序模块未真正检验。",
+  "sanhe_pending 案例 H1/B3 弃判，属单路径模型覆盖边界。",
+  "校准 22、留出 8；样本小，不作统计显著性。"
+ ]
+}
