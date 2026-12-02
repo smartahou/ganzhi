@@ -485,6 +485,253 @@ def build_nayin():
     }
 
 
+def build_scope():
+    """作用对象与承变：固定一条火克金路径的条件读法（v0.2 第十五节）。
+
+    只复算已冻结的布尔模型 Q = P ∧ ¬D ∧ (¬J ∨ U)、10 条原条实例、
+    17 个可达状态与顺序见证；不新增预测，不把原条释读当作独立结果。
+    """
+    raw = load("codex-research/作用对象与承变复算.json")
+    refs = raw["原典"]
+    cols = ["id", "system", "ref", "when", "p", "j", "d", "u", "basis", "native"]
+    cases = []
+    for row in raw["条件实例"]:
+        assert len(row) == len(cols), "作用承变条件实例列数不符"
+        c = dict(zip(cols, row))
+        assert c["ref"] in refs, "未知原典键 %s" % c["ref"]
+        for k in ("p", "j", "d", "u", "native"):
+            assert c[k] in (0, 1), "条件实例 %s 的 %s 非 0/1" % (c["id"], k)
+        cases.append(c)
+    assert len(cases) == 10, "作用承变条件实例应为 10 条"
+    assert len({c["id"] for c in cases}) == 10, "作用承变条件实例编号重复"
+
+    def current(p, j, d, u):
+        return int(bool(p) and not d and (not j or u))
+
+    actions = ("直止", "开护")
+
+    def transition(state, action):
+        p, j, d, u, h = state
+        d = int(d or action == "直止")
+        u = int(u or action == "开护")
+        return (p, j, d, u, max(h, current(p, j, d, u)))
+
+    full = sum(current(c["p"], c["j"], c["d"], c["u"]) == c["native"] for c in cases)
+    phase_only = sum(c["native"] == 1 for c in cases)
+    no_release = sum(current(c["p"], c["j"], c["d"], 0) == c["native"] for c in cases)
+    missed = [c["id"] for c in cases if current(c["p"], c["j"], c["d"], 0) != c["native"]]
+    expected = raw["预期校验"]
+    assert len(cases) == expected["识读条目"]
+    assert full == expected["逐条件模型吻合"] == 10, "逐条件模型应 10/10"
+    assert phase_only == expected["只看火克金吻合"] == 5, "只看火克金应 5/10"
+    assert no_release == expected["省去U吻合"] == 7, "省去 U 应 7/10"
+    assert missed == expected["省U失配"] == ["Y2b", "L1b", "L1c"], "省 U 失配项不符"
+
+    def reachable():
+        states = {(p, j, 0, 0, current(p, j, 0, 0)) for p in (0, 1) for j in (0, 1)}
+        frontier = set(states)
+        while frontier:
+            frontier = {transition(s, a) for s in frontier for a in actions} - states
+            states |= frontier
+        return sorted(states)
+
+    def partition(states, observe, refine):
+        def group_by(key):
+            groups = {}
+            for state in states:
+                groups.setdefault(key(state), []).append(state)
+            return list(groups.values())
+
+        blocks = group_by(observe)
+        if not refine:
+            return blocks
+        while True:
+            block_of = {state: i for i, block in enumerate(blocks) for state in block}
+            next_blocks = group_by(
+                lambda state: (block_of[state],) + tuple(
+                    block_of[transition(state, a)] for a in actions))
+            if len(next_blocks) == len(blocks):
+                return next_blocks
+            blocks = next_blocks
+
+    states = reachable()
+    sizes = {
+        "只问当下": len(partition(states, lambda s: current(*s[:4]), False)),
+        "问当下与后继": len(partition(states, lambda s: current(*s[:4]), True)),
+        "问当下、后继与曾经": len(partition(states, lambda s: (current(*s[:4]), s[-1]), True)),
+    }
+    model = raw["有限状态模型"]
+    assert len(states) == model["可达编码"] == 17, "作用承变可达状态应为 17"
+    assert sizes == model["闭包同余类"], "作用承变闭包类数不符"
+
+    witness = model["顺序见证"]
+    initial = tuple(witness["初态"])
+    release_first = transition(transition(initial, "开护"), "直止")
+    stop_first = transition(transition(initial, "直止"), "开护")
+    assert list(release_first) == witness["开护再直止"]
+    assert list(stop_first) == witness["直止再开护"]
+
+    # 结构反例：内部纳支整体平移 +6 保留全部六冲/六合名录，但外部月建合失配。
+    cast = load("codex-research/纳支合冲复算.json")
+    cix = {k: i for i, k in enumerate(cast["全盘列"])}
+    branches = cast["地支次序"]
+
+    def whole(nayin, offset):
+        idx = [(branches.index(b) + offset) % 12 for b in nayin]
+        pairs = list(zip(idx[:3], idx[3:]))
+        if all((u - l) % 12 == 6 for l, u in pairs):
+            return "六冲"
+        if all((u + l) % 12 == 1 for l, u in pairs):
+            return "六合"
+        return "其余"
+
+    charts = {r[cix["卦"]]: r for r in cast["全盘"]}
+    offsets = [k for k in range(12)
+               if all(whole(charts[n][cix["纳支"]], k) == charts[n][cix["整卦合冲"]]
+                      for n in charts)]
+    boundary = raw["结构不足以识别时位的反例"]
+    mismatch = boundary["外部合失配"]
+    assert offsets == boundary["保持全部卦名录的平移量"] == [0, 6], "纳支平移反例不符"
+    kan = charts[mismatch["卦"]]
+    kan_shi = kan[cix["纳支"]][kan[cix["世爻"]] - 1]
+    shifted = branches[(branches.index(kan_shi) + 6) % 12]
+    assert kan_shi == mismatch["原世支"] == "子"
+    assert shifted == mismatch["平移后世支"] == "午"
+    month = mismatch["月支"]
+    assert (branches.index(month) + branches.index(kan_shi)) % 12 == 1
+    assert (branches.index(month) + branches.index(shifted)) % 12 != 1
+
+    # 五行候选方向：A 克 B 的唯一中介 I=A+1，唯一反制 R=B+1，且 R−I=2。
+    seq = raw["五行生序"]
+    assert len(seq) == 5 and len(set(seq)) == 5
+    for a in range(5):
+        b = (a + 2) % 5
+        inter = [i for i in range(5) if (i - a) % 5 == 1 and (b - i) % 5 == 1]
+        counter = [i for i in range(5) if (a - i) % 5 == 2]
+        assert inter == [(a + 1) % 5]
+        assert counter == [(b + 1) % 5]
+        assert (counter[0] - inter[0]) % 5 == 2
+
+    # 生克分流：同一施者直克受者，或经一个中介生扶受者（三候选模型）。
+    relay = load("codex-research/生克分流复算.json")
+    rseq = relay["五行生序"]
+    assert rseq == seq, "生克分流的五行次序与作用承变不一致"
+    offsets = relay["关系"]
+    assert offsets == {"生": 1, "克": 2}
+    rel_name = {v: k for k, v in offsets.items()}
+    steps = relay["递传两步"]
+    assert len(steps) == 4
+    for names, endpoint, direct, reverse in steps:
+        assert endpoint == sum(offsets[n] for n in names) % 5
+        assert direct == rel_name.get(endpoint)
+        assert reverse == rel_name.get(-endpoint % 5)
+    assert [names for names, _, direct, _ in steps if direct] == ["生生"]
+
+    roles = relay["相对用神"]
+    assert roles == {"用神": 0, "元神": 4, "忌神": 3, "仇神": 2, "制忌候选": 1}
+    for target in range(5):
+        role_phase = {name: (target + rel) % 5 for name, rel in roles.items()}
+        yuan, ji, chou = (role_phase[n] for n in ("元神", "忌神", "仇神"))
+        assert (target - yuan) % 5 == offsets["生"]
+        assert (target - ji) % 5 == offsets["克"]
+        assert (yuan - ji) % 5 == offsets["生"]
+        assert [x for x in range(5) if (yuan - x) % 5 == offsets["克"]] == [chou]
+        assert (ji - role_phase["制忌候选"]) % 5 == offsets["克"]
+
+    branch_phase = dict(zip("子丑寅卯辰巳午未申酉戌亥", "水土木木土火火土金金土水"))
+    relay_cases = []
+    for case in relay["六爻复原"]:
+        before, after = (charts[n] for n in case["卦"])
+        changes = [i for i, (a, b) in enumerate(zip(before[cix["卦画"]], after[cix["卦画"]]), 1)
+                   if a != b]
+        assert changes == case["明动"], "生克分流案例 %s 动爻不符" % case["卦"]
+        assert [after[cix["纳支"]][i - 1] for i in changes] == case["明动爻所化"]
+        nodes = []
+        for index, branch in case["原盘三节点施中受"]:
+            assert before[cix["纳支"]][index - 1] == branch
+            nodes.append(rseq.index(branch_phase[branch]))
+        assert [(y - x) % 5 for x, y in zip(nodes, nodes[1:])] == [1, 1]
+        assert (nodes[-1] - nodes[0]) % 5 == 2
+        assert case["原典"] in relay["原典"]
+        assert len(case["读数"]) >= 1
+        relay_cases.append({
+            "hex": " → ".join(case["卦"]), "when": case["时位"],
+            "moving": case["明动"], "nodes": case["原盘三节点施中受"],
+            "changed": case["明动爻所化"], "readings": case["读数"],
+            "ref": case["原典"],
+        })
+    assert len(relay_cases) == 3
+
+    def direct(p, u, v):
+        return (p * (1 - u), p * (1 - u * v), p)
+
+    grid = relay["P为1的四格"]
+    assert len(grid) == 4
+    for u, v, sent, expected in grid:
+        assert sent == u * v
+        assert list(direct(1, u, v)) == expected
+    signatures = [list(x) for x in zip(
+        *(direct(1, u, v) for u, v in relay["最低分辨组合"]))]
+    assert signatures == relay["按组合的三模型签名"] == [[0, 0], [1, 0], [1, 1]]
+    assert len({tuple(s) for s in signatures}) == 3
+    for u in (0, 1):
+        for v in (0, 1):
+            assert len(set(direct(1, u, v))) <= 2
+    for p in (0, 1):
+        for u in (0, 1):
+            for v in (0, 1):
+                for z in (0, 1):
+                    early, late, _ = direct(p, u, v)
+                    assert late - early == p * u * (1 - v)
+                    assert max(z, late) - max(z, early) == (1 - z) * p * u * (1 - v)
+    counter = relay["连续反制结构"]
+    chain = [rseq[(rseq.index(counter["起始被克"]) - 2 * n) % 5] for n in range(1, 7)]
+    assert counter["往后反制链"] == chain
+    assert len(set(chain[:5])) == 5
+    assert relay["模型序"] == ["上游即停", "送达才停", "允许并行"]
+    assert relay["模型条件"] == ["D=P且非U", "D=P且非(U且V)", "D=P"]
+
+    return {
+        "relay": {
+            "sequence": rseq,
+            "steps": [{"names": n, "endpoint": e, "direct": d, "reverse": r}
+                      for n, e, d, r in steps],
+            "roles": roles,
+            "cases": relay_cases,
+            "grid": [{"u": u, "v": v, "sent": s, "models": e} for u, v, s, e in grid],
+            "discriminating": relay["最低分辨组合"],
+            "models": relay["模型序"],
+            "conditions": relay["模型条件"],
+            "aggregate": relay["聚合边界"],
+            "counter": counter,
+            "source": "codex-research/生克分流复算.json",
+        },
+        "cases": cases,
+        "refs": refs,
+        "expected": {
+            "total": len(cases), "full": full, "phase_only": phase_only,
+            "no_release": no_release, "missed": missed,
+        },
+        "model": {
+            "reachable": len(states), "classes": sizes,
+            "initial": list(initial),
+            "release_first": list(release_first),
+            "stop_first": list(stop_first),
+        },
+        "boundary": {
+            "offsets": offsets, "chart": mismatch["卦"], "month": month,
+            "branch": kan_shi, "shifted": shifted,
+        },
+        "paths": {
+            "sequence": seq, "attacker": "火", "target": "金",
+            "mediator": "土", "counter": "水",
+        },
+        "source": "codex-research/作用对象与承变复算.json",
+        "source_py": "codex-research/作用对象与承变复算.py",
+        "doc": "codex-research/65-术数学候选理论v0.2.md",
+    }
+
+
 def rate(label, est, lo, hi, unit="RR", p=None, n=None, source="", note=""):
     return {
         "label": label, "est": est, "lo": lo, "hi": hi,
@@ -2227,6 +2474,19 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx
     add("codex-research/65-术数学候选理论v0.2.md", "候选理论 v0.2")
     add("codex-research/候选理论v0.2复算.json", "候选理论 v0.2 复算")
     add("codex-research/纳支合冲复算.json", "纳支合冲复算")
+    add("codex-research/作用对象与承变复算.json", "作用对象与承变复算")
+    add("codex-research/作用对象与承变复算.py", "作用对象与承变复算脚本")
+    add("codex-research/生克分流复算.json", "生克分流复算")
+    add("research/生克旺衰制化_边界与反例_20260616.md", "生克旺衰边界与反例")
+    add("research/竞争理论_状态机关系代数批判与裁决_20260616.md", "竞争理论与裁决")
+    add("research/原典复核_卜筮结构与数学派生_20260616.md", "卜筮结构独立复核")
+    add("codex-research/35-旺衰制化与救应的适用边界.md", "旺衰制化适用边界")
+    add("codex-research/44-有限救应与前瞻检验.md", "有限救应与前瞻检验")
+    add("codex-research/49-作用对象中介与观测假说.md", "作用对象中介与观测")
+    add("codex-research/61-郁发承制与恢复条件.md", "郁发承制与恢复")
+    add("codex-research/63-状态路径周期叠加与恢复.md", "状态路径与恢复")
+    add("codex-research/10-相生相胜与旺衰的分层.md", "相生相胜与旺衰分层")
+    add("codex-research/11-刑冲合害与关系重叠.md", "刑冲合害与关系重叠")
     add("codex-research/60-易占状态与取辞规则.md", "卦变取辞")
     add("codex-research/象数与运气状态复核.json", "运气状态复核")
     add("codex-research/象数动力复算.json", "象数动力复算")
@@ -2520,6 +2780,7 @@ def build_payload():
         "hypotheses": hyps,
         "deduction": build_deduction(core),
         "nayin": build_nayin(),
+        "scope": build_scope(),
         "candidate": candidate,
         "candidate_v02": candidate_v02,
         "event_entry": event_entry,
@@ -2764,15 +3025,65 @@ TEMPLATE = r"""<!DOCTYPE html>
   .ny-case-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; }
   .ny-case-card .k { color: var(--gold-dim); font-family: var(--mono); font-size: 10px; letter-spacing: .08em; }
   .ny-case-card p { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+  .sc-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 12px; }
+  .sc-switches { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sc-switch { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 5px; padding: 6px 10px; font-size: 11px; cursor: pointer; text-align: left; }
+  .sc-switch b { display: block; color: #ded8c9; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; font-weight: 400; }
+  .sc-switch.on { border-color: var(--gold-dim); background: rgba(201,169,110,.09); color: var(--gold-soft); }
+  .sc-switch.on b { color: var(--gold); }
+  .sc-switch.locked { opacity: .7; }
+  .sc-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr); gap: 16px; align-items: start; margin-top: 12px; }
+  .sc-read { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+  .sc-read .q { font-family: var(--mono); font-size: 34px; color: var(--gold); line-height: 1.1; }
+  .sc-read .q.off { color: var(--faint); }
+  .sc-read .lab { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .sc-formula { margin-top: 10px; font-family: var(--mono); font-size: 11.5px; color: #c8c1b2; }
+  .sc-path { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-top: 12px; }
+  .sc-node { border: 1px solid var(--line); border-radius: 6px; padding: 8px; text-align: center; background: var(--bg2); font-size: 12px; color: #ded8c9; }
+  .sc-node .s { display: block; color: var(--faint); font-size: 10px; }
+  .sc-edge { color: var(--faint); font-size: 10.5px; text-align: center; line-height: 1.6; }
+  .sc-flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .sc-flag { border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; font-size: 10.5px; color: var(--faint); }
+  .sc-flag.on { color: var(--gold-soft); border-color: var(--gold-dim); }
+  .sc-flag.off { text-decoration: line-through; opacity: .7; }
+  .sc-side { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .sc-side h4 { margin: 0 0 6px; font-family: var(--mono); font-size: 10.5px; color: var(--gold-dim); letter-spacing: .1em; font-weight: 400; }
+  .sc-side p { margin: 0 0 8px; color: #bdb7a9; font-size: 11.5px; line-height: 1.75; }
+  .sc-block { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .sc-block h4 { margin: 0 0 4px; font-size: 12px; color: #ded8c9; font-weight: 500; }
+  .sc-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+  .sc-table th { color: var(--faint); font-weight: 400; font-size: 10px; padding: 5px; border-bottom: 1px solid var(--line); text-align: left; }
+  .sc-table td { padding: 5px; border-bottom: 1px solid var(--line); color: #d3cdbf; vertical-align: top; }
+  .sc-table tbody tr { cursor: pointer; }
+  .sc-table tbody tr:hover td { background: rgba(201,169,110,.05); }
+  .sc-table tbody tr.on td { background: rgba(201,169,110,.09); }
+  .sc-bits { font-family: var(--mono); letter-spacing: .12em; }
+  .sc-hit { color: var(--gold-soft); }
+  .sc-miss { color: var(--bronze); }
+  .sc-compare { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .sc-compare span { border: 1px solid var(--line); border-radius: 5px; padding: 4px 8px; font-size: 10.5px; color: var(--muted); }
+  .sc-compare b { color: var(--gold-soft); font-weight: 500; }
+  .sc-order-out { margin-top: 10px; font-family: var(--mono); font-size: 11px; color: #c8c1b2; line-height: 1.9; }
+  .sc-order-out .bad { color: var(--bronze); }
+  .sc-relay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .sc-sub { margin: 14px 0 6px; font-size: 11px; color: var(--muted); font-weight: 500; }
+  .sc-relay-note { margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.75; }
+  .sc-chain { margin-top: 10px; font-family: var(--mono); font-size: 11px; color: var(--gold-soft); }
+  .sc-chain .arrow { color: var(--faint); margin: 0 6px; }
+  .sc-table tr.disc td { background: rgba(201,169,110,.09); }
+  #scCases table, #scRelayCases table { min-width: 640px; }
+  #scRelayPaths table, #scRelayModels table { min-width: 360px; }
   .evidence-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
   .ev-tag { font-size: 9.5px; border: 1px solid; border-radius: 999px; padding: 0 7px; line-height: 17px; }
   .ev-tag.rule { color: var(--gold); border-color: var(--gold-dim); }
   .ev-tag.math { color: var(--jade); border-color: var(--jade-dim); }
   .ev-tag.text { color: var(--steel); border-color: var(--steel-dim); }
+  .ev-tag.hyp { color: var(--bronze); border-color: var(--bronze-dim); }
   .ev-tag.none { color: var(--faint); border-color: var(--line2); }
   @media (max-width: 900px) {
     .ny-layout { grid-template-columns: 1fr; }
     .ny-pair, .ny-case-grid { grid-template-columns: 1fr; }
+    .sc-layout, .sc-relay-grid { grid-template-columns: 1fr; }
   }
   .path-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; margin: 12px 0 16px; }
   .path-stats b { color: var(--gold-soft); font-family: var(--mono); font-weight: 400; }
@@ -3396,6 +3707,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <button data-panel="msg" class="on">十二消息</button>
       <button data-panel="path">卦变路径</button>
       <button data-panel="nayin">纳支合冲</button>
+      <button data-panel="scope">作用承变</button>
       <button data-panel="yunqi">五运六气</button>
       <button data-panel="cycle">周期叠加</button>
       <button data-panel="delay">动态校正</button>
@@ -3457,6 +3769,58 @@ TEMPLATE = r"""<!DOCTYPE html>
           <aside class="ny-side" id="nySide"></aside>
         </div>
         <div class="ny-case" id="nyCase"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-scope">
+      <div class="panel-box">
+        <h3>作用与承变：同一火克金路径的条件读法</h3>
+        <p class="fine">固定“火克金”这一条已指认路径，只问它是否仍入断。P 作用资格、J 护层、D 直止、U 解护；读数为 Q = P ∧ ¬D ∧ (¬J ∨ U)。条件是原典条文或章内时点的释读，不是独立预测。</p>
+        <div class="evidence-strip">
+          <span class="ev-tag rule">传统规则</span><span class="ev-tag math">形式推导</span>
+          <span class="ev-tag text">原条案例</span><span class="ev-tag none">非独立预测</span>
+        </div>
+        <div class="sc-controls">
+          <div class="sc-switches" id="scSwitches"></div>
+          <button class="ghost" id="scReset">复位为初态</button>
+        </div>
+        <div class="sc-layout">
+          <div id="scBoard"></div>
+          <aside class="sc-side" id="scSide"></aside>
+        </div>
+        <div class="sc-block">
+          <h4>10 条原条条件实例</h4>
+          <p class="fine">点击任意一行载入该时点的 P/J/D/U。D、U 在冻结模型里只由 0 置 1；需要回退时点“复位为初态”。</p>
+          <div class="table-wrap" id="scCases"></div>
+          <div class="sc-compare" id="scCompare"></div>
+        </div>
+        <div class="sc-block">
+          <h4>顺序见证：开护与直止不可交换</h4>
+          <p class="fine">从初态 P=1、J=1、D=0、U=0 出发，两种操作次序得到相同的 P/J/D/U，但“曾经是否入断”H 不同。仅存结局不能重建顺序。</p>
+          <div class="controls">
+            <button class="ghost" id="scOrderRelease">先开护，再直止</button>
+            <button class="ghost" id="scOrderStop">先直止，再开护</button>
+          </div>
+          <div class="sc-order-out" id="scOrderOut"></div>
+        </div>
+        <div class="sc-block">
+          <h4>生克分流：直克与经中介生扶</h4>
+          <p class="fine">同一施者既可直克受者，又可经一个中介生扶受者。第一段能生、第二段可到、原路仍克是三个命题；下表是结构分类与三种候选模型，不作现实预测。</p>
+          <div class="evidence-strip" style="margin:2px 0 4px;">
+            <span class="ev-tag rule">原条条件</span>
+            <span class="ev-tag math">形式推导</span>
+            <span class="ev-tag hyp">候选模型</span>
+            <span class="ev-tag none">非现实预测</span>
+          </div>
+          <div class="sc-relay-grid">
+            <div class="table-wrap" id="scRelayPaths"></div>
+            <div class="table-wrap" id="scRelayModels"></div>
+          </div>
+          <div class="sc-relay-note" id="scRelayNote"></div>
+          <h5 class="sc-sub">三个原条复原案例（原条三值可为空，表示未明）</h5>
+          <div class="table-wrap" id="scRelayCases"></div>
+          <div class="sc-chain" id="scRelayChain"></div>
+        </div>
       </div>
     </div>
 
@@ -4877,6 +5241,209 @@ const D = __PAYLOAD__;
     renderNayin();
   }
 
+  /* ------------------------------------------------------------------ */
+  /* 作用对象与承变                                                     */
+  /* ------------------------------------------------------------------ */
+  const SC = D.scope || { cases: [], model: {}, expected: {}, boundary: {}, paths: {}, refs: {} };
+  const SC_META = {
+    p: { k: "P", name: "作用资格", desc: "此路具备原条所指的火克金作用资格" },
+    j: { k: "J", name: "护层", desc: "存在约束该路径的护层" },
+    d: { k: "D", name: "直止", desc: "原条确认直接停止或此次路径闭止" },
+    u: { k: "U", name: "解护", desc: "原条确认解去护层" },
+  };
+  const SC_INIT = (SC.model && SC.model.initial) || [1, 1, 0, 0, 0];
+  let scState = { p: SC_INIT[0], j: SC_INIT[1], d: SC_INIT[2], u: SC_INIT[3] };
+  let scLoaded = null;
+
+  function scQ(s) {
+    return (s.p && !s.d && (!s.j || s.u)) ? 1 : 0;
+  }
+
+  function scClass(s) {
+    if (scQ(s)) return "当前有效";
+    if (!s.p) return "未具资格";
+    if (s.d) return "已停止";
+    return "受护层约束";
+  }
+
+  function scTransition(s, action) {
+    const d = (s.d || action === "直止") ? 1 : 0;
+    const u = (s.u || action === "开护") ? 1 : 0;
+    const q = scQ({ p: s.p, j: s.j, d: d, u: u });
+    return { p: s.p, j: s.j, d: d, u: u, h: Math.max(s.h || 0, q) };
+  }
+
+  function renderScopeModel() {
+    if (!SC.cases || !SC.cases.length) return;
+    const q = scQ(scState);
+    const p = scState.p, j = scState.j, d = scState.d, u = scState.u;
+    const deltaD = p * ((!j || u) ? 1 : 0);
+    const deltaU = p * (1 - d) * j;
+
+    $("#scSwitches").innerHTML = ["p", "j", "d", "u"].map((k) => {
+      const on = !!scState[k];
+      const locked = (k === "d" || k === "u") && on;
+      return '<button class="sc-switch' + (on ? " on" : "") + (locked ? " locked" : "") +
+        '" data-sc="' + k + '" aria-pressed="' + on + '" title="' + esc(SC_META[k].desc) + '">' +
+        "<b>" + SC_META[k].k + " · " + SC_META[k].name + "</b>" + (on ? "1" : "0") + "</button>";
+    }).join("");
+
+    $("#scBoard").innerHTML =
+      '<div class="sc-read"><div class="q' + (q ? "" : " off") + '">Q = ' + q + "</div>" +
+      '<div class="lab">' + (q ? "此路仍入断" : "此路不入断") + " · " + scClass(scState) + "</div>" +
+      '<div class="sc-formula">Q = P ∧ ¬D ∧ (¬J ∨ U) = ' + p + " ∧ ¬" + d + " ∧ (¬" + j + " ∨ " + u + ")</div>" +
+      '<div class="sc-formula">' +
+      (d ? "D 已置 1（冻结模型不可回退）" : "若置 D=1 → ΔQ = −" + deltaD) + " · " +
+      (u ? "U 已置 1（冻结模型不可回退）" : "若置 U=1 → ΔQ = +" + deltaU) + "</div></div>" +
+      '<div class="sc-path">' +
+      '<div class="sc-node">火<span class="s">施克者 A</span></div>' +
+      '<div class="sc-edge">克<br>' + (j ? (u ? "护层已解" : "护层遮蔽") : "无护层") +
+      "<br>" + (d ? "直止" : "未直止") + "</div>" +
+      '<div class="sc-node">金<span class="s">受克者 B</span></div></div>' +
+      '<div class="sc-flags">' +
+      '<span class="sc-flag ' + (p ? "on" : "off") + '">P 作用资格</span>' +
+      '<span class="sc-flag ' + (j ? "on" : "off") + '">J 护层</span>' +
+      '<span class="sc-flag ' + (d ? "on" : "off") + '">D 直止</span>' +
+      '<span class="sc-flag ' + (u ? "on" : "off") + '">U 解护</span>' +
+      "</div>";
+
+    $("#scSide").innerHTML = "<h4>读法与边界 · v0.2 第十五节</h4>" +
+      "<p>Q 只问这一条已指认的火克金路径是否仍入断，不判五行总体强弱，也不给统一量纲。</p>" +
+      "<p>P / J / D / U 是原典条文或章内时点的释读；10 行含同案多时点，用于原条复算，不是 10 个独立预测。</p>" +
+      "<p>固定火克金时，唯一中介为土，唯一反制为水；这只限定候选方向。某个土位是否真的泄火助金、水是否制火，仍须查实际配位与触发。</p>" +
+      "<p>结构边界：纳支整体平移 +6 仍保留全部六冲六合名录，但外部" +
+      esc(SC.boundary.month || "丑") + "月与" + esc(SC.boundary.chart || "坎") + "世" +
+      esc(SC.boundary.branch || "子") + "的合会失配（平移后为" + esc(SC.boundary.shifted || "午") +
+      "）；盘内标签不足以唯一反求时位。</p>" +
+      '<div class="fine">来源：<a href="' + esc(SC.source) + '" target="_blank" rel="noopener">作用对象与承变复算.json</a> · ' +
+      '<a href="' + esc(SC.source_py) + '" target="_blank" rel="noopener">复算脚本</a> · ' +
+      '<a href="' + esc(SC.doc) + '" target="_blank" rel="noopener">v0.2 第十五节</a><br>' +
+      '<a href="research/生克旺衰制化_边界与反例_20260616.md" target="_blank" rel="noopener">生克旺衰边界与反例</a> · ' +
+      '<a href="research/竞争理论_状态机关系代数批判与裁决_20260616.md" target="_blank" rel="noopener">竞争理论与裁决</a><br>' +
+      Object.keys(SC.refs || {}).map((k) =>
+        '<a href="' + esc(SC.refs[k]) + '" target="_blank" rel="noopener">' + esc(k) + "</a>").join(" · ") +
+      "</div>";
+
+    const rows = SC.cases.map((c) => {
+      const rule = scQ(c);
+      const ok = rule === c.native;
+      return '<tr data-sc-case="' + esc(c.id) + '"' + (scLoaded === c.id ? ' class="on"' : "") + ">" +
+        '<td class="sc-bits">' + esc(c.id) + "</td>" +
+        "<td>" + esc(c.system) + "</td>" +
+        "<td>" + esc(c.when) + "</td>" +
+        '<td class="sc-bits">' + [c.p, c.j, c.d, c.u].join(" ") + "</td>" +
+        '<td class="' + (ok ? "sc-hit" : "sc-miss") + '">' + c.native + "</td>" +
+        '<td class="' + (ok ? "sc-hit" : "sc-miss") + '">' + rule + "</td></tr>";
+    }).join("");
+    $("#scCases").innerHTML =
+      '<table class="sc-table"><thead><tr><th>编号</th><th>体系</th><th>时点 / 条件</th>' +
+      "<th>P J D U</th><th>原条</th><th>规则</th></tr></thead><tbody>" + rows + "</tbody></table>";
+
+    const e = SC.expected || {};
+    $("#scCompare").innerHTML =
+      "<span>逐条件模型 <b>" + e.full + "/" + e.total + "</b></span>" +
+      "<span>只看火克金 <b>" + e.phase_only + "/" + e.total + "</b></span>" +
+      "<span>省去 U <b>" + e.no_release + "/" + e.total + "</b>（失配 " +
+      esc((e.missed || []).join("、")) + "）</span>";
+  }
+
+  function renderScopeRelay() {
+    const R = SC.relay;
+    if (!R) return;
+    const phase = (i) => (R.sequence || [])[i] || i;
+    $("#scRelayPaths").innerHTML =
+      '<table class="sc-table"><thead><tr><th>两步关系</th><th>终点相对施者</th>' +
+      "<th>同向直接关系</th><th>逆向直接关系</th></tr></thead><tbody>" +
+      R.steps.map((s) =>
+        '<tr><td class="sc-bits">' + esc(s.names) + "</td><td>" + esc(phase(s.endpoint)) +
+        "</td><td>" + (s.direct ? esc(s.direct) : "—") + "</td><td>" +
+        (s.reverse ? esc(s.reverse) : "—") + "</td></tr>").join("") +
+      "</tbody></table>";
+
+    $("#scRelayModels").innerHTML =
+      '<table class="sc-table"><thead><tr><th>U</th><th>V</th><th>送达 S</th>' +
+      "<th>上游即停</th><th>送达才停</th><th>允许并行</th></tr></thead><tbody>" +
+      R.grid.map((g) => {
+        const disc = (R.discriminating || []).some((d) => d[0] === g.u && d[1] === g.v);
+        return '<tr' + (disc ? ' class="disc"' : "") + "><td>" + g.u + "</td><td>" + g.v +
+          "</td><td>" + g.sent + "</td><td>" + g.models[0] + "</td><td>" + g.models[1] +
+          "</td><td>" + g.models[2] + "</td></tr>";
+      }).join("") + "</tbody></table>";
+
+    $("#scRelayNote").innerHTML =
+      "<p>P=1 时，三模型分别为 D=P∧¬U（上游即停）、D=P∧¬(U∧V)（送达才停）、D=P（允许并行）。" +
+      "高亮两行 U=1/V=0 与 U=1/V=1 是最低分辨组合：只有这两行能区分三模型；U=0 时三模型同判。</p>" +
+      "<p>" + esc(R.aggregate || "") + "</p>" +
+      '<div class="fine">来源：<a href="' + esc(R.source) + '" target="_blank" rel="noopener">' +
+      "生克分流复算.json</a> · 复算见 作用对象与承变复算.py 的 check_relay</div>";
+
+    $("#scRelayCases").innerHTML =
+      '<table class="sc-table"><thead><tr><th>卦</th><th>时位</th><th>动爻</th>' +
+      "<th>三节点</th><th>变爻</th><th>原条读数（时点 · U/V/D · 边界）</th></tr></thead><tbody>" +
+      R.cases.map((c) => {
+        const nodes = c.nodes.map((n) => n[0] + n[1]).join("→");
+        const readings = c.readings.map((r) =>
+          esc(r[0]) + " · U/V/D " + [r[2], r[3], r[4]].map((x) => x === null ? "—" : x).join("/") +
+          " · " + esc(r[1])).join("<br>");
+        return "<tr><td>" + esc(c.hex) + "</td><td>" + esc(c.when) + "</td><td>" +
+          c.moving.join("、") + "</td><td>" + esc(nodes) + "</td><td>" +
+          esc(c.changed.join("、")) + "</td><td>" + readings + "</td></tr>";
+      }).join("") + "</tbody></table>";
+
+    const chain = (R.counter && R.counter["往后反制链"]) || [];
+    $("#scRelayChain").innerHTML =
+      "连续反制：" + chain.map((x) => esc(x)).join('<span class="arrow">→</span>') +
+      '<div class="fine" style="margin-top:4px;">' +
+      esc((R.counter && R.counter["限定"]) || "") + "</div>";
+  }
+
+  function scOrder(kind) {
+    const order = kind === "release" ? ["开护", "直止"] : ["直止", "开护"];
+    let s = { p: SC_INIT[0], j: SC_INIT[1], d: SC_INIT[2], u: SC_INIT[3], h: SC_INIT[4] };
+    const steps = [{ ...s, act: "初态" }];
+    order.forEach((a) => { s = scTransition(s, a); steps.push({ ...s, act: a }); });
+    const target = kind === "release" ? SC.model.release_first : SC.model.stop_first;
+    const same = [s.p, s.j, s.d, s.u, s.h].join(",") === (target || []).join(",");
+    $("#scOrderOut").innerHTML = steps.map((st) =>
+      '<div>' + esc(st.act) + " · P=" + st.p + " J=" + st.j + " D=" + st.d + " U=" + st.u +
+      " · Q=" + scQ(st) + " · H=" + st.h + "</div>").join("") +
+      '<div class="' + (same ? "" : "bad") + '">末态 P/J/D/U=' +
+      [s.p, s.j, s.d, s.u].join("/") + "，H=" + s.h +
+      (same ? "（与仓库顺序见证一致）" : "（与仓库见证不符）") + "</div>" +
+      '<div class="bad">两种次序末态 P/J/D/U 相同而 H 不同：只存结局不能重建顺序。</div>';
+  }
+
+  function setupScopeModel() {
+    if (!SC.cases || !SC.cases.length) return;
+    $("#scReset").addEventListener("click", () => {
+      scState = { p: SC_INIT[0], j: SC_INIT[1], d: SC_INIT[2], u: SC_INIT[3] };
+      scLoaded = null;
+      renderScopeModel();
+    });
+    $("#scSwitches").addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-sc]");
+      if (!b) return;
+      const k = b.getAttribute("data-sc");
+      if ((k === "d" || k === "u") && scState[k]) return;
+      scState[k] = scState[k] ? 0 : 1;
+      scLoaded = null;
+      renderScopeModel();
+    });
+    $("#scCases").addEventListener("click", (ev) => {
+      const tr = ev.target.closest("[data-sc-case]");
+      if (!tr) return;
+      const c = SC.cases.find((x) => x.id === tr.getAttribute("data-sc-case"));
+      if (!c) return;
+      scState = { p: c.p, j: c.j, d: c.d, u: c.u };
+      scLoaded = c.id;
+      renderScopeModel();
+    });
+    $("#scOrderRelease").addEventListener("click", () => scOrder("release"));
+    $("#scOrderStop").addEventListener("click", () => scOrder("stop"));
+    renderScopeModel();
+    renderScopeRelay();
+  }
+
   function renderYqGrid() {
     $("#yqGrid").innerHTML = YQ.map((r, i) =>
       '<button class="yq-cell' + (r.year_alignments && r.year_alignments.length ? " has" : "") +
@@ -6145,6 +6712,7 @@ const D = __PAYLOAD__;
   renderMsgGrid(); renderMsgDetail(); renderYangChart();
   setupPathSelects(); renderPath();
   setupNayin();
+  setupScopeModel();
   renderYqGrid(); renderYqDetail();
   renderCycle(); renderCycleDetail();
   renderDelay();
