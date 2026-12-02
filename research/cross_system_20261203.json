@@ -1,0 +1,6741 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "scope": "天干本五行/阴阳/五运；地支本五行/三合/六气司天；纳音五行与纳音名",
+  "note": "数学派生与额外配属分开；不赋吉凶；不预设统一术数引擎。",
+  "sources": [
+   {
+    "id": "SW-TYJ",
+    "text": "《素问·天元纪大论第六十六》",
+    "section": "天元纪大论第六十六",
+    "quote": "甲己之岁，土运统之；乙庚之岁，金运统之；丙辛之岁，水运统之；丁壬之岁，木运统之；戊癸之岁，火运统之。",
+    "quote2": "子午之岁，上见少阴；丑未之岁，上见太阴；寅申之岁，上见少阳；卯酉之岁，上见阳明；辰戌之岁，上见太阳；巳亥之岁，上见厥阴。",
+    "url": "https://m.gushiwen.cn/guwen/bookv_125add07829b.aspx",
+    "retrieved": "2026-12-03",
+    "text_status": "节录；维基文库同名页为空，改用公开古文页并保留 URL",
+    "notes": "五运与司天两项均出此篇；另见《类经图翼》引文作旁证。",
+    "quote_sha256": "187ca21eb2d3b46dc2a153ff2d0e0275f71adc1ba89fd26aacd87d42dced9926",
+    "quote2_sha256": "053385fca5918f83db1ece7f9d72cd22e326d2b38b2a906c204c156c5a6deba2"
+   },
+   {
+    "id": "LJTY-WUHUDUN",
+    "text": "《类经图翼·卷二·运气下》张介宾",
+    "section": "运气下·五运图解",
+    "quote": "甲己之岁正月首建丙寅，丙者火之阳，火生土，故甲己为土运。乙庚之岁正月首建戊寅，戊者土之阳，土生金，故乙庚为金运。丙辛之岁正月首建庚寅，庚者金之阳，金生水，故丙辛为水运；丁壬之岁正月首建壬寅，壬者水之阳，水生木，故丁壬为木运；戊癸之岁正月首建甲寅，甲者木之阳，木生火，故戊癸为火运。",
+    "url": "https://www.shidianguji.com/zh/book/SK1497/chapter/1lasqw0u4l3cj",
+    "retrieved": "2026-12-03",
+    "text_status": "节录自识典古籍整理本；标点经网页转录",
+    "notes": "用于证明五运表可由五虎遁+五行生推出；非数学必然，属传统推导链。",
+    "quote_sha256": "1b9505df79ecb109b35fbf3b70c27156549d3f09c1ef37d52d06f8c98b9bb53e"
+   },
+   {
+    "id": "SMTH-HUAQI",
+    "text": "《三命通会·卷二·论十干化气第三十二》",
+    "section": "卷二·论十干化气第三十二",
+    "quote": "甲己化土……乙庚化金……丙辛化水……丁壬化木……戊癸化火。……甲己之岁，戊德统龙以土，司化钧天土气；乙庚之岁，庚德统龙以金，司化颢天金气。……甲己丙作首，丙属火，火生土，故化土。余例推。",
+    "url": "https://m.gushiwen.cn/guwen/bookv_4e39a6cab06f.aspx",
+    "retrieved": "2026-12-03",
+    "text_status": "节录；省略号表示省略的术文",
+    "notes": "同一张表既用于岁运（五运），也用于日干化气；表同而适用条件不同（化气另需月令旺气、无妒合）。",
+    "quote_sha256": "f8754453a36fec53b53c0952b4aac0c1b8822183f81f562c6b580bef6f6f57fb"
+   },
+   {
+    "id": "SMTH-NAYIN",
+    "text": "《三命通会·卷一·论纳音取象第六》",
+    "section": "卷一·论纳音取象第六",
+    "quote": "甲子乙丑海中金……五行取象，皆以对待而分阴阳。",
+    "url": "https://m.gushiwen.cn/guwen/bookv_b14a041fb504.aspx",
+    "retrieved": "2026-12-03",
+    "text_status": "节录；全文含三十名取象，版本异文如井泉水/泉中水、金泊金/金箔金",
+    "notes": "三十名两两对待（甲子乙丑对甲午乙未）与本文“支冲同五行异名”相符。",
+    "quote_sha256": "8b629ad14ea9a5d6bb39d374299c751e1c8200abaa6bcd9102301e73de39077e"
+   },
+   {
+    "id": "HNZ-TW",
+    "text": "《淮南子·天文训》",
+    "section": "天文训第三",
+    "quote": "木生于亥，壮于卯，死于未，三辰皆木也。火生于寅，壮于午，死于戌，三辰皆火也。土生于午，壮于戌，死于寅，三辰皆土也。金生于巳，壮于酉，死于丑，三辰皆金也。水生于申，壮于子，死于辰，三辰皆水也。",
+    "url": "https://m.gushiwen.cn/guwen/bookv_3b87d5b20985.aspx",
+    "retrieved": "2026-12-03",
+    "text_status": "节录",
+    "notes": "土局与火局同支（寅午戌），是本轮“第五土局不可独立”的原典反例。",
+    "quote_sha256": "cb3079ee3788f82cf4dc1eca3dfe01bf6ef880731e2ad89c05d695af10fe73fb"
+   },
+   {
+    "id": "XJBF-WX",
+    "text": "《钦定协纪辨方书·五行》",
+    "section": "五行",
+    "quote": "申子辰合水局，亥卯未合木局，寅午戌合火局，巳酉丑合金局。三合者，取生旺墓三者以合局也。",
+    "url": "https://www.shidianguji.com/book/SK1619/chapter/1l9llosnxbyg2",
+    "retrieved": "2026-12-03",
+    "text_status": "节录自识典古籍整理本",
+    "notes": "四局标准说；与《淮南子》五组说并存，差异见报告第五节。",
+    "quote_sha256": "24ebeeb55a22ef6bbf23a89960271ab7ebd6b8f77250cafbe3e1cfc3878c6f4f"
+   }
+  ],
+  "source_manifest": "research/sources/原典资料清单_20261203.json"
+ },
+ "checks": [
+  {
+   "id": "jiazi_60",
+   "desc": "60 甲子由奇偶一致子群给出",
+   "pass": true,
+   "detail": "n mod 10 与 n mod 12 同奇偶"
+  },
+  {
+   "id": "convert_model",
+   "desc": "局部转换模型：唯一/歧义状态可复算",
+   "pass": true,
+   "detail": "8 个示例"
+  },
+  {
+   "id": "wuyun_formula",
+   "desc": "u=(2e+p+2) mod 5 与 u=(s+2) mod 5 等价",
+   "pass": true,
+   "detail": "甲:e0,p0,u2；乙:e0,p1,u3；丙:e1,p0,u4；丁:e1,p1,u0；戊:e2,p0,u1；己:e2,p1,u2；庚:e3,p0,u3；辛:e3,p1,u4；壬:e4,p0,u0；癸:e4,p1,u1"
+  },
+  {
+   "id": "wuyun_table",
+   "desc": "公式复现传统五运表（甲己土…戊癸火）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "wuhudun",
+   "desc": "五运表可由五虎遁+五行生推出",
+   "pass": true,
+   "detail": "甲→正月丙(火)→生土；乙→正月戊(土)→生金；丙→正月庚(金)→生水；丁→正月壬(水)→生木；戊→正月甲(木)→生火；己→正月丙(火)→生土；庚→正月戊(土)→生金；辛→正月庚(金)→生水；壬→正月壬(水)→生木；癸→正月甲(木)→生火"
+  },
+  {
+   "id": "wuhe_identity",
+   "desc": "五运表与十干五合化气表逐项相同；五合对即五运纤维",
+   "pass": true,
+   "detail": "甲己=土；乙庚=金；丙辛=水；丁壬=木；戊癸=火"
+  },
+  {
+   "id": "fixed_p_bijection",
+   "desc": "固定阴阳层 e→u 为双射",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "relation_uniform",
+   "desc": "本五行与五运的五行关系五类各 2 干",
+   "pass": true,
+   "detail": "{'克': 2, '被克': 2, '被生': 2, '同': 2, '生': 2}"
+  },
+  {
+   "id": "same_stems",
+   "desc": "本五行与五运相同的天干仅为己、庚",
+   "pass": true,
+   "detail": "['己', '庚']"
+  },
+  {
+   "id": "stem_joint_10",
+   "desc": "天干三属性联合只有 10 个状态",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "stem_pairwise",
+   "desc": "e⊥p、u⊥p，但 e 与 u 不独立",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "two_of_three",
+   "desc": "天干任两属性决定第三属性",
+   "pass": true,
+   "detail": "{'e+p→u': True, 'u+p→e': True, 'e+u→p': True}"
+  },
+  {
+   "id": "branch_partitions",
+   "desc": "地支三分拆：本五行 2/2/4/2/2，三合 3×4，司天 2×6",
+   "pass": true,
+   "detail": "{'B': {4: 2, 2: 4, 0: 2, 1: 2, 3: 2}, 'H': {0: 3, 1: 3, 2: 3, 3: 3}, 'Q': {0: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 2}}"
+  },
+  {
+   "id": "huainanzi_4cosets",
+   "desc": "《淮南子》五组三合只有 4 个不同支组；土局复用火局",
+   "pass": true,
+   "detail": "12 支按每 4 位一组的 3 元陪集最多只能有 4 组；第 5 行必与某组重合"
+  },
+  {
+   "id": "qi_fire_collision",
+   "desc": "六气→五行仅在火处 2→1（君火、相火）",
+   "pass": true,
+   "detail": "[0, 2]"
+  },
+  {
+   "id": "branch_crt",
+   "desc": "(三合, 司天) 唯一重建十二支",
+   "pass": true,
+   "detail": "lcm(4,6)=12，且 4/6 同奇偶条件自动满足"
+  },
+  {
+   "id": "nayin_fast",
+   "desc": "纳音速算法复现 30 名五行",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "nayin_period30",
+   "desc": "纳音五行周期 30：支冲（n+30）同元素",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "nayin_name_opposite",
+   "desc": "支冲两柱同五行但异名（30 对全异）",
+   "pass": true,
+   "detail": "如甲子海中金 / 甲午沙中金"
+  },
+  {
+   "id": "nayin_by_uq",
+   "desc": "纳音五行由五运+司天唯一决定",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "nayin_not_by_u",
+   "desc": "仅五运不能决定纳音五行",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "nayin_not_coset",
+   "desc": "纳音五行不是 Z60 的 5Z60 陪集",
+   "pass": true,
+   "detail": "五运是陪集；纳音不是"
+  },
+  {
+   "id": "nayin_not_affine",
+   "desc": "纳音五行不能由 (本五行, 司天) 的 mod 5 仿射式精确表示",
+   "pass": true,
+   "detail": "最佳仿射拟合 24/60、24/60；需非线性五行标签置换"
+  },
+  {
+   "id": "full_tuple_injective",
+   "desc": "八属性联合元组在 60 甲子上无碰撞",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "minimal_complete",
+   "desc": "存在二元最小完备集，且无单元完备集",
+   "pass": true,
+   "detail": "最小完备集共 12 个；按大小 {2: 4, 3: 8}"
+  },
+  {
+   "id": "element_minimal_3",
+   "desc": "仅用五行级属性时最小完备集为三元",
+   "pass": true,
+   "detail": "共 8 个；大小分布 {3: 8}"
+  },
+  {
+   "id": "all_five_present",
+   "desc": "部分甲子同时具备五种五行配属",
+   "pass": true,
+   "detail": "4 例，如 甲子、丁丑、甲申、癸丑"
+  },
+  {
+   "id": "repo_yunqi",
+   "desc": "repo 五运六气表与独立计算 60/60 一致",
+   "pass": true,
+   "detail": "中运、司天、在泉、太少全部一致"
+  }
+ ],
+ "summary": {
+  "states": {
+   "stem": 10,
+   "branch": 12,
+   "jiazi": 60,
+   "stem_joint": 10,
+   "branch_joint": 12,
+   "full_joint": 60
+  },
+  "entropy_bits": {
+   "stem_joint": 3.3219,
+   "branch_joint": 3.585,
+   "full_joint": 5.9069,
+   "sum_individual": 19.7092,
+   "redundancy": 13.8023
+  },
+  "min_complete_size": {
+   "with_nayin_name": 2,
+   "element_only": 3
+  },
+  "distinct_element_counts": {
+   "2": 4,
+   "3": 29,
+   "4": 23,
+   "5": 4
+  },
+  "all_five_examples": [
+   "甲子",
+   "丁丑",
+   "甲申",
+   "癸丑"
+  ],
+  "nayin_mi": {
+   "with_u": 0.0703,
+   "with_Q": 0.0,
+   "with_e": 0.737
+  },
+  "max_conflict": {
+   "jiazi": "丙申",
+   "n": 32,
+   "distinct": 3,
+   "conflicts": 9,
+   "conflict_pairs": [
+    [
+     "e",
+     "u"
+    ],
+    [
+     "e",
+     "B"
+    ],
+    [
+     "e",
+     "He"
+    ],
+    [
+     "u",
+     "Qe"
+    ],
+    [
+     "u",
+     "Ne"
+    ],
+    [
+     "B",
+     "Qe"
+    ],
+    [
+     "B",
+     "Ne"
+    ],
+    [
+     "He",
+     "Qe"
+    ],
+    [
+     "He",
+     "Ne"
+    ]
+   ],
+   "elements": {
+    "天干本五行": "火",
+    "五运": "水",
+    "地支本五行": "金",
+    "三合局": "水",
+    "司天五行": "火",
+    "纳音五行": "火"
+   }
+  }
+ },
+ "theorems": [
+  {
+   "id": "T1",
+   "tag": "形",
+   "statement": "对十天干，u=(2e+p+2) mod 5=(s+2) mod 5；固定 p 时 e→u 是 Z5 上的双射。",
+   "proof": "u 是 e 的仿射函数，斜率 2 在 Z5 中可逆（2×3=1）；固定 p 只改变平移。"
+  },
+  {
+   "id": "T2",
+   "tag": "形",
+   "statement": "e、p、u 两两互信息为 0，但联合只有 10 个状态；任取两属性可决定第三属性。",
+   "proof": "Z10≅Z2×Z5 使 e 与 p 独立；u 在每个 p 层是 e 的双射，故 u⊥p；e 与 u 由斜率 2 相关。联合约束 u=2e+p+2 使 50 个三元组中仅 10 个可行。"
+  },
+  {
+   "id": "T3",
+   "tag": "形",
+   "statement": "三合（b mod 4）与司天（b mod 6）唯一重建十二支；二者各自都决定天干阴阳。",
+   "proof": "lcm(4,6)=12 且同奇偶条件自动满足；b 的奇偶等于 s 的奇偶（60 子群约束）。"
+  },
+  {
+   "id": "T4",
+   "tag": "形+文",
+   "statement": "纳音五行由（五运, 司天）唯一决定；它不是 Z60 的 5Z60 陪集；边际上与司天独立、与五运近似独立（I=0.070 bit）。",
+   "proof": "60 柱枚举：每个 (u,q) 格的 2 柱同纳音元素；每元素 12 柱的 n mod 5 取遍 0–4，故非陪集；仿射拟合最佳仅 24/60。"
+  },
+  {
+   "id": "T5",
+   "tag": "形",
+   "statement": "元素级属性最小完备集为三元；计入纳音名后存在二元完备集（p,Nn）、（u,Nn）、（H,Nn）、（Q,Nn）。",
+   "proof": "对 8 属性 2^8 个子集在 60 柱上穷举单射性；二元集仅上述四个，三元集八个且均含三合 H。"
+  },
+  {
+   "id": "T6",
+   "tag": "形+文",
+   "statement": "12 支按每 4 位一组的 3 元陪集至多 4 组；不存在与火/水/金/木四局都不重合的第五个土局。",
+   "proof": "四个陪集已覆盖全部 12 支，第五组必与某组重合；《淮南子》土局正与火局同支（寅午戌）。"
+  },
+  {
+   "id": "T7",
+   "tag": "形+文",
+   "statement": "三合局五行取旺支本五行；四局中只有金局的长生支（巳火）克局五行。",
+   "proof": "水局申金生水、火局寅木生火、木局亥水生木；金局巳火克金。与《淮南子》生壮死表一致。"
+  },
+  {
+   "id": "T8",
+   "tag": "形+文",
+   "statement": "五运公式 u=s+2 mod 5 可分解为“五虎遁正月干 t=2s+2 mod 10”再“正月干五行生中运” u=e(t)+1；+2 不是任意常数。",
+   "proof": "五虎遁给出 t=2s+2 (mod 10)；e(t)=floor(t/2)=s+1 (mod 5)；生一步 +1，故 u=s+2 (mod 5)。",
+   "source": "《类经图翼·卷二·运气下》张介宾：甲己之岁正月首建丙寅，丙者火之阳，火生土，故甲己为土运。"
+  },
+  {
+   "id": "T9",
+   "tag": "形+文",
+   "statement": "五运表与十干五合化气表逐项相同；五合对（甲己、乙庚、丙辛、丁壬、戊癸）恰是五运映射 u 的五条纤维。",
+   "proof": "u=s+2 mod 5，s 与 s+5 同余 mod 5，故每对同 u；表值逐项相等。",
+   "source": "《三命通会·卷二·论十干化气第三十二》：甲己化土、乙庚化金、丙辛化水、丁壬化木、戊癸化火；又云“甲己丙作首，丙属火，火生土，故化土”。"
+  }
+ ],
+ "stem": {
+  "rows": [
+   {
+    "s": 0,
+    "stem": "甲",
+    "e": 0,
+    "e_name": "木",
+    "p": 0,
+    "p_name": "阳",
+    "u": 2,
+    "u_name": "土",
+    "e_to_u": "克",
+    "e_to_u_desc": "前者克后者",
+    "formula": "(2*0+0+2) mod 5 = 2"
+   },
+   {
+    "s": 1,
+    "stem": "乙",
+    "e": 0,
+    "e_name": "木",
+    "p": 1,
+    "p_name": "阴",
+    "u": 3,
+    "u_name": "金",
+    "e_to_u": "被克",
+    "e_to_u_desc": "后者克前者",
+    "formula": "(2*0+1+2) mod 5 = 3"
+   },
+   {
+    "s": 2,
+    "stem": "丙",
+    "e": 1,
+    "e_name": "火",
+    "p": 0,
+    "p_name": "阳",
+    "u": 4,
+    "u_name": "水",
+    "e_to_u": "被克",
+    "e_to_u_desc": "后者克前者",
+    "formula": "(2*1+0+2) mod 5 = 4"
+   },
+   {
+    "s": 3,
+    "stem": "丁",
+    "e": 1,
+    "e_name": "火",
+    "p": 1,
+    "p_name": "阴",
+    "u": 0,
+    "u_name": "木",
+    "e_to_u": "被生",
+    "e_to_u_desc": "后者生前者",
+    "formula": "(2*1+1+2) mod 5 = 0"
+   },
+   {
+    "s": 4,
+    "stem": "戊",
+    "e": 2,
+    "e_name": "土",
+    "p": 0,
+    "p_name": "阳",
+    "u": 1,
+    "u_name": "火",
+    "e_to_u": "被生",
+    "e_to_u_desc": "后者生前者",
+    "formula": "(2*2+0+2) mod 5 = 1"
+   },
+   {
+    "s": 5,
+    "stem": "己",
+    "e": 2,
+    "e_name": "土",
+    "p": 1,
+    "p_name": "阴",
+    "u": 2,
+    "u_name": "土",
+    "e_to_u": "同",
+    "e_to_u_desc": "同",
+    "formula": "(2*2+1+2) mod 5 = 2"
+   },
+   {
+    "s": 6,
+    "stem": "庚",
+    "e": 3,
+    "e_name": "金",
+    "p": 0,
+    "p_name": "阳",
+    "u": 3,
+    "u_name": "金",
+    "e_to_u": "同",
+    "e_to_u_desc": "同",
+    "formula": "(2*3+0+2) mod 5 = 3"
+   },
+   {
+    "s": 7,
+    "stem": "辛",
+    "e": 3,
+    "e_name": "金",
+    "p": 1,
+    "p_name": "阴",
+    "u": 4,
+    "u_name": "水",
+    "e_to_u": "生",
+    "e_to_u_desc": "前者生后者",
+    "formula": "(2*3+1+2) mod 5 = 4"
+   },
+   {
+    "s": 8,
+    "stem": "壬",
+    "e": 4,
+    "e_name": "水",
+    "p": 0,
+    "p_name": "阳",
+    "u": 0,
+    "u_name": "木",
+    "e_to_u": "生",
+    "e_to_u_desc": "前者生后者",
+    "formula": "(2*4+0+2) mod 5 = 0"
+   },
+   {
+    "s": 9,
+    "stem": "癸",
+    "e": 4,
+    "e_name": "水",
+    "p": 1,
+    "p_name": "阴",
+    "u": 1,
+    "u_name": "火",
+    "e_to_u": "克",
+    "e_to_u_desc": "前者克后者",
+    "formula": "(2*4+1+2) mod 5 = 1"
+   }
+  ],
+  "fixed_p": {
+   "0": {
+    "p_name": "阳",
+    "map": [
+     {
+      "e": 0,
+      "e_name": "木",
+      "u": 2,
+      "u_name": "土"
+     },
+     {
+      "e": 1,
+      "e_name": "火",
+      "u": 4,
+      "u_name": "水"
+     },
+     {
+      "e": 2,
+      "e_name": "土",
+      "u": 1,
+      "u_name": "火"
+     },
+     {
+      "e": 3,
+      "e_name": "金",
+      "u": 3,
+      "u_name": "金"
+     },
+     {
+      "e": 4,
+      "e_name": "水",
+      "u": 0,
+      "u_name": "木"
+     }
+    ],
+    "bijective": true
+   },
+   "1": {
+    "p_name": "阴",
+    "map": [
+     {
+      "e": 0,
+      "e_name": "木",
+      "u": 3,
+      "u_name": "金"
+     },
+     {
+      "e": 1,
+      "e_name": "火",
+      "u": 0,
+      "u_name": "木"
+     },
+     {
+      "e": 2,
+      "e_name": "土",
+      "u": 2,
+      "u_name": "土"
+     },
+     {
+      "e": 3,
+      "e_name": "金",
+      "u": 4,
+      "u_name": "水"
+     },
+     {
+      "e": 4,
+      "e_name": "水",
+      "u": 1,
+      "u_name": "火"
+     }
+    ],
+    "bijective": true
+   }
+  },
+  "step_map": [
+   {
+    "delta_e": 1,
+    "rows": [
+     {
+      "from_e": 0,
+      "to_e": 1,
+      "from_u": 2,
+      "to_u": 4,
+      "delta_u": 2
+     },
+     {
+      "from_e": 1,
+      "to_e": 2,
+      "from_u": 4,
+      "to_u": 1,
+      "delta_u": 2
+     },
+     {
+      "from_e": 2,
+      "to_e": 3,
+      "from_u": 1,
+      "to_u": 3,
+      "delta_u": 2
+     },
+     {
+      "from_e": 3,
+      "to_e": 4,
+      "from_u": 3,
+      "to_u": 0,
+      "delta_u": 2
+     },
+     {
+      "from_e": 4,
+      "to_e": 0,
+      "from_u": 0,
+      "to_u": 2,
+      "delta_u": 2
+     }
+    ]
+   },
+   {
+    "delta_e": 2,
+    "rows": [
+     {
+      "from_e": 0,
+      "to_e": 2,
+      "from_u": 2,
+      "to_u": 1,
+      "delta_u": 4
+     },
+     {
+      "from_e": 1,
+      "to_e": 3,
+      "from_u": 4,
+      "to_u": 3,
+      "delta_u": 4
+     },
+     {
+      "from_e": 2,
+      "to_e": 4,
+      "from_u": 1,
+      "to_u": 0,
+      "delta_u": 4
+     },
+     {
+      "from_e": 3,
+      "to_e": 0,
+      "from_u": 3,
+      "to_u": 2,
+      "delta_u": 4
+     },
+     {
+      "from_e": 4,
+      "to_e": 1,
+      "from_u": 0,
+      "to_u": 4,
+      "delta_u": 4
+     }
+    ]
+   }
+  ],
+  "relation_counts": {
+   "克": 2,
+   "被克": 2,
+   "被生": 2,
+   "同": 2,
+   "生": 2
+  },
+  "same_stems": [
+   "己",
+   "庚"
+  ],
+  "info": {
+   "states": {
+    "e": 5,
+    "p": 2,
+    "u": 5,
+    "e_p": 10,
+    "u_p": 10,
+    "e_u": 10,
+    "e_p_u": 10
+   },
+   "entropy": {
+    "e": 2.3219,
+    "p": 1.0,
+    "u": 2.3219,
+    "e_p": 3.3219,
+    "u_p": 3.3219,
+    "e_u": 3.3219,
+    "e_p_u": 3.3219
+   },
+   "mi": {
+    "e_p": 0.0,
+    "u_p": 0.0,
+    "e_u": 1.3219
+   }
+  },
+  "two_of_three": {
+   "e+p→u": true,
+   "u+p→e": true,
+   "e+u→p": true
+  },
+  "wuhudun": [
+   {
+    "stem": "甲",
+    "s": 0,
+    "month_stem": "丙",
+    "month_s": 2,
+    "month_element": "火",
+    "generated": "土",
+    "equals_u": true
+   },
+   {
+    "stem": "乙",
+    "s": 1,
+    "month_stem": "戊",
+    "month_s": 4,
+    "month_element": "土",
+    "generated": "金",
+    "equals_u": true
+   },
+   {
+    "stem": "丙",
+    "s": 2,
+    "month_stem": "庚",
+    "month_s": 6,
+    "month_element": "金",
+    "generated": "水",
+    "equals_u": true
+   },
+   {
+    "stem": "丁",
+    "s": 3,
+    "month_stem": "壬",
+    "month_s": 8,
+    "month_element": "水",
+    "generated": "木",
+    "equals_u": true
+   },
+   {
+    "stem": "戊",
+    "s": 4,
+    "month_stem": "甲",
+    "month_s": 0,
+    "month_element": "木",
+    "generated": "火",
+    "equals_u": true
+   },
+   {
+    "stem": "己",
+    "s": 5,
+    "month_stem": "丙",
+    "month_s": 2,
+    "month_element": "火",
+    "generated": "土",
+    "equals_u": true
+   },
+   {
+    "stem": "庚",
+    "s": 6,
+    "month_stem": "戊",
+    "month_s": 4,
+    "month_element": "土",
+    "generated": "金",
+    "equals_u": true
+   },
+   {
+    "stem": "辛",
+    "s": 7,
+    "month_stem": "庚",
+    "month_s": 6,
+    "month_element": "金",
+    "generated": "水",
+    "equals_u": true
+   },
+   {
+    "stem": "壬",
+    "s": 8,
+    "month_stem": "壬",
+    "month_s": 8,
+    "month_element": "水",
+    "generated": "木",
+    "equals_u": true
+   },
+   {
+    "stem": "癸",
+    "s": 9,
+    "month_stem": "甲",
+    "month_s": 0,
+    "month_element": "木",
+    "generated": "火",
+    "equals_u": true
+   }
+  ],
+  "wuhe": [
+   {
+    "pair": "甲己",
+    "a": "甲",
+    "b": "己",
+    "s_a": 0,
+    "s_b": 5,
+    "element": "土",
+    "u_a": 2,
+    "u_b": 2,
+    "same_fiber": true,
+    "same_as_wuyun": true
+   },
+   {
+    "pair": "乙庚",
+    "a": "乙",
+    "b": "庚",
+    "s_a": 1,
+    "s_b": 6,
+    "element": "金",
+    "u_a": 3,
+    "u_b": 3,
+    "same_fiber": true,
+    "same_as_wuyun": true
+   },
+   {
+    "pair": "丙辛",
+    "a": "丙",
+    "b": "辛",
+    "s_a": 2,
+    "s_b": 7,
+    "element": "水",
+    "u_a": 4,
+    "u_b": 4,
+    "same_fiber": true,
+    "same_as_wuyun": true
+   },
+   {
+    "pair": "丁壬",
+    "a": "丁",
+    "b": "壬",
+    "s_a": 3,
+    "s_b": 8,
+    "element": "木",
+    "u_a": 0,
+    "u_b": 0,
+    "same_fiber": true,
+    "same_as_wuyun": true
+   },
+   {
+    "pair": "戊癸",
+    "a": "戊",
+    "b": "癸",
+    "s_a": 4,
+    "s_b": 9,
+    "element": "火",
+    "u_a": 1,
+    "u_b": 1,
+    "same_fiber": true,
+    "same_as_wuyun": true
+   }
+  ]
+ },
+ "branch": {
+  "rows": [
+   {
+    "b": 0,
+    "branch": "子",
+    "B": 4,
+    "B_name": "水",
+    "H": 0,
+    "H_name": "申子辰水局",
+    "H_e": 4,
+    "H_e_name": "水",
+    "Q": 0,
+    "Q_name": "少陰君火",
+    "Qe": 1,
+    "Qe_name": "火",
+    "B_to_H": "同",
+    "B_to_H_desc": "同",
+    "B_to_Q": "克",
+    "B_to_Q_desc": "前者克后者"
+   },
+   {
+    "b": 1,
+    "branch": "丑",
+    "B": 2,
+    "B_name": "土",
+    "H": 1,
+    "H_name": "巳酉丑金局",
+    "H_e": 3,
+    "H_e_name": "金",
+    "Q": 1,
+    "Q_name": "太陰濕土",
+    "Qe": 2,
+    "Qe_name": "土",
+    "B_to_H": "生",
+    "B_to_H_desc": "前者生后者",
+    "B_to_Q": "同",
+    "B_to_Q_desc": "同"
+   },
+   {
+    "b": 2,
+    "branch": "寅",
+    "B": 0,
+    "B_name": "木",
+    "H": 2,
+    "H_name": "寅午戌火局",
+    "H_e": 1,
+    "H_e_name": "火",
+    "Q": 2,
+    "Q_name": "少陽相火",
+    "Qe": 1,
+    "Qe_name": "火",
+    "B_to_H": "生",
+    "B_to_H_desc": "前者生后者",
+    "B_to_Q": "生",
+    "B_to_Q_desc": "前者生后者"
+   },
+   {
+    "b": 3,
+    "branch": "卯",
+    "B": 0,
+    "B_name": "木",
+    "H": 3,
+    "H_name": "亥卯未木局",
+    "H_e": 0,
+    "H_e_name": "木",
+    "Q": 3,
+    "Q_name": "陽明燥金",
+    "Qe": 3,
+    "Qe_name": "金",
+    "B_to_H": "同",
+    "B_to_H_desc": "同",
+    "B_to_Q": "被克",
+    "B_to_Q_desc": "后者克前者"
+   },
+   {
+    "b": 4,
+    "branch": "辰",
+    "B": 2,
+    "B_name": "土",
+    "H": 0,
+    "H_name": "申子辰水局",
+    "H_e": 4,
+    "H_e_name": "水",
+    "Q": 4,
+    "Q_name": "太陽寒水",
+    "Qe": 4,
+    "Qe_name": "水",
+    "B_to_H": "克",
+    "B_to_H_desc": "前者克后者",
+    "B_to_Q": "克",
+    "B_to_Q_desc": "前者克后者"
+   },
+   {
+    "b": 5,
+    "branch": "巳",
+    "B": 1,
+    "B_name": "火",
+    "H": 1,
+    "H_name": "巳酉丑金局",
+    "H_e": 3,
+    "H_e_name": "金",
+    "Q": 5,
+    "Q_name": "厥陰風木",
+    "Qe": 0,
+    "Qe_name": "木",
+    "B_to_H": "克",
+    "B_to_H_desc": "前者克后者",
+    "B_to_Q": "被生",
+    "B_to_Q_desc": "后者生前者"
+   },
+   {
+    "b": 6,
+    "branch": "午",
+    "B": 1,
+    "B_name": "火",
+    "H": 2,
+    "H_name": "寅午戌火局",
+    "H_e": 1,
+    "H_e_name": "火",
+    "Q": 0,
+    "Q_name": "少陰君火",
+    "Qe": 1,
+    "Qe_name": "火",
+    "B_to_H": "同",
+    "B_to_H_desc": "同",
+    "B_to_Q": "同",
+    "B_to_Q_desc": "同"
+   },
+   {
+    "b": 7,
+    "branch": "未",
+    "B": 2,
+    "B_name": "土",
+    "H": 3,
+    "H_name": "亥卯未木局",
+    "H_e": 0,
+    "H_e_name": "木",
+    "Q": 1,
+    "Q_name": "太陰濕土",
+    "Qe": 2,
+    "Qe_name": "土",
+    "B_to_H": "被克",
+    "B_to_H_desc": "后者克前者",
+    "B_to_Q": "同",
+    "B_to_Q_desc": "同"
+   },
+   {
+    "b": 8,
+    "branch": "申",
+    "B": 3,
+    "B_name": "金",
+    "H": 0,
+    "H_name": "申子辰水局",
+    "H_e": 4,
+    "H_e_name": "水",
+    "Q": 2,
+    "Q_name": "少陽相火",
+    "Qe": 1,
+    "Qe_name": "火",
+    "B_to_H": "生",
+    "B_to_H_desc": "前者生后者",
+    "B_to_Q": "被克",
+    "B_to_Q_desc": "后者克前者"
+   },
+   {
+    "b": 9,
+    "branch": "酉",
+    "B": 3,
+    "B_name": "金",
+    "H": 1,
+    "H_name": "巳酉丑金局",
+    "H_e": 3,
+    "H_e_name": "金",
+    "Q": 3,
+    "Q_name": "陽明燥金",
+    "Qe": 3,
+    "Qe_name": "金",
+    "B_to_H": "同",
+    "B_to_H_desc": "同",
+    "B_to_Q": "同",
+    "B_to_Q_desc": "同"
+   },
+   {
+    "b": 10,
+    "branch": "戌",
+    "B": 2,
+    "B_name": "土",
+    "H": 2,
+    "H_name": "寅午戌火局",
+    "H_e": 1,
+    "H_e_name": "火",
+    "Q": 4,
+    "Q_name": "太陽寒水",
+    "Qe": 4,
+    "Qe_name": "水",
+    "B_to_H": "被生",
+    "B_to_H_desc": "后者生前者",
+    "B_to_Q": "克",
+    "B_to_Q_desc": "前者克后者"
+   },
+   {
+    "b": 11,
+    "branch": "亥",
+    "B": 4,
+    "B_name": "水",
+    "H": 3,
+    "H_name": "亥卯未木局",
+    "H_e": 0,
+    "H_e_name": "木",
+    "Q": 5,
+    "Q_name": "厥陰風木",
+    "Qe": 0,
+    "Qe_name": "木",
+    "B_to_H": "生",
+    "B_to_H_desc": "前者生后者",
+    "B_to_Q": "生",
+    "B_to_Q_desc": "前者生后者"
+   }
+  ],
+  "counts": {
+   "B": {
+    "4": 2,
+    "2": 4,
+    "0": 2,
+    "1": 2,
+    "3": 2
+   },
+   "H": {
+    "0": 3,
+    "1": 3,
+    "2": 3,
+    "3": 3
+   },
+   "Q": {
+    "0": 2,
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2
+   }
+  },
+  "sanhe": [
+   {
+    "H": 0,
+    "name": "申子辰水局",
+    "element": "水",
+    "branches": [
+     {
+      "role": "长生",
+      "branch": "申",
+      "b": 8,
+      "B": 3,
+      "B_name": "金",
+      "relation": "生"
+     },
+     {
+      "role": "帝旺",
+      "branch": "子",
+      "b": 0,
+      "B": 4,
+      "B_name": "水",
+      "relation": "同"
+     },
+     {
+      "role": "墓",
+      "branch": "辰",
+      "b": 4,
+      "B": 2,
+      "B_name": "土",
+      "relation": "克"
+     }
+    ]
+   },
+   {
+    "H": 1,
+    "name": "巳酉丑金局",
+    "element": "金",
+    "branches": [
+     {
+      "role": "长生",
+      "branch": "巳",
+      "b": 5,
+      "B": 1,
+      "B_name": "火",
+      "relation": "克"
+     },
+     {
+      "role": "帝旺",
+      "branch": "酉",
+      "b": 9,
+      "B": 3,
+      "B_name": "金",
+      "relation": "同"
+     },
+     {
+      "role": "墓",
+      "branch": "丑",
+      "b": 1,
+      "B": 2,
+      "B_name": "土",
+      "relation": "生"
+     }
+    ]
+   },
+   {
+    "H": 2,
+    "name": "寅午戌火局",
+    "element": "火",
+    "branches": [
+     {
+      "role": "长生",
+      "branch": "寅",
+      "b": 2,
+      "B": 0,
+      "B_name": "木",
+      "relation": "生"
+     },
+     {
+      "role": "帝旺",
+      "branch": "午",
+      "b": 6,
+      "B": 1,
+      "B_name": "火",
+      "relation": "同"
+     },
+     {
+      "role": "墓",
+      "branch": "戌",
+      "b": 10,
+      "B": 2,
+      "B_name": "土",
+      "relation": "被生"
+     }
+    ]
+   },
+   {
+    "H": 3,
+    "name": "亥卯未木局",
+    "element": "木",
+    "branches": [
+     {
+      "role": "长生",
+      "branch": "亥",
+      "b": 11,
+      "B": 4,
+      "B_name": "水",
+      "relation": "生"
+     },
+     {
+      "role": "帝旺",
+      "branch": "卯",
+      "b": 3,
+      "B": 0,
+      "B_name": "木",
+      "relation": "同"
+     },
+     {
+      "role": "墓",
+      "branch": "未",
+      "b": 7,
+      "B": 2,
+      "B_name": "土",
+      "relation": "被克"
+     }
+    ]
+   }
+  ],
+  "huainanzi": [
+   {
+    "element": "木",
+    "branches": "亥卯未"
+   },
+   {
+    "element": "火",
+    "branches": "寅午戌"
+   },
+   {
+    "element": "土",
+    "branches": "寅午戌"
+   },
+   {
+    "element": "金",
+    "branches": "巳酉丑"
+   },
+   {
+    "element": "水",
+    "branches": "申子辰"
+   }
+  ],
+  "qi_fire": [
+   0,
+   2
+  ]
+ },
+ "nayin": {
+  "rows": [
+   {
+    "k": 0,
+    "n0": 0,
+    "n1": 1,
+    "jiazi": [
+     "甲子",
+     "乙丑"
+    ],
+    "name": "海中金",
+    "element": "金",
+    "fast": [
+     "金",
+     "金"
+    ]
+   },
+   {
+    "k": 1,
+    "n0": 2,
+    "n1": 3,
+    "jiazi": [
+     "丙寅",
+     "丁卯"
+    ],
+    "name": "爐中火",
+    "element": "火",
+    "fast": [
+     "火",
+     "火"
+    ]
+   },
+   {
+    "k": 2,
+    "n0": 4,
+    "n1": 5,
+    "jiazi": [
+     "戊辰",
+     "己巳"
+    ],
+    "name": "大林木",
+    "element": "木",
+    "fast": [
+     "木",
+     "木"
+    ]
+   },
+   {
+    "k": 3,
+    "n0": 6,
+    "n1": 7,
+    "jiazi": [
+     "庚午",
+     "辛未"
+    ],
+    "name": "路旁土",
+    "element": "土",
+    "fast": [
+     "土",
+     "土"
+    ]
+   },
+   {
+    "k": 4,
+    "n0": 8,
+    "n1": 9,
+    "jiazi": [
+     "壬申",
+     "癸酉"
+    ],
+    "name": "劍鋒金",
+    "element": "金",
+    "fast": [
+     "金",
+     "金"
+    ]
+   },
+   {
+    "k": 5,
+    "n0": 10,
+    "n1": 11,
+    "jiazi": [
+     "甲戌",
+     "乙亥"
+    ],
+    "name": "山頭火",
+    "element": "火",
+    "fast": [
+     "火",
+     "火"
+    ]
+   },
+   {
+    "k": 6,
+    "n0": 12,
+    "n1": 13,
+    "jiazi": [
+     "丙子",
+     "丁丑"
+    ],
+    "name": "澗下水",
+    "element": "水",
+    "fast": [
+     "水",
+     "水"
+    ]
+   },
+   {
+    "k": 7,
+    "n0": 14,
+    "n1": 15,
+    "jiazi": [
+     "戊寅",
+     "己卯"
+    ],
+    "name": "城頭土",
+    "element": "土",
+    "fast": [
+     "土",
+     "土"
+    ]
+   },
+   {
+    "k": 8,
+    "n0": 16,
+    "n1": 17,
+    "jiazi": [
+     "庚辰",
+     "辛巳"
+    ],
+    "name": "白蠟金",
+    "element": "金",
+    "fast": [
+     "金",
+     "金"
+    ]
+   },
+   {
+    "k": 9,
+    "n0": 18,
+    "n1": 19,
+    "jiazi": [
+     "壬午",
+     "癸未"
+    ],
+    "name": "楊柳木",
+    "element": "木",
+    "fast": [
+     "木",
+     "木"
+    ]
+   },
+   {
+    "k": 10,
+    "n0": 20,
+    "n1": 21,
+    "jiazi": [
+     "甲申",
+     "乙酉"
+    ],
+    "name": "泉中水",
+    "element": "水",
+    "fast": [
+     "水",
+     "水"
+    ]
+   },
+   {
+    "k": 11,
+    "n0": 22,
+    "n1": 23,
+    "jiazi": [
+     "丙戌",
+     "丁亥"
+    ],
+    "name": "屋上土",
+    "element": "土",
+    "fast": [
+     "土",
+     "土"
+    ]
+   },
+   {
+    "k": 12,
+    "n0": 24,
+    "n1": 25,
+    "jiazi": [
+     "戊子",
+     "己丑"
+    ],
+    "name": "霹靂火",
+    "element": "火",
+    "fast": [
+     "火",
+     "火"
+    ]
+   },
+   {
+    "k": 13,
+    "n0": 26,
+    "n1": 27,
+    "jiazi": [
+     "庚寅",
+     "辛卯"
+    ],
+    "name": "松柏木",
+    "element": "木",
+    "fast": [
+     "木",
+     "木"
+    ]
+   },
+   {
+    "k": 14,
+    "n0": 28,
+    "n1": 29,
+    "jiazi": [
+     "壬辰",
+     "癸巳"
+    ],
+    "name": "長流水",
+    "element": "水",
+    "fast": [
+     "水",
+     "水"
+    ]
+   },
+   {
+    "k": 15,
+    "n0": 30,
+    "n1": 31,
+    "jiazi": [
+     "甲午",
+     "乙未"
+    ],
+    "name": "沙中金",
+    "element": "金",
+    "fast": [
+     "金",
+     "金"
+    ]
+   },
+   {
+    "k": 16,
+    "n0": 32,
+    "n1": 33,
+    "jiazi": [
+     "丙申",
+     "丁酉"
+    ],
+    "name": "山下火",
+    "element": "火",
+    "fast": [
+     "火",
+     "火"
+    ]
+   },
+   {
+    "k": 17,
+    "n0": 34,
+    "n1": 35,
+    "jiazi": [
+     "戊戌",
+     "己亥"
+    ],
+    "name": "平地木",
+    "element": "木",
+    "fast": [
+     "木",
+     "木"
+    ]
+   },
+   {
+    "k": 18,
+    "n0": 36,
+    "n1": 37,
+    "jiazi": [
+     "庚子",
+     "辛丑"
+    ],
+    "name": "壁上土",
+    "element": "土",
+    "fast": [
+     "土",
+     "土"
+    ]
+   },
+   {
+    "k": 19,
+    "n0": 38,
+    "n1": 39,
+    "jiazi": [
+     "壬寅",
+     "癸卯"
+    ],
+    "name": "金箔金",
+    "element": "金",
+    "fast": [
+     "金",
+     "金"
+    ]
+   },
+   {
+    "k": 20,
+    "n0": 40,
+    "n1": 41,
+    "jiazi": [
+     "甲辰",
+     "乙巳"
+    ],
+    "name": "覆燈火",
+    "element": "火",
+    "fast": [
+     "火",
+     "火"
+    ]
+   },
+   {
+    "k": 21,
+    "n0": 42,
+    "n1": 43,
+    "jiazi": [
+     "丙午",
+     "丁未"
+    ],
+    "name": "天河水",
+    "element": "水",
+    "fast": [
+     "水",
+     "水"
+    ]
+   },
+   {
+    "k": 22,
+    "n0": 44,
+    "n1": 45,
+    "jiazi": [
+     "戊申",
+     "己酉"
+    ],
+    "name": "大驛土",
+    "element": "土",
+    "fast": [
+     "土",
+     "土"
+    ]
+   },
+   {
+    "k": 23,
+    "n0": 46,
+    "n1": 47,
+    "jiazi": [
+     "庚戌",
+     "辛亥"
+    ],
+    "name": "釵釧金",
+    "element": "金",
+    "fast": [
+     "金",
+     "金"
+    ]
+   },
+   {
+    "k": 24,
+    "n0": 48,
+    "n1": 49,
+    "jiazi": [
+     "壬子",
+     "癸丑"
+    ],
+    "name": "桑柘木",
+    "element": "木",
+    "fast": [
+     "木",
+     "木"
+    ]
+   },
+   {
+    "k": 25,
+    "n0": 50,
+    "n1": 51,
+    "jiazi": [
+     "甲寅",
+     "乙卯"
+    ],
+    "name": "大溪水",
+    "element": "水",
+    "fast": [
+     "水",
+     "水"
+    ]
+   },
+   {
+    "k": 26,
+    "n0": 52,
+    "n1": 53,
+    "jiazi": [
+     "丙辰",
+     "丁巳"
+    ],
+    "name": "沙中土",
+    "element": "土",
+    "fast": [
+     "土",
+     "土"
+    ]
+   },
+   {
+    "k": 27,
+    "n0": 54,
+    "n1": 55,
+    "jiazi": [
+     "戊午",
+     "己未"
+    ],
+    "name": "天上火",
+    "element": "火",
+    "fast": [
+     "火",
+     "火"
+    ]
+   },
+   {
+    "k": 28,
+    "n0": 56,
+    "n1": 57,
+    "jiazi": [
+     "庚申",
+     "辛酉"
+    ],
+    "name": "石榴木",
+    "element": "木",
+    "fast": [
+     "木",
+     "木"
+    ]
+   },
+   {
+    "k": 29,
+    "n0": 58,
+    "n1": 59,
+    "jiazi": [
+     "壬戌",
+     "癸亥"
+    ],
+    "name": "大海水",
+    "element": "水",
+    "fast": [
+     "水",
+     "水"
+    ]
+   }
+  ],
+  "period": [
+   {
+    "n": 0,
+    "a": "甲子",
+    "b": "甲午",
+    "same_element": true,
+    "different_name": true,
+    "element": "金",
+    "name_a": "海中金",
+    "name_b": "沙中金"
+   },
+   {
+    "n": 1,
+    "a": "乙丑",
+    "b": "乙未",
+    "same_element": true,
+    "different_name": true,
+    "element": "金",
+    "name_a": "海中金",
+    "name_b": "沙中金"
+   },
+   {
+    "n": 2,
+    "a": "丙寅",
+    "b": "丙申",
+    "same_element": true,
+    "different_name": true,
+    "element": "火",
+    "name_a": "爐中火",
+    "name_b": "山下火"
+   },
+   {
+    "n": 3,
+    "a": "丁卯",
+    "b": "丁酉",
+    "same_element": true,
+    "different_name": true,
+    "element": "火",
+    "name_a": "爐中火",
+    "name_b": "山下火"
+   },
+   {
+    "n": 4,
+    "a": "戊辰",
+    "b": "戊戌",
+    "same_element": true,
+    "different_name": true,
+    "element": "木",
+    "name_a": "大林木",
+    "name_b": "平地木"
+   },
+   {
+    "n": 5,
+    "a": "己巳",
+    "b": "己亥",
+    "same_element": true,
+    "different_name": true,
+    "element": "木",
+    "name_a": "大林木",
+    "name_b": "平地木"
+   },
+   {
+    "n": 6,
+    "a": "庚午",
+    "b": "庚子",
+    "same_element": true,
+    "different_name": true,
+    "element": "土",
+    "name_a": "路旁土",
+    "name_b": "壁上土"
+   },
+   {
+    "n": 7,
+    "a": "辛未",
+    "b": "辛丑",
+    "same_element": true,
+    "different_name": true,
+    "element": "土",
+    "name_a": "路旁土",
+    "name_b": "壁上土"
+   },
+   {
+    "n": 8,
+    "a": "壬申",
+    "b": "壬寅",
+    "same_element": true,
+    "different_name": true,
+    "element": "金",
+    "name_a": "劍鋒金",
+    "name_b": "金箔金"
+   },
+   {
+    "n": 9,
+    "a": "癸酉",
+    "b": "癸卯",
+    "same_element": true,
+    "different_name": true,
+    "element": "金",
+    "name_a": "劍鋒金",
+    "name_b": "金箔金"
+   },
+   {
+    "n": 10,
+    "a": "甲戌",
+    "b": "甲辰",
+    "same_element": true,
+    "different_name": true,
+    "element": "火",
+    "name_a": "山頭火",
+    "name_b": "覆燈火"
+   },
+   {
+    "n": 11,
+    "a": "乙亥",
+    "b": "乙巳",
+    "same_element": true,
+    "different_name": true,
+    "element": "火",
+    "name_a": "山頭火",
+    "name_b": "覆燈火"
+   },
+   {
+    "n": 12,
+    "a": "丙子",
+    "b": "丙午",
+    "same_element": true,
+    "different_name": true,
+    "element": "水",
+    "name_a": "澗下水",
+    "name_b": "天河水"
+   },
+   {
+    "n": 13,
+    "a": "丁丑",
+    "b": "丁未",
+    "same_element": true,
+    "different_name": true,
+    "element": "水",
+    "name_a": "澗下水",
+    "name_b": "天河水"
+   },
+   {
+    "n": 14,
+    "a": "戊寅",
+    "b": "戊申",
+    "same_element": true,
+    "different_name": true,
+    "element": "土",
+    "name_a": "城頭土",
+    "name_b": "大驛土"
+   },
+   {
+    "n": 15,
+    "a": "己卯",
+    "b": "己酉",
+    "same_element": true,
+    "different_name": true,
+    "element": "土",
+    "name_a": "城頭土",
+    "name_b": "大驛土"
+   },
+   {
+    "n": 16,
+    "a": "庚辰",
+    "b": "庚戌",
+    "same_element": true,
+    "different_name": true,
+    "element": "金",
+    "name_a": "白蠟金",
+    "name_b": "釵釧金"
+   },
+   {
+    "n": 17,
+    "a": "辛巳",
+    "b": "辛亥",
+    "same_element": true,
+    "different_name": true,
+    "element": "金",
+    "name_a": "白蠟金",
+    "name_b": "釵釧金"
+   },
+   {
+    "n": 18,
+    "a": "壬午",
+    "b": "壬子",
+    "same_element": true,
+    "different_name": true,
+    "element": "木",
+    "name_a": "楊柳木",
+    "name_b": "桑柘木"
+   },
+   {
+    "n": 19,
+    "a": "癸未",
+    "b": "癸丑",
+    "same_element": true,
+    "different_name": true,
+    "element": "木",
+    "name_a": "楊柳木",
+    "name_b": "桑柘木"
+   },
+   {
+    "n": 20,
+    "a": "甲申",
+    "b": "甲寅",
+    "same_element": true,
+    "different_name": true,
+    "element": "水",
+    "name_a": "泉中水",
+    "name_b": "大溪水"
+   },
+   {
+    "n": 21,
+    "a": "乙酉",
+    "b": "乙卯",
+    "same_element": true,
+    "different_name": true,
+    "element": "水",
+    "name_a": "泉中水",
+    "name_b": "大溪水"
+   },
+   {
+    "n": 22,
+    "a": "丙戌",
+    "b": "丙辰",
+    "same_element": true,
+    "different_name": true,
+    "element": "土",
+    "name_a": "屋上土",
+    "name_b": "沙中土"
+   },
+   {
+    "n": 23,
+    "a": "丁亥",
+    "b": "丁巳",
+    "same_element": true,
+    "different_name": true,
+    "element": "土",
+    "name_a": "屋上土",
+    "name_b": "沙中土"
+   },
+   {
+    "n": 24,
+    "a": "戊子",
+    "b": "戊午",
+    "same_element": true,
+    "different_name": true,
+    "element": "火",
+    "name_a": "霹靂火",
+    "name_b": "天上火"
+   },
+   {
+    "n": 25,
+    "a": "己丑",
+    "b": "己未",
+    "same_element": true,
+    "different_name": true,
+    "element": "火",
+    "name_a": "霹靂火",
+    "name_b": "天上火"
+   },
+   {
+    "n": 26,
+    "a": "庚寅",
+    "b": "庚申",
+    "same_element": true,
+    "different_name": true,
+    "element": "木",
+    "name_a": "松柏木",
+    "name_b": "石榴木"
+   },
+   {
+    "n": 27,
+    "a": "辛卯",
+    "b": "辛酉",
+    "same_element": true,
+    "different_name": true,
+    "element": "木",
+    "name_a": "松柏木",
+    "name_b": "石榴木"
+   },
+   {
+    "n": 28,
+    "a": "壬辰",
+    "b": "壬戌",
+    "same_element": true,
+    "different_name": true,
+    "element": "水",
+    "name_a": "長流水",
+    "name_b": "大海水"
+   },
+   {
+    "n": 29,
+    "a": "癸巳",
+    "b": "癸亥",
+    "same_element": true,
+    "different_name": true,
+    "element": "水",
+    "name_a": "長流水",
+    "name_b": "大海水"
+   }
+  ],
+  "determined": {
+   "u_q→ne": true,
+   "e_q→ne": true,
+   "u→ne": false,
+   "q→ne": false,
+   "h_q→ne": false
+  },
+  "uq_table": {
+   "0-0": "木",
+   "0-1": "水",
+   "0-2": "金",
+   "0-3": "火",
+   "0-4": "水",
+   "0-5": "土",
+   "1-0": "火",
+   "1-1": "木",
+   "1-2": "土",
+   "1-3": "金",
+   "1-4": "木",
+   "1-5": "水",
+   "2-0": "金",
+   "2-1": "火",
+   "2-2": "水",
+   "2-3": "土",
+   "2-4": "火",
+   "2-5": "木",
+   "3-0": "土",
+   "3-1": "金",
+   "3-2": "木",
+   "3-3": "水",
+   "3-4": "金",
+   "3-5": "火",
+   "4-0": "水",
+   "4-1": "土",
+   "4-2": "火",
+   "4-3": "木",
+   "4-4": "土",
+   "4-5": "金"
+  },
+  "coset": {
+   "木": {
+    "count": 12,
+    "n_mod5": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "is_coset": false
+   },
+   "火": {
+    "count": 12,
+    "n_mod5": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "is_coset": false
+   },
+   "土": {
+    "count": 12,
+    "n_mod5": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "is_coset": false
+   },
+   "金": {
+    "count": 12,
+    "n_mod5": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "is_coset": false
+   },
+   "水": {
+    "count": 12,
+    "n_mod5": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "is_coset": false
+   }
+  },
+  "affine_fit": {
+   "eq_best_hits": 24,
+   "eq_best_coeff": [
+    2,
+    1,
+    1
+   ],
+   "uq_best_hits": 24,
+   "uq_best_coeff": [
+    3,
+    3,
+    2
+   ],
+   "perm_best_hits": 36,
+   "perm_best_coeff": [
+    2,
+    2
+   ]
+  }
+ },
+ "conversion": {
+  "model": "按已知属性过滤 60 柱表；返回唯一/歧义/无匹配；不做预测。",
+  "examples": [
+   {
+    "known": {
+     "u": 2,
+     "b": 0
+    },
+    "known_label": "五运=土，地支=子",
+    "status": "unique",
+    "candidates": [
+     "甲子"
+    ],
+    "n": 1
+   },
+   {
+    "known": {
+     "u": 3,
+     "b": 1
+    },
+    "known_label": "五运=金，地支=丑",
+    "status": "unique",
+    "candidates": [
+     "乙丑"
+    ],
+    "n": 1
+   },
+   {
+    "known": {
+     "H": 0,
+     "Q": 0,
+     "e": 0
+    },
+    "known_label": "三合=申子辰水局，司天=少陰君火，本五行=木",
+    "status": "unique",
+    "candidates": [
+     "甲子"
+    ],
+    "n": 1
+   },
+   {
+    "known": {
+     "p": 0,
+     "Nn": 0
+    },
+    "known_label": "阴阳=阳，纳音名=海中金",
+    "status": "unique",
+    "candidates": [
+     "甲子"
+    ],
+    "n": 1
+   },
+   {
+    "known": {
+     "p": 1,
+     "Nn": 0
+    },
+    "known_label": "阴阳=阴，纳音名=海中金",
+    "status": "unique",
+    "candidates": [
+     "乙丑"
+    ],
+    "n": 1
+   },
+   {
+    "known": {
+     "B": 4,
+     "H": 0,
+     "Ne": 3
+    },
+    "known_label": "支本五行=水，三合=申子辰水局，纳音=金",
+    "status": "unique",
+    "candidates": [
+     "甲子"
+    ],
+    "n": 1
+   },
+   {
+    "known": {
+     "H": 1,
+     "Q": 3,
+     "e": 1
+    },
+    "known_label": "三合=巳酉丑金局，司天=陽明燥金，本五行=火",
+    "status": "unique",
+    "candidates": [
+     "丁酉"
+    ],
+    "n": 1
+   },
+   {
+    "known": {
+     "e": 0,
+     "Nn": 0
+    },
+    "known_label": "本五行=木，纳音名=海中金",
+    "status": "ambiguous",
+    "candidates": [
+     "甲子",
+     "乙丑"
+    ],
+    "n": 2
+   }
+  ]
+ },
+ "joint": {
+  "attrs": {
+   "p": {
+    "label": "阴阳",
+    "states": 2,
+    "entropy": 1.0,
+    "max_preimage": 30,
+    "collision_states": 58,
+    "distribution": {
+     "0": 30,
+     "1": 30
+    }
+   },
+   "e": {
+    "label": "天干本五行",
+    "states": 5,
+    "entropy": 2.3219,
+    "max_preimage": 12,
+    "collision_states": 55,
+    "distribution": {
+     "0": 12,
+     "1": 12,
+     "2": 12,
+     "3": 12,
+     "4": 12
+    }
+   },
+   "u": {
+    "label": "五运",
+    "states": 5,
+    "entropy": 2.3219,
+    "max_preimage": 12,
+    "collision_states": 55,
+    "distribution": {
+     "0": 12,
+     "1": 12,
+     "2": 12,
+     "3": 12,
+     "4": 12
+    }
+   },
+   "B": {
+    "label": "地支本五行",
+    "states": 5,
+    "entropy": 2.2516,
+    "max_preimage": 20,
+    "collision_states": 55,
+    "distribution": {
+     "0": 10,
+     "1": 10,
+     "2": 20,
+     "3": 10,
+     "4": 10
+    }
+   },
+   "H": {
+    "label": "三合局",
+    "states": 4,
+    "entropy": 2.0,
+    "max_preimage": 15,
+    "collision_states": 56,
+    "distribution": {
+     "0": 15,
+     "1": 15,
+     "2": 15,
+     "3": 15
+    }
+   },
+   "Q": {
+    "label": "六气司天",
+    "states": 6,
+    "entropy": 2.585,
+    "max_preimage": 10,
+    "collision_states": 54,
+    "distribution": {
+     "0": 10,
+     "1": 10,
+     "2": 10,
+     "3": 10,
+     "4": 10,
+     "5": 10
+    }
+   },
+   "Ne": {
+    "label": "纳音五行",
+    "states": 5,
+    "entropy": 2.3219,
+    "max_preimage": 12,
+    "collision_states": 55,
+    "distribution": {
+     "0": 12,
+     "1": 12,
+     "2": 12,
+     "3": 12,
+     "4": 12
+    }
+   },
+   "Nn": {
+    "label": "纳音名",
+    "states": 30,
+    "entropy": 4.9069,
+    "max_preimage": 2,
+    "collision_states": 30,
+    "distribution": {
+     "0": 2,
+     "1": 2,
+     "2": 2,
+     "3": 2,
+     "4": 2,
+     "5": 2,
+     "6": 2,
+     "7": 2,
+     "8": 2,
+     "9": 2,
+     "10": 2,
+     "11": 2,
+     "12": 2,
+     "13": 2,
+     "14": 2,
+     "15": 2,
+     "16": 2,
+     "17": 2,
+     "18": 2,
+     "19": 2,
+     "20": 2,
+     "21": 2,
+     "22": 2,
+     "23": 2,
+     "24": 2,
+     "25": 2,
+     "26": 2,
+     "27": 2,
+     "28": 2,
+     "29": 2
+    }
+   }
+  },
+  "mi": {
+   "p-e": 0.0,
+   "p-u": 0.0,
+   "p-B": 0.0,
+   "p-H": 1.0,
+   "p-Q": 1.0,
+   "p-Ne": 0.0,
+   "p-Nn": 0.0,
+   "e-u": 1.3219,
+   "e-B": 0.0,
+   "e-H": 0.0,
+   "e-Q": 0.0,
+   "e-Ne": 0.737,
+   "e-Nn": 2.3219,
+   "u-B": 0.0,
+   "u-H": 0.0,
+   "u-Q": 0.0,
+   "u-Ne": 0.0703,
+   "u-Nn": 1.3219,
+   "B-H": 0.6667,
+   "B-Q": 1.585,
+   "B-Ne": 0.0,
+   "B-Nn": 1.585,
+   "H-Q": 1.0,
+   "H-Ne": 0.0,
+   "H-Nn": 1.0,
+   "Q-Ne": 0.0,
+   "Q-Nn": 1.585,
+   "Ne-Nn": 2.3219
+  },
+  "determines": {
+   "p": [],
+   "e": [],
+   "u": [],
+   "B": [],
+   "H": [
+    "p"
+   ],
+   "Q": [
+    "p"
+   ],
+   "Ne": [],
+   "Nn": [
+    "e",
+    "Ne"
+   ]
+  },
+  "minimal_complete": {
+   "2": [
+    [
+     "p",
+     "Nn"
+    ],
+    [
+     "u",
+     "Nn"
+    ],
+    [
+     "H",
+     "Nn"
+    ],
+    [
+     "Q",
+     "Nn"
+    ]
+   ],
+   "3": [
+    [
+     "e",
+     "B",
+     "H"
+    ],
+    [
+     "e",
+     "H",
+     "Q"
+    ],
+    [
+     "e",
+     "H",
+     "Ne"
+    ],
+    [
+     "u",
+     "B",
+     "H"
+    ],
+    [
+     "u",
+     "H",
+     "Q"
+    ],
+    [
+     "u",
+     "H",
+     "Ne"
+    ],
+    [
+     "B",
+     "H",
+     "Ne"
+    ],
+    [
+     "H",
+     "Q",
+     "Ne"
+    ]
+   ]
+  },
+  "element_minimal_complete": {
+   "3": [
+    [
+     "e",
+     "B",
+     "H"
+    ],
+    [
+     "e",
+     "H",
+     "Q"
+    ],
+    [
+     "e",
+     "H",
+     "Ne"
+    ],
+    [
+     "u",
+     "B",
+     "H"
+    ],
+    [
+     "u",
+     "H",
+     "Q"
+    ],
+    [
+     "u",
+     "H",
+     "Ne"
+    ],
+    [
+     "B",
+     "H",
+     "Ne"
+    ],
+    [
+     "H",
+     "Q",
+     "Ne"
+    ]
+   ]
+  },
+  "distinct_element_counts": {
+   "2": 4,
+   "3": 29,
+   "4": 23,
+   "5": 4
+  },
+  "all_five": [
+   "甲子",
+   "丁丑",
+   "甲申",
+   "癸丑"
+  ],
+  "conflict_rank": [
+   {
+    "jiazi": "丙申",
+    "n": 32,
+    "distinct": 3,
+    "conflicts": 9,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "火",
+     "五运": "水",
+     "地支本五行": "金",
+     "三合局": "水",
+     "司天五行": "火",
+     "纳音五行": "火"
+    }
+   },
+   {
+    "jiazi": "丁酉",
+    "n": 33,
+    "distinct": 3,
+    "conflicts": 9,
+    "conflict_pairs": [
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Ne"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "火",
+     "五运": "木",
+     "地支本五行": "金",
+     "三合局": "金",
+     "司天五行": "金",
+     "纳音五行": "火"
+    }
+   },
+   {
+    "jiazi": "丙辰",
+    "n": 52,
+    "distinct": 3,
+    "conflicts": 9,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "He"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "火",
+     "五运": "水",
+     "地支本五行": "土",
+     "三合局": "水",
+     "司天五行": "水",
+     "纳音五行": "土"
+    }
+   },
+   {
+    "jiazi": "戊辰",
+    "n": 4,
+    "distinct": 4,
+    "conflicts": 8,
+    "conflict_pairs": [
+     [
+      "e",
+      "He"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "B",
+      "He"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "B",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "土",
+     "五运": "火",
+     "地支本五行": "土",
+     "三合局": "水",
+     "司天五行": "水",
+     "纳音五行": "木"
+    }
+   },
+   {
+    "jiazi": "甲辰",
+    "n": 40,
+    "distinct": 4,
+    "conflicts": 8,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "B",
+      "He"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "木",
+     "五运": "土",
+     "地支本五行": "土",
+     "三合局": "水",
+     "司天五行": "水",
+     "纳音五行": "火"
+    }
+   },
+   {
+    "jiazi": "己卯",
+    "n": 15,
+    "distinct": 3,
+    "conflicts": 8,
+    "conflict_pairs": [
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "土",
+     "五运": "土",
+     "地支本五行": "木",
+     "三合局": "木",
+     "司天五行": "金",
+     "纳音五行": "土"
+    }
+   },
+   {
+    "jiazi": "丙戌",
+    "n": 22,
+    "distinct": 3,
+    "conflicts": 8,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "火",
+     "五运": "水",
+     "地支本五行": "土",
+     "三合局": "火",
+     "司天五行": "水",
+     "纳音五行": "土"
+    }
+   },
+   {
+    "jiazi": "戊子",
+    "n": 24,
+    "distinct": 3,
+    "conflicts": 8,
+    "conflict_pairs": [
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "土",
+     "五运": "火",
+     "地支本五行": "水",
+     "三合局": "水",
+     "司天五行": "火",
+     "纳音五行": "火"
+    }
+   },
+   {
+    "jiazi": "庚寅",
+    "n": 26,
+    "distinct": 3,
+    "conflicts": 8,
+    "conflict_pairs": [
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "u",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "金",
+     "五运": "金",
+     "地支本五行": "木",
+     "三合局": "火",
+     "司天五行": "火",
+     "纳音五行": "木"
+    }
+   },
+   {
+    "jiazi": "乙未",
+    "n": 31,
+    "distinct": 3,
+    "conflicts": 8,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "B",
+      "He"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "木",
+     "五运": "金",
+     "地支本五行": "土",
+     "三合局": "木",
+     "司天五行": "土",
+     "纳音五行": "金"
+    }
+   },
+   {
+    "jiazi": "己亥",
+    "n": 35,
+    "distinct": 3,
+    "conflicts": 8,
+    "conflict_pairs": [
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "u",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "土",
+     "五运": "土",
+     "地支本五行": "水",
+     "三合局": "木",
+     "司天五行": "木",
+     "纳音五行": "木"
+    }
+   },
+   {
+    "jiazi": "乙巳",
+    "n": 41,
+    "distinct": 3,
+    "conflicts": 8,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "He"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "木",
+     "五运": "金",
+     "地支本五行": "火",
+     "三合局": "金",
+     "司天五行": "木",
+     "纳音五行": "火"
+    }
+   },
+   {
+    "jiazi": "丙子",
+    "n": 12,
+    "distinct": 2,
+    "conflicts": 8,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "火",
+     "五运": "水",
+     "地支本五行": "水",
+     "三合局": "水",
+     "司天五行": "火",
+     "纳音五行": "水"
+    }
+   },
+   {
+    "jiazi": "丙午",
+    "n": 42,
+    "distinct": 2,
+    "conflicts": 8,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Ne"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "火",
+     "五运": "水",
+     "地支本五行": "火",
+     "三合局": "火",
+     "司天五行": "火",
+     "纳音五行": "水"
+    }
+   },
+   {
+    "jiazi": "甲子",
+    "n": 0,
+    "distinct": 5,
+    "conflicts": 7,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "木",
+     "五运": "土",
+     "地支本五行": "水",
+     "三合局": "水",
+     "司天五行": "火",
+     "纳音五行": "金"
+    }
+   },
+   {
+    "jiazi": "丁丑",
+    "n": 13,
+    "distinct": 5,
+    "conflicts": 7,
+    "conflict_pairs": [
+     [
+      "e",
+      "He"
+     ],
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "火",
+     "五运": "木",
+     "地支本五行": "土",
+     "三合局": "金",
+     "司天五行": "土",
+     "纳音五行": "水"
+    }
+   },
+   {
+    "jiazi": "甲申",
+    "n": 20,
+    "distinct": 5,
+    "conflicts": 7,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "木",
+     "五运": "土",
+     "地支本五行": "金",
+     "三合局": "水",
+     "司天五行": "火",
+     "纳音五行": "水"
+    }
+   },
+   {
+    "jiazi": "癸丑",
+    "n": 49,
+    "distinct": 5,
+    "conflicts": 7,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Ne"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "水",
+     "五运": "火",
+     "地支本五行": "土",
+     "三合局": "金",
+     "司天五行": "土",
+     "纳音五行": "木"
+    }
+   },
+   {
+    "jiazi": "己巳",
+    "n": 5,
+    "distinct": 4,
+    "conflicts": 7,
+    "conflict_pairs": [
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "He"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "土",
+     "五运": "土",
+     "地支本五行": "火",
+     "三合局": "金",
+     "司天五行": "木",
+     "纳音五行": "木"
+    }
+   },
+   {
+    "jiazi": "辛未",
+    "n": 7,
+    "distinct": 4,
+    "conflicts": 7,
+    "conflict_pairs": [
+     [
+      "e",
+      "He"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "He"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "金",
+     "五运": "水",
+     "地支本五行": "土",
+     "三合局": "木",
+     "司天五行": "土",
+     "纳音五行": "土"
+    }
+   },
+   {
+    "jiazi": "辛巳",
+    "n": 17,
+    "distinct": 4,
+    "conflicts": 7,
+    "conflict_pairs": [
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "B",
+      "He"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "金",
+     "五运": "水",
+     "地支本五行": "火",
+     "三合局": "金",
+     "司天五行": "木",
+     "纳音五行": "金"
+    }
+   },
+   {
+    "jiazi": "癸未",
+    "n": 19,
+    "distinct": 4,
+    "conflicts": 7,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "B",
+      "He"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "水",
+     "五运": "火",
+     "地支本五行": "土",
+     "三合局": "木",
+     "司天五行": "土",
+     "纳音五行": "木"
+    }
+   },
+   {
+    "jiazi": "癸巳",
+    "n": 29,
+    "distinct": 4,
+    "conflicts": 7,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "He"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Qe"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "水",
+     "五运": "火",
+     "地支本五行": "火",
+     "三合局": "金",
+     "司天五行": "木",
+     "纳音五行": "水"
+    }
+   },
+   {
+    "jiazi": "癸卯",
+    "n": 39,
+    "distinct": 4,
+    "conflicts": 7,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "水",
+     "五运": "火",
+     "地支本五行": "木",
+     "三合局": "木",
+     "司天五行": "金",
+     "纳音五行": "金"
+    }
+   },
+   {
+    "jiazi": "丁未",
+    "n": 43,
+    "distinct": 4,
+    "conflicts": 7,
+    "conflict_pairs": [
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "B",
+      "He"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "火",
+     "五运": "木",
+     "地支本五行": "土",
+     "三合局": "木",
+     "司天五行": "土",
+     "纳音五行": "水"
+    }
+   },
+   {
+    "jiazi": "庚申",
+    "n": 56,
+    "distinct": 4,
+    "conflicts": 7,
+    "conflict_pairs": [
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Qe"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "金",
+     "五运": "金",
+     "地支本五行": "金",
+     "三合局": "水",
+     "司天五行": "火",
+     "纳音五行": "木"
+    }
+   },
+   {
+    "jiazi": "壬戌",
+    "n": 58,
+    "distinct": 4,
+    "conflicts": 7,
+    "conflict_pairs": [
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "水",
+     "五运": "木",
+     "地支本五行": "土",
+     "三合局": "火",
+     "司天五行": "水",
+     "纳音五行": "水"
+    }
+   },
+   {
+    "jiazi": "壬申",
+    "n": 8,
+    "distinct": 4,
+    "conflicts": 6,
+    "conflict_pairs": [
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "水",
+     "五运": "木",
+     "地支本五行": "金",
+     "三合局": "水",
+     "司天五行": "火",
+     "纳音五行": "金"
+    }
+   },
+   {
+    "jiazi": "甲戌",
+    "n": 10,
+    "distinct": 4,
+    "conflicts": 6,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "B"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "木",
+     "五运": "土",
+     "地支本五行": "土",
+     "三合局": "火",
+     "司天五行": "水",
+     "纳音五行": "火"
+    }
+   },
+   {
+    "jiazi": "戊戌",
+    "n": 34,
+    "distinct": 4,
+    "conflicts": 6,
+    "conflict_pairs": [
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Qe"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "土",
+     "五运": "火",
+     "地支本五行": "土",
+     "三合局": "火",
+     "司天五行": "水",
+     "纳音五行": "木"
+    }
+   },
+   {
+    "jiazi": "庚子",
+    "n": 36,
+    "distinct": 4,
+    "conflicts": 6,
+    "conflict_pairs": [
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "金",
+     "五运": "金",
+     "地支本五行": "水",
+     "三合局": "水",
+     "司天五行": "火",
+     "纳音五行": "土"
+    }
+   },
+   {
+    "jiazi": "壬寅",
+    "n": 38,
+    "distinct": 4,
+    "conflicts": 6,
+    "conflict_pairs": [
+     [
+      "e",
+      "He"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Ne"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "水",
+     "五运": "木",
+     "地支本五行": "木",
+     "三合局": "火",
+     "司天五行": "火",
+     "纳音五行": "金"
+    }
+   },
+   {
+    "jiazi": "戊申",
+    "n": 44,
+    "distinct": 4,
+    "conflicts": 6,
+    "conflict_pairs": [
+     [
+      "e",
+      "He"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "土",
+     "五运": "火",
+     "地支本五行": "金",
+     "三合局": "水",
+     "司天五行": "火",
+     "纳音五行": "土"
+    }
+   },
+   {
+    "jiazi": "丁巳",
+    "n": 53,
+    "distinct": 4,
+    "conflicts": 6,
+    "conflict_pairs": [
+     [
+      "e",
+      "He"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "He"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "火",
+     "五运": "木",
+     "地支本五行": "火",
+     "三合局": "金",
+     "司天五行": "木",
+     "纳音五行": "土"
+    }
+   },
+   {
+    "jiazi": "庚午",
+    "n": 6,
+    "distinct": 3,
+    "conflicts": 6,
+    "conflict_pairs": [
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Qe"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "金",
+     "五运": "金",
+     "地支本五行": "火",
+     "三合局": "火",
+     "司天五行": "火",
+     "纳音五行": "土"
+    }
+   },
+   {
+    "jiazi": "辛卯",
+    "n": 27,
+    "distinct": 3,
+    "conflicts": 6,
+    "conflict_pairs": [
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "金",
+     "五运": "水",
+     "地支本五行": "木",
+     "三合局": "木",
+     "司天五行": "金",
+     "纳音五行": "木"
+    }
+   },
+   {
+    "jiazi": "乙卯",
+    "n": 51,
+    "distinct": 3,
+    "conflicts": 6,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "He",
+      "Qe"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "木",
+     "五运": "金",
+     "地支本五行": "木",
+     "三合局": "木",
+     "司天五行": "金",
+     "纳音五行": "水"
+    }
+   },
+   {
+    "jiazi": "乙亥",
+    "n": 11,
+    "distinct": 4,
+    "conflicts": 5,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "木",
+     "五运": "金",
+     "地支本五行": "水",
+     "三合局": "木",
+     "司天五行": "木",
+     "纳音五行": "火"
+    }
+   },
+   {
+    "jiazi": "丁亥",
+    "n": 23,
+    "distinct": 4,
+    "conflicts": 5,
+    "conflict_pairs": [
+     [
+      "e",
+      "B"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Ne"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "火",
+     "五运": "木",
+     "地支本五行": "水",
+     "三合局": "木",
+     "司天五行": "木",
+     "纳音五行": "土"
+    }
+   },
+   {
+    "jiazi": "甲午",
+    "n": 30,
+    "distinct": 4,
+    "conflicts": 5,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Ne"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "木",
+     "五运": "土",
+     "地支本五行": "火",
+     "三合局": "火",
+     "司天五行": "火",
+     "纳音五行": "金"
+    }
+   },
+   {
+    "jiazi": "庚戌",
+    "n": 46,
+    "distinct": 4,
+    "conflicts": 5,
+    "conflict_pairs": [
+     [
+      "e",
+      "He"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "金",
+     "五运": "金",
+     "地支本五行": "土",
+     "三合局": "火",
+     "司天五行": "水",
+     "纳音五行": "金"
+    }
+   },
+   {
+    "jiazi": "甲寅",
+    "n": 50,
+    "distinct": 4,
+    "conflicts": 5,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "Ne"
+     ],
+     [
+      "He",
+      "Ne"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "木",
+     "五运": "土",
+     "地支本五行": "木",
+     "三合局": "火",
+     "司天五行": "火",
+     "纳音五行": "水"
+    }
+   },
+   {
+    "jiazi": "乙丑",
+    "n": 1,
+    "distinct": 3,
+    "conflicts": 5,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "e",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "木",
+     "五运": "金",
+     "地支本五行": "土",
+     "三合局": "金",
+     "司天五行": "土",
+     "纳音五行": "金"
+    }
+   },
+   {
+    "jiazi": "丁卯",
+    "n": 3,
+    "distinct": 3,
+    "conflicts": 5,
+    "conflict_pairs": [
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "He",
+      "Qe"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "火",
+     "五运": "木",
+     "地支本五行": "木",
+     "三合局": "木",
+     "司天五行": "金",
+     "纳音五行": "火"
+    }
+   },
+   {
+    "jiazi": "癸酉",
+    "n": 9,
+    "distinct": 3,
+    "conflicts": 5,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "u",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "水",
+     "五运": "火",
+     "地支本五行": "金",
+     "三合局": "金",
+     "司天五行": "金",
+     "纳音五行": "金"
+    }
+   },
+   {
+    "jiazi": "壬辰",
+    "n": 28,
+    "distinct": 3,
+    "conflicts": 5,
+    "conflict_pairs": [
+     [
+      "e",
+      "B"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "B",
+      "He"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "B",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "水",
+     "五运": "木",
+     "地支本五行": "土",
+     "三合局": "水",
+     "司天五行": "水",
+     "纳音五行": "水"
+    }
+   },
+   {
+    "jiazi": "丙寅",
+    "n": 2,
+    "distinct": 3,
+    "conflicts": 4,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "u",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "火",
+     "五运": "水",
+     "地支本五行": "木",
+     "三合局": "火",
+     "司天五行": "火",
+     "纳音五行": "火"
+    }
+   },
+   {
+    "jiazi": "乙酉",
+    "n": 21,
+    "distinct": 3,
+    "conflicts": 4,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "e",
+      "Qe"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "木",
+     "五运": "金",
+     "地支本五行": "金",
+     "三合局": "金",
+     "司天五行": "金",
+     "纳音五行": "水"
+    }
+   },
+   {
+    "jiazi": "辛亥",
+    "n": 47,
+    "distinct": 3,
+    "conflicts": 4,
+    "conflict_pairs": [
+     [
+      "e",
+      "He"
+     ],
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "He",
+      "Ne"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "金",
+     "五运": "水",
+     "地支本五行": "水",
+     "三合局": "木",
+     "司天五行": "木",
+     "纳音五行": "金"
+    }
+   },
+   {
+    "jiazi": "己未",
+    "n": 55,
+    "distinct": 3,
+    "conflicts": 4,
+    "conflict_pairs": [
+     [
+      "e",
+      "He"
+     ],
+     [
+      "u",
+      "He"
+     ],
+     [
+      "B",
+      "He"
+     ],
+     [
+      "He",
+      "Qe"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "土",
+     "五运": "土",
+     "地支本五行": "土",
+     "三合局": "木",
+     "司天五行": "土",
+     "纳音五行": "火"
+    }
+   },
+   {
+    "jiazi": "辛酉",
+    "n": 57,
+    "distinct": 3,
+    "conflicts": 4,
+    "conflict_pairs": [
+     [
+      "e",
+      "Ne"
+     ],
+     [
+      "B",
+      "Ne"
+     ],
+     [
+      "He",
+      "Ne"
+     ],
+     [
+      "Qe",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "金",
+     "五运": "水",
+     "地支本五行": "金",
+     "三合局": "金",
+     "司天五行": "金",
+     "纳音五行": "木"
+    }
+   },
+   {
+    "jiazi": "壬午",
+    "n": 18,
+    "distinct": 3,
+    "conflicts": 3,
+    "conflict_pairs": [
+     [
+      "e",
+      "B"
+     ],
+     [
+      "e",
+      "He"
+     ],
+     [
+      "e",
+      "Qe"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "水",
+     "五运": "木",
+     "地支本五行": "火",
+     "三合局": "火",
+     "司天五行": "火",
+     "纳音五行": "木"
+    }
+   },
+   {
+    "jiazi": "辛丑",
+    "n": 37,
+    "distinct": 3,
+    "conflicts": 3,
+    "conflict_pairs": [
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "Qe"
+     ],
+     [
+      "u",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "金",
+     "五运": "水",
+     "地支本五行": "土",
+     "三合局": "金",
+     "司天五行": "土",
+     "纳音五行": "土"
+    }
+   },
+   {
+    "jiazi": "壬子",
+    "n": 48,
+    "distinct": 3,
+    "conflicts": 3,
+    "conflict_pairs": [
+     [
+      "e",
+      "Qe"
+     ],
+     [
+      "B",
+      "Qe"
+     ],
+     [
+      "He",
+      "Qe"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "水",
+     "五运": "木",
+     "地支本五行": "水",
+     "三合局": "水",
+     "司天五行": "火",
+     "纳音五行": "木"
+    }
+   },
+   {
+    "jiazi": "癸亥",
+    "n": 59,
+    "distinct": 3,
+    "conflicts": 3,
+    "conflict_pairs": [
+     [
+      "e",
+      "u"
+     ],
+     [
+      "u",
+      "B"
+     ],
+     [
+      "u",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "水",
+     "五运": "火",
+     "地支本五行": "水",
+     "三合局": "木",
+     "司天五行": "木",
+     "纳音五行": "水"
+    }
+   },
+   {
+    "jiazi": "戊寅",
+    "n": 14,
+    "distinct": 3,
+    "conflicts": 2,
+    "conflict_pairs": [
+     [
+      "e",
+      "B"
+     ],
+     [
+      "B",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "土",
+     "五运": "火",
+     "地支本五行": "木",
+     "三合局": "火",
+     "司天五行": "火",
+     "纳音五行": "土"
+    }
+   },
+   {
+    "jiazi": "庚辰",
+    "n": 16,
+    "distinct": 3,
+    "conflicts": 2,
+    "conflict_pairs": [
+     [
+      "B",
+      "He"
+     ],
+     [
+      "B",
+      "Qe"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "金",
+     "五运": "金",
+     "地支本五行": "土",
+     "三合局": "水",
+     "司天五行": "水",
+     "纳音五行": "金"
+    }
+   },
+   {
+    "jiazi": "己丑",
+    "n": 25,
+    "distinct": 3,
+    "conflicts": 1,
+    "conflict_pairs": [
+     [
+      "He",
+      "Ne"
+     ]
+    ],
+    "elements": {
+     "天干本五行": "土",
+     "五运": "土",
+     "地支本五行": "土",
+     "三合局": "金",
+     "司天五行": "土",
+     "纳音五行": "火"
+    }
+   },
+   {
+    "jiazi": "己酉",
+    "n": 45,
+    "distinct": 2,
+    "conflicts": 0,
+    "conflict_pairs": [],
+    "elements": {
+     "天干本五行": "土",
+     "五运": "土",
+     "地支本五行": "金",
+     "三合局": "金",
+     "司天五行": "金",
+     "纳音五行": "土"
+    }
+   },
+   {
+    "jiazi": "戊午",
+    "n": 54,
+    "distinct": 2,
+    "conflicts": 0,
+    "conflict_pairs": [],
+    "elements": {
+     "天干本五行": "土",
+     "五运": "火",
+     "地支本五行": "火",
+     "三合局": "火",
+     "司天五行": "火",
+     "纳音五行": "火"
+    }
+   }
+  ],
+  "pair_relations": {
+   "e-u": {
+    "label": "天干本五行 / 五运",
+    "counts": {
+     "同": 12,
+     "生": 12,
+     "克": 12,
+     "被生": 12,
+     "被克": 12
+    }
+   },
+   "e-B": {
+    "label": "天干本五行 / 地支本五行",
+    "counts": {
+     "同": 12,
+     "生": 12,
+     "克": 12,
+     "被生": 12,
+     "被克": 12
+    }
+   },
+   "e-He": {
+    "label": "天干本五行 / 三合局",
+    "counts": {
+     "同": 12,
+     "生": 12,
+     "克": 12,
+     "被生": 12,
+     "被克": 12
+    }
+   },
+   "e-Qe": {
+    "label": "天干本五行 / 司天五行",
+    "counts": {
+     "同": 12,
+     "生": 12,
+     "克": 12,
+     "被生": 12,
+     "被克": 12
+    }
+   },
+   "e-Ne": {
+    "label": "天干本五行 / 纳音五行",
+    "counts": {
+     "同": 16,
+     "生": 12,
+     "克": 4,
+     "被生": 16,
+     "被克": 12
+    }
+   },
+   "u-B": {
+    "label": "五运 / 地支本五行",
+    "counts": {
+     "同": 12,
+     "生": 12,
+     "克": 12,
+     "被生": 12,
+     "被克": 12
+    }
+   },
+   "u-He": {
+    "label": "五运 / 三合局",
+    "counts": {
+     "同": 12,
+     "生": 12,
+     "克": 12,
+     "被生": 12,
+     "被克": 12
+    }
+   },
+   "u-Qe": {
+    "label": "五运 / 司天五行",
+    "counts": {
+     "同": 12,
+     "生": 12,
+     "克": 12,
+     "被生": 12,
+     "被克": 12
+    }
+   },
+   "u-Ne": {
+    "label": "五运 / 纳音五行",
+    "counts": {
+     "同": 12,
+     "生": 10,
+     "克": 10,
+     "被生": 16,
+     "被克": 12
+    }
+   },
+   "B-He": {
+    "label": "地支本五行 / 三合局",
+    "counts": {
+     "同": 20,
+     "生": 20,
+     "克": 10,
+     "被生": 5,
+     "被克": 5
+    }
+   },
+   "B-Qe": {
+    "label": "地支本五行 / 司天五行",
+    "counts": {
+     "同": 20,
+     "生": 10,
+     "克": 15,
+     "被生": 5,
+     "被克": 10
+    }
+   },
+   "B-Ne": {
+    "label": "地支本五行 / 纳音五行",
+    "counts": {
+     "同": 12,
+     "生": 12,
+     "克": 12,
+     "被生": 12,
+     "被克": 12
+    }
+   },
+   "He-Qe": {
+    "label": "三合局 / 司天五行",
+    "counts": {
+     "同": 25,
+     "生": 0,
+     "克": 20,
+     "被生": 5,
+     "被克": 10
+    }
+   },
+   "He-Ne": {
+    "label": "三合局 / 纳音五行",
+    "counts": {
+     "同": 12,
+     "生": 12,
+     "克": 12,
+     "被生": 12,
+     "被克": 12
+    }
+   },
+   "Qe-Ne": {
+    "label": "司天五行 / 纳音五行",
+    "counts": {
+     "同": 12,
+     "生": 12,
+     "克": 12,
+     "被生": 12,
+     "被克": 12
+    }
+   }
+  }
+ },
+ "jiazi": [
+  {
+   "n": 0,
+   "jiazi": "甲子",
+   "s": 0,
+   "stem": "甲",
+   "b": 0,
+   "branch": "子",
+   "e": 0,
+   "e_name": "木",
+   "p": 0,
+   "p_name": "阳",
+   "u": 2,
+   "u_name": "土",
+   "B": 4,
+   "B_name": "水",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 0,
+   "Q_name": "少陰君火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 3,
+   "Ne_name": "金",
+   "Nn": 0,
+   "Nn_name": "海中金"
+  },
+  {
+   "n": 1,
+   "jiazi": "乙丑",
+   "s": 1,
+   "stem": "乙",
+   "b": 1,
+   "branch": "丑",
+   "e": 0,
+   "e_name": "木",
+   "p": 1,
+   "p_name": "阴",
+   "u": 3,
+   "u_name": "金",
+   "B": 2,
+   "B_name": "土",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 1,
+   "Q_name": "太陰濕土",
+   "Qe": 2,
+   "Qe_name": "土",
+   "Ne": 3,
+   "Ne_name": "金",
+   "Nn": 0,
+   "Nn_name": "海中金"
+  },
+  {
+   "n": 2,
+   "jiazi": "丙寅",
+   "s": 2,
+   "stem": "丙",
+   "b": 2,
+   "branch": "寅",
+   "e": 1,
+   "e_name": "火",
+   "p": 0,
+   "p_name": "阳",
+   "u": 4,
+   "u_name": "水",
+   "B": 0,
+   "B_name": "木",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 2,
+   "Q_name": "少陽相火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 1,
+   "Ne_name": "火",
+   "Nn": 1,
+   "Nn_name": "爐中火"
+  },
+  {
+   "n": 3,
+   "jiazi": "丁卯",
+   "s": 3,
+   "stem": "丁",
+   "b": 3,
+   "branch": "卯",
+   "e": 1,
+   "e_name": "火",
+   "p": 1,
+   "p_name": "阴",
+   "u": 0,
+   "u_name": "木",
+   "B": 0,
+   "B_name": "木",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 3,
+   "Q_name": "陽明燥金",
+   "Qe": 3,
+   "Qe_name": "金",
+   "Ne": 1,
+   "Ne_name": "火",
+   "Nn": 1,
+   "Nn_name": "爐中火"
+  },
+  {
+   "n": 4,
+   "jiazi": "戊辰",
+   "s": 4,
+   "stem": "戊",
+   "b": 4,
+   "branch": "辰",
+   "e": 2,
+   "e_name": "土",
+   "p": 0,
+   "p_name": "阳",
+   "u": 1,
+   "u_name": "火",
+   "B": 2,
+   "B_name": "土",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 4,
+   "Q_name": "太陽寒水",
+   "Qe": 4,
+   "Qe_name": "水",
+   "Ne": 0,
+   "Ne_name": "木",
+   "Nn": 2,
+   "Nn_name": "大林木"
+  },
+  {
+   "n": 5,
+   "jiazi": "己巳",
+   "s": 5,
+   "stem": "己",
+   "b": 5,
+   "branch": "巳",
+   "e": 2,
+   "e_name": "土",
+   "p": 1,
+   "p_name": "阴",
+   "u": 2,
+   "u_name": "土",
+   "B": 1,
+   "B_name": "火",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 5,
+   "Q_name": "厥陰風木",
+   "Qe": 0,
+   "Qe_name": "木",
+   "Ne": 0,
+   "Ne_name": "木",
+   "Nn": 2,
+   "Nn_name": "大林木"
+  },
+  {
+   "n": 6,
+   "jiazi": "庚午",
+   "s": 6,
+   "stem": "庚",
+   "b": 6,
+   "branch": "午",
+   "e": 3,
+   "e_name": "金",
+   "p": 0,
+   "p_name": "阳",
+   "u": 3,
+   "u_name": "金",
+   "B": 1,
+   "B_name": "火",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 0,
+   "Q_name": "少陰君火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 2,
+   "Ne_name": "土",
+   "Nn": 3,
+   "Nn_name": "路旁土"
+  },
+  {
+   "n": 7,
+   "jiazi": "辛未",
+   "s": 7,
+   "stem": "辛",
+   "b": 7,
+   "branch": "未",
+   "e": 3,
+   "e_name": "金",
+   "p": 1,
+   "p_name": "阴",
+   "u": 4,
+   "u_name": "水",
+   "B": 2,
+   "B_name": "土",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 1,
+   "Q_name": "太陰濕土",
+   "Qe": 2,
+   "Qe_name": "土",
+   "Ne": 2,
+   "Ne_name": "土",
+   "Nn": 3,
+   "Nn_name": "路旁土"
+  },
+  {
+   "n": 8,
+   "jiazi": "壬申",
+   "s": 8,
+   "stem": "壬",
+   "b": 8,
+   "branch": "申",
+   "e": 4,
+   "e_name": "水",
+   "p": 0,
+   "p_name": "阳",
+   "u": 0,
+   "u_name": "木",
+   "B": 3,
+   "B_name": "金",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 2,
+   "Q_name": "少陽相火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 3,
+   "Ne_name": "金",
+   "Nn": 4,
+   "Nn_name": "劍鋒金"
+  },
+  {
+   "n": 9,
+   "jiazi": "癸酉",
+   "s": 9,
+   "stem": "癸",
+   "b": 9,
+   "branch": "酉",
+   "e": 4,
+   "e_name": "水",
+   "p": 1,
+   "p_name": "阴",
+   "u": 1,
+   "u_name": "火",
+   "B": 3,
+   "B_name": "金",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 3,
+   "Q_name": "陽明燥金",
+   "Qe": 3,
+   "Qe_name": "金",
+   "Ne": 3,
+   "Ne_name": "金",
+   "Nn": 4,
+   "Nn_name": "劍鋒金"
+  },
+  {
+   "n": 10,
+   "jiazi": "甲戌",
+   "s": 0,
+   "stem": "甲",
+   "b": 10,
+   "branch": "戌",
+   "e": 0,
+   "e_name": "木",
+   "p": 0,
+   "p_name": "阳",
+   "u": 2,
+   "u_name": "土",
+   "B": 2,
+   "B_name": "土",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 4,
+   "Q_name": "太陽寒水",
+   "Qe": 4,
+   "Qe_name": "水",
+   "Ne": 1,
+   "Ne_name": "火",
+   "Nn": 5,
+   "Nn_name": "山頭火"
+  },
+  {
+   "n": 11,
+   "jiazi": "乙亥",
+   "s": 1,
+   "stem": "乙",
+   "b": 11,
+   "branch": "亥",
+   "e": 0,
+   "e_name": "木",
+   "p": 1,
+   "p_name": "阴",
+   "u": 3,
+   "u_name": "金",
+   "B": 4,
+   "B_name": "水",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 5,
+   "Q_name": "厥陰風木",
+   "Qe": 0,
+   "Qe_name": "木",
+   "Ne": 1,
+   "Ne_name": "火",
+   "Nn": 5,
+   "Nn_name": "山頭火"
+  },
+  {
+   "n": 12,
+   "jiazi": "丙子",
+   "s": 2,
+   "stem": "丙",
+   "b": 0,
+   "branch": "子",
+   "e": 1,
+   "e_name": "火",
+   "p": 0,
+   "p_name": "阳",
+   "u": 4,
+   "u_name": "水",
+   "B": 4,
+   "B_name": "水",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 0,
+   "Q_name": "少陰君火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 4,
+   "Ne_name": "水",
+   "Nn": 6,
+   "Nn_name": "澗下水"
+  },
+  {
+   "n": 13,
+   "jiazi": "丁丑",
+   "s": 3,
+   "stem": "丁",
+   "b": 1,
+   "branch": "丑",
+   "e": 1,
+   "e_name": "火",
+   "p": 1,
+   "p_name": "阴",
+   "u": 0,
+   "u_name": "木",
+   "B": 2,
+   "B_name": "土",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 1,
+   "Q_name": "太陰濕土",
+   "Qe": 2,
+   "Qe_name": "土",
+   "Ne": 4,
+   "Ne_name": "水",
+   "Nn": 6,
+   "Nn_name": "澗下水"
+  },
+  {
+   "n": 14,
+   "jiazi": "戊寅",
+   "s": 4,
+   "stem": "戊",
+   "b": 2,
+   "branch": "寅",
+   "e": 2,
+   "e_name": "土",
+   "p": 0,
+   "p_name": "阳",
+   "u": 1,
+   "u_name": "火",
+   "B": 0,
+   "B_name": "木",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 2,
+   "Q_name": "少陽相火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 2,
+   "Ne_name": "土",
+   "Nn": 7,
+   "Nn_name": "城頭土"
+  },
+  {
+   "n": 15,
+   "jiazi": "己卯",
+   "s": 5,
+   "stem": "己",
+   "b": 3,
+   "branch": "卯",
+   "e": 2,
+   "e_name": "土",
+   "p": 1,
+   "p_name": "阴",
+   "u": 2,
+   "u_name": "土",
+   "B": 0,
+   "B_name": "木",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 3,
+   "Q_name": "陽明燥金",
+   "Qe": 3,
+   "Qe_name": "金",
+   "Ne": 2,
+   "Ne_name": "土",
+   "Nn": 7,
+   "Nn_name": "城頭土"
+  },
+  {
+   "n": 16,
+   "jiazi": "庚辰",
+   "s": 6,
+   "stem": "庚",
+   "b": 4,
+   "branch": "辰",
+   "e": 3,
+   "e_name": "金",
+   "p": 0,
+   "p_name": "阳",
+   "u": 3,
+   "u_name": "金",
+   "B": 2,
+   "B_name": "土",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 4,
+   "Q_name": "太陽寒水",
+   "Qe": 4,
+   "Qe_name": "水",
+   "Ne": 3,
+   "Ne_name": "金",
+   "Nn": 8,
+   "Nn_name": "白蠟金"
+  },
+  {
+   "n": 17,
+   "jiazi": "辛巳",
+   "s": 7,
+   "stem": "辛",
+   "b": 5,
+   "branch": "巳",
+   "e": 3,
+   "e_name": "金",
+   "p": 1,
+   "p_name": "阴",
+   "u": 4,
+   "u_name": "水",
+   "B": 1,
+   "B_name": "火",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 5,
+   "Q_name": "厥陰風木",
+   "Qe": 0,
+   "Qe_name": "木",
+   "Ne": 3,
+   "Ne_name": "金",
+   "Nn": 8,
+   "Nn_name": "白蠟金"
+  },
+  {
+   "n": 18,
+   "jiazi": "壬午",
+   "s": 8,
+   "stem": "壬",
+   "b": 6,
+   "branch": "午",
+   "e": 4,
+   "e_name": "水",
+   "p": 0,
+   "p_name": "阳",
+   "u": 0,
+   "u_name": "木",
+   "B": 1,
+   "B_name": "火",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 0,
+   "Q_name": "少陰君火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 0,
+   "Ne_name": "木",
+   "Nn": 9,
+   "Nn_name": "楊柳木"
+  },
+  {
+   "n": 19,
+   "jiazi": "癸未",
+   "s": 9,
+   "stem": "癸",
+   "b": 7,
+   "branch": "未",
+   "e": 4,
+   "e_name": "水",
+   "p": 1,
+   "p_name": "阴",
+   "u": 1,
+   "u_name": "火",
+   "B": 2,
+   "B_name": "土",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 1,
+   "Q_name": "太陰濕土",
+   "Qe": 2,
+   "Qe_name": "土",
+   "Ne": 0,
+   "Ne_name": "木",
+   "Nn": 9,
+   "Nn_name": "楊柳木"
+  },
+  {
+   "n": 20,
+   "jiazi": "甲申",
+   "s": 0,
+   "stem": "甲",
+   "b": 8,
+   "branch": "申",
+   "e": 0,
+   "e_name": "木",
+   "p": 0,
+   "p_name": "阳",
+   "u": 2,
+   "u_name": "土",
+   "B": 3,
+   "B_name": "金",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 2,
+   "Q_name": "少陽相火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 4,
+   "Ne_name": "水",
+   "Nn": 10,
+   "Nn_name": "泉中水"
+  },
+  {
+   "n": 21,
+   "jiazi": "乙酉",
+   "s": 1,
+   "stem": "乙",
+   "b": 9,
+   "branch": "酉",
+   "e": 0,
+   "e_name": "木",
+   "p": 1,
+   "p_name": "阴",
+   "u": 3,
+   "u_name": "金",
+   "B": 3,
+   "B_name": "金",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 3,
+   "Q_name": "陽明燥金",
+   "Qe": 3,
+   "Qe_name": "金",
+   "Ne": 4,
+   "Ne_name": "水",
+   "Nn": 10,
+   "Nn_name": "泉中水"
+  },
+  {
+   "n": 22,
+   "jiazi": "丙戌",
+   "s": 2,
+   "stem": "丙",
+   "b": 10,
+   "branch": "戌",
+   "e": 1,
+   "e_name": "火",
+   "p": 0,
+   "p_name": "阳",
+   "u": 4,
+   "u_name": "水",
+   "B": 2,
+   "B_name": "土",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 4,
+   "Q_name": "太陽寒水",
+   "Qe": 4,
+   "Qe_name": "水",
+   "Ne": 2,
+   "Ne_name": "土",
+   "Nn": 11,
+   "Nn_name": "屋上土"
+  },
+  {
+   "n": 23,
+   "jiazi": "丁亥",
+   "s": 3,
+   "stem": "丁",
+   "b": 11,
+   "branch": "亥",
+   "e": 1,
+   "e_name": "火",
+   "p": 1,
+   "p_name": "阴",
+   "u": 0,
+   "u_name": "木",
+   "B": 4,
+   "B_name": "水",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 5,
+   "Q_name": "厥陰風木",
+   "Qe": 0,
+   "Qe_name": "木",
+   "Ne": 2,
+   "Ne_name": "土",
+   "Nn": 11,
+   "Nn_name": "屋上土"
+  },
+  {
+   "n": 24,
+   "jiazi": "戊子",
+   "s": 4,
+   "stem": "戊",
+   "b": 0,
+   "branch": "子",
+   "e": 2,
+   "e_name": "土",
+   "p": 0,
+   "p_name": "阳",
+   "u": 1,
+   "u_name": "火",
+   "B": 4,
+   "B_name": "水",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 0,
+   "Q_name": "少陰君火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 1,
+   "Ne_name": "火",
+   "Nn": 12,
+   "Nn_name": "霹靂火"
+  },
+  {
+   "n": 25,
+   "jiazi": "己丑",
+   "s": 5,
+   "stem": "己",
+   "b": 1,
+   "branch": "丑",
+   "e": 2,
+   "e_name": "土",
+   "p": 1,
+   "p_name": "阴",
+   "u": 2,
+   "u_name": "土",
+   "B": 2,
+   "B_name": "土",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 1,
+   "Q_name": "太陰濕土",
+   "Qe": 2,
+   "Qe_name": "土",
+   "Ne": 1,
+   "Ne_name": "火",
+   "Nn": 12,
+   "Nn_name": "霹靂火"
+  },
+  {
+   "n": 26,
+   "jiazi": "庚寅",
+   "s": 6,
+   "stem": "庚",
+   "b": 2,
+   "branch": "寅",
+   "e": 3,
+   "e_name": "金",
+   "p": 0,
+   "p_name": "阳",
+   "u": 3,
+   "u_name": "金",
+   "B": 0,
+   "B_name": "木",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 2,
+   "Q_name": "少陽相火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 0,
+   "Ne_name": "木",
+   "Nn": 13,
+   "Nn_name": "松柏木"
+  },
+  {
+   "n": 27,
+   "jiazi": "辛卯",
+   "s": 7,
+   "stem": "辛",
+   "b": 3,
+   "branch": "卯",
+   "e": 3,
+   "e_name": "金",
+   "p": 1,
+   "p_name": "阴",
+   "u": 4,
+   "u_name": "水",
+   "B": 0,
+   "B_name": "木",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 3,
+   "Q_name": "陽明燥金",
+   "Qe": 3,
+   "Qe_name": "金",
+   "Ne": 0,
+   "Ne_name": "木",
+   "Nn": 13,
+   "Nn_name": "松柏木"
+  },
+  {
+   "n": 28,
+   "jiazi": "壬辰",
+   "s": 8,
+   "stem": "壬",
+   "b": 4,
+   "branch": "辰",
+   "e": 4,
+   "e_name": "水",
+   "p": 0,
+   "p_name": "阳",
+   "u": 0,
+   "u_name": "木",
+   "B": 2,
+   "B_name": "土",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 4,
+   "Q_name": "太陽寒水",
+   "Qe": 4,
+   "Qe_name": "水",
+   "Ne": 4,
+   "Ne_name": "水",
+   "Nn": 14,
+   "Nn_name": "長流水"
+  },
+  {
+   "n": 29,
+   "jiazi": "癸巳",
+   "s": 9,
+   "stem": "癸",
+   "b": 5,
+   "branch": "巳",
+   "e": 4,
+   "e_name": "水",
+   "p": 1,
+   "p_name": "阴",
+   "u": 1,
+   "u_name": "火",
+   "B": 1,
+   "B_name": "火",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 5,
+   "Q_name": "厥陰風木",
+   "Qe": 0,
+   "Qe_name": "木",
+   "Ne": 4,
+   "Ne_name": "水",
+   "Nn": 14,
+   "Nn_name": "長流水"
+  },
+  {
+   "n": 30,
+   "jiazi": "甲午",
+   "s": 0,
+   "stem": "甲",
+   "b": 6,
+   "branch": "午",
+   "e": 0,
+   "e_name": "木",
+   "p": 0,
+   "p_name": "阳",
+   "u": 2,
+   "u_name": "土",
+   "B": 1,
+   "B_name": "火",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 0,
+   "Q_name": "少陰君火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 3,
+   "Ne_name": "金",
+   "Nn": 15,
+   "Nn_name": "沙中金"
+  },
+  {
+   "n": 31,
+   "jiazi": "乙未",
+   "s": 1,
+   "stem": "乙",
+   "b": 7,
+   "branch": "未",
+   "e": 0,
+   "e_name": "木",
+   "p": 1,
+   "p_name": "阴",
+   "u": 3,
+   "u_name": "金",
+   "B": 2,
+   "B_name": "土",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 1,
+   "Q_name": "太陰濕土",
+   "Qe": 2,
+   "Qe_name": "土",
+   "Ne": 3,
+   "Ne_name": "金",
+   "Nn": 15,
+   "Nn_name": "沙中金"
+  },
+  {
+   "n": 32,
+   "jiazi": "丙申",
+   "s": 2,
+   "stem": "丙",
+   "b": 8,
+   "branch": "申",
+   "e": 1,
+   "e_name": "火",
+   "p": 0,
+   "p_name": "阳",
+   "u": 4,
+   "u_name": "水",
+   "B": 3,
+   "B_name": "金",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 2,
+   "Q_name": "少陽相火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 1,
+   "Ne_name": "火",
+   "Nn": 16,
+   "Nn_name": "山下火"
+  },
+  {
+   "n": 33,
+   "jiazi": "丁酉",
+   "s": 3,
+   "stem": "丁",
+   "b": 9,
+   "branch": "酉",
+   "e": 1,
+   "e_name": "火",
+   "p": 1,
+   "p_name": "阴",
+   "u": 0,
+   "u_name": "木",
+   "B": 3,
+   "B_name": "金",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 3,
+   "Q_name": "陽明燥金",
+   "Qe": 3,
+   "Qe_name": "金",
+   "Ne": 1,
+   "Ne_name": "火",
+   "Nn": 16,
+   "Nn_name": "山下火"
+  },
+  {
+   "n": 34,
+   "jiazi": "戊戌",
+   "s": 4,
+   "stem": "戊",
+   "b": 10,
+   "branch": "戌",
+   "e": 2,
+   "e_name": "土",
+   "p": 0,
+   "p_name": "阳",
+   "u": 1,
+   "u_name": "火",
+   "B": 2,
+   "B_name": "土",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 4,
+   "Q_name": "太陽寒水",
+   "Qe": 4,
+   "Qe_name": "水",
+   "Ne": 0,
+   "Ne_name": "木",
+   "Nn": 17,
+   "Nn_name": "平地木"
+  },
+  {
+   "n": 35,
+   "jiazi": "己亥",
+   "s": 5,
+   "stem": "己",
+   "b": 11,
+   "branch": "亥",
+   "e": 2,
+   "e_name": "土",
+   "p": 1,
+   "p_name": "阴",
+   "u": 2,
+   "u_name": "土",
+   "B": 4,
+   "B_name": "水",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 5,
+   "Q_name": "厥陰風木",
+   "Qe": 0,
+   "Qe_name": "木",
+   "Ne": 0,
+   "Ne_name": "木",
+   "Nn": 17,
+   "Nn_name": "平地木"
+  },
+  {
+   "n": 36,
+   "jiazi": "庚子",
+   "s": 6,
+   "stem": "庚",
+   "b": 0,
+   "branch": "子",
+   "e": 3,
+   "e_name": "金",
+   "p": 0,
+   "p_name": "阳",
+   "u": 3,
+   "u_name": "金",
+   "B": 4,
+   "B_name": "水",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 0,
+   "Q_name": "少陰君火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 2,
+   "Ne_name": "土",
+   "Nn": 18,
+   "Nn_name": "壁上土"
+  },
+  {
+   "n": 37,
+   "jiazi": "辛丑",
+   "s": 7,
+   "stem": "辛",
+   "b": 1,
+   "branch": "丑",
+   "e": 3,
+   "e_name": "金",
+   "p": 1,
+   "p_name": "阴",
+   "u": 4,
+   "u_name": "水",
+   "B": 2,
+   "B_name": "土",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 1,
+   "Q_name": "太陰濕土",
+   "Qe": 2,
+   "Qe_name": "土",
+   "Ne": 2,
+   "Ne_name": "土",
+   "Nn": 18,
+   "Nn_name": "壁上土"
+  },
+  {
+   "n": 38,
+   "jiazi": "壬寅",
+   "s": 8,
+   "stem": "壬",
+   "b": 2,
+   "branch": "寅",
+   "e": 4,
+   "e_name": "水",
+   "p": 0,
+   "p_name": "阳",
+   "u": 0,
+   "u_name": "木",
+   "B": 0,
+   "B_name": "木",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 2,
+   "Q_name": "少陽相火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 3,
+   "Ne_name": "金",
+   "Nn": 19,
+   "Nn_name": "金箔金"
+  },
+  {
+   "n": 39,
+   "jiazi": "癸卯",
+   "s": 9,
+   "stem": "癸",
+   "b": 3,
+   "branch": "卯",
+   "e": 4,
+   "e_name": "水",
+   "p": 1,
+   "p_name": "阴",
+   "u": 1,
+   "u_name": "火",
+   "B": 0,
+   "B_name": "木",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 3,
+   "Q_name": "陽明燥金",
+   "Qe": 3,
+   "Qe_name": "金",
+   "Ne": 3,
+   "Ne_name": "金",
+   "Nn": 19,
+   "Nn_name": "金箔金"
+  },
+  {
+   "n": 40,
+   "jiazi": "甲辰",
+   "s": 0,
+   "stem": "甲",
+   "b": 4,
+   "branch": "辰",
+   "e": 0,
+   "e_name": "木",
+   "p": 0,
+   "p_name": "阳",
+   "u": 2,
+   "u_name": "土",
+   "B": 2,
+   "B_name": "土",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 4,
+   "Q_name": "太陽寒水",
+   "Qe": 4,
+   "Qe_name": "水",
+   "Ne": 1,
+   "Ne_name": "火",
+   "Nn": 20,
+   "Nn_name": "覆燈火"
+  },
+  {
+   "n": 41,
+   "jiazi": "乙巳",
+   "s": 1,
+   "stem": "乙",
+   "b": 5,
+   "branch": "巳",
+   "e": 0,
+   "e_name": "木",
+   "p": 1,
+   "p_name": "阴",
+   "u": 3,
+   "u_name": "金",
+   "B": 1,
+   "B_name": "火",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 5,
+   "Q_name": "厥陰風木",
+   "Qe": 0,
+   "Qe_name": "木",
+   "Ne": 1,
+   "Ne_name": "火",
+   "Nn": 20,
+   "Nn_name": "覆燈火"
+  },
+  {
+   "n": 42,
+   "jiazi": "丙午",
+   "s": 2,
+   "stem": "丙",
+   "b": 6,
+   "branch": "午",
+   "e": 1,
+   "e_name": "火",
+   "p": 0,
+   "p_name": "阳",
+   "u": 4,
+   "u_name": "水",
+   "B": 1,
+   "B_name": "火",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 0,
+   "Q_name": "少陰君火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 4,
+   "Ne_name": "水",
+   "Nn": 21,
+   "Nn_name": "天河水"
+  },
+  {
+   "n": 43,
+   "jiazi": "丁未",
+   "s": 3,
+   "stem": "丁",
+   "b": 7,
+   "branch": "未",
+   "e": 1,
+   "e_name": "火",
+   "p": 1,
+   "p_name": "阴",
+   "u": 0,
+   "u_name": "木",
+   "B": 2,
+   "B_name": "土",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 1,
+   "Q_name": "太陰濕土",
+   "Qe": 2,
+   "Qe_name": "土",
+   "Ne": 4,
+   "Ne_name": "水",
+   "Nn": 21,
+   "Nn_name": "天河水"
+  },
+  {
+   "n": 44,
+   "jiazi": "戊申",
+   "s": 4,
+   "stem": "戊",
+   "b": 8,
+   "branch": "申",
+   "e": 2,
+   "e_name": "土",
+   "p": 0,
+   "p_name": "阳",
+   "u": 1,
+   "u_name": "火",
+   "B": 3,
+   "B_name": "金",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 2,
+   "Q_name": "少陽相火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 2,
+   "Ne_name": "土",
+   "Nn": 22,
+   "Nn_name": "大驛土"
+  },
+  {
+   "n": 45,
+   "jiazi": "己酉",
+   "s": 5,
+   "stem": "己",
+   "b": 9,
+   "branch": "酉",
+   "e": 2,
+   "e_name": "土",
+   "p": 1,
+   "p_name": "阴",
+   "u": 2,
+   "u_name": "土",
+   "B": 3,
+   "B_name": "金",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 3,
+   "Q_name": "陽明燥金",
+   "Qe": 3,
+   "Qe_name": "金",
+   "Ne": 2,
+   "Ne_name": "土",
+   "Nn": 22,
+   "Nn_name": "大驛土"
+  },
+  {
+   "n": 46,
+   "jiazi": "庚戌",
+   "s": 6,
+   "stem": "庚",
+   "b": 10,
+   "branch": "戌",
+   "e": 3,
+   "e_name": "金",
+   "p": 0,
+   "p_name": "阳",
+   "u": 3,
+   "u_name": "金",
+   "B": 2,
+   "B_name": "土",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 4,
+   "Q_name": "太陽寒水",
+   "Qe": 4,
+   "Qe_name": "水",
+   "Ne": 3,
+   "Ne_name": "金",
+   "Nn": 23,
+   "Nn_name": "釵釧金"
+  },
+  {
+   "n": 47,
+   "jiazi": "辛亥",
+   "s": 7,
+   "stem": "辛",
+   "b": 11,
+   "branch": "亥",
+   "e": 3,
+   "e_name": "金",
+   "p": 1,
+   "p_name": "阴",
+   "u": 4,
+   "u_name": "水",
+   "B": 4,
+   "B_name": "水",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 5,
+   "Q_name": "厥陰風木",
+   "Qe": 0,
+   "Qe_name": "木",
+   "Ne": 3,
+   "Ne_name": "金",
+   "Nn": 23,
+   "Nn_name": "釵釧金"
+  },
+  {
+   "n": 48,
+   "jiazi": "壬子",
+   "s": 8,
+   "stem": "壬",
+   "b": 0,
+   "branch": "子",
+   "e": 4,
+   "e_name": "水",
+   "p": 0,
+   "p_name": "阳",
+   "u": 0,
+   "u_name": "木",
+   "B": 4,
+   "B_name": "水",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 0,
+   "Q_name": "少陰君火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 0,
+   "Ne_name": "木",
+   "Nn": 24,
+   "Nn_name": "桑柘木"
+  },
+  {
+   "n": 49,
+   "jiazi": "癸丑",
+   "s": 9,
+   "stem": "癸",
+   "b": 1,
+   "branch": "丑",
+   "e": 4,
+   "e_name": "水",
+   "p": 1,
+   "p_name": "阴",
+   "u": 1,
+   "u_name": "火",
+   "B": 2,
+   "B_name": "土",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 1,
+   "Q_name": "太陰濕土",
+   "Qe": 2,
+   "Qe_name": "土",
+   "Ne": 0,
+   "Ne_name": "木",
+   "Nn": 24,
+   "Nn_name": "桑柘木"
+  },
+  {
+   "n": 50,
+   "jiazi": "甲寅",
+   "s": 0,
+   "stem": "甲",
+   "b": 2,
+   "branch": "寅",
+   "e": 0,
+   "e_name": "木",
+   "p": 0,
+   "p_name": "阳",
+   "u": 2,
+   "u_name": "土",
+   "B": 0,
+   "B_name": "木",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 2,
+   "Q_name": "少陽相火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 4,
+   "Ne_name": "水",
+   "Nn": 25,
+   "Nn_name": "大溪水"
+  },
+  {
+   "n": 51,
+   "jiazi": "乙卯",
+   "s": 1,
+   "stem": "乙",
+   "b": 3,
+   "branch": "卯",
+   "e": 0,
+   "e_name": "木",
+   "p": 1,
+   "p_name": "阴",
+   "u": 3,
+   "u_name": "金",
+   "B": 0,
+   "B_name": "木",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 3,
+   "Q_name": "陽明燥金",
+   "Qe": 3,
+   "Qe_name": "金",
+   "Ne": 4,
+   "Ne_name": "水",
+   "Nn": 25,
+   "Nn_name": "大溪水"
+  },
+  {
+   "n": 52,
+   "jiazi": "丙辰",
+   "s": 2,
+   "stem": "丙",
+   "b": 4,
+   "branch": "辰",
+   "e": 1,
+   "e_name": "火",
+   "p": 0,
+   "p_name": "阳",
+   "u": 4,
+   "u_name": "水",
+   "B": 2,
+   "B_name": "土",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 4,
+   "Q_name": "太陽寒水",
+   "Qe": 4,
+   "Qe_name": "水",
+   "Ne": 2,
+   "Ne_name": "土",
+   "Nn": 26,
+   "Nn_name": "沙中土"
+  },
+  {
+   "n": 53,
+   "jiazi": "丁巳",
+   "s": 3,
+   "stem": "丁",
+   "b": 5,
+   "branch": "巳",
+   "e": 1,
+   "e_name": "火",
+   "p": 1,
+   "p_name": "阴",
+   "u": 0,
+   "u_name": "木",
+   "B": 1,
+   "B_name": "火",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 5,
+   "Q_name": "厥陰風木",
+   "Qe": 0,
+   "Qe_name": "木",
+   "Ne": 2,
+   "Ne_name": "土",
+   "Nn": 26,
+   "Nn_name": "沙中土"
+  },
+  {
+   "n": 54,
+   "jiazi": "戊午",
+   "s": 4,
+   "stem": "戊",
+   "b": 6,
+   "branch": "午",
+   "e": 2,
+   "e_name": "土",
+   "p": 0,
+   "p_name": "阳",
+   "u": 1,
+   "u_name": "火",
+   "B": 1,
+   "B_name": "火",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 0,
+   "Q_name": "少陰君火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 1,
+   "Ne_name": "火",
+   "Nn": 27,
+   "Nn_name": "天上火"
+  },
+  {
+   "n": 55,
+   "jiazi": "己未",
+   "s": 5,
+   "stem": "己",
+   "b": 7,
+   "branch": "未",
+   "e": 2,
+   "e_name": "土",
+   "p": 1,
+   "p_name": "阴",
+   "u": 2,
+   "u_name": "土",
+   "B": 2,
+   "B_name": "土",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 1,
+   "Q_name": "太陰濕土",
+   "Qe": 2,
+   "Qe_name": "土",
+   "Ne": 1,
+   "Ne_name": "火",
+   "Nn": 27,
+   "Nn_name": "天上火"
+  },
+  {
+   "n": 56,
+   "jiazi": "庚申",
+   "s": 6,
+   "stem": "庚",
+   "b": 8,
+   "branch": "申",
+   "e": 3,
+   "e_name": "金",
+   "p": 0,
+   "p_name": "阳",
+   "u": 3,
+   "u_name": "金",
+   "B": 3,
+   "B_name": "金",
+   "H": 0,
+   "H_name": "申子辰水局",
+   "H_e": 4,
+   "H_e_name": "水",
+   "Q": 2,
+   "Q_name": "少陽相火",
+   "Qe": 1,
+   "Qe_name": "火",
+   "Ne": 0,
+   "Ne_name": "木",
+   "Nn": 28,
+   "Nn_name": "石榴木"
+  },
+  {
+   "n": 57,
+   "jiazi": "辛酉",
+   "s": 7,
+   "stem": "辛",
+   "b": 9,
+   "branch": "酉",
+   "e": 3,
+   "e_name": "金",
+   "p": 1,
+   "p_name": "阴",
+   "u": 4,
+   "u_name": "水",
+   "B": 3,
+   "B_name": "金",
+   "H": 1,
+   "H_name": "巳酉丑金局",
+   "H_e": 3,
+   "H_e_name": "金",
+   "Q": 3,
+   "Q_name": "陽明燥金",
+   "Qe": 3,
+   "Qe_name": "金",
+   "Ne": 0,
+   "Ne_name": "木",
+   "Nn": 28,
+   "Nn_name": "石榴木"
+  },
+  {
+   "n": 58,
+   "jiazi": "壬戌",
+   "s": 8,
+   "stem": "壬",
+   "b": 10,
+   "branch": "戌",
+   "e": 4,
+   "e_name": "水",
+   "p": 0,
+   "p_name": "阳",
+   "u": 0,
+   "u_name": "木",
+   "B": 2,
+   "B_name": "土",
+   "H": 2,
+   "H_name": "寅午戌火局",
+   "H_e": 1,
+   "H_e_name": "火",
+   "Q": 4,
+   "Q_name": "太陽寒水",
+   "Qe": 4,
+   "Qe_name": "水",
+   "Ne": 4,
+   "Ne_name": "水",
+   "Nn": 29,
+   "Nn_name": "大海水"
+  },
+  {
+   "n": 59,
+   "jiazi": "癸亥",
+   "s": 9,
+   "stem": "癸",
+   "b": 11,
+   "branch": "亥",
+   "e": 4,
+   "e_name": "水",
+   "p": 1,
+   "p_name": "阴",
+   "u": 1,
+   "u_name": "火",
+   "B": 4,
+   "B_name": "水",
+   "H": 3,
+   "H_name": "亥卯未木局",
+   "H_e": 0,
+   "H_e_name": "木",
+   "Q": 5,
+   "Q_name": "厥陰風木",
+   "Qe": 0,
+   "Qe_name": "木",
+   "Ne": 4,
+   "Ne_name": "水",
+   "Nn": 29,
+   "Nn_name": "大海水"
+  }
+ ]
+}

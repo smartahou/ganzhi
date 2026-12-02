@@ -242,10 +242,15 @@ def build_core():
             assert rid in rule_ids, "案例 %s 引用未知规则 %s" % (c["编号"], rid)
     for m in math_abs:
         for kid in m.get("已复算", []):
-            assert kid in case_ids, "数学抽象 %s 引用未知案例 %s" % (m["编号"], kid)
+            # K 开头的是案例编号，必须存在；M22/M23 另用“共同代数结构”
+            # “deepseek_verify”等外部复核标签，不是案例，不参与此断言。
+            if str(kid).startswith("K"):
+                assert kid in case_ids, "数学抽象 %s 引用未知案例 %s" % (m["编号"], kid)
     for h in kb_hyps:
         for kid in h.get("阶段证据", []) + h.get("依据", []):
-            assert kid in case_ids, "假说 %s 引用未知案例 %s" % (h["编号"], kid)
+            # 同 M22/M23：K 开头才按案例编号校验；其余为外部证据/待办标签。
+            if str(kid).startswith("K"):
+                assert kid in case_ids, "假说 %s 引用未知案例 %s" % (h["编号"], kid)
 
     # 卦名与仓库内已有名称核对
     rows = state["gua"]["rows"]
@@ -812,6 +817,40 @@ def build_foundations():
         "hexagram_palace": d["hexagram_palace"],
         "source": "research/foundations_20261203.json",
         "report": "research/共同代数结构与作用权限_20261203.md",
+    }
+
+
+def build_cross_system():
+    """干支多重属性：只读跨体系映射底稿；界面不做吉凶判断。"""
+    d = load("research/cross_system_20261203.json")
+    assert len(d["jiazi"]) == 60
+    assert len(d["checks"]) >= 28
+    assert all(c["pass"] for c in d["checks"]), "跨体系底稿存在未通过断言"
+    assert len(d["stem"]["wuhe"]) == 5
+    assert len(d["nayin"]["uq_table"]) == 30
+
+    rows = []
+    for r in d["jiazi"]:
+        rows.append({
+            "n": r["n"], "gz": r["jiazi"],
+            "e": r["e_name"], "p": r["p_name"], "u": r["u_name"],
+            "B": r["B_name"], "H": r["H_name"], "He": r["H_e_name"],
+            "Q": r["Q_name"], "Qe": r["Qe_name"],
+            "Ne": r["Ne_name"], "Nn": r["Nn_name"],
+        })
+    sources = [{"id": s["id"], "text": s["text"], "section": s.get("section", ""),
+                "url": s["url"]} for s in d["meta"]["sources"]]
+    return {
+        "rows": rows,
+        "summary": d["summary"],
+        "theorems": [{"id": t["id"], "tag": t["tag"],
+                      "statement": t["statement"]} for t in d["theorems"]],
+        "wuhe": d["stem"]["wuhe"],
+        "wuhudun": d["stem"]["wuhudun"],
+        "conversion": d["conversion"]["examples"],
+        "sources": sources,
+        "report": "research/跨体系映射与信息保留_20261203.md",
+        "source_manifest": "research/sources/原典资料清单_20261203.json",
     }
 
 
@@ -2958,6 +2997,7 @@ def build_payload():
         "zhihua": build_zhihua(),
         "oracle": build_oracle(),
         "foundations": build_foundations(),
+        "cross_system": build_cross_system(),
         "candidate": candidate,
         "candidate_v02": candidate_v02,
         "event_entry": event_entry,
@@ -3913,6 +3953,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <button data-panel="zhihua">制化推演</button>
       <button data-panel="oracle">原典案例</button>
       <button data-panel="foundations">基础结构</button>
+      <button data-panel="cross">干支多重属性</button>
       <button data-panel="yunqi">五运六气</button>
       <button data-panel="cycle">周期叠加</button>
       <button data-panel="delay">动态校正</button>
@@ -4110,6 +4151,26 @@ TEMPLATE = r"""<!DOCTYPE html>
         <p class="fine">只列可复核的结构结果；不赋吉凶。传统配属表（纳甲、八宫、六亲、三刑等）另列，不冒充数学必然。</p>
         <div class="table-wrap" id="fdTable"></div>
         <p class="fine" id="fdNote"></p>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-cross">
+      <div class="ded-grid">
+        <div class="panel-box">
+          <h3>干支多重属性：同一甲子的不同体系</h3>
+          <p class="fine">选一个甲子，查看天干本五行/阴阳/五运、地支本五行/三合/司天、纳音名与纳音五行。只做属性对照与来源标注，不判断吉凶。</p>
+          <div class="yq-grid" id="csGrid"></div>
+          <div class="legend-inline" style="margin-top:10px;">
+            <span>五运 = 十干化气表</span><span>三合 = b mod 4</span>
+            <span>司天 = b mod 6</span><span>纳音 = 两柱一名</span>
+          </div>
+        </div>
+        <div class="panel-box" id="csDetail"></div>
+      </div>
+      <div class="panel-box" style="margin-top:14px;">
+        <h3>结构结果与边界</h3>
+        <div class="table-wrap" id="csTheorems"></div>
+        <p class="fine" id="csNote" style="margin-top:10px;"></p>
       </div>
     </div>
 
@@ -6069,6 +6130,102 @@ const D = __PAYLOAD__;
     $("#fdNote").textContent = "数学结构解释 60、64、5、12、V4 为何出现；不解释哪一干配哪一支、纳甲起支、八宫世应、六亲、用神。后者是额外规则或原典依据。";
   }
 
+  /* ------------------------------------------------------------------ */
+  /* 干支多重属性                                                       */
+  /* ------------------------------------------------------------------ */
+  const CS = D.cross_system || {};
+  let csIndex = 0;
+  const CS_WX_COLOR = {木: "var(--jade)", 火: "#c96a5a", 土: "var(--gold-soft)",
+                      金: "var(--steel)", 水: "#6f9fc9"};
+
+  function csElements(r) {
+    return Array.from(new Set([r.e, r.u, r.B, r.He, r.Qe, r.Ne]));
+  }
+
+  function renderCsGrid() {
+    if (!CS.rows) return;
+    $("#csGrid").innerHTML = CS.rows.map(function (r, i) {
+      return '<button class="yq-cell' + (i === csIndex ? " on" : "") +
+        '" data-i="' + i + '" title="' + esc(r.gz) + '">' + esc(r.gz) + "</button>";
+    }).join("");
+    $$("#csGrid .yq-cell").forEach(function (b) {
+      b.addEventListener("click", function () {
+        selectCs(Number(b.getAttribute("data-i")));
+      });
+    });
+  }
+
+  function csChip(x) {
+    return '<span class="hyp-kind" style="color:' + (CS_WX_COLOR[x] || "var(--muted)") +
+      ';border-color:currentColor;">' + esc(x) + "</span>";
+  }
+
+  function renderCsDetail() {
+    if (!CS.rows) return;
+    const r = CS.rows[csIndex];
+    const elems = csElements(r);
+    const keyName = {u: "五运", b: "地支", H: "三合", Q: "司天", e: "本五行",
+                     p: "阴阳", B: "支本五行", Ne: "纳音", Nn: "纳音名"};
+    const conv = (CS.conversion || []).slice(0, 5).map(function (c) {
+      const known = c.known_label || Object.keys(c.known).map(function (k) {
+        return (keyName[k] || k) + "=" + c.known[k];
+      }).join("，");
+      const out = c.status === "unique" ? "唯一：" + c.candidates.join("")
+        : "歧义：" + c.candidates.join(" / ");
+      return "<tr><td>" + esc(known) + "</td><td>" + esc(out) + "</td></tr>";
+    }).join("");
+    const src = (CS.sources || []).map(function (s) {
+      return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.text) + "</a>";
+    }).join(" · ");
+    $("#csDetail").innerHTML = "<h3>" + esc(r.gz) + ' <span class="sub">甲子序位 ' + r.n + "</span></h3>" +
+      '<div class="yq-summary">' +
+      '<div class="cell"><div class="k">天干</div><div class="v">' +
+      esc(r.gz.charAt(0) + " · " + r.e) +
+      '</div><div class="s">' + esc(r.p) + "</div></div>" +
+      '<div class="cell"><div class="k">五运 / 化气</div><div class="v">' + esc(r.u) +
+      '</div><div class="s">' + (r.p === "阳" ? "太过" : "不及") + "</div></div>" +
+      '<div class="cell"><div class="k">地支</div><div class="v">' +
+      esc(r.gz.charAt(1) + " · " + r.B) +
+      '</div><div class="s">本五行</div></div>' +
+      '<div class="cell"><div class="k">三合局</div><div class="v" style="font-size:14px;">' +
+      esc(r.H) + '</div><div class="s">五行 ' + esc(r.He) + " · b mod 4</div></div>" +
+      '<div class="cell"><div class="k">司天</div><div class="v" style="font-size:14px;">' +
+      esc(r.Q) + '</div><div class="s">五行 ' + esc(r.Qe) + " · b mod 6</div></div>" +
+      '<div class="cell"><div class="k">纳音</div><div class="v" style="font-size:14px;">' +
+      esc(r.Nn) + '</div><div class="s">五行 ' + esc(r.Ne) + "</div></div>" +
+      "</div>" +
+      "<h4>本甲子的五行覆盖 · " + elems.length + "/5</h4>" +
+      '<div class="chips">' + elems.map(csChip).join("") + "</div>" +
+      '<p class="fine" style="margin-top:8px;">同一甲子在六项配属中可出现不同五行；' +
+      (elems.length === 5
+        ? "本例六项覆盖全部五行，说明“甲子属什么”必须先指定体系。"
+        : "本例覆盖 " + elems.length + " 种五行。") + "</p>" +
+      "<h4>全局转换示例（与当前甲子无关）</h4>" +
+      '<table class="output-table"><tbody>' + conv + "</tbody></table>" +
+      '<p class="fine" style="margin-top:8px;">纳音五行 = G(五运, 司天)；阴阳 + 纳音名 = 唯一甲子；五运 + 地支 = 唯一甲子。以上只做表内重建，不判吉凶。</p>' +
+      '<p class="fine">来源：' + src + "</p>";
+  }
+
+  function selectCs(i) {
+    csIndex = (i + 60) % 60;
+    renderCsGrid(); renderCsDetail();
+  }
+
+  function renderCsTheorems() {
+    if (!CS.theorems) return;
+    $("#csTheorems").innerHTML = '<table class="sc-table"><thead><tr><th>命题</th><th>标签</th><th>结论</th></tr></thead><tbody>' +
+      CS.theorems.map(function (t) {
+        return "<tr><td>" + esc(t.id) + "</td><td>" + esc(t.tag) + "</td><td>" +
+          esc(t.statement) + "</td></tr>";
+      }).join("") + "</tbody></table>";
+    const b = (CS.summary || {}).entropy_bits || {};
+    $("#csNote").innerHTML = "全属性联合 60 状态 = " + (b.full_joint || "—") +
+      " bit；个别熵和 " + (b.sum_individual || "—") + " bit；冗余 " +
+      (b.redundancy || "—") + " bit。元素级最少 3 属性，计入纳音名后最少 2 属性。详见 " +
+      '<a href="' + esc(CS.report || "#") + '">研究报告</a> 与 ' +
+      '<a href="' + esc(CS.source_manifest || "#") + '">原典清单</a>。';
+  }
+
   function renderYqGrid() {
     $("#yqGrid").innerHTML = YQ.map((r, i) =>
       '<button class="yq-cell' + (r.year_alignments && r.year_alignments.length ? " has" : "") +
@@ -7342,6 +7499,7 @@ const D = __PAYLOAD__;
   setupZhihua();
   setupOracle();
   renderFoundations();
+  renderCsGrid(); renderCsDetail(); renderCsTheorems();
   renderYqGrid(); renderYqDetail();
   renderCycle(); renderCycleDetail();
   renderDelay();
