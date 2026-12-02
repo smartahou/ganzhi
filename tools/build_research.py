@@ -854,6 +854,58 @@ def build_cross_system():
     }
 
 
+def build_yunqi_dynamic():
+    """五运六气动态：只读本轮底稿；界面只展示规则与结构，不预测。"""
+    d = load("research/yunqi_dynamic_20261203.json")
+    assert len(d["annual"]) == 60
+    assert len(d["checks"]) >= 20
+    assert all(c["pass"] for c in d["checks"]), "运气底稿存在未通过断言"
+    assert len(d["traditional"]["years"]) >= 5
+    assert len(d["theorems"]) >= 10
+
+    years = []
+    for y in d["traditional"]["years"]:
+        segs = []
+        for s in y["segments"]:
+            segs.append({
+                "i": s["i"], "j": s["j"],
+                "yun_step": s["yun_step"], "qi_step": s["qi_step"],
+                "start": s["start_date"], "end": s["end_date"],
+                "zhu": s["zhu_yun"], "ke": s["ke_yun"],
+                "main": s["main_qi"], "guest": s["guest_qi"],
+                "zhu_e": s["zhu_yun_e"], "ke_e": s["ke_yun_e"],
+                "main_e": s["main_qi_e"], "guest_e": s["guest_qi_e"],
+                "rel_zhu": s["relations"]["主运-主气"],
+                "rel_ke": s["relations"]["客运-客气"],
+            })
+        years.append({
+            "year": y["year"], "jiazi": y["jiazi"],
+            "u": y["u_name"], "p": y["p_name"], "excess": y["excess"],
+            "upper": y["upper"], "lower": y["lower"],
+            "alignments": y["alignments"],
+            "zhu_yun": y["zhu_yun"], "ke_yun": y["ke_yun"],
+            "segments": segs,
+            "summary": y["summary"],
+            "relation_counts": y["relation_counts"],
+        })
+    return {
+        "years": years,
+        "period": d["period"],
+        "suihui": d["suihui"],
+        "phase": d["phase"],
+        "nayin": d["nayin_compress"],
+        "tuhuo": d["tu_huo"],
+        "rule_cases": d["rule_cases"],
+        "variants": d["variants"],
+        "theorems": d["theorems"],
+        "sources": [{"id": s["id"], "text": s["text"], "section": s.get("section", ""),
+                     "url": s["url"]} for s in d["meta"]["sources"]],
+        "stable": d["traditional"]["stable"],
+        "report": "research/五运六气动态结构与周期耦合_20261203.md",
+        "source_manifest": "research/sources/运气原典清单_20261203.json",
+    }
+
+
 def build_oracle():
     """原典案例：30 条 v2 自动轨道；答案默认隐藏，v1 结果保留。"""
     ev = load("research/oracle_v2_v2corpus_eval_20261203.json")
@@ -2998,6 +3050,7 @@ def build_payload():
         "oracle": build_oracle(),
         "foundations": build_foundations(),
         "cross_system": build_cross_system(),
+        "yunqi_dynamic": build_yunqi_dynamic(),
         "candidate": candidate,
         "candidate_v02": candidate_v02,
         "event_entry": event_entry,
@@ -3955,6 +4008,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <button data-panel="foundations">基础结构</button>
       <button data-panel="cross">干支多重属性</button>
       <button data-panel="yunqi">五运六气</button>
+      <button data-panel="yqdynamic">运气动态</button>
       <button data-panel="cycle">周期叠加</button>
       <button data-panel="delay">动态校正</button>
     </div>
@@ -4186,6 +4240,25 @@ TEMPLATE = r"""<!DOCTYPE html>
           </div>
         </div>
         <div class="panel-box" id="yqDetail"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-yqdynamic">
+      <div class="panel-box">
+        <h3>运气动态：五步运 × 六步气</h3>
+        <p class="fine">选年份，查看该年 10 个联合分段的主运/客运、主气/客气、司天在泉与日期。主客运气标签按《类经图翼》与《素问》规则；只展示结构，不作疾病、灾害或吉凶预测。</p>
+        <div class="controls">
+          <label for="yqdYear">年份</label>
+          <select id="yqdYear"></select>
+          <span class="mono muted" id="yqdMeta"></span>
+        </div>
+        <div class="table-wrap" id="yqdTable"></div>
+      </div>
+      <div class="panel-box" id="yqdDetail" style="margin-top:14px;"></div>
+      <div class="panel-box" style="margin-top:14px;">
+        <h3>结构结果与边界</h3>
+        <div class="table-wrap" id="yqdTheorems"></div>
+        <p class="fine" id="yqdNote" style="margin-top:10px;"></p>
       </div>
     </div>
 
@@ -6226,6 +6299,120 @@ const D = __PAYLOAD__;
       '<a href="' + esc(CS.source_manifest || "#") + '">原典清单</a>。';
   }
 
+  /* ------------------------------------------------------------------ */
+  /* 运气动态                                                           */
+  /* ------------------------------------------------------------------ */
+  const YQD = D.yunqi_dynamic || {};
+  let yqdYearIndex = 0;
+  let yqdSegIndex = 0;
+
+  function yqdYear() {
+    return (YQD.years || [])[yqdYearIndex] || null;
+  }
+
+  function renderYqdYears() {
+    if (!YQD.years || !YQD.years.length) return;
+    $("#yqdYear").innerHTML = YQD.years.map(function (y, i) {
+      return '<option value="' + i + '"' + (i === yqdYearIndex ? " selected" : "") +
+        ">" + esc(y.year + " " + y.jiazi) + "</option>";
+    }).join("");
+    $("#yqdYear").onchange = function () {
+      yqdYearIndex = Number(this.value);
+      yqdSegIndex = 0;
+      renderYqdTable(); renderYqdDetail();
+    };
+  }
+
+  function renderYqdTable() {
+    const y = yqdYear();
+    if (!y) return;
+    $("#yqdMeta").textContent = y.jiazi + " · " + y.u + "运" + y.excess +
+      " · 司天 " + y.upper + " · 在泉 " + y.lower;
+    const rows = y.segments.map(function (s, i) {
+      return '<tr data-i="' + i + '" class="' + (i === yqdSegIndex ? "on" : "") + '">' +
+        "<td>" + esc(s.yun_step) + "</td><td>" + esc(s.qi_step) + "</td>" +
+        "<td>" + esc(s.start) + " → " + esc(s.end) + "</td>" +
+        "<td>" + esc(s.zhu) + "</td><td>" + esc(s.ke) + "</td>" +
+        "<td>" + esc(s.main) + "</td><td>" + esc(s.guest) + "</td>" +
+        "<td>" + esc(s.rel_zhu) + "</td><td>" + esc(s.rel_ke) + "</td></tr>";
+    }).join("");
+    $("#yqdTable").innerHTML = '<table class="sc-table"><thead><tr>' +
+      "<th>运步</th><th>气步</th><th>日期</th><th>主运</th><th>客运</th>" +
+      "<th>主气</th><th>客气</th><th>主运/主气</th><th>客运/客气</th>" +
+      "</tr></thead><tbody>" + rows + "</tbody></table>";
+    $$("#yqdTable tbody tr").forEach(function (tr) {
+      tr.addEventListener("click", function () {
+        yqdSegIndex = Number(tr.getAttribute("data-i"));
+        renderYqdTable(); renderYqdDetail();
+      });
+    });
+  }
+
+  function renderYqdDetail() {
+    const y = yqdYear();
+    if (!y) return;
+    const s = y.segments[yqdSegIndex] || {};
+    const chips = (y.alignments || []).map(function (a) {
+      return '<span class="hyp-kind" style="color:var(--gold-soft);border-color:var(--gold-dim);">' +
+        esc(a) + "</span>";
+    }).join("");
+    $("#yqdDetail").innerHTML = "<h3>" + esc(y.year + " " + y.jiazi) +
+      ' <span class="sub">' + esc(s.yun_step || "") + " · " + esc(s.qi_step || "") + "</span></h3>" +
+      '<div class="yq-summary">' +
+      '<div class="cell"><div class="k">中运</div><div class="v">' + esc(y.u) +
+      '</div><div class="s">' + esc(y.p) + " · " + esc(y.excess) + "</div></div>" +
+      '<div class="cell"><div class="k">司天</div><div class="v" style="font-size:14px;">' +
+      esc(y.upper) + '</div><div class="s">在泉 ' + esc(y.lower) + "</div></div>" +
+      '<div class="cell"><div class="k">当前分段</div><div class="v" style="font-size:14px;">' +
+      esc((s.start || "") + " → " + (s.end || "")) + '</div><div class="s">' +
+      esc(s.zhu || "") + " / " + esc(s.main || "") + "</div></div>" +
+      '<div class="cell"><div class="k">主运 / 客运</div><div class="v" style="font-size:15px;">' +
+      esc(s.zhu || "—") + " / " + esc(s.ke || "—") + '</div><div class="s">五行 ' +
+      esc(s.zhu_e || "—") + " / " + esc(s.ke_e || "—") + "</div></div>" +
+      '<div class="cell"><div class="k">主气 / 客气</div><div class="v" style="font-size:14px;">' +
+      esc(s.main || "—") + " / " + esc(s.guest || "—") + '</div><div class="s">五行 ' +
+      esc(s.main_e || "—") + " / " + esc(s.guest_e || "—") + "</div></div>" +
+      '<div class="cell"><div class="k">分段关系</div><div class="v" style="font-size:14px;">' +
+      esc(s.rel_zhu || "—") + " / " + esc(s.rel_ke || "—") +
+      '</div><div class="s">主运-主气 / 客运-客气</div></div>' +
+      "</div>" +
+      "<h4>全年五步主运 / 客运</h4>" +
+      '<div class="chips">' + (y.zhu_yun || []).map(function (x, i) {
+        return '<span class="hyp-kind">' + esc((i + 1) + "运 " + x) + "</span>";
+      }).join("") + (y.ke_yun || []).map(function (x, i) {
+        return '<span class="hyp-kind" style="color:var(--gold-soft);">' +
+          esc("客 " + (i + 1) + " " + x) + "</span>";
+      }).join("") + "</div>" +
+      (chips ? "<h4>会合</h4><div class=\"chips\">" + chips + "</div>" : "") +
+      '<p class="fine" style="margin-top:10px;">同一年内，运步与气步不同，主客运/主客气的五行关系会随分段变化；本页只列关系与日期，不把关系读成吉凶或疾病预测。</p>';
+  }
+
+  function renderYqdTheorems() {
+    if (!YQD.theorems) return;
+    $("#yqdTheorems").innerHTML = '<table class="sc-table"><thead><tr><th>命题</th><th>标签</th><th>结论</th></tr></thead><tbody>' +
+      YQD.theorems.map(function (t) {
+        return "<tr><td>" + esc(t.id) + "</td><td>" + esc(t.tag) + "</td><td>" +
+          esc(t.statement) + "</td></tr>";
+      }).join("") + "</tbody></table>";
+    const p = YQD.period || {};
+    const stable = YQD.stable || {};
+    const phase = YQD.phase || [];
+    const maxLag = Math.max.apply(null, phase.map(function (x) { return x.max_abs_lag || 0; }));
+    $("#yqdNote").innerHTML = "核心年度状态周期 " +
+      ((p.core || {}).periods || ["—"])[0] + " 年；加入岁会/太乙后会合状态周期 " +
+      ((p.core_align || {}).periods || ["—"])[0] + " 年。1900–2100 传统交司每年 10 段，lag 0/1；段长约 " +
+      (stable.duration_min || "—") + "–" + (stable.duration_max || "—") +
+      " 日。相位差分析中最大 |lag| = " + (isFinite(maxLag) ? maxLag : "—") +
+      "；同步循环是额外假设，不能默认。详见 " +
+      '<a href="' + esc(YQD.report || "#") + '">研究报告</a> 与 ' +
+      '<a href="' + esc(YQD.source_manifest || "#") + '">原典清单</a>。';
+  }
+
+  function initYqd() {
+    if (!YQD.years || !YQD.years.length) return;
+    renderYqdYears(); renderYqdTable(); renderYqdDetail(); renderYqdTheorems();
+  }
+
   function renderYqGrid() {
     $("#yqGrid").innerHTML = YQ.map((r, i) =>
       '<button class="yq-cell' + (r.year_alignments && r.year_alignments.length ? " has" : "") +
@@ -7500,6 +7687,7 @@ const D = __PAYLOAD__;
   setupOracle();
   renderFoundations();
   renderCsGrid(); renderCsDetail(); renderCsTheorems();
+  initYqd();
   renderYqGrid(); renderYqDetail();
   renderCycle(); renderCycleDetail();
   renderDelay();

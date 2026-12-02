@@ -15,7 +15,7 @@ import itertools
 import json
 import math
 import os
-from collections import Counter
+from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "research", "cross_system_20261203.json")
@@ -420,7 +420,8 @@ check("huainanzi_4cosets", "《淮南子》五组三合只有 4 个不同支组�
       huainan_distinct == 4 and
       [g for g in HUAI_NAN_ZI if g["element"] == "土"][0]["branches"] ==
       [g for g in HUAI_NAN_ZI if g["element"] == "火"][0]["branches"],
-      "12 支按每 4 位一组的 3 元陪集最多只能有 4 组；第 5 行必与某组重合")
+      "12 支按每 4 位一组的 3 元陪集最多只能有 4 组；第 5 个陪集必与某组完全重合；"
+      "若只要求 3 元组，则只能推出必与已有组相交。土火共局是原典选择")
 
 # 六气→五行：君火/相火合并
 qi_fire = [q for q in range(6) if QI_E[q] == CODE["火"]]
@@ -467,15 +468,57 @@ check("nayin_name_opposite", "支冲两柱同五行但异名（30 对全异）",
 NE = [r["Ne"] for r in JIAZI]
 UQ = list(zip(U, [r["Q"] for r in JIAZI]))
 EQ = list(zip(E, [r["Q"] for r in JIAZI]))
+QE = [QI_E[r["Q"]] for r in JIAZI]
 nayin_det = {
     "u_q→ne": determines(UQ, NE),
     "e_q→ne": determines(EQ, NE),
+    "u_qelem→ne": determines(list(zip(U, QE)), NE),
     "u→ne": determines(U, NE),
     "q→ne": determines([r["Q"] for r in JIAZI], NE),
     "h_q→ne": determines(list(zip([r["H"] for r in JIAZI], [r["Q"] for r in JIAZI])), NE),
 }
-check("nayin_by_uq", "纳音五行由五运+司天唯一决定", nayin_det["u_q→ne"])
+check("nayin_by_uq", "纳音五行由五运+六类司天唯一决定", nayin_det["u_q→ne"])
 check("nayin_not_by_u", "仅五运不能决定纳音五行", not nayin_det["u→ne"])
+check("nayin_not_by_u_qelem", "纳音五行不能由五运+压缩为五行的司天唯一决定",
+      not nayin_det["u_qelem→ne"],
+      "君火/相火合并后，5 个 (u,Qe=火) 格出现纳音碰撞")
+
+# 压缩口径的具体碰撞与条件熵
+def _H(vals):
+    c = Counter(vals)
+    n = len(vals)
+    return -sum((v / n) * math.log2(v / n) for v in c.values())
+
+
+def _cond_entropy(groups):
+    n = sum(sum(c.values()) for c in groups.values())
+    return sum(sum(c.values()) / n * _H(list(c.elements())) for c in groups.values())
+
+
+g_full = defaultdict(Counter)
+g_comp = defaultdict(Counter)
+for r in JIAZI:
+    g_full[(r["u"], r["Q"])][r["Ne"]] += 1
+    g_comp[(r["u"], r["Qe"])][r["Ne"]] += 1
+compress_collisions = []
+for key, c in sorted(g_comp.items()):
+    if len(c) > 1:
+        examples = [(r["jiazi"], r["Q_name"], r["Ne_name"])
+                    for r in JIAZI if (r["u"], r["Qe"]) == key]
+        compress_collisions.append({"u": key[0], "qe": key[1],
+                                    "values": sorted(c),
+                                    "examples": examples})
+nayin_compress = {
+    "collision_count": len(compress_collisions),
+    "collisions": compress_collisions,
+    "H_ne_given_u_q": r4(_cond_entropy(g_full)),
+    "H_ne_given_u_qelem": r4(_cond_entropy(g_comp)),
+}
+check("nayin_q_compress", "压缩司天口径的信息损失可量化",
+      len(compress_collisions) == 5 and
+      nayin_compress["H_ne_given_u_q"] == 0 and
+      abs(nayin_compress["H_ne_given_u_qelem"] - 1 / 3) < 1e-3,
+      "碰撞 5 格；H(Ne|u,Q)=0，H(Ne|u,Q五行)=0.3333 bit")
 
 # (u,q)→纳音 的 5×6 表
 uq_table = {}
@@ -672,7 +715,7 @@ THEOREMS = [
      "statement": "对十天干，u=(2e+p+2) mod 5=(s+2) mod 5；固定 p 时 e→u 是 Z5 上的双射。",
      "proof": "u 是 e 的仿射函数，斜率 2 在 Z5 中可逆（2×3=1）；固定 p 只改变平移。"},
     {"id": "T2", "tag": "形",
-     "statement": "e、p、u 两两互信息为 0，但联合只有 10 个状态；任取两属性可决定第三属性。",
+     "statement": "e⊥p、u⊥p（互信息 0），但 e 与 u 不独立（I=1.3219 bit）；联合只有 10 个状态；任取两属性可决定第三属性。不是标准拉丁方，也不是三变量两两独立。",
      "proof": "Z10≅Z2×Z5 使 e 与 p 独立；u 在每个 p 层是 e 的双射，故 u⊥p；e 与 u 由斜率 2 相关。联合约束 u=2e+p+2 使 50 个三元组中仅 10 个可行。"},
     {"id": "T3", "tag": "形",
      "statement": "三合（b mod 4）与司天（b mod 6）唯一重建十二支；二者各自都决定天干阴阳。",
@@ -684,8 +727,8 @@ THEOREMS = [
      "statement": "元素级属性最小完备集为三元；计入纳音名后存在二元完备集（p,Nn）、（u,Nn）、（H,Nn）、（Q,Nn）。",
      "proof": "对 8 属性 2^8 个子集在 60 柱上穷举单射性；二元集仅上述四个，三元集八个且均含三合 H。"},
     {"id": "T6", "tag": "形+文",
-     "statement": "12 支按每 4 位一组的 3 元陪集至多 4 组；不存在与火/水/金/木四局都不重合的第五个土局。",
-     "proof": "四个陪集已覆盖全部 12 支，第五组必与某组重合；《淮南子》土局正与火局同支（寅午戌）。"},
+     "statement": "12 支按每 4 位一组的 3 元陪集至多 4 组；不存在与四局都不相交的第五个三合局。若限定为 mod4 陪集，第五个必与某组完全重合；土与火共局是原典选择。",
+     "proof": "四个陪集已覆盖全部 12 支；若只要求 3 元组，只能推出第五组必与已有组相交，不能推出与哪组完全重合。《淮南子》选择土局与火局同支（寅午戌），《协纪》选择土寄四季。"},
     {"id": "T7", "tag": "形+文",
      "statement": "三合局五行取旺支本五行；四局中只有金局的长生支（巳火）克局五行。",
      "proof": "水局申金生水、火局寅木生火、木局亥水生木；金局巳火克金。与《淮南子》生壮死表一致。"},
@@ -755,7 +798,8 @@ payload = {
     "meta": {
         "date": "2026-12-03",
         "scope": "天干本五行/阴阳/五运；地支本五行/三合/六气司天；纳音五行与纳音名",
-        "note": "数学派生与额外配属分开；不赋吉凶；不预设统一术数引擎。",
+        "note": "数学派生与额外配属分开；不赋吉凶；不预设统一术数引擎。"
+                "熵/互信息均以 60 甲子等概率分布计算，不是历史频率或统计估计。",
         "sources": SOURCES,
         "source_manifest": "research/sources/原典资料清单_20261203.json",
     },
@@ -786,6 +830,7 @@ payload = {
         "determined": nayin_det,
         "uq_table": uq_table,
         "coset": nayin_coset,
+        "compress": nayin_compress,
         "affine_fit": {
             "eq_best_hits": fit_eq[0], "eq_best_coeff": fit_eq[1],
             "uq_best_hits": fit_uq[0], "uq_best_coeff": fit_uq[1],
