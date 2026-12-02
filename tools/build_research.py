@@ -732,6 +732,43 @@ def build_scope():
     }
 
 
+def build_triad():
+    """三合补位与六旬空位：只读本轮独立枚举结果。"""
+    raw = load("research/independent_recheck_20261202.json")
+    states = raw["triad_states"]
+    xun = raw["triad_xun"]
+    groups = {int(k): v for k, v in states["groups"].items()}
+    assert sorted(groups) == [0, 1, 2, 3]
+    assert all(len(v) == 3 for v in groups.values())
+    assert states["counts_missing_only"] == [1, 4, 12]
+    assert states["counts_with_full"] == [2, 13, 16]
+    assert xun["triads"] == 24
+    assert xun["counts"] == [2, 12, 24]
+    assert xun["empty_cells"] == {"none": 72, "one_sky_one_ground": 72}
+    pairs = xun["pairs"]
+    assert len(pairs) == 12
+    for p in pairs:
+        assert len(p["a"]) == 3 and len(p["b"]) == 3
+        assert len(p["pattern"]) == 6
+        assert p["a_group"] != p["b_group"]
+    assert len(xun["strict_triads"]) == 24
+    names = {0: "水", 1: "金", 2: "火", 3: "木"}
+    return {
+        "groups": [{"r": r, "name": names[r], "branches": v}
+                   for r, v in sorted(groups.items())],
+        "pairs": pairs,
+        "strict_triads": xun["strict_triads"],
+        "counts": {
+            "missing_only": states["counts_missing_only"],
+            "with_full": states["counts_with_full"],
+            "xun": xun["counts"],
+        },
+        "empty": xun["empty_cells"],
+        "source": "research/independent_recheck_20261202.json",
+        "doc": "research/DeepSeek独立复算_20261202.md",
+    }
+
+
 def rate(label, est, lo, hi, unit="RR", p=None, n=None, source="", note=""):
     return {
         "label": label, "est": est, "lo": lo, "hi": hi,
@@ -2477,6 +2514,9 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx
     add("codex-research/作用对象与承变复算.json", "作用对象与承变复算")
     add("codex-research/作用对象与承变复算.py", "作用对象与承变复算脚本")
     add("codex-research/生克分流复算.json", "生克分流复算")
+    add("research/independent_recheck_20261202.json", "纳支与三合独立复算底稿")
+    add("research/DeepSeek独立复算_20261202.md", "纳支与三合独立复算报告")
+    add("tools/independent_recheck_20261202.py", "纳支与三合独立复算脚本")
     add("research/生克旺衰制化_边界与反例_20260616.md", "生克旺衰边界与反例")
     add("research/竞争理论_状态机关系代数批判与裁决_20260616.md", "竞争理论与裁决")
     add("research/原典复核_卜筮结构与数学派生_20260616.md", "卜筮结构独立复核")
@@ -2781,6 +2821,7 @@ def build_payload():
         "deduction": build_deduction(core),
         "nayin": build_nayin(),
         "scope": build_scope(),
+        "triad": build_triad(),
         "candidate": candidate,
         "candidate_v02": candidate_v02,
         "event_entry": event_entry,
@@ -3073,6 +3114,11 @@ TEMPLATE = r"""<!DOCTYPE html>
   .sc-table tr.disc td { background: rgba(201,169,110,.09); }
   #scCases table, #scRelayCases table { min-width: 640px; }
   #scRelayPaths table, #scRelayModels table { min-width: 360px; }
+  .tj-controls { gap: 8px 12px; }
+  .tj-result { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel2); font-size: 12px; line-height: 1.8; color: #c8c1b2; }
+  .tj-result b { color: var(--gold-soft); font-weight: 500; }
+  .tj-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr); gap: 16px; margin-top: 12px; align-items: start; }
+  #tjPairs table { min-width: 620px; }
   .evidence-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
   .ev-tag { font-size: 9.5px; border: 1px solid; border-radius: 999px; padding: 0 7px; line-height: 17px; }
   .ev-tag.rule { color: var(--gold); border-color: var(--gold-dim); }
@@ -3083,7 +3129,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   @media (max-width: 900px) {
     .ny-layout { grid-template-columns: 1fr; }
     .ny-pair, .ny-case-grid { grid-template-columns: 1fr; }
-    .sc-layout, .sc-relay-grid { grid-template-columns: 1fr; }
+    .sc-layout, .sc-relay-grid, .tj-grid { grid-template-columns: 1fr; }
   }
   .path-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; margin: 12px 0 16px; }
   .path-stats b { color: var(--gold-soft); font-family: var(--mono); font-weight: 400; }
@@ -3708,6 +3754,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <button data-panel="path">卦变路径</button>
       <button data-panel="nayin">纳支合冲</button>
       <button data-panel="scope">作用承变</button>
+      <button data-panel="triad">三合补位</button>
       <button data-panel="yunqi">五运六气</button>
       <button data-panel="cycle">周期叠加</button>
       <button data-panel="delay">动态校正</button>
@@ -3820,6 +3867,29 @@ TEMPLATE = r"""<!DOCTYPE html>
           <h5 class="sc-sub">三个原条复原案例（原条三值可为空，表示未明）</h5>
           <div class="table-wrap" id="scRelayCases"></div>
           <div class="sc-chain" id="scRelayChain"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-triad">
+      <div class="panel-box">
+        <h3>三合补位：缺一支与六旬空位</h3>
+        <p class="fine">三合组按模四同余；任取同组两支，第三支唯一。六旬空位表是固定三传的形式对照，不是跨旬重新起课。三合与补位属传统规则；类数与配对为形式推导；不作现实预测。</p>
+        <div class="evidence-strip">
+          <span class="ev-tag rule">传统规则</span>
+          <span class="ev-tag math">形式推导</span>
+          <span class="ev-tag hyp">独立枚举</span>
+          <span class="ev-tag none">非现实预测</span>
+        </div>
+        <div class="controls tj-controls">
+          <label for="tjGroup">三合组</label><select id="tjGroup"></select>
+          <label for="tjA">已有一支</label><select id="tjA"></select>
+          <label for="tjB">另一支</label><select id="tjB"></select>
+        </div>
+        <div class="tj-result" id="tjResult"></div>
+        <div class="tj-grid">
+          <div class="table-wrap" id="tjPairs"></div>
+          <aside class="sc-side" id="tjSide"></aside>
         </div>
       </div>
     </div>
@@ -5444,6 +5514,95 @@ const D = __PAYLOAD__;
     renderScopeRelay();
   }
 
+  /* ------------------------------------------------------------------ */
+  /* 三合补位                                                           */
+  /* ------------------------------------------------------------------ */
+  const TJ = D.triad || { groups: [], pairs: [], counts: {}, empty: {} };
+  const TJ_POS = { 0: "—", 1: "初", 2: "中", 3: "末" };
+  let tjGroup = 0, tjA = "", tjB = "";
+
+  function tjGroupData() {
+    return TJ.groups.find((g) => g.r === tjGroup) || TJ.groups[0] || { branches: [] };
+  }
+
+  function tjGroupName(r) {
+    const g = TJ.groups.find((x) => x.r === r);
+    return g ? g.name : String(r);
+  }
+
+  function renderTriad() {
+    if (!TJ.groups.length) return;
+    const g = tjGroupData();
+    const groupSel = $("#tjGroup");
+    groupSel.innerHTML = TJ.groups.map((x) =>
+      '<option value="' + x.r + '">' + esc(x.name) + "局 · " + esc(x.branches.join(" ")) + "</option>").join("");
+    groupSel.value = String(tjGroup);
+
+    const aSel = $("#tjA"), bSel = $("#tjB");
+    aSel.innerHTML = g.branches.map((b) => '<option value="' + esc(b) + '">' + esc(b) + "</option>").join("");
+    bSel.innerHTML = '<option value="">（再选一支）</option>' +
+      g.branches.map((b) => '<option value="' + esc(b) + '">' + esc(b) + "</option>").join("");
+    if (!g.branches.includes(tjA)) tjA = g.branches[0] || "";
+    if (tjB && !g.branches.includes(tjB)) tjB = "";
+    aSel.value = tjA;
+    bSel.value = tjB;
+
+    let result;
+    if (!tjB) {
+      result = "已有一支 <b>" + esc(tjA) + "</b>；再选一支同组支，才能唯一确定第三支。";
+    } else if (tjA === tjB) {
+      result = "两支须不同；当前都是 <b>" + esc(tjA) + "</b>，不能补出第三支。";
+    } else {
+      const third = g.branches.filter((b) => b !== tjA && b !== tjB);
+      result = "已有 <b>" + esc(tjA) + "、" + esc(tjB) + "</b>；唯一补支 <b>" +
+        esc(third.join("")) + "</b>；局行 <b>" + esc(g.name) + "</b>。补入后三支为 " +
+        esc(g.branches.join("、")) + "。";
+    }
+    $("#tjResult").innerHTML = result;
+
+    const rows = TJ.pairs.map((p) => {
+      const sig = p.pattern.map((x) => TJ_POS[x] || "—").join(" · ");
+      return "<tr><td>" + esc(p.a.join(" ")) + "</td><td>" + esc(tjGroupName(p.a_group)) +
+        "</td><td>" + esc(p.b.join(" ")) + "</td><td>" + esc(tjGroupName(p.b_group)) +
+        "</td><td>" + esc(sig) + "</td></tr>";
+    }).join("");
+    $("#tjPairs").innerHTML =
+      '<table class="sc-table"><thead><tr><th>三合 A</th><th>局</th><th>三合 B</th>' +
+      "<th>局</th><th>六旬空位（甲子 · 甲戌 · 甲申 · 甲午 · 甲辰 · 甲寅）</th></tr></thead><tbody>" +
+      rows + "</tbody></table>";
+
+    const c = TJ.counts || {};
+    $("#tjSide").innerHTML = "<h4>状态类数与边界 · 独立枚举</h4>" +
+      "<p>两支虚一：只问齐否 / 问局行 / 逐支试补 = <b>" +
+      (c.missing_only || []).join(" / ") + "</b> 类；纳入四种已齐状态后，今齐否 / 试补结果 / 再问局行 = <b>" +
+      (c.with_full || []).join(" / ") + "</b> 类。</p>" +
+      "<p>固定三传比较六旬：是否有空 / 空在初中末 / 再问局行 = <b>" +
+      (c.xun || []).join(" / ") + "</b> 类。144 格中 " +
+      (TJ.empty.none || "—") + " 无空、" + (TJ.empty.one_sky_one_ground || "—") +
+      " 一旬空一坐空；初/中/末旬空各 24。</p>" +
+      "<p>空位签名只识别到相邻组对（水/金、火/木）的同排列；局行须另加。坐空由循环下一位推出，不单列。</p>" +
+      "<p>边界：补支限“同组两支、其余条件固定”；六旬表是固定三传的对照，不等于跨旬重起课。</p>" +
+      '<div class="fine">来源：<a href="' + esc(TJ.source) + '" target="_blank" rel="noopener">' +
+      '独立复算 JSON</a> · <a href="' + esc(TJ.doc) + '" target="_blank" rel="noopener">独立复算报告</a></div>';
+  }
+
+  function setupTriad() {
+    if (!TJ.groups.length) return;
+    tjGroup = TJ.groups[0].r;
+    tjA = TJ.groups[0].branches[0] || "";
+    tjB = "";
+    $("#tjGroup").addEventListener("change", function () {
+      tjGroup = Number(this.value);
+      const g = tjGroupData();
+      tjA = g.branches[0] || "";
+      tjB = "";
+      renderTriad();
+    });
+    $("#tjA").addEventListener("change", function () { tjA = this.value; renderTriad(); });
+    $("#tjB").addEventListener("change", function () { tjB = this.value; renderTriad(); });
+    renderTriad();
+  }
+
   function renderYqGrid() {
     $("#yqGrid").innerHTML = YQ.map((r, i) =>
       '<button class="yq-cell' + (r.year_alignments && r.year_alignments.length ? " has" : "") +
@@ -6713,6 +6872,7 @@ const D = __PAYLOAD__;
   setupPathSelects(); renderPath();
   setupNayin();
   setupScopeModel();
+  setupTriad();
   renderYqGrid(); renderYqDetail();
   renderCycle(); renderCycleDetail();
   renderDelay();
