@@ -795,6 +795,26 @@ def build_zhihua():
     }
 
 
+def build_foundations():
+    d = load("research/foundations_20261203.json")
+    assert d["z10_z12"]["parity_subgroup"] == 60
+    assert d["z10_z12"]["crt_5x12_bijective"] is True
+    assert d["wuxing"]["ke_equals_sheng_squared"] is True
+    assert len(d["branch_v4"]["orbits"]) == 3
+    assert d["nayin_loss"]["distinct_nayin_tuples"] == 49
+    assert d["no_go"]["isomorphic"] is False
+    return {
+        "z10_z12": d["z10_z12"],
+        "wuxing": d["wuxing"],
+        "branch_v4": d["branch_v4"],
+        "nayin_loss": d["nayin_loss"],
+        "no_go": d["no_go"],
+        "hexagram_palace": d["hexagram_palace"],
+        "source": "research/foundations_20261203.json",
+        "report": "research/共同代数结构与作用权限_20261203.md",
+    }
+
+
 def build_oracle():
     """原典案例：30 条 v2 自动轨道；答案默认隐藏，v1 结果保留。"""
     ev = load("research/oracle_v2_v2corpus_eval_20261203.json")
@@ -2627,6 +2647,9 @@ def build_audit(core, stats, hyps, candidate, candidate_v02, history_chains, ezx
     add("research/oracle_cases/原典六爻案例库_版本冻结_20261203.json", "案例库版本冻结")
     add("research/oracle_v2_v2corpus_features_20261203.json", "v2 订正语料特征")
     add("research/oracle_v2_v2corpus_eval_20261203.json", "v2 订正语料评价")
+    add("research/foundations_20261203.json", "共同代数结构底稿")
+    add("research/共同代数结构与作用权限_20261203.md", "共同代数结构报告")
+    add("tools/foundations_20261203.py", "共同代数结构程序")
     add("research/生克旺衰制化_边界与反例_20260616.md", "生克旺衰边界与反例")
     add("research/竞争理论_状态机关系代数批判与裁决_20260616.md", "竞争理论与裁决")
     add("research/原典复核_卜筮结构与数学派生_20260616.md", "卜筮结构独立复核")
@@ -2934,6 +2957,7 @@ def build_payload():
         "triad": build_triad(),
         "zhihua": build_zhihua(),
         "oracle": build_oracle(),
+        "foundations": build_foundations(),
         "candidate": candidate,
         "candidate_v02": candidate_v02,
         "event_entry": event_entry,
@@ -3888,6 +3912,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <button data-panel="triad">三合补位</button>
       <button data-panel="zhihua">制化推演</button>
       <button data-panel="oracle">原典案例</button>
+      <button data-panel="foundations">基础结构</button>
       <button data-panel="yunqi">五运六气</button>
       <button data-panel="cycle">周期叠加</button>
       <button data-panel="delay">动态校正</button>
@@ -4076,6 +4101,15 @@ TEMPLATE = r"""<!DOCTYPE html>
           <aside class="sc-side" id="orSide"></aside>
         </div>
         <div class="table-wrap" id="orSummary"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-foundations">
+      <div class="panel-box">
+        <h3>基础结构：数学必然与额外规则</h3>
+        <p class="fine">只列可复核的结构结果；不赋吉凶。传统配属表（纳甲、八宫、六亲、三刑等）另列，不冒充数学必然。</p>
+        <div class="table-wrap" id="fdTable"></div>
+        <p class="fine" id="fdNote"></p>
       </div>
     </div>
 
@@ -6008,6 +6042,33 @@ const D = __PAYLOAD__;
     renderOracle();
   }
 
+  /* ------------------------------------------------------------------ */
+  /* 基础结构                                                           */
+  /* ------------------------------------------------------------------ */
+  const FD = D.foundations || {};
+
+  function renderFoundations() {
+    if (!FD.z10_z12) return;
+    const z = FD.z10_z12, w = FD.wuxing, v = FD.branch_v4,
+          n = FD.nayin_loss, g = FD.no_go;
+    const BR = "子丑寅卯辰巳午未申酉戌亥";
+    const orbits = (v.orbits || []).map((o) => o.map((i) => BR[i]).join("")).join("；");
+    const rows = [
+      ["六十甲子", "Z10×Z12 指数2子群，" + z.parity_subgroup +
+        "元循环；Z60≅Z5×Z12；6旬空亡", "数学必然（给定奇偶约定）"],
+      ["五行生克", "克=生²；生、克同属5阶循环；K=S∘S", "数学必然；配属表额外"],
+      ["十二支", "冲、合、害生成 V4；3个四元轨道：" + orbits, "数学必然"],
+      ["三刑", "寅巳申、丑戌未、子卯、辰午酉亥在冲/合下均不闭", "额外规则，不是 V4 派生"],
+      ["64卦→纳支", n.distinct_nayin_tuples + "/64 个不同六元组；" +
+        n.collision_tuples + " 个碰撞；最大原像 " + n.max_preimage, "信息损失；纳支不可反推卦画"],
+      ["64 vs 60", "Z2^6 与 Z60 不同构；同态像只在 {0,30}；共同商仅 Z2", "不可作为同一群统一"],
+    ];
+    $("#fdTable").innerHTML = '<table class="sc-table"><thead><tr><th>结构</th><th>结果</th><th>性质</th></tr></thead><tbody>' +
+      rows.map((r) => "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>").join("") +
+      "</tbody></table>";
+    $("#fdNote").textContent = "数学结构解释 60、64、5、12、V4 为何出现；不解释哪一干配哪一支、纳甲起支、八宫世应、六亲、用神。后者是额外规则或原典依据。";
+  }
+
   function renderYqGrid() {
     $("#yqGrid").innerHTML = YQ.map((r, i) =>
       '<button class="yq-cell' + (r.year_alignments && r.year_alignments.length ? " has" : "") +
@@ -7280,6 +7341,7 @@ const D = __PAYLOAD__;
   setupTriad();
   setupZhihua();
   setupOracle();
+  renderFoundations();
   renderYqGrid(); renderYqDetail();
   renderCycle(); renderCycleDetail();
   renderDelay();

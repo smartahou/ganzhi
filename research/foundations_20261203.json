@@ -1,0 +1,333 @@
+{
+ "date": "2026-12-03",
+ "z10_z12": {
+  "pairs_full": 120,
+  "parity_subgroup": 60,
+  "parity_invalid": 60,
+  "generator": [
+   1,
+   1
+  ],
+  "is_cyclic": true,
+  "crt_5x12_bijective": true,
+  "xun": [
+   {
+    "xun": 0,
+    "start": 0,
+    "kong": [
+     10,
+     11
+    ]
+   },
+   {
+    "xun": 1,
+    "start": 10,
+    "kong": [
+     8,
+     9
+    ]
+   },
+   {
+    "xun": 2,
+    "start": 20,
+    "kong": [
+     6,
+     7
+    ]
+   },
+   {
+    "xun": 3,
+    "start": 30,
+    "kong": [
+     4,
+     5
+    ]
+   },
+   {
+    "xun": 4,
+    "start": 40,
+    "kong": [
+     2,
+     3
+    ]
+   },
+   {
+    "xun": 5,
+    "start": 50,
+    "kong": [
+     0,
+     1
+    ]
+   }
+  ],
+  "note": "60甲子是Z10×Z12的指数2、60元循环子群；不是120元直积。"
+ },
+ "wuxing": {
+  "sheng": [
+   1,
+   2,
+   3,
+   4,
+   0
+  ],
+  "ke": [
+   2,
+   3,
+   4,
+   0,
+   1
+  ],
+  "ke_equals_sheng_squared": true,
+  "generated_group_order": 5,
+  "note": "生、克是同一5循环的1次与2次幂；克不是独立生成元。"
+ },
+ "branch_v4": {
+  "C_chong": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "H_he": [
+   1,
+   0,
+   11,
+   10,
+   9,
+   8,
+   7,
+   6,
+   5,
+   4,
+   3,
+   2
+  ],
+  "Hai_composite": [
+   7,
+   6,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   11,
+   10,
+   9,
+   8
+  ],
+  "group": "V4 = Z2 x Z2",
+  "orbits": [
+   [
+    0,
+    1,
+    6,
+    7
+   ],
+   [
+    2,
+    5,
+    8,
+    11
+   ],
+   [
+    3,
+    4,
+    9,
+    10
+   ]
+  ],
+  "triad_permutation_by_V4": [
+   {
+    "triad": [
+     0,
+     4,
+     8
+    ],
+    "C_image": [
+     2,
+     6,
+     10
+    ]
+   },
+   {
+    "triad": [
+     1,
+     5,
+     9
+    ],
+    "C_image": [
+     3,
+     7,
+     11
+    ]
+   },
+   {
+    "triad": [
+     2,
+     6,
+     10
+    ],
+    "C_image": [
+     0,
+     4,
+     8
+    ]
+   },
+   {
+    "triad": [
+     3,
+     7,
+     11
+    ],
+    "C_image": [
+     1,
+     5,
+     9
+    ]
+   }
+  ],
+  "xing_groups": [
+   [
+    2,
+    5,
+    8
+   ],
+   [
+    1,
+    7,
+    10
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    4,
+    6,
+    9,
+    11
+   ]
+  ],
+  "xing_v4": [
+   {
+    "group": [
+     2,
+     5,
+     8
+    ],
+    "C_image": [
+     2,
+     8,
+     11
+    ],
+    "C_is_xing_group": false,
+    "H_image": [
+     5,
+     8,
+     11
+    ],
+    "H_is_xing_group": false
+   },
+   {
+    "group": [
+     1,
+     7,
+     10
+    ],
+    "C_image": [
+     1,
+     4,
+     7
+    ],
+    "C_is_xing_group": false,
+    "H_image": [
+     0,
+     3,
+     6
+    ],
+    "H_is_xing_group": false
+   },
+   {
+    "group": [
+     0,
+     3
+    ],
+    "C_image": [
+     6,
+     9
+    ],
+    "C_is_xing_group": false,
+    "H_image": [
+     1,
+     10
+    ],
+    "H_is_xing_group": false
+   },
+   {
+    "group": [
+     4,
+     6,
+     9,
+     11
+    ],
+    "C_image": [
+     0,
+     3,
+     5,
+     10
+    ],
+    "C_is_xing_group": false,
+    "H_image": [
+     2,
+     4,
+     7,
+     9
+    ],
+    "H_is_xing_group": false
+   }
+  ],
+  "note": "冲、合、害生成V4；12支分成3个四元轨道。三合被V4置换；三刑不是V4不变，需额外规则。"
+ },
+ "hexagram_palace": {
+  "hexagrams": 64,
+  "palaces": {
+   "乾": 8,
+   "坤": 8,
+   "巽": 8,
+   "艮": 8,
+   "兑": 8,
+   "坎": 8,
+   "离": 8,
+   "震": 8
+  },
+  "note": "Z2^6有64元；八宫是8个基点+8个翻转掩码的额外划分，不是Z2^6本身唯一给出。"
+ },
+ "nayin_loss": {
+  "hexagrams": 64,
+  "distinct_nayin_tuples": 49,
+  "collision_tuples": 13,
+  "max_preimage": 4,
+  "note": "卦画到纳支六元组是多对一；不能由纳支反推唯一卦画，纳支表是额外规则。"
+ },
+ "no_go": {
+  "z2_6_exponent": 2,
+  "z60_exponent": 60,
+  "isomorphic": false,
+  "hom_image_subset": [
+   0,
+   30
+  ],
+  "common_quotient": "Z2 (奇偶/阴阳位)",
+  "note": "64卦与60甲子不能作为群同构统一；只能有奇偶等弱共同商，或额外结构耦合。"
+ },
+ "scope": "数学结构与本项目采用的传统规则；不赋吉凶，不作现实预测。"
+}
