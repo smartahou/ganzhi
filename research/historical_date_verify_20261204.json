@@ -1,0 +1,128 @@
+{
+ "meta": {
+  "date": "2026-12-04",
+  "scope": "历史纪日核验 v0.1；sxtwl 农历/日干支 + JDN 儒略转换；不判史实真伪，只报口径/冲突。",
+  "warning": "sxtwl 的历史农历/公历换算并非唯一真值；结果只用于研究分级，不作历史定论。"
+ },
+ "cases": [
+  {
+   "id": "HX-1596-WL24",
+   "label": "万历二十四年正月初九丙子",
+   "lunar": [
+    1596,
+    1,
+    9,
+    false
+   ],
+   "solar": [
+    1596,
+    2,
+    6
+   ],
+   "claimed_gz": "丙子",
+   "calendar_context": "gregorian",
+   "source_note": "《遁甲演义》拆补例；农历与公历同日丙子。",
+   "candidates": {
+    "lunar": "丙子",
+    "solar_gregorian": "丙子"
+   },
+   "matches": [
+    "lunar",
+    "solar_gregorian"
+   ],
+   "status": "consistent",
+   "use": {
+    "B_internal_reproduction": true,
+    "A_historical_adoption": true,
+    "C_effect": false
+   }
+  },
+  {
+   "id": "HX-1246-CY6",
+   "label": "淳祐六年四月初五甲子",
+   "lunar": [
+    1246,
+    4,
+    5,
+    false
+   ],
+   "solar": [
+    1246,
+    4,
+    29
+   ],
+   "claimed_gz": "甲子",
+   "calendar_context": "ambiguous",
+   "source_note": "《遁甲演义》超接例；农历四月初五=甲子；公历4/29在sxtwl口径为辛未，存在历法/转换口径差。",
+   "candidates": {
+    "lunar": "甲子",
+    "solar_gregorian": "辛未",
+    "solar_julian_to_greg": "戊寅",
+    "solar_julian_greg_date": [
+     1246,
+     5,
+     6
+    ]
+   },
+   "matches": [
+    "lunar"
+   ],
+   "status": "multi_caliber",
+   "use": {
+    "B_internal_reproduction": true,
+    "A_historical_adoption": false,
+    "C_effect": false
+   }
+  },
+  {
+   "id": "HX-1129-JY3",
+   "label": "建炎三年十一月初四己卯（祈雪案）",
+   "lunar": [
+    1129,
+    11,
+    4,
+    false
+   ],
+   "solar": [
+    1129,
+    12,
+    24
+   ],
+   "claimed_gz": "己卯",
+   "calendar_context": "ambiguous",
+   "historical_alternative": "《建炎以来系年要录》初四戊申；sxtwl 农历1129-11-04=戊申，与史载替代日一致。",
+   "source_note": "《六壬断案》祈雪案；与《建炎以来系年要录》及寿星历表冲突，内部纪日不可靠。",
+   "candidates": {
+    "lunar": "戊申",
+    "solar_gregorian": "丙辰",
+    "solar_julian_to_greg": "癸亥",
+    "solar_julian_greg_date": [
+     1129,
+     12,
+     31
+    ]
+   },
+   "matches": [],
+   "status": "conflict",
+   "use": {
+    "B_internal_reproduction": false,
+    "A_historical_adoption": false,
+    "C_effect": false
+   }
+  }
+ ],
+ "categories": {
+  "consistent": "所有可用口径一致且与史载相符",
+  "multi_caliber": "至少一个口径相符、至少一个不符；可能存在历法/转换差",
+  "insufficient": "缺少可用历法/日期/干支数据",
+  "conflict": "所有可用口径都不符；内部纪日冲突或史载有误",
+  "variant_pending": "存在异文/转录待核（本批未列）"
+ },
+ "conclusions": [
+  "万历二十四年正月初九：农历与公历均丙子，consistent；可用于B类原典复现。",
+  "淳祐六年四月初五：农历四月初五=甲子；公历4/29在sxtwl为辛未；属 multi_caliber（历法/转换口径差），不能直接判史载错误。",
+  "建炎三年十一月初四：农历、公历均不符己卯；属 conflict；sxtwl 农历=戊申，与《建炎以来系年要录》初四戊申的替代纪日一致，说明案本‘己卯’不可靠。祈雪案只能作内部盘式复现，不可作可靠历史纪日/预测命中样本。",
+  "工具输出必须绑定历法口径；同一“月日”在不同历法下可能不同日干支。",
+  "A类历史采用研究只取 consistent；B类可用 consistent/multi_caliber 并注明口径；C类不启动。"
+ ]
+}
