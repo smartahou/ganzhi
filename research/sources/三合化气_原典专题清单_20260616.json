@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "date": "2026-06-16",
+  "topic": "三合/十干五合化气 原典专题库",
+  "note": "只登记与三合、化气直接相关的原典；全文与节录分列，刻本待另核。"
+ },
+ "full_local": [
+  {
+   "id": "SMTH-HUAQI-FULL",
+   "text": "《三命通会·卷二·论十干化气第三十二》万民英",
+   "path": "research/原典库/三命通会_论十干化气_卷二_20260616.md",
+   "sha256": "dac1e2a5d2de1dfbf5807c0cd3f8a8a07beda9b1b25ca26aed5a11b1909fc3db",
+   "source": "古文岛/古诗文网 gushiwen 整理本",
+   "url": "https://m.gushiwen.cn/guwen/bookv_4e39a6cab06f.aspx",
+   "retrieved": "2026-06-16",
+   "text_status": "网络整理本，非刻本"
+  },
+  {
+   "id": "YLBY-ZD1",
+   "text": "《易林補遺·总断章一》",
+   "path": "research/原典/易林補遺_总断章1_20261203.md",
+   "sha256": "d7415ea713fb760bf286652d475a03a961d2424837ca3ce01d2e276a61456ef8",
+   "source": "wikisource 渲染",
+   "url": "https://zh.wikisource.org/wiki/易林補遺/1",
+   "text_status": "全文"
+  },
+  {
+   "id": "ZSBY-LH19",
+   "text": "《增刪卜易·六合章第十九》",
+   "path": "research/原典/增刪卜易_六合章19_20261203.md",
+   "sha256": "0a8b2b3215d77ec19a7aff8d4b1348c905f20a3f49eeb6b8e2ac18b388ec8005",
+   "text_status": "全文"
+  },
+  {
+   "id": "ZSBY-ZB_YUAN",
+   "text": "《增刪卜易》全本（raw/rendered）",
+   "path": "research/原典/增刪卜易_wikisource_raw_20260616.txt; rendered html",
+   "text_status": "全文"
+  }
+ ],
+ "quotes_registered": [
+  {
+   "id": "HNZ-TW-5JU",
+   "text": "《淮南子·天文训》五组生壮死",
+   "quote": "木生于亥，壮于卯，死于未，三辰皆木也。……土生于午，壮于戌，死于寅，三辰皆土也。",
+   "testimony": "土局与火同支(寅午戌)=第五土局不可独立之原典反例"
+  },
+  {
+   "id": "XJBF-4JU",
+   "text": "《钦定协纪辨方书·五行》",
+   "quote": "申子辰合水局……巳酉丑合金局。三合者，取生旺墓三者以合局也。",
+   "testimony": "四局标准说=生旺墓"
+  },
+  {
+   "id": "SMTH-HUAQI-Q",
+   "text": "《三命通会·论十干化气》关键句",
+   "quote": "丙遇辛，得申子辰而奋发；乙遇庚，得巳酉丑而掀轰；丁遇壬，得亥卯未而清贵；戊遇癸，得寅午戌而荣显；甲遇己，得辰戌丑未而旺相。",
+   "testimony": "五合化气↔三合局同气"
+  }
+ ],
+ "pending_fetch": [
+  {
+   "text": "《黄金策》全文",
+   "url": "待定(增刪卜易转引32处；据其卷之二千金赋章)",
+   "priority": "高"
+  },
+  {
+   "text": "《卜筮正宗》(王洪绪)全文/三合篇",
+   "url": "待定",
+   "priority": "高"
+  },
+  {
+   "text": "《三命通会》论支三合/论支元三合章(若存)",
+   "url": "gushiwen 目录 book_1fe1780cd61a 待检索",
+   "priority": "高"
+  },
+  {
+   "text": "《易冒》全文",
+   "url": "待定",
+   "priority": "中"
+  },
+  {
+   "text": "子平(渊海子平/子平真诠)三合定格原文",
+   "url": "待定",
+   "priority": "高"
+  }
+ ]
+}

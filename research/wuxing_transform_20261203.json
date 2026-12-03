@@ -1,0 +1,777 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "scope": "静态配属/成局条件/成局后属性三层分离；有限枚举与最小反例；不判现实吉凶。",
+  "warning": "三合表存在不等于成局；成局条件（三支全/旺支/无冲/动）另判。"
+ },
+ "static_relations": {
+  "sanhe": [
+   {
+    "group": "水",
+    "members": [
+     "申",
+     "子",
+     "辰"
+    ],
+    "member_elements": {
+     "申": "金",
+     "子": "水",
+     "辰": "土"
+    },
+    "wang_branch": "子",
+    "group_equals_wang_element": true,
+    "n_members_equal_group": 1,
+    "element_counts": {
+     "土": 1,
+     "金": 1,
+     "水": 1
+    },
+    "not_majority": true,
+    "not_sum": true
+   },
+   {
+    "group": "木",
+    "members": [
+     "亥",
+     "卯",
+     "未"
+    ],
+    "member_elements": {
+     "亥": "水",
+     "卯": "木",
+     "未": "土"
+    },
+    "wang_branch": "卯",
+    "group_equals_wang_element": true,
+    "n_members_equal_group": 1,
+    "element_counts": {
+     "木": 1,
+     "土": 1,
+     "水": 1
+    },
+    "not_majority": true,
+    "not_sum": true
+   },
+   {
+    "group": "火",
+    "members": [
+     "寅",
+     "午",
+     "戌"
+    ],
+    "member_elements": {
+     "寅": "木",
+     "午": "火",
+     "戌": "土"
+    },
+    "wang_branch": "午",
+    "group_equals_wang_element": true,
+    "n_members_equal_group": 1,
+    "element_counts": {
+     "木": 1,
+     "火": 1,
+     "土": 1
+    },
+    "not_majority": true,
+    "not_sum": true
+   },
+   {
+    "group": "金",
+    "members": [
+     "巳",
+     "酉",
+     "丑"
+    ],
+    "member_elements": {
+     "巳": "火",
+     "酉": "金",
+     "丑": "土"
+    },
+    "wang_branch": "酉",
+    "group_equals_wang_element": true,
+    "n_members_equal_group": 1,
+    "element_counts": {
+     "火": 1,
+     "土": 1,
+     "金": 1
+    },
+    "not_majority": true,
+    "not_sum": true
+   }
+  ],
+  "hehua": [
+   {
+    "pair": "甲己",
+    "elements": [
+     "木",
+     "土"
+    ],
+    "hua": "土",
+    "equals_first": false,
+    "equals_second": true,
+    "equals_any_member": true
+   },
+   {
+    "pair": "乙庚",
+    "elements": [
+     "木",
+     "金"
+    ],
+    "hua": "金",
+    "equals_first": false,
+    "equals_second": true,
+    "equals_any_member": true
+   },
+   {
+    "pair": "丙辛",
+    "elements": [
+     "火",
+     "金"
+    ],
+    "hua": "水",
+    "equals_first": false,
+    "equals_second": false,
+    "equals_any_member": false
+   },
+   {
+    "pair": "丁壬",
+    "elements": [
+     "火",
+     "水"
+    ],
+    "hua": "木",
+    "equals_first": false,
+    "equals_second": false,
+    "equals_any_member": false
+   },
+   {
+    "pair": "戊癸",
+    "elements": [
+     "土",
+     "水"
+    ],
+    "hua": "火",
+    "equals_first": false,
+    "equals_second": false,
+    "equals_any_member": false
+   }
+  ],
+  "summary": {
+   "sanhe_group_equals_wang_element": true,
+   "sanhe_member_matches": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "hehua_equals_member": 2,
+   "hehua_total": 5
+  }
+ },
+ "models": [
+  "replace",
+  "coexist",
+  "conditional",
+  "relational"
+ ],
+ "cases": [
+  {
+   "id": "W1",
+   "group": "水",
+   "target": "木",
+   "target_is_member": false,
+   "question": "局对木的生克",
+   "models": {
+    "replace": {
+     "effects": [
+      "生"
+     ],
+     "attrs": {
+      "申": "水",
+      "子": "水",
+      "辰": "水"
+     },
+     "shen_attr": "水"
+    },
+    "coexist": {
+     "effects": [
+      "克",
+      "生",
+      "被克"
+     ],
+     "attrs": {
+      "申": [
+       "金",
+       "水"
+      ],
+      "子": [
+       "水",
+       "水"
+      ],
+      "辰": [
+       "土",
+       "水"
+      ]
+     },
+     "shen_attr": [
+      "金",
+      "水"
+     ]
+    },
+    "conditional": {
+     "effects": [
+      "生"
+     ],
+     "attrs": {
+      "申": "水",
+      "子": "水",
+      "辰": "水"
+     },
+     "shen_attr": "水"
+    },
+    "relational": {
+     "effects": [
+      "克",
+      "生",
+      "被克"
+     ],
+     "attrs": {
+      "申": "金",
+      "子": "水",
+      "辰": "土"
+     },
+     "shen_attr": "金"
+    }
+   }
+  },
+  {
+   "id": "W2",
+   "group": "水",
+   "target": "金",
+   "target_is_member": false,
+   "question": "局对金的生克",
+   "models": {
+    "replace": {
+     "effects": [
+      "被生"
+     ],
+     "attrs": {
+      "申": "水",
+      "子": "水",
+      "辰": "水"
+     },
+     "shen_attr": "水"
+    },
+    "coexist": {
+     "effects": [
+      "同",
+      "生",
+      "被生"
+     ],
+     "attrs": {
+      "申": [
+       "金",
+       "水"
+      ],
+      "子": [
+       "水",
+       "水"
+      ],
+      "辰": [
+       "土",
+       "水"
+      ]
+     },
+     "shen_attr": [
+      "金",
+      "水"
+     ]
+    },
+    "conditional": {
+     "effects": [
+      "被生"
+     ],
+     "attrs": {
+      "申": "水",
+      "子": "水",
+      "辰": "水"
+     },
+     "shen_attr": "水"
+    },
+    "relational": {
+     "effects": [
+      "同",
+      "生",
+      "被生"
+     ],
+     "attrs": {
+      "申": "金",
+      "子": "水",
+      "辰": "土"
+     },
+     "shen_attr": "金"
+    }
+   }
+  },
+  {
+   "id": "W3",
+   "group": "水",
+   "target": "申",
+   "target_is_member": true,
+   "question": "局内成员申自身的属性/作用",
+   "models": {
+    "replace": {
+     "effects": [
+      "被生"
+     ],
+     "attrs": {
+      "申": "水",
+      "子": "水",
+      "辰": "水"
+     },
+     "shen_attr": "水"
+    },
+    "coexist": {
+     "effects": [
+      "同",
+      "生",
+      "被生"
+     ],
+     "attrs": {
+      "申": [
+       "金",
+       "水"
+      ],
+      "子": [
+       "水",
+       "水"
+      ],
+      "辰": [
+       "土",
+       "水"
+      ]
+     },
+     "shen_attr": [
+      "金",
+      "水"
+     ]
+    },
+    "conditional": {
+     "effects": [
+      "同"
+     ],
+     "attrs": {
+      "申": "金",
+      "子": "水",
+      "辰": "土"
+     },
+     "shen_attr": "金"
+    },
+    "relational": {
+     "effects": [
+      "同",
+      "生",
+      "被生"
+     ],
+     "attrs": {
+      "申": "金",
+      "子": "水",
+      "辰": "土"
+     },
+     "shen_attr": "金"
+    }
+   }
+  },
+  {
+   "id": "W4",
+   "group": "水",
+   "target": "土",
+   "target_is_member": false,
+   "question": "局对土的生克",
+   "models": {
+    "replace": {
+     "effects": [
+      "被克"
+     ],
+     "attrs": {
+      "申": "水",
+      "子": "水",
+      "辰": "水"
+     },
+     "shen_attr": "水"
+    },
+    "coexist": {
+     "effects": [
+      "同",
+      "被克",
+      "被生"
+     ],
+     "attrs": {
+      "申": [
+       "金",
+       "水"
+      ],
+      "子": [
+       "水",
+       "水"
+      ],
+      "辰": [
+       "土",
+       "水"
+      ]
+     },
+     "shen_attr": [
+      "金",
+      "水"
+     ]
+    },
+    "conditional": {
+     "effects": [
+      "被克"
+     ],
+     "attrs": {
+      "申": "水",
+      "子": "水",
+      "辰": "水"
+     },
+     "shen_attr": "水"
+    },
+    "relational": {
+     "effects": [
+      "同",
+      "被克",
+      "被生"
+     ],
+     "attrs": {
+      "申": "金",
+      "子": "水",
+      "辰": "土"
+     },
+     "shen_attr": "金"
+    }
+   }
+  }
+ ],
+ "minimal_distinguishers": [
+  {
+   "case": "W1",
+   "pair": [
+    "coexist",
+    "replace"
+   ],
+   "effects": [
+    [
+     "克",
+     "生",
+     "被克"
+    ],
+    [
+     "生"
+    ]
+   ]
+  },
+  {
+   "case": "W1",
+   "pair": [
+    "coexist",
+    "conditional"
+   ],
+   "effects": [
+    [
+     "克",
+     "生",
+     "被克"
+    ],
+    [
+     "生"
+    ]
+   ]
+  },
+  {
+   "case": "W1",
+   "pair": [
+    "conditional",
+    "relational"
+   ],
+   "effects": [
+    [
+     "生"
+    ],
+    [
+     "克",
+     "生",
+     "被克"
+    ]
+   ]
+  },
+  {
+   "case": "W1",
+   "pair": [
+    "relational",
+    "replace"
+   ],
+   "effects": [
+    [
+     "克",
+     "生",
+     "被克"
+    ],
+    [
+     "生"
+    ]
+   ]
+  },
+  {
+   "case": "W2",
+   "pair": [
+    "coexist",
+    "replace"
+   ],
+   "effects": [
+    [
+     "同",
+     "生",
+     "被生"
+    ],
+    [
+     "被生"
+    ]
+   ]
+  },
+  {
+   "case": "W2",
+   "pair": [
+    "coexist",
+    "conditional"
+   ],
+   "effects": [
+    [
+     "同",
+     "生",
+     "被生"
+    ],
+    [
+     "被生"
+    ]
+   ]
+  },
+  {
+   "case": "W2",
+   "pair": [
+    "conditional",
+    "relational"
+   ],
+   "effects": [
+    [
+     "被生"
+    ],
+    [
+     "同",
+     "生",
+     "被生"
+    ]
+   ]
+  },
+  {
+   "case": "W2",
+   "pair": [
+    "relational",
+    "replace"
+   ],
+   "effects": [
+    [
+     "同",
+     "生",
+     "被生"
+    ],
+    [
+     "被生"
+    ]
+   ]
+  },
+  {
+   "case": "W3",
+   "pair": [
+    "coexist",
+    "replace"
+   ],
+   "effects": [
+    [
+     "同",
+     "生",
+     "被生"
+    ],
+    [
+     "被生"
+    ]
+   ]
+  },
+  {
+   "case": "W3",
+   "pair": [
+    "coexist",
+    "conditional"
+   ],
+   "effects": [
+    [
+     "同",
+     "生",
+     "被生"
+    ],
+    [
+     "同"
+    ]
+   ]
+  },
+  {
+   "case": "W3",
+   "pair": [
+    "conditional",
+    "replace"
+   ],
+   "effects": [
+    [
+     "同"
+    ],
+    [
+     "被生"
+    ]
+   ]
+  },
+  {
+   "case": "W3",
+   "pair": [
+    "conditional",
+    "relational"
+   ],
+   "effects": [
+    [
+     "同"
+    ],
+    [
+     "同",
+     "生",
+     "被生"
+    ]
+   ]
+  },
+  {
+   "case": "W3",
+   "pair": [
+    "relational",
+    "replace"
+   ],
+   "effects": [
+    [
+     "同",
+     "生",
+     "被生"
+    ],
+    [
+     "被生"
+    ]
+   ]
+  },
+  {
+   "case": "W4",
+   "pair": [
+    "coexist",
+    "replace"
+   ],
+   "effects": [
+    [
+     "同",
+     "被克",
+     "被生"
+    ],
+    [
+     "被克"
+    ]
+   ]
+  },
+  {
+   "case": "W4",
+   "pair": [
+    "coexist",
+    "conditional"
+   ],
+   "effects": [
+    [
+     "同",
+     "被克",
+     "被生"
+    ],
+    [
+     "被克"
+    ]
+   ]
+  },
+  {
+   "case": "W4",
+   "pair": [
+    "conditional",
+    "relational"
+   ],
+   "effects": [
+    [
+     "被克"
+    ],
+    [
+     "同",
+     "被克",
+     "被生"
+    ]
+   ]
+  },
+  {
+   "case": "W4",
+   "pair": [
+    "relational",
+    "replace"
+   ],
+   "effects": [
+    [
+     "同",
+     "被克",
+     "被生"
+    ],
+    [
+     "被克"
+    ]
+   ]
+  }
+ ],
+ "shared_member": {
+  "branch": "子",
+  "groups": [
+   "申子辰水局",
+   "子丑六合（化土说）"
+  ],
+  "unresolved": "三合局与六合同时成立时的优先级/属性保留，原典未给统一裁决；不得用单一模型强行合并。"
+ },
+ "order": {
+  "case": "申子辰水局，午冲子",
+  "form_then_chong": "局已成立后再冲：是否解局取决于冲的层次/旺衰/原典版本，未定。",
+  "chong_then_form": "先冲子，三合缺旺支，不能成局。",
+  "conclusion": "次序改变能否成局；静态三合表不能决定。"
+ },
+ "hehua_comparison": {
+  "sanhe_arity": 3,
+  "hehua_arity": 2,
+  "sanhe_partition": "12支分为4组，覆盖全支一次",
+  "hehua_partition": "10干分为5对，覆盖全干一次",
+  "sanhe_new_equals_member": "总是等于旺支本五行（4/4）",
+  "hehua_new_equals_member": 2,
+  "hehua_total": 5,
+  "common_schema": "members + trigger + anchor + new_attribute + scope + dissolution",
+  "no_common_operation": "三合是‘旺支投影+合并’，十干合化是‘表查’；不存在由成员本五行唯一推出的共同算子。"
+ },
+ "conclusions": [
+  "三合局五行不是三支本五行的平均/多数，而是旺支（子午卯酉）本五行的投影；4/4成立。",
+  "三合每组恰有1个成员的本五行等于局五行（旺支），另2个不等；静态表不能推出成局。",
+  "十干合化只有2/5对的化气等于成员本五行（甲己土、乙庚金）；3/5不是投影，必须查表。",
+  "替代/并存/条件/关系四模型在同一输入上可给出不同生克集合；最小区分例见 W1–W4。",
+  "新五行是元素层属性，不能作为三合支成员；三合成员资格仍由地支决定，不能递归套三合。",
+  "共享成员（子：申子辰与子丑）与成局/解局次序无统一裁决；标未知，不强行合并。"
+ ]
+}
