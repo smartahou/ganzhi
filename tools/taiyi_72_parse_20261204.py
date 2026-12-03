@@ -24,6 +24,9 @@ TEXT = TEXT.split("○ 太乙总图")[0]
 CN = {"〇": 0, "零": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
       "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
 
+SHEN_NAMES = ["地主", "阳德", "和德", "吕申", "高丛", "太阳", "太炅", "太神",
+              "大威", "天道", "大武", "武德", "太簇", "阴主", "阴德", "大义"]
+
 
 def cn2int(s):
     if s is None:
@@ -66,6 +69,13 @@ def parse_block(block):
     zhu_da = field(body, "主大将")
     zhu_can = field(body, "主参将")
     ke_suan = field(body, "客算")
+    # 始击将后常带“掩/击/临/格”等注，先截取后段，再匹配已知神名
+    m = re.search(r"始击将(.{0,14})", body)
+    seg = m.group(1) if m else ""
+    seg = seg.replace("大阳", "太阳").replace("大阴", "太阴")
+    ke_mu = next((s for s in SHEN_NAMES if s in seg), None)
+    if ke_mu is None and not seg:
+        ke_mu = field(body, r"(?:始击将|客目)")
     ke_da = field(body, "客大将")
     ke_can = field(body, "客参将")
     ji = field(body, "计神")
@@ -76,6 +86,7 @@ def parse_block(block):
         "zhu_da_raw": zhu_da, "zhu_da": cn2int(zhu_da),
         "zhu_can_raw": zhu_can, "zhu_can": cn2int(zhu_can),
         "ke_suan_raw": ke_suan, "ke_suan": cn2int(ke_suan),
+        "ke_mu_raw": ke_mu, "ke_mu": (ke_mu or "").strip(),
         "ke_da_raw": ke_da, "ke_da": cn2int(ke_da),
         "ke_can_raw": ke_can, "ke_can": cn2int(ke_can),
         "jishen_raw": ji, "jishen": (ji or "").strip(),
@@ -125,7 +136,7 @@ assert len(yin) + len(MISSING_YIN) == 72
 # 解析覆盖统计
 def coverage(rows):
     keys = ["taiji_palace", "tianmu", "zhu_suan", "zhu_da", "zhu_can",
-            "ke_suan", "ke_da", "ke_can", "jishen"]
+            "ke_suan", "ke_mu", "ke_da", "ke_can", "jishen"]
     return {k: sum(1 for r in rows if r[k] not in (None, "")) for k in keys}
 
 

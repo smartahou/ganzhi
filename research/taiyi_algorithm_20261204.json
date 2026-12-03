@@ -1,0 +1,2279 @@
+{
+ "meta": {
+  "date": "2026-12-04",
+  "source": "古今图书集成卷477 p68；太乙统宗宝鉴卷二；太乙秘书72局。",
+  "scope": "主算/客算/始击/大将/参将 v0.1；定计目/定算未实现；不判吉凶。"
+ },
+ "structure": {
+  "positions16": [
+   "子",
+   "丑",
+   "艮",
+   "寅",
+   "卯",
+   "辰",
+   "巽",
+   "巳",
+   "午",
+   "未",
+   "坤",
+   "申",
+   "酉",
+   "戌",
+   "乾",
+   "亥"
+  ],
+  "zheng_palace_numbers": {
+   "子": 8,
+   "艮": 3,
+   "卯": 4,
+   "巽": 9,
+   "午": 2,
+   "坤": 7,
+   "酉": 6,
+   "乾": 1
+  },
+  "jian_positions": [
+   "丑",
+   "亥",
+   "寅",
+   "巳",
+   "戌",
+   "未",
+   "申",
+   "辰"
+  ],
+  "note": "八正宫与八间神交替；间神起1，正宫按宫数；至太乙前一宫止。"
+ },
+ "summary": {
+  "阳": {
+   "zhu_suan": {
+    "ok": 69,
+    "n": 71,
+    "rate": 0.9718
+   },
+   "zhu_suan_reverse": {
+    "ok": 10,
+    "n": 71,
+    "rate": 0.1408
+   },
+   "shiji": {
+    "rotate_plus": {
+     "ok": 56,
+     "n": 70,
+     "rate": 0.8
+    },
+    "rotate_minus": {
+     "ok": 0,
+     "n": 70,
+     "rate": 0.0
+    },
+    "rotate_reverse": {
+     "ok": 0,
+     "n": 70,
+     "rate": 0.0
+    }
+   },
+   "ke_suan": {
+    "rotate_plus": {
+     "ok": 65,
+     "n": 70,
+     "rate": 0.9286
+    },
+    "rotate_minus": {
+     "ok": 1,
+     "n": 70,
+     "rate": 0.0143
+    },
+    "rotate_reverse": {
+     "ok": 1,
+     "n": 70,
+     "rate": 0.0143
+    }
+   },
+   "zhu_da": {
+    "ok": 64,
+    "n": 68,
+    "rate": 0.9412
+   },
+   "zhu_can": {
+    "ok": 56,
+    "n": 58,
+    "rate": 0.9655
+   },
+   "ke_da": {
+    "ok": 64,
+    "n": 67,
+    "rate": 0.9552
+   },
+   "ke_can": {
+    "ok": 54,
+    "n": 58,
+    "rate": 0.931
+   }
+  },
+  "阴": {
+   "zhu_suan": {
+    "ok": 65,
+    "n": 71,
+    "rate": 0.9155
+   },
+   "zhu_suan_reverse": {
+    "ok": 10,
+    "n": 71,
+    "rate": 0.1408
+   },
+   "shiji": {
+    "rotate_plus": {
+     "ok": 52,
+     "n": 70,
+     "rate": 0.7429
+    },
+    "rotate_minus": {
+     "ok": 0,
+     "n": 70,
+     "rate": 0.0
+    },
+    "rotate_reverse": {
+     "ok": 0,
+     "n": 70,
+     "rate": 0.0
+    }
+   },
+   "ke_suan": {
+    "rotate_plus": {
+     "ok": 58,
+     "n": 70,
+     "rate": 0.8286
+    },
+    "rotate_minus": {
+     "ok": 0,
+     "n": 70,
+     "rate": 0.0
+    },
+    "rotate_reverse": {
+     "ok": 0,
+     "n": 70,
+     "rate": 0.0
+    }
+   },
+   "zhu_da": {
+    "ok": 66,
+    "n": 69,
+    "rate": 0.9565
+   },
+   "zhu_can": {
+    "ok": 53,
+    "n": 56,
+    "rate": 0.9464
+   },
+   "ke_da": {
+    "ok": 56,
+    "n": 58,
+    "rate": 0.9655
+   },
+   "ke_can": {
+    "ok": 52,
+    "n": 52,
+    "rate": 1.0
+   }
+  },
+  "合": {
+   "zhu_suan": {
+    "ok": 134,
+    "n": 142,
+    "rate": 0.9437
+   },
+   "zhu_suan_reverse": {
+    "ok": 20,
+    "n": 142,
+    "rate": 0.1408
+   },
+   "shiji": {
+    "rotate_plus": {
+     "ok": 108,
+     "n": 140,
+     "rate": 0.7714
+    },
+    "rotate_minus": {
+     "ok": 0,
+     "n": 140,
+     "rate": 0.0
+    },
+    "rotate_reverse": {
+     "ok": 0,
+     "n": 140,
+     "rate": 0.0
+    }
+   },
+   "ke_suan": {
+    "rotate_plus": {
+     "ok": 123,
+     "n": 140,
+     "rate": 0.8786
+    },
+    "rotate_minus": {
+     "ok": 1,
+     "n": 140,
+     "rate": 0.0071
+    },
+    "rotate_reverse": {
+     "ok": 1,
+     "n": 140,
+     "rate": 0.0071
+    }
+   },
+   "zhu_da": {
+    "ok": 130,
+    "n": 137,
+    "rate": 0.9489
+   },
+   "zhu_can": {
+    "ok": 109,
+    "n": 114,
+    "rate": 0.9561
+   },
+   "ke_da": {
+    "ok": 120,
+    "n": 125,
+    "rate": 0.96
+   },
+   "ke_can": {
+    "ok": 106,
+    "n": 110,
+    "rate": 0.9636
+   }
+  }
+ },
+ "mismatch_counts": {
+  "zhu_suan": 8,
+  "shiji": 6,
+  "ke_suan": 15,
+  "zhu_da": 7,
+  "zhu_can": 5,
+  "ke_da": 5,
+  "ke_can": 4
+ },
+ "mismatch_examples": {
+  "zhu_suan": [
+   {
+    "section": "阳",
+    "no": 50,
+    "taiji": 1,
+    "tianmu": "太神",
+    "tianmu_pos": "巳",
+    "jishen": "丑",
+    "shiji_table": "大威",
+    "shiji_table_pos": "午",
+    "zhu_suan": 36,
+    "zhu_expected": 16,
+    "zhu_ok": false,
+    "zhu_reverse": 25,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "午",
+     "rotate_minus": "巽",
+     "rotate_reverse": "巽"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 15,
+    "ke_expected": {
+     "rotate_plus": 15,
+     "rotate_minus": 24,
+     "rotate_reverse": 24
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 6,
+    "zhu_da_exp": 6,
+    "zhu_da_ok": true,
+    "zhu_can": 8,
+    "zhu_can_exp": 8,
+    "zhu_can_ok": true,
+    "ke_da": 5,
+    "ke_da_exp": 5,
+    "ke_da_ok": true,
+    "ke_can": null,
+    "ke_can_exp": 5,
+    "ke_can_ok": null
+   },
+   {
+    "section": "阳",
+    "no": 58,
+    "taiji": 4,
+    "tianmu": "阴德",
+    "tianmu_pos": "乾",
+    "jishen": "巳",
+    "shiji_table": "天道",
+    "shiji_table_pos": "未",
+    "zhu_suan": 13,
+    "zhu_expected": 12,
+    "zhu_ok": false,
+    "zhu_reverse": 25,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "未",
+     "rotate_minus": "寅",
+     "rotate_reverse": "寅"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 26,
+    "ke_expected": {
+     "rotate_plus": 26,
+     "rotate_minus": 1,
+     "rotate_reverse": 1
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 2,
+    "zhu_da_exp": 3,
+    "zhu_da_ok": false,
+    "zhu_can": 6,
+    "zhu_can_exp": 9,
+    "zhu_can_ok": false,
+    "ke_da": null,
+    "ke_da_exp": 6,
+    "ke_da_ok": null,
+    "ke_can": null,
+    "ke_can_exp": 8,
+    "ke_can_ok": null
+   },
+   {
+    "section": "阴",
+    "no": 7,
+    "taiji": 7,
+    "tianmu": null,
+    "tianmu_pos": null,
+    "jishen": "寅",
+    "shiji_table": "",
+    "shiji_table_pos": null,
+    "zhu_suan": 2,
+    "zhu_expected": null,
+    "zhu_ok": false,
+    "zhu_reverse": null,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {},
+    "shiji_match": {},
+    "ke_suan": 3,
+    "ke_expected": {},
+    "ke_ok": {},
+    "zhu_da": 2,
+    "zhu_da_exp": 2,
+    "zhu_da_ok": true,
+    "zhu_can": 6,
+    "zhu_can_exp": 6,
+    "zhu_can_ok": true,
+    "ke_da": 3,
+    "ke_da_exp": 3,
+    "ke_da_ok": true,
+    "ke_can": 9,
+    "ke_can_exp": 9,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阴",
+    "no": 12,
+    "taiji": 6,
+    "tianmu": "阴主",
+    "tianmu_pos": "戌",
+    "jishen": "酉",
+    "shiji_table": "吕申",
+    "shiji_table_pos": "寅",
+    "zhu_suan": 25,
+    "zhu_expected": 35,
+    "zhu_ok": false,
+    "zhu_reverse": 1,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "寅",
+     "rotate_minus": "巳",
+     "rotate_reverse": "巳"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 23,
+    "ke_expected": {
+     "rotate_plus": 23,
+     "rotate_minus": 10,
+     "rotate_reverse": 10
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 5,
+    "zhu_da_exp": 5,
+    "zhu_da_ok": true,
+    "zhu_can": null,
+    "zhu_can_exp": 5,
+    "zhu_can_ok": null,
+    "ke_da": 3,
+    "ke_da_exp": 3,
+    "ke_da_ok": true,
+    "ke_can": 9,
+    "ke_can_exp": 9,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阴",
+    "no": 23,
+    "taiji": 1,
+    "tianmu": "太炅",
+    "tianmu_pos": "巽",
+    "jishen": "戌",
+    "shiji_table": "武德",
+    "shiji_table_pos": "申",
+    "zhu_suan": 20,
+    "zhu_expected": 24,
+    "zhu_ok": false,
+    "zhu_reverse": 24,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "申",
+     "rotate_minus": "丑",
+     "rotate_reverse": "丑"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 7,
+    "ke_expected": {
+     "rotate_plus": 7,
+     "rotate_minus": 32,
+     "rotate_reverse": 32
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 4,
+    "zhu_da_exp": 2,
+    "zhu_da_ok": false,
+    "zhu_can": 2,
+    "zhu_can_exp": 6,
+    "zhu_can_ok": false,
+    "ke_da": 7,
+    "ke_da_exp": 7,
+    "ke_da_ok": true,
+    "ke_can": null,
+    "ke_can_exp": 1,
+    "ke_can_ok": null
+   },
+   {
+    "section": "阴",
+    "no": 40,
+    "taiji": 3,
+    "tianmu": "太炅",
+    "tianmu_pos": "巽",
+    "jishen": "巳",
+    "shiji_table": "阳德",
+    "shiji_table_pos": "丑",
+    "zhu_suan": 23,
+    "zhu_expected": 33,
+    "zhu_ok": false,
+    "zhu_reverse": 13,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "丑",
+     "rotate_minus": "申",
+     "rotate_reverse": "申"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 1,
+    "ke_expected": {
+     "rotate_plus": 1,
+     "rotate_minus": 16,
+     "rotate_reverse": 16
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 3,
+    "zhu_da_exp": 3,
+    "zhu_da_ok": true,
+    "zhu_can": 9,
+    "zhu_can_exp": 9,
+    "zhu_can_ok": true,
+    "ke_da": 1,
+    "ke_da_exp": 1,
+    "ke_da_ok": true,
+    "ke_can": 3,
+    "ke_can_exp": 3,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阴",
+    "no": 51,
+    "taiji": 9,
+    "tianmu": "地主",
+    "tianmu_pos": "子",
+    "jishen": "午",
+    "shiji_table": "大武",
+    "shiji_table_pos": "坤",
+    "zhu_suan": 25,
+    "zhu_expected": 15,
+    "zhu_ok": false,
+    "zhu_reverse": 24,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "坤",
+     "rotate_minus": "巽",
+     "rotate_reverse": "巽"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 29,
+    "ke_expected": {
+     "rotate_plus": 29,
+     "rotate_minus": 9,
+     "rotate_reverse": 9
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 5,
+    "zhu_da_exp": 5,
+    "zhu_da_ok": true,
+    "zhu_can": null,
+    "zhu_can_exp": 5,
+    "zhu_can_ok": null,
+    "ke_da": 9,
+    "ke_da_exp": 9,
+    "ke_da_ok": true,
+    "ke_can": 7,
+    "ke_can_exp": 7,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阴",
+    "no": 70,
+    "taiji": 1,
+    "tianmu": "阳德",
+    "tianmu_pos": "丑",
+    "jishen": "亥",
+    "shiji_table": "高丛",
+    "shiji_table_pos": "卯",
+    "zhu_suan": 10,
+    "zhu_expected": 32,
+    "zhu_ok": false,
+    "zhu_reverse": 9,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "卯",
+     "rotate_minus": "乾",
+     "rotate_reverse": "乾"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 28,
+    "ke_expected": {
+     "rotate_plus": 28,
+     "rotate_minus": 1,
+     "rotate_reverse": 1
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 2,
+    "zhu_da_exp": 1,
+    "zhu_da_ok": false,
+    "zhu_can": 6,
+    "zhu_can_exp": 3,
+    "zhu_can_ok": false,
+    "ke_da": 8,
+    "ke_da_exp": 8,
+    "ke_da_ok": true,
+    "ke_can": 4,
+    "ke_can_exp": 4,
+    "ke_can_ok": true
+   }
+  ],
+  "shiji": [
+   {
+    "section": "阳",
+    "no": 40,
+    "taiji": 7,
+    "tianmu": "阴德",
+    "tianmu_pos": "乾",
+    "jishen": "亥",
+    "shiji_table": "阴德",
+    "shiji_table_pos": "乾",
+    "zhu_suan": 27,
+    "zhu_expected": 27,
+    "zhu_ok": true,
+    "zhu_reverse": 7,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "丑",
+     "rotate_minus": "申",
+     "rotate_reverse": "申"
+    },
+    "shiji_match": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 19,
+    "ke_expected": {
+     "rotate_plus": 19,
+     "rotate_minus": 34,
+     "rotate_reverse": 34
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 7,
+    "zhu_da_exp": 7,
+    "zhu_da_ok": true,
+    "zhu_can": 1,
+    "zhu_can_exp": 1,
+    "zhu_can_ok": true,
+    "ke_da": 9,
+    "ke_da_exp": 9,
+    "ke_da_ok": true,
+    "ke_can": 7,
+    "ke_can_exp": 7,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阳",
+    "no": 49,
+    "taiji": 1,
+    "tianmu": "太炅",
+    "tianmu_pos": "巽",
+    "jishen": "",
+    "shiji_table": "太阳",
+    "shiji_table_pos": "辰",
+    "zhu_suan": 24,
+    "zhu_expected": 24,
+    "zhu_ok": true,
+    "zhu_reverse": 24,
+    "zhu_reverse_ok": true,
+    "shiji_candidates": {},
+    "shiji_match": {},
+    "ke_suan": 15,
+    "ke_expected": {},
+    "ke_ok": {},
+    "zhu_da": 4,
+    "zhu_da_exp": 4,
+    "zhu_da_ok": true,
+    "zhu_can": 2,
+    "zhu_can_exp": 2,
+    "zhu_can_ok": true,
+    "ke_da": 5,
+    "ke_da_exp": 5,
+    "ke_da_ok": true,
+    "ke_can": null,
+    "ke_can_exp": 5,
+    "ke_can_ok": null
+   },
+   {
+    "section": "阴",
+    "no": 8,
+    "taiji": 7,
+    "tianmu": "天道",
+    "tianmu_pos": "未",
+    "jishen": "丑",
+    "shiji_table": "掩",
+    "shiji_table_pos": null,
+    "zhu_suan": 1,
+    "zhu_expected": 1,
+    "zhu_ok": true,
+    "zhu_reverse": 34,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "坤",
+     "rotate_minus": "午",
+     "rotate_reverse": "午"
+    },
+    "shiji_match": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": null,
+    "ke_expected": {
+     "rotate_plus": 7,
+     "rotate_minus": 2,
+     "rotate_reverse": 2
+    },
+    "ke_ok": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 1,
+    "zhu_da_exp": 1,
+    "zhu_da_ok": true,
+    "zhu_can": 3,
+    "zhu_can_exp": 3,
+    "zhu_can_ok": true,
+    "ke_da": null,
+    "ke_da_exp": null,
+    "ke_da_ok": null,
+    "ke_can": null,
+    "ke_can_exp": null,
+    "ke_can_ok": null
+   },
+   {
+    "section": "阴",
+    "no": 48,
+    "taiji": 1,
+    "tianmu": "阴德",
+    "tianmu_pos": "乾",
+    "jishen": "酉",
+    "shiji_table": "吕申",
+    "shiji_table_pos": "寅",
+    "zhu_suan": 1,
+    "zhu_expected": 1,
+    "zhu_ok": true,
+    "zhu_reverse": 1,
+    "zhu_reverse_ok": true,
+    "shiji_candidates": {
+     "rotate_plus": "卯",
+     "rotate_minus": "午",
+     "rotate_reverse": "午"
+    },
+    "shiji_match": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 19,
+    "ke_expected": {
+     "rotate_plus": 28,
+     "rotate_minus": 15,
+     "rotate_reverse": 15
+    },
+    "ke_ok": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 1,
+    "zhu_da_exp": 1,
+    "zhu_da_ok": true,
+    "zhu_can": 3,
+    "zhu_can_exp": 3,
+    "zhu_can_ok": true,
+    "ke_da": 9,
+    "ke_da_exp": 9,
+    "ke_da_ok": true,
+    "ke_can": 7,
+    "ke_can_exp": 7,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阴",
+    "no": 67,
+    "taiji": 2,
+    "tianmu": "阴德",
+    "tianmu_pos": "乾",
+    "jishen": "寅",
+    "shiji_table": "阴德",
+    "shiji_table_pos": "乾",
+    "zhu_suan": 25,
+    "zhu_expected": 25,
+    "zhu_ok": true,
+    "zhu_reverse": 14,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "戌",
+     "rotate_minus": "亥",
+     "rotate_reverse": "亥"
+    },
+    "shiji_match": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 26,
+    "ke_expected": {
+     "rotate_plus": 26,
+     "rotate_minus": 25,
+     "rotate_reverse": 25
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 5,
+    "zhu_da_exp": 5,
+    "zhu_da_ok": true,
+    "zhu_can": null,
+    "zhu_can_exp": 5,
+    "zhu_can_ok": null,
+    "ke_da": 6,
+    "ke_da_exp": 6,
+    "ke_da_ok": true,
+    "ke_can": 8,
+    "ke_can_exp": 8,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阴",
+    "no": 72,
+    "taiji": 1,
+    "tianmu": "和德",
+    "tianmu_pos": "艮",
+    "jishen": "酉",
+    "shiji_table": "大义",
+    "shiji_table_pos": "亥",
+    "zhu_suan": 31,
+    "zhu_expected": 31,
+    "zhu_ok": true,
+    "zhu_reverse": 11,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "午",
+     "rotate_minus": "酉",
+     "rotate_reverse": "酉"
+    },
+    "shiji_match": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 25,
+    "ke_expected": {
+     "rotate_plus": 15,
+     "rotate_minus": 6,
+     "rotate_reverse": 6
+    },
+    "ke_ok": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 1,
+    "zhu_da_exp": 1,
+    "zhu_da_ok": true,
+    "zhu_can": 3,
+    "zhu_can_exp": 3,
+    "zhu_can_ok": true,
+    "ke_da": 5,
+    "ke_da_exp": 5,
+    "ke_da_ok": true,
+    "ke_can": null,
+    "ke_can_exp": 5,
+    "ke_can_ok": null
+   }
+  ],
+  "ke_suan": [
+   {
+    "section": "阳",
+    "no": 17,
+    "taiji": 7,
+    "tianmu": "大武",
+    "tianmu_pos": "坤",
+    "jishen": "戌",
+    "shiji_table": "大义",
+    "shiji_table_pos": "亥",
+    "zhu_suan": 7,
+    "zhu_expected": 7,
+    "zhu_ok": true,
+    "zhu_reverse": 7,
+    "zhu_reverse_ok": true,
+    "shiji_candidates": {
+     "rotate_plus": "亥",
+     "rotate_minus": "辰",
+     "rotate_reverse": "辰"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 37,
+    "ke_expected": {
+     "rotate_plus": 27,
+     "rotate_minus": 12,
+     "rotate_reverse": 12
+    },
+    "ke_ok": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 7,
+    "zhu_da_exp": 7,
+    "zhu_da_ok": true,
+    "zhu_can": 1,
+    "zhu_can_exp": 1,
+    "zhu_can_ok": true,
+    "ke_da": 7,
+    "ke_da_exp": 7,
+    "ke_da_ok": true,
+    "ke_can": 1,
+    "ke_can_exp": 1,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阳",
+    "no": 19,
+    "taiji": 8,
+    "tianmu": "武德",
+    "tianmu_pos": "申",
+    "jishen": "申",
+    "shiji_table": "和德",
+    "shiji_table_pos": "艮",
+    "zhu_suan": 8,
+    "zhu_expected": 8,
+    "zhu_ok": true,
+    "zhu_reverse": 26,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "艮",
+     "rotate_minus": "卯",
+     "rotate_reverse": "卯"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 12,
+    "ke_expected": {
+     "rotate_plus": 32,
+     "rotate_minus": 29,
+     "rotate_reverse": 29
+    },
+    "ke_ok": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 8,
+    "zhu_da_exp": 8,
+    "zhu_da_ok": true,
+    "zhu_can": 4,
+    "zhu_can_exp": 4,
+    "zhu_can_ok": true,
+    "ke_da": 2,
+    "ke_da_exp": 2,
+    "ke_da_ok": true,
+    "ke_can": 6,
+    "ke_can_exp": 6,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阳",
+    "no": 38,
+    "taiji": 6,
+    "tianmu": "太簇",
+    "tianmu_pos": "酉",
+    "jishen": "丑",
+    "shiji_table": "阴主",
+    "shiji_table_pos": "戌",
+    "zhu_suan": 6,
+    "zhu_expected": 6,
+    "zhu_ok": true,
+    "zhu_reverse": 6,
+    "zhu_reverse_ok": true,
+    "shiji_candidates": {
+     "rotate_plus": "戌",
+     "rotate_minus": "申",
+     "rotate_reverse": "申"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 25,
+    "ke_expected": {
+     "rotate_plus": 35,
+     "rotate_minus": 1,
+     "rotate_reverse": 1
+    },
+    "ke_ok": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 6,
+    "zhu_da_exp": 6,
+    "zhu_da_ok": true,
+    "zhu_can": 8,
+    "zhu_can_exp": 8,
+    "zhu_can_ok": true,
+    "ke_da": 5,
+    "ke_da_exp": 5,
+    "ke_da_ok": true,
+    "ke_can": null,
+    "ke_can_exp": 5,
+    "ke_can_ok": null
+   },
+   {
+    "section": "阳",
+    "no": 49,
+    "taiji": 1,
+    "tianmu": "太炅",
+    "tianmu_pos": "巽",
+    "jishen": "",
+    "shiji_table": "太阳",
+    "shiji_table_pos": "辰",
+    "zhu_suan": 24,
+    "zhu_expected": 24,
+    "zhu_ok": true,
+    "zhu_reverse": 24,
+    "zhu_reverse_ok": true,
+    "shiji_candidates": {},
+    "shiji_match": {},
+    "ke_suan": 15,
+    "ke_expected": {},
+    "ke_ok": {},
+    "zhu_da": 4,
+    "zhu_da_exp": 4,
+    "zhu_da_ok": true,
+    "zhu_can": 2,
+    "zhu_can_exp": 2,
+    "zhu_can_ok": true,
+    "ke_da": 5,
+    "ke_da_exp": 5,
+    "ke_da_ok": true,
+    "ke_can": null,
+    "ke_can_exp": 5,
+    "ke_can_ok": null
+   },
+   {
+    "section": "阳",
+    "no": 51,
+    "taiji": 1,
+    "tianmu": "大威",
+    "tianmu_pos": "午",
+    "jishen": "子",
+    "shiji_table": "大武",
+    "shiji_table_pos": "坤",
+    "zhu_suan": 15,
+    "zhu_expected": 15,
+    "zhu_ok": true,
+    "zhu_reverse": 26,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "坤",
+     "rotate_minus": "巽",
+     "rotate_reverse": "巽"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 16,
+    "ke_expected": {
+     "rotate_plus": 13,
+     "rotate_minus": 24,
+     "rotate_reverse": 24
+    },
+    "ke_ok": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 5,
+    "zhu_da_exp": 5,
+    "zhu_da_ok": true,
+    "zhu_can": null,
+    "zhu_can_exp": 5,
+    "zhu_can_ok": null,
+    "ke_da": 3,
+    "ke_da_exp": 6,
+    "ke_da_ok": false,
+    "ke_can": 9,
+    "ke_can_exp": 8,
+    "ke_can_ok": false
+   },
+   {
+    "section": "阴",
+    "no": 7,
+    "taiji": 7,
+    "tianmu": null,
+    "tianmu_pos": null,
+    "jishen": "寅",
+    "shiji_table": "",
+    "shiji_table_pos": null,
+    "zhu_suan": 2,
+    "zhu_expected": null,
+    "zhu_ok": false,
+    "zhu_reverse": null,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {},
+    "shiji_match": {},
+    "ke_suan": 3,
+    "ke_expected": {},
+    "ke_ok": {},
+    "zhu_da": 2,
+    "zhu_da_exp": 2,
+    "zhu_da_ok": true,
+    "zhu_can": 6,
+    "zhu_can_exp": 6,
+    "zhu_can_ok": true,
+    "ke_da": 3,
+    "ke_da_exp": 3,
+    "ke_da_ok": true,
+    "ke_can": 9,
+    "ke_can_exp": 9,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阴",
+    "no": 9,
+    "taiji": 7,
+    "tianmu": "大武",
+    "tianmu_pos": "坤",
+    "jishen": "子",
+    "shiji_table": "太簇",
+    "shiji_table_pos": "酉",
+    "zhu_suan": 7,
+    "zhu_expected": 7,
+    "zhu_ok": true,
+    "zhu_reverse": 7,
+    "zhu_reverse_ok": true,
+    "shiji_candidates": {
+     "rotate_plus": "酉",
+     "rotate_minus": "午",
+     "rotate_reverse": "午"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 34,
+    "ke_expected": {
+     "rotate_plus": 33,
+     "rotate_minus": 2,
+     "rotate_reverse": 2
+    },
+    "ke_ok": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 7,
+    "zhu_da_exp": 7,
+    "zhu_da_ok": true,
+    "zhu_can": 1,
+    "zhu_can_exp": 1,
+    "zhu_can_ok": true,
+    "ke_da": 4,
+    "ke_da_exp": 4,
+    "ke_da_ok": true,
+    "ke_can": 2,
+    "ke_can_exp": 2,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阴",
+    "no": 10,
+    "taiji": 6,
+    "tianmu": "武德",
+    "tianmu_pos": "申",
+    "jishen": "亥",
+    "shiji_table": "阴德",
+    "shiji_table_pos": "乾",
+    "zhu_suan": 1,
+    "zhu_expected": 1,
+    "zhu_ok": true,
+    "zhu_reverse": 35,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "乾",
+     "rotate_minus": "午",
+     "rotate_reverse": "午"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 24,
+    "ke_expected": {
+     "rotate_plus": 34,
+     "rotate_minus": 9,
+     "rotate_reverse": 9
+    },
+    "ke_ok": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 1,
+    "zhu_da_exp": 1,
+    "zhu_da_ok": true,
+    "zhu_can": 3,
+    "zhu_can_exp": 3,
+    "zhu_can_ok": true,
+    "ke_da": 4,
+    "ke_da_exp": 4,
+    "ke_da_ok": true,
+    "ke_can": 2,
+    "ke_can_exp": 2,
+    "ke_can_ok": true
+   }
+  ],
+  "zhu_da": [
+   {
+    "section": "阳",
+    "no": 16,
+    "taiji": 7,
+    "tianmu": "天道",
+    "tianmu_pos": "未",
+    "jishen": "亥",
+    "shiji_table": "",
+    "shiji_table_pos": null,
+    "zhu_suan": 1,
+    "zhu_expected": 1,
+    "zhu_ok": true,
+    "zhu_reverse": 34,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "酉",
+     "rotate_minus": "巽",
+     "rotate_reverse": "巽"
+    },
+    "shiji_match": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 33,
+    "ke_expected": {
+     "rotate_plus": 33,
+     "rotate_minus": 11,
+     "rotate_reverse": 11
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 2,
+    "zhu_da_exp": 1,
+    "zhu_da_ok": false,
+    "zhu_can": 3,
+    "zhu_can_exp": 3,
+    "zhu_can_ok": true,
+    "ke_da": 3,
+    "ke_da_exp": 3,
+    "ke_da_ok": true,
+    "ke_can": 9,
+    "ke_can_exp": 9,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阳",
+    "no": 26,
+    "taiji": 1,
+    "tianmu": "阳德",
+    "tianmu_pos": "丑",
+    "jishen": "丑",
+    "shiji_table": "和德",
+    "shiji_table_pos": "艮",
+    "zhu_suan": 32,
+    "zhu_expected": 32,
+    "zhu_ok": true,
+    "zhu_reverse": 9,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "艮",
+     "rotate_minus": "子",
+     "rotate_reverse": "子"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 31,
+    "ke_expected": {
+     "rotate_plus": 31,
+     "rotate_minus": 39,
+     "rotate_reverse": 39
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 1,
+    "zhu_da_exp": 2,
+    "zhu_da_ok": false,
+    "zhu_can": 6,
+    "zhu_can_exp": 6,
+    "zhu_can_ok": true,
+    "ke_da": 6,
+    "ke_da_exp": 1,
+    "ke_da_ok": false,
+    "ke_can": 3,
+    "ke_can_exp": 3,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阳",
+    "no": 45,
+    "taiji": 8,
+    "tianmu": "和德",
+    "tianmu_pos": "艮",
+    "jishen": "午",
+    "shiji_table": "",
+    "shiji_table_pos": null,
+    "zhu_suan": 32,
+    "zhu_expected": 32,
+    "zhu_ok": true,
+    "zhu_reverse": 3,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "酉",
+     "rotate_minus": "午",
+     "rotate_reverse": "午"
+    },
+    "shiji_match": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 7,
+    "ke_expected": {
+     "rotate_plus": 7,
+     "rotate_minus": 16,
+     "rotate_reverse": 16
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 1,
+    "zhu_da_exp": 2,
+    "zhu_da_ok": false,
+    "zhu_can": 6,
+    "zhu_can_exp": 6,
+    "zhu_can_ok": true,
+    "ke_da": 7,
+    "ke_da_exp": 7,
+    "ke_da_ok": true,
+    "ke_can": 1,
+    "ke_can_exp": 1,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阳",
+    "no": 58,
+    "taiji": 4,
+    "tianmu": "阴德",
+    "tianmu_pos": "乾",
+    "jishen": "巳",
+    "shiji_table": "天道",
+    "shiji_table_pos": "未",
+    "zhu_suan": 13,
+    "zhu_expected": 12,
+    "zhu_ok": false,
+    "zhu_reverse": 25,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "未",
+     "rotate_minus": "寅",
+     "rotate_reverse": "寅"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 26,
+    "ke_expected": {
+     "rotate_plus": 26,
+     "rotate_minus": 1,
+     "rotate_reverse": 1
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 2,
+    "zhu_da_exp": 3,
+    "zhu_da_ok": false,
+    "zhu_can": 6,
+    "zhu_can_exp": 9,
+    "zhu_can_ok": false,
+    "ke_da": null,
+    "ke_da_exp": 6,
+    "ke_da_ok": null,
+    "ke_can": null,
+    "ke_can_exp": 8,
+    "ke_can_ok": null
+   },
+   {
+    "section": "阴",
+    "no": 13,
+    "taiji": 4,
+    "tianmu": "阴德",
+    "tianmu_pos": "乾",
+    "jishen": "申",
+    "shiji_table": "太阳",
+    "shiji_table_pos": "辰",
+    "zhu_suan": 12,
+    "zhu_expected": 12,
+    "zhu_ok": true,
+    "zhu_reverse": 25,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "辰",
+     "rotate_minus": "巳",
+     "rotate_reverse": "巳"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 37,
+    "ke_expected": {
+     "rotate_plus": 37,
+     "rotate_minus": 28,
+     "rotate_reverse": 28
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 6,
+    "zhu_da_exp": 2,
+    "zhu_da_ok": false,
+    "zhu_can": 6,
+    "zhu_can_exp": 6,
+    "zhu_can_ok": true,
+    "ke_da": 7,
+    "ke_da_exp": 7,
+    "ke_da_ok": true,
+    "ke_can": 1,
+    "ke_can_exp": 1,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阴",
+    "no": 23,
+    "taiji": 1,
+    "tianmu": "太炅",
+    "tianmu_pos": "巽",
+    "jishen": "戌",
+    "shiji_table": "武德",
+    "shiji_table_pos": "申",
+    "zhu_suan": 20,
+    "zhu_expected": 24,
+    "zhu_ok": false,
+    "zhu_reverse": 24,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "申",
+     "rotate_minus": "丑",
+     "rotate_reverse": "丑"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 7,
+    "ke_expected": {
+     "rotate_plus": 7,
+     "rotate_minus": 32,
+     "rotate_reverse": 32
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 4,
+    "zhu_da_exp": 2,
+    "zhu_da_ok": false,
+    "zhu_can": 2,
+    "zhu_can_exp": 6,
+    "zhu_can_ok": false,
+    "ke_da": 7,
+    "ke_da_exp": 7,
+    "ke_da_ok": true,
+    "ke_can": null,
+    "ke_can_exp": 1,
+    "ke_can_ok": null
+   },
+   {
+    "section": "阴",
+    "no": 70,
+    "taiji": 1,
+    "tianmu": "阳德",
+    "tianmu_pos": "丑",
+    "jishen": "亥",
+    "shiji_table": "高丛",
+    "shiji_table_pos": "卯",
+    "zhu_suan": 10,
+    "zhu_expected": 32,
+    "zhu_ok": false,
+    "zhu_reverse": 9,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "卯",
+     "rotate_minus": "乾",
+     "rotate_reverse": "乾"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 28,
+    "ke_expected": {
+     "rotate_plus": 28,
+     "rotate_minus": 1,
+     "rotate_reverse": 1
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 2,
+    "zhu_da_exp": 1,
+    "zhu_da_ok": false,
+    "zhu_can": 6,
+    "zhu_can_exp": 3,
+    "zhu_can_ok": false,
+    "ke_da": 8,
+    "ke_da_exp": 8,
+    "ke_da_ok": true,
+    "ke_can": 4,
+    "ke_can_exp": 4,
+    "ke_can_ok": true
+   }
+  ],
+  "zhu_can": [
+   {
+    "section": "阳",
+    "no": 28,
+    "taiji": 2,
+    "tianmu": "吕申",
+    "tianmu_pos": "寅",
+    "jishen": "亥",
+    "shiji_table": "",
+    "shiji_table_pos": null,
+    "zhu_suan": 14,
+    "zhu_expected": 14,
+    "zhu_ok": true,
+    "zhu_reverse": 26,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "巽",
+     "rotate_minus": "子",
+     "rotate_reverse": "子"
+    },
+    "shiji_match": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 9,
+    "ke_expected": {
+     "rotate_plus": 9,
+     "rotate_minus": 24,
+     "rotate_reverse": 24
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": null,
+    "zhu_da_exp": 4,
+    "zhu_da_ok": null,
+    "zhu_can": 4,
+    "zhu_can_exp": 2,
+    "zhu_can_ok": false,
+    "ke_da": 9,
+    "ke_da_exp": 9,
+    "ke_da_ok": true,
+    "ke_can": 7,
+    "ke_can_exp": 7,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阳",
+    "no": 58,
+    "taiji": 4,
+    "tianmu": "阴德",
+    "tianmu_pos": "乾",
+    "jishen": "巳",
+    "shiji_table": "天道",
+    "shiji_table_pos": "未",
+    "zhu_suan": 13,
+    "zhu_expected": 12,
+    "zhu_ok": false,
+    "zhu_reverse": 25,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "未",
+     "rotate_minus": "寅",
+     "rotate_reverse": "寅"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 26,
+    "ke_expected": {
+     "rotate_plus": 26,
+     "rotate_minus": 1,
+     "rotate_reverse": 1
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 2,
+    "zhu_da_exp": 3,
+    "zhu_da_ok": false,
+    "zhu_can": 6,
+    "zhu_can_exp": 9,
+    "zhu_can_ok": false,
+    "ke_da": null,
+    "ke_da_exp": 6,
+    "ke_da_ok": null,
+    "ke_can": null,
+    "ke_can_exp": 8,
+    "ke_can_ok": null
+   },
+   {
+    "section": "阴",
+    "no": 23,
+    "taiji": 1,
+    "tianmu": "太炅",
+    "tianmu_pos": "巽",
+    "jishen": "戌",
+    "shiji_table": "武德",
+    "shiji_table_pos": "申",
+    "zhu_suan": 20,
+    "zhu_expected": 24,
+    "zhu_ok": false,
+    "zhu_reverse": 24,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "申",
+     "rotate_minus": "丑",
+     "rotate_reverse": "丑"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 7,
+    "ke_expected": {
+     "rotate_plus": 7,
+     "rotate_minus": 32,
+     "rotate_reverse": 32
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 4,
+    "zhu_da_exp": 2,
+    "zhu_da_ok": false,
+    "zhu_can": 2,
+    "zhu_can_exp": 6,
+    "zhu_can_ok": false,
+    "ke_da": 7,
+    "ke_da_exp": 7,
+    "ke_da_ok": true,
+    "ke_can": null,
+    "ke_can_exp": 1,
+    "ke_can_ok": null
+   },
+   {
+    "section": "阴",
+    "no": 24,
+    "taiji": 1,
+    "tianmu": "太神",
+    "tianmu_pos": "巳",
+    "jishen": "酉",
+    "shiji_table": "",
+    "shiji_table_pos": null,
+    "zhu_suan": 16,
+    "zhu_expected": 16,
+    "zhu_ok": true,
+    "zhu_reverse": 25,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "戌",
+     "rotate_minus": "丑",
+     "rotate_reverse": "丑"
+    },
+    "shiji_match": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": null,
+    "ke_expected": {
+     "rotate_plus": 1,
+     "rotate_minus": 32,
+     "rotate_reverse": 32
+    },
+    "ke_ok": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": null,
+    "zhu_da_exp": 6,
+    "zhu_da_ok": null,
+    "zhu_can": 3,
+    "zhu_can_exp": 8,
+    "zhu_can_ok": false,
+    "ke_da": null,
+    "ke_da_exp": null,
+    "ke_da_ok": null,
+    "ke_can": null,
+    "ke_can_exp": null,
+    "ke_can_ok": null
+   },
+   {
+    "section": "阴",
+    "no": 70,
+    "taiji": 1,
+    "tianmu": "阳德",
+    "tianmu_pos": "丑",
+    "jishen": "亥",
+    "shiji_table": "高丛",
+    "shiji_table_pos": "卯",
+    "zhu_suan": 10,
+    "zhu_expected": 32,
+    "zhu_ok": false,
+    "zhu_reverse": 9,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "卯",
+     "rotate_minus": "乾",
+     "rotate_reverse": "乾"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 28,
+    "ke_expected": {
+     "rotate_plus": 28,
+     "rotate_minus": 1,
+     "rotate_reverse": 1
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 2,
+    "zhu_da_exp": 1,
+    "zhu_da_ok": false,
+    "zhu_can": 6,
+    "zhu_can_exp": 3,
+    "zhu_can_ok": false,
+    "ke_da": 8,
+    "ke_da_exp": 8,
+    "ke_da_ok": true,
+    "ke_can": 4,
+    "ke_can_exp": 4,
+    "ke_can_ok": true
+   }
+  ],
+  "ke_da": [
+   {
+    "section": "阳",
+    "no": 26,
+    "taiji": 1,
+    "tianmu": "阳德",
+    "tianmu_pos": "丑",
+    "jishen": "丑",
+    "shiji_table": "和德",
+    "shiji_table_pos": "艮",
+    "zhu_suan": 32,
+    "zhu_expected": 32,
+    "zhu_ok": true,
+    "zhu_reverse": 9,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "艮",
+     "rotate_minus": "子",
+     "rotate_reverse": "子"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 31,
+    "ke_expected": {
+     "rotate_plus": 31,
+     "rotate_minus": 39,
+     "rotate_reverse": 39
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 1,
+    "zhu_da_exp": 2,
+    "zhu_da_ok": false,
+    "zhu_can": 6,
+    "zhu_can_exp": 6,
+    "zhu_can_ok": true,
+    "ke_da": 6,
+    "ke_da_exp": 1,
+    "ke_da_ok": false,
+    "ke_can": 3,
+    "ke_can_exp": 3,
+    "ke_can_ok": true
+   },
+   {
+    "section": "阳",
+    "no": 51,
+    "taiji": 1,
+    "tianmu": "大威",
+    "tianmu_pos": "午",
+    "jishen": "子",
+    "shiji_table": "大武",
+    "shiji_table_pos": "坤",
+    "zhu_suan": 15,
+    "zhu_expected": 15,
+    "zhu_ok": true,
+    "zhu_reverse": 26,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "坤",
+     "rotate_minus": "巽",
+     "rotate_reverse": "巽"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 16,
+    "ke_expected": {
+     "rotate_plus": 13,
+     "rotate_minus": 24,
+     "rotate_reverse": 24
+    },
+    "ke_ok": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 5,
+    "zhu_da_exp": 5,
+    "zhu_da_ok": true,
+    "zhu_can": null,
+    "zhu_can_exp": 5,
+    "zhu_can_ok": null,
+    "ke_da": 3,
+    "ke_da_exp": 6,
+    "ke_da_ok": false,
+    "ke_can": 9,
+    "ke_can_exp": 8,
+    "ke_can_ok": false
+   },
+   {
+    "section": "阳",
+    "no": 72,
+    "taiji": 9,
+    "tianmu": "大武",
+    "tianmu_pos": "坤",
+    "jishen": "卯",
+    "shiji_table": "大威",
+    "shiji_table_pos": "午",
+    "zhu_suan": 29,
+    "zhu_expected": 29,
+    "zhu_ok": true,
+    "zhu_reverse": 9,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "午",
+     "rotate_minus": "酉",
+     "rotate_reverse": "酉"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 22,
+    "ke_expected": {
+     "rotate_plus": 31,
+     "rotate_minus": 22,
+     "rotate_reverse": 22
+    },
+    "ke_ok": {
+     "rotate_plus": false,
+     "rotate_minus": true,
+     "rotate_reverse": true
+    },
+    "zhu_da": 9,
+    "zhu_da_exp": 9,
+    "zhu_da_ok": true,
+    "zhu_can": 7,
+    "zhu_can_exp": 7,
+    "zhu_can_ok": true,
+    "ke_da": 1,
+    "ke_da_exp": 2,
+    "ke_da_ok": false,
+    "ke_can": 3,
+    "ke_can_exp": 6,
+    "ke_can_ok": false
+   },
+   {
+    "section": "阴",
+    "no": 3,
+    "taiji": 9,
+    "tianmu": "太阳",
+    "tianmu_pos": "辰",
+    "jishen": "午",
+    "shiji_table": "大义",
+    "shiji_table_pos": "亥",
+    "zhu_suan": 1,
+    "zhu_expected": 1,
+    "zhu_ok": true,
+    "zhu_reverse": 32,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "亥",
+     "rotate_minus": "申",
+     "rotate_reverse": "申"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 16,
+    "ke_expected": {
+     "rotate_plus": 16,
+     "rotate_minus": 23,
+     "rotate_reverse": 23
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 1,
+    "zhu_da_exp": 1,
+    "zhu_da_ok": true,
+    "zhu_can": 3,
+    "zhu_can_exp": 3,
+    "zhu_can_ok": true,
+    "ke_da": 8,
+    "ke_da_exp": 6,
+    "ke_da_ok": false,
+    "ke_can": null,
+    "ke_can_exp": 8,
+    "ke_can_ok": null
+   },
+   {
+    "section": "阴",
+    "no": 39,
+    "taiji": 4,
+    "tianmu": "太阳",
+    "tianmu_pos": "辰",
+    "jishen": "午",
+    "shiji_table": "",
+    "shiji_table_pos": null,
+    "zhu_suan": 37,
+    "zhu_expected": 37,
+    "zhu_ok": true,
+    "zhu_reverse": 1,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "亥",
+     "rotate_minus": "申",
+     "rotate_reverse": "申"
+    },
+    "shiji_match": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 12,
+    "ke_expected": {
+     "rotate_plus": 12,
+     "rotate_minus": 19,
+     "rotate_reverse": 19
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 7,
+    "zhu_da_exp": 7,
+    "zhu_da_ok": true,
+    "zhu_can": 1,
+    "zhu_can_exp": 1,
+    "zhu_can_ok": true,
+    "ke_da": 1,
+    "ke_da_exp": 2,
+    "ke_da_ok": false,
+    "ke_can": 6,
+    "ke_can_exp": 6,
+    "ke_can_ok": true
+   }
+  ],
+  "ke_can": [
+   {
+    "section": "阳",
+    "no": 3,
+    "taiji": 1,
+    "tianmu": "阴主",
+    "tianmu_pos": "戌",
+    "jishen": "子",
+    "shiji_table": "大义",
+    "shiji_table_pos": "亥",
+    "zhu_suan": 1,
+    "zhu_expected": 1,
+    "zhu_ok": true,
+    "zhu_reverse": 40,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "亥",
+     "rotate_minus": "申",
+     "rotate_reverse": "申"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 40,
+    "ke_expected": {
+     "rotate_plus": 40,
+     "rotate_minus": 7,
+     "rotate_reverse": 7
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 1,
+    "zhu_da_exp": 1,
+    "zhu_da_ok": true,
+    "zhu_can": 3,
+    "zhu_can_exp": 3,
+    "zhu_can_ok": true,
+    "ke_da": 4,
+    "ke_da_exp": 4,
+    "ke_da_ok": true,
+    "ke_can": 3,
+    "ke_can_exp": 2,
+    "ke_can_ok": false
+   },
+   {
+    "section": "阳",
+    "no": 4,
+    "taiji": 2,
+    "tianmu": "阴德",
+    "tianmu_pos": "乾",
+    "jishen": "亥",
+    "shiji_table": "阳德",
+    "shiji_table_pos": "丑",
+    "zhu_suan": 25,
+    "zhu_expected": 25,
+    "zhu_ok": true,
+    "zhu_reverse": 14,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "丑",
+     "rotate_minus": "申",
+     "rotate_reverse": "申"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 17,
+    "ke_expected": {
+     "rotate_plus": 17,
+     "rotate_minus": 32,
+     "rotate_reverse": 32
+    },
+    "ke_ok": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 5,
+    "zhu_da_exp": 5,
+    "zhu_da_ok": true,
+    "zhu_can": null,
+    "zhu_can_exp": 5,
+    "zhu_can_ok": null,
+    "ke_da": 7,
+    "ke_da_exp": 7,
+    "ke_da_ok": true,
+    "ke_can": 2,
+    "ke_can_exp": 1,
+    "ke_can_ok": false
+   },
+   {
+    "section": "阳",
+    "no": 51,
+    "taiji": 1,
+    "tianmu": "大威",
+    "tianmu_pos": "午",
+    "jishen": "子",
+    "shiji_table": "大武",
+    "shiji_table_pos": "坤",
+    "zhu_suan": 15,
+    "zhu_expected": 15,
+    "zhu_ok": true,
+    "zhu_reverse": 26,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "坤",
+     "rotate_minus": "巽",
+     "rotate_reverse": "巽"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 16,
+    "ke_expected": {
+     "rotate_plus": 13,
+     "rotate_minus": 24,
+     "rotate_reverse": 24
+    },
+    "ke_ok": {
+     "rotate_plus": false,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "zhu_da": 5,
+    "zhu_da_exp": 5,
+    "zhu_da_ok": true,
+    "zhu_can": null,
+    "zhu_can_exp": 5,
+    "zhu_can_ok": null,
+    "ke_da": 3,
+    "ke_da_exp": 6,
+    "ke_da_ok": false,
+    "ke_can": 9,
+    "ke_can_exp": 8,
+    "ke_can_ok": false
+   },
+   {
+    "section": "阳",
+    "no": 72,
+    "taiji": 9,
+    "tianmu": "大武",
+    "tianmu_pos": "坤",
+    "jishen": "卯",
+    "shiji_table": "大威",
+    "shiji_table_pos": "午",
+    "zhu_suan": 29,
+    "zhu_expected": 29,
+    "zhu_ok": true,
+    "zhu_reverse": 9,
+    "zhu_reverse_ok": false,
+    "shiji_candidates": {
+     "rotate_plus": "午",
+     "rotate_minus": "酉",
+     "rotate_reverse": "酉"
+    },
+    "shiji_match": {
+     "rotate_plus": true,
+     "rotate_minus": false,
+     "rotate_reverse": false
+    },
+    "ke_suan": 22,
+    "ke_expected": {
+     "rotate_plus": 31,
+     "rotate_minus": 22,
+     "rotate_reverse": 22
+    },
+    "ke_ok": {
+     "rotate_plus": false,
+     "rotate_minus": true,
+     "rotate_reverse": true
+    },
+    "zhu_da": 9,
+    "zhu_da_exp": 9,
+    "zhu_da_ok": true,
+    "zhu_can": 7,
+    "zhu_can_exp": 7,
+    "zhu_can_ok": true,
+    "ke_da": 1,
+    "ke_da_exp": 2,
+    "ke_da_ok": false,
+    "ke_can": 3,
+    "ke_can_exp": 6,
+    "ke_can_ok": false
+   }
+  ]
+ },
+ "conclusions": [
+  "主算路径和规则若与表高匹配，则证明‘正宫依宫数、间神起1、至太乙前一宫止’可独立复现主算。",
+  "始击三候选分别对表校验；只有与表始击名/客算同时高匹配的候选才可作为算法，不据客算反拟合。",
+  "大将/参将按满十去零、整十除九、参将三因归约；例外单列。",
+  "定计目/定算/定计大小将尚未实现；五宫门杜等特殊状态单列。"
+ ]
+}
