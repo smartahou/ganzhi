@@ -44,12 +44,9 @@ FLAGS = ["month_break", "empty", "combined", "day_break",
          "dark_move", "advance", "retreat"]
 
 
-def evaluate(flags, motion="动", target="他爻", wang=True, support=False,
-             rule="yehe", relation="克"):
-    """返回关系存在/可及/当前有效/失效原因/恢复条件/恢复后效果。
-
-    只编码原典明文的门控；未明文者不补。
-    """
+def _legacy_evaluate(flags, motion="动", target="他爻", wang=True, support=False,
+                     rule="yehe", relation="克"):
+    """旧本地副本；实际调用已切换到 sixyao_gate.evaluate。"""
     r = RULES[rule]
     causes = []
     recoveries = []
@@ -150,6 +147,10 @@ def evaluate(flags, motion="动", target="他爻", wang=True, support=False,
         "current_effect": current,
         "post_recovery_effect": post,
     }
+
+
+# 实际评价函数与规则表统一切到 sixyao_gate，避免静态/动态两份镜像逻辑。
+from sixyao_gate import RULES, evaluate  # noqa: E402
 
 
 # 单原因状态：同一有效=假，恢复条件应不同

@@ -7,9 +7,10 @@
  "summary": {
   "n_chapters": 36,
   "n_used": 8,
-  "n_placeholder": 25,
+  "n_placeholder": 22,
   "n_candidate_new": 0,
   "n_toc_only": 3,
+  "n_local_text": 3,
   "source_sha256": "897f963b938ec4582bc892465301b831a6439216f317841f44b888117704ca07",
   "note": "candidate_new 仅指当前转录本有正文且未在 v3 使用的章；placeholder 表示正文未随本转录本提供。"
  },
@@ -25,6 +26,7 @@
    "char_start": 3218,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -39,6 +41,7 @@
    "char_start": 3232,
    "placeholder": false,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "toc_only"
@@ -54,6 +57,7 @@
    "char_start": 3239,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -69,6 +73,7 @@
    "char_start": 3248,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -84,6 +89,7 @@
    "char_start": 3256,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -99,6 +105,7 @@
    "char_start": 3263,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 1,
    "v3_clean": 0,
    "status": "used"
@@ -114,6 +121,7 @@
    "char_start": 3270,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 7,
    "v3_clean": 1,
    "status": "used"
@@ -129,6 +137,7 @@
    "char_start": 3277,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -144,6 +153,7 @@
    "char_start": 3290,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -159,6 +169,7 @@
    "char_start": 3301,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -174,6 +185,7 @@
    "char_start": 3311,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -189,6 +201,7 @@
    "char_start": 3321,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -204,6 +217,7 @@
    "char_start": 3331,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -218,6 +232,7 @@
    "char_start": 3341,
    "placeholder": false,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "toc_only"
@@ -232,6 +247,7 @@
    "char_start": 3355,
    "placeholder": false,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "toc_only"
@@ -247,6 +263,7 @@
    "char_start": 3365,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 1,
    "v3_clean": 0,
    "status": "used"
@@ -262,6 +279,7 @@
    "char_start": 3373,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 1,
    "v3_clean": 0,
    "status": "used"
@@ -277,6 +295,7 @@
    "char_start": 3381,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 7,
    "v3_clean": 0,
    "status": "used"
@@ -292,9 +311,10 @@
    "char_start": 3389,
    "placeholder": true,
    "has_body": false,
+   "local_text": "research/原典/增刪卜易_六合章19_20261203.md",
    "v3_units": 0,
    "v3_clean": 0,
-   "status": "placeholder"
+   "status": "local_text"
   },
   {
    "title": "六沖章第二十",
@@ -307,6 +327,7 @@
    "char_start": 3397,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -322,6 +343,7 @@
    "char_start": 3405,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -337,9 +359,10 @@
    "char_start": 3414,
    "placeholder": true,
    "has_body": false,
+   "local_text": "research/原典/增刪卜易_暗动章22_20261203.md",
    "v3_units": 0,
    "v3_clean": 0,
-   "status": "placeholder"
+   "status": "local_text"
   },
   {
    "title": "動散章第二十三",
@@ -352,6 +375,7 @@
    "char_start": 3423,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -367,6 +391,7 @@
    "char_start": 3432,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -382,6 +407,7 @@
    "char_start": 3445,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -397,9 +423,10 @@
    "char_start": 3454,
    "placeholder": true,
    "has_body": false,
+   "local_text": "research/原典/增刪卜易_旬空章26_20261203.md",
    "v3_units": 0,
    "v3_clean": 0,
-   "status": "placeholder"
+   "status": "local_text"
   },
   {
    "title": "生旺墓絕章第又二十六",
@@ -412,6 +439,7 @@
    "char_start": 3463,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -427,6 +455,7 @@
    "char_start": 3475,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -442,6 +471,7 @@
    "char_start": 3490,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -457,6 +487,7 @@
    "char_start": 3505,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -471,6 +502,7 @@
    "char_start": 3530,
    "placeholder": false,
    "has_body": false,
+   "local_text": null,
    "v3_units": 2,
    "v3_clean": 0,
    "status": "used"
@@ -485,6 +517,7 @@
    "char_start": 3624,
    "placeholder": false,
    "has_body": false,
+   "local_text": null,
    "v3_units": 2,
    "v3_clean": 0,
    "status": "used"
@@ -499,6 +532,7 @@
    "char_start": 3974,
    "placeholder": false,
    "has_body": false,
+   "local_text": null,
    "v3_units": 2,
    "v3_clean": 0,
    "status": "used"
@@ -513,6 +547,7 @@
    "char_start": 4675,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -527,6 +562,7 @@
    "char_start": 4703,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"
@@ -541,6 +577,7 @@
    "char_start": 5074,
    "placeholder": true,
    "has_body": false,
+   "local_text": null,
    "v3_units": 0,
    "v3_clean": 0,
    "status": "placeholder"

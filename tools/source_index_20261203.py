@@ -104,11 +104,19 @@ for h in heads:
         if not is_placeholder:
             g["has_body"] = True
 
+LOCAL_TEXT = {
+    "暗動章": "research/原典/增刪卜易_暗动章22_20261203.md",
+    "旬空章": "research/原典/增刪卜易_旬空章26_20261203.md",
+    "六合章": "research/原典/增刪卜易_六合章19_20261203.md",
+}
+
 rows = []
 for base, g in groups.items():
     used = sum(v for k, v in chapter_counts.items() if k and (base in k or k in base))
     clean = sum(v for k, v in chapter_clean.items() if k and (base in k or k in base))
-    if used:
+    if base in LOCAL_TEXT:
+        status = "local_text"
+    elif used:
         status = "used"
     elif g["placeholder"]:
         status = "placeholder"
@@ -120,6 +128,7 @@ for base, g in groups.items():
         "title": g["titles"][0], "titles": g["titles"], "base": base,
         "line": g["line"], "char_start": g["char_start"],
         "placeholder": g["placeholder"], "has_body": g["has_body"],
+        "local_text": LOCAL_TEXT.get(base),
         "v3_units": used, "v3_clean": clean, "status": status,
     })
 rows.sort(key=lambda r: r["line"])
@@ -130,6 +139,7 @@ summary = {
     "n_placeholder": sum(1 for r in rows if r["status"] == "placeholder"),
     "n_candidate_new": sum(1 for r in rows if r["status"] == "candidate_new"),
     "n_toc_only": sum(1 for r in rows if r["status"] == "toc_only"),
+    "n_local_text": sum(1 for r in rows if r["status"] == "local_text"),
     "source_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
     "note": "candidate_new 仅指当前转录本有正文且未在 v3 使用的章；placeholder 表示正文未随本转录本提供。",
 }

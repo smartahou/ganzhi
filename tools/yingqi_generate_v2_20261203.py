@@ -192,9 +192,16 @@ summary = {
 payload = {
     "meta": {
         "date": "2026-12-03",
-        "scope": "月破/旬空自动识别与有限应期生成；不选吉凶，不预测现实。",
+        "status": "conditional_candidate_only",
+        "scope": "月破/旬空自动识别与有限候选时间生成；不是完整应期预测。",
         "input": "research/oracle_cases/应期生成实验_v2_输入_20261203.json",
         "policy": D.get("meta", {}).get("policy", []),
+        "limitations": [
+            "尚未按所问自动选择用神；当前只按客观月破/旬空选线。",
+            "“出空”用“本旬结束后首遇该支”的候选算法，未完全区分出空/填实的原典语义。",
+            "只覆盖月破/旬空；不含用神旺衰、事项发生(T3)与最终裁决(T4)。",
+            "覆盖不等于准确率；并集仅对照。",
+        ],
     },
     "summary": summary,
     "rows": rows,

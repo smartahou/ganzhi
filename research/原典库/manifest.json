@@ -1,0 +1,22 @@
+{
+  "library": "术数原典库",
+  "created": "2026-06-16",
+  "method": "维基文库 raw(wikitext) 只含 {{:子页面}} 转引；改为 WebFetch 取\"渲染后正文\"（MediaWiki 渲染自动展开子页面与模板）。每页登记 oldid 以固定版本。章节完整性核验：①页面存在且含正文章节标题（如\"六合章第十九\"）；②渲染正文非空且远超导航样板；③记录 oldid 与抓取长度，供复抓比对。",
+  "completeness_protocol": [
+    "raw 文本出现 {{:增刪卜易/NN/子页}} 之类转引，不代表章节缺失；必须取渲染正文或递归取子页。",
+    "以 oldid 固定版本；复抓时比对长度与章节标题。",
+    "正文全录；六爻卦象盘（排版图）以标记省去，仅舍图不舍断语/结论。"
+  ],
+  "fetched": [
+    {"work": "增刪卜易", "chapter": "六合章第十九", "url": "https://zh.wikisource.org/wiki/增刪卜易/19", "oldid": 2100447, "status": "ok", "file": "增刪卜易_暗動_旬空_六合_20260616.md"},
+    {"work": "增刪卜易", "chapter": "暗動章第二十二", "url": "https://zh.wikisource.org/wiki/增刪卜易/22", "oldid": 2100453, "status": "ok", "file": "增刪卜易_暗動_旬空_六合_20260616.md"},
+    {"work": "增刪卜易", "chapter": "旬空章第二十六", "url": "https://zh.wikisource.org/wiki/增刪卜易/26", "oldid": 2100460, "status": "ok", "file": "增刪卜易_暗動_旬空_六合_20260616.md"}
+  ],
+  "queued_confirmed_readable": [
+    {"work": "易林補遺", "url": "https://zh.wikisource.org/wiki/易林補遺", "note": "主页面为子页索引，需递归 WebFetch 各子页；方法已验证"},
+    {"work": "易林補遺（古本影印）", "url": "https://commons.wikimedia.org/wiki/File:NCL-06549_易林補遺.pdf", "note": "扫描PDF，需OCR；作为版本比对参考，暂不OCR"},
+    {"work": "卜筮全书·黄金策", "url": "https://www.shidianguji.com/zh/book/CADAL02094333/chapter/1lb2x2ahrbleq", "note": "识典古籍，多为JS渲染；WebFetch可能取不全，另法：其API或镜像"},
+    {"work": "卜筮正宗·黄金策总断千金赋直解", "url": "https://www.shidianguji.com/book/HY1439/chapter/1m70sj7mpcaar", "note": "同上，待抓"}
+  ],
+  "coverage_now": {"chapters_fetched": 3, "works_touched": 1, "note": "本轮先攻古法/野鹤核心三章（六合、暗动、旬空）；余按队列递归扩充，不以条目数计。"}
+}

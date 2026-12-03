@@ -25,6 +25,7 @@ from itertools import product
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sixyao import (B, BRANCHES, ELEMENT_OF_BRANCH, STEMS, WUXING,
                     try_xun_kong, wangshuai)  # noqa: E402
+from sixyao_gate import evaluate as static_evaluate  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "research", "sixyao_transition_20261203.json")
@@ -103,7 +104,8 @@ def active_blockers(s):
             out.add("empty")
         elif s["motion"] == "静" and not wang_of(s):
             out.add("empty")
-    if s["combined"]:
+    # 六合章：静合为合起，动合为合绊；只有动/变才把合绊计为阻断。
+    if s["combined"] and s["motion"] != "静":
         out.add("combined")
     if day_break(s):
         out.add("day_break")
@@ -149,7 +151,7 @@ def recoveries(s):
     ab = active_blockers(s)
     if "month_break" in ab:
         out["month_break"] = (["未知（诸书未给恢复）"] if s["rule"] == "gu"
-                              else ["出月（月推进）", "实破日", "合日", "生助（需无合绊）"])
+                              else ["出月（月推进）", "实破日", "合日", "生助"])
     if "empty" in ab:
         out["empty"] = ["出空（日推进出旬）", "冲空（日支冲）", "填实（日支同支）"]
     if "combined" in ab:
@@ -194,6 +196,8 @@ def apply_event(s, event, arg=None):
             return illegal(s, event, "日推进必须是下一日干支")
         t["day"] = arg
         t["empty_cleared"] = False
+        # 实破/合日/生助的恢复只对当日有效；换日后重新按月破条件评价。
+        t["month_recovered"] = False
     elif event == "advance_month":
         if arg != next_month(s["month"]):
             return illegal(s, event, "月推进必须是下一月建")
@@ -228,22 +232,20 @@ def apply_event(s, event, arg=None):
             return illegal(s, event, "古法未给月破恢复条款（未知）")
         if not month_clash(s):
             return illegal(s, event, "该爻非月破")
-        if s["combined"]:
-            return illegal(s, event, "合绊未解，生助不能入")
+        # 合绊限制的是本爻自身作用输出，不阻止其接受他爻/日辰生助。
         if ELEMENT_OF_BRANCH[s["day"][1]] != GEN[ELEMENT_OF_BRANCH[s["line"]]]:
             return illegal(s, event, "当日五行不生该爻")
         t["month_recovered"] = True
     elif event == "chong_kai_he":
-        if not s["combined"]:
-            return illegal(s, event, "该爻未被合绊")
-        t["combined"] = False
+        # 缺少合绊对象支与“日支冲对象”的具体条件；本轮不冒充完整合法事件。
+        return illegal(s, event, "缺少合绊对象与冲支条件，标为未知/未完整事件")
     else:
         return illegal(s, event, "未知事件")
 
     after = active_blockers(t)
     return {
         "legal": True, "event": event, "reason": "",
-        "before": observe(s), "after": observe(t),
+        "before": observe(s), "after": observe(t), "state": t,
         "removed": sorted(before - after), "added": sorted(after - before),
     }
 
@@ -252,21 +254,9 @@ def apply_event(s, event, arg=None):
 # 与静态模型的合法性一致性检查
 # ---------------------------------------------------------------------------
 def static_valid(rule, motion, target, wang, flags):
-    """镜像 sixyao_state.evaluate 的有效性判定，仅用于一致性检查。"""
-    causes = []
-    if "combined" in flags:
-        causes.append("合绊")
-    if "day_break" in flags:
-        causes.append("日破")
-    if "month_break" in flags:
-        if rule == "gu" or motion not in ("动", "变"):
-            causes.append("月破")
-    if "empty" in flags:
-        if rule == "gu" or (motion == "静" and not wang):
-            causes.append("旬空")
-    if "dark_move" in flags and not wang:
-        causes.append("日破")
-    return (not causes) and not (motion == "变" and target == "他爻")
+    """直接调用实际静态评价函数 sixyao_gate.evaluate。"""
+    return static_evaluate(flags, motion=motion, target=target,
+                           wang=wang, rule=rule)["valid"]
 
 
 def dynamic_valid_from_flags(rule, motion, wang, flags):
@@ -275,7 +265,7 @@ def dynamic_valid_from_flags(rule, motion, wang, flags):
         ab.add("month_break")
     if "empty" in flags and (rule == "gu" or (motion == "静" and not wang)):
         ab.add("empty")
-    if "combined" in flags:
+    if "combined" in flags and motion != "静":
         ab.add("combined")
     if "day_break" in flags:
         ab.add("day_break")
@@ -339,17 +329,14 @@ DEMO.append({"id": "legal_chong_kong", "before": observe(s5),
              "event": "chong_kong", "result": r5,
              "lesson": "卯日冲酉，冲空合法；同日已因休囚静作日破，冲空只解旬空，不新增日破。"})
 
-# R6：合绊未解，生助非法；先冲开合再生助
-s6 = make_state(line="酉", month="卯", day="戊辰", motion="静",
+# R6：合绊限制自身输出，不阻止受生；冲开合仍缺对象/冲支，标未知
+s6 = make_state(line="酉", month="卯", day="戊辰", motion="动",
                 rule="yehe", combined=True)
 r6a = apply_event(s6, "sheng_zhu")
 r6b = apply_event(s6, "chong_kai_he")
-s6_open = make_state(line="酉", month="卯", day="戊辰", motion="静",
-                     rule="yehe", combined=False)
-r6c = apply_event(s6_open, "sheng_zhu")
-DEMO.append({"id": "sheng_blocked_by_he", "before": observe(s6),
-             "sheng_first": r6a, "chong_first": r6b, "sheng_after_chong": r6c,
-             "lesson": "合绊时生助非法；先冲开合，生助才合法。旧版把生助写成无条件恢复。"})
+DEMO.append({"id": "sheng_with_he", "before": observe(s6),
+             "sheng": r6a, "chong_kai_he": r6b,
+             "lesson": "合绊限制本爻自身作用输出，不阻止其接受日辰/他爻生助；sheng_zhu 在合绊下合法，合绊仍在。野鹤动爻月破本不阻断，故本例不以月破为 active。冲开合缺对象/冲支条件，标未知。"})
 
 # R7：古法月破恢复事件非法
 s7 = make_state(line="酉", month="卯", day="乙卯", motion="静", rule="gu")
@@ -397,10 +384,12 @@ prop("P-R5", "合法冲空不新增日破；日破由同日日冲与旺衰决定
      {"before": r5["before"]["evaluation"]["active_blockers"],
       "after": r5["after"]["evaluation"]["active_blockers"]})
 
-prop("P-R6", "合绊时生助非法；先冲开合再生助合法。",
-     (not r6a["legal"]) and r6b["legal"] and r6c["legal"],
-     {"sheng_first": r6a["reason"], "chong": r6b["removed"],
-      "sheng_after": r6c["removed"]})
+prop("P-R6", "合绊不拒绝生助；sheng_zhu 在合绊下仍合法，合绊继续限制自身输出。",
+     r6a["legal"] and r6a["after"] and
+     "combined" in r6a["after"]["evaluation"]["active_blockers"],
+     {"sheng_legal": r6a["legal"], "removed": r6a["removed"],
+      "after_active": r6a["after"]["evaluation"]["active_blockers"],
+      "chong_kai_he": r6b["reason"]})
 
 prop("P-R7", "古法月破恢复事件非法，不无条件解除。",
      not r7["legal"],
@@ -437,6 +426,16 @@ prop("P-R11", "同一客观状态可因规则版本不同而有不同有效阻�
      {"gu": sorted(active_blockers(s11a)),
       "yehe": sorted(active_blockers(s11b))})
 
+# P-R12：实破日的恢复只对当日有效；换日后重新按月破评价
+s12 = make_state(line="酉", month="卯", day="乙酉", motion="静", rule="yehe")
+r12a = apply_event(s12, "shi_po")
+r12b = apply_event(r12a["state"], "advance_day", "丙戌")
+prop("P-R12", "实破日/合日/生助的月破恢复是日级效力；换日后须重新评价，不能自动延续。",
+     r12a["legal"] and "month_break" in r12a["removed"] and
+     "month_break" in r12b["added"],
+     {"after_shi_po": r12a["after"]["evaluation"]["active_blockers"],
+      "after_next_day": r12b["after"]["evaluation"]["active_blockers"]})
+
 # 旧版失败记录：抽象事件实现造成的伪性质
 LEGACY_FAILURES = [
     {"id": "old-P-T3", "claim": "冲空可解除旬空并引入日破",
@@ -454,7 +453,8 @@ payload = {
         "scope": "真实时间输入轨道：line/month/day_gz/motion/rule/combined；抽象事件轨道保留为 legacy，不混称。",
         "legacy": "tools/sixyao_transition_20261203_legacy.py；research/sixyao_transition_20261203_legacy.json",
         "events_real": ["advance_day", "advance_month", "chong_kong",
-                        "shi_po", "he_ri", "sheng_zhu", "chong_kai_he"],
+                        "shi_po", "he_ri", "sheng_zhu"],
+        "events_incomplete": ["chong_kai_he"],
         "events_removed_from_real": ["chu_kong", "tian_shi", "chu_yue", "chu_ri"],
         "removed_reason": "出空/填实/出月/出日不是独立操作，而是日/月推进后的客观结果；单列会掩盖真实时间输入。",
         "note": "valid 由 active_blockers 决定；古法月破恢复未知，不编码为永久不能，也不允许恢复事件无条件解除。",
@@ -465,6 +465,9 @@ payload = {
         "day 使用完整日干支；advance_day 重算旬空。",
         "advance_month 重算旺衰，并同步重算暗动/日破/旬空门控。",
         "chong_kong 增加“日支冲爻”合法条件。",
+        "合绊改为只限制自身作用输出，不阻止接受生助；sheng_zhu 在合绊下合法。",
+        "实破/合日/生助的月破恢复改为日级效力，换日重置；出月仍是月级客观变化。",
+        "chong_kai_he 因缺合绊对象与冲支条件，标为未知/未完整事件，不再称完整合法事件。",
         "P-T9 降级为旧实现属性；真实事件允许多阻断增减。",
     ],
     "demo": DEMO,
@@ -478,8 +481,9 @@ payload = {
     "limits": [
         "未判现实吉凶；只输出作用有效性与效果类型。",
         "chong_kong/日破的先后仍以原典条件为准；本模型不补未知阈值。",
-        "真实月推进按十二支顺序，未接历法月界；月界日期另由历表提供。",
+        "月推进/日推进是符号轨道：月按十二支顺序、日按六十甲子顺序；未接真实历法月界与节气，不能称完整合法历法轨道。",
         "填实由日推进到该支实现；本模型不把“填实”单列为可执行事件。",
+        "chong_kai_he 缺少合绊对象与冲支条件，标为未知/未完整事件；未用于任何强结论。",
     ],
 }
 
