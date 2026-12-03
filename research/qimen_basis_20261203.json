@@ -1,0 +1,2669 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "scope": "形式化九宫/遁/三奇六仪/星门/值符值使/定局表结构；飞宫与转盘分开；不判吉凶，不重定局法。",
+  "source": "research/原典库/奇门_烟波钓叟歌_维基文库.txt（歌诀正文，未逐字核刻本）；通行二十四节气三元定局表待核。"
+ },
+ "palaces": {
+  "grid": [
+   [
+    4,
+    9,
+    2
+   ],
+   [
+    3,
+    5,
+    7
+   ],
+   [
+    8,
+    1,
+    6
+   ]
+  ],
+  "names": {
+   "1": "坎",
+   "2": "坤",
+   "3": "震",
+   "4": "巽",
+   "5": "中",
+   "6": "乾",
+   "7": "兑",
+   "8": "艮",
+   "9": "离"
+  },
+  "fly": {
+   "1": 2,
+   "2": 3,
+   "3": 4,
+   "4": 5,
+   "5": 6,
+   "6": 7,
+   "7": 8,
+   "8": 9,
+   "9": 1
+  },
+  "ring": [
+   1,
+   8,
+   3,
+   4,
+   9,
+   2,
+   7,
+   6
+  ],
+  "rot": {
+   "1": 8,
+   "8": 3,
+   "3": 4,
+   "4": 9,
+   "9": 2,
+   "2": 7,
+   "7": 6,
+   "6": 1,
+   "5": 5
+  },
+  "fly_cycle_type": [
+   9
+  ],
+  "rot_cycle_type": [
+   8,
+   1
+  ],
+  "powers": [
+   {
+    "k": 1,
+    "fly_cycle_type": [
+     9
+    ],
+    "rot_cycle_type": [
+     8,
+     1
+    ],
+    "fly_fixed": [],
+    "rot_fixed": [
+     5
+    ],
+    "same_permutation": false
+   },
+   {
+    "k": 2,
+    "fly_cycle_type": [
+     9
+    ],
+    "rot_cycle_type": [
+     4,
+     4,
+     1
+    ],
+    "fly_fixed": [],
+    "rot_fixed": [
+     5
+    ],
+    "same_permutation": false
+   },
+   {
+    "k": 3,
+    "fly_cycle_type": [
+     3,
+     3,
+     3
+    ],
+    "rot_cycle_type": [
+     8,
+     1
+    ],
+    "fly_fixed": [],
+    "rot_fixed": [
+     5
+    ],
+    "same_permutation": false
+   },
+   {
+    "k": 4,
+    "fly_cycle_type": [
+     9
+    ],
+    "rot_cycle_type": [
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "fly_fixed": [],
+    "rot_fixed": [
+     5
+    ],
+    "same_permutation": false
+   },
+   {
+    "k": 5,
+    "fly_cycle_type": [
+     9
+    ],
+    "rot_cycle_type": [
+     8,
+     1
+    ],
+    "fly_fixed": [],
+    "rot_fixed": [
+     5
+    ],
+    "same_permutation": false
+   },
+   {
+    "k": 6,
+    "fly_cycle_type": [
+     3,
+     3,
+     3
+    ],
+    "rot_cycle_type": [
+     4,
+     4,
+     1
+    ],
+    "fly_fixed": [],
+    "rot_fixed": [
+     5
+    ],
+    "same_permutation": false
+   },
+   {
+    "k": 7,
+    "fly_cycle_type": [
+     9
+    ],
+    "rot_cycle_type": [
+     8,
+     1
+    ],
+    "fly_fixed": [],
+    "rot_fixed": [
+     5
+    ],
+    "same_permutation": false
+   }
+  ],
+  "generated_group_order": 362880,
+  "generated_group_capped": false
+ },
+ "p_q1": {
+  "statement": "飞宫（宫号 +k mod 9）与转盘（八宫环旋转、中宫固定）不是同一置换，也不在任何宫号重标下共轭。",
+  "proof": "飞宫任意非零幂无不动宫：F^k(p)=p ⇔ k≡0 (mod 9)，故 k=1..8 无解；转盘任意非零幂固定中宫 5（R 在其余八宫上是 8-循环）。共轭保持不动点数目，故 F^k 与 R^m 对任意非零 k,m 都不共轭。",
+  "scope": "只要飞宫按九宫数字平移、转盘按八宫环旋转；寄宫约定只改中宫处理，不改‘飞宫无不动宫、转盘固定中宫’这一对比。",
+  "not_claimed": "不判断哪一派更古或更正确；只证明二者不能互相重标。"
+ },
+ "layout": {
+  "sequence": "戊己庚辛壬癸丁丙乙",
+  "rows": [
+   {
+    "dun": "阳",
+    "ju": 1,
+    "stem_to_palace": {
+     "戊": 1,
+     "己": 2,
+     "庚": 3,
+     "辛": 4,
+     "壬": 5,
+     "癸": 6,
+     "丁": 7,
+     "丙": 8,
+     "乙": 9
+    },
+    "palace_to_stem": {
+     "1": "戊",
+     "2": "己",
+     "3": "庚",
+     "4": "辛",
+     "5": "壬",
+     "6": "癸",
+     "7": "丁",
+     "8": "丙",
+     "9": "乙"
+    },
+    "wu_palace": 1
+   },
+   {
+    "dun": "阳",
+    "ju": 2,
+    "stem_to_palace": {
+     "戊": 2,
+     "己": 3,
+     "庚": 4,
+     "辛": 5,
+     "壬": 6,
+     "癸": 7,
+     "丁": 8,
+     "丙": 9,
+     "乙": 1
+    },
+    "palace_to_stem": {
+     "2": "戊",
+     "3": "己",
+     "4": "庚",
+     "5": "辛",
+     "6": "壬",
+     "7": "癸",
+     "8": "丁",
+     "9": "丙",
+     "1": "乙"
+    },
+    "wu_palace": 2
+   },
+   {
+    "dun": "阳",
+    "ju": 3,
+    "stem_to_palace": {
+     "戊": 3,
+     "己": 4,
+     "庚": 5,
+     "辛": 6,
+     "壬": 7,
+     "癸": 8,
+     "丁": 9,
+     "丙": 1,
+     "乙": 2
+    },
+    "palace_to_stem": {
+     "3": "戊",
+     "4": "己",
+     "5": "庚",
+     "6": "辛",
+     "7": "壬",
+     "8": "癸",
+     "9": "丁",
+     "1": "丙",
+     "2": "乙"
+    },
+    "wu_palace": 3
+   },
+   {
+    "dun": "阳",
+    "ju": 4,
+    "stem_to_palace": {
+     "戊": 4,
+     "己": 5,
+     "庚": 6,
+     "辛": 7,
+     "壬": 8,
+     "癸": 9,
+     "丁": 1,
+     "丙": 2,
+     "乙": 3
+    },
+    "palace_to_stem": {
+     "4": "戊",
+     "5": "己",
+     "6": "庚",
+     "7": "辛",
+     "8": "壬",
+     "9": "癸",
+     "1": "丁",
+     "2": "丙",
+     "3": "乙"
+    },
+    "wu_palace": 4
+   },
+   {
+    "dun": "阳",
+    "ju": 5,
+    "stem_to_palace": {
+     "戊": 5,
+     "己": 6,
+     "庚": 7,
+     "辛": 8,
+     "壬": 9,
+     "癸": 1,
+     "丁": 2,
+     "丙": 3,
+     "乙": 4
+    },
+    "palace_to_stem": {
+     "5": "戊",
+     "6": "己",
+     "7": "庚",
+     "8": "辛",
+     "9": "壬",
+     "1": "癸",
+     "2": "丁",
+     "3": "丙",
+     "4": "乙"
+    },
+    "wu_palace": 5
+   },
+   {
+    "dun": "阳",
+    "ju": 6,
+    "stem_to_palace": {
+     "戊": 6,
+     "己": 7,
+     "庚": 8,
+     "辛": 9,
+     "壬": 1,
+     "癸": 2,
+     "丁": 3,
+     "丙": 4,
+     "乙": 5
+    },
+    "palace_to_stem": {
+     "6": "戊",
+     "7": "己",
+     "8": "庚",
+     "9": "辛",
+     "1": "壬",
+     "2": "癸",
+     "3": "丁",
+     "4": "丙",
+     "5": "乙"
+    },
+    "wu_palace": 6
+   },
+   {
+    "dun": "阳",
+    "ju": 7,
+    "stem_to_palace": {
+     "戊": 7,
+     "己": 8,
+     "庚": 9,
+     "辛": 1,
+     "壬": 2,
+     "癸": 3,
+     "丁": 4,
+     "丙": 5,
+     "乙": 6
+    },
+    "palace_to_stem": {
+     "7": "戊",
+     "8": "己",
+     "9": "庚",
+     "1": "辛",
+     "2": "壬",
+     "3": "癸",
+     "4": "丁",
+     "5": "丙",
+     "6": "乙"
+    },
+    "wu_palace": 7
+   },
+   {
+    "dun": "阳",
+    "ju": 8,
+    "stem_to_palace": {
+     "戊": 8,
+     "己": 9,
+     "庚": 1,
+     "辛": 2,
+     "壬": 3,
+     "癸": 4,
+     "丁": 5,
+     "丙": 6,
+     "乙": 7
+    },
+    "palace_to_stem": {
+     "8": "戊",
+     "9": "己",
+     "1": "庚",
+     "2": "辛",
+     "3": "壬",
+     "4": "癸",
+     "5": "丁",
+     "6": "丙",
+     "7": "乙"
+    },
+    "wu_palace": 8
+   },
+   {
+    "dun": "阳",
+    "ju": 9,
+    "stem_to_palace": {
+     "戊": 9,
+     "己": 1,
+     "庚": 2,
+     "辛": 3,
+     "壬": 4,
+     "癸": 5,
+     "丁": 6,
+     "丙": 7,
+     "乙": 8
+    },
+    "palace_to_stem": {
+     "9": "戊",
+     "1": "己",
+     "2": "庚",
+     "3": "辛",
+     "4": "壬",
+     "5": "癸",
+     "6": "丁",
+     "7": "丙",
+     "8": "乙"
+    },
+    "wu_palace": 9
+   },
+   {
+    "dun": "阴",
+    "ju": 1,
+    "stem_to_palace": {
+     "戊": 1,
+     "己": 9,
+     "庚": 8,
+     "辛": 7,
+     "壬": 6,
+     "癸": 5,
+     "丁": 4,
+     "丙": 3,
+     "乙": 2
+    },
+    "palace_to_stem": {
+     "1": "戊",
+     "9": "己",
+     "8": "庚",
+     "7": "辛",
+     "6": "壬",
+     "5": "癸",
+     "4": "丁",
+     "3": "丙",
+     "2": "乙"
+    },
+    "wu_palace": 1
+   },
+   {
+    "dun": "阴",
+    "ju": 2,
+    "stem_to_palace": {
+     "戊": 2,
+     "己": 1,
+     "庚": 9,
+     "辛": 8,
+     "壬": 7,
+     "癸": 6,
+     "丁": 5,
+     "丙": 4,
+     "乙": 3
+    },
+    "palace_to_stem": {
+     "2": "戊",
+     "1": "己",
+     "9": "庚",
+     "8": "辛",
+     "7": "壬",
+     "6": "癸",
+     "5": "丁",
+     "4": "丙",
+     "3": "乙"
+    },
+    "wu_palace": 2
+   },
+   {
+    "dun": "阴",
+    "ju": 3,
+    "stem_to_palace": {
+     "戊": 3,
+     "己": 2,
+     "庚": 1,
+     "辛": 9,
+     "壬": 8,
+     "癸": 7,
+     "丁": 6,
+     "丙": 5,
+     "乙": 4
+    },
+    "palace_to_stem": {
+     "3": "戊",
+     "2": "己",
+     "1": "庚",
+     "9": "辛",
+     "8": "壬",
+     "7": "癸",
+     "6": "丁",
+     "5": "丙",
+     "4": "乙"
+    },
+    "wu_palace": 3
+   },
+   {
+    "dun": "阴",
+    "ju": 4,
+    "stem_to_palace": {
+     "戊": 4,
+     "己": 3,
+     "庚": 2,
+     "辛": 1,
+     "壬": 9,
+     "癸": 8,
+     "丁": 7,
+     "丙": 6,
+     "乙": 5
+    },
+    "palace_to_stem": {
+     "4": "戊",
+     "3": "己",
+     "2": "庚",
+     "1": "辛",
+     "9": "壬",
+     "8": "癸",
+     "7": "丁",
+     "6": "丙",
+     "5": "乙"
+    },
+    "wu_palace": 4
+   },
+   {
+    "dun": "阴",
+    "ju": 5,
+    "stem_to_palace": {
+     "戊": 5,
+     "己": 4,
+     "庚": 3,
+     "辛": 2,
+     "壬": 1,
+     "癸": 9,
+     "丁": 8,
+     "丙": 7,
+     "乙": 6
+    },
+    "palace_to_stem": {
+     "5": "戊",
+     "4": "己",
+     "3": "庚",
+     "2": "辛",
+     "1": "壬",
+     "9": "癸",
+     "8": "丁",
+     "7": "丙",
+     "6": "乙"
+    },
+    "wu_palace": 5
+   },
+   {
+    "dun": "阴",
+    "ju": 6,
+    "stem_to_palace": {
+     "戊": 6,
+     "己": 5,
+     "庚": 4,
+     "辛": 3,
+     "壬": 2,
+     "癸": 1,
+     "丁": 9,
+     "丙": 8,
+     "乙": 7
+    },
+    "palace_to_stem": {
+     "6": "戊",
+     "5": "己",
+     "4": "庚",
+     "3": "辛",
+     "2": "壬",
+     "1": "癸",
+     "9": "丁",
+     "8": "丙",
+     "7": "乙"
+    },
+    "wu_palace": 6
+   },
+   {
+    "dun": "阴",
+    "ju": 7,
+    "stem_to_palace": {
+     "戊": 7,
+     "己": 6,
+     "庚": 5,
+     "辛": 4,
+     "壬": 3,
+     "癸": 2,
+     "丁": 1,
+     "丙": 9,
+     "乙": 8
+    },
+    "palace_to_stem": {
+     "7": "戊",
+     "6": "己",
+     "5": "庚",
+     "4": "辛",
+     "3": "壬",
+     "2": "癸",
+     "1": "丁",
+     "9": "丙",
+     "8": "乙"
+    },
+    "wu_palace": 7
+   },
+   {
+    "dun": "阴",
+    "ju": 8,
+    "stem_to_palace": {
+     "戊": 8,
+     "己": 7,
+     "庚": 6,
+     "辛": 5,
+     "壬": 4,
+     "癸": 3,
+     "丁": 2,
+     "丙": 1,
+     "乙": 9
+    },
+    "palace_to_stem": {
+     "8": "戊",
+     "7": "己",
+     "6": "庚",
+     "5": "辛",
+     "4": "壬",
+     "3": "癸",
+     "2": "丁",
+     "1": "丙",
+     "9": "乙"
+    },
+    "wu_palace": 8
+   },
+   {
+    "dun": "阴",
+    "ju": 9,
+    "stem_to_palace": {
+     "戊": 9,
+     "己": 8,
+     "庚": 7,
+     "辛": 6,
+     "壬": 5,
+     "癸": 4,
+     "丁": 3,
+     "丙": 2,
+     "乙": 1
+    },
+    "palace_to_stem": {
+     "9": "戊",
+     "8": "己",
+     "7": "庚",
+     "6": "辛",
+     "5": "壬",
+     "4": "癸",
+     "3": "丁",
+     "2": "丙",
+     "1": "乙"
+    },
+    "wu_palace": 9
+   }
+  ],
+  "n_distinct": 18,
+  "decode_ok": true,
+  "reflection_ok": 9,
+  "yi_palace_counts": {
+   "戊": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 2,
+    "9": 2
+   },
+   "己": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 2,
+    "9": 2
+   },
+   "庚": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 2,
+    "9": 2
+   },
+   "辛": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 2,
+    "9": 2
+   },
+   "壬": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 2,
+    "9": 2
+   },
+   "癸": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 2,
+    "9": 2
+   }
+  },
+  "examples": {
+   "阳1": {
+    "戊": 1,
+    "己": 2,
+    "庚": 3,
+    "辛": 4,
+    "壬": 5,
+    "癸": 6,
+    "丁": 7,
+    "丙": 8,
+    "乙": 9
+   },
+   "阴9": {
+    "戊": 9,
+    "己": 8,
+    "庚": 7,
+    "辛": 6,
+    "壬": 5,
+    "癸": 4,
+    "丁": 3,
+    "丙": 2,
+    "乙": 1
+   }
+  }
+ },
+ "fu_shi": {
+  "rows": [
+   {
+    "dun": "阳",
+    "ju": 1,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 1,
+    "palace_name": "坎",
+    "zhifu_star": "天蓬",
+    "zhishi_door": "休门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 1,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 2,
+    "palace_name": "坤",
+    "zhifu_star": "天芮",
+    "zhishi_door": "死门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 1,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 3,
+    "palace_name": "震",
+    "zhifu_star": "天冲",
+    "zhishi_door": "伤门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 1,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 4,
+    "palace_name": "巽",
+    "zhifu_star": "天辅",
+    "zhishi_door": "杜门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 1,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 5,
+    "palace_name": "中",
+    "zhifu_star": "天禽",
+    "zhishi_door": null,
+    "door_defined": false
+   },
+   {
+    "dun": "阳",
+    "ju": 1,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 6,
+    "palace_name": "乾",
+    "zhifu_star": "天心",
+    "zhishi_door": "开门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 2,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 2,
+    "palace_name": "坤",
+    "zhifu_star": "天芮",
+    "zhishi_door": "死门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 2,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 3,
+    "palace_name": "震",
+    "zhifu_star": "天冲",
+    "zhishi_door": "伤门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 2,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 4,
+    "palace_name": "巽",
+    "zhifu_star": "天辅",
+    "zhishi_door": "杜门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 2,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 5,
+    "palace_name": "中",
+    "zhifu_star": "天禽",
+    "zhishi_door": null,
+    "door_defined": false
+   },
+   {
+    "dun": "阳",
+    "ju": 2,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 6,
+    "palace_name": "乾",
+    "zhifu_star": "天心",
+    "zhishi_door": "开门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 2,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 7,
+    "palace_name": "兑",
+    "zhifu_star": "天柱",
+    "zhishi_door": "惊门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 3,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 3,
+    "palace_name": "震",
+    "zhifu_star": "天冲",
+    "zhishi_door": "伤门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 3,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 4,
+    "palace_name": "巽",
+    "zhifu_star": "天辅",
+    "zhishi_door": "杜门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 3,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 5,
+    "palace_name": "中",
+    "zhifu_star": "天禽",
+    "zhishi_door": null,
+    "door_defined": false
+   },
+   {
+    "dun": "阳",
+    "ju": 3,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 6,
+    "palace_name": "乾",
+    "zhifu_star": "天心",
+    "zhishi_door": "开门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 3,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 7,
+    "palace_name": "兑",
+    "zhifu_star": "天柱",
+    "zhishi_door": "惊门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 3,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 8,
+    "palace_name": "艮",
+    "zhifu_star": "天任",
+    "zhishi_door": "生门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 4,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 4,
+    "palace_name": "巽",
+    "zhifu_star": "天辅",
+    "zhishi_door": "杜门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 4,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 5,
+    "palace_name": "中",
+    "zhifu_star": "天禽",
+    "zhishi_door": null,
+    "door_defined": false
+   },
+   {
+    "dun": "阳",
+    "ju": 4,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 6,
+    "palace_name": "乾",
+    "zhifu_star": "天心",
+    "zhishi_door": "开门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 4,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 7,
+    "palace_name": "兑",
+    "zhifu_star": "天柱",
+    "zhishi_door": "惊门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 4,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 8,
+    "palace_name": "艮",
+    "zhifu_star": "天任",
+    "zhishi_door": "生门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 4,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 9,
+    "palace_name": "离",
+    "zhifu_star": "天英",
+    "zhishi_door": "景门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 5,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 5,
+    "palace_name": "中",
+    "zhifu_star": "天禽",
+    "zhishi_door": null,
+    "door_defined": false
+   },
+   {
+    "dun": "阳",
+    "ju": 5,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 6,
+    "palace_name": "乾",
+    "zhifu_star": "天心",
+    "zhishi_door": "开门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 5,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 7,
+    "palace_name": "兑",
+    "zhifu_star": "天柱",
+    "zhishi_door": "惊门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 5,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 8,
+    "palace_name": "艮",
+    "zhifu_star": "天任",
+    "zhishi_door": "生门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 5,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 9,
+    "palace_name": "离",
+    "zhifu_star": "天英",
+    "zhishi_door": "景门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 5,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 1,
+    "palace_name": "坎",
+    "zhifu_star": "天蓬",
+    "zhishi_door": "休门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 6,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 6,
+    "palace_name": "乾",
+    "zhifu_star": "天心",
+    "zhishi_door": "开门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 6,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 7,
+    "palace_name": "兑",
+    "zhifu_star": "天柱",
+    "zhishi_door": "惊门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 6,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 8,
+    "palace_name": "艮",
+    "zhifu_star": "天任",
+    "zhishi_door": "生门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 6,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 9,
+    "palace_name": "离",
+    "zhifu_star": "天英",
+    "zhishi_door": "景门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 6,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 1,
+    "palace_name": "坎",
+    "zhifu_star": "天蓬",
+    "zhishi_door": "休门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 6,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 2,
+    "palace_name": "坤",
+    "zhifu_star": "天芮",
+    "zhishi_door": "死门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 7,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 7,
+    "palace_name": "兑",
+    "zhifu_star": "天柱",
+    "zhishi_door": "惊门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 7,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 8,
+    "palace_name": "艮",
+    "zhifu_star": "天任",
+    "zhishi_door": "生门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 7,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 9,
+    "palace_name": "离",
+    "zhifu_star": "天英",
+    "zhishi_door": "景门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 7,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 1,
+    "palace_name": "坎",
+    "zhifu_star": "天蓬",
+    "zhishi_door": "休门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 7,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 2,
+    "palace_name": "坤",
+    "zhifu_star": "天芮",
+    "zhishi_door": "死门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 7,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 3,
+    "palace_name": "震",
+    "zhifu_star": "天冲",
+    "zhishi_door": "伤门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 8,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 8,
+    "palace_name": "艮",
+    "zhifu_star": "天任",
+    "zhishi_door": "生门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 8,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 9,
+    "palace_name": "离",
+    "zhifu_star": "天英",
+    "zhishi_door": "景门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 8,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 1,
+    "palace_name": "坎",
+    "zhifu_star": "天蓬",
+    "zhishi_door": "休门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 8,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 2,
+    "palace_name": "坤",
+    "zhifu_star": "天芮",
+    "zhishi_door": "死门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 8,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 3,
+    "palace_name": "震",
+    "zhifu_star": "天冲",
+    "zhishi_door": "伤门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 8,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 4,
+    "palace_name": "巽",
+    "zhifu_star": "天辅",
+    "zhishi_door": "杜门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 9,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 9,
+    "palace_name": "离",
+    "zhifu_star": "天英",
+    "zhishi_door": "景门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 9,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 1,
+    "palace_name": "坎",
+    "zhifu_star": "天蓬",
+    "zhishi_door": "休门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 9,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 2,
+    "palace_name": "坤",
+    "zhifu_star": "天芮",
+    "zhishi_door": "死门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 9,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 3,
+    "palace_name": "震",
+    "zhifu_star": "天冲",
+    "zhishi_door": "伤门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 9,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 4,
+    "palace_name": "巽",
+    "zhifu_star": "天辅",
+    "zhishi_door": "杜门",
+    "door_defined": true
+   },
+   {
+    "dun": "阳",
+    "ju": 9,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 5,
+    "palace_name": "中",
+    "zhifu_star": "天禽",
+    "zhishi_door": null,
+    "door_defined": false
+   },
+   {
+    "dun": "阴",
+    "ju": 1,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 1,
+    "palace_name": "坎",
+    "zhifu_star": "天蓬",
+    "zhishi_door": "休门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 1,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 9,
+    "palace_name": "离",
+    "zhifu_star": "天英",
+    "zhishi_door": "景门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 1,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 8,
+    "palace_name": "艮",
+    "zhifu_star": "天任",
+    "zhishi_door": "生门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 1,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 7,
+    "palace_name": "兑",
+    "zhifu_star": "天柱",
+    "zhishi_door": "惊门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 1,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 6,
+    "palace_name": "乾",
+    "zhifu_star": "天心",
+    "zhishi_door": "开门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 1,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 5,
+    "palace_name": "中",
+    "zhifu_star": "天禽",
+    "zhishi_door": null,
+    "door_defined": false
+   },
+   {
+    "dun": "阴",
+    "ju": 2,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 2,
+    "palace_name": "坤",
+    "zhifu_star": "天芮",
+    "zhishi_door": "死门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 2,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 1,
+    "palace_name": "坎",
+    "zhifu_star": "天蓬",
+    "zhishi_door": "休门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 2,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 9,
+    "palace_name": "离",
+    "zhifu_star": "天英",
+    "zhishi_door": "景门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 2,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 8,
+    "palace_name": "艮",
+    "zhifu_star": "天任",
+    "zhishi_door": "生门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 2,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 7,
+    "palace_name": "兑",
+    "zhifu_star": "天柱",
+    "zhishi_door": "惊门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 2,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 6,
+    "palace_name": "乾",
+    "zhifu_star": "天心",
+    "zhishi_door": "开门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 3,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 3,
+    "palace_name": "震",
+    "zhifu_star": "天冲",
+    "zhishi_door": "伤门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 3,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 2,
+    "palace_name": "坤",
+    "zhifu_star": "天芮",
+    "zhishi_door": "死门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 3,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 1,
+    "palace_name": "坎",
+    "zhifu_star": "天蓬",
+    "zhishi_door": "休门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 3,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 9,
+    "palace_name": "离",
+    "zhifu_star": "天英",
+    "zhishi_door": "景门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 3,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 8,
+    "palace_name": "艮",
+    "zhifu_star": "天任",
+    "zhishi_door": "生门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 3,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 7,
+    "palace_name": "兑",
+    "zhifu_star": "天柱",
+    "zhishi_door": "惊门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 4,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 4,
+    "palace_name": "巽",
+    "zhifu_star": "天辅",
+    "zhishi_door": "杜门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 4,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 3,
+    "palace_name": "震",
+    "zhifu_star": "天冲",
+    "zhishi_door": "伤门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 4,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 2,
+    "palace_name": "坤",
+    "zhifu_star": "天芮",
+    "zhishi_door": "死门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 4,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 1,
+    "palace_name": "坎",
+    "zhifu_star": "天蓬",
+    "zhishi_door": "休门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 4,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 9,
+    "palace_name": "离",
+    "zhifu_star": "天英",
+    "zhishi_door": "景门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 4,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 8,
+    "palace_name": "艮",
+    "zhifu_star": "天任",
+    "zhishi_door": "生门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 5,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 5,
+    "palace_name": "中",
+    "zhifu_star": "天禽",
+    "zhishi_door": null,
+    "door_defined": false
+   },
+   {
+    "dun": "阴",
+    "ju": 5,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 4,
+    "palace_name": "巽",
+    "zhifu_star": "天辅",
+    "zhishi_door": "杜门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 5,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 3,
+    "palace_name": "震",
+    "zhifu_star": "天冲",
+    "zhishi_door": "伤门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 5,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 2,
+    "palace_name": "坤",
+    "zhifu_star": "天芮",
+    "zhishi_door": "死门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 5,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 1,
+    "palace_name": "坎",
+    "zhifu_star": "天蓬",
+    "zhishi_door": "休门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 5,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 9,
+    "palace_name": "离",
+    "zhifu_star": "天英",
+    "zhishi_door": "景门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 6,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 6,
+    "palace_name": "乾",
+    "zhifu_star": "天心",
+    "zhishi_door": "开门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 6,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 5,
+    "palace_name": "中",
+    "zhifu_star": "天禽",
+    "zhishi_door": null,
+    "door_defined": false
+   },
+   {
+    "dun": "阴",
+    "ju": 6,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 4,
+    "palace_name": "巽",
+    "zhifu_star": "天辅",
+    "zhishi_door": "杜门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 6,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 3,
+    "palace_name": "震",
+    "zhifu_star": "天冲",
+    "zhishi_door": "伤门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 6,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 2,
+    "palace_name": "坤",
+    "zhifu_star": "天芮",
+    "zhishi_door": "死门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 6,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 1,
+    "palace_name": "坎",
+    "zhifu_star": "天蓬",
+    "zhishi_door": "休门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 7,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 7,
+    "palace_name": "兑",
+    "zhifu_star": "天柱",
+    "zhishi_door": "惊门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 7,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 6,
+    "palace_name": "乾",
+    "zhifu_star": "天心",
+    "zhishi_door": "开门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 7,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 5,
+    "palace_name": "中",
+    "zhifu_star": "天禽",
+    "zhishi_door": null,
+    "door_defined": false
+   },
+   {
+    "dun": "阴",
+    "ju": 7,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 4,
+    "palace_name": "巽",
+    "zhifu_star": "天辅",
+    "zhishi_door": "杜门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 7,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 3,
+    "palace_name": "震",
+    "zhifu_star": "天冲",
+    "zhishi_door": "伤门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 7,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 2,
+    "palace_name": "坤",
+    "zhifu_star": "天芮",
+    "zhishi_door": "死门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 8,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 8,
+    "palace_name": "艮",
+    "zhifu_star": "天任",
+    "zhishi_door": "生门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 8,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 7,
+    "palace_name": "兑",
+    "zhifu_star": "天柱",
+    "zhishi_door": "惊门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 8,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 6,
+    "palace_name": "乾",
+    "zhifu_star": "天心",
+    "zhishi_door": "开门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 8,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 5,
+    "palace_name": "中",
+    "zhifu_star": "天禽",
+    "zhishi_door": null,
+    "door_defined": false
+   },
+   {
+    "dun": "阴",
+    "ju": 8,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 4,
+    "palace_name": "巽",
+    "zhifu_star": "天辅",
+    "zhishi_door": "杜门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 8,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 3,
+    "palace_name": "震",
+    "zhifu_star": "天冲",
+    "zhishi_door": "伤门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 9,
+    "xun": "甲子",
+    "yi": "戊",
+    "xun_palace": 9,
+    "palace_name": "离",
+    "zhifu_star": "天英",
+    "zhishi_door": "景门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 9,
+    "xun": "甲戌",
+    "yi": "己",
+    "xun_palace": 8,
+    "palace_name": "艮",
+    "zhifu_star": "天任",
+    "zhishi_door": "生门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 9,
+    "xun": "甲申",
+    "yi": "庚",
+    "xun_palace": 7,
+    "palace_name": "兑",
+    "zhifu_star": "天柱",
+    "zhishi_door": "惊门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 9,
+    "xun": "甲午",
+    "yi": "辛",
+    "xun_palace": 6,
+    "palace_name": "乾",
+    "zhifu_star": "天心",
+    "zhishi_door": "开门",
+    "door_defined": true
+   },
+   {
+    "dun": "阴",
+    "ju": 9,
+    "xun": "甲辰",
+    "yi": "壬",
+    "xun_palace": 5,
+    "palace_name": "中",
+    "zhifu_star": "天禽",
+    "zhishi_door": null,
+    "door_defined": false
+   },
+   {
+    "dun": "阴",
+    "ju": 9,
+    "xun": "甲寅",
+    "yi": "癸",
+    "xun_palace": 4,
+    "palace_name": "巽",
+    "zhifu_star": "天辅",
+    "zhishi_door": "杜门",
+    "door_defined": true
+   }
+  ],
+  "n_inputs": 108,
+  "n_output_pairs": 9,
+  "center_cases": 12,
+  "fiber_size": 12,
+  "step_compare_diff": 72,
+  "step_compare_total": 81,
+  "p_q2": {
+   "statement": "仅凭值符星名+值使门名，不能反推遁/局/旬；它只确定旬首宫。",
+   "counts": {
+    "inputs": 108,
+    "distinct_output_pairs": 9,
+    "fiber_size": 12,
+    "center_cases": 12
+   },
+   "reason": "值符星=旬首宫地盘星，值使门=旬首宫地盘门；二者都是旬首宫的函数，与遁/局/旬的具体来源无关。每个旬首宫对应 9 个星门对之一，108 个输入均分到 9 个输出，每类 12 个。",
+   "scope": "仅指'星名+门名'这一对观测；完整天地盘布局当然携带更多信息。"
+  }
+ },
+ "dingju": {
+  "yang_terms": [
+   [
+    "冬至",
+    [
+     1,
+     7,
+     4
+    ]
+   ],
+   [
+    "小寒",
+    [
+     2,
+     8,
+     5
+    ]
+   ],
+   [
+    "大寒",
+    [
+     3,
+     9,
+     6
+    ]
+   ],
+   [
+    "立春",
+    [
+     8,
+     5,
+     2
+    ]
+   ],
+   [
+    "雨水",
+    [
+     9,
+     3,
+     6
+    ]
+   ],
+   [
+    "惊蛰",
+    [
+     1,
+     7,
+     4
+    ]
+   ],
+   [
+    "春分",
+    [
+     3,
+     9,
+     6
+    ]
+   ],
+   [
+    "清明",
+    [
+     4,
+     1,
+     7
+    ]
+   ],
+   [
+    "谷雨",
+    [
+     5,
+     2,
+     8
+    ]
+   ],
+   [
+    "立夏",
+    [
+     4,
+     1,
+     7
+    ]
+   ],
+   [
+    "小满",
+    [
+     5,
+     2,
+     8
+    ]
+   ],
+   [
+    "芒种",
+    [
+     6,
+     3,
+     9
+    ]
+   ]
+  ],
+  "yin_terms": [
+   [
+    "夏至",
+    [
+     9,
+     3,
+     6
+    ]
+   ],
+   [
+    "小暑",
+    [
+     8,
+     2,
+     5
+    ]
+   ],
+   [
+    "大暑",
+    [
+     7,
+     1,
+     4
+    ]
+   ],
+   [
+    "立秋",
+    [
+     2,
+     5,
+     8
+    ]
+   ],
+   [
+    "处暑",
+    [
+     1,
+     4,
+     7
+    ]
+   ],
+   [
+    "白露",
+    [
+     9,
+     3,
+     6
+    ]
+   ],
+   [
+    "秋分",
+    [
+     7,
+     1,
+     4
+    ]
+   ],
+   [
+    "寒露",
+    [
+     6,
+     9,
+     3
+    ]
+   ],
+   [
+    "霜降",
+    [
+     5,
+     8,
+     2
+    ]
+   ],
+   [
+    "立冬",
+    [
+     6,
+     9,
+     3
+    ]
+   ],
+   [
+    "小雪",
+    [
+     5,
+     8,
+     2
+    ]
+   ],
+   [
+    "大雪",
+    [
+     4,
+     7,
+     1
+    ]
+   ]
+  ],
+  "yang_stats": {
+   "dun": "阳",
+   "n_terms": 12,
+   "n_yuan": 36,
+   "all_triples_distinct": true,
+   "all_same_mod3": true,
+   "ju_counts": {
+    "1": 4,
+    "2": 4,
+    "3": 4,
+    "4": 4,
+    "5": 4,
+    "6": 4,
+    "7": 4,
+    "8": 4,
+    "9": 4
+   },
+   "step_patterns": {
+    "3,3": 1,
+    "6,6": 11
+   },
+   "cosets": [
+    [
+     1,
+     4,
+     7
+    ],
+    [
+     2,
+     5,
+     8
+    ],
+    [
+     3,
+     6,
+     9
+    ]
+   ]
+  },
+  "yin_stats": {
+   "dun": "阴",
+   "n_terms": 12,
+   "n_yuan": 36,
+   "all_triples_distinct": true,
+   "all_same_mod3": true,
+   "ju_counts": {
+    "1": 4,
+    "2": 4,
+    "3": 4,
+    "4": 4,
+    "5": 4,
+    "6": 4,
+    "7": 4,
+    "8": 4,
+    "9": 4
+   },
+   "step_patterns": {
+    "3,3": 12
+   },
+   "cosets": [
+    [
+     1,
+     4,
+     7
+    ],
+    [
+     2,
+     5,
+     8
+    ],
+    [
+     3,
+     6,
+     9
+    ]
+   ]
+  },
+  "complement": [
+   {
+    "yang_term": "冬至",
+    "yin_term": "夏至",
+    "yang_triple": [
+     1,
+     7,
+     4
+    ],
+    "yin_triple": [
+     9,
+     3,
+     6
+    ],
+    "complement_triple": [
+     9,
+     3,
+     6
+    ],
+    "set_equal": true,
+    "order_equal": true
+   },
+   {
+    "yang_term": "小寒",
+    "yin_term": "小暑",
+    "yang_triple": [
+     2,
+     8,
+     5
+    ],
+    "yin_triple": [
+     8,
+     2,
+     5
+    ],
+    "complement_triple": [
+     8,
+     2,
+     5
+    ],
+    "set_equal": true,
+    "order_equal": true
+   },
+   {
+    "yang_term": "大寒",
+    "yin_term": "大暑",
+    "yang_triple": [
+     3,
+     9,
+     6
+    ],
+    "yin_triple": [
+     7,
+     1,
+     4
+    ],
+    "complement_triple": [
+     7,
+     1,
+     4
+    ],
+    "set_equal": true,
+    "order_equal": true
+   },
+   {
+    "yang_term": "立春",
+    "yin_term": "立秋",
+    "yang_triple": [
+     8,
+     5,
+     2
+    ],
+    "yin_triple": [
+     2,
+     5,
+     8
+    ],
+    "complement_triple": [
+     2,
+     5,
+     8
+    ],
+    "set_equal": true,
+    "order_equal": true
+   },
+   {
+    "yang_term": "雨水",
+    "yin_term": "处暑",
+    "yang_triple": [
+     9,
+     3,
+     6
+    ],
+    "yin_triple": [
+     1,
+     4,
+     7
+    ],
+    "complement_triple": [
+     1,
+     7,
+     4
+    ],
+    "set_equal": true,
+    "order_equal": false
+   },
+   {
+    "yang_term": "惊蛰",
+    "yin_term": "白露",
+    "yang_triple": [
+     1,
+     7,
+     4
+    ],
+    "yin_triple": [
+     9,
+     3,
+     6
+    ],
+    "complement_triple": [
+     9,
+     3,
+     6
+    ],
+    "set_equal": true,
+    "order_equal": true
+   },
+   {
+    "yang_term": "春分",
+    "yin_term": "秋分",
+    "yang_triple": [
+     3,
+     9,
+     6
+    ],
+    "yin_triple": [
+     7,
+     1,
+     4
+    ],
+    "complement_triple": [
+     7,
+     1,
+     4
+    ],
+    "set_equal": true,
+    "order_equal": true
+   },
+   {
+    "yang_term": "清明",
+    "yin_term": "寒露",
+    "yang_triple": [
+     4,
+     1,
+     7
+    ],
+    "yin_triple": [
+     6,
+     9,
+     3
+    ],
+    "complement_triple": [
+     6,
+     9,
+     3
+    ],
+    "set_equal": true,
+    "order_equal": true
+   },
+   {
+    "yang_term": "谷雨",
+    "yin_term": "霜降",
+    "yang_triple": [
+     5,
+     2,
+     8
+    ],
+    "yin_triple": [
+     5,
+     8,
+     2
+    ],
+    "complement_triple": [
+     5,
+     8,
+     2
+    ],
+    "set_equal": true,
+    "order_equal": true
+   },
+   {
+    "yang_term": "立夏",
+    "yin_term": "立冬",
+    "yang_triple": [
+     4,
+     1,
+     7
+    ],
+    "yin_triple": [
+     6,
+     9,
+     3
+    ],
+    "complement_triple": [
+     6,
+     9,
+     3
+    ],
+    "set_equal": true,
+    "order_equal": true
+   },
+   {
+    "yang_term": "小满",
+    "yin_term": "小雪",
+    "yang_triple": [
+     5,
+     2,
+     8
+    ],
+    "yin_triple": [
+     5,
+     8,
+     2
+    ],
+    "complement_triple": [
+     5,
+     8,
+     2
+    ],
+    "set_equal": true,
+    "order_equal": true
+   },
+   {
+    "yang_term": "芒种",
+    "yin_term": "大雪",
+    "yang_triple": [
+     6,
+     3,
+     9
+    ],
+    "yin_triple": [
+     4,
+     7,
+     1
+    ],
+    "complement_triple": [
+     4,
+     7,
+     1
+    ],
+    "set_equal": true,
+    "order_equal": true
+   }
+  ],
+  "p_q3": {
+   "statement": "通行定局表中，每个节气的上/中/下三元局数构成 {0,3,6} 在 Z9 中的一个陪集；即三局数模 3 同余。故局数 mod 3 只由节气决定，元只在同一陪集内选元素。",
+   "yang": {
+    "dun": "阳",
+    "n_terms": 12,
+    "n_yuan": 36,
+    "all_triples_distinct": true,
+    "all_same_mod3": true,
+    "ju_counts": {
+     "1": 4,
+     "2": 4,
+     "3": 4,
+     "4": 4,
+     "5": 4,
+     "6": 4,
+     "7": 4,
+     "8": 4,
+     "9": 4
+    },
+    "step_patterns": {
+     "3,3": 1,
+     "6,6": 11
+    },
+    "cosets": [
+     [
+      1,
+      4,
+      7
+     ],
+     [
+      2,
+      5,
+      8
+     ],
+     [
+      3,
+      6,
+      9
+     ]
+    ]
+   },
+   "yin": {
+    "dun": "阴",
+    "n_terms": 12,
+    "n_yuan": 36,
+    "all_triples_distinct": true,
+    "all_same_mod3": true,
+    "ju_counts": {
+     "1": 4,
+     "2": 4,
+     "3": 4,
+     "4": 4,
+     "5": 4,
+     "6": 4,
+     "7": 4,
+     "8": 4,
+     "9": 4
+    },
+    "step_patterns": {
+     "3,3": 12
+    },
+    "cosets": [
+     [
+      1,
+      4,
+      7
+     ],
+     [
+      2,
+      5,
+      8
+     ],
+     [
+      3,
+      6,
+      9
+     ]
+    ]
+   },
+   "complement": {
+    "ordered_equal": 11,
+    "set_equal": 12,
+    "total": 12,
+    "exception": {
+     "yang_term": "雨水",
+     "yin_term": "处暑",
+     "yang_triple": [
+      9,
+      3,
+      6
+     ],
+     "yin_triple": [
+      1,
+      4,
+      7
+     ],
+     "complement_triple": [
+      1,
+      7,
+      4
+     ],
+     "set_equal": true,
+     "order_equal": false
+    },
+    "note": "阴遁三元局数集合=10 补集，12/12；次序完全一致 11/12，雨水/处暑中元与下元互换。具体是转录差异还是本法，待核。"
+   },
+   "drift": {
+    "tropical_year_days": 365.2422,
+    "ideal_72_yuan_days": 360,
+    "drift_days_per_year": 5.2422,
+    "extra_yuan_per_year": 0.3495,
+    "years_per_extra_yuan": 2.861,
+    "note": "24 节气×3 元=72 元=360 日，实际回归年 365.2422 日；每年多出约 5.24 日≈0.35 元，约 2.86 年多一元。接气/超神与置闰是吸收该漂移的传统方法；具体闰法待原典核。"
+   }
+  }
+ },
+ "methods": {
+  "fly_vs_rot": "非等价：轮换型 (9) vs (8,1)，见 P-Q1。",
+  "yang_vs_yin": "阴遁同局盘=阳遁同局盘沿飞宫序列的反射；两者是反射关系，不是同一盘。",
+  "chaibu_vs_zhirun": "在超神/接气边界，两法可给不同元；因同一节气三元局数互异（已验），元不同即局不同。结构性非等价；具体日期例需历算与原法文本，留待复核。",
+  "same_time_different_board": [
+   "定局法：拆补/置闰在节气与符头不齐时给不同元 -> 不同局。",
+   "日界：子初(23:00) vs 子正(00:00)，23:00–24:00 的日干支可不同 -> 不同符头/元。",
+   "时区/真太阳时：时辰边界移动 -> 时干/时支不同 -> 值符值使落宫不同。",
+   "节气交接时刻：同日可能在交节前后 -> 节气不同 -> 局数陪集不同。"
+  ],
+  "low_parameter_generation": "地盘 18 盘由 (遁,局) 两个参数生成；星/门顺序固定，值符值使由旬首宫决定；真正需要额外引入的是 24×3 定局表、寄宫约定、八神序等。",
+  "must_add": [
+   "24 节气三元定局表",
+   "天禽/中宫寄宫约定",
+   "值使落中时的处理",
+   "八神序与起法",
+   "日界/时区口径"
+  ]
+ },
+ "conclusions": [
+  "飞宫是九宫 9-循环，转盘是八宫 8-循环+中宫固定；任意非零幂轮换型不同，故不共轭、不能互相重标。",
+  "地盘三奇六仪由 (遁,局) 唯一生成：18 盘互异，戊位复原局数，己位方向复原遁；阴 n 是阳 n 沿飞宫序列的反射。",
+  "值符星/值使门只是旬首宫的函数；108 个 (遁,局,旬) 输入只给 9 个星门对，每类 12 个；仅凭星门名不能反推局。",
+  "值使落中 12/108；中宫无门，须寄宫约定，属额外规则。",
+  "通行定局表中每个节气的三元局数模 3 同余，构成 {0,3,6} 陪集；局数 mod 3 由节气定，元在陪集内选元素。",
+  "每个局数在 36 个阳遁元/36 个阴遁元中各出现 4 次；阴遁三元集合=阳遁的 10 补集（12/12），有序完全一致 11/12，雨水/处暑中下元互换。",
+  "24 节气×3 元=72 元=360 日，回归年 365.2422 日，每年漂移约 5.24 日≈0.35 元，约 2.86 年多一元；超神/接气/置闰是吸收漂移的传统方法。",
+  "同一时间标签可因定局法、日界、时区/真太阳时、交节时刻而产生不同盘局；这些是结构性原因，不依赖具体吉凶判断。",
+  "哪些必须额外引入：24×3 定局表、中宫/天禽寄宫、值使落中处理、八神序、日界/时区口径；哪些由少量规则生成：地盘 18 盘、星门固定序、值符值使的旬首宫映射。"
+ ]
+}

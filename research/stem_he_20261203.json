@@ -1,0 +1,800 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "scope": "标准干支五行/阴阳、通行五合化气表、通行五虎遁与五运表；只做代数与枚举，不判合化成立，不判吉凶。",
+  "warning": "化气 u 是目标元素，不是'已化'事实；成化条件另判。"
+ },
+ "stems": [
+  {
+   "stem": "甲",
+   "index": 0,
+   "element": "木",
+   "element_code": 0,
+   "polarity": 0,
+   "polarity_name": "阳"
+  },
+  {
+   "stem": "乙",
+   "index": 1,
+   "element": "木",
+   "element_code": 0,
+   "polarity": 1,
+   "polarity_name": "阴"
+  },
+  {
+   "stem": "丙",
+   "index": 2,
+   "element": "火",
+   "element_code": 1,
+   "polarity": 0,
+   "polarity_name": "阳"
+  },
+  {
+   "stem": "丁",
+   "index": 3,
+   "element": "火",
+   "element_code": 1,
+   "polarity": 1,
+   "polarity_name": "阴"
+  },
+  {
+   "stem": "戊",
+   "index": 4,
+   "element": "土",
+   "element_code": 2,
+   "polarity": 0,
+   "polarity_name": "阳"
+  },
+  {
+   "stem": "己",
+   "index": 5,
+   "element": "土",
+   "element_code": 2,
+   "polarity": 1,
+   "polarity_name": "阴"
+  },
+  {
+   "stem": "庚",
+   "index": 6,
+   "element": "金",
+   "element_code": 3,
+   "polarity": 0,
+   "polarity_name": "阳"
+  },
+  {
+   "stem": "辛",
+   "index": 7,
+   "element": "金",
+   "element_code": 3,
+   "polarity": 1,
+   "polarity_name": "阴"
+  },
+  {
+   "stem": "壬",
+   "index": 8,
+   "element": "水",
+   "element_code": 4,
+   "polarity": 0,
+   "polarity_name": "阳"
+  },
+  {
+   "stem": "癸",
+   "index": 9,
+   "element": "水",
+   "element_code": 4,
+   "polarity": 1,
+   "polarity_name": "阴"
+  }
+ ],
+ "traditional_pairs": [
+  {
+   "pair": "甲己",
+   "yang": "甲",
+   "yin": "己",
+   "hua": "土"
+  },
+  {
+   "pair": "乙庚",
+   "yang": "庚",
+   "yin": "乙",
+   "hua": "金"
+  },
+  {
+   "pair": "丙辛",
+   "yang": "丙",
+   "yin": "辛",
+   "hua": "水"
+  },
+  {
+   "pair": "丁壬",
+   "yang": "壬",
+   "yin": "丁",
+   "hua": "木"
+  },
+  {
+   "pair": "戊癸",
+   "yang": "戊",
+   "yin": "癸",
+   "hua": "火"
+  }
+ ],
+ "pairing": {
+  "relations": {
+   "ke_all": {
+    "n_directed": 20,
+    "n_unordered": 20,
+    "equals_traditional_set": false,
+    "intersection": 5,
+    "extra": [
+     "丁庚",
+     "丁癸",
+     "丁辛",
+     "丙壬",
+     "丙庚",
+     "丙癸",
+     "乙己",
+     "乙戊",
+     "乙辛",
+     "壬己",
+     "壬戊",
+     "己癸",
+     "庚甲",
+     "戊甲",
+     "甲辛"
+    ],
+    "missing": []
+   },
+   "ke_opposite": {
+    "n_directed": 10,
+    "n_unordered": 10,
+    "equals_traditional_set": false,
+    "intersection": 5,
+    "extra": [
+     "丁庚",
+     "丙癸",
+     "乙戊",
+     "壬己",
+     "甲辛"
+    ],
+    "missing": []
+   },
+   "ke_same": {
+    "n_directed": 10,
+    "n_unordered": 10,
+    "equals_traditional_set": false,
+    "intersection": 0,
+    "extra": [
+     "丁癸",
+     "丁辛",
+     "丙壬",
+     "丙庚",
+     "乙己",
+     "乙辛",
+     "壬戊",
+     "己癸",
+     "庚甲",
+     "戊甲"
+    ],
+    "missing": [
+     "丁壬",
+     "丙辛",
+     "乙庚",
+     "己甲",
+     "戊癸"
+    ]
+   },
+   "ke_yang_to_yin": {
+    "n_directed": 5,
+    "n_unordered": 5,
+    "equals_traditional_set": true,
+    "intersection": 5,
+    "extra": [],
+    "missing": []
+   },
+   "ke_yin_to_yang": {
+    "n_directed": 5,
+    "n_unordered": 5,
+    "equals_traditional_set": false,
+    "intersection": 0,
+    "extra": [
+     "丁庚",
+     "丙癸",
+     "乙戊",
+     "壬己",
+     "甲辛"
+    ],
+    "missing": [
+     "丁壬",
+     "丙辛",
+     "乙庚",
+     "己甲",
+     "戊癸"
+    ]
+   },
+   "sheng_all": {
+    "n_directed": 20,
+    "n_unordered": 20,
+    "equals_traditional_set": false,
+    "intersection": 0,
+    "extra": [
+     "丁乙",
+     "丁己",
+     "丁戊",
+     "丁甲",
+     "丙乙",
+     "丙己",
+     "丙戊",
+     "丙甲",
+     "乙壬",
+     "乙癸",
+     "壬庚",
+     "壬甲",
+     "壬辛",
+     "己庚",
+     "己辛",
+     "庚戊",
+     "庚癸",
+     "戊辛",
+     "甲癸",
+     "癸辛"
+    ],
+    "missing": [
+     "丁壬",
+     "丙辛",
+     "乙庚",
+     "己甲",
+     "戊癸"
+    ]
+   },
+   "sheng_opposite": {
+    "n_directed": 10,
+    "n_unordered": 10,
+    "equals_traditional_set": false,
+    "intersection": 0,
+    "extra": [
+     "丁戊",
+     "丁甲",
+     "丙乙",
+     "丙己",
+     "乙壬",
+     "壬辛",
+     "己庚",
+     "庚癸",
+     "戊辛",
+     "甲癸"
+    ],
+    "missing": [
+     "丁壬",
+     "丙辛",
+     "乙庚",
+     "己甲",
+     "戊癸"
+    ]
+   },
+   "sheng_yang_to_yin": {
+    "n_directed": 5,
+    "n_unordered": 5,
+    "equals_traditional_set": false,
+    "intersection": 0,
+    "extra": [
+     "丁甲",
+     "丙己",
+     "乙壬",
+     "庚癸",
+     "戊辛"
+    ],
+    "missing": [
+     "丁壬",
+     "丙辛",
+     "乙庚",
+     "己甲",
+     "戊癸"
+    ]
+   },
+   "sheng_yin_to_yang": {
+    "n_directed": 5,
+    "n_unordered": 5,
+    "equals_traditional_set": false,
+    "intersection": 0,
+    "extra": [
+     "丁戊",
+     "丙乙",
+     "壬辛",
+     "己庚",
+     "甲癸"
+    ],
+    "missing": [
+     "丁壬",
+     "丙辛",
+     "乙庚",
+     "己甲",
+     "戊癸"
+    ]
+   }
+  },
+  "unique_match": "ke_yang_to_yin",
+  "counts": {
+   "ke_all": 20,
+   "ke_same_polarity": 10,
+   "ke_opposite": 10,
+   "ke_yang_to_yin": 5,
+   "ke_yin_to_yang": 5,
+   "sheng_yang_to_yin": 5
+  },
+  "conclusion": "只有'阳干克阴干'给出恰好 5 对且与通行五合集合完全相等；'异性相克'不规定方向给 10 对，不能唯一重建。"
+ },
+ "hehua": {
+  "rows": [
+   {
+    "pair": "甲己",
+    "yang": "甲",
+    "yin": "己",
+    "x_element": "木",
+    "y_element": "土",
+    "u_hua": "土",
+    "x": 0,
+    "y": 2,
+    "u": 2,
+    "ke_holds": true,
+    "u_eq_2x2": true,
+    "u_eq_sum": true,
+    "u_eq_2y3": true,
+    "equals_x": false,
+    "equals_y": true,
+    "projection_member": "阴(受克者)"
+   },
+   {
+    "pair": "乙庚",
+    "yang": "庚",
+    "yin": "乙",
+    "x_element": "金",
+    "y_element": "木",
+    "u_hua": "金",
+    "x": 3,
+    "y": 0,
+    "u": 3,
+    "ke_holds": true,
+    "u_eq_2x2": true,
+    "u_eq_sum": true,
+    "u_eq_2y3": true,
+    "equals_x": true,
+    "equals_y": false,
+    "projection_member": "阳(施克者)"
+   },
+   {
+    "pair": "丙辛",
+    "yang": "丙",
+    "yin": "辛",
+    "x_element": "火",
+    "y_element": "金",
+    "u_hua": "水",
+    "x": 1,
+    "y": 3,
+    "u": 4,
+    "ke_holds": true,
+    "u_eq_2x2": true,
+    "u_eq_sum": true,
+    "u_eq_2y3": true,
+    "equals_x": false,
+    "equals_y": false,
+    "projection_member": null
+   },
+   {
+    "pair": "丁壬",
+    "yang": "壬",
+    "yin": "丁",
+    "x_element": "水",
+    "y_element": "火",
+    "u_hua": "木",
+    "x": 4,
+    "y": 1,
+    "u": 0,
+    "ke_holds": true,
+    "u_eq_2x2": true,
+    "u_eq_sum": true,
+    "u_eq_2y3": true,
+    "equals_x": false,
+    "equals_y": false,
+    "projection_member": null
+   },
+   {
+    "pair": "戊癸",
+    "yang": "戊",
+    "yin": "癸",
+    "x_element": "土",
+    "y_element": "水",
+    "u_hua": "火",
+    "x": 2,
+    "y": 4,
+    "u": 1,
+    "ke_holds": true,
+    "u_eq_2x2": true,
+    "u_eq_sum": true,
+    "u_eq_2y3": true,
+    "equals_x": false,
+    "equals_y": false,
+    "projection_member": null
+   }
+  ],
+  "x_fixed_point": {
+   "x": 3,
+   "element": "金",
+   "stem": "庚"
+  },
+  "y_fixed_point": {
+   "y": 2,
+   "element": "土",
+   "stem": "己"
+  },
+  "inverse": {
+   "木": {
+    "x": 4,
+    "x_element": "水"
+   },
+   "火": {
+    "x": 2,
+    "x_element": "土"
+   },
+   "土": {
+    "x": 0,
+    "x_element": "木"
+   },
+   "金": {
+    "x": 3,
+    "x_element": "金"
+   },
+   "水": {
+    "x": 1,
+    "x_element": "火"
+   }
+  },
+  "projection_hits": 2,
+  "projection_note": "2/5 命中成员本五行，但一例为受克者（甲己=己土），一例为施克者（乙庚=庚金）；不是同一类投影。",
+  "trad_u_sequence_sheng": true,
+  "trad_v_sequence_sheng": true
+ },
+ "affine_fit": {
+  "asymmetric_solutions": [
+   {
+    "a": 0,
+    "b": 2,
+    "c": 3
+   },
+   {
+    "a": 1,
+    "b": 1,
+    "c": 0
+   },
+   {
+    "a": 2,
+    "b": 0,
+    "c": 2
+   },
+   {
+    "a": 3,
+    "b": 4,
+    "c": 4
+   },
+   {
+    "a": 4,
+    "b": 3,
+    "c": 1
+   }
+  ],
+  "asymmetric_count": 5,
+  "asymmetric_param": "a=2-b, c=2-2b (mod 5)",
+  "symmetric_solution": {
+   "a": 1,
+   "c": 0
+  },
+  "symmetric_count": 1,
+  "single_x_solution": {
+   "a": 2,
+   "c": 2
+  },
+  "single_y_solution": {
+   "a": 2,
+   "c": 3
+  },
+  "projection_assignments": 32,
+  "modified_table_affine_solutions": 0,
+  "note": "一般仿射有 5 解，故'仿射'不唯一；加对称性后唯一为 u=x+y。单看 x 或单看 y 也各有唯一仿射式，但都不是恒等投影。"
+ },
+ "wuhudun": {
+  "rows": [
+   {
+    "group": "甲己",
+    "first_month_stem": "丙",
+    "hua": "土",
+    "x": 0,
+    "v": 1,
+    "u": 2,
+    "v_eq_2x1": true,
+    "u_eq_v_plus_1": true,
+    "u_eq_hua": true
+   },
+   {
+    "group": "乙庚",
+    "first_month_stem": "戊",
+    "hua": "金",
+    "x": 3,
+    "v": 2,
+    "u": 3,
+    "v_eq_2x1": true,
+    "u_eq_v_plus_1": true,
+    "u_eq_hua": true
+   },
+   {
+    "group": "丙辛",
+    "first_month_stem": "庚",
+    "hua": "水",
+    "x": 1,
+    "v": 3,
+    "u": 4,
+    "v_eq_2x1": true,
+    "u_eq_v_plus_1": true,
+    "u_eq_hua": true
+   },
+   {
+    "group": "丁壬",
+    "first_month_stem": "壬",
+    "hua": "木",
+    "x": 4,
+    "v": 4,
+    "u": 0,
+    "v_eq_2x1": true,
+    "u_eq_v_plus_1": true,
+    "u_eq_hua": true
+   },
+   {
+    "group": "戊癸",
+    "first_month_stem": "甲",
+    "hua": "火",
+    "x": 2,
+    "v": 0,
+    "u": 1,
+    "v_eq_2x1": true,
+    "u_eq_v_plus_1": true,
+    "u_eq_hua": true
+   }
+  ],
+  "same_partition_as_hehua": true,
+  "v_eq_2x1": true,
+  "u_eq_v_plus_1": true,
+  "note": "五虎遁首月干元素 v=2x+1；化气 u=v+1（首月干所生）。两表不是独立数据：给定五虎遁表与五行生，即得化气表。"
+ },
+ "wuyun": {
+  "rows": [
+   {
+    "stem": "甲",
+    "element": "木",
+    "polarity": "阳",
+    "formula_hua": "土",
+    "table_hua": "土",
+    "match": true
+   },
+   {
+    "stem": "乙",
+    "element": "木",
+    "polarity": "阴",
+    "formula_hua": "金",
+    "table_hua": "金",
+    "match": true
+   },
+   {
+    "stem": "丙",
+    "element": "火",
+    "polarity": "阳",
+    "formula_hua": "水",
+    "table_hua": "水",
+    "match": true
+   },
+   {
+    "stem": "丁",
+    "element": "火",
+    "polarity": "阴",
+    "formula_hua": "木",
+    "table_hua": "木",
+    "match": true
+   },
+   {
+    "stem": "戊",
+    "element": "土",
+    "polarity": "阳",
+    "formula_hua": "火",
+    "table_hua": "火",
+    "match": true
+   },
+   {
+    "stem": "己",
+    "element": "土",
+    "polarity": "阴",
+    "formula_hua": "土",
+    "table_hua": "土",
+    "match": true
+   },
+   {
+    "stem": "庚",
+    "element": "金",
+    "polarity": "阳",
+    "formula_hua": "金",
+    "table_hua": "金",
+    "match": true
+   },
+   {
+    "stem": "辛",
+    "element": "金",
+    "polarity": "阴",
+    "formula_hua": "水",
+    "table_hua": "水",
+    "match": true
+   },
+   {
+    "stem": "壬",
+    "element": "水",
+    "polarity": "阳",
+    "formula_hua": "木",
+    "table_hua": "木",
+    "match": true
+   },
+   {
+    "stem": "癸",
+    "element": "水",
+    "polarity": "阴",
+    "formula_hua": "火",
+    "table_hua": "火",
+    "match": true
+   }
+  ],
+  "formula": "u=(2e+p+2) mod 5，e=本五行码，p=0 阳/1 阴",
+  "level_sets": {
+   "土": [
+    "己",
+    "甲"
+   ],
+   "金": [
+    "乙",
+    "庚"
+   ],
+   "水": [
+    "丙",
+    "辛"
+   ],
+   "木": [
+    "丁",
+    "壬"
+   ],
+   "火": [
+    "戊",
+    "癸"
+   ]
+  },
+  "level_sets_equal_hehua_pairs": true,
+  "note": "五运逐干公式的水平集恰为五合配对；故五运、五合、五虎遁是同一分区+同一仿射映射的三种呈现。"
+ },
+ "tongqi_bridge": {
+  "rows": [
+   {
+    "pair": "甲己",
+    "hua": "土",
+    "sanhe_group": "辰戌丑未",
+    "sanhe_element": "土",
+    "standard_sanhe": false,
+    "hua_equals_sanhe_element": true
+   },
+   {
+    "pair": "乙庚",
+    "hua": "金",
+    "sanhe_group": "巳酉丑",
+    "sanhe_element": "金",
+    "standard_sanhe": true,
+    "hua_equals_sanhe_element": true
+   },
+   {
+    "pair": "丙辛",
+    "hua": "水",
+    "sanhe_group": "申子辰",
+    "sanhe_element": "水",
+    "standard_sanhe": true,
+    "hua_equals_sanhe_element": true
+   },
+   {
+    "pair": "丁壬",
+    "hua": "木",
+    "sanhe_group": "亥卯未",
+    "sanhe_element": "木",
+    "standard_sanhe": true,
+    "hua_equals_sanhe_element": true
+   },
+   {
+    "pair": "戊癸",
+    "hua": "火",
+    "sanhe_group": "寅午戌",
+    "sanhe_element": "火",
+    "standard_sanhe": true,
+    "hua_equals_sanhe_element": true
+   }
+  ],
+  "standard_sanhe_count": 4,
+  "note": "乙庚金/丙辛水/丁壬木/戊癸火分别与巳酉丑/申子辰/亥卯未/寅午戌同目标；甲己土取四墓库，非标准三合局。4/4+1特例。"
+ },
+ "necessity": [
+  {
+   "claim": "五合配对 = 阳干克阴干的唯一匹配（5 对，覆盖十干一次）",
+   "status": "数学必然（给定标准干支五行与阴阳）",
+   "basis": "枚举：克关系 20 对；同性克 10；异性克 10；阳克阴 5。只有阳克阴的无向集合与通行五合集合完全相等。"
+  },
+  {
+   "claim": "受克者元素 y = x+2 (mod 5)",
+   "status": "数学必然（克的定义）",
+   "basis": "五行编码下 a 克 b ⇔ b=a+2。"
+  },
+  {
+   "claim": "化气 u = x+y = 2x+2 = 2y+3 (mod 5)，5/5",
+   "status": "由通行化气表拟合；不是配对条件本身推出",
+   "basis": "五对全部满足；但配对只约束定义域，不约束值域。"
+  },
+  {
+   "claim": "在对称仿射函数类 f(x,y)=a(x+y)+c 中，u=x+y 是唯一解",
+   "status": "数学必然（相对该模型类）",
+   "basis": "25 个候选中唯一解 a=1,c=0。"
+  },
+  {
+   "claim": "在一般仿射类 f=ax+by+c 中恰有 5 解：a=2-b, c=2-2b",
+   "status": "数学必然（相对该模型类）",
+   "basis": "125 个候选中 5 解；故'仿射'本身不足以唯一确定，需对称性或额外约定。"
+  },
+  {
+   "claim": "u 是 5 元置换（双射），逆映射 x=3u+4",
+   "status": "数学必然（2 在 mod 5 中可逆）",
+   "basis": "每个 u 唯一反解 x；故化气不是投影而是置换。"
+  },
+  {
+   "claim": "2/5 等于成员本五行，但两例类型不同：甲己=受克者己；乙庚=施克者庚",
+   "status": "必然结果；两个固定点",
+   "basis": "u=x 唯一解 x=3（庚）；u=y 唯一解 y=2（己）。"
+  },
+  {
+   "claim": "五虎遁分组 = 五合配对；首月干 v=2x+1，化气 u=v+1",
+   "status": "两张通行表的经验同一，5/5；非逻辑必然",
+   "basis": "五组逐一核对；v 与 u 均按相生序列排列。"
+  },
+  {
+   "claim": "五运表 = 五合化气表；u=2e+p+2 逐干复现，水平集=五合配对",
+   "status": "传统同一，10/10；公式是紧致表示",
+   "basis": "逐干核对；5 个水平集各 2 干，恰为五合对。"
+  },
+  {
+   "claim": "合化是否成立（得月、无妒合、化神不受制）",
+   "status": "独立条件，不由 u 公式推出",
+   "basis": "公式只给目标元素，不给成立与否；须另立条件。"
+  }
+ ],
+ "counterexamples": [
+  {
+   "case": "把丙辛、丁壬的化气互换（水↔木），配对不变",
+   "result": "一般仿射类 0 解",
+   "meaning": "化气值不是配对条件的逻辑后承；仿射公式依赖通行表的特定赋值。"
+  },
+  {
+   "case": "只用'异性相克'不规定方向",
+   "result": "10 对，不是 5 对",
+   "meaning": "阴阳限制本身不足；必须同时规定'阳克阴'的方向。"
+  },
+  {
+   "case": "用'阳生阴'替代'阳克阴'",
+   "result": "5 对，但是另一组匹配（甲丁、丙己、戊辛、庚癸、壬乙）",
+   "meaning": "匹配性不唯一；克/生的选择依赖传统五合表，不是纯组合必然。"
+  }
+ ],
+ "conclusions": [
+  "五合配对可由'阳干克阴干'唯一重建（5/5）；但'异性相克'不规定方向给 10 对，阴阳限制必须与施克方向合用。",
+  "受克者 y=x+2；化气 u=x+y=2x+2=2y+3（mod 5），5/5。它不是任一成员的恒等投影（仅 2/5 命中，且两例类型不同），但确实是由两成员本五行确定的函数。",
+  "因此'十干合化不是成员投影'成立，但'不存在函数'或'必须查表'不成立：存在模 5 和/仿射表示；表可被该式压缩。",
+  "对称仿射类中 u=x+y 唯一；一般仿射类有 5 解，故'仿射'本身不唯一，需对称性或额外约定。",
+  "u 是 5 元置换（逆 x=3u+4）；2/5 投影来自两个不同固定点：庚（施克者）与己（受克者）。",
+  "五虎遁分组=五合配对，首月干 v=2x+1，u=v+1；五运=化气，u=2e+p+2，水平集=五合配对。三表高度冗余，但不是同一适用条件。",
+  "数学必然：配对唯一性、y=x+2、u 的双射性、对称仿射唯一性、固定点结构。传统配属：化气具体值（等价于仿射参数 b=2）、五虎遁表、五运=化气的同一。",
+  "化气公式只给目标元素，不给'已化'；成化条件（得月、无妒合、化神不受制）独立，不能由公式替代。"
+ ]
+}

@@ -156,6 +156,115 @@
     "equals_any_member": false
    }
   ],
+  "hehua_algebra": [
+   {
+    "pair": "甲己",
+    "yang": "甲",
+    "yin": "己",
+    "x": 0,
+    "y": 2,
+    "u": 2,
+    "y_eq_x_plus_2": true,
+    "u_eq_2x_plus_2": true,
+    "u_eq_x_plus_y": true,
+    "u_eq_2y_plus_3": true,
+    "projection": "受克者"
+   },
+   {
+    "pair": "乙庚",
+    "yang": "庚",
+    "yin": "乙",
+    "x": 3,
+    "y": 0,
+    "u": 3,
+    "y_eq_x_plus_2": true,
+    "u_eq_2x_plus_2": true,
+    "u_eq_x_plus_y": true,
+    "u_eq_2y_plus_3": true,
+    "projection": "施克者"
+   },
+   {
+    "pair": "丙辛",
+    "yang": "丙",
+    "yin": "辛",
+    "x": 1,
+    "y": 3,
+    "u": 4,
+    "y_eq_x_plus_2": true,
+    "u_eq_2x_plus_2": true,
+    "u_eq_x_plus_y": true,
+    "u_eq_2y_plus_3": true,
+    "projection": null
+   },
+   {
+    "pair": "丁壬",
+    "yang": "壬",
+    "yin": "丁",
+    "x": 4,
+    "y": 1,
+    "u": 0,
+    "y_eq_x_plus_2": true,
+    "u_eq_2x_plus_2": true,
+    "u_eq_x_plus_y": true,
+    "u_eq_2y_plus_3": true,
+    "projection": null
+   },
+   {
+    "pair": "戊癸",
+    "yang": "戊",
+    "yin": "癸",
+    "x": 2,
+    "y": 4,
+    "u": 1,
+    "y_eq_x_plus_2": true,
+    "u_eq_2x_plus_2": true,
+    "u_eq_x_plus_y": true,
+    "u_eq_2y_plus_3": true,
+    "projection": null
+   }
+  ],
+  "wuhudun_algebra": [
+   {
+    "pair": "甲己",
+    "first_month_stem": "丙",
+    "v": 1,
+    "u": 2,
+    "v_eq_2x_plus_1": true,
+    "u_eq_v_plus_1": true
+   },
+   {
+    "pair": "乙庚",
+    "first_month_stem": "戊",
+    "v": 2,
+    "u": 3,
+    "v_eq_2x_plus_1": true,
+    "u_eq_v_plus_1": true
+   },
+   {
+    "pair": "丙辛",
+    "first_month_stem": "庚",
+    "v": 3,
+    "u": 4,
+    "v_eq_2x_plus_1": true,
+    "u_eq_v_plus_1": true
+   },
+   {
+    "pair": "丁壬",
+    "first_month_stem": "壬",
+    "v": 4,
+    "u": 0,
+    "v_eq_2x_plus_1": true,
+    "u_eq_v_plus_1": true
+   },
+   {
+    "pair": "戊癸",
+    "first_month_stem": "甲",
+    "v": 0,
+    "u": 1,
+    "v_eq_2x_plus_1": true,
+    "u_eq_v_plus_1": true
+   }
+  ],
   "summary": {
    "sanhe_group_equals_wang_element": true,
    "sanhe_member_matches": [
@@ -165,7 +274,11 @@
     1
    ],
    "hehua_equals_member": 2,
-   "hehua_total": 5
+   "hehua_total": 5,
+   "hehua_affine_ok": true,
+   "hehua_sum_ok": true,
+   "wuhudun_v_ok": true,
+   "wuhudun_u_v_ok": true
   }
  },
  "models": [
@@ -186,12 +299,36 @@
      "effects": [
       "生"
      ],
-     "attrs": {
-      "申": "水",
-      "子": "水",
-      "辰": "水"
-     },
-     "shen_attr": "水"
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      }
+     ],
+     "target_elements": [
+      "木"
+     ],
+     "group_node": false,
+     "shen_attr": [
+      "水"
+     ]
     },
     "coexist": {
      "effects": [
@@ -199,20 +336,36 @@
       "生",
       "被克"
      ],
-     "attrs": {
-      "申": [
-       "金",
-       "水"
-      ],
-      "子": [
-       "水",
-       "水"
-      ],
-      "辰": [
-       "土",
-       "水"
-      ]
-     },
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "金",
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水",
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "土",
+        "水"
+       ],
+       "kind": "member"
+      }
+     ],
+     "target_elements": [
+      "木"
+     ],
+     "group_node": false,
      "shen_attr": [
       "金",
       "水"
@@ -222,12 +375,36 @@
      "effects": [
       "生"
      ],
-     "attrs": {
-      "申": "水",
-      "子": "水",
-      "辰": "水"
-     },
-     "shen_attr": "水"
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      }
+     ],
+     "target_elements": [
+      "木"
+     ],
+     "group_node": false,
+     "shen_attr": [
+      "水"
+     ]
     },
     "relational": {
      "effects": [
@@ -235,12 +412,43 @@
       "生",
       "被克"
      ],
-     "attrs": {
-      "申": "金",
-      "子": "水",
-      "辰": "土"
-     },
-     "shen_attr": "金"
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "金"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "土"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "局",
+       "elements": [
+        "水"
+       ],
+       "kind": "group"
+      }
+     ],
+     "target_elements": [
+      "木"
+     ],
+     "group_node": true,
+     "shen_attr": [
+      "金"
+     ]
     }
    }
   },
@@ -255,12 +463,36 @@
      "effects": [
       "被生"
      ],
-     "attrs": {
-      "申": "水",
-      "子": "水",
-      "辰": "水"
-     },
-     "shen_attr": "水"
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      }
+     ],
+     "target_elements": [
+      "金"
+     ],
+     "group_node": false,
+     "shen_attr": [
+      "水"
+     ]
     },
     "coexist": {
      "effects": [
@@ -268,20 +500,36 @@
       "生",
       "被生"
      ],
-     "attrs": {
-      "申": [
-       "金",
-       "水"
-      ],
-      "子": [
-       "水",
-       "水"
-      ],
-      "辰": [
-       "土",
-       "水"
-      ]
-     },
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "金",
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水",
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "土",
+        "水"
+       ],
+       "kind": "member"
+      }
+     ],
+     "target_elements": [
+      "金"
+     ],
+     "group_node": false,
      "shen_attr": [
       "金",
       "水"
@@ -291,12 +539,36 @@
      "effects": [
       "被生"
      ],
-     "attrs": {
-      "申": "水",
-      "子": "水",
-      "辰": "水"
-     },
-     "shen_attr": "水"
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      }
+     ],
+     "target_elements": [
+      "金"
+     ],
+     "group_node": false,
+     "shen_attr": [
+      "水"
+     ]
     },
     "relational": {
      "effects": [
@@ -304,12 +576,43 @@
       "生",
       "被生"
      ],
-     "attrs": {
-      "申": "金",
-      "子": "水",
-      "辰": "土"
-     },
-     "shen_attr": "金"
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "金"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "土"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "局",
+       "elements": [
+        "水"
+       ],
+       "kind": "group"
+      }
+     ],
+     "target_elements": [
+      "金"
+     ],
+     "group_node": true,
+     "shen_attr": [
+      "金"
+     ]
     }
    }
   },
@@ -322,35 +625,77 @@
    "models": {
     "replace": {
      "effects": [
-      "被生"
+      "同"
      ],
-     "attrs": {
-      "申": "水",
-      "子": "水",
-      "辰": "水"
-     },
-     "shen_attr": "水"
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      }
+     ],
+     "target_elements": [
+      "水"
+     ],
+     "group_node": false,
+     "shen_attr": [
+      "水"
+     ]
     },
     "coexist": {
      "effects": [
+      "克",
       "同",
       "生",
       "被生"
      ],
-     "attrs": {
-      "申": [
-       "金",
-       "水"
-      ],
-      "子": [
-       "水",
-       "水"
-      ],
-      "辰": [
-       "土",
-       "水"
-      ]
-     },
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "金",
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水",
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "土",
+        "水"
+       ],
+       "kind": "member"
+      }
+     ],
+     "target_elements": [
+      "金",
+      "水"
+     ],
+     "group_node": false,
      "shen_attr": [
       "金",
       "水"
@@ -358,14 +703,40 @@
     },
     "conditional": {
      "effects": [
-      "同"
+      "同",
+      "生",
+      "被生"
      ],
-     "attrs": {
-      "申": "金",
-      "子": "水",
-      "辰": "土"
-     },
-     "shen_attr": "金"
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "金"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "土"
+       ],
+       "kind": "member"
+      }
+     ],
+     "target_elements": [
+      "金"
+     ],
+     "group_node": false,
+     "shen_attr": [
+      "金"
+     ]
     },
     "relational": {
      "effects": [
@@ -373,12 +744,43 @@
       "生",
       "被生"
      ],
-     "attrs": {
-      "申": "金",
-      "子": "水",
-      "辰": "土"
-     },
-     "shen_attr": "金"
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "金"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "土"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "局",
+       "elements": [
+        "水"
+       ],
+       "kind": "group"
+      }
+     ],
+     "target_elements": [
+      "金"
+     ],
+     "group_node": true,
+     "shen_attr": [
+      "金"
+     ]
     }
    }
   },
@@ -393,12 +795,36 @@
      "effects": [
       "被克"
      ],
-     "attrs": {
-      "申": "水",
-      "子": "水",
-      "辰": "水"
-     },
-     "shen_attr": "水"
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      }
+     ],
+     "target_elements": [
+      "土"
+     ],
+     "group_node": false,
+     "shen_attr": [
+      "水"
+     ]
     },
     "coexist": {
      "effects": [
@@ -406,20 +832,36 @@
       "被克",
       "被生"
      ],
-     "attrs": {
-      "申": [
-       "金",
-       "水"
-      ],
-      "子": [
-       "水",
-       "水"
-      ],
-      "辰": [
-       "土",
-       "水"
-      ]
-     },
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "金",
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水",
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "土",
+        "水"
+       ],
+       "kind": "member"
+      }
+     ],
+     "target_elements": [
+      "土"
+     ],
+     "group_node": false,
      "shen_attr": [
       "金",
       "水"
@@ -429,12 +871,36 @@
      "effects": [
       "被克"
      ],
-     "attrs": {
-      "申": "水",
-      "子": "水",
-      "辰": "水"
-     },
-     "shen_attr": "水"
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      }
+     ],
+     "target_elements": [
+      "土"
+     ],
+     "group_node": false,
+     "shen_attr": [
+      "水"
+     ]
     },
     "relational": {
      "effects": [
@@ -442,12 +908,43 @@
       "被克",
       "被生"
      ],
-     "attrs": {
-      "申": "金",
-      "子": "水",
-      "辰": "土"
-     },
-     "shen_attr": "金"
+     "entities": [
+      {
+       "entity": "申",
+       "elements": [
+        "金"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "子",
+       "elements": [
+        "水"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "辰",
+       "elements": [
+        "土"
+       ],
+       "kind": "member"
+      },
+      {
+       "entity": "局",
+       "elements": [
+        "水"
+       ],
+       "kind": "group"
+      }
+     ],
+     "target_elements": [
+      "土"
+     ],
+     "group_node": true,
+     "shen_attr": [
+      "金"
+     ]
     }
    }
   }
@@ -597,12 +1094,13 @@
    ],
    "effects": [
     [
+     "克",
      "同",
      "生",
      "被生"
     ],
     [
-     "被生"
+     "同"
     ]
    ]
   },
@@ -614,12 +1112,35 @@
    ],
    "effects": [
     [
+     "克",
      "同",
      "生",
      "被生"
     ],
     [
-     "同"
+     "同",
+     "生",
+     "被生"
+    ]
+   ]
+  },
+  {
+   "case": "W3",
+   "pair": [
+    "coexist",
+    "relational"
+   ],
+   "effects": [
+    [
+     "克",
+     "同",
+     "生",
+     "被生"
+    ],
+    [
+     "同",
+     "生",
+     "被生"
     ]
    ]
   },
@@ -631,27 +1152,12 @@
    ],
    "effects": [
     [
-     "同"
-    ],
-    [
-     "被生"
-    ]
-   ]
-  },
-  {
-   "case": "W3",
-   "pair": [
-    "conditional",
-    "relational"
-   ],
-   "effects": [
-    [
-     "同"
-    ],
-    [
      "同",
      "生",
      "被生"
+    ],
+    [
+     "同"
     ]
    ]
   },
@@ -668,7 +1174,7 @@
      "被生"
     ],
     [
-     "被生"
+     "同"
     ]
    ]
   },
@@ -741,6 +1247,81 @@
    ]
   }
  ],
+ "observability": {
+  "external_effect_classes": [
+   [
+    "coexist",
+    "relational"
+   ],
+   [
+    "conditional",
+    "replace"
+   ]
+  ],
+  "attribute_classes": [
+   [
+    "coexist"
+   ],
+   [
+    "conditional",
+    "relational"
+   ],
+   [
+    "replace"
+   ]
+  ],
+  "external_plus_attribute_classes": [
+   [
+    "coexist"
+   ],
+   [
+    "conditional"
+   ],
+   [
+    "relational"
+   ],
+   [
+    "replace"
+   ]
+  ],
+  "full_effect_classes": [
+   [
+    "coexist"
+   ],
+   [
+    "conditional"
+   ],
+   [
+    "relational"
+   ],
+   [
+    "replace"
+   ]
+  ],
+  "equivalent_on_external": [
+   [
+    "coexist",
+    "relational"
+   ],
+   [
+    "conditional",
+    "replace"
+   ]
+  ],
+  "minimal_observations": [
+   "外部目标生克（W1/W2/W4）：把 {替代,条件} 与 {并存,关系} 分成两类",
+   "局内成员目标生克（W3）或成员属性（申自身是否带水）：分开两类内部等价"
+  ],
+  "node_note": "独立局节点是否存在是本体论承诺，不是可直接观测的输出；仅凭‘有局节点’不能区分经验内容，必须转成成员属性或局内目标观测。",
+  "shared_member_observation": "若追问‘子是否同时带水与土’（申子辰与子丑六合），并存答是，关系答否；这是另一条经验区分路径，但依赖六合化土是否成立。",
+  "conclusion": "外部目标上：替代≡条件、并存≡关系；要区分各组，必须增加局内成员观测（W3）或成员属性观测。W3 中并存与关系已可分开（并存目标带双元素，效应集4个；关系目标只带本元素，效应集3个）。不能因原典未提某条路径就断言该路径不存在。"
+ },
+ "entity_ledger": {
+  "replace": "三个成员节点全部改为局五行；若目标是局内成员，目标实体也随成员一起转换（水对水=同，不再按金算）；无独立局节点。",
+  "coexist": "每个成员节点同时带本五行与局五行；无独立局节点；目标为成员时也带双元素。",
+  "conditional": "外部目标时成员用局五行；目标是局内成员时，成员（含目标）保留本五行；无独立局节点。",
+  "relational": "成员节点保留本五行；另新增一个‘局’节点承载局五行；局的作用来自该节点，不来自成员属性改写。"
+ },
  "shared_member": {
   "branch": "子",
   "groups": [
@@ -763,14 +1344,34 @@
   "sanhe_new_equals_member": "总是等于旺支本五行（4/4）",
   "hehua_new_equals_member": 2,
   "hehua_total": 5,
+  "projection_cases": [
+   {
+    "pair": "甲己",
+    "member": "己",
+    "role": "受克者"
+   },
+   {
+    "pair": "乙庚",
+    "member": "庚",
+    "role": "施克者"
+   }
+  ],
+  "hehua_affine": "u=2x+2=x+y (mod 5)，5/5；x=施克阳干本五行，y=x+2=受克阴干",
+  "hehua_affine_symmetric_unique": true,
+  "hehua_permutation": "x->u 可逆，逆映射 x=3u+4；u 是 5 元置换，不是投影",
+  "wuhudun": "首月干 v=2x+1；u=v+1（首月干所生），5/5；五虎遁分组=五合配对",
+  "wuyun": "u=2e+p+2（e 本五行，p 阴阳），10/10；水平集恰为五合配对",
   "common_schema": "members + trigger + anchor + new_attribute + scope + dissolution",
-  "no_common_operation": "三合是‘旺支投影+合并’，十干合化是‘表查’；不存在由成员本五行唯一推出的共同算子。"
+  "no_common_operation": "三合是‘旺支投影+合并’；十干合化是‘两成员元素码的模5和/仿射’，不是同一算子。但十干合化不是查表，也不存在‘无函数’：函数存在且可压缩表。"
  },
  "conclusions": [
   "三合局五行不是三支本五行的平均/多数，而是旺支（子午卯酉）本五行的投影；4/4成立。",
   "三合每组恰有1个成员的本五行等于局五行（旺支），另2个不等；静态表不能推出成局。",
-  "十干合化只有2/5对的化气等于成员本五行（甲己土、乙庚金）；3/5不是投影，必须查表。",
-  "替代/并存/条件/关系四模型在同一输入上可给出不同生克集合；最小区分例见 W1–W4。",
+  "十干合化不是成员投影：仅2/5命中，且甲己=受克者己、乙庚=施克者庚，两例类型不同。但存在由两成员本五行确定的函数 u=x+y=2x+2（mod 5），5/5；因此‘不存在函数’或‘必须查表’不成立。",
+  "五合配对可由‘阳干克阴干’唯一重建（5/5）；‘异性相克’不规定方向给10对，不能唯一重建；配对唯一性是数学必然，化气具体值与五虎遁表是传统配属。",
+  "五虎遁首月干 v=2x+1，化气 u=v+1；五运 u=2e+p+2 的水平集恰为五合配对；三表冗余，但适用条件不同，不能互相替代。",
+  "替代/并存/条件/关系四模型在同一输入上可给出不同生克集合；W3 替代为‘同’（申已转水），条件为‘同/生/被生’，并存为四效应，关系为三效应。",
+  "外部目标上替代≡条件、并存≡关系；要区分各组必须增加局内成员观测（W3）或成员属性观测。W3 中并存与关系已可分开（并存目标带双水元素，关系不带）。仅凭‘是否有独立局节点’的本体论承诺不能区分经验内容；也不能因原典未提某路径就断言该路径不存在。",
   "新五行是元素层属性，不能作为三合支成员；三合成员资格仍由地支决定，不能递归套三合。",
   "共享成员（子：申子辰与子丑）与成局/解局次序无统一裁决；标未知，不强行合并。"
  ]
