@@ -1,0 +1,1109 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "scope": "三煞/四废的集合关系；不判吉凶，不做分数，不做事件相关。",
+  "source": "三煞/四废通行表；未逐字核原刻，待核。"
+ },
+ "san_sha": {
+  "table": {
+   "申子辰": [
+    "巳",
+    "午",
+    "未"
+   ],
+   "亥卯未": [
+    "申",
+    "酉",
+    "戌"
+   ],
+   "寅午戌": [
+    "亥",
+    "子",
+    "丑"
+   ],
+   "巳酉丑": [
+    "寅",
+    "卯",
+    "辰"
+   ]
+  },
+  "check": [
+   {
+    "group": "申子辰",
+    "wang": "子",
+    "block": [
+     "巳",
+     "午",
+     "未"
+    ],
+    "expect": [
+     "午",
+     "巳",
+     "未"
+    ],
+    "match": true
+   },
+   {
+    "group": "亥卯未",
+    "wang": "卯",
+    "block": [
+     "申",
+     "酉",
+     "戌"
+    ],
+    "expect": [
+     "戌",
+     "申",
+     "酉"
+    ],
+    "match": true
+   },
+   {
+    "group": "寅午戌",
+    "wang": "午",
+    "block": [
+     "亥",
+     "子",
+     "丑"
+    ],
+    "expect": [
+     "丑",
+     "亥",
+     "子"
+    ],
+    "match": true
+   },
+   {
+    "group": "巳酉丑",
+    "wang": "酉",
+    "block": [
+     "寅",
+     "卯",
+     "辰"
+    ],
+    "expect": [
+     "卯",
+     "寅",
+     "辰"
+    ],
+    "match": true
+   }
+  ],
+  "relations": [
+   {
+    "group": "申子辰",
+    "shen": "将星",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "申子辰",
+    "shen": "驿马",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "申子辰",
+    "shen": "华盖",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "申子辰",
+    "shen": "劫煞",
+    "relation": "superset",
+    "intersection_branches": 5
+   },
+   {
+    "group": "申子辰",
+    "shen": "灾煞",
+    "relation": "superset",
+    "intersection_branches": 5
+   },
+   {
+    "group": "申子辰",
+    "shen": "桃花",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "亥卯未",
+    "shen": "将星",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "亥卯未",
+    "shen": "驿马",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "亥卯未",
+    "shen": "华盖",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "亥卯未",
+    "shen": "劫煞",
+    "relation": "superset",
+    "intersection_branches": 5
+   },
+   {
+    "group": "亥卯未",
+    "shen": "灾煞",
+    "relation": "superset",
+    "intersection_branches": 5
+   },
+   {
+    "group": "亥卯未",
+    "shen": "桃花",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "寅午戌",
+    "shen": "将星",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "寅午戌",
+    "shen": "驿马",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "寅午戌",
+    "shen": "华盖",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "寅午戌",
+    "shen": "劫煞",
+    "relation": "superset",
+    "intersection_branches": 5
+   },
+   {
+    "group": "寅午戌",
+    "shen": "灾煞",
+    "relation": "superset",
+    "intersection_branches": 5
+   },
+   {
+    "group": "寅午戌",
+    "shen": "桃花",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "巳酉丑",
+    "shen": "将星",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "巳酉丑",
+    "shen": "驿马",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "巳酉丑",
+    "shen": "华盖",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   },
+   {
+    "group": "巳酉丑",
+    "shen": "劫煞",
+    "relation": "superset",
+    "intersection_branches": 5
+   },
+   {
+    "group": "巳酉丑",
+    "shen": "灾煞",
+    "relation": "superset",
+    "intersection_branches": 5
+   },
+   {
+    "group": "巳酉丑",
+    "shen": "桃花",
+    "relation": "disjoint",
+    "intersection_branches": 0
+   }
+  ],
+  "decomposition": [
+   {
+    "group": "申子辰",
+    "jie": "巳",
+    "zai": "午",
+    "extra": "未",
+    "equals_san_sha": true
+   },
+   {
+    "group": "亥卯未",
+    "jie": "申",
+    "zai": "酉",
+    "extra": "戌",
+    "equals_san_sha": true
+   },
+   {
+    "group": "寅午戌",
+    "jie": "亥",
+    "zai": "子",
+    "extra": "丑",
+    "equals_san_sha": true
+   },
+   {
+    "group": "巳酉丑",
+    "jie": "寅",
+    "zai": "卯",
+    "extra": "辰",
+    "equals_san_sha": true
+   }
+  ],
+  "p_z3": {
+   "statement": "三煞不是独立规则：三煞 = 劫煞 ∪ 灾煞 ∪ {旺支+7}；故它包含六神煞中的劫煞与灾煞，并与将星/驿马/华盖/桃花互斥。",
+   "proof": "三煞块 = {w+5,w+6,w+7}；劫煞=w+5，灾煞=w+6；其余四神煞偏移 0/2/4/9 不在块内。",
+   "scope": "同一锚点（年支三合旺支）；换锚点须重算。"
+  }
+ },
+ "si_fei": {
+  "table": {
+   "春": [
+    "庚申",
+    "辛酉"
+   ],
+   "夏": [
+    "壬子",
+    "癸亥"
+   ],
+   "秋": [
+    "甲寅",
+    "乙卯"
+   ],
+   "冬": [
+    "丙午",
+    "丁巳"
+   ]
+  },
+  "check": [
+   {
+    "season": "春",
+    "ganzhi": "庚申",
+    "valid": true,
+    "index": 56
+   },
+   {
+    "season": "春",
+    "ganzhi": "辛酉",
+    "valid": true,
+    "index": 57
+   },
+   {
+    "season": "夏",
+    "ganzhi": "壬子",
+    "valid": true,
+    "index": 48
+   },
+   {
+    "season": "夏",
+    "ganzhi": "癸亥",
+    "valid": true,
+    "index": 59
+   },
+   {
+    "season": "秋",
+    "ganzhi": "甲寅",
+    "valid": true,
+    "index": 50
+   },
+   {
+    "season": "秋",
+    "ganzhi": "乙卯",
+    "valid": true,
+    "index": 51
+   },
+   {
+    "season": "冬",
+    "ganzhi": "丙午",
+    "valid": true,
+    "index": 42
+   },
+   {
+    "season": "冬",
+    "ganzhi": "丁巳",
+    "valid": true,
+    "index": 53
+   }
+  ],
+  "vs_single": [
+   {
+    "season": "春",
+    "branch": "子",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "branch": "丑",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "branch": "寅",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "branch": "卯",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "branch": "辰",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "branch": "巳",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "branch": "午",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "branch": "未",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "branch": "申",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "春",
+    "branch": "酉",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "春",
+    "branch": "戌",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "branch": "亥",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "branch": "子",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "夏",
+    "branch": "丑",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "branch": "寅",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "branch": "卯",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "branch": "辰",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "branch": "巳",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "branch": "午",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "branch": "未",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "branch": "申",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "branch": "酉",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "branch": "戌",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "branch": "亥",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "秋",
+    "branch": "子",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "branch": "丑",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "branch": "寅",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "秋",
+    "branch": "卯",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "秋",
+    "branch": "辰",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "branch": "巳",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "branch": "午",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "branch": "未",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "branch": "申",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "branch": "酉",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "branch": "戌",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "branch": "亥",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "branch": "子",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "branch": "丑",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "branch": "寅",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "branch": "卯",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "branch": "辰",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "branch": "巳",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "冬",
+    "branch": "午",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "冬",
+    "branch": "未",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "branch": "申",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "branch": "酉",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "branch": "戌",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "branch": "亥",
+    "relation": "disjoint",
+    "n": 0
+   }
+  ],
+  "vs_yue_po": [
+   {
+    "season": "春",
+    "month": "子",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "month": "丑",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "month": "寅",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "春",
+    "month": "卯",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "春",
+    "month": "辰",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "month": "巳",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "month": "午",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "month": "未",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "month": "申",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "month": "酉",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "month": "戌",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "month": "亥",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "month": "子",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "month": "丑",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "month": "寅",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "month": "卯",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "month": "辰",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "month": "巳",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "夏",
+    "month": "午",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "夏",
+    "month": "未",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "month": "申",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "month": "酉",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "month": "戌",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "month": "亥",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "month": "子",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "month": "丑",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "month": "寅",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "month": "卯",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "month": "辰",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "month": "巳",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "month": "午",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "month": "未",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "month": "申",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "秋",
+    "month": "酉",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "秋",
+    "month": "戌",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "month": "亥",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "month": "子",
+    "relation": "partial",
+    "n": 1
+   },
+   {
+    "season": "冬",
+    "month": "丑",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "month": "寅",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "month": "卯",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "month": "辰",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "month": "巳",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "month": "午",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "month": "未",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "month": "申",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "month": "酉",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "month": "戌",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "month": "亥",
+    "relation": "partial",
+    "n": 1
+   }
+  ],
+  "vs_san_sha": [
+   {
+    "season": "春",
+    "group": "申子辰",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "group": "亥卯未",
+    "relation": "subset",
+    "n": 2
+   },
+   {
+    "season": "春",
+    "group": "寅午戌",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "春",
+    "group": "巳酉丑",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "group": "申子辰",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "group": "亥卯未",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "夏",
+    "group": "寅午戌",
+    "relation": "subset",
+    "n": 2
+   },
+   {
+    "season": "夏",
+    "group": "巳酉丑",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "group": "申子辰",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "group": "亥卯未",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "group": "寅午戌",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "秋",
+    "group": "巳酉丑",
+    "relation": "subset",
+    "n": 2
+   },
+   {
+    "season": "冬",
+    "group": "申子辰",
+    "relation": "subset",
+    "n": 2
+   },
+   {
+    "season": "冬",
+    "group": "亥卯未",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "group": "寅午戌",
+    "relation": "disjoint",
+    "n": 0
+   },
+   {
+    "season": "冬",
+    "group": "巳酉丑",
+    "relation": "disjoint",
+    "n": 0
+   }
+  ],
+  "relation_counts_single": {
+   "disjoint": 40,
+   "partial": 8
+  },
+  "relation_counts_yue": {
+   "disjoint": 40,
+   "partial": 8
+  },
+  "relation_counts_san": {
+   "disjoint": 12,
+   "subset": 4
+  },
+  "window_counts": {
+   "春": {
+    "per_60d": 2,
+    "per_90d_distribution": {
+     "2": 29,
+     "3": 2,
+     "4": 29
+    },
+    "per_360d": 12,
+    "per_365d_distribution": {
+     "12": 54,
+     "13": 2,
+     "14": 4
+    }
+   },
+   "夏": {
+    "per_60d": 2,
+    "per_90d_distribution": {
+     "2": 19,
+     "3": 22,
+     "4": 19
+    },
+    "per_360d": 12,
+    "per_365d_distribution": {
+     "12": 50,
+     "13": 10
+    }
+   },
+   "秋": {
+    "per_60d": 2,
+    "per_90d_distribution": {
+     "2": 29,
+     "3": 2,
+     "4": 29
+    },
+    "per_360d": 12,
+    "per_365d_distribution": {
+     "12": 54,
+     "13": 2,
+     "14": 4
+    }
+   },
+   "冬": {
+    "per_60d": 2,
+    "per_90d_distribution": {
+     "2": 19,
+     "3": 22,
+     "4": 19
+    },
+    "per_360d": 12,
+    "per_365d_distribution": {
+     "12": 50,
+     "13": 10
+    }
+   }
+  },
+  "p_z2": {
+   "statement": "单残类日集的'相等或不相交'定理不能外推到所有神煞：四废是 60 甲子层上的两个特定日干支，与月破/岁破/六神煞的日集可出现 1/2 的部分重叠。",
+   "proof": "四废{庚申,辛酉}与月破（某一日支类，60 日内 5 日）相交时，只在其中一个干支日相交，故交集 1 日；既非相等也非不相交。",
+   "scope": "四废按通行四季表；月破按日支冲月建；六神煞按年支三合旺支。"
+  },
+  "p_z4": {
+   "statement": "四废不能由单残类或三合平移生成；它是季节 + 两个特定日干支的 60 日规则，是当前家族中不可约的规则。",
+   "proof": "四季四废分别是庚申辛酉/壬子癸亥/甲寅乙卯/丙午丁巳；每季两个干支，日集大小 2（60 日周期），不是任何单支类的 5 日集，也不是三煞的 15 日集。",
+   "scope": "通行四废表；若某书改表，需重算。"
+  }
+ },
+ "conclusions": [
+  "三煞 = 年支三合旺支 +5/+6/+7 的三支块；4/4 核验。",
+  "三煞 ⊃ 劫煞、灾煞；三煞 与 将星/驿马/华盖/桃花 互斥。故三煞不是独立规则，而是六神煞中两个的并集加一支。",
+  "四废 = 每季两个特定日干支；60 日周期内 2 日，但 90 日季节内实际出现 2/3/4 日，取决于 60 日干支周期与季节起点的相位；360 日理想年恒为 12 日，365 日年可为 12/13/14 日。",
+  "四废与月破/岁破/六神煞可出现 1/2 部分重叠；这是单残类'相等或不相交'定理的边界反例。",
+  "四废与三煞只有 subset/disjoint 两态（0 或 2 日），不出现 1 日；说明部分重叠来自 60 日层的四废，而不是三煞。",
+  "真实历法：四废依节气季，不依农历朔望月；闰月不增加季节，但若某书用农历月定季，四废日集与计数会改变。",
+  "四废的日数不是固定常数：传统表只列每季两个干支，实际季节/年份内出现几次取决于干支周期与季节起点的对齐；不能用'每季二日'直接作年度计数。"
+ ]
+}
