@@ -1,0 +1,8799 @@
+{
+ "meta": {
+  "date": "2026-12-16",
+  "scope": "Claude 旧 8640 引擎 与 DeepSeek 九宗门级联 在 720 状态空间逐格对账；别责复核；不判吉凶"
+ },
+ "agreement": {
+  "states": 720,
+  "both_resolved": 716,
+  "same_initial_both_resolved": 502,
+  "same_sanc_both_resolved": 485,
+  "old_only_resolved": 4,
+  "ds_only_resolved": 0
+ },
+ "divergence_by_rule_pair": {
+  "返吟 | 返吟-涉害": {
+   "count": 6,
+   "examples": [
+    {
+     "day": "甲子",
+     "d": 6,
+     "old": "寅申寅",
+     "ds": "午子午"
+    },
+    {
+     "day": "戊辰",
+     "d": 6,
+     "old": "巳亥巳",
+     "ds": "亥巳亥"
+    },
+    {
+     "day": "庚午",
+     "d": 6,
+     "old": "寅申寅",
+     "ds": "午子午"
+    },
+    {
+     "day": "甲午",
+     "d": 6,
+     "old": "寅申寅",
+     "ds": "午子午"
+    }
+   ]
+  },
+  "伏吟 | 伏吟": {
+   "count": 11,
+   "examples": [
+    {
+     "day": "乙丑",
+     "d": 0,
+     "old": "丑戌未",
+     "ds": "辰丑戌"
+    },
+    {
+     "day": "癸酉",
+     "d": 0,
+     "old": "酉酉酉",
+     "ds": "丑戌未"
+    },
+    {
+     "day": "乙亥",
+     "d": 0,
+     "old": "亥亥亥",
+     "ds": "辰亥巳"
+    },
+    {
+     "day": "癸未",
+     "d": 0,
+     "old": "未丑戌",
+     "ds": "丑戌未"
+    }
+   ]
+  },
+  "别责 | 下贼上唯一": {
+   "count": 4,
+   "examples": [
+    {
+     "day": "乙丑",
+     "d": 3,
+     "old": "申亥寅",
+     "ds": "未戌丑"
+    },
+    {
+     "day": "乙丑",
+     "d": 9,
+     "old": "寅亥申",
+     "ds": "丑戌未"
+    },
+    {
+     "day": "乙未",
+     "d": 3,
+     "old": "寅巳申",
+     "ds": "未戌丑"
+    },
+    {
+     "day": "乙未",
+     "d": 9,
+     "old": "申巳寅",
+     "ds": "丑戌未"
+    }
+   ]
+  },
+  "返吟 | 返吟-贼克": {
+   "count": 4,
+   "examples": [
+    {
+     "day": "乙丑",
+     "d": 6,
+     "old": "亥巳亥",
+     "ds": "戌辰戌"
+    },
+    {
+     "day": "癸未",
+     "d": 6,
+     "old": "巳亥巳",
+     "ds": "未丑未"
+    },
+    {
+     "day": "乙未",
+     "d": 6,
+     "old": "巳亥巳",
+     "ds": "戌辰戌"
+    },
+    {
+     "day": "癸丑",
+     "d": 6,
+     "old": "亥巳亥",
+     "ds": "未丑未"
+    }
+   ]
+  },
+  "涉害 | 比用唯一": {
+   "count": 1,
+   "examples": [
+    {
+     "day": "乙丑",
+     "d": 7,
+     "old": "亥午丑",
+     "ds": "卯戌巳"
+    }
+   ]
+  },
+  "重审 | 上克下唯一": {
+   "count": 14,
+   "examples": [
+    {
+     "day": "乙丑",
+     "d": 8,
+     "old": "子申辰",
+     "ds": "巳丑酉"
+    },
+    {
+     "day": "乙酉",
+     "d": 8,
+     "old": "子申辰",
+     "ds": "巳丑酉"
+    },
+    {
+     "day": "戊子",
+     "d": 4,
+     "old": "酉丑巳",
+     "ds": "辰申子"
+    },
+    {
+     "day": "癸巳",
+     "d": 11,
+     "old": "子亥戌",
+     "ds": "卯寅丑"
+    }
+   ]
+  },
+  "返吟 | 返吟-比用": {
+   "count": 12,
+   "examples": [
+    {
+     "day": "丙寅",
+     "d": 6,
+     "old": "巳亥巳",
+     "ds": "寅申寅"
+    },
+    {
+     "day": "壬申",
+     "d": 6,
+     "old": "巳亥巳",
+     "ds": "寅申寅"
+    },
+    {
+     "day": "丙子",
+     "d": 6,
+     "old": "巳亥巳",
+     "ds": "午子午"
+    },
+    {
+     "day": "戊寅",
+     "d": 6,
+     "old": "巳亥巳",
+     "ds": "寅申寅"
+    }
+   ]
+  },
+  "遥克 | 下贼上唯一": {
+   "count": 7,
+   "examples": [
+    {
+     "day": "丁卯",
+     "d": 2,
+     "old": "亥丑卯",
+     "ds": "酉亥丑"
+    },
+    {
+     "day": "乙亥",
+     "d": 3,
+     "old": "寅巳申",
+     "ds": "未戌丑"
+    },
+    {
+     "day": "乙酉",
+     "d": 3,
+     "old": "卯午酉",
+     "ds": "未戌丑"
+    },
+    {
+     "day": "乙巳",
+     "d": 9,
+     "old": "寅亥申",
+     "ds": "丑戌未"
+    }
+   ]
+  },
+  "涉害 | 上克下唯一": {
+   "count": 4,
+   "examples": [
+    {
+     "day": "丁卯",
+     "d": 8,
+     "old": "卯亥未",
+     "ds": "未卯亥"
+    },
+    {
+     "day": "癸酉",
+     "d": 2,
+     "old": "卯巳未",
+     "ds": "丑卯巳"
+    },
+    {
+     "day": "丁丑",
+     "d": 8,
+     "old": "卯亥未",
+     "ds": "巳丑酉"
+    },
+    {
+     "day": "丁酉",
+     "d": 8,
+     "old": "卯亥未",
+     "ds": "巳丑酉"
+    }
+   ]
+  },
+  "别责 | 昴星": {
+   "count": 4,
+   "examples": [
+    {
+     "day": "戊辰",
+     "d": 1,
+     "old": "寅卯辰",
+     "ds": "戌巳午"
+    },
+    {
+     "day": "辛未",
+     "d": 3,
+     "old": "寅巳申",
+     "ds": "午丑戌"
+    },
+    {
+     "day": "辛丑",
+     "d": 9,
+     "old": "寅亥申",
+     "ds": "子未戌"
+    },
+    {
+     "day": "丙辰",
+     "d": 1,
+     "old": "亥子丑",
+     "ds": "戌巳午"
+    }
+   ]
+  },
+  "重审 | 遥克": {
+   "count": 15,
+   "examples": [
+    {
+     "day": "戊辰",
+     "d": 3,
+     "old": "申亥寅",
+     "ds": "亥寅巳"
+    },
+    {
+     "day": "戊辰",
+     "d": 4,
+     "old": "酉丑巳",
+     "ds": "子辰申"
+    },
+    {
+     "day": "辛未",
+     "d": 2,
+     "old": "子寅辰",
+     "ds": "寅辰午"
+    },
+    {
+     "day": "癸酉",
+     "d": 10,
+     "old": "亥酉未",
+     "ds": "未巳卯"
+    }
+   ]
+  },
+  "比用 | 涉害": {
+   "count": 8,
+   "examples": [
+    {
+     "day": "戊辰",
+     "d": 7,
+     "old": "午丑申",
+     "ds": "子未寅"
+    },
+    {
+     "day": "辛未",
+     "d": 5,
+     "old": "巳戌卯",
+     "ds": "子巳戌"
+    },
+    {
+     "day": "辛未",
+     "d": 7,
+     "old": "酉辰亥",
+     "ds": "子未寅"
+    },
+    {
+     "day": "乙亥",
+     "d": 7,
+     "old": "亥午丑",
+     "ds": "午丑申"
+    }
+   ]
+  },
+  "遥克 | 上克下唯一": {
+   "count": 10,
+   "examples": [
+    {
+     "day": "戊辰",
+     "d": 9,
+     "old": "亥申巳",
+     "ds": "寅亥申"
+    },
+    {
+     "day": "癸酉",
+     "d": 3,
+     "old": "卯午酉",
+     "ds": "辰未戌"
+    },
+    {
+     "day": "戊寅",
+     "d": 9,
+     "old": "亥申巳",
+     "ds": "寅亥申"
+    },
+    {
+     "day": "辛巳",
+     "d": 8,
+     "old": "寅戌午",
+     "ds": "午寅戌"
+    }
+   ]
+  },
+  "昴星 | 昴星": {
+   "count": 6,
+   "examples": [
+    {
+     "day": "己巳",
+     "d": 1,
+     "old": "戌亥子",
+     "ds": "申申午"
+    },
+    {
+     "day": "丁丑",
+     "d": 3,
+     "old": "子卯午",
+     "ds": "午戌辰"
+    },
+    {
+     "day": "丁丑",
+     "d": 9,
+     "old": "午卯子",
+     "ds": "子辰戌"
+    },
+    {
+     "day": "己丑",
+     "d": 3,
+     "old": "子卯午",
+     "ds": "午戌辰"
+    }
+   ]
+  },
+  "涉害 | 涉害": {
+   "count": 38,
+   "examples": [
+    {
+     "day": "己巳",
+     "d": 7,
+     "old": "酉辰亥",
+     "ds": "子未寅"
+    },
+    {
+     "day": "庚午",
+     "d": 4,
+     "old": "辰申子",
+     "ds": "寅午戌"
+    },
+    {
+     "day": "壬申",
+     "d": 7,
+     "old": "午丑申",
+     "ds": "戌巳子"
+    },
+    {
+     "day": "癸酉",
+     "d": 7,
+     "old": "卯戌巳",
+     "ds": "亥午丑"
+    }
+   ]
+  },
+  "重审 | 昴星": {
+   "count": 2,
+   "examples": [
+    {
+     "day": "辛未",
+     "d": 1,
+     "old": "亥子丑",
+     "ds": "申亥申"
+    },
+    {
+     "day": "戊寅",
+     "d": 4,
+     "old": "酉丑巳",
+     "ds": "丑午酉"
+    }
+   ]
+  },
+  "昴星 | 遥克": {
+   "count": 2,
+   "examples": [
+    {
+     "day": "辛未",
+     "d": 11,
+     "old": "申未午",
+     "ds": "巳辰卯"
+    },
+    {
+     "day": "乙未",
+     "d": 1,
+     "old": "戌亥子",
+     "ds": "酉戌亥"
+    }
+   ]
+  },
+  "重审 | 涉害": {
+   "count": 3,
+   "examples": [
+    {
+     "day": "癸酉",
+     "d": 4,
+     "old": "酉丑巳",
+     "ds": "巳酉丑"
+    },
+    {
+     "day": "乙亥",
+     "d": 8,
+     "old": "子申辰",
+     "ds": "未卯亥"
+    },
+    {
+     "day": "辛亥",
+     "d": 2,
+     "old": "子寅辰",
+     "ds": "丑卯巳"
+    }
+   ]
+  },
+  "元首 | 下贼上唯一": {
+   "count": 6,
+   "examples": [
+    {
+     "day": "乙亥",
+     "d": 9,
+     "old": "巳寅亥",
+     "ds": "丑戌未"
+    },
+    {
+     "day": "丁丑",
+     "d": 1,
+     "old": "寅卯辰",
+     "ds": "申酉戌"
+    },
+    {
+     "day": "丁丑",
+     "d": 2,
+     "old": "卯巳未",
+     "ds": "酉亥丑"
+    },
+    {
+     "day": "乙酉",
+     "d": 9,
+     "old": "午卯子",
+     "ds": "丑戌未"
+    }
+   ]
+  },
+  "元首 | 遥克": {
+   "count": 8,
+   "examples": [
+    {
+     "day": "乙亥",
+     "d": 10,
+     "old": "寅子戌",
+     "ds": "酉未巳"
+    },
+    {
+     "day": "癸未",
+     "d": 2,
+     "old": "卯巳未",
+     "ds": "巳未酉"
+    },
+    {
+     "day": "乙酉",
+     "d": 10,
+     "old": "寅子戌",
+     "ds": "未巳卯"
+    },
+    {
+     "day": "乙酉",
+     "d": 11,
+     "old": "卯寅丑",
+     "ds": "申未午"
+    }
+   ]
+  },
+  "比用 | 上克下唯一": {
+   "count": 1,
+   "examples": [
+    {
+     "day": "乙亥",
+     "d": 11,
+     "old": "卯寅丑",
+     "ds": "戌酉申"
+    }
+   ]
+  },
+  "涉害 | 下贼上唯一": {
+   "count": 7,
+   "examples": [
+    {
+     "day": "丁丑",
+     "d": 4,
+     "old": "亥卯未",
+     "ds": "酉丑巳"
+    },
+    {
+     "day": "丁亥",
+     "d": 2,
+     "old": "丑卯巳",
+     "ds": "酉亥丑"
+    },
+    {
+     "day": "丁亥",
+     "d": 4,
+     "old": "亥卯未",
+     "ds": "未亥卯"
+    },
+    {
+     "day": "癸巳",
+     "d": 5,
+     "old": "亥辰酉",
+     "ds": "午亥辰"
+    }
+   ]
+  },
+  "元首 | 昴星": {
+   "count": 3,
+   "examples": [
+    {
+     "day": "癸未",
+     "d": 1,
+     "old": "寅卯辰",
+     "ds": "申寅申"
+    },
+    {
+     "day": "乙未",
+     "d": 10,
+     "old": "寅子戌",
+     "ds": "亥寅巳"
+    },
+    {
+     "day": "乙未",
+     "d": 11,
+     "old": "卯寅丑",
+     "ds": "戌卯午"
+    }
+   ]
+  },
+  "昴星 | 上克下唯一": {
+   "count": 2,
+   "examples": [
+    {
+     "day": "癸未",
+     "d": 3,
+     "old": "子卯午",
+     "ds": "辰未戌"
+    },
+    {
+     "day": "癸未",
+     "d": 9,
+     "old": "午卯子",
+     "ds": "戌未辰"
+    }
+   ]
+  },
+  "遥克 | 昴星": {
+   "count": 4,
+   "examples": [
+    {
+     "day": "丁亥",
+     "d": 3,
+     "old": "寅巳申",
+     "ds": "午戌寅"
+    },
+    {
+     "day": "戊子",
+     "d": 8,
+     "old": "申辰子",
+     "ds": "巳申丑"
+    },
+    {
+     "day": "丁酉",
+     "d": 10,
+     "old": "卯丑亥",
+     "ds": "亥巳未"
+    },
+    {
+     "day": "戊申",
+     "d": 1,
+     "old": "酉戌亥",
+     "ds": "戌酉午"
+    }
+   ]
+  },
+  "遥克 | 遥克": {
+   "count": 5,
+   "examples": [
+    {
+     "day": "丁亥",
+     "d": 10,
+     "old": "卯丑亥",
+     "ds": "酉未巳"
+    },
+    {
+     "day": "丁酉",
+     "d": 3,
+     "old": "卯午酉",
+     "ds": "子卯午"
+    },
+    {
+     "day": "戊戌",
+     "d": 8,
+     "old": "酉巳丑",
+     "ds": "寅戌午"
+    },
+    {
+     "day": "辛亥",
+     "d": 3,
+     "old": "寅巳申",
+     "ds": "巳申亥"
+    }
+   ]
+  },
+  "元首 | 涉害": {
+   "count": 1,
+   "examples": [
+    {
+     "day": "戊子",
+     "d": 9,
+     "old": "午卯子",
+     "ds": "寅亥申"
+    }
+   ]
+  },
+  "比用 | 下贼上唯一": {
+   "count": 6,
+   "examples": [
+    {
+     "day": "辛卯",
+     "d": 1,
+     "old": "亥子丑",
+     "ds": "辰巳午"
+    },
+    {
+     "day": "乙未",
+     "d": 7,
+     "old": "亥午丑",
+     "ds": "午丑申"
+    },
+    {
+     "day": "癸卯",
+     "d": 5,
+     "old": "亥辰酉",
+     "ds": "午亥辰"
+    },
+    {
+     "day": "乙巳",
+     "d": 7,
+     "old": "亥午丑",
+     "ds": "午丑申"
+    }
+   ]
+  },
+  "别责 | 遥克": {
+   "count": 1,
+   "examples": [
+    {
+     "day": "乙巳",
+     "d": 1,
+     "old": "戌亥子",
+     "ds": "未申酉"
+    }
+   ]
+  },
+  "重审 | 比用唯一": {
+   "count": 1,
+   "examples": [
+    {
+     "day": "乙巳",
+     "d": 3,
+     "old": "申亥寅",
+     "ds": "未戌丑"
+    }
+   ]
+  },
+  "八专 | 八专": {
+   "count": 8,
+   "examples": [
+    {
+     "day": "丁未",
+     "d": 3,
+     "old": "戌丑辰",
+     "ds": "亥戌戌"
+    },
+    {
+     "day": "丁未",
+     "d": 9,
+     "old": "辰丑戌",
+     "ds": "亥辰辰"
+    },
+    {
+     "day": "丁未",
+     "d": 11,
+     "old": "午巳辰",
+     "ds": "卯午午"
+    },
+    {
+     "day": "己未",
+     "d": 1,
+     "old": "申酉戌",
+     "ds": "未申申"
+    }
+   ]
+  },
+  "遥克 | 八专": {
+   "count": 8,
+   "examples": [
+    {
+     "day": "丁未",
+     "d": 10,
+     "old": "卯丑亥",
+     "ds": "丑巳巳"
+    },
+    {
+     "day": "甲寅",
+     "d": 4,
+     "old": "戌寅午",
+     "ds": "申午午"
+    },
+    {
+     "day": "甲寅",
+     "d": 9,
+     "old": "申巳寅",
+     "ds": "丑亥亥"
+    },
+    {
+     "day": "己未",
+     "d": 2,
+     "old": "亥丑卯",
+     "ds": "酉酉酉"
+    }
+   ]
+  },
+  "元首 | 比用唯一": {
+   "count": 1,
+   "examples": [
+    {
+     "day": "戊申",
+     "d": 9,
+     "old": "巳寅亥",
+     "ds": "寅亥申"
+    }
+   ]
+  },
+  "昴星 | 下贼上唯一": {
+   "count": 1,
+   "examples": [
+    {
+     "day": "丁巳",
+     "d": 1,
+     "old": "戌亥子",
+     "ds": "申酉戌"
+    }
+   ]
+  }
+ },
+ "beze": {
+  "n_states": 4,
+  "gang_days": [
+   "戊午"
+  ],
+  "rou_days": [
+   "辛丑",
+   "辛未",
+   "辛酉"
+  ],
+  "detail": [
+   {
+    "day": "辛未",
+    "d": 9,
+    "parity": "柔",
+    "initial_fwd+4": "申",
+    "initial_fwd+8": "子",
+    "sanc_if+4": "申未辰",
+    "note": "柔日支前三合上神，中末干上循天盘"
+   },
+   {
+    "day": "辛丑",
+    "d": 3,
+    "parity": "柔",
+    "initial_fwd+4": "申",
+    "initial_fwd+8": "子",
+    "sanc_if+4": "申丑辰",
+    "note": "柔日支前三合上神，中末干上循天盘"
+   },
+   {
+    "day": "戊午",
+    "d": 1,
+    "parity": "刚",
+    "initial_fwd+4": "寅",
+    "initial_fwd+8": "寅",
+    "sanc_if+4": "寅午未",
+    "note": "刚日干合上头神，中末干上循天盘"
+   },
+   {
+    "day": "辛酉",
+    "d": 11,
+    "parity": "柔",
+    "initial_fwd+4": "子",
+    "initial_fwd+8": "辰",
+    "sanc_if+4": "子酉申",
+    "note": "柔日支前三合上神，中末干上循天盘"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "day": "甲子",
+   "n": 0,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "寅巳申",
+   "ds_label": "伏吟",
+   "ds_sanc": "寅巳申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲子",
+   "n": 0,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "辰巳午",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰巳午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲子",
+   "n": 0,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "辰午申",
+   "ds_label": "涉害",
+   "ds_sanc": "辰午申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲子",
+   "n": 0,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲子",
+   "n": 0,
+   "d": 4,
+   "old_label": "元首",
+   "old_sanc": "辰申子",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "辰申子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲子",
+   "n": 0,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "子巳戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子巳戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲子",
+   "n": 0,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "寅申寅",
+   "ds_label": "返吟-涉害",
+   "ds_sanc": "午子午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲子",
+   "n": 0,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "寅酉辰",
+   "ds_label": "比用唯一",
+   "ds_sanc": "寅酉辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲子",
+   "n": 0,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "戌午寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "戌午寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲子",
+   "n": 0,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "午卯子",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "午卯子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲子",
+   "n": 0,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "戌申午",
+   "ds_label": "涉害",
+   "ds_sanc": "戌申午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲子",
+   "n": 0,
+   "d": 11,
+   "old_label": "比用",
+   "old_sanc": "子亥戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子亥戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙丑",
+   "n": 1,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "丑戌未",
+   "ds_label": "伏吟",
+   "ds_sanc": "辰丑戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙丑",
+   "n": 1,
+   "d": 1,
+   "old_label": "元首",
+   "old_sanc": "寅卯辰",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "寅卯辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙丑",
+   "n": 1,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "申戌子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申戌子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙丑",
+   "n": 1,
+   "d": 3,
+   "old_label": "别责",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "未戌丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙丑",
+   "n": 1,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉丑巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙丑",
+   "n": 1,
+   "d": 5,
+   "old_label": "重审",
+   "old_sanc": "寅未子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "寅未子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙丑",
+   "n": 1,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "亥巳亥",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "戌辰戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙丑",
+   "n": 1,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "亥午丑",
+   "ds_label": "比用唯一",
+   "ds_sanc": "卯戌巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙丑",
+   "n": 1,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "子申辰",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳丑酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙丑",
+   "n": 1,
+   "d": 9,
+   "old_label": "别责",
+   "old_sanc": "寅亥申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑戌未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙丑",
+   "n": 1,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "亥酉未",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥酉未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙丑",
+   "n": 1,
+   "d": 11,
+   "old_label": "重审",
+   "old_sanc": "子亥戌",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子亥戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙寅",
+   "n": 2,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙寅",
+   "n": 2,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "辰巳午",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰巳午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙寅",
+   "n": 2,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "辰午申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰午申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙寅",
+   "n": 2,
+   "d": 3,
+   "old_label": "涉害",
+   "old_sanc": "申亥寅",
+   "ds_label": "涉害",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙寅",
+   "n": 2,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉丑巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙寅",
+   "n": 2,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "子巳戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子巳戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙寅",
+   "n": 2,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "寅申寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丙寅",
+   "n": 2,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "子未寅",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子未寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙寅",
+   "n": 2,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "戌午寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "戌午寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙寅",
+   "n": 2,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "亥申巳",
+   "ds_label": "遥克",
+   "ds_sanc": "亥申巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙寅",
+   "n": 2,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙寅",
+   "n": 2,
+   "d": 11,
+   "old_label": "比用",
+   "old_sanc": "子亥戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子亥戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁卯",
+   "n": 3,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "卯子卯",
+   "ds_label": "伏吟",
+   "ds_sanc": "卯子午",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁卯",
+   "n": 3,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "辰巳午",
+   "ds_label": "涉害",
+   "ds_sanc": "辰巳午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁卯",
+   "n": 3,
+   "d": 2,
+   "old_label": "遥克",
+   "old_sanc": "亥丑卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉亥丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁卯",
+   "n": 3,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "酉子卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉子卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁卯",
+   "n": 3,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "亥卯未",
+   "ds_label": "涉害",
+   "ds_sanc": "亥卯未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁卯",
+   "n": 3,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "巳戌卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "巳戌卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁卯",
+   "n": 3,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "卯酉卯",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "卯酉卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁卯",
+   "n": 3,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "戌巳子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "戌巳子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁卯",
+   "n": 3,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "卯亥未",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "未卯亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁卯",
+   "n": 3,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "子酉午",
+   "ds_label": "遥克",
+   "ds_sanc": "子酉午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁卯",
+   "n": 3,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "丑亥酉",
+   "ds_label": "涉害",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁卯",
+   "n": 3,
+   "d": 11,
+   "old_label": "重审",
+   "old_sanc": "丑子亥",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑子亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊辰",
+   "n": 4,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊辰",
+   "n": 4,
+   "d": 1,
+   "old_label": "别责",
+   "old_sanc": "寅卯辰",
+   "ds_label": "昴星",
+   "ds_sanc": "戌巳午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊辰",
+   "n": 4,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "申戌子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申戌子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊辰",
+   "n": 4,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "遥克",
+   "ds_sanc": "亥寅巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊辰",
+   "n": 4,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "遥克",
+   "ds_sanc": "子辰申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊辰",
+   "n": 4,
+   "d": 5,
+   "old_label": "重审",
+   "old_sanc": "寅未子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "寅未子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊辰",
+   "n": 4,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-涉害",
+   "ds_sanc": "亥巳亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊辰",
+   "n": 4,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "午丑申",
+   "ds_label": "涉害",
+   "ds_sanc": "子未寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊辰",
+   "n": 4,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "子申辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子申辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊辰",
+   "n": 4,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "亥申巳",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "寅亥申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊辰",
+   "n": 4,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊辰",
+   "n": 4,
+   "d": 11,
+   "old_label": "涉害",
+   "old_sanc": "卯寅丑",
+   "ds_label": "涉害",
+   "ds_sanc": "卯寅丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己巳",
+   "n": 5,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己巳",
+   "n": 5,
+   "d": 1,
+   "old_label": "昴星",
+   "old_sanc": "戌亥子",
+   "ds_label": "昴星",
+   "ds_sanc": "申申午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己巳",
+   "n": 5,
+   "d": 2,
+   "old_label": "遥克",
+   "old_sanc": "亥丑卯",
+   "ds_label": "遥克",
+   "ds_sanc": "亥丑卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己巳",
+   "n": 5,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己巳",
+   "n": 5,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "亥卯未",
+   "ds_label": "涉害",
+   "ds_sanc": "亥卯未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己巳",
+   "n": 5,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "巳戌卯",
+   "ds_label": "比用唯一",
+   "ds_sanc": "巳戌卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己巳",
+   "n": 5,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己巳",
+   "n": 5,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "酉辰亥",
+   "ds_label": "涉害",
+   "ds_sanc": "子未寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己巳",
+   "n": 5,
+   "d": 8,
+   "old_label": "元首",
+   "old_sanc": "卯亥未",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯亥未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己巳",
+   "n": 5,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "寅亥申",
+   "ds_label": "遥克",
+   "ds_sanc": "寅亥申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己巳",
+   "n": 5,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己巳",
+   "n": 5,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "卯寅丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯寅丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚午",
+   "n": 6,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "申寅巳",
+   "ds_label": "伏吟",
+   "ds_sanc": "申寅巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚午",
+   "n": 6,
+   "d": 1,
+   "old_label": "昴星",
+   "old_sanc": "戌亥子",
+   "ds_label": "昴星",
+   "ds_sanc": "戌未酉",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "庚午",
+   "n": 6,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "子寅辰",
+   "ds_label": "涉害",
+   "ds_sanc": "子寅辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚午",
+   "n": 6,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "酉子卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉子卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚午",
+   "n": 6,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "辰申子",
+   "ds_label": "涉害",
+   "ds_sanc": "寅午戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "庚午",
+   "n": 6,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "辰酉寅",
+   "ds_label": "比用唯一",
+   "ds_sanc": "辰酉寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚午",
+   "n": 6,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "寅申寅",
+   "ds_label": "返吟-涉害",
+   "ds_sanc": "午子午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "庚午",
+   "n": 6,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "戌巳子",
+   "ds_label": "比用唯一",
+   "ds_sanc": "戌巳子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚午",
+   "n": 6,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "子申辰",
+   "ds_label": "涉害",
+   "ds_sanc": "子申辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚午",
+   "n": 6,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚午",
+   "n": 6,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "午辰寅",
+   "ds_label": "涉害",
+   "ds_sanc": "午辰寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚午",
+   "n": 6,
+   "d": 11,
+   "old_label": "遥克",
+   "old_sanc": "午巳辰",
+   "ds_label": "遥克",
+   "ds_sanc": "午巳辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛未",
+   "n": 7,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "未丑戌",
+   "ds_label": "伏吟",
+   "ds_sanc": "未丑戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛未",
+   "n": 7,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "亥子丑",
+   "ds_label": "昴星",
+   "ds_sanc": "申亥申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛未",
+   "n": 7,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "子寅辰",
+   "ds_label": "遥克",
+   "ds_sanc": "寅辰午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛未",
+   "n": 7,
+   "d": 3,
+   "old_label": "别责",
+   "old_sanc": "寅巳申",
+   "ds_label": "昴星",
+   "ds_sanc": "午丑戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛未",
+   "n": 7,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "亥卯未",
+   "ds_label": "比用唯一",
+   "ds_sanc": "亥卯未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛未",
+   "n": 7,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "巳戌卯",
+   "ds_label": "涉害",
+   "ds_sanc": "子巳戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛未",
+   "n": 7,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-井栏",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛未",
+   "n": 7,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "酉辰亥",
+   "ds_label": "涉害",
+   "ds_sanc": "子未寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛未",
+   "n": 7,
+   "d": 8,
+   "old_label": "元首",
+   "old_sanc": "卯亥未",
+   "ds_label": "比用唯一",
+   "ds_sanc": "卯亥未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛未",
+   "n": 7,
+   "d": 9,
+   "old_label": "别责",
+   "old_sanc": "申巳寅",
+   "ds_label": "别责-候选",
+   "ds_sanc": null,
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛未",
+   "n": 7,
+   "d": 10,
+   "old_label": "元首",
+   "old_sanc": "午辰寅",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "午辰寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛未",
+   "n": 7,
+   "d": 11,
+   "old_label": "昴星",
+   "old_sanc": "申未午",
+   "ds_label": "遥克",
+   "ds_sanc": "巳辰卯",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬申",
+   "n": 8,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "亥亥亥",
+   "ds_label": "伏吟",
+   "ds_sanc": "亥申寅",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬申",
+   "n": 8,
+   "d": 1,
+   "old_label": "元首",
+   "old_sanc": "丑寅卯",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "丑寅卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬申",
+   "n": 8,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "子寅辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子寅辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬申",
+   "n": 8,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "巳申亥",
+   "ds_label": "遥克",
+   "ds_sanc": "巳申亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬申",
+   "n": 8,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "未亥卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "未亥卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬申",
+   "n": 8,
+   "d": 5,
+   "old_label": "元首",
+   "old_sanc": "辰酉寅",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "辰酉寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬申",
+   "n": 8,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "寅申寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬申",
+   "n": 8,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "午丑申",
+   "ds_label": "涉害",
+   "ds_sanc": "戌巳子",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬申",
+   "n": 8,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "子申辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子申辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬申",
+   "n": 8,
+   "d": 9,
+   "old_label": "涉害",
+   "old_sanc": "巳寅亥",
+   "ds_label": "涉害",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬申",
+   "n": 8,
+   "d": 10,
+   "old_label": "元首",
+   "old_sanc": "午辰寅",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "午辰寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬申",
+   "n": 8,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "戌酉申",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌酉申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸酉",
+   "n": 9,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "酉酉酉",
+   "ds_label": "伏吟",
+   "ds_sanc": "丑戌未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸酉",
+   "n": 9,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "亥子丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥子丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸酉",
+   "n": 9,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "卯巳未",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "丑卯巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸酉",
+   "n": 9,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "卯午酉",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "辰未戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸酉",
+   "n": 9,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "涉害",
+   "ds_sanc": "巳酉丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸酉",
+   "n": 9,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "未子巳",
+   "ds_label": "比用唯一",
+   "ds_sanc": "未子巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸酉",
+   "n": 9,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "卯酉卯",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "卯酉卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸酉",
+   "n": 9,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "卯戌巳",
+   "ds_label": "涉害",
+   "ds_sanc": "亥午丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸酉",
+   "n": 9,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "巳丑酉",
+   "ds_label": "涉害",
+   "ds_sanc": "巳丑酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸酉",
+   "n": 9,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "午卯子",
+   "ds_label": "涉害",
+   "ds_sanc": "午卯子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸酉",
+   "n": 9,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "亥酉未",
+   "ds_label": "遥克",
+   "ds_sanc": "未巳卯",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸酉",
+   "n": 9,
+   "d": 11,
+   "old_label": "重审",
+   "old_sanc": "子亥戌",
+   "ds_label": "遥克",
+   "ds_sanc": "未午巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲戌",
+   "n": 10,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "寅巳申",
+   "ds_label": "伏吟",
+   "ds_sanc": "寅巳申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲戌",
+   "n": 10,
+   "d": 1,
+   "old_label": "比用",
+   "old_sanc": "辰巳午",
+   "ds_label": "比用唯一",
+   "ds_sanc": "辰巳午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲戌",
+   "n": 10,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "辰午申",
+   "ds_label": "涉害",
+   "ds_sanc": "子寅辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲戌",
+   "n": 10,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲戌",
+   "n": 10,
+   "d": 4,
+   "old_label": "元首",
+   "old_sanc": "寅午戌",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "寅午戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲戌",
+   "n": 10,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "子巳戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子巳戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲戌",
+   "n": 10,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "寅申寅",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "寅申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲戌",
+   "n": 10,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "子未寅",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子未寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲戌",
+   "n": 10,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "戌午寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "戌午寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲戌",
+   "n": 10,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "申巳寅",
+   "ds_label": "遥克",
+   "ds_sanc": "申巳寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲戌",
+   "n": 10,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "戌申午",
+   "ds_label": "涉害",
+   "ds_sanc": "午辰寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲戌",
+   "n": 10,
+   "d": 11,
+   "old_label": "比用",
+   "old_sanc": "子亥戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子亥戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙亥",
+   "n": 11,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "亥亥亥",
+   "ds_label": "伏吟",
+   "ds_sanc": "辰亥巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙亥",
+   "n": 11,
+   "d": 1,
+   "old_label": "元首",
+   "old_sanc": "丑寅卯",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "丑寅卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙亥",
+   "n": 11,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "申戌子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申戌子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙亥",
+   "n": 11,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "寅巳申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "未戌丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙亥",
+   "n": 11,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "未亥卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "未亥卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙亥",
+   "n": 11,
+   "d": 5,
+   "old_label": "重审",
+   "old_sanc": "寅未子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "寅未子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙亥",
+   "n": 11,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙亥",
+   "n": 11,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "亥午丑",
+   "ds_label": "涉害",
+   "ds_sanc": "午丑申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙亥",
+   "n": 11,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "子申辰",
+   "ds_label": "涉害",
+   "ds_sanc": "未卯亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙亥",
+   "n": 11,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑戌未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙亥",
+   "n": 11,
+   "d": 10,
+   "old_label": "元首",
+   "old_sanc": "寅子戌",
+   "ds_label": "遥克",
+   "ds_sanc": "酉未巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙亥",
+   "n": 11,
+   "d": 11,
+   "old_label": "比用",
+   "old_sanc": "卯寅丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌酉申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丙子",
+   "n": 12,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙子",
+   "n": 12,
+   "d": 1,
+   "old_label": "比用",
+   "old_sanc": "寅卯辰",
+   "ds_label": "比用唯一",
+   "ds_sanc": "寅卯辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙子",
+   "n": 12,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "辰午申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰午申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙子",
+   "n": 12,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙子",
+   "n": 12,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉丑巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙子",
+   "n": 12,
+   "d": 5,
+   "old_label": "重审",
+   "old_sanc": "巳戌卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "巳戌卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙子",
+   "n": 12,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "午子午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丙子",
+   "n": 12,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "子未寅",
+   "ds_label": "涉害",
+   "ds_sanc": "子未寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙子",
+   "n": 12,
+   "d": 8,
+   "old_label": "遥克",
+   "old_sanc": "申辰子",
+   "ds_label": "遥克",
+   "ds_sanc": "申辰子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙子",
+   "n": 12,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "午卯子",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "午卯子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙子",
+   "n": 12,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙子",
+   "n": 12,
+   "d": 11,
+   "old_label": "比用",
+   "old_sanc": "戌酉申",
+   "ds_label": "比用唯一",
+   "ds_sanc": "戌酉申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁丑",
+   "n": 13,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "丑戌未",
+   "ds_label": "伏吟",
+   "ds_sanc": "丑戌未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁丑",
+   "n": 13,
+   "d": 1,
+   "old_label": "元首",
+   "old_sanc": "寅卯辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申酉戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁丑",
+   "n": 13,
+   "d": 2,
+   "old_label": "元首",
+   "old_sanc": "卯巳未",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉亥丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁丑",
+   "n": 13,
+   "d": 3,
+   "old_label": "昴星",
+   "old_sanc": "子卯午",
+   "ds_label": "昴星",
+   "ds_sanc": "午戌辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁丑",
+   "n": 13,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "亥卯未",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉丑巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁丑",
+   "n": 13,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "巳戌卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "巳戌卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁丑",
+   "n": 13,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "亥巳亥",
+   "ds_label": "返吟-井栏",
+   "ds_sanc": "亥巳亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁丑",
+   "n": 13,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "卯戌巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "卯戌巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁丑",
+   "n": 13,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "卯亥未",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳丑酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁丑",
+   "n": 13,
+   "d": 9,
+   "old_label": "昴星",
+   "old_sanc": "午卯子",
+   "ds_label": "昴星",
+   "ds_sanc": "子辰戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁丑",
+   "n": 13,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "亥酉未",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥酉未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁丑",
+   "n": 13,
+   "d": 11,
+   "old_label": "重审",
+   "old_sanc": "子亥戌",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子亥戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊寅",
+   "n": 14,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊寅",
+   "n": 14,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "辰巳午",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰巳午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊寅",
+   "n": 14,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "辰午申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰午申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊寅",
+   "n": 14,
+   "d": 3,
+   "old_label": "涉害",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊寅",
+   "n": 14,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "昴星",
+   "ds_sanc": "丑午酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊寅",
+   "n": 14,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "子巳戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子巳戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊寅",
+   "n": 14,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "寅申寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊寅",
+   "n": 14,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "子未寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子未寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊寅",
+   "n": 14,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "戌午寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "戌午寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊寅",
+   "n": 14,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "亥申巳",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "寅亥申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊寅",
+   "n": 14,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊寅",
+   "n": 14,
+   "d": 11,
+   "old_label": "比用",
+   "old_sanc": "子亥戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子亥戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己卯",
+   "n": 15,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "卯子卯",
+   "ds_label": "伏吟",
+   "ds_sanc": "卯子午",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "己卯",
+   "n": 15,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "辰巳午",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰巳午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己卯",
+   "n": 15,
+   "d": 2,
+   "old_label": "遥克",
+   "old_sanc": "亥丑卯",
+   "ds_label": "遥克",
+   "ds_sanc": "亥丑卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己卯",
+   "n": 15,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "酉子卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉子卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己卯",
+   "n": 15,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "亥卯未",
+   "ds_label": "涉害",
+   "ds_sanc": "亥卯未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己卯",
+   "n": 15,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "巳戌卯",
+   "ds_label": "比用唯一",
+   "ds_sanc": "巳戌卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己卯",
+   "n": 15,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "卯酉卯",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "卯酉卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己卯",
+   "n": 15,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "戌巳子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "戌巳子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己卯",
+   "n": 15,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "卯亥未",
+   "ds_label": "涉害",
+   "ds_sanc": "未卯亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己卯",
+   "n": 15,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "子酉午",
+   "ds_label": "遥克",
+   "ds_sanc": "子酉午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己卯",
+   "n": 15,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "丑亥酉",
+   "ds_label": "涉害",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己卯",
+   "n": 15,
+   "d": 11,
+   "old_label": "重审",
+   "old_sanc": "丑子亥",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑子亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚辰",
+   "n": 16,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "申寅巳",
+   "ds_label": "伏吟",
+   "ds_sanc": "申寅巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚辰",
+   "n": 16,
+   "d": 1,
+   "old_label": "遥克",
+   "old_sanc": "午未申",
+   "ds_label": "遥克",
+   "ds_sanc": "午未申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚辰",
+   "n": 16,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "子寅辰",
+   "ds_label": "涉害",
+   "ds_sanc": "子寅辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚辰",
+   "n": 16,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "寅巳申",
+   "ds_label": "遥克",
+   "ds_sanc": "寅巳申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚辰",
+   "n": 16,
+   "d": 4,
+   "old_label": "元首",
+   "old_sanc": "辰申子",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "辰申子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚辰",
+   "n": 16,
+   "d": 5,
+   "old_label": "重审",
+   "old_sanc": "寅未子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "寅未子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚辰",
+   "n": 16,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "寅申寅",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "寅申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚辰",
+   "n": 16,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "戌巳子",
+   "ds_label": "涉害",
+   "ds_sanc": "戌巳子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚辰",
+   "n": 16,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "子申辰",
+   "ds_label": "涉害",
+   "ds_sanc": "子申辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚辰",
+   "n": 16,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚辰",
+   "n": 16,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "午辰寅",
+   "ds_label": "涉害",
+   "ds_sanc": "午辰寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚辰",
+   "n": 16,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "卯寅丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯寅丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛巳",
+   "n": 17,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛巳",
+   "n": 17,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "亥子丑",
+   "ds_label": "遥克",
+   "ds_sanc": "午未申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛巳",
+   "n": 17,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "子寅辰",
+   "ds_label": "遥克",
+   "ds_sanc": "寅辰午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛巳",
+   "n": 17,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛巳",
+   "n": 17,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "比用唯一",
+   "ds_sanc": "酉丑巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛巳",
+   "n": 17,
+   "d": 5,
+   "old_label": "涉害",
+   "old_sanc": "卯申丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "卯申丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛巳",
+   "n": 17,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛巳",
+   "n": 17,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "未寅酉",
+   "ds_label": "涉害",
+   "ds_sanc": "子未寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛巳",
+   "n": 17,
+   "d": 8,
+   "old_label": "遥克",
+   "old_sanc": "寅戌午",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "午寅戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛巳",
+   "n": 17,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "寅亥申",
+   "ds_label": "遥克",
+   "ds_sanc": "寅亥申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛巳",
+   "n": 17,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛巳",
+   "n": 17,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "卯寅丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯寅丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬午",
+   "n": 18,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "亥亥亥",
+   "ds_label": "伏吟",
+   "ds_sanc": "亥午子",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬午",
+   "n": 18,
+   "d": 1,
+   "old_label": "元首",
+   "old_sanc": "丑寅卯",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "丑寅卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬午",
+   "n": 18,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "申戌子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申戌子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬午",
+   "n": 18,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "酉子卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉子卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬午",
+   "n": 18,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "未亥卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "未亥卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬午",
+   "n": 18,
+   "d": 5,
+   "old_label": "涉害",
+   "old_sanc": "辰酉寅",
+   "ds_label": "涉害",
+   "ds_sanc": "亥辰酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬午",
+   "n": 18,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "午子午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬午",
+   "n": 18,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "午丑申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "午丑申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬午",
+   "n": 18,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "戌午寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "戌午寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬午",
+   "n": 18,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬午",
+   "n": 18,
+   "d": 10,
+   "old_label": "元首",
+   "old_sanc": "寅子戌",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "寅子戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬午",
+   "n": 18,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "戌酉申",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌酉申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸未",
+   "n": 19,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "未丑戌",
+   "ds_label": "伏吟",
+   "ds_sanc": "丑戌未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸未",
+   "n": 19,
+   "d": 1,
+   "old_label": "元首",
+   "old_sanc": "寅卯辰",
+   "ds_label": "昴星",
+   "ds_sanc": "申寅申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸未",
+   "n": 19,
+   "d": 2,
+   "old_label": "元首",
+   "old_sanc": "卯巳未",
+   "ds_label": "遥克",
+   "ds_sanc": "巳未酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸未",
+   "n": 19,
+   "d": 3,
+   "old_label": "昴星",
+   "old_sanc": "子卯午",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "辰未戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸未",
+   "n": 19,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "酉丑巳",
+   "ds_label": "涉害",
+   "ds_sanc": "亥卯未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸未",
+   "n": 19,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "巳戌卯",
+   "ds_label": "比用唯一",
+   "ds_sanc": "巳戌卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸未",
+   "n": 19,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "未丑未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸未",
+   "n": 19,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "卯戌巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "卯戌巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸未",
+   "n": 19,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "巳丑酉",
+   "ds_label": "涉害",
+   "ds_sanc": "巳丑酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸未",
+   "n": 19,
+   "d": 9,
+   "old_label": "昴星",
+   "old_sanc": "午卯子",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌未辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸未",
+   "n": 19,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "亥酉未",
+   "ds_label": "遥克",
+   "ds_sanc": "巳卯丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸未",
+   "n": 19,
+   "d": 11,
+   "old_label": "重审",
+   "old_sanc": "子亥戌",
+   "ds_label": "遥克",
+   "ds_sanc": "巳辰卯",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲申",
+   "n": 20,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "寅巳申",
+   "ds_label": "伏吟",
+   "ds_sanc": "寅巳申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲申",
+   "n": 20,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "辰巳午",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰巳午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲申",
+   "n": 20,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "辰午申",
+   "ds_label": "涉害",
+   "ds_sanc": "子寅辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲申",
+   "n": 20,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲申",
+   "n": 20,
+   "d": 4,
+   "old_label": "元首",
+   "old_sanc": "辰申子",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "辰申子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲申",
+   "n": 20,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "子巳戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子巳戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲申",
+   "n": 20,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "寅申寅",
+   "ds_label": "返吟-涉害",
+   "ds_sanc": "寅申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲申",
+   "n": 20,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "戌巳子",
+   "ds_label": "比用唯一",
+   "ds_sanc": "戌巳子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲申",
+   "n": 20,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "戌午寅",
+   "ds_label": "涉害",
+   "ds_sanc": "子申辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲申",
+   "n": 20,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲申",
+   "n": 20,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "戌申午",
+   "ds_label": "涉害",
+   "ds_sanc": "午辰寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲申",
+   "n": 20,
+   "d": 11,
+   "old_label": "比用",
+   "old_sanc": "子亥戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子亥戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙酉",
+   "n": 21,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "酉酉酉",
+   "ds_label": "伏吟",
+   "ds_sanc": "辰酉卯",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙酉",
+   "n": 21,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "亥子丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥子丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙酉",
+   "n": 21,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "申戌子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申戌子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙酉",
+   "n": 21,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "卯午酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "未戌丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙酉",
+   "n": 21,
+   "d": 4,
+   "old_label": "遥克",
+   "old_sanc": "子辰申",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "申子辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙酉",
+   "n": 21,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "未子巳",
+   "ds_label": "比用唯一",
+   "ds_sanc": "未子巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙酉",
+   "n": 21,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "卯酉卯",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "卯酉卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙酉",
+   "n": 21,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "亥午丑",
+   "ds_label": "比用唯一",
+   "ds_sanc": "亥午丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙酉",
+   "n": 21,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "子申辰",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳丑酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙酉",
+   "n": 21,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "午卯子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑戌未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙酉",
+   "n": 21,
+   "d": 10,
+   "old_label": "元首",
+   "old_sanc": "寅子戌",
+   "ds_label": "遥克",
+   "ds_sanc": "未巳卯",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙酉",
+   "n": 21,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "卯寅丑",
+   "ds_label": "遥克",
+   "ds_sanc": "申未午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丙戌",
+   "n": 22,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙戌",
+   "n": 22,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "亥子丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥子丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙戌",
+   "n": 22,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "子寅辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子寅辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙戌",
+   "n": 22,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙戌",
+   "n": 22,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉丑巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙戌",
+   "n": 22,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "申丑午",
+   "ds_label": "比用唯一",
+   "ds_sanc": "申丑午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙戌",
+   "n": 22,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙戌",
+   "n": 22,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "子未寅",
+   "ds_label": "涉害",
+   "ds_sanc": "子未寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙戌",
+   "n": 22,
+   "d": 8,
+   "old_label": "遥克",
+   "old_sanc": "酉巳丑",
+   "ds_label": "遥克",
+   "ds_sanc": "酉巳丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙戌",
+   "n": 22,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "亥申巳",
+   "ds_label": "遥克",
+   "ds_sanc": "亥申巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙戌",
+   "n": 22,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙戌",
+   "n": 22,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "卯寅丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯寅丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁亥",
+   "n": 23,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "亥亥亥",
+   "ds_label": "伏吟",
+   "ds_sanc": "亥未丑",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁亥",
+   "n": 23,
+   "d": 1,
+   "old_label": "元首",
+   "old_sanc": "丑寅卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申酉戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁亥",
+   "n": 23,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "丑卯巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉亥丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁亥",
+   "n": 23,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "寅巳申",
+   "ds_label": "昴星",
+   "ds_sanc": "午戌寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁亥",
+   "n": 23,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "亥卯未",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "未亥卯",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁亥",
+   "n": 23,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "巳戌卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "巳戌卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁亥",
+   "n": 23,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁亥",
+   "n": 23,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "午丑申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "午丑申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁亥",
+   "n": 23,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "卯亥未",
+   "ds_label": "涉害",
+   "ds_sanc": "未卯亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁亥",
+   "n": 23,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁亥",
+   "n": 23,
+   "d": 10,
+   "old_label": "遥克",
+   "old_sanc": "卯丑亥",
+   "ds_label": "遥克",
+   "ds_sanc": "酉未巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁亥",
+   "n": 23,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "戌酉申",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌酉申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊子",
+   "n": 24,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊子",
+   "n": 24,
+   "d": 1,
+   "old_label": "比用",
+   "old_sanc": "寅卯辰",
+   "ds_label": "比用唯一",
+   "ds_sanc": "寅卯辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊子",
+   "n": 24,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "辰午申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰午申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊子",
+   "n": 24,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "遥克",
+   "ds_sanc": "卯午酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊子",
+   "n": 24,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "辰申子",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊子",
+   "n": 24,
+   "d": 5,
+   "old_label": "重审",
+   "old_sanc": "巳戌卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "巳戌卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊子",
+   "n": 24,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "午子午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊子",
+   "n": 24,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "子未寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子未寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊子",
+   "n": 24,
+   "d": 8,
+   "old_label": "遥克",
+   "old_sanc": "申辰子",
+   "ds_label": "昴星",
+   "ds_sanc": "巳申丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊子",
+   "n": 24,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "午卯子",
+   "ds_label": "涉害",
+   "ds_sanc": "寅亥申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊子",
+   "n": 24,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊子",
+   "n": 24,
+   "d": 11,
+   "old_label": "比用",
+   "old_sanc": "戌酉申",
+   "ds_label": "比用唯一",
+   "ds_sanc": "戌酉申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己丑",
+   "n": 25,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "丑戌未",
+   "ds_label": "伏吟",
+   "ds_sanc": "丑戌未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己丑",
+   "n": 25,
+   "d": 1,
+   "old_label": "元首",
+   "old_sanc": "寅卯辰",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "寅卯辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己丑",
+   "n": 25,
+   "d": 2,
+   "old_label": "元首",
+   "old_sanc": "卯巳未",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯巳未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己丑",
+   "n": 25,
+   "d": 3,
+   "old_label": "昴星",
+   "old_sanc": "子卯午",
+   "ds_label": "昴星",
+   "ds_sanc": "午戌辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己丑",
+   "n": 25,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "亥卯未",
+   "ds_label": "涉害",
+   "ds_sanc": "亥卯未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己丑",
+   "n": 25,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "巳戌卯",
+   "ds_label": "比用唯一",
+   "ds_sanc": "巳戌卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己丑",
+   "n": 25,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "亥巳亥",
+   "ds_label": "返吟-井栏",
+   "ds_sanc": "亥巳亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己丑",
+   "n": 25,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "卯戌巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "卯戌巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己丑",
+   "n": 25,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "卯亥未",
+   "ds_label": "涉害",
+   "ds_sanc": "巳丑酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己丑",
+   "n": 25,
+   "d": 9,
+   "old_label": "昴星",
+   "old_sanc": "午卯子",
+   "ds_label": "昴星",
+   "ds_sanc": "子辰戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己丑",
+   "n": 25,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "亥酉未",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥酉未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己丑",
+   "n": 25,
+   "d": 11,
+   "old_label": "重审",
+   "old_sanc": "子亥戌",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子亥戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚寅",
+   "n": 26,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "申寅巳",
+   "ds_label": "伏吟",
+   "ds_sanc": "申寅巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚寅",
+   "n": 26,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "辰巳午",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰巳午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚寅",
+   "n": 26,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "子寅辰",
+   "ds_label": "涉害",
+   "ds_sanc": "子寅辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚寅",
+   "n": 26,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚寅",
+   "n": 26,
+   "d": 4,
+   "old_label": "元首",
+   "old_sanc": "辰申子",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "辰申子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚寅",
+   "n": 26,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "子巳戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子巳戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚寅",
+   "n": 26,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "寅申寅",
+   "ds_label": "返吟-涉害",
+   "ds_sanc": "寅申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚寅",
+   "n": 26,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "戌巳子",
+   "ds_label": "比用唯一",
+   "ds_sanc": "戌巳子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚寅",
+   "n": 26,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "子申辰",
+   "ds_label": "涉害",
+   "ds_sanc": "子申辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚寅",
+   "n": 26,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚寅",
+   "n": 26,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "午辰寅",
+   "ds_label": "涉害",
+   "ds_sanc": "午辰寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚寅",
+   "n": 26,
+   "d": 11,
+   "old_label": "比用",
+   "old_sanc": "子亥戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子亥戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛卯",
+   "n": 27,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "卯子卯",
+   "ds_label": "伏吟",
+   "ds_sanc": "卯子午",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛卯",
+   "n": 27,
+   "d": 1,
+   "old_label": "比用",
+   "old_sanc": "亥子丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰巳午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛卯",
+   "n": 27,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "子寅辰",
+   "ds_label": "遥克",
+   "ds_sanc": "巳未酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛卯",
+   "n": 27,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "酉子卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉子卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛卯",
+   "n": 27,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "未亥卯",
+   "ds_label": "涉害",
+   "ds_sanc": "亥卯未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛卯",
+   "n": 27,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "卯申丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "卯申丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛卯",
+   "n": 27,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "卯酉卯",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "卯酉卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛卯",
+   "n": 27,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "戌巳子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "戌巳子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛卯",
+   "n": 27,
+   "d": 8,
+   "old_label": "元首",
+   "old_sanc": "未卯亥",
+   "ds_label": "比用唯一",
+   "ds_sanc": "未卯亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛卯",
+   "n": 27,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "子酉午",
+   "ds_label": "昴星",
+   "ds_sanc": "子未子",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛卯",
+   "n": 27,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "丑亥酉",
+   "ds_label": "涉害",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛卯",
+   "n": 27,
+   "d": 11,
+   "old_label": "重审",
+   "old_sanc": "丑子亥",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑子亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬辰",
+   "n": 28,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "亥亥亥",
+   "ds_label": "伏吟",
+   "ds_sanc": "亥辰戌",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬辰",
+   "n": 28,
+   "d": 1,
+   "old_label": "元首",
+   "old_sanc": "丑寅卯",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "丑寅卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬辰",
+   "n": 28,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "申戌子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申戌子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬辰",
+   "n": 28,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "戌丑辰",
+   "ds_label": "遥克",
+   "ds_sanc": "戌丑辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬辰",
+   "n": 28,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "未亥卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "未亥卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬辰",
+   "n": 28,
+   "d": 5,
+   "old_label": "重审",
+   "old_sanc": "寅未子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "寅未子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬辰",
+   "n": 28,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬辰",
+   "n": 28,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "午丑申",
+   "ds_label": "涉害",
+   "ds_sanc": "亥午丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬辰",
+   "n": 28,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "子申辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子申辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬辰",
+   "n": 28,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬辰",
+   "n": 28,
+   "d": 10,
+   "old_label": "元首",
+   "old_sanc": "寅子戌",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "寅子戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬辰",
+   "n": 28,
+   "d": 11,
+   "old_label": "比用",
+   "old_sanc": "戌酉申",
+   "ds_label": "比用唯一",
+   "ds_sanc": "戌酉申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸巳",
+   "n": 29,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "丑戌未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸巳",
+   "n": 29,
+   "d": 1,
+   "old_label": "元首",
+   "old_sanc": "寅卯辰",
+   "ds_label": "遥克",
+   "ds_sanc": "未申酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸巳",
+   "n": 29,
+   "d": 2,
+   "old_label": "元首",
+   "old_sanc": "卯巳未",
+   "ds_label": "遥克",
+   "ds_sanc": "未酉亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸巳",
+   "n": 29,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸巳",
+   "n": 29,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "酉丑巳",
+   "ds_label": "涉害",
+   "ds_sanc": "巳酉丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸巳",
+   "n": 29,
+   "d": 5,
+   "old_label": "涉害",
+   "old_sanc": "亥辰酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "午亥辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸巳",
+   "n": 29,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸巳",
+   "n": 29,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "卯戌巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "卯戌巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸巳",
+   "n": 29,
+   "d": 8,
+   "old_label": "元首",
+   "old_sanc": "巳丑酉",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳丑酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸巳",
+   "n": 29,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "寅亥申",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌未辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸巳",
+   "n": 29,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "亥酉未",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸巳",
+   "n": 29,
+   "d": 11,
+   "old_label": "重审",
+   "old_sanc": "子亥戌",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯寅丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲午",
+   "n": 30,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "寅巳申",
+   "ds_label": "伏吟",
+   "ds_sanc": "寅巳申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲午",
+   "n": 30,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "辰巳午",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰巳午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲午",
+   "n": 30,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "辰午申",
+   "ds_label": "涉害",
+   "ds_sanc": "申戌子",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲午",
+   "n": 30,
+   "d": 3,
+   "old_label": "比用",
+   "old_sanc": "申亥寅",
+   "ds_label": "比用唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲午",
+   "n": 30,
+   "d": 4,
+   "old_label": "元首",
+   "old_sanc": "寅午戌",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "寅午戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲午",
+   "n": 30,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "子巳戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子巳戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲午",
+   "n": 30,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "寅申寅",
+   "ds_label": "返吟-涉害",
+   "ds_sanc": "午子午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲午",
+   "n": 30,
+   "d": 7,
+   "old_label": "元首",
+   "old_sanc": "酉辰亥",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "酉辰亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲午",
+   "n": 30,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "戌午寅",
+   "ds_label": "涉害",
+   "ds_sanc": "戌午寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲午",
+   "n": 30,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "申巳寅",
+   "ds_label": "遥克",
+   "ds_sanc": "申巳寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲午",
+   "n": 30,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "戌申午",
+   "ds_label": "涉害",
+   "ds_sanc": "戌申午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲午",
+   "n": 30,
+   "d": 11,
+   "old_label": "比用",
+   "old_sanc": "子亥戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子亥戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙未",
+   "n": 31,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "未丑戌",
+   "ds_label": "伏吟",
+   "ds_sanc": "辰未丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙未",
+   "n": 31,
+   "d": 1,
+   "old_label": "昴星",
+   "old_sanc": "戌亥子",
+   "ds_label": "遥克",
+   "ds_sanc": "酉戌亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙未",
+   "n": 31,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "申戌子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申戌子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙未",
+   "n": 31,
+   "d": 3,
+   "old_label": "别责",
+   "old_sanc": "寅巳申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "未戌丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙未",
+   "n": 31,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "亥卯未",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥卯未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙未",
+   "n": 31,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "巳戌卯",
+   "ds_label": "比用唯一",
+   "ds_sanc": "巳戌卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙未",
+   "n": 31,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "戌辰戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙未",
+   "n": 31,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "亥午丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "午丑申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙未",
+   "n": 31,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "子申辰",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯亥未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙未",
+   "n": 31,
+   "d": 9,
+   "old_label": "别责",
+   "old_sanc": "申巳寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑戌未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙未",
+   "n": 31,
+   "d": 10,
+   "old_label": "元首",
+   "old_sanc": "寅子戌",
+   "ds_label": "昴星",
+   "ds_sanc": "亥寅巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙未",
+   "n": 31,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "卯寅丑",
+   "ds_label": "昴星",
+   "ds_sanc": "戌卯午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丙申",
+   "n": 32,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙申",
+   "n": 32,
+   "d": 1,
+   "old_label": "遥克",
+   "old_sanc": "酉戌亥",
+   "ds_label": "遥克",
+   "ds_sanc": "酉戌亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙申",
+   "n": 32,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "子寅辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子寅辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙申",
+   "n": 32,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙申",
+   "n": 32,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉丑巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙申",
+   "n": 32,
+   "d": 5,
+   "old_label": "元首",
+   "old_sanc": "卯申丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯申丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙申",
+   "n": 32,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "寅申寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丙申",
+   "n": 32,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "戌巳子",
+   "ds_label": "比用唯一",
+   "ds_sanc": "戌巳子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙申",
+   "n": 32,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "子申辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子申辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙申",
+   "n": 32,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙申",
+   "n": 32,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙申",
+   "n": 32,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "卯寅丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯寅丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁酉",
+   "n": 33,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "酉酉酉",
+   "ds_label": "伏吟",
+   "ds_sanc": "酉未丑",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁酉",
+   "n": 33,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "亥子丑",
+   "ds_label": "比用唯一",
+   "ds_sanc": "亥子丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁酉",
+   "n": 33,
+   "d": 2,
+   "old_label": "元首",
+   "old_sanc": "丑卯巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉亥丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁酉",
+   "n": 33,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "卯午酉",
+   "ds_label": "遥克",
+   "ds_sanc": "子卯午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁酉",
+   "n": 33,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "亥卯未",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "亥卯未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁酉",
+   "n": 33,
+   "d": 5,
+   "old_label": "涉害",
+   "old_sanc": "巳戌卯",
+   "ds_label": "涉害",
+   "ds_sanc": "寅未子",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁酉",
+   "n": 33,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "卯酉卯",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "卯酉卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁酉",
+   "n": 33,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "亥午丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥午丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁酉",
+   "n": 33,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "卯亥未",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳丑酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁酉",
+   "n": 33,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "午卯子",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "午卯子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁酉",
+   "n": 33,
+   "d": 10,
+   "old_label": "遥克",
+   "old_sanc": "卯丑亥",
+   "ds_label": "昴星",
+   "ds_sanc": "亥巳未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁酉",
+   "n": 33,
+   "d": 11,
+   "old_label": "昴星",
+   "old_sanc": "申未午",
+   "ds_label": "遥克",
+   "ds_sanc": "申未午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊戌",
+   "n": 34,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊戌",
+   "n": 34,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "亥子丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥子丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊戌",
+   "n": 34,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "子寅辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子寅辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊戌",
+   "n": 34,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "遥克",
+   "ds_sanc": "亥寅巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊戌",
+   "n": 34,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "寅午戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊戌",
+   "n": 34,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "申丑午",
+   "ds_label": "比用唯一",
+   "ds_sanc": "申丑午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊戌",
+   "n": 34,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-涉害",
+   "ds_sanc": "亥巳亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊戌",
+   "n": 34,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "子未寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子未寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊戌",
+   "n": 34,
+   "d": 8,
+   "old_label": "遥克",
+   "old_sanc": "酉巳丑",
+   "ds_label": "遥克",
+   "ds_sanc": "寅戌午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊戌",
+   "n": 34,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "亥申巳",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "寅亥申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊戌",
+   "n": 34,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊戌",
+   "n": 34,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "卯寅丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯寅丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己亥",
+   "n": 35,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "亥亥亥",
+   "ds_label": "伏吟",
+   "ds_sanc": "亥未丑",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "己亥",
+   "n": 35,
+   "d": 1,
+   "old_label": "元首",
+   "old_sanc": "丑寅卯",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "丑寅卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己亥",
+   "n": 35,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "丑卯巳",
+   "ds_label": "涉害",
+   "ds_sanc": "丑卯巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己亥",
+   "n": 35,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "寅巳申",
+   "ds_label": "遥克",
+   "ds_sanc": "寅巳申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己亥",
+   "n": 35,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "亥卯未",
+   "ds_label": "涉害",
+   "ds_sanc": "亥卯未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己亥",
+   "n": 35,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "巳戌卯",
+   "ds_label": "比用唯一",
+   "ds_sanc": "巳戌卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己亥",
+   "n": 35,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己亥",
+   "n": 35,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "午丑申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "午丑申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己亥",
+   "n": 35,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "卯亥未",
+   "ds_label": "涉害",
+   "ds_sanc": "未卯亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己亥",
+   "n": 35,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己亥",
+   "n": 35,
+   "d": 10,
+   "old_label": "遥克",
+   "old_sanc": "卯丑亥",
+   "ds_label": "遥克",
+   "ds_sanc": "卯丑亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己亥",
+   "n": 35,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "戌酉申",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌酉申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚子",
+   "n": 36,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "申寅巳",
+   "ds_label": "伏吟",
+   "ds_sanc": "申寅巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚子",
+   "n": 36,
+   "d": 1,
+   "old_label": "比用",
+   "old_sanc": "寅卯辰",
+   "ds_label": "比用唯一",
+   "ds_sanc": "寅卯辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚子",
+   "n": 36,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "子寅辰",
+   "ds_label": "涉害",
+   "ds_sanc": "子寅辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚子",
+   "n": 36,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "午酉子",
+   "ds_label": "遥克",
+   "ds_sanc": "午酉子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚子",
+   "n": 36,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "辰申子",
+   "ds_label": "涉害",
+   "ds_sanc": "辰申子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚子",
+   "n": 36,
+   "d": 5,
+   "old_label": "重审",
+   "old_sanc": "巳戌卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "巳戌卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚子",
+   "n": 36,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "寅申寅",
+   "ds_label": "返吟-涉害",
+   "ds_sanc": "午子午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "庚子",
+   "n": 36,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "戌巳子",
+   "ds_label": "比用唯一",
+   "ds_sanc": "戌巳子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚子",
+   "n": 36,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "子申辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子申辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚子",
+   "n": 36,
+   "d": 9,
+   "old_label": "比用",
+   "old_sanc": "午卯子",
+   "ds_label": "比用唯一",
+   "ds_sanc": "午卯子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚子",
+   "n": 36,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "午辰寅",
+   "ds_label": "涉害",
+   "ds_sanc": "午辰寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚子",
+   "n": 36,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "戌酉申",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌酉申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛丑",
+   "n": 37,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "丑戌未",
+   "ds_label": "伏吟",
+   "ds_sanc": "丑戌未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛丑",
+   "n": 37,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "亥子丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "寅卯辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛丑",
+   "n": 37,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "子寅辰",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯巳未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛丑",
+   "n": 37,
+   "d": 3,
+   "old_label": "别责",
+   "old_sanc": "申亥寅",
+   "ds_label": "别责-候选",
+   "ds_sanc": null,
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛丑",
+   "n": 37,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "比用唯一",
+   "ds_sanc": "酉丑巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛丑",
+   "n": 37,
+   "d": 5,
+   "old_label": "涉害",
+   "old_sanc": "卯申丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "卯申丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛丑",
+   "n": 37,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "亥巳亥",
+   "ds_label": "返吟-井栏",
+   "ds_sanc": "亥巳亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛丑",
+   "n": 37,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "卯戌巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "卯戌巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛丑",
+   "n": 37,
+   "d": 8,
+   "old_label": "元首",
+   "old_sanc": "巳丑酉",
+   "ds_label": "比用唯一",
+   "ds_sanc": "巳丑酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛丑",
+   "n": 37,
+   "d": 9,
+   "old_label": "别责",
+   "old_sanc": "寅亥申",
+   "ds_label": "昴星",
+   "ds_sanc": "子未戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛丑",
+   "n": 37,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "亥酉未",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥酉未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛丑",
+   "n": 37,
+   "d": 11,
+   "old_label": "重审",
+   "old_sanc": "子亥戌",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子亥戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬寅",
+   "n": 38,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "亥亥亥",
+   "ds_label": "伏吟",
+   "ds_sanc": "亥寅巳",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬寅",
+   "n": 38,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "辰巳午",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰巳午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬寅",
+   "n": 38,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "辰午申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰午申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬寅",
+   "n": 38,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬寅",
+   "n": 38,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "未亥卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "未亥卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬寅",
+   "n": 38,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "子巳戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子巳戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬寅",
+   "n": 38,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "寅申寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬寅",
+   "n": 38,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "午丑申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "午丑申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬寅",
+   "n": 38,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "戌午寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "戌午寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬寅",
+   "n": 38,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬寅",
+   "n": 38,
+   "d": 10,
+   "old_label": "元首",
+   "old_sanc": "戌申午",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌申午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬寅",
+   "n": 38,
+   "d": 11,
+   "old_label": "比用",
+   "old_sanc": "子亥戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子亥戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸卯",
+   "n": 39,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "卯子卯",
+   "ds_label": "伏吟",
+   "ds_sanc": "丑戌未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸卯",
+   "n": 39,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "辰巳午",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰巳午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸卯",
+   "n": 39,
+   "d": 2,
+   "old_label": "元首",
+   "old_sanc": "卯巳未",
+   "ds_label": "遥克",
+   "ds_sanc": "未酉亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸卯",
+   "n": 39,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "酉子卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉子卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸卯",
+   "n": 39,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "酉丑巳",
+   "ds_label": "涉害",
+   "ds_sanc": "亥卯未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸卯",
+   "n": 39,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "亥辰酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "午亥辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸卯",
+   "n": 39,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "卯酉卯",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "卯酉卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸卯",
+   "n": 39,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "卯戌巳",
+   "ds_label": "比用唯一",
+   "ds_sanc": "卯戌巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸卯",
+   "n": 39,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "巳丑酉",
+   "ds_label": "涉害",
+   "ds_sanc": "未卯亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸卯",
+   "n": 39,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "子酉午",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌未辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸卯",
+   "n": 39,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "亥酉未",
+   "ds_label": "涉害",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸卯",
+   "n": 39,
+   "d": 11,
+   "old_label": "比用",
+   "old_sanc": "丑子亥",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑子亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲辰",
+   "n": 40,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "寅巳申",
+   "ds_label": "伏吟",
+   "ds_sanc": "寅巳申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲辰",
+   "n": 40,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "辰巳午",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰巳午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲辰",
+   "n": 40,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "辰午申",
+   "ds_label": "涉害",
+   "ds_sanc": "申戌子",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲辰",
+   "n": 40,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲辰",
+   "n": 40,
+   "d": 4,
+   "old_label": "遥克",
+   "old_sanc": "申子辰",
+   "ds_label": "遥克",
+   "ds_sanc": "申子辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲辰",
+   "n": 40,
+   "d": 5,
+   "old_label": "涉害",
+   "old_sanc": "子巳戌",
+   "ds_label": "涉害",
+   "ds_sanc": "子巳戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲辰",
+   "n": 40,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "寅申寅",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "寅申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲辰",
+   "n": 40,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "午丑申",
+   "ds_label": "比用唯一",
+   "ds_sanc": "午丑申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲辰",
+   "n": 40,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "戌午寅",
+   "ds_label": "涉害",
+   "ds_sanc": "子申辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲辰",
+   "n": 40,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "申巳寅",
+   "ds_label": "遥克",
+   "ds_sanc": "申巳寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲辰",
+   "n": 40,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "戌申午",
+   "ds_label": "涉害",
+   "ds_sanc": "戌申午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲辰",
+   "n": 40,
+   "d": 11,
+   "old_label": "比用",
+   "old_sanc": "子亥戌",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子亥戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙巳",
+   "n": 41,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "辰巳申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙巳",
+   "n": 41,
+   "d": 1,
+   "old_label": "别责",
+   "old_sanc": "戌亥子",
+   "ds_label": "遥克",
+   "ds_sanc": "未申酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙巳",
+   "n": 41,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "申戌子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申戌子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙巳",
+   "n": 41,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "比用唯一",
+   "ds_sanc": "未戌丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙巳",
+   "n": 41,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉丑巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙巳",
+   "n": 41,
+   "d": 5,
+   "old_label": "重审",
+   "old_sanc": "寅未子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "寅未子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙巳",
+   "n": 41,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙巳",
+   "n": 41,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "亥午丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "午丑申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙巳",
+   "n": 41,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "子申辰",
+   "ds_label": "遥克",
+   "ds_sanc": "酉巳丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙巳",
+   "n": 41,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "寅亥申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑戌未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙巳",
+   "n": 41,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙巳",
+   "n": 41,
+   "d": 11,
+   "old_label": "涉害",
+   "old_sanc": "卯寅丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯寅丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙午",
+   "n": 42,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙午",
+   "n": 42,
+   "d": 1,
+   "old_label": "遥克",
+   "old_sanc": "申酉戌",
+   "ds_label": "遥克",
+   "ds_sanc": "申酉戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙午",
+   "n": 42,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "申戌子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申戌子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙午",
+   "n": 42,
+   "d": 3,
+   "old_label": "比用",
+   "old_sanc": "申亥寅",
+   "ds_label": "比用唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙午",
+   "n": 42,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉丑巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙午",
+   "n": 42,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "辰酉寅",
+   "ds_label": "比用唯一",
+   "ds_sanc": "辰酉寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙午",
+   "n": 42,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "午子午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丙午",
+   "n": 42,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "子未寅",
+   "ds_label": "比用唯一",
+   "ds_sanc": "子未寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙午",
+   "n": 42,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "戌午寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "戌午寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙午",
+   "n": 42,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "子酉午",
+   "ds_label": "遥克",
+   "ds_sanc": "子酉午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙午",
+   "n": 42,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙午",
+   "n": 42,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "卯寅丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯寅丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁未",
+   "n": 43,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "未丑戌",
+   "ds_label": "伏吟",
+   "ds_sanc": "未丑戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁未",
+   "n": 43,
+   "d": 1,
+   "old_label": "八专",
+   "old_sanc": "申酉戌",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申酉戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁未",
+   "n": 43,
+   "d": 2,
+   "old_label": "遥克",
+   "old_sanc": "亥丑卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉亥丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁未",
+   "n": 43,
+   "d": 3,
+   "old_label": "八专",
+   "old_sanc": "戌丑辰",
+   "ds_label": "八专",
+   "ds_sanc": "亥戌戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁未",
+   "n": 43,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "亥卯未",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥卯未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁未",
+   "n": 43,
+   "d": 5,
+   "old_label": "涉害",
+   "old_sanc": "巳戌卯",
+   "ds_label": "涉害",
+   "ds_sanc": "子巳戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁未",
+   "n": 43,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-井栏",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁未",
+   "n": 43,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "酉辰亥",
+   "ds_label": "涉害",
+   "ds_sanc": "酉辰亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁未",
+   "n": 43,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "卯亥未",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯亥未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁未",
+   "n": 43,
+   "d": 9,
+   "old_label": "八专",
+   "old_sanc": "辰丑戌",
+   "ds_label": "八专",
+   "ds_sanc": "亥辰辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁未",
+   "n": 43,
+   "d": 10,
+   "old_label": "遥克",
+   "old_sanc": "卯丑亥",
+   "ds_label": "八专",
+   "ds_sanc": "丑巳巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁未",
+   "n": 43,
+   "d": 11,
+   "old_label": "八专",
+   "old_sanc": "午巳辰",
+   "ds_label": "八专",
+   "ds_sanc": "卯午午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊申",
+   "n": 44,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊申",
+   "n": 44,
+   "d": 1,
+   "old_label": "遥克",
+   "old_sanc": "酉戌亥",
+   "ds_label": "昴星",
+   "ds_sanc": "戌酉午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊申",
+   "n": 44,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "子寅辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子寅辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊申",
+   "n": 44,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "遥克",
+   "ds_sanc": "寅巳申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊申",
+   "n": 44,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "辰申子",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊申",
+   "n": 44,
+   "d": 5,
+   "old_label": "元首",
+   "old_sanc": "卯申丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯申丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊申",
+   "n": 44,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "寅申寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊申",
+   "n": 44,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "戌巳子",
+   "ds_label": "涉害",
+   "ds_sanc": "子未寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊申",
+   "n": 44,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "子申辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子申辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊申",
+   "n": 44,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "比用唯一",
+   "ds_sanc": "寅亥申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊申",
+   "n": 44,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊申",
+   "n": 44,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "卯寅丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯寅丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己酉",
+   "n": 45,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "酉酉酉",
+   "ds_label": "伏吟",
+   "ds_sanc": "酉未丑",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "己酉",
+   "n": 45,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "亥子丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥子丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己酉",
+   "n": 45,
+   "d": 2,
+   "old_label": "元首",
+   "old_sanc": "丑卯巳",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "丑卯巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己酉",
+   "n": 45,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "卯午酉",
+   "ds_label": "遥克",
+   "ds_sanc": "卯午酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己酉",
+   "n": 45,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "亥卯未",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥卯未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己酉",
+   "n": 45,
+   "d": 5,
+   "old_label": "涉害",
+   "old_sanc": "巳戌卯",
+   "ds_label": "涉害",
+   "ds_sanc": "子巳戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己酉",
+   "n": 45,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "卯酉卯",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "卯酉卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己酉",
+   "n": 45,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "亥午丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥午丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己酉",
+   "n": 45,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "卯亥未",
+   "ds_label": "涉害",
+   "ds_sanc": "巳丑酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己酉",
+   "n": 45,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "午卯子",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "午卯子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己酉",
+   "n": 45,
+   "d": 10,
+   "old_label": "遥克",
+   "old_sanc": "卯丑亥",
+   "ds_label": "遥克",
+   "ds_sanc": "卯丑亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己酉",
+   "n": 45,
+   "d": 11,
+   "old_label": "昴星",
+   "old_sanc": "申未午",
+   "ds_label": "昴星",
+   "ds_sanc": "戌午申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "庚戌",
+   "n": 46,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "申寅巳",
+   "ds_label": "伏吟",
+   "ds_sanc": "申寅巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚戌",
+   "n": 46,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "亥子丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥子丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚戌",
+   "n": 46,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "子寅辰",
+   "ds_label": "涉害",
+   "ds_sanc": "子寅辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚戌",
+   "n": 46,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "寅巳申",
+   "ds_label": "遥克",
+   "ds_sanc": "寅巳申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚戌",
+   "n": 46,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "辰申子",
+   "ds_label": "涉害",
+   "ds_sanc": "寅午戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "庚戌",
+   "n": 46,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "申丑午",
+   "ds_label": "比用唯一",
+   "ds_sanc": "申丑午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚戌",
+   "n": 46,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "寅申寅",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "寅申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚戌",
+   "n": 46,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "戌巳子",
+   "ds_label": "比用唯一",
+   "ds_sanc": "戌巳子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚戌",
+   "n": 46,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "子申辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子申辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚戌",
+   "n": 46,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚戌",
+   "n": 46,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "午辰寅",
+   "ds_label": "涉害",
+   "ds_sanc": "午辰寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚戌",
+   "n": 46,
+   "d": 11,
+   "old_label": "遥克",
+   "old_sanc": "午巳辰",
+   "ds_label": "遥克",
+   "ds_sanc": "午巳辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛亥",
+   "n": 47,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "亥亥亥",
+   "ds_label": "伏吟",
+   "ds_sanc": "亥戌未",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛亥",
+   "n": 47,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "亥子丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "丑寅卯",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛亥",
+   "n": 47,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "子寅辰",
+   "ds_label": "涉害",
+   "ds_sanc": "丑卯巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛亥",
+   "n": 47,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "寅巳申",
+   "ds_label": "遥克",
+   "ds_sanc": "巳申亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛亥",
+   "n": 47,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "未亥卯",
+   "ds_label": "比用唯一",
+   "ds_sanc": "未亥卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛亥",
+   "n": 47,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "卯申丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "卯申丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛亥",
+   "n": 47,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛亥",
+   "n": 47,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "午丑申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "午丑申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛亥",
+   "n": 47,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "未卯亥",
+   "ds_label": "涉害",
+   "ds_sanc": "未卯亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛亥",
+   "n": 47,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛亥",
+   "n": 47,
+   "d": 10,
+   "old_label": "元首",
+   "old_sanc": "午辰寅",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "午辰寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛亥",
+   "n": 47,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "戌酉申",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌酉申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬子",
+   "n": 48,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "亥亥亥",
+   "ds_label": "伏吟",
+   "ds_sanc": "亥子卯",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬子",
+   "n": 48,
+   "d": 1,
+   "old_label": "比用",
+   "old_sanc": "寅卯辰",
+   "ds_label": "比用唯一",
+   "ds_sanc": "寅卯辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬子",
+   "n": 48,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "辰午申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰午申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬子",
+   "n": 48,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "午酉子",
+   "ds_label": "遥克",
+   "ds_sanc": "午酉子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬子",
+   "n": 48,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "未亥卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "未亥卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬子",
+   "n": 48,
+   "d": 5,
+   "old_label": "重审",
+   "old_sanc": "巳戌卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "巳戌卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬子",
+   "n": 48,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "午子午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬子",
+   "n": 48,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "午丑申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "午丑申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬子",
+   "n": 48,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "未卯亥",
+   "ds_label": "涉害",
+   "ds_sanc": "未卯亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬子",
+   "n": 48,
+   "d": 9,
+   "old_label": "比用",
+   "old_sanc": "午卯子",
+   "ds_label": "比用唯一",
+   "ds_sanc": "午卯子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬子",
+   "n": 48,
+   "d": 10,
+   "old_label": "元首",
+   "old_sanc": "戌申午",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌申午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬子",
+   "n": 48,
+   "d": 11,
+   "old_label": "涉害",
+   "old_sanc": "戌酉申",
+   "ds_label": "涉害",
+   "ds_sanc": "戌酉申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸丑",
+   "n": 49,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "丑戌未",
+   "ds_label": "伏吟",
+   "ds_sanc": "丑戌未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸丑",
+   "n": 49,
+   "d": 1,
+   "old_label": "涉害",
+   "old_sanc": "寅卯辰",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "寅卯辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸丑",
+   "n": 49,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "卯巳未",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯巳未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸丑",
+   "n": 49,
+   "d": 3,
+   "old_label": "八专",
+   "old_sanc": "辰未戌",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "辰未戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸丑",
+   "n": 49,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "酉丑巳",
+   "ds_label": "涉害",
+   "ds_sanc": "巳酉丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸丑",
+   "n": 49,
+   "d": 5,
+   "old_label": "涉害",
+   "old_sanc": "亥辰酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "午亥辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸丑",
+   "n": 49,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "亥巳亥",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "未丑未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸丑",
+   "n": 49,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "卯戌巳",
+   "ds_label": "涉害",
+   "ds_sanc": "卯戌巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸丑",
+   "n": 49,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "巳丑酉",
+   "ds_label": "涉害",
+   "ds_sanc": "巳丑酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸丑",
+   "n": 49,
+   "d": 9,
+   "old_label": "八专",
+   "old_sanc": "戌未辰",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌未辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸丑",
+   "n": 49,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "亥酉未",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥酉未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸丑",
+   "n": 49,
+   "d": 11,
+   "old_label": "涉害",
+   "old_sanc": "子亥戌",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子亥戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲寅",
+   "n": 50,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "寅巳申",
+   "ds_label": "伏吟",
+   "ds_sanc": "寅巳申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲寅",
+   "n": 50,
+   "d": 1,
+   "old_label": "涉害",
+   "old_sanc": "辰巳午",
+   "ds_label": "涉害",
+   "ds_sanc": "辰巳午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲寅",
+   "n": 50,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "辰午申",
+   "ds_label": "涉害",
+   "ds_sanc": "辰午申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲寅",
+   "n": 50,
+   "d": 3,
+   "old_label": "涉害",
+   "old_sanc": "申亥寅",
+   "ds_label": "涉害",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲寅",
+   "n": 50,
+   "d": 4,
+   "old_label": "遥克",
+   "old_sanc": "戌寅午",
+   "ds_label": "八专",
+   "ds_sanc": "申午午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲寅",
+   "n": 50,
+   "d": 5,
+   "old_label": "涉害",
+   "old_sanc": "子巳戌",
+   "ds_label": "涉害",
+   "ds_sanc": "子巳戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲寅",
+   "n": 50,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "寅申寅",
+   "ds_label": "返吟-涉害",
+   "ds_sanc": "寅申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲寅",
+   "n": 50,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "酉辰亥",
+   "ds_label": "涉害",
+   "ds_sanc": "酉辰亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲寅",
+   "n": 50,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "戌午寅",
+   "ds_label": "涉害",
+   "ds_sanc": "戌午寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲寅",
+   "n": 50,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "申巳寅",
+   "ds_label": "八专",
+   "ds_sanc": "丑亥亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "甲寅",
+   "n": 50,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "戌申午",
+   "ds_label": "涉害",
+   "ds_sanc": "戌申午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "甲寅",
+   "n": 50,
+   "d": 11,
+   "old_label": "涉害",
+   "old_sanc": "子亥戌",
+   "ds_label": "涉害",
+   "ds_sanc": "丑子亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙卯",
+   "n": 51,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "卯子卯",
+   "ds_label": "伏吟",
+   "ds_sanc": "辰卯子",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙卯",
+   "n": 51,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "辰巳午",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "辰巳午",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙卯",
+   "n": 51,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "申戌子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申戌子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙卯",
+   "n": 51,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "酉子卯",
+   "ds_label": "涉害",
+   "ds_sanc": "酉子卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙卯",
+   "n": 51,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "未亥卯",
+   "ds_label": "涉害",
+   "ds_sanc": "亥卯未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙卯",
+   "n": 51,
+   "d": 5,
+   "old_label": "重审",
+   "old_sanc": "寅未子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "寅未子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙卯",
+   "n": 51,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "卯酉卯",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "卯酉卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙卯",
+   "n": 51,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "亥午丑",
+   "ds_label": "涉害",
+   "ds_sanc": "戌巳子",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙卯",
+   "n": 51,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "子申辰",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "未卯亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙卯",
+   "n": 51,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "子酉午",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑戌未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "乙卯",
+   "n": 51,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "丑亥酉",
+   "ds_label": "涉害",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "乙卯",
+   "n": 51,
+   "d": 11,
+   "old_label": "重审",
+   "old_sanc": "丑子亥",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑子亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙辰",
+   "n": 52,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙辰",
+   "n": 52,
+   "d": 1,
+   "old_label": "别责",
+   "old_sanc": "亥子丑",
+   "ds_label": "昴星",
+   "ds_sanc": "戌巳午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丙辰",
+   "n": 52,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "申戌子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申戌子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙辰",
+   "n": 52,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙辰",
+   "n": 52,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉丑巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙辰",
+   "n": 52,
+   "d": 5,
+   "old_label": "重审",
+   "old_sanc": "寅未子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "寅未子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙辰",
+   "n": 52,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙辰",
+   "n": 52,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "午丑申",
+   "ds_label": "比用唯一",
+   "ds_sanc": "午丑申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙辰",
+   "n": 52,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "子申辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子申辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙辰",
+   "n": 52,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "亥申巳",
+   "ds_label": "遥克",
+   "ds_sanc": "亥申巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙辰",
+   "n": 52,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丙辰",
+   "n": 52,
+   "d": 11,
+   "old_label": "涉害",
+   "old_sanc": "卯寅丑",
+   "ds_label": "涉害",
+   "ds_sanc": "卯寅丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁巳",
+   "n": 53,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁巳",
+   "n": 53,
+   "d": 1,
+   "old_label": "昴星",
+   "old_sanc": "戌亥子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申酉戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁巳",
+   "n": 53,
+   "d": 2,
+   "old_label": "遥克",
+   "old_sanc": "亥丑卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉亥丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁巳",
+   "n": 53,
+   "d": 3,
+   "old_label": "重审",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申亥寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁巳",
+   "n": 53,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "亥卯未",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉丑巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁巳",
+   "n": 53,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "巳戌卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "巳戌卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁巳",
+   "n": 53,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁巳",
+   "n": 53,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "酉辰亥",
+   "ds_label": "涉害",
+   "ds_sanc": "子未寅",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁巳",
+   "n": 53,
+   "d": 8,
+   "old_label": "元首",
+   "old_sanc": "卯亥未",
+   "ds_label": "遥克",
+   "ds_sanc": "亥未卯",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁巳",
+   "n": 53,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "寅亥申",
+   "ds_label": "遥克",
+   "ds_sanc": "亥申巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "丁巳",
+   "n": 53,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "丁巳",
+   "n": 53,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "卯寅丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯寅丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊午",
+   "n": 54,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "巳申寅",
+   "ds_label": "伏吟",
+   "ds_sanc": "巳申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊午",
+   "n": 54,
+   "d": 1,
+   "old_label": "遥克",
+   "old_sanc": "申酉戌",
+   "ds_label": "别责-候选",
+   "ds_sanc": null,
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊午",
+   "n": 54,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "申戌子",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "申戌子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊午",
+   "n": 54,
+   "d": 3,
+   "old_label": "比用",
+   "old_sanc": "申亥寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "酉子卯",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊午",
+   "n": 54,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "酉丑巳",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "寅午戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊午",
+   "n": 54,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "辰酉寅",
+   "ds_label": "比用唯一",
+   "ds_sanc": "辰酉寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊午",
+   "n": 54,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-比用",
+   "ds_sanc": "午子午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊午",
+   "n": 54,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "子未寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子未寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊午",
+   "n": 54,
+   "d": 8,
+   "old_label": "重审",
+   "old_sanc": "戌午寅",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "戌午寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊午",
+   "n": 54,
+   "d": 9,
+   "old_label": "遥克",
+   "old_sanc": "子酉午",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "寅亥申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "戊午",
+   "n": 54,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "丑亥酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "丑亥酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "戊午",
+   "n": 54,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "卯寅丑",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "卯寅丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己未",
+   "n": 55,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "未丑戌",
+   "ds_label": "伏吟",
+   "ds_sanc": "未丑戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己未",
+   "n": 55,
+   "d": 1,
+   "old_label": "八专",
+   "old_sanc": "申酉戌",
+   "ds_label": "八专",
+   "ds_sanc": "未申申",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己未",
+   "n": 55,
+   "d": 2,
+   "old_label": "遥克",
+   "old_sanc": "亥丑卯",
+   "ds_label": "八专",
+   "ds_sanc": "酉酉酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己未",
+   "n": 55,
+   "d": 3,
+   "old_label": "八专",
+   "old_sanc": "戌丑辰",
+   "ds_label": "八专",
+   "ds_sanc": "亥戌戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己未",
+   "n": 55,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "亥卯未",
+   "ds_label": "涉害",
+   "ds_sanc": "亥卯未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己未",
+   "n": 55,
+   "d": 5,
+   "old_label": "涉害",
+   "old_sanc": "巳戌卯",
+   "ds_label": "涉害",
+   "ds_sanc": "子巳戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己未",
+   "n": 55,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-井栏",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己未",
+   "n": 55,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "酉辰亥",
+   "ds_label": "涉害",
+   "ds_sanc": "酉辰亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己未",
+   "n": 55,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "卯亥未",
+   "ds_label": "涉害",
+   "ds_sanc": "卯亥未",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "己未",
+   "n": 55,
+   "d": 9,
+   "old_label": "八专",
+   "old_sanc": "辰丑戌",
+   "ds_label": "八专",
+   "ds_sanc": "亥辰辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己未",
+   "n": 55,
+   "d": 10,
+   "old_label": "遥克",
+   "old_sanc": "卯丑亥",
+   "ds_label": "八专",
+   "ds_sanc": "丑巳巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "己未",
+   "n": 55,
+   "d": 11,
+   "old_label": "八专",
+   "old_sanc": "午巳辰",
+   "ds_label": "八专",
+   "ds_sanc": "卯午午",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "庚申",
+   "n": 56,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "申寅巳",
+   "ds_label": "伏吟",
+   "ds_sanc": "申寅巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚申",
+   "n": 56,
+   "d": 1,
+   "old_label": "八专",
+   "old_sanc": "酉戌亥",
+   "ds_label": "八专",
+   "ds_sanc": "亥酉酉",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "庚申",
+   "n": 56,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "子寅辰",
+   "ds_label": "涉害",
+   "ds_sanc": "子寅辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚申",
+   "n": 56,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "寅巳申",
+   "ds_label": "八专",
+   "ds_sanc": "丑亥亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "庚申",
+   "n": 56,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "辰申子",
+   "ds_label": "涉害",
+   "ds_sanc": "辰申子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚申",
+   "n": 56,
+   "d": 5,
+   "old_label": "遥克",
+   "old_sanc": "午亥辰",
+   "ds_label": "八专",
+   "ds_sanc": "卯丑丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "庚申",
+   "n": 56,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "寅申寅",
+   "ds_label": "返吟-涉害",
+   "ds_sanc": "寅申寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚申",
+   "n": 56,
+   "d": 7,
+   "old_label": "涉害",
+   "old_sanc": "戌巳子",
+   "ds_label": "涉害",
+   "ds_sanc": "戌巳子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚申",
+   "n": 56,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "子申辰",
+   "ds_label": "涉害",
+   "ds_sanc": "子申辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚申",
+   "n": 56,
+   "d": 9,
+   "old_label": "涉害",
+   "old_sanc": "巳寅亥",
+   "ds_label": "涉害",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚申",
+   "n": 56,
+   "d": 10,
+   "old_label": "涉害",
+   "old_sanc": "午辰寅",
+   "ds_label": "涉害",
+   "ds_sanc": "午辰寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "庚申",
+   "n": 56,
+   "d": 11,
+   "old_label": "遥克",
+   "old_sanc": "午巳辰",
+   "ds_label": "八专",
+   "ds_sanc": "酉未未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛酉",
+   "n": 57,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "酉酉酉",
+   "ds_label": "伏吟",
+   "ds_sanc": "酉戌未",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛酉",
+   "n": 57,
+   "d": 1,
+   "old_label": "涉害",
+   "old_sanc": "亥子丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥子丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛酉",
+   "n": 57,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "子寅辰",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "丑卯巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛酉",
+   "n": 57,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "卯午酉",
+   "ds_label": "遥克",
+   "ds_sanc": "卯午酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛酉",
+   "n": 57,
+   "d": 4,
+   "old_label": "元首",
+   "old_sanc": "寅午戌",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "寅午戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛酉",
+   "n": 57,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "未子巳",
+   "ds_label": "涉害",
+   "ds_sanc": "寅未子",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "辛酉",
+   "n": 57,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "卯酉卯",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "卯酉卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛酉",
+   "n": 57,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "亥午丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥午丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛酉",
+   "n": 57,
+   "d": 8,
+   "old_label": "元首",
+   "old_sanc": "巳丑酉",
+   "ds_label": "比用唯一",
+   "ds_sanc": "巳丑酉",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛酉",
+   "n": 57,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "午卯子",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "午卯子",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛酉",
+   "n": 57,
+   "d": 10,
+   "old_label": "元首",
+   "old_sanc": "午辰寅",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "午辰寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "辛酉",
+   "n": 57,
+   "d": 11,
+   "old_label": "别责",
+   "old_sanc": "子亥戌",
+   "ds_label": "别责-候选",
+   "ds_sanc": null,
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬戌",
+   "n": 58,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "亥亥亥",
+   "ds_label": "伏吟",
+   "ds_sanc": "亥戌未",
+   "eq_initial": true,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬戌",
+   "n": 58,
+   "d": 1,
+   "old_label": "重审",
+   "old_sanc": "亥子丑",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "亥子丑",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬戌",
+   "n": 58,
+   "d": 2,
+   "old_label": "重审",
+   "old_sanc": "子寅辰",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "子寅辰",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬戌",
+   "n": 58,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "辰未戌",
+   "ds_label": "遥克",
+   "ds_sanc": "辰未戌",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬戌",
+   "n": 58,
+   "d": 4,
+   "old_label": "重审",
+   "old_sanc": "未亥卯",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "未亥卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬戌",
+   "n": 58,
+   "d": 5,
+   "old_label": "涉害",
+   "old_sanc": "辰酉寅",
+   "ds_label": "涉害",
+   "ds_sanc": "卯申丑",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "壬戌",
+   "n": 58,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬戌",
+   "n": 58,
+   "d": 7,
+   "old_label": "重审",
+   "old_sanc": "午丑申",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "午丑申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬戌",
+   "n": 58,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "未卯亥",
+   "ds_label": "涉害",
+   "ds_sanc": "未卯亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬戌",
+   "n": 58,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬戌",
+   "n": 58,
+   "d": 10,
+   "old_label": "元首",
+   "old_sanc": "午辰寅",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "午辰寅",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "壬戌",
+   "n": 58,
+   "d": 11,
+   "old_label": "元首",
+   "old_sanc": "戌酉申",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌酉申",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸亥",
+   "n": 59,
+   "d": 0,
+   "old_label": "伏吟",
+   "old_sanc": "亥亥亥",
+   "ds_label": "伏吟",
+   "ds_sanc": "丑戌未",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸亥",
+   "n": 59,
+   "d": 1,
+   "old_label": "比用",
+   "old_sanc": "丑寅卯",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "丑寅卯",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸亥",
+   "n": 59,
+   "d": 2,
+   "old_label": "涉害",
+   "old_sanc": "卯巳未",
+   "ds_label": "涉害",
+   "ds_sanc": "丑卯巳",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸亥",
+   "n": 59,
+   "d": 3,
+   "old_label": "遥克",
+   "old_sanc": "寅巳申",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "辰未戌",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸亥",
+   "n": 59,
+   "d": 4,
+   "old_label": "涉害",
+   "old_sanc": "酉丑巳",
+   "ds_label": "涉害",
+   "ds_sanc": "未亥卯",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸亥",
+   "n": 59,
+   "d": 5,
+   "old_label": "比用",
+   "old_sanc": "亥辰酉",
+   "ds_label": "下贼上唯一",
+   "ds_sanc": "午亥辰",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸亥",
+   "n": 59,
+   "d": 6,
+   "old_label": "返吟",
+   "old_sanc": "巳亥巳",
+   "ds_label": "返吟-贼克",
+   "ds_sanc": "巳亥巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸亥",
+   "n": 59,
+   "d": 7,
+   "old_label": "比用",
+   "old_sanc": "卯戌巳",
+   "ds_label": "比用唯一",
+   "ds_sanc": "卯戌巳",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸亥",
+   "n": 59,
+   "d": 8,
+   "old_label": "涉害",
+   "old_sanc": "巳丑酉",
+   "ds_label": "涉害",
+   "ds_sanc": "未卯亥",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸亥",
+   "n": 59,
+   "d": 9,
+   "old_label": "元首",
+   "old_sanc": "巳寅亥",
+   "ds_label": "比用唯一",
+   "ds_sanc": "巳寅亥",
+   "eq_initial": true,
+   "eq_sanc": true
+  },
+  {
+   "day": "癸亥",
+   "n": 59,
+   "d": 10,
+   "old_label": "重审",
+   "old_sanc": "亥酉未",
+   "ds_label": "遥克",
+   "ds_sanc": "未巳卯",
+   "eq_initial": false,
+   "eq_sanc": false
+  },
+  {
+   "day": "癸亥",
+   "n": 59,
+   "d": 11,
+   "old_label": "重审",
+   "old_sanc": "子亥戌",
+   "ds_label": "上克下唯一",
+   "ds_sanc": "戌酉申",
+   "eq_initial": false,
+   "eq_sanc": false
+  }
+ ]
+}

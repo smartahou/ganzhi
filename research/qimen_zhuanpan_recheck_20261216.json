@@ -1,0 +1,31 @@
+{
+ "meta": {
+  "date": "2026-12-16",
+  "scope": "转盘八门刚体模型 vs door_k=i 模型；击刑按天盘六仪；中宫寄坤2"
+ },
+ "vary_over_ju": {
+  "阳顺阴逆": {
+   "cells": 120,
+   "menpo_varies_over_ju": 0,
+   "jixing_varies_over_ju": 120,
+   "menpo_examples": []
+  },
+  "皆顺+": {
+   "cells": 120,
+   "menpo_varies_over_ju": 0,
+   "jixing_varies_over_ju": 120,
+   "menpo_examples": []
+  }
+ },
+ "rigid_vs_flawed": {
+  "noncenter_states": 960,
+  "noncenter_mismatch_with_door_k_i": 0,
+  "center_xun_states": 120,
+  "center_mismatch_with_door_k_i": 0
+ },
+ "notes": [
+  "八门若按‘值使=DOOR[旬首宫] 刚体旋转至落宫’排布，非中宫旬首时门布置恰等于‘本位绕八宫环转 ±i’，故门迫/门伏吟/门反吟与局无关——这是转盘刚性(人盘同转)的推论，而非单纯程序假设。",
+  "但旬首六仪落中宫(5)时，值使须寄坤2，刚体位移被破坏，门迫/门伏吟/门反吟改随局而变；door_k=i 模型看不到此支。",
+  "击刑应按天盘六仪(地盘宫经值符环步旋转)临刑宫，随局与时干变；旧‘只按地盘’是把静态地盘六仪当击刑，错误。"
+ ]
+}

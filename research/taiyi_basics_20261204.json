@@ -1,0 +1,769 @@
+{
+ "meta": {
+  "date": "2026-12-04",
+  "scope": "太乙岁计基础：积年/宫位/天目/计神/周期；主客算与大小将公式未推导。",
+  "source": "太乙金镜式经卷01–03（四库本）；太乙秘书待对勘。"
+ },
+ "constants": {
+  "周纪": 360,
+  "元法": 72,
+  "小周": 24,
+  "纪法": 60,
+  "上元积年_to_唐甲子": 1937281,
+  "palaces": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   9
+  ],
+  "shen16": [
+   "武德",
+   "太蔟",
+   "阴主",
+   "阴德",
+   "大义",
+   "地主",
+   "阳德",
+   "和德",
+   "吕申",
+   "高丛",
+   "太阳",
+   "太炅",
+   "太神",
+   "大威",
+   "天道",
+   "大武"
+  ],
+  "shen18": [
+   "武德",
+   "太蔟",
+   "阴主",
+   "阴德",
+   "阴德",
+   "大义",
+   "地主",
+   "阳德",
+   "和德",
+   "吕申",
+   "高丛",
+   "太阳",
+   "太炅",
+   "太神",
+   "大威",
+   "天道",
+   "大武",
+   "大武"
+  ]
+ },
+ "periods": {
+  "太乙宫": 24,
+  "天目": 18,
+  "太乙+天目": 72,
+  "计神状态(60甲子)": 60,
+  "计神支(仅12支)": 12,
+  "三者联合": 360
+ },
+ "samples": [
+  {
+   "jiyuan": 1937281,
+   "r360": 121,
+   "r72": 49,
+   "r24": 1,
+   "palace": 1,
+   "years_in_palace": 1,
+   "tianmu": "太神",
+   "tianmu_index": 13,
+   "jishen_state": 1,
+   "jishen_reverse_branch": "丑"
+  },
+  {
+   "jiyuan": 1937282,
+   "r360": 122,
+   "r72": 50,
+   "r24": 2,
+   "palace": 1,
+   "years_in_palace": 2,
+   "tianmu": "大威",
+   "tianmu_index": 14,
+   "jishen_state": 2,
+   "jishen_reverse_branch": "子"
+  },
+  {
+   "jiyuan": 1937283,
+   "r360": 123,
+   "r72": 51,
+   "r24": 3,
+   "palace": 2,
+   "years_in_palace": 0,
+   "tianmu": "天道",
+   "tianmu_index": 15,
+   "jishen_state": 3,
+   "jishen_reverse_branch": "亥"
+  },
+  {
+   "jiyuan": 1937284,
+   "r360": 124,
+   "r72": 52,
+   "r24": 4,
+   "palace": 2,
+   "years_in_palace": 1,
+   "tianmu": "大武",
+   "tianmu_index": 16,
+   "jishen_state": 4,
+   "jishen_reverse_branch": "戌"
+  },
+  {
+   "jiyuan": 1937285,
+   "r360": 125,
+   "r72": 53,
+   "r24": 5,
+   "palace": 2,
+   "years_in_palace": 2,
+   "tianmu": "大武",
+   "tianmu_index": 17,
+   "jishen_state": 5,
+   "jishen_reverse_branch": "酉"
+  },
+  {
+   "jiyuan": 1937286,
+   "r360": 126,
+   "r72": 54,
+   "r24": 6,
+   "palace": 3,
+   "years_in_palace": 0,
+   "tianmu": "武德",
+   "tianmu_index": 0,
+   "jishen_state": 6,
+   "jishen_reverse_branch": "申"
+  },
+  {
+   "jiyuan": 1937287,
+   "r360": 127,
+   "r72": 55,
+   "r24": 7,
+   "palace": 3,
+   "years_in_palace": 1,
+   "tianmu": "太蔟",
+   "tianmu_index": 1,
+   "jishen_state": 7,
+   "jishen_reverse_branch": "未"
+  },
+  {
+   "jiyuan": 1937288,
+   "r360": 128,
+   "r72": 56,
+   "r24": 8,
+   "palace": 3,
+   "years_in_palace": 2,
+   "tianmu": "阴主",
+   "tianmu_index": 2,
+   "jishen_state": 8,
+   "jishen_reverse_branch": "午"
+  },
+  {
+   "jiyuan": 1937289,
+   "r360": 129,
+   "r72": 57,
+   "r24": 9,
+   "palace": 4,
+   "years_in_palace": 0,
+   "tianmu": "阴德",
+   "tianmu_index": 3,
+   "jishen_state": 9,
+   "jishen_reverse_branch": "巳"
+  },
+  {
+   "jiyuan": 1937290,
+   "r360": 130,
+   "r72": 58,
+   "r24": 10,
+   "palace": 4,
+   "years_in_palace": 1,
+   "tianmu": "阴德",
+   "tianmu_index": 4,
+   "jishen_state": 10,
+   "jishen_reverse_branch": "辰"
+  },
+  {
+   "jiyuan": 1937291,
+   "r360": 131,
+   "r72": 59,
+   "r24": 11,
+   "palace": 4,
+   "years_in_palace": 2,
+   "tianmu": "大义",
+   "tianmu_index": 5,
+   "jishen_state": 11,
+   "jishen_reverse_branch": "卯"
+  },
+  {
+   "jiyuan": 1937292,
+   "r360": 132,
+   "r72": 60,
+   "r24": 12,
+   "palace": 6,
+   "years_in_palace": 0,
+   "tianmu": "地主",
+   "tianmu_index": 6,
+   "jishen_state": 12,
+   "jishen_reverse_branch": "寅"
+  },
+  {
+   "jiyuan": 1937293,
+   "r360": 133,
+   "r72": 61,
+   "r24": 13,
+   "palace": 6,
+   "years_in_palace": 1,
+   "tianmu": "阳德",
+   "tianmu_index": 7,
+   "jishen_state": 13,
+   "jishen_reverse_branch": "丑"
+  },
+  {
+   "jiyuan": 1937294,
+   "r360": 134,
+   "r72": 62,
+   "r24": 14,
+   "palace": 6,
+   "years_in_palace": 2,
+   "tianmu": "和德",
+   "tianmu_index": 8,
+   "jishen_state": 14,
+   "jishen_reverse_branch": "子"
+  },
+  {
+   "jiyuan": 1937295,
+   "r360": 135,
+   "r72": 63,
+   "r24": 15,
+   "palace": 7,
+   "years_in_palace": 0,
+   "tianmu": "吕申",
+   "tianmu_index": 9,
+   "jishen_state": 15,
+   "jishen_reverse_branch": "亥"
+  },
+  {
+   "jiyuan": 1937296,
+   "r360": 136,
+   "r72": 64,
+   "r24": 16,
+   "palace": 7,
+   "years_in_palace": 1,
+   "tianmu": "高丛",
+   "tianmu_index": 10,
+   "jishen_state": 16,
+   "jishen_reverse_branch": "戌"
+  },
+  {
+   "jiyuan": 1937297,
+   "r360": 137,
+   "r72": 65,
+   "r24": 17,
+   "palace": 7,
+   "years_in_palace": 2,
+   "tianmu": "太阳",
+   "tianmu_index": 11,
+   "jishen_state": 17,
+   "jishen_reverse_branch": "酉"
+  },
+  {
+   "jiyuan": 1937298,
+   "r360": 138,
+   "r72": 66,
+   "r24": 18,
+   "palace": 8,
+   "years_in_palace": 0,
+   "tianmu": "太炅",
+   "tianmu_index": 12,
+   "jishen_state": 18,
+   "jishen_reverse_branch": "申"
+  },
+  {
+   "jiyuan": 1937299,
+   "r360": 139,
+   "r72": 67,
+   "r24": 19,
+   "palace": 8,
+   "years_in_palace": 1,
+   "tianmu": "太神",
+   "tianmu_index": 13,
+   "jishen_state": 19,
+   "jishen_reverse_branch": "未"
+  },
+  {
+   "jiyuan": 1937300,
+   "r360": 140,
+   "r72": 68,
+   "r24": 20,
+   "palace": 8,
+   "years_in_palace": 2,
+   "tianmu": "大威",
+   "tianmu_index": 14,
+   "jishen_state": 20,
+   "jishen_reverse_branch": "午"
+  }
+ ],
+ "states72": [
+  {
+   "r": 0,
+   "palace": 1,
+   "tianmu": "武德",
+   "tianmu_index": 0
+  },
+  {
+   "r": 1,
+   "palace": 1,
+   "tianmu": "太蔟",
+   "tianmu_index": 1
+  },
+  {
+   "r": 2,
+   "palace": 1,
+   "tianmu": "阴主",
+   "tianmu_index": 2
+  },
+  {
+   "r": 3,
+   "palace": 2,
+   "tianmu": "阴德",
+   "tianmu_index": 3
+  },
+  {
+   "r": 4,
+   "palace": 2,
+   "tianmu": "阴德",
+   "tianmu_index": 4
+  },
+  {
+   "r": 5,
+   "palace": 2,
+   "tianmu": "大义",
+   "tianmu_index": 5
+  },
+  {
+   "r": 6,
+   "palace": 3,
+   "tianmu": "地主",
+   "tianmu_index": 6
+  },
+  {
+   "r": 7,
+   "palace": 3,
+   "tianmu": "阳德",
+   "tianmu_index": 7
+  },
+  {
+   "r": 8,
+   "palace": 3,
+   "tianmu": "和德",
+   "tianmu_index": 8
+  },
+  {
+   "r": 9,
+   "palace": 4,
+   "tianmu": "吕申",
+   "tianmu_index": 9
+  },
+  {
+   "r": 10,
+   "palace": 4,
+   "tianmu": "高丛",
+   "tianmu_index": 10
+  },
+  {
+   "r": 11,
+   "palace": 4,
+   "tianmu": "太阳",
+   "tianmu_index": 11
+  },
+  {
+   "r": 12,
+   "palace": 6,
+   "tianmu": "太炅",
+   "tianmu_index": 12
+  },
+  {
+   "r": 13,
+   "palace": 6,
+   "tianmu": "太神",
+   "tianmu_index": 13
+  },
+  {
+   "r": 14,
+   "palace": 6,
+   "tianmu": "大威",
+   "tianmu_index": 14
+  },
+  {
+   "r": 15,
+   "palace": 7,
+   "tianmu": "天道",
+   "tianmu_index": 15
+  },
+  {
+   "r": 16,
+   "palace": 7,
+   "tianmu": "大武",
+   "tianmu_index": 16
+  },
+  {
+   "r": 17,
+   "palace": 7,
+   "tianmu": "大武",
+   "tianmu_index": 17
+  },
+  {
+   "r": 18,
+   "palace": 8,
+   "tianmu": "武德",
+   "tianmu_index": 0
+  },
+  {
+   "r": 19,
+   "palace": 8,
+   "tianmu": "太蔟",
+   "tianmu_index": 1
+  },
+  {
+   "r": 20,
+   "palace": 8,
+   "tianmu": "阴主",
+   "tianmu_index": 2
+  },
+  {
+   "r": 21,
+   "palace": 9,
+   "tianmu": "阴德",
+   "tianmu_index": 3
+  },
+  {
+   "r": 22,
+   "palace": 9,
+   "tianmu": "阴德",
+   "tianmu_index": 4
+  },
+  {
+   "r": 23,
+   "palace": 9,
+   "tianmu": "大义",
+   "tianmu_index": 5
+  },
+  {
+   "r": 24,
+   "palace": 1,
+   "tianmu": "地主",
+   "tianmu_index": 6
+  },
+  {
+   "r": 25,
+   "palace": 1,
+   "tianmu": "阳德",
+   "tianmu_index": 7
+  },
+  {
+   "r": 26,
+   "palace": 1,
+   "tianmu": "和德",
+   "tianmu_index": 8
+  },
+  {
+   "r": 27,
+   "palace": 2,
+   "tianmu": "吕申",
+   "tianmu_index": 9
+  },
+  {
+   "r": 28,
+   "palace": 2,
+   "tianmu": "高丛",
+   "tianmu_index": 10
+  },
+  {
+   "r": 29,
+   "palace": 2,
+   "tianmu": "太阳",
+   "tianmu_index": 11
+  },
+  {
+   "r": 30,
+   "palace": 3,
+   "tianmu": "太炅",
+   "tianmu_index": 12
+  },
+  {
+   "r": 31,
+   "palace": 3,
+   "tianmu": "太神",
+   "tianmu_index": 13
+  },
+  {
+   "r": 32,
+   "palace": 3,
+   "tianmu": "大威",
+   "tianmu_index": 14
+  },
+  {
+   "r": 33,
+   "palace": 4,
+   "tianmu": "天道",
+   "tianmu_index": 15
+  },
+  {
+   "r": 34,
+   "palace": 4,
+   "tianmu": "大武",
+   "tianmu_index": 16
+  },
+  {
+   "r": 35,
+   "palace": 4,
+   "tianmu": "大武",
+   "tianmu_index": 17
+  },
+  {
+   "r": 36,
+   "palace": 6,
+   "tianmu": "武德",
+   "tianmu_index": 0
+  },
+  {
+   "r": 37,
+   "palace": 6,
+   "tianmu": "太蔟",
+   "tianmu_index": 1
+  },
+  {
+   "r": 38,
+   "palace": 6,
+   "tianmu": "阴主",
+   "tianmu_index": 2
+  },
+  {
+   "r": 39,
+   "palace": 7,
+   "tianmu": "阴德",
+   "tianmu_index": 3
+  },
+  {
+   "r": 40,
+   "palace": 7,
+   "tianmu": "阴德",
+   "tianmu_index": 4
+  },
+  {
+   "r": 41,
+   "palace": 7,
+   "tianmu": "大义",
+   "tianmu_index": 5
+  },
+  {
+   "r": 42,
+   "palace": 8,
+   "tianmu": "地主",
+   "tianmu_index": 6
+  },
+  {
+   "r": 43,
+   "palace": 8,
+   "tianmu": "阳德",
+   "tianmu_index": 7
+  },
+  {
+   "r": 44,
+   "palace": 8,
+   "tianmu": "和德",
+   "tianmu_index": 8
+  },
+  {
+   "r": 45,
+   "palace": 9,
+   "tianmu": "吕申",
+   "tianmu_index": 9
+  },
+  {
+   "r": 46,
+   "palace": 9,
+   "tianmu": "高丛",
+   "tianmu_index": 10
+  },
+  {
+   "r": 47,
+   "palace": 9,
+   "tianmu": "太阳",
+   "tianmu_index": 11
+  },
+  {
+   "r": 48,
+   "palace": 1,
+   "tianmu": "太炅",
+   "tianmu_index": 12
+  },
+  {
+   "r": 49,
+   "palace": 1,
+   "tianmu": "太神",
+   "tianmu_index": 13
+  },
+  {
+   "r": 50,
+   "palace": 1,
+   "tianmu": "大威",
+   "tianmu_index": 14
+  },
+  {
+   "r": 51,
+   "palace": 2,
+   "tianmu": "天道",
+   "tianmu_index": 15
+  },
+  {
+   "r": 52,
+   "palace": 2,
+   "tianmu": "大武",
+   "tianmu_index": 16
+  },
+  {
+   "r": 53,
+   "palace": 2,
+   "tianmu": "大武",
+   "tianmu_index": 17
+  },
+  {
+   "r": 54,
+   "palace": 3,
+   "tianmu": "武德",
+   "tianmu_index": 0
+  },
+  {
+   "r": 55,
+   "palace": 3,
+   "tianmu": "太蔟",
+   "tianmu_index": 1
+  },
+  {
+   "r": 56,
+   "palace": 3,
+   "tianmu": "阴主",
+   "tianmu_index": 2
+  },
+  {
+   "r": 57,
+   "palace": 4,
+   "tianmu": "阴德",
+   "tianmu_index": 3
+  },
+  {
+   "r": 58,
+   "palace": 4,
+   "tianmu": "阴德",
+   "tianmu_index": 4
+  },
+  {
+   "r": 59,
+   "palace": 4,
+   "tianmu": "大义",
+   "tianmu_index": 5
+  },
+  {
+   "r": 60,
+   "palace": 6,
+   "tianmu": "地主",
+   "tianmu_index": 6
+  },
+  {
+   "r": 61,
+   "palace": 6,
+   "tianmu": "阳德",
+   "tianmu_index": 7
+  },
+  {
+   "r": 62,
+   "palace": 6,
+   "tianmu": "和德",
+   "tianmu_index": 8
+  },
+  {
+   "r": 63,
+   "palace": 7,
+   "tianmu": "吕申",
+   "tianmu_index": 9
+  },
+  {
+   "r": 64,
+   "palace": 7,
+   "tianmu": "高丛",
+   "tianmu_index": 10
+  },
+  {
+   "r": 65,
+   "palace": 7,
+   "tianmu": "太阳",
+   "tianmu_index": 11
+  },
+  {
+   "r": 66,
+   "palace": 8,
+   "tianmu": "太炅",
+   "tianmu_index": 12
+  },
+  {
+   "r": 67,
+   "palace": 8,
+   "tianmu": "太神",
+   "tianmu_index": 13
+  },
+  {
+   "r": 68,
+   "palace": 8,
+   "tianmu": "大威",
+   "tianmu_index": 14
+  },
+  {
+   "r": 69,
+   "palace": 9,
+   "tianmu": "天道",
+   "tianmu_index": 15
+  },
+  {
+   "r": 70,
+   "palace": 9,
+   "tianmu": "大武",
+   "tianmu_index": 16
+  },
+  {
+   "r": 71,
+   "palace": 9,
+   "tianmu": "大武",
+   "tianmu_index": 17
+  }
+ ],
+ "states72_unique": 72,
+ "wuzi_row_sample": {
+  "row": "子（阳局首行）",
+  "太乙": 1,
+  "天目": "武德",
+  "主算": 7,
+  "主大将": "7坤",
+  "主参将": "1乾",
+  "客目": "大武",
+  "客算": 13,
+  "客大将": "3艮",
+  "客参将": 9,
+  "计神": "寅",
+  "source": "太乙金镜式经卷03 五子元立成（阳局）"
+ },
+ "conclusions": [
+  "太乙宫三年一移、顺行八宫不游中五，周期 24 年（8 宫×3 年）。",
+  "天目起武德、顺行十六神，遇阴德/大武重留一算，周期 18 年。",
+  "太乙+天目联合周期 lcm(24,18)=72 年，对应卷03 五子元 72 局的状态空间。",
+  "计神以 60 年周期计；三者联合 lcm(72,60)=360 年，对应周纪法 360。计神若只取十二支，支周期仅 12 年；60 年周期属于‘积年/纪’状态，不是支本身。",
+  "故 72 局不是任意表：它是太乙宫 24 与天目 18 的最小公倍数；360 周纪是再加计神 60 后的联合周期。",
+  "主客算/主客大小将的具体公式未推导；卷03 五子元表提供 72 行原典数据，下一阶段用于反推/校验。"
+ ]
+}

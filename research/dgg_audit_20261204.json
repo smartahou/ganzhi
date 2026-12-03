@@ -1,0 +1,497 @@
+{
+ "meta": {
+  "date": "2026-12-04",
+  "scope": "DGG P-DGG1–4 的形式审计；不判吉凶，不重定义原典。",
+  "note": "28/28 是 28 个值检查，不等于 28 条独立神煞规则；本审计按规则族分组。"
+ },
+ "branch_operators": {
+  "T1": "b->b+1",
+  "R1": "b->1-b（六合）",
+  "generated_group": "D12",
+  "group_order": 24,
+  "powers": {
+   "0": "b->b+0",
+   "1": "b->b+1",
+   "2": "b->b+2",
+   "3": "b->b+3",
+   "4": "b->b+4",
+   "5": "b->b+5",
+   "6": "b->b+6",
+   "7": "b->b+7",
+   "8": "b->b+8",
+   "9": "b->b+9",
+   "10": "b->b+10",
+   "11": "b->b+11"
+  },
+  "sanhe_orbits": [
+   [
+    "子",
+    "申",
+    "辰"
+   ],
+   [
+    "丑",
+    "巳",
+    "酉"
+   ],
+   [
+    "午",
+    "寅",
+    "戌"
+   ],
+   [
+    "亥",
+    "卯",
+    "未"
+   ]
+  ],
+  "chong": "T6",
+  "liuhe": "R1",
+  "liuhe_is_translation_power": [],
+  "liuhe_is_reflection": [
+   1
+  ],
+  "R1_cycle_type": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "T6_cycle_type": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "R1_fixed": [],
+  "T6_fixed": [],
+  "conclusion": "三合/冲/长生是 T1 的幂或轨道；六合是反射 R1，不是 T 的幂。{T1,R1} 已生成 D12；DGG 的五算子集在该层冗余。"
+ },
+ "order2": {
+  "Z8_powers": [
+   {
+    "k": 0,
+    "fixed": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "cycle_type": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "k": 1,
+    "fixed": [
+     5
+    ],
+    "cycle_type": [
+     8,
+     1
+    ]
+   },
+   {
+    "k": 2,
+    "fixed": [
+     5
+    ],
+    "cycle_type": [
+     4,
+     4,
+     1
+    ]
+   },
+   {
+    "k": 3,
+    "fixed": [
+     5
+    ],
+    "cycle_type": [
+     8,
+     1
+    ]
+   },
+   {
+    "k": 4,
+    "fixed": [
+     5
+    ],
+    "cycle_type": [
+     2,
+     2,
+     2,
+     2,
+     1
+    ]
+   },
+   {
+    "k": 5,
+    "fixed": [
+     5
+    ],
+    "cycle_type": [
+     8,
+     1
+    ]
+   },
+   {
+    "k": 6,
+    "fixed": [
+     5
+    ],
+    "cycle_type": [
+     4,
+     4,
+     1
+    ]
+   },
+   {
+    "k": 7,
+    "fixed": [
+     5
+    ],
+    "cycle_type": [
+     8,
+     1
+    ]
+   }
+  ],
+  "Z9_powers": [
+   {
+    "k": 0,
+    "fixed": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "cycle_type": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "k": 1,
+    "fixed": [],
+    "cycle_type": [
+     9
+    ]
+   },
+   {
+    "k": 2,
+    "fixed": [],
+    "cycle_type": [
+     9
+    ]
+   },
+   {
+    "k": 3,
+    "fixed": [],
+    "cycle_type": [
+     3,
+     3,
+     3
+    ]
+   },
+   {
+    "k": 4,
+    "fixed": [],
+    "cycle_type": [
+     9
+    ]
+   },
+   {
+    "k": 5,
+    "fixed": [],
+    "cycle_type": [
+     9
+    ]
+   },
+   {
+    "k": 6,
+    "fixed": [],
+    "cycle_type": [
+     3,
+     3,
+     3
+    ]
+   },
+   {
+    "k": 7,
+    "fixed": [],
+    "cycle_type": [
+     9
+    ]
+   },
+   {
+    "k": 8,
+    "fixed": [],
+    "cycle_type": [
+     9
+    ]
+   }
+  ],
+  "Z9_has_nontrivial_order2": false,
+  "geometric_opposite": {
+   "1": 9,
+   "2": 8,
+   "3": 7,
+   "4": 6,
+   "5": 5,
+   "6": 4,
+   "7": 3,
+   "8": 2,
+   "9": 1
+  },
+  "geometric_opposite_cycle_type": [
+   2,
+   2,
+   2,
+   2,
+   1
+  ],
+  "geometric_opposite_fixed": [
+   5
+  ],
+  "geometric_opposite_is_Z9_translation_power": [],
+  "conclusion": "Z8 有唯一非平凡二阶元（旋转4步）；Z9 无二阶元。九宫几何对冲是反射（固定中5），不是 Z9 平移。故 P-DGG4 的‘反吟=平移群二阶元’只在八宫环成立，飞宫侧不成立。"
+ },
+ "jigong": {
+  "map": {
+   "甲": "寅",
+   "乙": "辰",
+   "丙": "巳",
+   "丁": "未",
+   "戊": "巳",
+   "己": "未",
+   "庚": "申",
+   "辛": "戌",
+   "壬": "亥",
+   "癸": "丑"
+  },
+  "image": [
+   1,
+   2,
+   4,
+   5,
+   5,
+   7,
+   7,
+   8,
+   10,
+   11
+  ],
+  "excluded": [
+   0,
+   3,
+   6,
+   9
+  ],
+  "affine_fits": [],
+  "conclusion": "六壬寄宫不是仿射映射（12×12 仿射候选中 0 个匹配），且排除四正；它是额外配属，支持 P-DGG3。"
+ },
+ "pdgg1": {
+  "checks_total": 28,
+  "checks_ok": 28,
+  "families": {
+   "大败": 4,
+   "九空": 4,
+   "蚕官": 4,
+   "蚕命": 4,
+   "岁德表": 1,
+   "岁破甲子年": 1,
+   "丧门子年→寅": 1,
+   "太阴子年→戌": 1,
+   "复日": 2,
+   "六合": 6
+  },
+  "families_count": 10,
+  "conclusion": "28/28 是 10 个规则族的 28 个值检查，不是 28 条独立规则；P-DGG1 的‘年神/月神均可’未被穷举。蚕命历注表与五行派生 10/12 不符（原书自陈‘恐有悞’），是‘同书内 f 固定’的反例。"
+ },
+ "pdgg2": {
+  "liuren_sanc_example": "辰巳午",
+  "dependency_rows": [
+   {
+    "hour_branch": "子",
+    "liuren_sanc": "辰巳午",
+    "qimen_menpo_at_i": false,
+    "i": 0
+   },
+   {
+    "hour_branch": "丑",
+    "liuren_sanc": "辰巳午",
+    "qimen_menpo_at_i": false,
+    "i": 1
+   },
+   {
+    "hour_branch": "寅",
+    "liuren_sanc": "辰巳午",
+    "qimen_menpo_at_i": true,
+    "i": 2
+   },
+   {
+    "hour_branch": "卯",
+    "liuren_sanc": "辰巳午",
+    "qimen_menpo_at_i": true,
+    "i": 3
+   },
+   {
+    "hour_branch": "辰",
+    "liuren_sanc": "辰巳午",
+    "qimen_menpo_at_i": true,
+    "i": 4
+   },
+   {
+    "hour_branch": "巳",
+    "liuren_sanc": "辰巳午",
+    "qimen_menpo_at_i": true,
+    "i": 5
+   },
+   {
+    "hour_branch": "午",
+    "liuren_sanc": "辰巳午",
+    "qimen_menpo_at_i": true,
+    "i": 6
+   },
+   {
+    "hour_branch": "未",
+    "liuren_sanc": "辰巳午",
+    "qimen_menpo_at_i": true,
+    "i": 7
+   },
+   {
+    "hour_branch": "申",
+    "liuren_sanc": "辰巳午",
+    "qimen_menpo_at_i": false,
+    "i": 8
+   },
+   {
+    "hour_branch": "酉",
+    "liuren_sanc": "辰巳午",
+    "qimen_menpo_at_i": false,
+    "i": 9
+   }
+  ],
+  "liuren_x_values": [
+   "辰巳午"
+  ],
+  "menpo_y_values": [
+   false,
+   true
+  ],
+  "menpo_is_function_of_liuren": false,
+  "liuren_is_function_of_menpo": true,
+  "liuhe_rows": [
+   {
+    "month": "子",
+    "liuhe_partner": "丑",
+    "liuren_sanc": "辰巳午"
+   },
+   {
+    "month": "丑",
+    "liuhe_partner": "子",
+    "liuren_sanc": "辰巳午"
+   },
+   {
+    "month": "寅",
+    "liuhe_partner": "亥",
+    "liuren_sanc": "辰巳午"
+   },
+   {
+    "month": "卯",
+    "liuhe_partner": "戌",
+    "liuren_sanc": "辰巳午"
+   },
+   {
+    "month": "辰",
+    "liuhe_partner": "酉",
+    "liuren_sanc": "辰巳午"
+   },
+   {
+    "month": "巳",
+    "liuhe_partner": "申",
+    "liuren_sanc": "辰巳午"
+   },
+   {
+    "month": "午",
+    "liuhe_partner": "未",
+    "liuren_sanc": "辰巳午"
+   },
+   {
+    "month": "未",
+    "liuhe_partner": "午",
+    "liuren_sanc": "辰巳午"
+   },
+   {
+    "month": "申",
+    "liuhe_partner": "巳",
+    "liuren_sanc": "辰巳午"
+   },
+   {
+    "month": "酉",
+    "liuhe_partner": "辰",
+    "liuren_sanc": "辰巳午"
+   },
+   {
+    "month": "戌",
+    "liuhe_partner": "卯",
+    "liuren_sanc": "辰巳午"
+   },
+   {
+    "month": "亥",
+    "liuhe_partner": "寅",
+    "liuren_sanc": "辰巳午"
+   }
+  ],
+  "liuhe_is_function_of_liuren": false,
+  "criterion": "Y=f(X) 当且仅当每个 X 纤维内 Y 只有一值。本例同一 (日,d) 的六壬三传恒定，而奇门门迫随 i 变、六合随月建变，故二者不是六壬三传的函数；反向亦不成立。",
+  "conclusion": "P-DGG2 的‘同一 shift 决定三体系输出’不成立：六壬用 d=将-时；奇门值使/门迫用局+旬+时支；择日六合用月建。共享的只是天盘平移子算子，不是完整输出映射。"
+ },
+ "pdgg4": {
+  "liuren_fuyin": "T0（恒等）",
+  "liuren_fanyin": "T6（Z12 唯一非平凡二阶平移）",
+  "liuhe": "R1（反射，不是 T6）",
+  "qimen_zhuanpan": "Z8 旋转0/4；反吟是旋转4步",
+  "qimen_feigong": "Z9 无二阶元；几何对冲是反射",
+  "baojian_fuyin_note": "《宝鉴》另排除甲时，故‘伏吟=恒等’是机械口径，不是唯一 doctrinally 口径。",
+  "conclusion": "P-DGG4 在六壬 Z12 成立；在奇门只对八宫转盘成立，对九宫飞宫不成立；六合不是平移二阶元。"
+ },
+ "conclusions": [
+  "分支层最小生成集可降为 {T1,R1}（D12），三合/冲/长生为派生；五合/寄宫是跨域或额外配属，不在同一层。",
+  "六合 R1 是反射，不是月将平移的特例；它与冲 T6 同为对合但属于 D12 的不同共轭类。",
+  "Z8 有二阶旋转，Z9 没有；九宫几何对冲是反射。P-DGG4 的‘反吟=二阶元’不能跨 8/9 宫统一。",
+  "P-DGG1 未穷举；28/28 只是 10 族的值检查，蚕命历注反例削弱‘同书固定 f’。",
+  "P-DGG2 的跨体系输出函数依赖不成立；共享天盘平移不等于共享输出。",
+  "P-DGG3 支持：寄宫非仿射、排除四正，是额外约定。"
+ ]
+}
