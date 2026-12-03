@@ -37,9 +37,12 @@ def is_z(i): return RING[i][2]
 def gs(i): return RING[i][3]
 
 def suan(target,taiyi):
-    """主/客算通用：从 target 起(正宫取本宫数,间神起1),顺行加所过正宫宫数,至太乙前一宫止。"""
+    """主/客算通用：从 target 起(正宫取本宫数,间神起1),顺行加所过正宫宫数,至太乙前一宫止。
+    修订(2026-12-04): 若目标与太乙同宫, 只取本宫起步数, 不再绕整环; 纠正旧版返回40之误。"""
     i=P(target); ty=P(taiyi)
     total = gs(i) if is_z(i) else 1
+    if i==ty:                      # 同宫: "至太乙前一宫止"——起于此即止, 取起步数
+        return total
     i=(i+1)%16
     while i!=ty:
         if is_z(i): total+=gs(i)
@@ -83,6 +86,12 @@ for label,ok,r,msg in checks:
     print(("✅" if ok else "❌"),label, "|", ", ".join(f"{k}={v}" for k,v in r.items() if k in('主算','主大将','主参将','始击','客算','客大将','客参将')), ("<< "+";".join(msg) if msg else ""))
 npass=sum(1 for _,ok,_,_ in checks if ok)
 print(f"\n通过 {npass}/{len(checks)}")
+
+# 同宫边界(修订项): 天目=太乙宫时应取本宫起步数, 而非绕整环(=40)
+print("\n=== 同宫边界验证(旧bug返回40) ===")
+for gong_nm, gname in [(1,"阴德"),(3,"和德"),(9,"太炅")]:
+    ty=GONG2POS[gong_nm]
+    print(f"天目={gname}(pos{P(gname)}) 与太乙{gong_nm}宫同宫 => suan={suan(gname,ty)} (本宫数={gs(P(gname))}; 旧版误=40)")
 
 # 导出纯函数用法(供 DeepSeek 喂全72行)
 print("\n=== 纯函数接口（DeepSeek 对全 72 行用）===")

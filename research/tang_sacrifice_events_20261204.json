@@ -1,0 +1,1953 @@
+{
+ "meta": {
+  "date": "2026-12-04",
+  "source": "吳羽《唐宋曆日祭祀吉日鋪注的變化與適用範圍》表三 p.420、表四 pp.421-423；《唐會要》卷二三；《曆事明原》卷二/卷五所引三十五神在日。",
+  "scope": "事件级日录 v0.1；复录论文匹配列，不把论文结果当作本项目新发现。",
+  "warning": "sxtwl 的农历/公历换算不是唐代官历唯一真值；本表只作独立核验与异文登记。"
+ },
+ "tang_huiyao_counts": {
+  "quote": "貞元十五年十二月一日太常卿齊抗等奏：每年大中小祀都七十祭；舊制每歲大中小祀凡七十九祭，皆尅定日辰，著為祀典，其與本文相當則祭，更不卜日；三十四祭准禮但言時月，不定日辰，太卜署至時擇日。",
+  "total_old": 79,
+  "fixed_by_date": 45,
+  "select_day": 34,
+  "note": "79−34=45；‘45’是差额，不是原文另有‘四十五祭’字样。論文所引齊抗奏又作‘都七十祭’，与‘七十九祭’不是同一次统计口径，须分开。"
+ },
+ "song_huiyao_counts": {
+  "quote": "國朝凡大中小祠歲一百七……著禮令用日五十九……有時月而無日者四十八……司天監於季前預擇之，謂之畫日。",
+  "total": 107,
+  "fixed_days": 59,
+  "select_day": 48
+ },
+ "table3": {
+  "正月": [
+   "薦獻太清宮",
+   "享太廟",
+   "祀九宮貴神"
+  ],
+  "二月": [
+   "祭五龍壇",
+   "祭馬祖",
+   "開冰井、祭司寒",
+   "祭東冰井、西冰井",
+   "享文敬太子、惠昭太子廟"
+  ],
+  "四月": [
+   "薦獻太清宮",
+   "享太廟",
+   "雩祀昊天上帝於圜丘（祀前二日告太宗一室）"
+  ],
+  "五月": [
+   "祭先收",
+   "享文敬太子、惠昭太子廟"
+  ],
+  "七月": [
+   "薦獻太清宮",
+   "享太廟"
+  ],
+  "八月": [
+   "祭馬祖",
+   "享文敬太子、惠昭太子廟"
+  ],
+  "九月": [
+   "大享明堂（享前二日告憲宗一室）"
+  ],
+  "十月": [
+   "薦獻太清宮",
+   "享太廟",
+   "祭神州地祇於北郊（祭前二日告高祖一室）"
+  ],
+  "十一月": [
+   "貢覺人謁先師",
+   "祭馬步",
+   "享文敬太子、惠昭太子廟"
+  ],
+  "十二月": [
+   "太清宮奏祥瑞",
+   "藏冰、祭司寒、東冰井、西冰井（並用同日）"
+  ]
+ },
+ "table3_note": "表三只有十个月有择日事项；缺三月、六月。不能把十二个月平均外推。",
+ "rule_data_availability": {
+  "a_大唐阴阳书": "论文只给‘60日中约40日为祭祀吉日’及部分举例；未给完整40日表，不能独立重算a列。",
+  "b_敦煌历日": "论文称剔除误注后集中于43个干支；未给逐日集合，且采用‘出现过一次即合’的宽口径，不能独立重算b列。",
+  "c_太平兴国三年": "论文未附完整神在日表，不能独立重算c列。",
+  "d_历事明原": "论文完整抄录三十五神在日，可独立重算；本表d列47/47复现。"
+ },
+ "shenzai_35": [
+  "甲子",
+  "乙丑",
+  "丁卯",
+  "戊辰",
+  "辛未",
+  "壬申",
+  "癸酉",
+  "甲戌",
+  "丁丑",
+  "己卯",
+  "庚辰",
+  "壬午",
+  "甲申",
+  "乙酉",
+  "丙戌",
+  "丁亥",
+  "己丑",
+  "辛卯",
+  "甲午",
+  "乙未",
+  "丙申",
+  "丁酉",
+  "乙巳",
+  "丙午",
+  "丁未",
+  "戊申",
+  "己酉",
+  "庚戌",
+  "乙卯",
+  "丙辰",
+  "丁巳",
+  "戊午",
+  "己未",
+  "辛酉",
+  "癸亥"
+ ],
+ "events": [
+  {
+   "page": 421,
+   "event": "祠華嶽",
+   "year": 619,
+   "era": "武德二年",
+   "lunar_month": 10,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "甲子",
+   "claimed_gz_alt": null,
+   "xingming_month": "十一月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "×",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "甲子",
+     "lunar_day": 29,
+     "solar": [
+      619,
+      12,
+      10
+     ],
+     "jdn": 1947488
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "祭元皇帝",
+   "year": 623,
+   "era": "武德六年",
+   "lunar_month": 4,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "己未",
+   "claimed_gz_alt": null,
+   "xingming_month": "四月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "己未",
+     "lunar_day": 14,
+     "solar": [
+      623,
+      5,
+      18
+     ],
+     "jdn": 1948743
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "祭社稷",
+   "year": 626,
+   "era": "武德九年",
+   "lunar_month": 2,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "戊寅",
+   "claimed_gz_alt": null,
+   "xingming_month": "二月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "戊寅",
+     "lunar_day": 19,
+     "solar": [
+      626,
+      3,
+      22
+     ],
+     "jdn": 1949782
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "享太廟",
+   "year": 629,
+   "era": "貞觀三年",
+   "lunar_month": 1,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "戊午",
+   "claimed_gz_alt": null,
+   "xingming_month": "正月",
+   "paper_matches": {
+    "a": "√",
+    "b": "√",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "戊午",
+     "lunar_day": 16,
+     "solar": [
+      629,
+      2,
+      14
+     ],
+     "jdn": 1950842
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "謝太廟",
+   "year": 643,
+   "era": "貞觀十七年",
+   "lunar_month": 4,
+   "leap": false,
+   "day_num": 11,
+   "claimed_gz": "戊辰",
+   "claimed_gz_alt": null,
+   "xingming_month": "三月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "",
+   "by_day_number": {
+    "lunar_day": 11,
+    "solar": [
+     643,
+     5,
+     4
+    ],
+    "jdn": 1956034,
+    "gz_calc": "庚寅",
+    "gz_match": false
+   },
+   "gz_found": [
+    "庚寅"
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "祭北嶽（經過）",
+   "year": 645,
+   "era": "貞觀十九年",
+   "lunar_month": 3,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "丁丑",
+   "claimed_gz_alt": null,
+   "xingming_month": "三月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "×",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "丁丑",
+     "lunar_day": 9,
+     "solar": [
+      645,
+      4,
+      10
+     ],
+     "jdn": 1956741
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "享太廟",
+   "year": 652,
+   "era": "永徽三年",
+   "lunar_month": 1,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "丙子",
+   "claimed_gz_alt": null,
+   "xingming_month": "正月",
+   "paper_matches": {
+    "a": "√",
+    "b": "√",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "丙子",
+     "lunar_day": 18,
+     "solar": [
+      652,
+      3,
+      3
+     ],
+     "jdn": 1959260
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "祭先蠶",
+   "year": 656,
+   "era": "顯慶元年",
+   "lunar_month": 3,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "辛巳",
+   "claimed_gz_alt": null,
+   "xingming_month": "三月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "辛巳",
+     "lunar_day": 17,
+     "solar": [
+      656,
+      4,
+      16
+     ],
+     "jdn": 1960765
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "封禪",
+   "year": 666,
+   "era": "麟德三年",
+   "lunar_month": 1,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "己巳",
+   "claimed_gz_alt": null,
+   "xingming_month": "正月",
+   "paper_matches": {
+    "a": "√",
+    "b": "√",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "己巳",
+     "lunar_day": 2,
+     "solar": [
+      666,
+      2,
+      11
+     ],
+     "jdn": 1964353
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "幸老君廟",
+   "year": 666,
+   "era": "麟德三年",
+   "lunar_month": 2,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "己未",
+   "claimed_gz_alt": null,
+   "xingming_month": "二月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "己未",
+     "lunar_day": 22,
+     "solar": [
+      666,
+      4,
+      2
+     ],
+     "jdn": 1964403
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "謁太廟",
+   "year": 666,
+   "era": "麟德三年",
+   "lunar_month": 4,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "甲辰",
+   "claimed_gz_alt": null,
+   "xingming_month": "四月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "甲辰",
+     "lunar_day": 8,
+     "solar": [
+      666,
+      5,
+      17
+     ],
+     "jdn": 1964448
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "饗太廟",
+   "year": 668,
+   "era": "總章元年",
+   "lunar_month": 11,
+   "leap": false,
+   "day_num": 19,
+   "claimed_gz": "己亥",
+   "claimed_gz_alt": null,
+   "xingming_month": "十一月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "by_day_number": {
+    "lunar_day": 19,
+    "solar": [
+     668,
+     12,
+     27
+    ],
+    "jdn": 1965403,
+    "gz_calc": "己亥",
+    "gz_match": true
+   },
+   "gz_found": [
+    "己亥",
+    {
+     "claimed_gz": "己亥",
+     "lunar_day": 19,
+     "solar": [
+      668,
+      12,
+      27
+     ],
+     "jdn": 1965403
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "饗太廟",
+   "year": 677,
+   "era": "儀鳳二年",
+   "lunar_month": 1,
+   "leap": false,
+   "day_num": 14,
+   "claimed_gz": "戊寅",
+   "claimed_gz_alt": null,
+   "xingming_month": "正月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "by_day_number": {
+    "lunar_day": 14,
+    "solar": [
+     677,
+     2,
+     21
+    ],
+    "jdn": 1968381,
+    "gz_calc": "丁丑",
+    "gz_match": false
+   },
+   "gz_found": [
+    "丁丑",
+    {
+     "claimed_gz": "戊寅",
+     "lunar_day": 15,
+     "solar": [
+      677,
+      2,
+      22
+     ],
+     "jdn": 1968382
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "謁少姨廟",
+   "year": 680,
+   "era": "調露二年",
+   "lunar_month": 2,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "戊午",
+   "claimed_gz_alt": null,
+   "xingming_month": "二月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "戊午",
+     "lunar_day": 13,
+     "solar": [
+      680,
+      3,
+      18
+     ],
+     "jdn": 1969502
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "禪少室山",
+   "year": 696,
+   "era": "萬歲登封元年",
+   "lunar_month": 12,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "丁亥",
+   "claimed_gz_alt": null,
+   "xingming_month": "十二",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "臘月",
+   "gz_found": [
+    {
+     "claimed_gz": "丁亥",
+     "lunar_day": 19,
+     "solar": [
+      697,
+      1,
+      17
+     ],
+     "jdn": 1975651
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 421,
+   "event": "謁太廟",
+   "year": 696,
+   "era": "萬歲登封元年",
+   "lunar_month": 12,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "甲午",
+   "claimed_gz_alt": null,
+   "xingming_month": "十二",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "臘月",
+   "gz_found": [
+    {
+     "claimed_gz": "甲午",
+     "lunar_day": 26,
+     "solar": [
+      697,
+      1,
+      24
+     ],
+     "jdn": 1975658
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "享明堂",
+   "year": 705,
+   "era": "神龍元年",
+   "lunar_month": 9,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "壬午",
+   "claimed_gz_alt": null,
+   "xingming_month": "八月",
+   "paper_matches": {
+    "a": "√",
+    "b": "×",
+    "c": "×",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "壬午",
+     "lunar_day": 5,
+     "solar": [
+      705,
+      9,
+      27
+     ],
+     "jdn": 1978825
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "謁太廟",
+   "year": 705,
+   "era": "神龍元年",
+   "lunar_month": 11,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "壬午",
+   "claimed_gz_alt": null,
+   "xingming_month": "十月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "×",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "壬午",
+     "lunar_day": 6,
+     "solar": [
+      705,
+      11,
+      26
+     ],
+     "jdn": 1978885
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "謁太廟",
+   "year": 712,
+   "era": "先天元年",
+   "lunar_month": 10,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "庚子",
+   "claimed_gz_alt": null,
+   "xingming_month": "十月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "庚子",
+     "lunar_day": 4,
+     "solar": [
+      712,
+      11,
+      7
+     ],
+     "jdn": 1981423
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "祭驪山",
+   "year": 716,
+   "era": "開元四年",
+   "lunar_month": 2,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "甲子",
+   "claimed_gz_alt": null,
+   "xingming_month": "二月",
+   "paper_matches": {
+    "a": "√",
+    "b": "√",
+    "c": "×",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "甲子",
+     "lunar_day": 17,
+     "solar": [
+      716,
+      3,
+      15
+     ],
+     "jdn": 1982647
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "謁太廟",
+   "year": 718,
+   "era": "開元六年",
+   "lunar_month": 11,
+   "leap": false,
+   "day_num": 6,
+   "claimed_gz": "丙申",
+   "claimed_gz_alt": null,
+   "xingming_month": "十月",
+   "paper_matches": {
+    "a": "√",
+    "b": "√",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "",
+   "by_day_number": {
+    "lunar_day": 6,
+    "solar": [
+     718,
+     12,
+     2
+    ],
+    "jdn": 1983639,
+    "gz_calc": "丙申",
+    "gz_match": true
+   },
+   "gz_found": [
+    "丙申",
+    {
+     "claimed_gz": "丙申",
+     "lunar_day": 6,
+     "solar": [
+      718,
+      12,
+      2
+     ],
+     "jdn": 1983639
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "祀后土",
+   "year": 723,
+   "era": "開元十一年",
+   "lunar_month": 2,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "壬子",
+   "claimed_gz_alt": null,
+   "xingming_month": "二月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "壬子",
+     "lunar_day": 16,
+     "solar": [
+      723,
+      3,
+      27
+     ],
+     "jdn": 1985215
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "謁太廟九室",
+   "year": 723,
+   "era": "開元十一年",
+   "lunar_month": 8,
+   "leap": false,
+   "day_num": 19,
+   "claimed_gz": "壬子",
+   "claimed_gz_alt": null,
+   "xingming_month": "八月",
+   "paper_matches": {
+    "a": "√",
+    "b": "√",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "by_day_number": {
+    "lunar_day": 19,
+    "solar": [
+     723,
+     9,
+     23
+    ],
+    "jdn": 1985395,
+    "gz_calc": "壬子",
+    "gz_match": true
+   },
+   "gz_found": [
+    "壬子",
+    {
+     "claimed_gz": "壬子",
+     "lunar_day": 19,
+     "solar": [
+      723,
+      9,
+      23
+     ],
+     "jdn": 1985395
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "封禪祭天",
+   "year": 725,
+   "era": "開元十三年",
+   "lunar_month": 11,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "庚寅",
+   "claimed_gz_alt": null,
+   "xingming_month": "十一月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "庚寅",
+     "lunar_day": 10,
+     "solar": [
+      725,
+      12,
+      19
+     ],
+     "jdn": 1986213
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "封禪祭皇地祇",
+   "year": 725,
+   "era": "開元十三年",
+   "lunar_month": 11,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "辛卯",
+   "claimed_gz_alt": null,
+   "xingming_month": "十一月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "×",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "辛卯",
+     "lunar_day": 11,
+     "solar": [
+      725,
+      12,
+      20
+     ],
+     "jdn": 1986214
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "饗九廟",
+   "year": 729,
+   "era": "開元十七年",
+   "lunar_month": 11,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "庚申",
+   "claimed_gz_alt": null,
+   "xingming_month": "十一月",
+   "paper_matches": {
+    "a": "?",
+    "b": "?",
+    "c": "?",
+    "d": "?"
+   },
+   "note": "本月丁亥朔，無庚申",
+   "gz_found": [],
+   "date_status": "gz_not_in_month",
+   "d_recalc": "×",
+   "d_matches_paper": null
+  },
+  {
+   "page": 422,
+   "event": "祀后土",
+   "year": 732,
+   "era": "開元二十年",
+   "lunar_month": 11,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "庚午",
+   "claimed_gz_alt": "庚申",
+   "xingming_month": "十一月",
+   "paper_matches": {
+    "a": "√",
+    "b": "√",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "本月無庚寅、庚午；據《通鑒》卷二一三當為庚申",
+   "gz_found": [
+    {
+     "claimed_gz": "庚申",
+     "lunar_day": 21,
+     "solar": [
+      732,
+      12,
+      12
+     ],
+     "jdn": 1988763
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "籍田祀先農",
+   "year": 735,
+   "era": "開元二十三年",
+   "lunar_month": 1,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "乙亥",
+   "claimed_gz_alt": null,
+   "xingming_month": "正月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "乙亥",
+     "lunar_day": 18,
+     "solar": [
+      735,
+      2,
+      15
+     ],
+     "jdn": 1989558
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "祀玄元廟",
+   "year": 743,
+   "era": "天寶二年",
+   "lunar_month": 3,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "壬午",
+   "claimed_gz_alt": null,
+   "xingming_month": "三月",
+   "paper_matches": {
+    "a": "?",
+    "b": "?",
+    "c": "?",
+    "d": "?"
+   },
+   "note": "本月無壬午",
+   "gz_found": [],
+   "date_status": "gz_not_in_month",
+   "d_recalc": "√",
+   "d_matches_paper": null
+  },
+  {
+   "page": 422,
+   "event": "祀九宮貴神",
+   "year": 744,
+   "era": "天寶三載",
+   "lunar_month": 12,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "癸丑",
+   "claimed_gz_alt": "甲寅",
+   "xingming_month": "十月或正月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "原注：癸丑（甲寅）",
+   "gz_found": [
+    {
+     "claimed_gz": "癸丑",
+     "lunar_day": 24,
+     "solar": [
+      745,
+      1,
+      31
+     ],
+     "jdn": 1993196
+    },
+    {
+     "claimed_gz": "甲寅",
+     "lunar_day": 25,
+     "solar": [
+      745,
+      2,
+      1
+     ],
+     "jdn": 1993197
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "謁太清宮",
+   "year": 749,
+   "era": "天寶八載",
+   "lunar_month": 6,
+   "leap": true,
+   "day_num": null,
+   "claimed_gz": "丙寅",
+   "claimed_gz_alt": null,
+   "xingming_month": "七月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "閏六月",
+   "gz_found": [
+    {
+     "claimed_gz": "丙寅",
+     "lunar_day": 4,
+     "solar": [
+      749,
+      7,
+      22
+     ],
+     "jdn": 1994829
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "謁太清宮",
+   "year": 754,
+   "era": "天寶十三載",
+   "lunar_month": 2,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "癸酉",
+   "claimed_gz_alt": null,
+   "xingming_month": "二月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "癸酉",
+     "lunar_day": 7,
+     "solar": [
+      754,
+      3,
+      5
+     ],
+     "jdn": 1996516
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "饗太廟",
+   "year": 754,
+   "era": "天寶十三載",
+   "lunar_month": 2,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "甲戌",
+   "claimed_gz_alt": null,
+   "xingming_month": "二月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "甲戌",
+     "lunar_day": 8,
+     "solar": [
+      754,
+      3,
+      6
+     ],
+     "jdn": 1996517
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "祀九宮貴神",
+   "year": 758,
+   "era": "乾元元年",
+   "lunar_month": 6,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "乙酉",
+   "claimed_gz_alt": null,
+   "xingming_month": "六月",
+   "paper_matches": {
+    "a": "?",
+    "b": "?",
+    "c": "?",
+    "d": "?"
+   },
+   "note": "本月無乙酉",
+   "gz_found": [],
+   "date_status": "gz_not_in_month",
+   "d_recalc": "√",
+   "d_matches_paper": null
+  },
+  {
+   "page": 422,
+   "event": "祭神農",
+   "year": 759,
+   "era": "乾元二年",
+   "lunar_month": 1,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "己卯",
+   "claimed_gz_alt": null,
+   "xingming_month": "正月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "己卯",
+     "lunar_day": 11,
+     "solar": [
+      759,
+      2,
+      13
+     ],
+     "jdn": 1998322
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "祀先蠶",
+   "year": 759,
+   "era": "乾元二年",
+   "lunar_month": 3,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "己巳",
+   "claimed_gz_alt": null,
+   "xingming_month": "三月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "√",
+    "d": "×"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "己巳",
+     "lunar_day": 3,
+     "solar": [
+      759,
+      4,
+      4
+     ],
+     "jdn": 1998372
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "祀九宮貴神",
+   "year": 759,
+   "era": "乾元二年",
+   "lunar_month": 1,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "戊寅",
+   "claimed_gz_alt": "丁丑",
+   "xingming_month": "正月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "×",
+    "d": "√"
+   },
+   "note": "原注：戊寅（丁丑）",
+   "gz_found": [
+    {
+     "claimed_gz": "戊寅",
+     "lunar_day": 10,
+     "solar": [
+      759,
+      2,
+      12
+     ],
+     "jdn": 1998321
+    },
+    {
+     "claimed_gz": "丁丑",
+     "lunar_day": 9,
+     "solar": [
+      759,
+      2,
+      11
+     ],
+     "jdn": 1998320
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "祈雨",
+   "year": 785,
+   "era": "貞元元年",
+   "lunar_month": 5,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "癸卯",
+   "claimed_gz_alt": null,
+   "xingming_month": "五月",
+   "paper_matches": {
+    "a": "√",
+    "b": "√",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "癸卯",
+     "lunar_day": 9,
+     "solar": [
+      785,
+      6,
+      20
+     ],
+     "jdn": 2007946
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "謁太廟",
+   "year": 785,
+   "era": "貞元元年",
+   "lunar_month": 10,
+   "leap": false,
+   "day_num": 10,
+   "claimed_gz": "壬申",
+   "claimed_gz_alt": null,
+   "xingming_month": "十月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "",
+   "by_day_number": {
+    "lunar_day": 10,
+    "solar": [
+     785,
+     11,
+     16
+    ],
+    "jdn": 2008095,
+    "gz_calc": "壬申",
+    "gz_match": true
+   },
+   "gz_found": [
+    "壬申",
+    {
+     "claimed_gz": "壬申",
+     "lunar_day": 10,
+     "solar": [
+      785,
+      11,
+      16
+     ],
+     "jdn": 2008095
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "復祀司命等",
+   "year": 786,
+   "era": "貞元二年",
+   "lunar_month": 2,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "甲申",
+   "claimed_gz_alt": null,
+   "xingming_month": "二月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "×",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "甲申",
+     "lunar_day": 24,
+     "solar": [
+      786,
+      3,
+      28
+     ],
+     "jdn": 2008227
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 422,
+   "event": "祀五龍壇",
+   "year": 786,
+   "era": "貞元二年",
+   "lunar_month": 6,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "己酉",
+   "claimed_gz_alt": null,
+   "xingming_month": "六月",
+   "paper_matches": {
+    "a": "?",
+    "b": "?",
+    "c": "?",
+    "d": "?"
+   },
+   "note": "本月無己酉",
+   "gz_found": [],
+   "date_status": "gz_not_in_month",
+   "d_recalc": "√",
+   "d_matches_paper": null
+  },
+  {
+   "page": 423,
+   "event": "禱祀宗廟，遍祈山川",
+   "year": 827,
+   "era": "大和元年",
+   "lunar_month": 6,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "乙卯",
+   "claimed_gz_alt": null,
+   "xingming_month": "六月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "乙卯",
+     "lunar_day": 25,
+     "solar": [
+      827,
+      7,
+      22
+     ],
+     "jdn": 2023318
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 423,
+   "event": "祀九宮貴神",
+   "year": 828,
+   "era": "大和二年",
+   "lunar_month": 7,
+   "leap": false,
+   "day_num": 18,
+   "claimed_gz": "壬寅",
+   "claimed_gz_alt": null,
+   "xingming_month": "八月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "by_day_number": {
+    "lunar_day": 18,
+    "solar": [
+     828,
+     9,
+     1
+    ],
+    "jdn": 2023725,
+    "gz_calc": "壬寅",
+    "gz_match": true
+   },
+   "gz_found": [
+    "壬寅",
+    {
+     "claimed_gz": "壬寅",
+     "lunar_day": 18,
+     "solar": [
+      828,
+      9,
+      1
+     ],
+     "jdn": 2023725
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 423,
+   "event": "因旱祠禱",
+   "year": 839,
+   "era": "開成四年",
+   "lunar_month": 6,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "戊辰",
+   "claimed_gz_alt": null,
+   "xingming_month": "六月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "戊辰",
+     "lunar_day": 18,
+     "solar": [
+      839,
+      8,
+      1
+     ],
+     "jdn": 2027711
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 423,
+   "event": "祀九宮貴神",
+   "year": 842,
+   "era": "會昌二年",
+   "lunar_month": 1,
+   "leap": false,
+   "day_num": 13,
+   "claimed_gz": "戊申",
+   "claimed_gz_alt": null,
+   "xingming_month": "正月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "×",
+    "d": "√"
+   },
+   "note": "",
+   "by_day_number": {
+    "lunar_day": 13,
+    "solar": [
+     842,
+     2,
+     26
+    ],
+    "jdn": 2028651,
+    "gz_calc": "戊申",
+    "gz_match": true
+   },
+   "gz_found": [
+    "戊申",
+    {
+     "claimed_gz": "戊申",
+     "lunar_day": 13,
+     "solar": [
+      842,
+      2,
+      26
+     ],
+     "jdn": 2028651
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 423,
+   "event": "祭宗廟",
+   "year": 874,
+   "era": "乾符元年",
+   "lunar_month": 11,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "庚寅",
+   "claimed_gz_alt": null,
+   "xingming_month": "十一月（冬至）",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "庚寅",
+     "lunar_day": 5,
+     "solar": [
+      874,
+      12,
+      17
+     ],
+     "jdn": 2040633
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 423,
+   "event": "謁太廟",
+   "year": 888,
+   "era": "文德元年",
+   "lunar_month": 2,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "庚寅",
+   "claimed_gz_alt": null,
+   "xingming_month": "正月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "庚寅",
+     "lunar_day": 22,
+     "solar": [
+      888,
+      4,
+      7
+     ],
+     "jdn": 2045493
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  },
+  {
+   "page": 423,
+   "event": "饗行廟",
+   "year": 897,
+   "era": "乾寧四年",
+   "lunar_month": 2,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "己未",
+   "claimed_gz_alt": null,
+   "xingming_month": "二月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "己未",
+     "lunar_day": 14,
+     "solar": [
+      897,
+      3,
+      20
+     ],
+     "jdn": 2048762
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 423,
+   "event": "享太廟",
+   "year": 900,
+   "era": "光化三年",
+   "lunar_month": 4,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "辛未",
+   "claimed_gz_alt": null,
+   "xingming_month": "四月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "×",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "辛未",
+     "lunar_day": 14,
+     "solar": [
+      900,
+      5,
+      15
+     ],
+     "jdn": 2049913
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 423,
+   "event": "享太廟",
+   "year": 901,
+   "era": "天復元年",
+   "lunar_month": 4,
+   "leap": false,
+   "day_num": null,
+   "claimed_gz": "甲戌",
+   "claimed_gz_alt": null,
+   "xingming_month": "四月",
+   "paper_matches": {
+    "a": "×",
+    "b": "√",
+    "c": "√",
+    "d": "√"
+   },
+   "note": "",
+   "gz_found": [
+    {
+     "claimed_gz": "甲戌",
+     "lunar_day": 22,
+     "solar": [
+      901,
+      5,
+      13
+     ],
+     "jdn": 2050276
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "√",
+   "d_matches_paper": true
+  },
+  {
+   "page": 423,
+   "event": "享太廟",
+   "year": 904,
+   "era": "天祐元年",
+   "lunar_month": 4,
+   "leap": true,
+   "day_num": null,
+   "claimed_gz": "甲辰",
+   "claimed_gz_alt": null,
+   "xingming_month": "四月",
+   "paper_matches": {
+    "a": "×",
+    "b": "×",
+    "c": "×",
+    "d": "×"
+   },
+   "note": "閏四月",
+   "gz_found": [
+    {
+     "claimed_gz": "甲辰",
+     "lunar_day": 10,
+     "solar": [
+      904,
+      5,
+      27
+     ],
+     "jdn": 2051386
+    }
+   ],
+   "date_status": "found",
+   "d_recalc": "×",
+   "d_matches_paper": true
+  }
+ ],
+ "summary": {
+  "n_events": 51,
+  "date_status": {
+   "found": 47,
+   "gz_not_in_month": 4
+  },
+  "gz_found": 47,
+  "paper_match_counts": {
+   "a": {
+    "×": 38,
+    "√": 9,
+    "?": 4
+   },
+   "b": {
+    "√": 27,
+    "×": 20,
+    "?": 4
+   },
+   "c": {
+    "×": 30,
+    "√": 17,
+    "?": 4
+   },
+   "d": {
+    "√": 26,
+    "×": 21,
+    "?": 4
+   }
+  },
+  "d_recalc_agree": {
+   "ok": 47,
+   "n": 47,
+   "rate": 1.0
+  }
+ },
+ "conclusions": [
+  "《唐会要》的 79/45/34 关系是 79 总祭、34 择日、45 刻定；45 为差额，不是另一处‘四十五祭’原文。",
+  "论文表三只有十个月有择日事项（缺三、六月），不能按十二月平均分配。",
+  "表四 51 条事件已逐条带页码、年号、月、日号、干支、星命月、异文与论文 a/b/c/d 匹配列。",
+  "d 列可由《历事明原》三十五神在日独立重算；a/b/c 缺原始日表，暂不能独立重算。",
+  "若干条目论文已注‘本月无某干支’；本次用 sxtwl 逐月查找可把这些条目单列，不与正常纪日混算。"
+ ]
+}

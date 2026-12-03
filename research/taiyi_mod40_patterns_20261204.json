@@ -1,0 +1,102 @@
+{
+ "meta": {
+  "date": "2026-12-04",
+  "scope": "模40二选一定理的全枚举；同宫修正；大小将/门杜/关的算术限制；三才具足共现。"
+ },
+ "theorem": {
+  "statement": "S(A,E)-S(B,E)=cand-40*[E在A→B弧上]，cand=W(A,B)+δ(A)-δ(B)。",
+  "same_palace": "A=E时S(E,E)=太乙宫数P(E)，相当于加修正项ε(A,E)=P(E)（A=E），否则0。",
+  "enumeration": {
+   "cases": 2048,
+   "failures": 0
+  }
+ },
+ "table_checks": {
+  "n_with_both_generals": 120,
+  "table_same_general": 3,
+  "pred_same_general": 3,
+  "conflicts": [],
+  "both_du_pred": 0,
+  "one_du": 40,
+  "both_du_cases_enum": 26,
+  "both_sancai": 7,
+  "both_sancai_diff_mod40": {
+   "1": 2,
+   "29": 1,
+   "9": 1,
+   "39": 1,
+   "32": 1,
+   "2": 1
+  },
+  "both_sancai_diff_exact": {
+   "1": 2,
+   "-11": 1,
+   "9": 1,
+   "-1": 1,
+   "-8": 1,
+   "2": 1
+  }
+ },
+ "mask_general_examples": [
+  {
+   "section": "阳",
+   "no": 1,
+   "zhu_da": 7,
+   "text_has_掩": true
+  },
+  {
+   "section": "阳",
+   "no": 55,
+   "zhu_da": 6,
+   "text_has_掩": true
+  },
+  {
+   "section": "阳",
+   "no": 68,
+   "zhu_da": 7,
+   "text_has_掩": true
+  },
+  {
+   "section": "阴",
+   "no": 8,
+   "zhu_da": 1,
+   "text_has_掩": true
+  },
+  {
+   "section": "阴",
+   "no": 26,
+   "zhu_da": 3,
+   "text_has_掩": true
+  },
+  {
+   "section": "阴",
+   "no": 27,
+   "zhu_da": 9,
+   "text_has_掩": true
+  },
+  {
+   "section": "阴",
+   "no": 32,
+   "zhu_da": 7,
+   "text_has_掩": true
+  },
+  {
+   "section": "阴",
+   "no": 54,
+   "zhu_da": 2,
+   "text_has_掩": true
+  },
+  {
+   "section": "阴",
+   "no": 63,
+   "zhu_da": 5,
+   "text_has_掩": true
+  },
+  {
+   "section": "阴",
+   "no": 67,
+   "zhu_da": 5,
+   "text_has_掩": true
+  }
+ ]
+}

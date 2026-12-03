@@ -34,6 +34,8 @@ def cn2int(s):
     s = s.strip()
     if not s:
         return None
+    if s == "单":
+        return 1
     if "不出中宫" in s:
         return 5
     m = re.search(r"[〇零一二三四五六七八九十]+", s)
@@ -63,6 +65,10 @@ def parse_block(block):
     m = re.search(r"太乙在([一二三四六七八九])宫", body)
     palace = cn2int(m.group(1)) if m else None
     tianmu = field(body, r"天目(?:文昌将临)?")
+    if tianmu is None:
+        # 个别局作“主将文昌大威”，即文昌（天目）临大威
+        m_tm = re.search(r"主将文昌(.{0,4})", body)
+        tianmu = m_tm.group(1).strip() if m_tm else None
     if tianmu:
         tianmu = re.split(r"[（(]", tianmu)[0].strip()
     zh算 = field(body, "主算")
@@ -73,9 +79,14 @@ def parse_block(block):
     m = re.search(r"始击将(.{0,14})", body)
     seg = m.group(1) if m else ""
     seg = seg.replace("大阳", "太阳").replace("大阴", "太阴")
+    seg = seg.replace("大簇", "太簇").replace("大炅", "太炅").replace("大神", "太神")
     ke_mu = next((s for s in SHEN_NAMES if s in seg), None)
-    if ke_mu is None and not seg:
-        ke_mu = field(body, r"(?:始击将|客目)")
+    ke_mu_note = ""
+    if ke_mu is None and not m:
+        # 无“始击将”句：如“客目掩”，只记状态，不把“掩”当成神名
+        seg2 = field(body, r"客目(.{0,6})") or ""
+        ke_mu_note = seg2.strip()
+        ke_mu = next((s for s in SHEN_NAMES if s in seg2), None)
     ke_da = field(body, "客大将")
     ke_can = field(body, "客参将")
     ji = field(body, "计神")
@@ -87,6 +98,7 @@ def parse_block(block):
         "zhu_can_raw": zhu_can, "zhu_can": cn2int(zhu_can),
         "ke_suan_raw": ke_suan, "ke_suan": cn2int(ke_suan),
         "ke_mu_raw": ke_mu, "ke_mu": (ke_mu or "").strip(),
+        "ke_mu_note": ke_mu_note,
         "ke_da_raw": ke_da, "ke_da": cn2int(ke_da),
         "ke_can_raw": ke_can, "ke_can": cn2int(ke_can),
         "jishen_raw": ji, "jishen": (ji or "").strip(),

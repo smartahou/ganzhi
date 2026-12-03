@@ -1,0 +1,291 @@
+{
+ "meta": {
+  "date": "2026-12-04",
+  "scope": "模40不变量；同宫特例单列；不判吉凶。",
+  "note": "W 为纯正宫权重和，δ为间神起点加成；不是含δ的路径和。"
+ },
+ "theorem": {
+  "statement": "S(A,E)-S(B,E) ≡ W(A,B)+δ(A)-δ(B) (mod40)；E在A→B弧上取cand-40，否则cand。",
+  "enum_n": 3600,
+  "enum_all_mod40": true,
+  "example": {
+   "a": "子",
+   "b": "子",
+   "e": "丑",
+   "lhs": 0,
+   "cand": 0,
+   "mod40": true
+  }
+ },
+ "table": {
+  "normal_n": 117,
+  "normal_ok": 100,
+  "normal_rate": 0.8547,
+  "mod40_ok": 100,
+  "mod40_rate": 0.8547,
+  "same_gong_n": 20,
+  "same_gong": [
+   {
+    "section": "阳",
+    "no": 9,
+    "same_gong": true,
+    "actual": -12,
+    "pred": null,
+    "ok": null
+   },
+   {
+    "section": "阳",
+    "no": 11,
+    "same_gong": true,
+    "actual": 0,
+    "pred": null,
+    "ok": null
+   },
+   {
+    "section": "阳",
+    "no": 17,
+    "same_gong": true,
+    "actual": -30,
+    "pred": null,
+    "ok": null
+   },
+   {
+    "section": "阳",
+    "no": 18,
+    "same_gong": true,
+    "actual": -19,
+    "pred": null,
+    "ok": null
+   },
+   {
+    "section": "阳",
+    "no": 33,
+    "same_gong": true,
+    "actual": 21,
+    "pred": null,
+    "ok": null
+   },
+   {
+    "section": "阳",
+    "no": 34,
+    "same_gong": true,
+    "actual": 22,
+    "pred": null,
+    "ok": null
+   },
+   {
+    "section": "阳",
+    "no": 38,
+    "same_gong": true,
+    "actual": -19,
+    "pred": null,
+    "ok": null
+   },
+   {
+    "section": "阳",
+    "no": 43,
+    "same_gong": true,
+    "actual": -9,
+    "pred": null,
+    "ok": null
+   },
+   {
+    "section": "阳",
+    "no": 55,
+    "same_gong": true,
+    "actual": 13,
+    "pred": null,
+    "ok": null
+   },
+   {
+    "section": "阳",
+    "no": 68,
+    "same_gong": true,
+    "actual": 9,
+    "pred": null,
+    "ok": null
+   },
+   {
+    "section": "阴",
+    "no": 9,
+    "same_gong": true,
+    "actual": -27,
+    "pred": null,
+    "ok": null
+   },
+   {
+    "section": "阴",
+    "no": 11,
+    "same_gong": true,
+    "actual": -20,
+    "pred": null,
+    "ok": null
+   }
+  ],
+  "mismatch_examples": [
+   {
+    "section": "阳",
+    "no": 19,
+    "same_gong": false,
+    "T": "申",
+    "S": "艮",
+    "E": "子",
+    "actual": -4,
+    "cand": 16,
+    "pred": -24,
+    "ok": false,
+    "mod40": false
+   },
+   {
+    "section": "阳",
+    "no": 50,
+    "same_gong": false,
+    "T": "巳",
+    "S": "午",
+    "E": "乾",
+    "actual": 21,
+    "cand": 1,
+    "pred": 1,
+    "ok": false,
+    "mod40": false
+   },
+   {
+    "section": "阳",
+    "no": 51,
+    "same_gong": false,
+    "T": "午",
+    "S": "坤",
+    "E": "乾",
+    "actual": -1,
+    "cand": 2,
+    "pred": 2,
+    "ok": false,
+    "mod40": false
+   },
+   {
+    "section": "阳",
+    "no": 58,
+    "same_gong": false,
+    "T": "乾",
+    "S": "未",
+    "E": "卯",
+    "actual": -13,
+    "cand": 26,
+    "pred": -14,
+    "ok": false,
+    "mod40": false
+   },
+   {
+    "section": "阳",
+    "no": 72,
+    "same_gong": false,
+    "T": "坤",
+    "S": "午",
+    "E": "巽",
+    "actual": 7,
+    "cand": 38,
+    "pred": -2,
+    "ok": false,
+    "mod40": false
+   },
+   {
+    "section": "阴",
+    "no": 10,
+    "same_gong": false,
+    "T": "申",
+    "S": "乾",
+    "E": "酉",
+    "actual": -23,
+    "cand": 7,
+    "pred": -33,
+    "ok": false,
+    "mod40": false
+   },
+   {
+    "section": "阴",
+    "no": 12,
+    "same_gong": false,
+    "T": "戌",
+    "S": "寅",
+    "E": "酉",
+    "actual": 2,
+    "cand": 12,
+    "pred": 12,
+    "ok": false,
+    "mod40": false
+   },
+   {
+    "section": "阴",
+    "no": 23,
+    "same_gong": false,
+    "T": "巽",
+    "S": "申",
+    "E": "乾",
+    "actual": 13,
+    "cand": 17,
+    "pred": 17,
+    "ok": false,
+    "mod40": false
+   },
+   {
+    "section": "阴",
+    "no": 33,
+    "same_gong": false,
+    "T": "子",
+    "S": "艮",
+    "E": "坤",
+    "actual": -12,
+    "cand": 8,
+    "pred": 8,
+    "ok": false,
+    "mod40": false
+   },
+   {
+    "section": "阴",
+    "no": 37,
+    "same_gong": false,
+    "T": "寅",
+    "S": "坤",
+    "E": "卯",
+    "actual": -34,
+    "cand": 16,
+    "pred": -24,
+    "ok": false,
+    "mod40": false
+   },
+   {
+    "section": "阴",
+    "no": 40,
+    "same_gong": false,
+    "T": "巽",
+    "S": "丑",
+    "E": "艮",
+    "actual": 22,
+    "cand": 32,
+    "pred": 32,
+    "ok": false,
+    "mod40": false
+   },
+   {
+    "section": "阴",
+    "no": 51,
+    "same_gong": false,
+    "T": "子",
+    "S": "坤",
+    "E": "巽",
+    "actual": -4,
+    "cand": 26,
+    "pred": -14,
+    "ok": false,
+    "mod40": false
+   }
+  ]
+ },
+ "conclusions": [
+  "模40不变理由16^3全枚举成立（排除与太乙同宫）。",
+  "精确差值只需两个候选 cand 与 cand-40，由太乙宫E落在哪条弧决定；不是任意值。",
+  "表校验：普通状态精确匹配率与mod40匹配率见 table；同宫特例单列，不混入。",
+  "该定理把‘主客差’从三点弧和降为两点W+δ与E所在弧的二选一；是真实结构性约束。",
+  "若表值不匹配，优先查表转录/主客算例外，而不是改定理。"
+ ]
+}

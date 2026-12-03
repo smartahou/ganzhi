@@ -1,0 +1,7259 @@
+{
+ "meta": {
+  "date": "2026-12-04",
+  "scope": "端到端：积年->状态->始击->主客算->大小将；表只校验不输入。",
+  "epoch": 1937160,
+  "epoch_note": "epoch=上元1,937,281-121；r72=0、mod60=0，对应五子元表首相位；不是历史历元定论。"
+ },
+ "summary": {
+  "阳": {
+   "palace": {
+    "ok": 71,
+    "n": 71,
+    "rate": 1.0
+   },
+   "tianmu": {
+    "ok": 71,
+    "n": 71,
+    "rate": 1.0
+   },
+   "jishen": {
+    "ok": 70,
+    "n": 71,
+    "rate": 0.9859
+   },
+   "zhu": {
+    "ok": 69,
+    "n": 71,
+    "rate": 0.9718
+   },
+   "ke": {
+    "ok": 65,
+    "n": 71,
+    "rate": 0.9155
+   },
+   "zhu_da": {
+    "ok": 65,
+    "n": 68,
+    "rate": 0.9559
+   },
+   "zhu_can": {
+    "ok": 57,
+    "n": 58,
+    "rate": 0.9828
+   },
+   "ke_da": {
+    "ok": 66,
+    "n": 67,
+    "rate": 0.9851
+   },
+   "ke_can": {
+    "ok": 56,
+    "n": 58,
+    "rate": 0.9655
+   }
+  },
+  "阴": {
+   "palace": {
+    "ok": 71,
+    "n": 71,
+    "rate": 1.0
+   },
+   "tianmu": {
+    "ok": 69,
+    "n": 71,
+    "rate": 0.9718
+   },
+   "jishen": {
+    "ok": 71,
+    "n": 71,
+    "rate": 1.0
+   },
+   "zhu": {
+    "ok": 66,
+    "n": 71,
+    "rate": 0.9296
+   },
+   "ke": {
+    "ok": 59,
+    "n": 68,
+    "rate": 0.8676
+   },
+   "zhu_da": {
+    "ok": 68,
+    "n": 69,
+    "rate": 0.9855
+   },
+   "zhu_can": {
+    "ok": 55,
+    "n": 56,
+    "rate": 0.9821
+   },
+   "ke_da": {
+    "ok": 55,
+    "n": 58,
+    "rate": 0.9483
+   },
+   "ke_can": {
+    "ok": 50,
+    "n": 52,
+    "rate": 0.9615
+   }
+  },
+  "合": {
+   "palace": {
+    "ok": 142,
+    "n": 142,
+    "rate": 1.0
+   },
+   "tianmu": {
+    "ok": 140,
+    "n": 142,
+    "rate": 0.9859
+   },
+   "jishen": {
+    "ok": 141,
+    "n": 142,
+    "rate": 0.993
+   },
+   "zhu": {
+    "ok": 135,
+    "n": 142,
+    "rate": 0.9507
+   },
+   "ke": {
+    "ok": 124,
+    "n": 139,
+    "rate": 0.8921
+   },
+   "zhu_da": {
+    "ok": 133,
+    "n": 137,
+    "rate": 0.9708
+   },
+   "zhu_can": {
+    "ok": 112,
+    "n": 114,
+    "rate": 0.9825
+   },
+   "ke_da": {
+    "ok": 121,
+    "n": 125,
+    "rate": 0.968
+   },
+   "ke_can": {
+    "ok": 106,
+    "n": 110,
+    "rate": 0.9636
+   }
+  }
+ },
+ "rows": [
+  {
+   "section": "阳",
+   "no": 1,
+   "jiyuan": 1937160,
+   "state": {
+    "r72": 0,
+    "palace": 1,
+    "tianmu": "武德",
+    "jishen": "寅"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 7,
+   "zhu_table": 7,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 13,
+    "rotate_minus": 6
+   },
+   "ke_table": 13,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 2,
+   "jiyuan": 1937161,
+   "state": {
+    "r72": 1,
+    "palace": 1,
+    "tianmu": "太簇",
+    "jishen": "丑"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 6,
+   "zhu_table": 6,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 1,
+    "rotate_minus": 7
+   },
+   "ke_table": 1,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 7
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 1
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 3,
+   "jiyuan": 1937162,
+   "state": {
+    "r72": 2,
+    "palace": 1,
+    "tianmu": "阴主",
+    "jishen": "子"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 1,
+   "zhu_table": 1,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 40,
+    "rotate_minus": 7
+   },
+   "ke_table": 40,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 7
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 1
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 4,
+   "jiyuan": 1937163,
+   "state": {
+    "r72": 3,
+    "palace": 2,
+    "tianmu": "阴德",
+    "jishen": "亥"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 17,
+    "rotate_minus": 32
+   },
+   "ke_table": 17,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 2
+   },
+   "ke_da_table": 7,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 6
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 5,
+   "jiyuan": 1937164,
+   "state": {
+    "r72": 4,
+    "palace": 2,
+    "tianmu": "阴德",
+    "jishen": "戌"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 14,
+    "rotate_minus": 39
+   },
+   "ke_table": 14,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 9
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 6,
+   "jiyuan": 1937165,
+   "state": {
+    "r72": 5,
+    "palace": 2,
+    "tianmu": "大义",
+    "jishen": "酉"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 10,
+    "rotate_minus": 39
+   },
+   "ke_table": 10,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 7,
+   "jiyuan": 1937166,
+   "state": {
+    "r72": 6,
+    "palace": 3,
+    "tianmu": "地主",
+    "jishen": "申"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 8,
+   "zhu_table": 8,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 25,
+    "rotate_minus": 23
+   },
+   "ke_table": 25,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 8,
+   "zhu_da_table": 8,
+   "zhu_da_ok": true,
+   "zhu_can": 4,
+   "zhu_can_table": 4,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 3
+   },
+   "ke_da_table": 5,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 9
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阳",
+   "no": 8,
+   "jiyuan": 1937167,
+   "state": {
+    "r72": 7,
+    "palace": 3,
+    "tianmu": "阳德",
+    "jishen": "未"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 1,
+   "zhu_table": 1,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 22,
+    "rotate_minus": 24
+   },
+   "ke_table": 22,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 2,
+    "rotate_minus": 4
+   },
+   "ke_da_table": 2,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 6,
+    "rotate_minus": 2
+   },
+   "ke_can_table": 6,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 9,
+   "jiyuan": 1937168,
+   "state": {
+    "r72": 8,
+    "palace": 3,
+    "tianmu": "和德",
+    "jishen": "午"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 3,
+   "zhu_table": 3,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 15,
+    "rotate_minus": 24
+   },
+   "ke_table": 15,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 3,
+   "zhu_da_table": 3,
+   "zhu_da_ok": true,
+   "zhu_can": 9,
+   "zhu_can_table": 9,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 4
+   },
+   "ke_da_table": 5,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 2
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阳",
+   "no": 10,
+   "jiyuan": 1937169,
+   "state": {
+    "r72": 9,
+    "palace": 4,
+    "tianmu": "吕申",
+    "jishen": "巳"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 1,
+   "zhu_table": 1,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 12,
+    "rotate_minus": 27
+   },
+   "ke_table": 12,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 2,
+    "rotate_minus": 7
+   },
+   "ke_da_table": 2,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 6,
+    "rotate_minus": 1
+   },
+   "ke_can_table": 6,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 11,
+   "jiyuan": 1937170,
+   "state": {
+    "r72": 10,
+    "palace": 4,
+    "tianmu": "高丛",
+    "jishen": "辰"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 4,
+   "zhu_table": 4,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 4,
+    "rotate_minus": 28
+   },
+   "ke_table": 4,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 4,
+   "zhu_da_table": 4,
+   "zhu_da_ok": true,
+   "zhu_can": 2,
+   "zhu_can_table": 2,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 4
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 12,
+   "jiyuan": 1937171,
+   "state": {
+    "r72": 11,
+    "palace": 4,
+    "tianmu": "太阳",
+    "jishen": "卯"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 37,
+   "zhu_table": 37,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 1,
+    "rotate_minus": 28
+   },
+   "ke_table": 1,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 4
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阳",
+   "no": 13,
+   "jiyuan": 1937172,
+   "state": {
+    "r72": 12,
+    "palace": 6,
+    "tianmu": "太炅",
+    "jishen": "寅"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 18,
+   "zhu_table": 18,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 19,
+    "rotate_minus": 10
+   },
+   "ke_table": 19,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 8,
+   "zhu_da_table": 8,
+   "zhu_da_ok": true,
+   "zhu_can": 4,
+   "zhu_can_table": 4,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 9,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 9,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 7,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 7,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 14,
+   "jiyuan": 1937173,
+   "state": {
+    "r72": 13,
+    "palace": 6,
+    "tianmu": "太神",
+    "jishen": "丑"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 10,
+   "zhu_table": 10,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 9,
+    "rotate_minus": 18
+   },
+   "ke_table": 9,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 9,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 9,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 7,
+    "rotate_minus": 4
+   },
+   "ke_can_table": 7,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 15,
+   "jiyuan": 1937174,
+   "state": {
+    "r72": 14,
+    "palace": 6,
+    "tianmu": "大威",
+    "jishen": "子"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 9,
+   "zhu_table": 9,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 7,
+    "rotate_minus": 18
+   },
+   "ke_table": 7,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 9,
+   "zhu_da_table": 9,
+   "zhu_da_ok": true,
+   "zhu_can": 7,
+   "zhu_can_table": 7,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 7,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 4
+   },
+   "ke_can_table": 1,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 16,
+   "jiyuan": 1937175,
+   "state": {
+    "r72": 15,
+    "palace": 7,
+    "tianmu": "天道",
+    "jishen": "亥"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 1,
+   "zhu_table": 1,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 33,
+    "rotate_minus": 11
+   },
+   "ke_table": 33,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 2,
+   "zhu_da_ok": false,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 17,
+   "jiyuan": 1937176,
+   "state": {
+    "r72": 16,
+    "palace": 7,
+    "tianmu": "大武",
+    "jishen": "戌"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 7,
+   "zhu_table": 7,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 27,
+    "rotate_minus": 12
+   },
+   "ke_table": 37,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 2
+   },
+   "ke_da_table": 7,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 6
+   },
+   "ke_can_table": 1,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 18,
+   "jiyuan": 1937177,
+   "state": {
+    "r72": 17,
+    "palace": 7,
+    "tianmu": "大武",
+    "jishen": "酉"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 7,
+   "zhu_table": 7,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 26,
+    "rotate_minus": 15
+   },
+   "ke_table": 26,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 5
+   },
+   "ke_da_table": 6,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 8,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 19,
+   "jiyuan": 1937178,
+   "state": {
+    "r72": 18,
+    "palace": 8,
+    "tianmu": "武德",
+    "jishen": "申"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 8,
+   "zhu_table": 8,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 32,
+    "rotate_minus": 29
+   },
+   "ke_table": 12,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "zhu_da": 8,
+   "zhu_da_table": 8,
+   "zhu_da_ok": true,
+   "zhu_can": 4,
+   "zhu_can_table": 4,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 2,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 2,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 6,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 6,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 20,
+   "jiyuan": 1937179,
+   "state": {
+    "r72": 19,
+    "palace": 8,
+    "tianmu": "太簇",
+    "jishen": "未"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 7,
+   "zhu_table": 7,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 26,
+    "rotate_minus": 30
+   },
+   "ke_table": 26,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 3
+   },
+   "ke_da_table": 6,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 9
+   },
+   "ke_can_table": 8,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 21,
+   "jiyuan": 1937180,
+   "state": {
+    "r72": 20,
+    "palace": 8,
+    "tianmu": "阴主",
+    "jishen": "午"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 2,
+   "zhu_table": 2,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 17,
+    "rotate_minus": 30
+   },
+   "ke_table": 17,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 2,
+   "zhu_da_ok": true,
+   "zhu_can": 6,
+   "zhu_can_table": 6,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 3
+   },
+   "ke_da_table": 7,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 9
+   },
+   "ke_can_table": 1,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 22,
+   "jiyuan": 1937181,
+   "state": {
+    "r72": 21,
+    "palace": 9,
+    "tianmu": "阴德",
+    "jishen": "巳"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 16,
+   "zhu_table": 16,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 30,
+    "rotate_minus": 5
+   },
+   "ke_table": 30,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 5
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 23,
+   "jiyuan": 1937182,
+   "state": {
+    "r72": 22,
+    "palace": 9,
+    "tianmu": "阴德",
+    "jishen": "辰"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 16,
+   "zhu_table": 16,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 23,
+    "rotate_minus": 8
+   },
+   "ke_table": 23,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 4
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 24,
+   "jiyuan": 1937183,
+   "state": {
+    "r72": 23,
+    "palace": 9,
+    "tianmu": "大义",
+    "jishen": "卯"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 16,
+   "zhu_table": 16,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 17,
+    "rotate_minus": 8
+   },
+   "ke_table": 17,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": null,
+   "zhu_da_ok": null,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 7,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 4
+   },
+   "ke_can_table": 1,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 25,
+   "jiyuan": 1937184,
+   "state": {
+    "r72": 24,
+    "palace": 1,
+    "tianmu": "地主",
+    "jishen": "寅"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 39,
+   "zhu_table": 39,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 40,
+    "rotate_minus": 32
+   },
+   "ke_table": 40,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 9,
+   "zhu_da_table": 9,
+   "zhu_da_ok": true,
+   "zhu_can": 7,
+   "zhu_can_table": 7,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 2
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 6
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阳",
+   "no": 26,
+   "jiyuan": 1937185,
+   "state": {
+    "r72": 25,
+    "palace": 1,
+    "tianmu": "阳德",
+    "jishen": "丑"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 32,
+   "zhu_table": 32,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 31,
+    "rotate_minus": 39
+   },
+   "ke_table": 31,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 1,
+   "zhu_da_ok": false,
+   "zhu_can": 6,
+   "zhu_can_table": 6,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 6,
+   "ke_da_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 27,
+   "jiyuan": 1937186,
+   "state": {
+    "r72": 26,
+    "palace": 1,
+    "tianmu": "和德",
+    "jishen": "子"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 31,
+   "zhu_table": 31,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 28,
+    "rotate_minus": 39
+   },
+   "ke_table": 28,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 8,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 4,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 28,
+   "jiyuan": 1937187,
+   "state": {
+    "r72": 27,
+    "palace": 2,
+    "tianmu": "吕申",
+    "jishen": "亥"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 14,
+   "zhu_table": 14,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 9,
+    "rotate_minus": 24
+   },
+   "ke_table": 9,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 4,
+   "zhu_da_table": null,
+   "zhu_da_ok": null,
+   "zhu_can": 2,
+   "zhu_can_table": 4,
+   "zhu_can_ok": false,
+   "ke_da": {
+    "rotate_plus": 9,
+    "rotate_minus": 4
+   },
+   "ke_da_table": 9,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 7,
+    "rotate_minus": 2
+   },
+   "ke_can_table": 7,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 29,
+   "jiyuan": 1937188,
+   "state": {
+    "r72": 28,
+    "palace": 2,
+    "tianmu": "高丛",
+    "jishen": "戌"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 13,
+   "zhu_table": 13,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 39,
+    "rotate_minus": 25
+   },
+   "ke_table": 39,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 3,
+   "zhu_da_table": 3,
+   "zhu_da_ok": true,
+   "zhu_can": 9,
+   "zhu_can_table": 9,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 9,
+    "rotate_minus": 5
+   },
+   "ke_da_table": 9,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 7,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 7,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 30,
+   "jiyuan": 1937189,
+   "state": {
+    "r72": 29,
+    "palace": 2,
+    "tianmu": "太阳",
+    "jishen": "酉"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 10,
+   "zhu_table": 10,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 32,
+    "rotate_minus": 25
+   },
+   "ke_table": 32,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 2,
+    "rotate_minus": 5
+   },
+   "ke_da_table": 2,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 6,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 6,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 31,
+   "jiyuan": 1937190,
+   "state": {
+    "r72": 30,
+    "palace": 3,
+    "tianmu": "太炅",
+    "jishen": "申"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 33,
+   "zhu_table": 33,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 10,
+    "rotate_minus": 9
+   },
+   "ke_table": 10,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 3,
+   "zhu_da_table": 3,
+   "zhu_da_ok": true,
+   "zhu_can": 9,
+   "zhu_can_table": 9,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 32,
+   "jiyuan": 1937191,
+   "state": {
+    "r72": 31,
+    "palace": 3,
+    "tianmu": "太神",
+    "jishen": "未"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 8,
+    "rotate_minus": 9
+   },
+   "ke_table": 8,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 8,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 4,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 33,
+   "jiyuan": 1937192,
+   "state": {
+    "r72": 32,
+    "palace": 3,
+    "tianmu": "大威",
+    "jishen": "午"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 24,
+   "zhu_table": 24,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 3,
+    "rotate_minus": 9
+   },
+   "ke_table": 3,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 4,
+   "zhu_da_table": 4,
+   "zhu_da_ok": true,
+   "zhu_can": 2,
+   "zhu_can_table": 2,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 9
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 7
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阳",
+   "no": 34,
+   "jiyuan": 1937193,
+   "state": {
+    "r72": 33,
+    "palace": 4,
+    "tianmu": "天道",
+    "jishen": "巳"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 26,
+   "zhu_table": 26,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 4,
+    "rotate_minus": 12
+   },
+   "ke_table": 4,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 2
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 6
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 35,
+   "jiyuan": 1937194,
+   "state": {
+    "r72": 34,
+    "palace": 4,
+    "tianmu": "大武",
+    "jishen": "辰"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 28,
+    "rotate_minus": 13
+   },
+   "ke_table": 28,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 3
+   },
+   "ke_da_table": 8,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 9
+   },
+   "ke_can_table": 4,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 36,
+   "jiyuan": 1937195,
+   "state": {
+    "r72": 35,
+    "palace": 4,
+    "tianmu": "大武",
+    "jishen": "卯"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 27,
+    "rotate_minus": 18
+   },
+   "ke_table": 27,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 7,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 4
+   },
+   "ke_can_table": 1,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 37,
+   "jiyuan": 1937196,
+   "state": {
+    "r72": 36,
+    "palace": 6,
+    "tianmu": "武德",
+    "jishen": "寅"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 1,
+   "zhu_table": 1,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 7,
+    "rotate_minus": 6
+   },
+   "ke_table": 7,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 7,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 1,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 38,
+   "jiyuan": 1937197,
+   "state": {
+    "r72": 37,
+    "palace": 6,
+    "tianmu": "太簇",
+    "jishen": "丑"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 6,
+   "zhu_table": 6,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 35,
+    "rotate_minus": 1
+   },
+   "ke_table": 25,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 5,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 3
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阳",
+   "no": 39,
+   "jiyuan": 1937198,
+   "state": {
+    "r72": 38,
+    "palace": 6,
+    "tianmu": "阴主",
+    "jishen": "子"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 35,
+   "zhu_table": 35,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 34,
+    "rotate_minus": 1
+   },
+   "ke_table": 34,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 40,
+   "jiyuan": 1937199,
+   "state": {
+    "r72": 39,
+    "palace": 7,
+    "tianmu": "阴德",
+    "jishen": "亥"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 27,
+   "zhu_table": 27,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 19,
+    "rotate_minus": 34
+   },
+   "ke_table": 19,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 9,
+    "rotate_minus": 4
+   },
+   "ke_da_table": 9,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 7,
+    "rotate_minus": 2
+   },
+   "ke_can_table": 7,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 41,
+   "jiyuan": 1937200,
+   "state": {
+    "r72": 40,
+    "palace": 7,
+    "tianmu": "阴德",
+    "jishen": "戌"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 27,
+   "zhu_table": 27,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 16,
+    "rotate_minus": 1
+   },
+   "ke_table": 16,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 1
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 8,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 42,
+   "jiyuan": 1937201,
+   "state": {
+    "r72": 41,
+    "palace": 7,
+    "tianmu": "大义",
+    "jishen": "酉"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 27,
+   "zhu_table": 27,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 12,
+    "rotate_minus": 1
+   },
+   "ke_table": 12,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": null,
+   "zhu_da_ok": null,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 2,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 2,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 6,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 6,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 43,
+   "jiyuan": 1937202,
+   "state": {
+    "r72": 42,
+    "palace": 8,
+    "tianmu": "地主",
+    "jishen": "申"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 8,
+   "zhu_table": 8,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 17,
+    "rotate_minus": 15
+   },
+   "ke_table": 17,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 8,
+   "zhu_da_table": 8,
+   "zhu_da_ok": true,
+   "zhu_can": 4,
+   "zhu_can_table": 4,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 5
+   },
+   "ke_da_table": 7,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 1,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 44,
+   "jiyuan": 1937203,
+   "state": {
+    "r72": 43,
+    "palace": 8,
+    "tianmu": "阳德",
+    "jishen": "未"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 33,
+   "zhu_table": 33,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 14,
+    "rotate_minus": 16
+   },
+   "ke_table": 14,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 3,
+   "zhu_da_table": 3,
+   "zhu_da_ok": true,
+   "zhu_can": 9,
+   "zhu_can_table": 9,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 45,
+   "jiyuan": 1937204,
+   "state": {
+    "r72": 44,
+    "palace": 8,
+    "tianmu": "和德",
+    "jishen": "午"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 32,
+   "zhu_table": 32,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 7,
+    "rotate_minus": 16
+   },
+   "ke_table": 7,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 1,
+   "zhu_da_ok": false,
+   "zhu_can": 6,
+   "zhu_can_table": 6,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 7,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 1,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 46,
+   "jiyuan": 1937205,
+   "state": {
+    "r72": 45,
+    "palace": 9,
+    "tianmu": "吕申",
+    "jishen": "巳"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 5,
+   "zhu_table": 5,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 16,
+    "rotate_minus": 31
+   },
+   "ke_table": 16,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 6,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 8,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 47,
+   "jiyuan": 1937206,
+   "state": {
+    "r72": 46,
+    "palace": 9,
+    "tianmu": "高丛",
+    "jishen": "辰"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 4,
+   "zhu_table": 4,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 8,
+    "rotate_minus": 32
+   },
+   "ke_table": 8,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 4,
+   "zhu_da_table": 4,
+   "zhu_da_ok": true,
+   "zhu_can": 2,
+   "zhu_can_table": 2,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 2
+   },
+   "ke_da_table": 8,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 6
+   },
+   "ke_can_table": 4,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 48,
+   "jiyuan": 1937207,
+   "state": {
+    "r72": 47,
+    "palace": 9,
+    "tianmu": "太阳",
+    "jishen": "卯"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 1,
+   "zhu_table": 1,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 5,
+    "rotate_minus": 32
+   },
+   "ke_table": 5,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 2
+   },
+   "ke_da_table": 5,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 6
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阳",
+   "no": 49,
+   "jiyuan": 1937208,
+   "state": {
+    "r72": 48,
+    "palace": 1,
+    "tianmu": "太炅",
+    "jishen": "寅"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": false,
+   "zhu": 24,
+   "zhu_table": 24,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 25,
+    "rotate_minus": 16
+   },
+   "ke_table": 15,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "zhu_da": 4,
+   "zhu_da_table": 4,
+   "zhu_da_ok": true,
+   "zhu_can": 2,
+   "zhu_can_table": 2,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 5,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 8
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阳",
+   "no": 50,
+   "jiyuan": 1937209,
+   "state": {
+    "r72": 49,
+    "palace": 1,
+    "tianmu": "太神",
+    "jishen": "丑"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 16,
+   "zhu_table": 36,
+   "zhu_ok": false,
+   "ke": {
+    "rotate_plus": 15,
+    "rotate_minus": 24
+   },
+   "ke_table": 15,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 4
+   },
+   "ke_da_table": 5,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 2
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阳",
+   "no": 51,
+   "jiyuan": 1937210,
+   "state": {
+    "r72": 50,
+    "palace": 1,
+    "tianmu": "大威",
+    "jishen": "子"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 15,
+   "zhu_table": 15,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 13,
+    "rotate_minus": 24
+   },
+   "ke_table": 16,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 4
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 2
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 52,
+   "jiyuan": 1937211,
+   "state": {
+    "r72": 51,
+    "palace": 2,
+    "tianmu": "天道",
+    "jishen": "亥"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 39,
+   "zhu_table": 39,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 31,
+    "rotate_minus": 9
+   },
+   "ke_table": 31,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 9,
+   "zhu_da_table": 9,
+   "zhu_da_ok": true,
+   "zhu_can": 7,
+   "zhu_can_table": 7,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 53,
+   "jiyuan": 1937212,
+   "state": {
+    "r72": 52,
+    "palace": 2,
+    "tianmu": "大武",
+    "jishen": "戌"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 38,
+   "zhu_table": 38,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 25,
+    "rotate_minus": 10
+   },
+   "ke_table": 25,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 8,
+   "zhu_da_table": 8,
+   "zhu_da_ok": true,
+   "zhu_can": 4,
+   "zhu_can_table": 4,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 5,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 3
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阳",
+   "no": 54,
+   "jiyuan": 1937213,
+   "state": {
+    "r72": 53,
+    "palace": 2,
+    "tianmu": "大武",
+    "jishen": "酉"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 38,
+   "zhu_table": 38,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 24,
+    "rotate_minus": 13
+   },
+   "ke_table": 24,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 8,
+   "zhu_da_table": 8,
+   "zhu_da_ok": true,
+   "zhu_can": 4,
+   "zhu_can_table": 4,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 3
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 9
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 55,
+   "jiyuan": 1937214,
+   "state": {
+    "r72": 54,
+    "palace": 3,
+    "tianmu": "武德",
+    "jishen": "申"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 16,
+   "zhu_table": 16,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 3,
+    "rotate_minus": 37
+   },
+   "ke_table": 3,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 7
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 1
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 56,
+   "jiyuan": 1937215,
+   "state": {
+    "r72": 55,
+    "palace": 3,
+    "tianmu": "太簇",
+    "jishen": "未"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 15,
+   "zhu_table": 15,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 34,
+    "rotate_minus": 38
+   },
+   "ke_table": 34,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 4
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 57,
+   "jiyuan": 1937216,
+   "state": {
+    "r72": 56,
+    "palace": 3,
+    "tianmu": "阴主",
+    "jishen": "午"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 10,
+   "zhu_table": 10,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 25,
+    "rotate_minus": 38
+   },
+   "ke_table": 25,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 5,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 4
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阳",
+   "no": 58,
+   "jiyuan": 1937217,
+   "state": {
+    "r72": 57,
+    "palace": 4,
+    "tianmu": "阴德",
+    "jishen": "巳"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 12,
+   "zhu_table": 13,
+   "zhu_ok": false,
+   "ke": {
+    "rotate_plus": 26,
+    "rotate_minus": 1
+   },
+   "ke_table": 26,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 2,
+   "zhu_da_ok": true,
+   "zhu_can": 6,
+   "zhu_can_table": 6,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 1
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 3
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阳",
+   "no": 59,
+   "jiyuan": 1937218,
+   "state": {
+    "r72": 58,
+    "palace": 4,
+    "tianmu": "阴德",
+    "jishen": "辰"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 12,
+   "zhu_table": 12,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 19,
+    "rotate_minus": 4
+   },
+   "ke_table": 19,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 2,
+   "zhu_da_ok": true,
+   "zhu_can": 6,
+   "zhu_can_table": 6,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 9,
+    "rotate_minus": 4
+   },
+   "ke_da_table": 9,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 7,
+    "rotate_minus": 2
+   },
+   "ke_can_table": 7,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 61,
+   "jiyuan": 1937220,
+   "state": {
+    "r72": 60,
+    "palace": 6,
+    "tianmu": "地主",
+    "jishen": "寅"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 33,
+   "zhu_table": 33,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 34,
+    "rotate_minus": 26
+   },
+   "ke_table": 34,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 3,
+   "zhu_da_table": 3,
+   "zhu_da_ok": true,
+   "zhu_can": 9,
+   "zhu_can_table": 9,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 62,
+   "jiyuan": 1937221,
+   "state": {
+    "r72": 61,
+    "palace": 6,
+    "tianmu": "阳德",
+    "jishen": "丑"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 26,
+   "zhu_table": 26,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 25,
+    "rotate_minus": 33
+   },
+   "ke_table": 25,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 3
+   },
+   "ke_da_table": 5,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 9
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阳",
+   "no": 63,
+   "jiyuan": 1937222,
+   "state": {
+    "r72": 62,
+    "palace": 6,
+    "tianmu": "和德",
+    "jishen": "子"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 22,
+    "rotate_minus": 33
+   },
+   "ke_table": 22,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 2,
+    "rotate_minus": 3
+   },
+   "ke_da_table": 2,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 6,
+    "rotate_minus": 9
+   },
+   "ke_can_table": 6,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 64,
+   "jiyuan": 1937223,
+   "state": {
+    "r72": 63,
+    "palace": 7,
+    "tianmu": "吕申",
+    "jishen": "亥"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 16,
+   "zhu_table": 16,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 11,
+    "rotate_minus": 26
+   },
+   "ke_table": 11,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 65,
+   "jiyuan": 1937224,
+   "state": {
+    "r72": 64,
+    "palace": 7,
+    "tianmu": "高丛",
+    "jishen": "戌"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 15,
+   "zhu_table": 15,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 1,
+    "rotate_minus": 27
+   },
+   "ke_table": 1,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 7
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 1
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 66,
+   "jiyuan": 1937225,
+   "state": {
+    "r72": 65,
+    "palace": 7,
+    "tianmu": "太阳",
+    "jishen": "酉"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 12,
+   "zhu_table": 12,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 34,
+    "rotate_minus": 27
+   },
+   "ke_table": 34,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 2,
+   "zhu_da_ok": true,
+   "zhu_can": 6,
+   "zhu_can_table": 6,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 7
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 1
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 67,
+   "jiyuan": 1937226,
+   "state": {
+    "r72": 66,
+    "palace": 8,
+    "tianmu": "太炅",
+    "jishen": "申"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 2,
+    "rotate_minus": 1
+   },
+   "ke_table": 2,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 2,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 2,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 6,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 6,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 68,
+   "jiyuan": 1937227,
+   "state": {
+    "r72": 67,
+    "palace": 8,
+    "tianmu": "太神",
+    "jishen": "未"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 17,
+   "zhu_table": 17,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 8,
+    "rotate_minus": 1
+   },
+   "ke_table": 8,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 8,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 4,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 69,
+   "jiyuan": 1937228,
+   "state": {
+    "r72": 68,
+    "palace": 8,
+    "tianmu": "大威",
+    "jishen": "午"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 16,
+   "zhu_table": 16,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 32,
+    "rotate_minus": 1
+   },
+   "ke_table": 32,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 2,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 2,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 6,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 6,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 70,
+   "jiyuan": 1937229,
+   "state": {
+    "r72": 69,
+    "palace": 9,
+    "tianmu": "天道",
+    "jishen": "巳"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 30,
+   "zhu_table": 30,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 4,
+    "rotate_minus": 16
+   },
+   "ke_table": 4,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 3,
+   "zhu_da_table": 3,
+   "zhu_da_ok": true,
+   "zhu_can": 9,
+   "zhu_can_table": 9,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 71,
+   "jiyuan": 1937230,
+   "state": {
+    "r72": 70,
+    "palace": 9,
+    "tianmu": "大武",
+    "jishen": "辰"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 29,
+   "zhu_table": 29,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 32,
+    "rotate_minus": 17
+   },
+   "ke_table": 32,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 9,
+   "zhu_da_table": 9,
+   "zhu_da_ok": true,
+   "zhu_can": 7,
+   "zhu_can_table": 7,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 2,
+    "rotate_minus": 7
+   },
+   "ke_da_table": 2,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 6,
+    "rotate_minus": 1
+   },
+   "ke_can_table": 6,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阳",
+   "no": 72,
+   "jiyuan": 1937231,
+   "state": {
+    "r72": 71,
+    "palace": 9,
+    "tianmu": "大武",
+    "jishen": "卯"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 29,
+   "zhu_table": 29,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 31,
+    "rotate_minus": 22
+   },
+   "ke_table": 22,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": true
+   },
+   "zhu_da": 9,
+   "zhu_da_table": 9,
+   "zhu_da_ok": true,
+   "zhu_can": 7,
+   "zhu_can_table": 7,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 2
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 6
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 1,
+   "jiyuan": 1937160,
+   "state": {
+    "r72": 0,
+    "palace": 9,
+    "tianmu": "吕申",
+    "jishen": "申"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 5,
+   "zhu_table": 5,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 29,
+    "rotate_minus": 22
+   },
+   "ke_table": null,
+   "ke_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 9,
+    "rotate_minus": 2
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 7,
+    "rotate_minus": 6
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 2,
+   "jiyuan": 1937161,
+   "state": {
+    "r72": 1,
+    "palace": 9,
+    "tianmu": "高丛",
+    "jishen": "未"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 4,
+   "zhu_table": 4,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 17,
+    "rotate_minus": 23
+   },
+   "ke_table": 17,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 4,
+   "zhu_da_table": 4,
+   "zhu_da_ok": true,
+   "zhu_can": 2,
+   "zhu_can_table": 2,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 3
+   },
+   "ke_da_table": 7,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 9
+   },
+   "ke_can_table": 1,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 3,
+   "jiyuan": 1937162,
+   "state": {
+    "r72": 2,
+    "palace": 9,
+    "tianmu": "太阳",
+    "jishen": "午"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 1,
+   "zhu_table": 1,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 16,
+    "rotate_minus": 23
+   },
+   "ke_table": 16,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 3
+   },
+   "ke_da_table": 8,
+   "ke_da_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 9
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 4,
+   "jiyuan": 1937163,
+   "state": {
+    "r72": 3,
+    "palace": 8,
+    "tianmu": "太炅",
+    "jishen": "巳"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 33,
+    "rotate_minus": 8
+   },
+   "ke_table": 33,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 4
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 5,
+   "jiyuan": 1937164,
+   "state": {
+    "r72": 4,
+    "palace": 8,
+    "tianmu": "太炅",
+    "jishen": "辰"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 30,
+    "rotate_minus": 15
+   },
+   "ke_table": 30,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 5
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 6,
+   "jiyuan": 1937165,
+   "state": {
+    "r72": 5,
+    "palace": 8,
+    "tianmu": "太神",
+    "jishen": "卯"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 17,
+   "zhu_table": 17,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 26,
+    "rotate_minus": 15
+   },
+   "ke_table": 26,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 5
+   },
+   "ke_da_table": 6,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 8,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 7,
+   "jiyuan": 1937166,
+   "state": {
+    "r72": 6,
+    "palace": 7,
+    "tianmu": "大威",
+    "jishen": "寅"
+   },
+   "palace_ok": true,
+   "tianmu_ok": false,
+   "jishen_ok": true,
+   "zhu": 2,
+   "zhu_table": 2,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 3,
+    "rotate_minus": 1
+   },
+   "ke_table": 3,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 2,
+   "zhu_da_ok": true,
+   "zhu_can": 6,
+   "zhu_can_table": 6,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 8,
+   "jiyuan": 1937167,
+   "state": {
+    "r72": 7,
+    "palace": 7,
+    "tianmu": "天道",
+    "jishen": "丑"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 1,
+   "zhu_table": 1,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 7,
+    "rotate_minus": 2
+   },
+   "ke_table": null,
+   "ke_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 2
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 6
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 9,
+   "jiyuan": 1937168,
+   "state": {
+    "r72": 8,
+    "palace": 7,
+    "tianmu": "大武",
+    "jishen": "子"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 7,
+   "zhu_table": 7,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 33,
+    "rotate_minus": 2
+   },
+   "ke_table": 34,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 2
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 6
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 10,
+   "jiyuan": 1937169,
+   "state": {
+    "r72": 9,
+    "palace": 6,
+    "tianmu": "武德",
+    "jishen": "亥"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 1,
+   "zhu_table": 1,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 34,
+    "rotate_minus": 9
+   },
+   "ke_table": 24,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 11,
+   "jiyuan": 1937170,
+   "state": {
+    "r72": 10,
+    "palace": 6,
+    "tianmu": "太簇",
+    "jishen": "戌"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 6,
+   "zhu_table": 6,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 26,
+    "rotate_minus": 10
+   },
+   "ke_table": 26,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 6,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 3
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 12,
+   "jiyuan": 1937171,
+   "state": {
+    "r72": 11,
+    "palace": 6,
+    "tianmu": "阴主",
+    "jishen": "酉"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 35,
+   "zhu_table": 25,
+   "zhu_ok": false,
+   "ke": {
+    "rotate_plus": 23,
+    "rotate_minus": 10
+   },
+   "ke_table": 23,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 13,
+   "jiyuan": 1937172,
+   "state": {
+    "r72": 12,
+    "palace": 4,
+    "tianmu": "阴德",
+    "jishen": "申"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 12,
+   "zhu_table": 12,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 37,
+    "rotate_minus": 28
+   },
+   "ke_table": 37,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 6,
+   "zhu_da_ok": false,
+   "zhu_can": 6,
+   "zhu_can_table": 6,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 7,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 4
+   },
+   "ke_can_table": 1,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 14,
+   "jiyuan": 1937173,
+   "state": {
+    "r72": 13,
+    "palace": 4,
+    "tianmu": "大义",
+    "jishen": "未"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 12,
+   "zhu_table": 12,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 27,
+    "rotate_minus": 36
+   },
+   "ke_table": 27,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 2,
+   "zhu_da_ok": true,
+   "zhu_can": 6,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 6
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 1,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 15,
+   "jiyuan": 1937174,
+   "state": {
+    "r72": 14,
+    "palace": 4,
+    "tianmu": "地主",
+    "jishen": "午"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 11,
+   "zhu_table": 11,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 25,
+    "rotate_minus": 36
+   },
+   "ke_table": 25,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 5,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 8
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 16,
+   "jiyuan": 1937175,
+   "state": {
+    "r72": 15,
+    "palace": 3,
+    "tianmu": "阳德",
+    "jishen": "巳"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 1,
+   "zhu_table": 1,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 15,
+    "rotate_minus": 33
+   },
+   "ke_table": 15,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 3
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 9
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 17,
+   "jiyuan": 1937176,
+   "state": {
+    "r72": 16,
+    "palace": 3,
+    "tianmu": "和德",
+    "jishen": "辰"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 3,
+   "zhu_table": 3,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 9,
+    "rotate_minus": 34
+   },
+   "ke_table": 9,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 3,
+   "zhu_da_table": 3,
+   "zhu_da_ok": true,
+   "zhu_can": 9,
+   "zhu_can_table": 9,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 9,
+    "rotate_minus": 4
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 7,
+    "rotate_minus": 2
+   },
+   "ke_can_table": 7,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 18,
+   "jiyuan": 1937177,
+   "state": {
+    "r72": 17,
+    "palace": 3,
+    "tianmu": "和德",
+    "jishen": "卯"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 3,
+   "zhu_table": 3,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 8,
+    "rotate_minus": 37
+   },
+   "ke_table": 8,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 3,
+   "zhu_da_table": 3,
+   "zhu_da_ok": true,
+   "zhu_can": 9,
+   "zhu_can_table": 9,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 7
+   },
+   "ke_da_table": 8,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 1
+   },
+   "ke_can_table": 4,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 19,
+   "jiyuan": 1937178,
+   "state": {
+    "r72": 18,
+    "palace": 2,
+    "tianmu": "吕申",
+    "jishen": "寅"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 14,
+   "zhu_table": 14,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 16,
+    "rotate_minus": 13
+   },
+   "ke_table": 16,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 4,
+   "zhu_da_table": 4,
+   "zhu_da_ok": true,
+   "zhu_can": 2,
+   "zhu_can_table": 2,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 3
+   },
+   "ke_da_table": 6,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 9
+   },
+   "ke_can_table": 8,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 20,
+   "jiyuan": 1937179,
+   "state": {
+    "r72": 19,
+    "palace": 2,
+    "tianmu": "高丛",
+    "jishen": "丑"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 13,
+   "zhu_table": 13,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 10,
+    "rotate_minus": 14
+   },
+   "ke_table": 10,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 3,
+   "zhu_da_table": 3,
+   "zhu_da_ok": true,
+   "zhu_can": 9,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 4
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 2
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 21,
+   "jiyuan": 1937180,
+   "state": {
+    "r72": 20,
+    "palace": 2,
+    "tianmu": "太阳",
+    "jishen": "子"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 10,
+   "zhu_table": 10,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 1,
+    "rotate_minus": 14
+   },
+   "ke_table": 1,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 4
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 2
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 22,
+   "jiyuan": 1937181,
+   "state": {
+    "r72": 21,
+    "palace": 1,
+    "tianmu": "太炅",
+    "jishen": "亥"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 24,
+   "zhu_table": 24,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 14,
+    "rotate_minus": 29
+   },
+   "ke_table": 14,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 4,
+   "zhu_da_table": 4,
+   "zhu_da_ok": true,
+   "zhu_can": 2,
+   "zhu_can_table": 2,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 9
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 7
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 23,
+   "jiyuan": 1937182,
+   "state": {
+    "r72": 22,
+    "palace": 1,
+    "tianmu": "太炅",
+    "jishen": "戌"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 24,
+   "zhu_table": 20,
+   "zhu_ok": false,
+   "ke": {
+    "rotate_plus": 7,
+    "rotate_minus": 32
+   },
+   "ke_table": 7,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 4,
+   "zhu_da_table": 4,
+   "zhu_da_ok": true,
+   "zhu_can": 2,
+   "zhu_can_table": 2,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 2
+   },
+   "ke_da_table": 7,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 6
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 24,
+   "jiyuan": 1937183,
+   "state": {
+    "r72": 23,
+    "palace": 1,
+    "tianmu": "太神",
+    "jishen": "酉"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 16,
+   "zhu_table": 16,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 1,
+    "rotate_minus": 32
+   },
+   "ke_table": null,
+   "ke_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "zhu_da": 6,
+   "zhu_da_table": null,
+   "zhu_da_ok": null,
+   "zhu_can": 8,
+   "zhu_can_table": 3,
+   "zhu_can_ok": false,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 2
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 6
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 25,
+   "jiyuan": 1937184,
+   "state": {
+    "r72": 24,
+    "palace": 9,
+    "tianmu": "大威",
+    "jishen": "申"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 31,
+   "zhu_table": 31,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 16,
+    "rotate_minus": 8
+   },
+   "ke_table": 16,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 6,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 4
+   },
+   "ke_can_table": 8,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 26,
+   "jiyuan": 1937185,
+   "state": {
+    "r72": 25,
+    "palace": 9,
+    "tianmu": "天道",
+    "jishen": "未"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 30,
+   "zhu_table": 30,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 7,
+    "rotate_minus": 15
+   },
+   "ke_table": 7,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 3,
+   "zhu_da_table": 3,
+   "zhu_da_ok": true,
+   "zhu_can": 9,
+   "zhu_can_table": 9,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 5
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 1,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 27,
+   "jiyuan": 1937186,
+   "state": {
+    "r72": 26,
+    "palace": 9,
+    "tianmu": "大武",
+    "jishen": "午"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 29,
+   "zhu_table": 29,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 4,
+    "rotate_minus": 15
+   },
+   "ke_table": 4,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 9,
+   "zhu_da_table": 9,
+   "zhu_da_ok": true,
+   "zhu_can": 7,
+   "zhu_can_table": 7,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 5
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 28,
+   "jiyuan": 1937187,
+   "state": {
+    "r72": 27,
+    "palace": 8,
+    "tianmu": "武德",
+    "jishen": "巳"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 8,
+   "zhu_table": 8,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 25,
+    "rotate_minus": 8
+   },
+   "ke_table": 25,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 8,
+   "zhu_da_table": 8,
+   "zhu_da_ok": true,
+   "zhu_can": 4,
+   "zhu_can_table": 4,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 5,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 4
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 29,
+   "jiyuan": 1937188,
+   "state": {
+    "r72": 28,
+    "palace": 8,
+    "tianmu": "太簇",
+    "jishen": "辰"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 7,
+   "zhu_table": 7,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 15,
+    "rotate_minus": 1
+   },
+   "ke_table": 15,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 5,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 3
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 30,
+   "jiyuan": 1937189,
+   "state": {
+    "r72": 29,
+    "palace": 8,
+    "tianmu": "阴主",
+    "jishen": "卯"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 2,
+   "zhu_table": 2,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 8,
+    "rotate_minus": 1
+   },
+   "ke_table": 8,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 2,
+   "zhu_da_ok": true,
+   "zhu_can": 6,
+   "zhu_can_table": 6,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 8,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 4,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 31,
+   "jiyuan": 1937190,
+   "state": {
+    "r72": 30,
+    "palace": 7,
+    "tianmu": "阴德",
+    "jishen": "寅"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 27,
+   "zhu_table": 27,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 28,
+    "rotate_minus": 27
+   },
+   "ke_table": 28,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 7
+   },
+   "ke_da_table": 8,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 1
+   },
+   "ke_can_table": 4,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 32,
+   "jiyuan": 1937191,
+   "state": {
+    "r72": 31,
+    "palace": 7,
+    "tianmu": "大义",
+    "jishen": "丑"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 27,
+   "zhu_table": 27,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 26,
+    "rotate_minus": 27
+   },
+   "ke_table": 26,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 7
+   },
+   "ke_da_table": 6,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 1
+   },
+   "ke_can_table": 8,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 33,
+   "jiyuan": 1937192,
+   "state": {
+    "r72": 32,
+    "palace": 7,
+    "tianmu": "地主",
+    "jishen": "子"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 26,
+   "zhu_table": 26,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 18,
+    "rotate_minus": 27
+   },
+   "ke_table": 38,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 7
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 1
+   },
+   "ke_can_table": 4,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 34,
+   "jiyuan": 1937193,
+   "state": {
+    "r72": 33,
+    "palace": 6,
+    "tianmu": "阳德",
+    "jishen": "亥"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 26,
+   "zhu_table": 26,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 22,
+    "rotate_minus": 34
+   },
+   "ke_table": 22,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 2,
+    "rotate_minus": 4
+   },
+   "ke_da_table": 2,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 6,
+    "rotate_minus": 2
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 35,
+   "jiyuan": 1937194,
+   "state": {
+    "r72": 34,
+    "palace": 6,
+    "tianmu": "和德",
+    "jishen": "戌"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 10,
+    "rotate_minus": 35
+   },
+   "ke_table": 10,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 5
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 36,
+   "jiyuan": 1937195,
+   "state": {
+    "r72": 35,
+    "palace": 6,
+    "tianmu": "和德",
+    "jishen": "酉"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 9,
+    "rotate_minus": 6
+   },
+   "ke_table": 9,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 9,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 9,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 7,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 7,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 37,
+   "jiyuan": 1937196,
+   "state": {
+    "r72": 36,
+    "palace": 4,
+    "tianmu": "吕申",
+    "jishen": "申"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 1,
+   "zhu_table": 1,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 25,
+    "rotate_minus": 18
+   },
+   "ke_table": 35,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 5,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 4
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 38,
+   "jiyuan": 1937197,
+   "state": {
+    "r72": 37,
+    "palace": 4,
+    "tianmu": "高丛",
+    "jishen": "未"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 4,
+   "zhu_table": 4,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 13,
+    "rotate_minus": 19
+   },
+   "ke_table": 13,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 4,
+   "zhu_da_table": 4,
+   "zhu_da_ok": true,
+   "zhu_can": 2,
+   "zhu_can_table": 2,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 39,
+   "jiyuan": 1937198,
+   "state": {
+    "r72": 38,
+    "palace": 4,
+    "tianmu": "太阳",
+    "jishen": "午"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 37,
+   "zhu_table": 37,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 12,
+    "rotate_minus": 19
+   },
+   "ke_table": 12,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 2,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 6,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 6,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 40,
+   "jiyuan": 1937199,
+   "state": {
+    "r72": 39,
+    "palace": 3,
+    "tianmu": "太炅",
+    "jishen": "巳"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 33,
+   "zhu_table": 23,
+   "zhu_ok": false,
+   "ke": {
+    "rotate_plus": 1,
+    "rotate_minus": 16
+   },
+   "ke_table": 1,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 3,
+   "zhu_da_table": 3,
+   "zhu_da_ok": true,
+   "zhu_can": 9,
+   "zhu_can_table": 9,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 41,
+   "jiyuan": 1937200,
+   "state": {
+    "r72": 40,
+    "palace": 3,
+    "tianmu": "太炅",
+    "jishen": "辰"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 33,
+   "zhu_table": 33,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 38,
+    "rotate_minus": 23
+   },
+   "ke_table": 38,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 3,
+   "zhu_da_table": 3,
+   "zhu_da_ok": true,
+   "zhu_can": 9,
+   "zhu_can_table": 9,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 3
+   },
+   "ke_da_table": 8,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 9
+   },
+   "ke_can_table": 4,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 42,
+   "jiyuan": 1937201,
+   "state": {
+    "r72": 41,
+    "palace": 3,
+    "tianmu": "太神",
+    "jishen": "卯"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 34,
+    "rotate_minus": 23
+   },
+   "ke_table": 34,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 3
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 9
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 43,
+   "jiyuan": 1937202,
+   "state": {
+    "r72": 42,
+    "palace": 2,
+    "tianmu": "大威",
+    "jishen": "寅"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 2,
+   "zhu_table": 2,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 1,
+    "rotate_minus": 39
+   },
+   "ke_table": 1,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 2,
+   "zhu_da_ok": true,
+   "zhu_can": 6,
+   "zhu_can_table": 6,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 44,
+   "jiyuan": 1937203,
+   "state": {
+    "r72": 43,
+    "palace": 2,
+    "tianmu": "天道",
+    "jishen": "丑"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 39,
+   "zhu_table": 39,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 38,
+    "rotate_minus": 2
+   },
+   "ke_table": 38,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 9,
+   "zhu_da_table": 9,
+   "zhu_da_ok": true,
+   "zhu_can": 7,
+   "zhu_can_table": 7,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 2
+   },
+   "ke_da_table": 8,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 6
+   },
+   "ke_can_table": 4,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 45,
+   "jiyuan": 1937204,
+   "state": {
+    "r72": 44,
+    "palace": 2,
+    "tianmu": "大武",
+    "jishen": "子"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 38,
+   "zhu_table": 38,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 31,
+    "rotate_minus": 2
+   },
+   "ke_table": 31,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 8,
+   "zhu_da_table": 8,
+   "zhu_da_ok": true,
+   "zhu_can": 4,
+   "zhu_can_table": 4,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 2
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 6
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 46,
+   "jiyuan": 1937205,
+   "state": {
+    "r72": 45,
+    "palace": 1,
+    "tianmu": "武德",
+    "jishen": "亥"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 7,
+   "zhu_table": 7,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 1,
+    "rotate_minus": 15
+   },
+   "ke_table": 1,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 5
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 47,
+   "jiyuan": 1937206,
+   "state": {
+    "r72": 46,
+    "palace": 1,
+    "tianmu": "太簇",
+    "jishen": "戌"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 6,
+   "zhu_table": 6,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 32,
+    "rotate_minus": 16
+   },
+   "ke_table": 32,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 2,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 2,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 6,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 6,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 48,
+   "jiyuan": 1937207,
+   "state": {
+    "r72": 47,
+    "palace": 1,
+    "tianmu": "阴主",
+    "jishen": "酉"
+   },
+   "palace_ok": true,
+   "tianmu_ok": false,
+   "jishen_ok": true,
+   "zhu": 1,
+   "zhu_table": 1,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 29,
+    "rotate_minus": 16
+   },
+   "ke_table": 19,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 9,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 9,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 7,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 7,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 49,
+   "jiyuan": 1937208,
+   "state": {
+    "r72": 48,
+    "palace": 9,
+    "tianmu": "阴德",
+    "jishen": "申"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 16,
+   "zhu_table": 16,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 1,
+    "rotate_minus": 32
+   },
+   "ke_table": 1,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 2
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 6
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 50,
+   "jiyuan": 1937209,
+   "state": {
+    "r72": 49,
+    "palace": 9,
+    "tianmu": "大义",
+    "jishen": "未"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 16,
+   "zhu_table": 16,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 31,
+    "rotate_minus": 9
+   },
+   "ke_table": 31,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 51,
+   "jiyuan": 1937210,
+   "state": {
+    "r72": 50,
+    "palace": 9,
+    "tianmu": "地主",
+    "jishen": "午"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 15,
+   "zhu_table": 25,
+   "zhu_ok": false,
+   "ke": {
+    "rotate_plus": 29,
+    "rotate_minus": 9
+   },
+   "ke_table": 29,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 9,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 9,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": true
+   },
+   "ke_can": {
+    "rotate_plus": 7,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 7,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": true
+   }
+  },
+  {
+   "section": "阴",
+   "no": 52,
+   "jiyuan": 1937211,
+   "state": {
+    "r72": 51,
+    "palace": 8,
+    "tianmu": "阳德",
+    "jishen": "巳"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 33,
+   "zhu_table": 33,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 7,
+    "rotate_minus": 25
+   },
+   "ke_table": 9,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "zhu_da": 3,
+   "zhu_da_table": 3,
+   "zhu_da_ok": true,
+   "zhu_can": 9,
+   "zhu_can_table": 9,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 7,
+    "rotate_minus": 5
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 1,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 7,
+   "ke_can_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 53,
+   "jiyuan": 1937212,
+   "state": {
+    "r72": 52,
+    "palace": 8,
+    "tianmu": "和德",
+    "jishen": "辰"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 32,
+   "zhu_table": 32,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 1,
+    "rotate_minus": 26
+   },
+   "ke_table": 1,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 2,
+   "zhu_da_ok": true,
+   "zhu_can": 6,
+   "zhu_can_table": 6,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 54,
+   "jiyuan": 1937213,
+   "state": {
+    "r72": 53,
+    "palace": 8,
+    "tianmu": "和德",
+    "jishen": "卯"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 32,
+   "zhu_table": 32,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 8,
+    "rotate_minus": 29
+   },
+   "ke_table": 8,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 2,
+   "zhu_da_ok": true,
+   "zhu_can": 6,
+   "zhu_can_table": 6,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 8,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 7
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 55,
+   "jiyuan": 1937214,
+   "state": {
+    "r72": 54,
+    "palace": 7,
+    "tianmu": "吕申",
+    "jishen": "寅"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 16,
+   "zhu_table": 16,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 18,
+    "rotate_minus": 15
+   },
+   "ke_table": 18,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 5
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 4,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 56,
+   "jiyuan": 1937215,
+   "state": {
+    "r72": 55,
+    "palace": 7,
+    "tianmu": "高丛",
+    "jishen": "丑"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 15,
+   "zhu_table": 15,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 12,
+    "rotate_minus": 16
+   },
+   "ke_table": 12,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": null,
+   "zhu_da_ok": null,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 2,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 2,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 6,
+    "rotate_minus": 8
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 57,
+   "jiyuan": 1937216,
+   "state": {
+    "r72": 56,
+    "palace": 7,
+    "tianmu": "太阳",
+    "jishen": "子"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 12,
+   "zhu_table": 12,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 3,
+    "rotate_minus": 16
+   },
+   "ke_table": 3,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 2,
+   "zhu_da_ok": true,
+   "zhu_can": 6,
+   "zhu_can_table": 6,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 58,
+   "jiyuan": 1937217,
+   "state": {
+    "r72": 57,
+    "palace": 6,
+    "tianmu": "太炅",
+    "jishen": "亥"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 18,
+   "zhu_table": 18,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 8,
+    "rotate_minus": 23
+   },
+   "ke_table": 8,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 8,
+   "zhu_da_table": 8,
+   "zhu_da_ok": true,
+   "zhu_can": 4,
+   "zhu_can_table": 4,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 3
+   },
+   "ke_da_table": null,
+   "ke_da_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 9
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  },
+  {
+   "section": "阴",
+   "no": 59,
+   "jiyuan": 1937218,
+   "state": {
+    "r72": 58,
+    "palace": 6,
+    "tianmu": "太炅",
+    "jishen": "戌"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 18,
+   "zhu_table": 18,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 1,
+    "rotate_minus": 26
+   },
+   "ke_table": 1,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 8,
+   "zhu_da_table": 8,
+   "zhu_da_ok": true,
+   "zhu_can": 4,
+   "zhu_can_table": 4,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 1,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 1,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 3,
+    "rotate_minus": 8
+   },
+   "ke_can_table": 3,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 61,
+   "jiyuan": 1937220,
+   "state": {
+    "r72": 60,
+    "palace": 4,
+    "tianmu": "大威",
+    "jishen": "申"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 27,
+   "zhu_table": 27,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 12,
+    "rotate_minus": 4
+   },
+   "ke_table": 12,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 7,
+   "zhu_da_table": 7,
+   "zhu_da_ok": true,
+   "zhu_can": 1,
+   "zhu_can_table": 1,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 2,
+    "rotate_minus": 4
+   },
+   "ke_da_table": 2,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 6,
+    "rotate_minus": 2
+   },
+   "ke_can_table": 6,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 62,
+   "jiyuan": 1937221,
+   "state": {
+    "r72": 61,
+    "palace": 4,
+    "tianmu": "天道",
+    "jishen": "未"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 26,
+   "zhu_table": 26,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 3,
+    "rotate_minus": 11
+   },
+   "ke_table": 30,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 63,
+   "jiyuan": 1937222,
+   "state": {
+    "r72": 62,
+    "palace": 4,
+    "tianmu": "大武",
+    "jishen": "午"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 4,
+    "rotate_minus": 11
+   },
+   "ke_table": 4,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 64,
+   "jiyuan": 1937223,
+   "state": {
+    "r72": 63,
+    "palace": 3,
+    "tianmu": "武德",
+    "jishen": "巳"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 16,
+   "zhu_table": 16,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 33,
+    "rotate_minus": 8
+   },
+   "ke_table": 3,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "zhu_da": 6,
+   "zhu_da_table": 6,
+   "zhu_da_ok": true,
+   "zhu_can": 8,
+   "zhu_can_table": 8,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 8
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 4
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 65,
+   "jiyuan": 1937224,
+   "state": {
+    "r72": 64,
+    "palace": 3,
+    "tianmu": "太簇",
+    "jishen": "辰"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 15,
+   "zhu_table": 15,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 23,
+    "rotate_minus": 9
+   },
+   "ke_table": 23,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 3,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 3,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 9,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 9,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 66,
+   "jiyuan": 1937225,
+   "state": {
+    "r72": 65,
+    "palace": 3,
+    "tianmu": "阴主",
+    "jishen": "卯"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 10,
+   "zhu_table": 10,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 16,
+    "rotate_minus": 9
+   },
+   "ke_table": 16,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 9
+   },
+   "ke_da_table": 6,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 7
+   },
+   "ke_can_table": 8,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 67,
+   "jiyuan": 1937226,
+   "state": {
+    "r72": 66,
+    "palace": 2,
+    "tianmu": "阴德",
+    "jishen": "寅"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 26,
+    "rotate_minus": 25
+   },
+   "ke_table": 26,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 5
+   },
+   "ke_da_table": 6,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 8,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 68,
+   "jiyuan": 1937227,
+   "state": {
+    "r72": 67,
+    "palace": 2,
+    "tianmu": "大义",
+    "jishen": "丑"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 25,
+   "zhu_table": 25,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 24,
+    "rotate_minus": 25
+   },
+   "ke_table": 24,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 5,
+   "zhu_da_table": 5,
+   "zhu_da_ok": true,
+   "zhu_can": 5,
+   "zhu_can_table": null,
+   "zhu_can_ok": null,
+   "ke_da": {
+    "rotate_plus": 4,
+    "rotate_minus": 5
+   },
+   "ke_da_table": 4,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 2,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 2,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 69,
+   "jiyuan": 1937228,
+   "state": {
+    "r72": 68,
+    "palace": 2,
+    "tianmu": "地主",
+    "jishen": "子"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 24,
+   "zhu_table": 24,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 16,
+    "rotate_minus": 25
+   },
+   "ke_table": 16,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 4,
+   "zhu_da_table": 4,
+   "zhu_da_ok": true,
+   "zhu_can": 2,
+   "zhu_can_table": 2,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 5
+   },
+   "ke_da_table": 6,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 5
+   },
+   "ke_can_table": 8,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 70,
+   "jiyuan": 1937229,
+   "state": {
+    "r72": 69,
+    "palace": 1,
+    "tianmu": "阳德",
+    "jishen": "亥"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 32,
+   "zhu_table": 10,
+   "zhu_ok": false,
+   "ke": {
+    "rotate_plus": 28,
+    "rotate_minus": 1
+   },
+   "ke_table": 28,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 2,
+   "zhu_da_table": 2,
+   "zhu_da_ok": true,
+   "zhu_can": 6,
+   "zhu_can_table": 6,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 8,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 8,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 4,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 4,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 71,
+   "jiyuan": 1937230,
+   "state": {
+    "r72": 70,
+    "palace": 1,
+    "tianmu": "和德",
+    "jishen": "戌"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 31,
+   "zhu_table": 31,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 16,
+    "rotate_minus": 1
+   },
+   "ke_table": 16,
+   "ke_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 6,
+    "rotate_minus": 1
+   },
+   "ke_da_table": 6,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 8,
+    "rotate_minus": 3
+   },
+   "ke_can_table": 8,
+   "ke_can_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   }
+  },
+  {
+   "section": "阴",
+   "no": 72,
+   "jiyuan": 1937231,
+   "state": {
+    "r72": 71,
+    "palace": 1,
+    "tianmu": "和德",
+    "jishen": "酉"
+   },
+   "palace_ok": true,
+   "tianmu_ok": true,
+   "jishen_ok": true,
+   "zhu": 31,
+   "zhu_table": 31,
+   "zhu_ok": true,
+   "ke": {
+    "rotate_plus": 15,
+    "rotate_minus": 6
+   },
+   "ke_table": 25,
+   "ke_ok": {
+    "rotate_plus": false,
+    "rotate_minus": false
+   },
+   "zhu_da": 1,
+   "zhu_da_table": 1,
+   "zhu_da_ok": true,
+   "zhu_can": 3,
+   "zhu_can_table": 3,
+   "zhu_can_ok": true,
+   "ke_da": {
+    "rotate_plus": 5,
+    "rotate_minus": 6
+   },
+   "ke_da_table": 5,
+   "ke_da_ok": {
+    "rotate_plus": true,
+    "rotate_minus": false
+   },
+   "ke_can": {
+    "rotate_plus": 5,
+    "rotate_minus": 8
+   },
+   "ke_can_table": null,
+   "ke_can_ok": {
+    "rotate_plus": null,
+    "rotate_minus": null
+   }
+  }
+ ],
+ "conclusions": [
+  "端到端不读表的太乙/天目/计神/主客算；表只作校验。",
+  "阳/阴分别按表首相位；epoch=1,937,160 是表相位假设，不是历史纪年。",
+  "状态列匹配率、主客算、大小将匹配率见 summary；任何缺失不按 None==None 计正确。",
+  "若端到端低于分模块，优先查周期相位/天目重留/计神方向，而非表值。"
+ ]
+}

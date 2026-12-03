@@ -97,7 +97,7 @@ def ten_drop(n):
 
 
 def shiji_candidates(jishen, tianmu_pos):
-    """三种旋转候选；返回 dict。"""
+    """两个独立旋转候选；rotate_minus 与旧 rotate_reverse 实为同一式，已合并。"""
     if jishen not in PI:
         return {}
     j = PI[jishen]
@@ -106,7 +106,6 @@ def shiji_candidates(jishen, tianmu_pos):
     return {
         "rotate_plus": POS[(PI[tianmu_pos] + d) % 16],
         "rotate_minus": POS[(PI[tianmu_pos] - d) % 16],
-        "rotate_reverse": POS[(PI[tianmu_pos] + (j - h)) % 16],
     }
 
 
@@ -127,27 +126,44 @@ for section, key in (("阳", "yang"), ("阴", "yin")):
         zhu_can_calc = ten_drop(zhu_da_calc * 3) if zhu_da_calc is not None else None
         ke_da_calc = ten_drop(r.get("ke_suan"))
         ke_can_calc = ten_drop(ke_da_calc * 3) if ke_da_calc is not None else None
+        # 独立于表内算值：由路径和直接推大将/参将（用户要求的分模块验证）
+        zhu_da_path = ten_drop(zhu_expected) if zhu_expected is not None else None
+        zhu_can_path = ten_drop(zhu_da_path * 3) if zhu_da_path is not None else None
+        ke_plus = ke_expected.get("rotate_plus")
+        ke_da_path = ten_drop(ke_plus) if ke_plus is not None else None
+        ke_can_path = ten_drop(ke_da_path * 3) if ke_da_path is not None else None
         row = {
             "section": section, "no": r["no"],
             "taiji": taiji, "tianmu": tm, "tianmu_pos": tm_pos,
             "jishen": jishen, "shiji_table": shiji_table,
             "shiji_table_pos": shiji_table_pos,
             "zhu_suan": r.get("zhu_suan"), "zhu_expected": zhu_expected,
-            "zhu_ok": r.get("zhu_suan") == zhu_expected,
-            "zhu_reverse": zhu_rev, "zhu_reverse_ok": r.get("zhu_suan") == zhu_rev,
+            "zhu_ok": (r.get("zhu_suan") == zhu_expected) if r.get("zhu_suan") is not None and zhu_expected is not None else None,
+            "zhu_reverse": zhu_rev,
+            "zhu_reverse_ok": (r.get("zhu_suan") == zhu_rev) if r.get("zhu_suan") is not None and zhu_rev is not None else None,
             "shiji_candidates": cand,
-            "shiji_match": {k: POS_TO_SHEN.get(v) == shiji_table for k, v in cand.items()},
+            "shiji_match": {k: (POS_TO_SHEN.get(v) == shiji_table) if shiji_table else None
+                            for k, v in cand.items()},
             "ke_suan": r.get("ke_suan"),
             "ke_expected": ke_expected,
-            "ke_ok": {k: r.get("ke_suan") == v for k, v in ke_expected.items()},
+            "ke_ok": {k: ((r.get("ke_suan") == v) if r.get("ke_suan") is not None and v is not None else None)
+                      for k, v in ke_expected.items()},
             "zhu_da": r.get("zhu_da"), "zhu_da_exp": zhu_da_calc,
             "zhu_da_ok": (r.get("zhu_da") == zhu_da_calc) if r.get("zhu_da") is not None and zhu_da_calc is not None else None,
+            "zhu_da_path": zhu_da_path,
+            "zhu_da_path_ok": (r.get("zhu_da") == zhu_da_path) if r.get("zhu_da") is not None and zhu_da_path is not None else None,
             "zhu_can": r.get("zhu_can"), "zhu_can_exp": zhu_can_calc,
             "zhu_can_ok": (r.get("zhu_can") == zhu_can_calc) if r.get("zhu_can") is not None and zhu_can_calc is not None else None,
+            "zhu_can_path": zhu_can_path,
+            "zhu_can_path_ok": (r.get("zhu_can") == zhu_can_path) if r.get("zhu_can") is not None and zhu_can_path is not None else None,
             "ke_da": r.get("ke_da"), "ke_da_exp": ke_da_calc,
             "ke_da_ok": (r.get("ke_da") == ke_da_calc) if r.get("ke_da") is not None and ke_da_calc is not None else None,
+            "ke_da_path": ke_da_path,
+            "ke_da_path_ok": (r.get("ke_da") == ke_da_path) if r.get("ke_da") is not None and ke_da_path is not None else None,
             "ke_can": r.get("ke_can"), "ke_can_exp": ke_can_calc,
             "ke_can_ok": (r.get("ke_can") == ke_can_calc) if r.get("ke_can") is not None and ke_can_calc is not None else None,
+            "ke_can_path": ke_can_path,
+            "ke_can_path_ok": (r.get("ke_can") == ke_can_path) if r.get("ke_can") is not None and ke_can_path is not None else None,
         }
         ROWS.append(row)
 
@@ -159,7 +175,8 @@ def rate(rows, key):
 
 
 def shiji_rate(rows, cand):
-    vals = [r for r in rows if r["shiji_match"].get(cand) is not None]
+    # 只统计表值为十六神之一者；“掩/无始击将”等状态另列，不混入分母
+    vals = [r for r in rows if r["shiji_table"] in SHEN_TO_POS and r["shiji_match"].get(cand) is not None]
     ok = sum(1 for r in vals if r["shiji_match"][cand])
     return {"ok": ok, "n": len(vals), "rate": round(ok / len(vals), 4) if vals else None}
 
@@ -176,9 +193,8 @@ for sec in ("阳", "阴", "合"):
     SUMMARY[sec] = {
         "zhu_suan": rate(rows, "zhu_ok"),
         "zhu_suan_reverse": rate(rows, "zhu_reverse_ok"),
-        "shiji": {k: shiji_rate(rows, k) for k in ("rotate_plus", "rotate_minus", "rotate_reverse")},
-        "ke_suan": {k: ke_rate(rows, k) for k in ("rotate_plus", "rotate_minus", "rotate_reverse")},
-        "zhu_da": rate(rows, "zhu_da_ok") if False else None,
+        "shiji": {k: shiji_rate(rows, k) for k in ("rotate_plus", "rotate_minus")},
+        "ke_suan": {k: ke_rate(rows, k) for k in ("rotate_plus", "rotate_minus")},
     }
 # 大将/参将 rates (only where raw exists)
 def val_rate(rows, raw_key, exp_key, ok_key):
@@ -193,20 +209,76 @@ for sec in ("阳", "阴", "合"):
     SUMMARY[sec]["zhu_can"] = val_rate(rows, "zhu_can", "zhu_can_exp", "zhu_can_ok")
     SUMMARY[sec]["ke_da"] = val_rate(rows, "ke_da", "ke_da_exp", "ke_da_ok")
     SUMMARY[sec]["ke_can"] = val_rate(rows, "ke_can", "ke_can_exp", "ke_can_ok")
+    # 不用表内算值，直接由路径和推将（固定 rotate_plus）
+    SUMMARY[sec]["zhu_da_from_path"] = val_rate(rows, "zhu_da", "zhu_da_path", "zhu_da_path_ok")
+    SUMMARY[sec]["zhu_can_from_path"] = val_rate(rows, "zhu_can", "zhu_can_path", "zhu_can_path_ok")
+    SUMMARY[sec]["ke_da_from_path"] = val_rate(rows, "ke_da", "ke_da_path", "ke_da_path_ok")
+    SUMMARY[sec]["ke_can_from_path"] = val_rate(rows, "ke_can", "ke_can_path", "ke_can_path_ok")
+
+def classify_suan(row, side):
+    """区分：表算异文 / 规则例外 / 无法由表将裁决 / 表内自相矛盾。"""
+    if side == "zhu":
+        raw, exp = row["zhu_suan"], row["zhu_expected"]
+        da, can = row["zhu_da"], row["zhu_can"]
+    else:
+        raw, exp = row["ke_suan"], row["ke_expected"].get("rotate_plus")
+        da, can = row["ke_da"], row["ke_can"]
+    if raw is None or exp is None:
+        return "missing"
+    if raw == exp:
+        return "match"
+    d_raw = ten_drop(raw)
+    d_exp = ten_drop(exp)
+    if da is not None:
+        if da == d_raw and da == d_exp:
+            return "ambiguous_same_general"
+        if da == d_exp:
+            return "table_general_follows_algorithm"
+        if da == d_raw:
+            return "table_internal_consistent"
+        return "table_internal_conflict"
+    if can is not None and can == ten_drop(d_exp * 3):
+        return "table_can_follows_algorithm"
+    return "unadjudicable_no_general"
+
 
 MISMATCH = {}
-for key in ("zhu_suan", "shiji", "ke_suan", "zhu_da", "zhu_can", "ke_da", "ke_can"):
+for key in ("zhu_suan", "shiji", "ke_suan", "zhu_da", "zhu_can", "ke_da", "ke_can",
+            "zhu_da_path", "zhu_can_path", "ke_da_path", "ke_can_path"):
     if key == "zhu_suan":
         MISMATCH[key] = [r for r in ROWS if r["zhu_suan"] is not None and not r["zhu_ok"]]
     elif key == "shiji":
-        MISMATCH[key] = [r for r in ROWS if r["shiji_table"] and not any(r["shiji_match"].values())]
+        MISMATCH[key] = [r for r in ROWS if r["shiji_table"] in SHEN_TO_POS
+                         and r["shiji_match"].get("rotate_plus") is not None
+                         and not r["shiji_match"]["rotate_plus"]]
     elif key == "ke_suan":
-        MISMATCH[key] = [r for r in ROWS if r["ke_suan"] is not None and not any(r["ke_ok"].values())]
+        MISMATCH[key] = [r for r in ROWS if r["ke_ok"].get("rotate_plus") is not None
+                         and not r["ke_ok"]["rotate_plus"]]
     else:
-        raw = {"zhu_da": "zhu_da", "zhu_can": "zhu_can", "ke_da": "ke_da", "ke_can": "ke_can"}[key]
-        exp = raw + "_exp"
-        ok = raw + "_ok"
+        raw, exp, ok = {
+            "zhu_da": ("zhu_da", "zhu_da_exp", "zhu_da_ok"),
+            "zhu_can": ("zhu_can", "zhu_can_exp", "zhu_can_ok"),
+            "ke_da": ("ke_da", "ke_da_exp", "ke_da_ok"),
+            "ke_can": ("ke_can", "ke_can_exp", "ke_can_ok"),
+            "zhu_da_path": ("zhu_da", "zhu_da_path", "zhu_da_path_ok"),
+            "zhu_can_path": ("zhu_can", "zhu_can_path", "zhu_can_path_ok"),
+            "ke_da_path": ("ke_da", "ke_da_path", "ke_da_path_ok"),
+            "ke_can_path": ("ke_can", "ke_can_path", "ke_can_path_ok"),
+        }[key]
         MISMATCH[key] = [r for r in ROWS if r.get(raw) is not None and r.get(exp) is not None and not r[ok]]
+
+# 算值例外的裁决分类（固定算法，不因候选命中而改判）
+VERDICTS = {
+    "zhu_suan": [{"section": r["section"], "no": r["no"], "table": r["zhu_suan"],
+                  "calc": r["zhu_expected"], "verdict": classify_suan(r, "zhu")}
+                 for r in MISMATCH["zhu_suan"]],
+    "ke_suan": [{"section": r["section"], "no": r["no"], "table": r["ke_suan"],
+                 "calc": r["ke_expected"].get("rotate_plus"), "verdict": classify_suan(r, "ke")}
+                for r in MISMATCH["ke_suan"]],
+}
+SPECIAL_SHIJI = [{"section": r["section"], "no": r["no"], "ke_mu_table": r["shiji_table"],
+                  "note": r.get("ke_mu_note", "")}
+                 for r in ROWS if r["shiji_table"] and r["shiji_table"] not in SHEN_TO_POS]
 
 PAYLOAD = {
     "meta": {
@@ -222,6 +294,8 @@ PAYLOAD = {
     },
     "summary": SUMMARY,
     "mismatch_counts": {k: len(v) for k, v in MISMATCH.items()},
+    "suan_verdicts": VERDICTS,
+    "special_shiji": SPECIAL_SHIJI,
     "mismatch_examples": {k: v[:8] for k, v in MISMATCH.items()},
     "conclusions": [
         "主算路径和规则若与表高匹配，则证明‘正宫依宫数、间神起1、至太乙前一宫止’可独立复现主算。",
@@ -236,6 +310,8 @@ if __name__ == "__main__":
         json.dump(PAYLOAD, f, ensure_ascii=False, indent=1, default=list)
     print(json.dumps(SUMMARY, ensure_ascii=False, indent=1))
     print("mismatch", {k: len(v) for k, v in MISMATCH.items()})
+    print("verdicts", json.dumps(VERDICTS, ensure_ascii=False))
+    print("special_shiji", SPECIAL_SHIJI)
     for k in ("zhu_suan", "ke_suan"):
         print(k, [(r["section"], r["no"], r["tianmu"], r["taiji"], r["zhu_suan"], r["zhu_expected"]) for r in MISMATCH[k][:6]])
     print("wrote", OUT)
