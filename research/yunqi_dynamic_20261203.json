@@ -151,15 +151,21 @@
   },
   {
    "id": "trad_examples",
-   "desc": "2024-2026 传统交司：稳态10段、lag∈{0,1}；允许前置状态",
+   "desc": "2024-2026 传统交司：稳态10段、lag∈{0,1}；允许交接状态",
    "pass": true,
    "detail": "[(2024, 11, [(1, 0)]), (2025, 11, [(0, 1)]), (2026, 11, [(0, 1)])]"
   },
   {
    "id": "trad_years",
-   "desc": "2024-2033 传统交司：稳态10段、lag 0/1；允许前置状态",
+   "desc": "2024-2033 传统交司：稳态10段、lag 0/1；允许交接段",
    "pass": true,
    "detail": "Counter({11: 10})"
+  },
+  {
+   "id": "handoff",
+   "desc": "跨年交接为旧年终步+新年初步并存，不是0状态",
+   "pass": true,
+   "detail": "[(2024, 'new_yun_first'), (2025, 'new_qi_first'), (2026, 'new_qi_first')]"
   },
   {
    "id": "h0_used",
@@ -183,7 +189,7 @@
    "id": "trad_1900_2100",
    "desc": "1900-2100 传统交司：稳态序列唯一、10段、lag 0/1；全长可10/11",
    "pass": true,
-   "detail": "稳态序列变体 1；全长段数 {11: 201}；全长序列变体 2；前置状态 {(1, 0): 102, (0, 1): 99}；lag {0: 1005, 1: 1005}；时长 0.00–59.85 日"
+   "detail": "稳态序列变体 1；全长段数 {11: 201}；全长序列变体 2；交接状态 {(1, 0): 102, (0, 1): 99}；lag {0: 1005, 1: 1005}；时长 0.00–59.85 日"
   },
   {
    "id": "phase_same_start",
@@ -3930,6 +3936,21 @@
      2460636.6641,
      2460695.6666
     ],
+    "handoff": {
+     "old_year": 2023,
+     "old_jiazi": "癸卯",
+     "new_year": 2024,
+     "new_jiazi": "甲辰",
+     "orientation": "new_yun_first",
+     "old_phase": "六气终之气",
+     "old_label": "少陰君火",
+     "new_phase": "五运初运",
+     "new_label": "太角",
+     "start_date": "2024-01-20",
+     "end_date": "2024-01-20",
+     "duration": 0.7966200509108603,
+     "note": "旧年状态延续与新年初状态并存，不是‘运气不存在’。"
+    },
     "segments": [
      {
       "start": 2460329.625,
@@ -4439,6 +4460,21 @@
      2461001.8995,
      2461060.906
     ],
+    "handoff": {
+     "old_year": 2024,
+     "old_jiazi": "甲辰",
+     "new_year": 2025,
+     "new_jiazi": "乙巳",
+     "orientation": "new_qi_first",
+     "old_phase": "五运五运",
+     "old_label": "太羽",
+     "new_phase": "六气初之气",
+     "new_label": "陽明燥金",
+     "start_date": "2025-01-20",
+     "end_date": "2025-01-20",
+     "duration": 0.2084228778257966,
+     "note": "旧年状态延续与新年初状态并存，不是‘运气不存在’。"
+    },
     "segments": [
      {
       "start": 2460695.666577122,
@@ -4946,6 +4982,21 @@
      2461367.141,
      2461426.1455
     ],
+    "handoff": {
+     "old_year": 2025,
+     "old_jiazi": "乙巳",
+     "new_year": 2026,
+     "new_jiazi": "丙午",
+     "orientation": "new_qi_first",
+     "old_phase": "五运五运",
+     "old_label": "太羽",
+     "new_phase": "六气初之气",
+     "new_label": "太陽寒水",
+     "start_date": "2026-01-20",
+     "end_date": "2026-01-20",
+     "duration": 0.21898786211386323,
+     "note": "旧年状态延续与新年初状态并存，不是‘运气不存在’。"
+    },
     "segments": [
      {
       "start": 2461060.906012138,
@@ -5459,6 +5510,21 @@
      2460636.6641,
      2460695.6666
     ],
+    "handoff": {
+     "old_year": 2023,
+     "old_jiazi": "癸卯",
+     "new_year": 2024,
+     "new_jiazi": "甲辰",
+     "orientation": "new_yun_first",
+     "old_phase": "六气终之气",
+     "old_label": "少陰君火",
+     "new_phase": "五运初运",
+     "new_label": "太角",
+     "start_date": "2024-01-20",
+     "end_date": "2024-01-20",
+     "duration": 0.7966200509108603,
+     "note": "旧年状态延续与新年初状态并存，不是‘运气不存在’。"
+    },
     "segments": [
      {
       "start": 2460329.625,
@@ -5968,6 +6034,21 @@
      2461001.8995,
      2461060.906
     ],
+    "handoff": {
+     "old_year": 2024,
+     "old_jiazi": "甲辰",
+     "new_year": 2025,
+     "new_jiazi": "乙巳",
+     "orientation": "new_qi_first",
+     "old_phase": "五运五运",
+     "old_label": "太羽",
+     "new_phase": "六气初之气",
+     "new_label": "陽明燥金",
+     "start_date": "2025-01-20",
+     "end_date": "2025-01-20",
+     "duration": 0.2084228778257966,
+     "note": "旧年状态延续与新年初状态并存，不是‘运气不存在’。"
+    },
     "segments": [
      {
       "start": 2460695.666577122,
@@ -6475,6 +6556,21 @@
      2461367.141,
      2461426.1455
     ],
+    "handoff": {
+     "old_year": 2025,
+     "old_jiazi": "乙巳",
+     "new_year": 2026,
+     "new_jiazi": "丙午",
+     "orientation": "new_qi_first",
+     "old_phase": "五运五运",
+     "old_label": "太羽",
+     "new_phase": "六气初之气",
+     "new_label": "太陽寒水",
+     "start_date": "2026-01-20",
+     "end_date": "2026-01-20",
+     "duration": 0.21898786211386323,
+     "note": "旧年状态延续与新年初状态并存，不是‘运气不存在’。"
+    },
     "segments": [
      {
       "start": 2461060.906012138,
@@ -6983,6 +7079,21 @@
      2461732.386,
      2461791.39
     ],
+    "handoff": {
+     "old_year": 2026,
+     "old_jiazi": "丙午",
+     "new_year": 2027,
+     "new_jiazi": "丁未",
+     "orientation": "new_qi_first",
+     "old_phase": "五运五运",
+     "old_label": "太羽",
+     "new_phase": "六气初之气",
+     "new_label": "厥陰風木",
+     "start_date": "2027-01-20",
+     "end_date": "2027-01-20",
+     "duration": 0.22949528694152832,
+     "note": "旧年状态延续与新年初状态并存，不是‘运气不存在’。"
+    },
     "segments": [
      {
       "start": 2461426.145504713,
@@ -7494,6 +7605,21 @@
      2462097.6209,
      2462156.6254
     ],
+    "handoff": {
+     "old_year": 2027,
+     "old_jiazi": "丁未",
+     "new_year": 2028,
+     "new_jiazi": "戊申",
+     "orientation": "new_yun_first",
+     "old_phase": "六气终之气",
+     "old_label": "太陽寒水",
+     "new_phase": "五运初运",
+     "new_label": "少角",
+     "start_date": "2028-01-20",
+     "end_date": "2028-01-20",
+     "duration": 0.7650076546706259,
+     "note": "旧年状态延续与新年初状态并存，不是‘运气不存在’。"
+    },
     "segments": [
      {
       "start": 2461790.625,
@@ -8003,6 +8129,21 @@
      2462462.8674,
      2462521.8708
     ],
+    "handoff": {
+     "old_year": 2028,
+     "old_jiazi": "戊申",
+     "new_year": 2029,
+     "new_jiazi": "己酉",
+     "orientation": "new_qi_first",
+     "old_phase": "五运五运",
+     "old_label": "少羽",
+     "new_phase": "六气初之气",
+     "new_label": "太陰濕土",
+     "start_date": "2029-01-20",
+     "end_date": "2029-01-20",
+     "duration": 0.24963490152731538,
+     "note": "旧年状态延续与新年初状态并存，不是‘运气不存在’。"
+    },
     "segments": [
      {
       "start": 2462156.6253650985,
@@ -8509,6 +8650,21 @@
      2462828.114,
      2462887.1164
     ],
+    "handoff": {
+     "old_year": 2029,
+     "old_jiazi": "己酉",
+     "new_year": 2030,
+     "new_jiazi": "庚戌",
+     "orientation": "new_qi_first",
+     "old_phase": "五运五运",
+     "old_label": "少羽",
+     "new_phase": "六气初之气",
+     "new_label": "少陽相火",
+     "start_date": "2030-01-20",
+     "end_date": "2030-01-20",
+     "duration": 0.25415686750784516,
+     "note": "旧年状态延续与新年初状态并存，不是‘运气不存在’。"
+    },
     "segments": [
      {
       "start": 2462521.8708431325,
@@ -9016,6 +9172,21 @@
      2463193.3557,
      2463252.3548
     ],
+    "handoff": {
+     "old_year": 2030,
+     "old_jiazi": "庚戌",
+     "new_year": 2031,
+     "new_jiazi": "辛亥",
+     "orientation": "new_qi_first",
+     "old_phase": "五运五运",
+     "old_label": "少羽",
+     "new_phase": "六气初之气",
+     "new_label": "陽明燥金",
+     "start_date": "2031-01-20",
+     "end_date": "2031-01-20",
+     "duration": 0.2586418786086142,
+     "note": "旧年状态延续与新年初状态并存，不是‘运气不存在’。"
+    },
     "segments": [
      {
       "start": 2462887.1163581214,
@@ -9523,6 +9694,21 @@
      2463558.6047,
      2463617.6058
     ],
+    "handoff": {
+     "old_year": 2031,
+     "old_jiazi": "辛亥",
+     "new_year": 2032,
+     "new_jiazi": "壬子",
+     "orientation": "new_yun_first",
+     "old_phase": "六气终之气",
+     "old_label": "少陽相火",
+     "new_phase": "五运初运",
+     "new_label": "太角",
+     "start_date": "2032-01-20",
+     "end_date": "2032-01-20",
+     "duration": 0.7297786078415811,
+     "note": "旧年状态延续与新年初状态并存，不是‘运气不存在’。"
+    },
     "segments": [
      {
       "start": 2463251.625,
@@ -10033,6 +10219,21 @@
      2463923.8442,
      2463982.852
     ],
+    "handoff": {
+     "old_year": 2032,
+     "old_jiazi": "壬子",
+     "new_year": 2033,
+     "new_jiazi": "癸丑",
+     "orientation": "new_qi_first",
+     "old_phase": "五运五运",
+     "old_label": "太羽",
+     "new_phase": "六气初之气",
+     "new_label": "厥陰風木",
+     "start_date": "2033-01-20",
+     "end_date": "2033-01-20",
+     "duration": 0.269207239151001,
+     "note": "旧年状态延续与新年初状态并存，不是‘运气不存在’。"
+    },
     "segments": [
      {
       "start": 2463617.605792761,
@@ -10560,6 +10761,12 @@
     "(1, 0)": 102,
     "(0, 1)": 99
    },
+   "handoff_counts": {
+    "new_yun_first": 102,
+    "new_qi_first": 99
+   },
+   "handoff_duration_min": 0.0,
+   "handoff_duration_max": 0.852,
    "lag_counts": {
     "0": 1005,
     "1": 1005

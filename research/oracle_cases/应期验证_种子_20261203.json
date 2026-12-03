@@ -1,0 +1,127 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "status": "seed_only",
+  "note": "人工从断语/结果摘要摘录明确时间短语；摘要截断时不补未知；只作诊断/复现，不作准确率或预测力结论。",
+  "source": "research/oracle_cases/时间机制案例子集_20260616.json",
+  "rules": [
+   "预测与结果分开录入；不把结果里的时间解释反写成预测。",
+   "宽窗口（多年/多月/明日）命中不记为精确。",
+   "无法确认答案未阅的样本只称复现或诊断。"
+  ]
+ },
+ "cases": [
+  {
+   "id": "NU3-031",
+   "chapter": "天时",
+   "rule_version": "野鹤",
+   "predicted": ["壬戌日"],
+   "actual": ["戌日", "申时"],
+   "note": "断壬戌日必雨；结果戌日申时雨。日支一致，时为附加。"
+  },
+  {
+   "id": "NU3-116",
+   "chapter": "孕产",
+   "rule_version": "野鹤",
+   "predicted": ["壬申日"],
+   "actual": ["壬申日"],
+   "note": "断壬申日生女；结果同日。"
+  },
+  {
+   "id": "NU3-122",
+   "chapter": "行人",
+   "rule_version": "野鹤",
+   "predicted": ["巳日"],
+   "actual": ["巳日"],
+   "note": "断巳日必到；结果巳日到。"
+  },
+  {
+   "id": "NU3-064",
+   "chapter": "终身",
+   "rule_version": "野鹤",
+   "predicted": ["巳午年"],
+   "actual": ["午年"],
+   "note": "断巳午年富贵；结果午年保举。宽年窗命中，记 member 不记单年精确。"
+  },
+  {
+   "id": "NU3-042",
+   "chapter": "疾病",
+   "rule_version": "野鹤",
+   "predicted": ["八月"],
+   "actual": ["八月"],
+   "note": "断八月防之；结果八月其子惊风。"
+  },
+  {
+   "id": "NU3-058",
+   "chapter": "天时",
+   "rule_version": "野鹤",
+   "predicted": ["明日"],
+   "actual": ["本日", "申时"],
+   "note": "断今日无雨、明日有雨；结果本日申时雨。预判滞后一日，记 miss。"
+  },
+  {
+   "id": "NU3-047",
+   "chapter": "天时",
+   "rule_version": "野鹤",
+   "predicted": ["酉时", "明日", "辰日"],
+   "actual": ["酉时", "次日"],
+   "note": "断今日酉时见日、明日阴云；结果酉时天开、次日雨。时与相对日命中，辰日未直证。"
+  },
+  {
+   "id": "NU3-134",
+   "chapter": "坟墓",
+   "rule_version": "野鹤",
+   "predicted": ["子年"],
+   "actual": ["子年"],
+   "note": "断化六冲不久、子年死母合葬；结果子年。"
+  },
+  {
+   "id": "NU3-110",
+   "chapter": "博戏",
+   "rule_version": "野鹤",
+   "predicted": ["巳午时"],
+   "actual": ["午时"],
+   "note": "断巳午时克子孙；结果午时大败。宽时窗命中。"
+  },
+  {
+   "id": "NU3-125",
+   "chapter": "疾病",
+   "rule_version": "野鹤",
+   "predicted": ["今日"],
+   "actual": ["本日"],
+   "note": "断今日即愈；结果本日愈。相对日命中。"
+  },
+  {
+   "id": "NU3-024",
+   "chapter": "仕宦",
+   "rule_version": "野鹤",
+   "predicted": ["五六月"],
+   "actual": ["五月"],
+   "note": "断五六月还见凶灾；结果五月下狱。宽月窗命中。"
+  },
+  {
+   "id": "NU3-006",
+   "chapter": "疾病",
+   "rule_version": "野鹤",
+   "predicted": ["明日", "辰日"],
+   "actual": ["次日"],
+   "note": "断明日辰日遇良医；结果次日愈。相对日命中，辰日未直证。"
+  },
+  {
+   "id": "NU3-127",
+   "chapter": "选择",
+   "rule_version": "野鹤",
+   "predicted": ["寅卯时", "申月"],
+   "actual": ["次年", "午年"],
+   "note": "断寅卯时、申月吉；结果次年一岁两升、午年升官，时间与所断不同；记 miss 并标事件疑似错配。"
+  },
+  {
+   "id": "NU3-098",
+   "chapter": "仕宦",
+   "rule_version": "野鹤",
+   "predicted": ["真定"],
+   "actual": ["八月"],
+   "note": "所断为地点而非时间；记 abstain，不让地点词冒充应期。"
+  }
+ ]
+}

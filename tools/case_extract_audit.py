@@ -153,7 +153,7 @@ if os.path.exists(V3):
         "n_full_chain": len(v3_full),
         "duplicate_input_groups": len(vdup),
         "duplicate_extra_cases": sum(n - 1 for n in vdup.values()),
-        "note": "134 单元不等于 134 样本；最多 32 条全链候选，仍需事件簇去重与装卦复核。",
+        "note": "134 单元不等于 134 样本；32 条全链候选只是 v3 表面统计，独立校验后见 v3_independent。",
     }
     blind_v3 = []
     for c in vcs:
@@ -168,9 +168,16 @@ if os.path.exists(V3):
                             "note": "只保留客观输入；断语/结果/原文已剥离；未冻结。"},
                    "cases": blind_v3}, f, ensure_ascii=False, indent=1)
 
+V3_INDEPENDENT = None
+VIND = os.path.join(ROOT, "research", "oracle_cases", "v3_独立校验_20261203.json")
+if os.path.exists(VIND):
+    with open(VIND, encoding="utf-8") as f:
+        V3_INDEPENDENT = json.load(f).get("summary")
+
 payload = {"meta": {"date": "2026-12-03", "source": META,
                     "policy": "只做结构/哈希/截断/冲突检查；不输出原文；不用原文调模型。"},
-           "summary": summary, "rows": rows, "v3": V3_SUMMARY}
+           "summary": summary, "rows": rows, "v3": V3_SUMMARY,
+           "v3_independent": V3_INDEPENDENT}
 
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(payload, f, ensure_ascii=False, indent=1)
@@ -201,4 +208,10 @@ if V3_SUMMARY:
           "result", V3_SUMMARY["n_result"],
           "duan", V3_SUMMARY["n_duan"],
           "dup_groups", V3_SUMMARY["duplicate_input_groups"])
+if V3_INDEPENDENT:
+    print("v3 independent: full_chain", V3_INDEPENDENT["n_full_chain"],
+          "clean_full", V3_INDEPENDENT["n_clean_full_chain"],
+          "multi_block", V3_INDEPENDENT["n_multi_block"],
+          "bian_missing", V3_INDEPENDENT["n_bian_missing"],
+          "ben_mismatch", V3_INDEPENDENT["n_ben_mismatch"])
 print("wrote", OUT, "and", BLIND, "and", BLIND_V3 if V3_SUMMARY else "")

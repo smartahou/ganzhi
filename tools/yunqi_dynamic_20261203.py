@@ -468,6 +468,41 @@ check("equal_10", "等步模型：5+6-1=10 段，状态为阶梯", EQ["segments"
 check("equal_lag", "等步模型：lag∈{0,1}，且下一段类型由 lag 决定",
       EQ["lags"] == [0, 1] and EQ["deterministic"])
 
+def handoff_info(year):
+    """跨年交接：旧年终步与新年初步并存的短段。"""
+    b = (year - 1984) % 12
+    yb = wuyun_boundaries(year, b, "ke_nominal")
+    qb = liuqi_boundaries(year, "term")
+    y0, q0 = yb[0], qb[0]
+    if abs(y0 - q0) < 1e-9:
+        return None
+    old_row = ANNUAL[(year - 1 - 1984) % 60]
+    new_row = ANNUAL[(year - 1984) % 60]
+    if y0 < q0:
+        orientation = "new_yun_first"
+        old_phase = "六气终之气"
+        old_label = old_row["guest_steps"][5]
+        new_phase = "五运初运"
+        new_label = new_row["zhu_yun"][0]
+    else:
+        orientation = "new_qi_first"
+        old_phase = "五运五运"
+        old_label = old_row["zhu_yun"][4]
+        new_phase = "六气初之气"
+        new_label = new_row["guest_steps"][0]
+    return {
+        "old_year": year - 1, "old_jiazi": old_row["jiazi"],
+        "new_year": year, "new_jiazi": new_row["jiazi"],
+        "orientation": orientation,
+        "old_phase": old_phase, "old_label": old_label,
+        "new_phase": new_phase, "new_label": new_label,
+        "start_date": jd_date(min(y0, q0)),
+        "end_date": jd_date(max(y0, q0)),
+        "duration": abs(y0 - q0),
+        "note": "旧年状态延续与新年初状态并存，不是‘运气不存在’。",
+    }
+
+
 def traditional_year(y):
     b = (y - 1984) % 12
     r = ANNUAL[(y - 1984) % 60]
@@ -515,6 +550,7 @@ def traditional_year(y):
         "zhu_yun": r["zhu_yun"], "ke_yun": r["ke_yun"],
         "yun_boundaries": [round(x, 4) for x in yb],
         "qi_boundaries": [round(x, 4) for x in qb],
+        "handoff": handoff_info(y),
         "segments": segs,
         "summary": summarize(segs),
         "relation_counts": {"%s/%s" % k: v for k, v in rel_counts.items()},
@@ -523,17 +559,23 @@ def traditional_year(y):
 
 TRAD_EXAMPLES = [traditional_year(y) for y in [2024, 2025, 2026]]
 TRAD_YEARS = [traditional_year(y) for y in range(2024, 2034)]
-check("trad_examples", "2024-2026 传统交司：稳态10段、lag∈{0,1}；允许前置状态",
+check("trad_examples", "2024-2026 传统交司：稳态10段、lag∈{0,1}；允许交接状态",
       all(e["summary"]["steady_segments"] == 10 and
           e["summary"]["steady_lags"] == [0, 1]
           for e in TRAD_EXAMPLES),
       str([(e["year"], e["summary"]["segments"], e["summary"]["pre_states"])
            for e in TRAD_EXAMPLES]))
-check("trad_years", "2024-2033 传统交司：稳态10段、lag 0/1；允许前置状态",
+check("trad_years", "2024-2033 传统交司：稳态10段、lag 0/1；允许交接段",
       all(e["summary"]["steady_segments"] == 10 and
           e["summary"]["steady_lags"] == [0, 1]
           for e in TRAD_YEARS),
       str(Counter(e["summary"]["segments"] for e in TRAD_YEARS)))
+check("handoff", "跨年交接为旧年终步+新年初步并存，不是0状态",
+      all(e["handoff"] is not None for e in TRAD_EXAMPLES) and
+      all(e["handoff"]["old_jiazi"] != e["handoff"]["new_jiazi"]
+          for e in TRAD_EXAMPLES),
+      str([(e["year"], e["handoff"]["orientation"])
+           for e in TRAD_EXAMPLES]))
 
 # 首运 h[0] 使用检查
 _yb_ke = wuyun_boundaries(2024, 4, "ke_nominal")
@@ -601,11 +643,17 @@ seqs_full = Counter()
 lag_counts = Counter()
 seg_counts = Counter()
 pre_counts = Counter()
+handoff_counts = Counter()
+handoff_durs = []
 all_durs = []
 steady_durs = []
 for y in range(1900, 2101):
     b = (y - 1984) % 12
     segs = merge_segments(wuyun_boundaries(y, b), liuqi_boundaries(y))
+    h = handoff_info(y)
+    if h:
+        handoff_counts[h["orientation"]] += 1
+        handoff_durs.append(h["duration"])
     st_full = tuple((s["i"], s["j"]) for s in segs)
     st_steady = tuple((s["i"], s["j"]) for s in segs
                       if s["i"] > 0 and s["j"] > 0)
@@ -623,7 +671,7 @@ check("trad_1900_2100", "1900-2100 传统交司：稳态序列唯一、10段、l
       len(seqs_steady) == 1 and set(seg_counts).issubset({10, 11}) and
       set(lag_counts) == {0, 1} and
       sum(seqs_steady.values()) == 201,
-      "稳态序列变体 %d；全长段数 %s；全长序列变体 %d；前置状态 %s；lag %s；时长 %.2f–%.2f 日" % (
+      "稳态序列变体 %d；全长段数 %s；全长序列变体 %d；交接状态 %s；lag %s；时长 %.2f–%.2f 日" % (
           len(seqs_steady), dict(seg_counts), len(seqs_full),
           dict(pre_counts), dict(lag_counts),
           min(all_durs), max(all_durs)))
@@ -636,6 +684,9 @@ TRAD_STABLE = {
     "full_sequence_variants": len(seqs_full),
     "segment_counts": dict(seg_counts),
     "pre_state_counts": {"%s" % str(k): v for k, v in pre_counts.items()},
+    "handoff_counts": dict(handoff_counts),
+    "handoff_duration_min": round(min(handoff_durs), 3),
+    "handoff_duration_max": round(max(handoff_durs), 3),
     "lag_counts": dict(lag_counts),
     "duration_min_all": round(min(all_durs), 3),
     "duration_max_all": round(max(all_durs), 3),

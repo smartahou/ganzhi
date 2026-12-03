@@ -1,0 +1,4473 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "source": "research/oracle_cases/增删卜易_重切_v3_20260616.json",
+  "policy": "从原文段重解析卦画；用 tools/sixyao.py 独立重算；不采信 v3 装卦作为原文依据；不输出原文。",
+  "scope": "结构/卦画/动变/装卦/旬空/断语结果定位/事件簇；不判吉凶，不拟合预测。",
+  "limits": [
+   "原文段可能含下一案例；multi_hexagram_block 只标出，不替 Claude 重切。",
+   "断语/结果只在原文段内做定位，不做语义核对。",
+   "静卦与未知动爻、无变卦与缺失变卦已分开计数。",
+   "未逐字核刻；引文与卦画以项目内转录为准。"
+  ]
+ },
+ "summary": {
+  "n_units": 134,
+  "n_first_block_parsed": 134,
+  "n_no_hexagram": 0,
+  "n_incomplete_block": 6,
+  "n_multi_block": 53,
+  "n_next_case_header": 56,
+  "n_static": 36,
+  "n_static_with_bian": 0,
+  "n_moving_with_bian": 98,
+  "n_bian_missing": 9,
+  "n_unknown_moving": 0,
+  "n_ben_mismatch": 3,
+  "n_bian_mismatch": 0,
+  "n_dong_conflict": 0,
+  "n_zhuang_error": 3,
+  "n_bian_zhuang_error": 0,
+  "n_xunkong_mismatch": 0,
+  "n_duan_not_in_source": 8,
+  "n_result_not_in_source": 10,
+  "n_result_before_duan": 0,
+  "n_full_chain": 21,
+  "n_clean_full_chain": 7,
+  "n_clean": 110,
+  "duplicate_objective_groups": 1,
+  "duplicate_objective_extra": 1,
+  "duplicate_result_groups": 0,
+  "duplicate_text_groups": 0,
+  "shared_month_day_groups": 15,
+  "shared_month_day_extra": 18,
+  "counting_note": "n_moving_with_bian 指原文首块有动爻且有变列（含 v3 变卦字段为空的 9 条）；n_static 指无动爻；两类互斥。"
+ },
+ "rows": [
+  {
+   "new_id": "NU3-001",
+   "chapter": "月破章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "111111",
+    "parsed_dong": [
+     6
+    ],
+    "parsed_bian_bits": "111110",
+    "parsed_ben": "乾为天",
+    "diff_positions": [
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "辰月",
+    "戊子",
+    "乾为天",
+    "泽天夬"
+   ],
+   "text_sha": "7c06bdba9c15879180308adf878f1944e1fea294d83e35dda072c0f8de6925ec",
+   "duan_sha": "f6e4539bfe0ef89905ed9a15a97d9d0c51330abaf6b84a18afabe7d6318e8e3d",
+   "result_sha": "81dcacce0b1947710421e0e46b4fe60281057084a45a7809e5b424b82cea37ec",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-002",
+   "chapter": "月破章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "static_gua",
+    "result_not_in_source"
+   ],
+   "detail": {
+    "blocks": 4,
+    "bad_groups": [],
+    "spill_blocks": 3,
+    "parsed_ben_bits": "110000",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "地泽临",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "寅月",
+    "丙辰",
+    "地泽临",
+    null
+   ],
+   "text_sha": "64605414a6ccb12e08488d28295fcad2a4baae2dbfd60edc39d5d2ceb6bf5c61",
+   "duan_sha": "7f35f3ce2d7a467c3d671809270054d8b97a6d4735007a9b3de078d92dabe31f",
+   "result_sha": "0fc65bfcd76a8794b23fd6548e46f81d830eaccc6bc614c2e2a4d51143b64b4a",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-003",
+   "chapter": "飛伏神章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "static_gua",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 3,
+    "bad_groups": [],
+    "spill_blocks": 2,
+    "parsed_ben_bits": "100000",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "地雷复",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "卯月",
+    "丙辰",
+    "地雷复",
+    null
+   ],
+   "text_sha": "73002ef0492af90b4936e17163ec1f037416ae07e420f687cd511054ad711b52",
+   "duan_sha": "d697bad551837ad951f7e90d69040bb0740e4c79e6308e1f5b351e79a4065790",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-004",
+   "chapter": "況易冒變互章",
+   "flags": [
+    "multi_hexagram_block"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "010110",
+    "parsed_dong": [
+     1
+    ],
+    "parsed_bian_bits": "110110",
+    "parsed_ben": "泽水困",
+    "diff_positions": [
+     1
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "子月",
+    "戊寅",
+    "泽水困",
+    "兑为泽"
+   ],
+   "text_sha": "eedf7593a4cf0f06a88e6e8f12e0d65cafbe57fe3d5ed0e745b58a84f62e6722",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-005",
+   "chapter": "進神退神章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 6,
+    "bad_groups": [],
+    "spill_blocks": 5,
+    "parsed_ben_bits": "011100",
+    "parsed_dong": [
+     5
+    ],
+    "parsed_bian_bits": "011110",
+    "parsed_ben": "雷风恒",
+    "diff_positions": [
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "癸卯",
+    "雷风恒",
+    "泽风大过"
+   ],
+   "text_sha": "5ce6fde8b56e35f92540328d64d8818070501e12efea8834ff185cd47ec918a1",
+   "duan_sha": "8ab45df3ffc0ebc0b095ac6f7edeb8cacdac54b4baa2ca43e8e4408b38e6b72f",
+   "result_sha": "87e54889654712e07f7359651df66ea3094a6f482fe9e8ceb9cda53f29e330b6",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-006",
+   "chapter": "進神退神章",
+   "flags": [
+    "next_case_header",
+    "bian_missing"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111110",
+    "parsed_dong": [
+     5
+    ],
+    "parsed_bian_bits": "111100",
+    "parsed_ben": "泽天夬",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "辛卯",
+    "泽天夬",
+    null
+   ],
+   "text_sha": "08e504d0cda1baf781b4b3b250f6c3fbb7d9bf1e9d232dc526c1a05495729724",
+   "duan_sha": "026d6924777f08b60c76171f5b4069964ddbb5cae92536c2bfd005df1832f84f",
+   "result_sha": "d06e5886b87f0dc79e760790a3798c4b678ba0e9f90e8ac817073f95df255e53",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-007",
+   "chapter": "進神退神章",
+   "flags": [
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "110000",
+    "parsed_dong": [
+     3
+    ],
+    "parsed_bian_bits": "111000",
+    "parsed_ben": "地泽临",
+    "diff_positions": [
+     3
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "丑月",
+    "癸卯",
+    "地泽临",
+    "地天泰"
+   ],
+   "text_sha": "b41326978a6baca457b1a953e3bd4e828f88fe7296050fe440df1eacf56343f0",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-008",
+   "chapter": "進神退神章",
+   "flags": [
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111111",
+    "parsed_dong": [
+     6
+    ],
+    "parsed_bian_bits": "111110",
+    "parsed_ben": "乾为天",
+    "diff_positions": [
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "戌月",
+    "癸未",
+    "乾为天",
+    "泽天夬"
+   ],
+   "text_sha": "6bc1213cad13d2353ecab42305fef51ddea1fd46c2aa4310a3dac145b92bbb15",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-009",
+   "chapter": "進神退神章",
+   "flags": [
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "101111",
+    "parsed_dong": [
+     1,
+     2,
+     3,
+     5,
+     6
+    ],
+    "parsed_bian_bits": "010100",
+    "parsed_ben": "天火同人",
+    "diff_positions": [
+     1,
+     2,
+     3,
+     5,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "戌月",
+    "己卯",
+    "天火同人",
+    "雷水解"
+   ],
+   "text_sha": "7d654fa7ac83e4ddd7a7bf7cb6205b8465ddec68d21e98f82b9787d3c998864d",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-010",
+   "chapter": "進神退神章",
+   "flags": [
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "000110",
+    "parsed_dong": [
+     6
+    ],
+    "parsed_bian_bits": "000111",
+    "parsed_ben": "泽地萃",
+    "diff_positions": [
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "卯月",
+    "癸酉",
+    "泽地萃",
+    "天地否"
+   ],
+   "text_sha": "50d9add058708f92352c2493d55e67dbbb487e5b4f1e4023c411da93de74cf7c",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-011",
+   "chapter": "進神退神章",
+   "flags": [
+    "next_case_header",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "010110",
+    "parsed_dong": [
+     5
+    ],
+    "parsed_bian_bits": "010100",
+    "parsed_ben": "泽水困",
+    "diff_positions": [
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "辰月",
+    "癸丑",
+    "泽水困",
+    "雷水解"
+   ],
+   "text_sha": "cd1e769a6f7be2084fe66dc903458479ed069edf73f5ebbd0dfb8aa8118de473",
+   "duan_sha": "9d45dc362c031aac85af4e6657799247df9b1ec8af918f50306818d0e609bf52",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-012",
+   "chapter": "進神退神章",
+   "flags": [
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "100110",
+    "parsed_dong": [
+     1,
+     6
+    ],
+    "parsed_bian_bits": "000111",
+    "parsed_ben": "泽雷随",
+    "diff_positions": [
+     1,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "辰月",
+    "乙丑",
+    "泽雷随",
+    "天地否"
+   ],
+   "text_sha": "3fbe68f54ea6b2eeac9b597aa96da522a76996c4355ba509960ee2afcaa6d48a",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-013",
+   "chapter": "進神退神章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "100010",
+    "parsed_dong": [
+     2
+    ],
+    "parsed_bian_bits": "110010",
+    "parsed_ben": "水雷屯",
+    "diff_positions": [
+     2
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "乙卯",
+    "水雷屯",
+    "水泽节"
+   ],
+   "text_sha": "becdb9dd37d45622b56a999f9a42ea8f6bc97d6e419c8c9e7169e8a790107875",
+   "duan_sha": "c9dd39772ab292af8868d7b4d8a2a0700e331bc0a0a5a1e91aa4b24dcbae6b30",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-014",
+   "chapter": "進神退神章",
+   "flags": [
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111101",
+    "parsed_dong": [
+     3
+    ],
+    "parsed_bian_bits": "110101",
+    "parsed_ben": "火天大有",
+    "diff_positions": [
+     3
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "辰月",
+    "乙未",
+    "火天大有",
+    "火泽睽"
+   ],
+   "text_sha": "e1d8cb0eb9d602c89986eb1f5a96d7c90944c8ff187552f3548d39d0af65846e",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-015",
+   "chapter": "進神退神章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "010100",
+    "parsed_dong": [
+     5
+    ],
+    "parsed_bian_bits": "010110",
+    "parsed_ben": "雷水解",
+    "diff_positions": [
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "卯月",
+    "丙寅",
+    "雷水解",
+    "泽水困"
+   ],
+   "text_sha": "a98020fa06707313a89b86c6acee14a74b0d0610e4be03d2f8e42c11640fc3f1",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-016",
+   "chapter": "進神退神章",
+   "flags": [
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "110110",
+    "parsed_dong": [
+     1,
+     6
+    ],
+    "parsed_bian_bits": "010111",
+    "parsed_ben": "兑为泽",
+    "diff_positions": [
+     1,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "乙丑",
+    "兑为泽",
+    "天水讼"
+   ],
+   "text_sha": "9c7d953d87421e7ca6361144c140c35ff44e82e5ffc549cf62d1d39b0cd1a039",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-017",
+   "chapter": "進神退神章",
+   "flags": [
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111101",
+    "parsed_dong": [
+     1,
+     4,
+     5,
+     6
+    ],
+    "parsed_bian_bits": "011010",
+    "parsed_ben": "火天大有",
+    "diff_positions": [
+     1,
+     4,
+     5,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "未月",
+    "丁丑",
+    "火天大有",
+    "水风井"
+   ],
+   "text_sha": "ac2c5576c68d94520c604affe72a7fab85ffae4d626f576cc5d8a85ce167ff49",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-018",
+   "chapter": "進神退神章",
+   "flags": [
+    "incomplete_hexagram_block",
+    "multi_hexagram_block",
+    "next_case_header",
+    "bian_missing",
+    "result_not_in_source"
+   ],
+   "detail": {
+    "blocks": 3,
+    "bad_groups": [
+     1
+    ],
+    "spill_blocks": 2,
+    "parsed_ben_bits": "100101",
+    "parsed_dong": [
+     4,
+     5,
+     6
+    ],
+    "parsed_bian_bits": "100010",
+    "parsed_ben": "火雷噬嗑",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "未月",
+    "辛丑",
+    "火雷噬嗑",
+    null
+   ],
+   "text_sha": "5a8f3833a3c7f1186f7505e0ffa599b24211534d4ad783b8bde5ca717f81ec19",
+   "duan_sha": "ddcf98443913867d6d51b0a395a1e64a16eaaed45def2a570fea6cbcd8d72413",
+   "result_sha": "7da0013bb43ad28947bec20eeab484ab64789ec45fc0898be010eb856ea50b51",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-019",
+   "chapter": "隨鬼入墓章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "011100",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "雷风恒",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "己丑",
+    "雷风恒",
+    null
+   ],
+   "text_sha": "ccd68a27165643a80b9ab5adadd94073c44f76604af42c637c4b0f2108e7639b",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-020",
+   "chapter": "隨鬼入墓章",
+   "flags": [
+    "incomplete_hexagram_block",
+    "multi_hexagram_block",
+    "next_case_header",
+    "result_not_in_source"
+   ],
+   "detail": {
+    "blocks": 5,
+    "bad_groups": [
+     3
+    ],
+    "spill_blocks": 4,
+    "parsed_ben_bits": "111001",
+    "parsed_dong": [
+     6
+    ],
+    "parsed_bian_bits": "111000",
+    "parsed_ben": "山天大畜",
+    "diff_positions": [
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "己未",
+    "山天大畜",
+    "地天泰"
+   ],
+   "text_sha": "2c8e329e6e96e53542aa36fe137bb297987b5b9bc742e436bdb9dafe612249fd",
+   "duan_sha": "0ba219851c971951e14469026f54d2d2e2af815ebd57364bafd02515ea6ad4c6",
+   "result_sha": "8b7381e5e51053782472201bae4230c259f83b2a0a0f09864ff843ef2e839d21",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-021",
+   "chapter": "兩現章",
+   "flags": [
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111011",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "风天小畜",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "未月",
+    "庚子",
+    "风天小畜",
+    null
+   ],
+   "text_sha": "108a84cc7abbd1739316a4f9aee552b39b8633bd1bcb84f1724d0b35c3cde3fe",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-022",
+   "chapter": "兩現章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "010000",
+    "parsed_dong": [
+     5,
+     6
+    ],
+    "parsed_bian_bits": "010011",
+    "parsed_ben": "地水师",
+    "diff_positions": [
+     5,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "未月",
+    "甲午",
+    "地水师",
+    "风水涣"
+   ],
+   "text_sha": "ee6a462b8900601c1b33f4bc427c333f83e0aed1853a10d28b56b3ceb5623692",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-023",
+   "chapter": "兩現章",
+   "flags": [
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "000100",
+    "parsed_dong": [
+     1,
+     2
+    ],
+    "parsed_bian_bits": "110100",
+    "parsed_ben": "雷地豫",
+    "diff_positions": [
+     1,
+     2
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "亥月",
+    "丙午",
+    "雷地豫",
+    "雷泽归妹"
+   ],
+   "text_sha": "3660840a38c110c5ea541b94fc74bfe6a35cbaef0fa494e56048eb6c748449f6",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-024",
+   "chapter": "日辰月將章",
+   "flags": [
+    "multi_hexagram_block",
+    "static_gua",
+    "result_not_in_source"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "000010",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "水地比",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "壬子",
+    "水地比",
+    null
+   ],
+   "text_sha": "820740e584af394eafc65033f892b0bdb99786bf85041de0577f725125e619bf",
+   "duan_sha": "549f98aaad51c8081a2c0e2adcb1b70a13f5e563b18adf66ab6b741f684f3e3b",
+   "result_sha": "d46d5536b1fcc3cd9efd35b44cd3d83403c7bdbdfba8477d8d56385874a642b8",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-025",
+   "chapter": "前動變章",
+   "flags": [
+    "incomplete_hexagram_block",
+    "multi_hexagram_block",
+    "next_case_header",
+    "duan_not_in_source",
+    "result_not_in_source"
+   ],
+   "detail": {
+    "blocks": 4,
+    "bad_groups": [
+     5
+    ],
+    "spill_blocks": 3,
+    "parsed_ben_bits": "000110",
+    "parsed_dong": [
+     6
+    ],
+    "parsed_bian_bits": "000111",
+    "parsed_ben": "泽地萃",
+    "diff_positions": [
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "酉月",
+    "乙巳",
+    "泽地萃",
+    "天地否"
+   ],
+   "text_sha": "c4c24ebb72ca5878f8e0db72fbba5cdc0b10efa33672b955f327b550a8521354",
+   "duan_sha": "844c701da83ddb65042b1a09d113e1e66e9ca6f82fe7166dab5e94739fdf4434",
+   "result_sha": "85c205a3ea69a49bfe673fc09ab285e88c20c49950400d5c62480e58433b0453",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-026",
+   "chapter": "日辰月建章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "000010",
+    "parsed_dong": [
+     3,
+     4
+    ],
+    "parsed_bian_bits": "001110",
+    "parsed_ben": "水地比",
+    "diff_positions": [
+     3,
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "辰月",
+    "戊子",
+    "水地比",
+    "泽山咸"
+   ],
+   "text_sha": "02b88a0db1098228dbf4ad350a20d307a45ca6983941ef5357a67061e5ad7bf7",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-027",
+   "chapter": "日辰月建章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111011",
+    "parsed_dong": [
+     1,
+     5
+    ],
+    "parsed_bian_bits": "011001",
+    "parsed_ben": "风天小畜",
+    "diff_positions": [
+     1,
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "戌月",
+    "己酉",
+    "风天小畜",
+    "山风蛊"
+   ],
+   "text_sha": "9154d47942d6a7a9a72f37f4f5d6550c209a9574a13b6f3fd8b1132d6d700b89",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-028",
+   "chapter": "日辰月建章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 3,
+    "bad_groups": [],
+    "spill_blocks": 2,
+    "parsed_ben_bits": "010101",
+    "parsed_dong": [
+     3
+    ],
+    "parsed_bian_bits": "011101",
+    "parsed_ben": "火水未济",
+    "diff_positions": [
+     3
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "丙申",
+    "火水未济",
+    "火风鼎"
+   ],
+   "text_sha": "a53fb95f842dc0a3a1f36f595d7dc893e99f33ed0c61295870540dd1f0a359ac",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-029",
+   "chapter": "日辰月建章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "110001",
+    "parsed_dong": [
+     5,
+     6
+    ],
+    "parsed_bian_bits": "110010",
+    "parsed_ben": "山泽损",
+    "diff_positions": [
+     5,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "乙未",
+    "山泽损",
+    "水泽节"
+   ],
+   "text_sha": "a0971b25923d26d2877c42aa952f2b436d1af7a53ca1a3ea0ba8e96353dd2771",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-030",
+   "chapter": "日辰月建章",
+   "flags": [
+    "incomplete_hexagram_block",
+    "multi_hexagram_block",
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [
+     5
+    ],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "111000",
+    "parsed_dong": [
+     2,
+     4
+    ],
+    "parsed_bian_bits": "101100",
+    "parsed_ben": "地天泰",
+    "diff_positions": [
+     2,
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "辰月",
+    "乙未",
+    "地天泰",
+    "雷火丰"
+   ],
+   "text_sha": "24e1ded9a45fb1d5c02e9d86065b5c6b301f1a1887f3ddece87c8cc595115659",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-031",
+   "chapter": "前月將日辰章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "011000",
+    "parsed_dong": [
+     4
+    ],
+    "parsed_bian_bits": "011100",
+    "parsed_ben": "地风升",
+    "diff_positions": [
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "午月",
+    "戊午",
+    "地风升",
+    "雷风恒"
+   ],
+   "text_sha": "245948acec45994a5b568e130ec528131c1e2b7d329aaba281a6308a7bc11051",
+   "duan_sha": "978f67077fa687f2177c92ea832ebec771cf39dd79fc9c5c7d4e3c05dfb45725",
+   "result_sha": "4ce227814bc21e95053044adc4a368cf45a6cbc549198941be2a0506e8a816ef",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-032",
+   "chapter": "進神章",
+   "flags": [
+    "ben_name_mismatch",
+    "bian_missing",
+    "zhuang_branch_1",
+    "zhuang_branch_2",
+    "zhuang_branch_3",
+    "zhuang_branch_4",
+    "zhuang_branch_5",
+    "zhuang_branch_6",
+    "zhuang_element_1",
+    "zhuang_element_2",
+    "zhuang_element_3",
+    "zhuang_element_4",
+    "zhuang_element_5",
+    "zhuang_element_6",
+    "zhuang_palace",
+    "zhuang_relative_1",
+    "zhuang_relative_3",
+    "zhuang_relative_4",
+    "zhuang_relative_5",
+    "zhuang_relative_6"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111000",
+    "parsed_dong": [
+     2
+    ],
+    "parsed_bian_bits": "101000",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "丑月",
+    "庚子",
+    "天地否",
+    null
+   ],
+   "text_sha": "4c292bb1daa972fcbd73a7095fbe79dd4a8fba6b7b0a931e767d02b69dde4405",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-033",
+   "chapter": "六神章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 3,
+    "bad_groups": [],
+    "spill_blocks": 2,
+    "parsed_ben_bits": "001000",
+    "parsed_dong": [
+     5
+    ],
+    "parsed_bian_bits": "001010",
+    "parsed_ben": "地山谦",
+    "diff_positions": [
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "卯月",
+    "甲申",
+    "地山谦",
+    "水山蹇"
+   ],
+   "text_sha": "89b4de0871f5d35258b09e98581e08d9a8d1f1ccc9215c1a187c5ee4f3428d1a",
+   "duan_sha": "2afa0dd3a6b214cf259361055d98751cd357559f2c5a720bf6706ab0426ac2cb",
+   "result_sha": "1d0f06dc84b4960c52d1aa80c35b6d1d85460d2013f18e1ab44345f63a9e5726",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-034",
+   "chapter": "六神章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111101",
+    "parsed_dong": [
+     6
+    ],
+    "parsed_bian_bits": "111100",
+    "parsed_ben": "火天大有",
+    "diff_positions": [
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "戌月",
+    "己巳",
+    "火天大有",
+    "雷天大壮"
+   ],
+   "text_sha": "7f0eb73e8707a1362ace19afa3ea6024bc60a89aa1ddf38fcb7314cc4e32f57e",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-035",
+   "chapter": "六神章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "bian_missing",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 3,
+    "bad_groups": [],
+    "spill_blocks": 2,
+    "parsed_ben_bits": "111101",
+    "parsed_dong": [
+     4
+    ],
+    "parsed_bian_bits": "111001",
+    "parsed_ben": "火天大有",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "亥月",
+    "甲辰",
+    "火天大有",
+    null
+   ],
+   "text_sha": "32acdfac37a742126b933ce5ff26f6b25a8575d172c1aabfbcffea772d4673d7",
+   "duan_sha": "37b2d271b29021659fe4b56693509101570bc867b71676e0b8aa3b612d7829b1",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-036",
+   "chapter": "六神章",
+   "flags": [
+    "static_gua",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "001011",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "风山渐",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "卯月",
+    "庚子",
+    "风山渐",
+    null
+   ],
+   "text_sha": "476370731a8940100d8446452ef92f6d1b5a8a2ab0a6fb22a5be92b4ec222ac3",
+   "duan_sha": "8627351ceb67f825e8a26d5adedef05a805adb6fcbb0a218637d84902a421bd7",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-037",
+   "chapter": "六神章",
+   "flags": [
+    "multi_hexagram_block",
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "000101",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "火地晋",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "卯月",
+    "辛丑",
+    "火地晋",
+    null
+   ],
+   "text_sha": "f397eee7ec85e47729e0c605c35283c55120c110786f8634375a89603c9d5a75",
+   "duan_sha": "cf8154f869a8fd0036c0c566710fd8b2d16975e88579ebe31b8fc44b979bcdfd",
+   "result_sha": "b9bd022919600ee1fa09d1dbe5af5e73ca6b86595706414e748e3e3acf7a23db",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-038",
+   "chapter": "六神章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 5,
+    "bad_groups": [],
+    "spill_blocks": 4,
+    "parsed_ben_bits": "100110",
+    "parsed_dong": [
+     1,
+     6
+    ],
+    "parsed_bian_bits": "000111",
+    "parsed_ben": "泽雷随",
+    "diff_positions": [
+     1,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "辰月",
+    "乙丑",
+    "泽雷随",
+    "天地否"
+   ],
+   "text_sha": "786e7656a97224ddf6ec1544cf59a68803799ac7c5e09d94d9a4d20839b05a03",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-039",
+   "chapter": "六神章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "000110",
+    "parsed_dong": [
+     3,
+     6
+    ],
+    "parsed_bian_bits": "001111",
+    "parsed_ben": "泽地萃",
+    "diff_positions": [
+     3,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "午月",
+    "辛酉",
+    "泽地萃",
+    "天山遁"
+   ],
+   "text_sha": "1a012d78a533237fcbe58e64d5cd958463036412f18a3683c3de9b7c5aed2b5f",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-040",
+   "chapter": "未土父爻爲文章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 4,
+    "bad_groups": [],
+    "spill_blocks": 3,
+    "parsed_ben_bits": "001001",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "艮为山",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "未月",
+    "癸亥",
+    "艮为山",
+    null
+   ],
+   "text_sha": "07c80fe9d299ba21b5b479dd3748ab978453f01c658c0252cfaf30b3cd6c4945",
+   "duan_sha": "ffcd491594ed7ebd5e99728079f0f313a556d55a50b351882468727bdf956947",
+   "result_sha": "9b0ffec7a5d9d699909a6d838c244e8258561f8ccf58104249fa2b6b6731f420",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-041",
+   "chapter": "未土父爻爲文章",
+   "flags": [
+    "next_case_header",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "000000",
+    "parsed_dong": [
+     5
+    ],
+    "parsed_bian_bits": "000010",
+    "parsed_ben": "坤为地",
+    "diff_positions": [
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "戊寅",
+    "坤为地",
+    "水地比"
+   ],
+   "text_sha": "f3c7e3b200fc4bbb454a700278991142b6e73c82e006677dc5b6034b4d873337",
+   "duan_sha": "2b8ba562a0936e635b06a1aeb68de97026344cb2c83456203d0268c8758bfb8d",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-042",
+   "chapter": "未土父爻爲文章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 3,
+    "bad_groups": [],
+    "spill_blocks": 2,
+    "parsed_ben_bits": "000000",
+    "parsed_dong": [
+     6
+    ],
+    "parsed_bian_bits": "000001",
+    "parsed_ben": "坤为地",
+    "diff_positions": [
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "未月",
+    "丁亥",
+    "坤为地",
+    "山地剥"
+   ],
+   "text_sha": "f69fd917cccd5edf9c7d2474c5c6d6991566992ed89de5445de8e0ec78e4cc9e",
+   "duan_sha": "2e10b6806dd971f1a244cf5bca95716c29f7be8010bff3ba31d172ab3916f19c",
+   "result_sha": "4e76b48619b7fd4d7388f9adea5f93c7755c9bd833db8cff2b9275d352cefd4f",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-043",
+   "chapter": "天時章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "001100",
+    "parsed_dong": [
+     6
+    ],
+    "parsed_bian_bits": "001101",
+    "parsed_ben": "雷山小过",
+    "diff_positions": [
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "甲戌",
+    "雷山小过",
+    "火山旅"
+   ],
+   "text_sha": "baa5c945a3493b06f8700acb94a58de95d00fd2dff83e6c92a2250bd92cd96c9",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-044",
+   "chapter": "天時章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "011000",
+    "parsed_dong": [
+     4
+    ],
+    "parsed_bian_bits": "011100",
+    "parsed_ben": "地风升",
+    "diff_positions": [
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "酉月",
+    "乙巳",
+    "地风升",
+    "雷风恒"
+   ],
+   "text_sha": "5131518fb33385ab496de514107fd62e3b804997c535b67e307a657642371c5c",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-045",
+   "chapter": "天時章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "011100",
+    "parsed_dong": [
+     5
+    ],
+    "parsed_bian_bits": "011110",
+    "parsed_ben": "雷风恒",
+    "diff_positions": [
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "丁卯",
+    "雷风恒",
+    "泽风大过"
+   ],
+   "text_sha": "af6ec16ece5740aeb60d77cad9473f77a2673d5b428e4b6f296330e1572e4355",
+   "duan_sha": "4369f17a9adacb5f8d6debe57e5c83e231244d4eccf27f208c7cb1422a36af5a",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-046",
+   "chapter": "天時章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "000011",
+    "parsed_dong": [
+     6
+    ],
+    "parsed_bian_bits": "000010",
+    "parsed_ben": "风地观",
+    "diff_positions": [
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "子月",
+    "己亥",
+    "风地观",
+    "水地比"
+   ],
+   "text_sha": "a8e2cbb032774d9d3a1fe39b5c2a2ce56aa082ee8180b4d1c45429415c5ea1d0",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-047",
+   "chapter": "天時章",
+   "flags": [
+    "multi_hexagram_block"
+   ],
+   "detail": {
+    "blocks": 3,
+    "bad_groups": [],
+    "spill_blocks": 2,
+    "parsed_ben_bits": "100010",
+    "parsed_dong": [
+     2,
+     5
+    ],
+    "parsed_bian_bits": "110000",
+    "parsed_ben": "水雷屯",
+    "diff_positions": [
+     2,
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "辰月",
+    "己卯",
+    "水雷屯",
+    "地泽临"
+   ],
+   "text_sha": "580cee62b6b64e0dae0ad51e5f67df7e49fa685d6b1fb38d8562bd962a900655",
+   "duan_sha": "d32aded91b3d51a7f353b7fa91e19764aff2e9ea553bfc09c3b0644a24ec44e0",
+   "result_sha": "fbdbf9aab5424be3f79396b59b6cc7ccb52044be1c07b0c106e4c454c6fddfef",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-048",
+   "chapter": "天時章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111100",
+    "parsed_dong": [
+     1,
+     4
+    ],
+    "parsed_bian_bits": "011000",
+    "parsed_ben": "雷天大壮",
+    "diff_positions": [
+     1,
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "午月",
+    "丙午",
+    "雷天大壮",
+    "地风升"
+   ],
+   "text_sha": "5fda073a536e5e750c1e642f48326f87bebdc4840bf6e3414aa68e9b78ff447c",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-049",
+   "chapter": "天時章",
+   "flags": [
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "010010",
+    "parsed_dong": [
+     4
+    ],
+    "parsed_bian_bits": "010110",
+    "parsed_ben": "坎为水",
+    "diff_positions": [
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "丙辰",
+    "坎为水",
+    "泽水困"
+   ],
+   "text_sha": "41103a1ad6421ca68eb76a764e71387981e4f995aadeeebeeb4cf531284ca641",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-050",
+   "chapter": "天時章",
+   "flags": [
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "110011",
+    "parsed_dong": [
+     3
+    ],
+    "parsed_bian_bits": "111011",
+    "parsed_ben": "风泽中孚",
+    "diff_positions": [
+     3
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "辰月",
+    "戊申",
+    "风泽中孚",
+    "风天小畜"
+   ],
+   "text_sha": "7cc0227d18bef2814ff093b70aaaf40df436a3230089f5397599cf167031a8cb",
+   "duan_sha": "446697c6c6b2416ce972ff22fdb07d1de6a5354e0d3d08ac5552a579bda4b5fa",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-051",
+   "chapter": "天時章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "100110",
+    "parsed_dong": [
+     5
+    ],
+    "parsed_bian_bits": "100100",
+    "parsed_ben": "泽雷随",
+    "diff_positions": [
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "丑月",
+    "戊辰",
+    "泽雷随",
+    "震为雷"
+   ],
+   "text_sha": "b1f60a444b23e22cdfd8148cb33030efa15efd7db0b35ebd4982b984290ef7e8",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-052",
+   "chapter": "天時章",
+   "flags": [
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "101101",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "离为火",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "己卯",
+    "离为火",
+    null
+   ],
+   "text_sha": "9bd036cf2139dc9b36c9157b57acc83dcb79fa558bd994b8aac908a0f2eba50e",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-053",
+   "chapter": "天時章",
+   "flags": [
+    "multi_hexagram_block"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "100100",
+    "parsed_dong": [
+     1
+    ],
+    "parsed_bian_bits": "000100",
+    "parsed_ben": "震为雷",
+    "diff_positions": [
+     1
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "丑月",
+    "甲戌",
+    "震为雷",
+    "雷地豫"
+   ],
+   "text_sha": "f030a463f1bc1b26cb247b2b0bc099a866be4fc884fd46f37582534b2217b501",
+   "duan_sha": "85bfe4a485f9336e89bebac52cc67b3d3e34b9f0f96a1b31a49e2abb2ef92c8d",
+   "result_sha": "76f07c6d78fb65a0c64f6455faa3d072118c78a1fd4133b3a6488c89c20102de",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-054",
+   "chapter": "天時章",
+   "flags": [
+    "multi_hexagram_block"
+   ],
+   "detail": {
+    "blocks": 3,
+    "bad_groups": [],
+    "spill_blocks": 2,
+    "parsed_ben_bits": "101101",
+    "parsed_dong": [
+     1
+    ],
+    "parsed_bian_bits": "001101",
+    "parsed_ben": "离为火",
+    "diff_positions": [
+     1
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "未月",
+    "丙午",
+    "离为火",
+    "火山旅"
+   ],
+   "text_sha": "2a46d280b1977ba99d391a8d32a5524c0b8cb254e70c5820cad1f10751da870a",
+   "duan_sha": "4dcbd213a0a43b453d0be5acd2b062e5c022812f31c5c5214f285171ad638e6d",
+   "result_sha": "9a2cf2cbc3e9e088cdff0cf65162596f367b313bae49318f8eaecb9e06aeb028",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-055",
+   "chapter": "天時章",
+   "flags": [
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "010011",
+    "parsed_dong": [
+     6
+    ],
+    "parsed_bian_bits": "010010",
+    "parsed_ben": "风水涣",
+    "diff_positions": [
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "卯月",
+    "丁巳",
+    "风水涣",
+    "坎为水"
+   ],
+   "text_sha": "584265052e1b505fdf7a1ed8b3b262bdf09df0285b4ac7bfd0bac00d06c1d00f",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-056",
+   "chapter": "天時章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "000101",
+    "parsed_dong": [
+     1,
+     2,
+     6
+    ],
+    "parsed_bian_bits": "110100",
+    "parsed_ben": "火地晋",
+    "diff_positions": [
+     1,
+     2,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "午月",
+    "乙卯",
+    "火地晋",
+    "雷泽归妹"
+   ],
+   "text_sha": "c7c911b272f3c987e21707509599abe79dc6812751e41740f797bd05a4ba51d5",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-057",
+   "chapter": "天時章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 3,
+    "bad_groups": [],
+    "spill_blocks": 2,
+    "parsed_ben_bits": "000011",
+    "parsed_dong": [
+     2,
+     3,
+     5,
+     6
+    ],
+    "parsed_bian_bits": "011000",
+    "parsed_ben": "风地观",
+    "diff_positions": [
+     2,
+     3,
+     5,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "辰月",
+    "庚寅",
+    "风地观",
+    "地风升"
+   ],
+   "text_sha": "157af372b9e8caca34b826427da40f7c2d1edbde4b00e71e8c462167080348f4",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-058",
+   "chapter": "天時章",
+   "flags": [
+    "incomplete_hexagram_block",
+    "multi_hexagram_block",
+    "next_case_header",
+    "result_not_in_source"
+   ],
+   "detail": {
+    "blocks": 7,
+    "bad_groups": [
+     4
+    ],
+    "spill_blocks": 6,
+    "parsed_ben_bits": "110000",
+    "parsed_dong": [
+     1,
+     6
+    ],
+    "parsed_bian_bits": "010001",
+    "parsed_ben": "地泽临",
+    "diff_positions": [
+     1,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "丙申",
+    "地泽临",
+    "山水蒙"
+   ],
+   "text_sha": "75312aa25c1a5723b0336aa3c14a85cf237e8471a6f501a90eb638345e181861",
+   "duan_sha": "4ff46973e92d68d8bc8f1b5dd8b0af7cedcb90623938112bd38f2317054d074e",
+   "result_sha": "228fea54d38b08d25b3f687793d25501badd689d44c40d922d666ece83176aad",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-059",
+   "chapter": "終身財福章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "000010",
+    "parsed_dong": [
+     6
+    ],
+    "parsed_bian_bits": "000011",
+    "parsed_ben": "水地比",
+    "diff_positions": [
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "戌月",
+    "辛亥",
+    "水地比",
+    "风地观"
+   ],
+   "text_sha": "4204bc8a4c003f85e261b51de8e571b4b9387722dd273640eb3e4ffd9d874cb2",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-060",
+   "chapter": "終身財福章",
+   "flags": [
+    "next_case_header",
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "100001",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "山雷颐",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "酉月",
+    "辛未",
+    "山雷颐",
+    null
+   ],
+   "text_sha": "91f6d2ed8db21f619c9e7ad49ff18a2b6609fd974836d7d930f4240d858bb891",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-061",
+   "chapter": "終身財福章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 3,
+    "bad_groups": [],
+    "spill_blocks": 2,
+    "parsed_ben_bits": "110010",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "水泽节",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "午月",
+    "丙戌",
+    "水泽节",
+    null
+   ],
+   "text_sha": "ef73691b0eda139205ac6e83528a26121d5a913aa2b39d3e929dbfd25d9b26bc",
+   "duan_sha": "147d8540cee6b328820ca1bcf4908293f2887bf3dc71810580859ffdae953426",
+   "result_sha": "ebc38edca3d6fd11391970e9cd710ad29375663d73a87287a9569e49a2e429e2",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-062",
+   "chapter": "終身財福章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "010101",
+    "parsed_dong": [
+     1
+    ],
+    "parsed_bian_bits": "110101",
+    "parsed_ben": "火水未济",
+    "diff_positions": [
+     1
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "丑月",
+    "丙辰",
+    "火水未济",
+    "火泽睽"
+   ],
+   "text_sha": "24e750f060f99c1295beb4187c2f21ddd0564cd827fa055f3bf83bd76019b091",
+   "duan_sha": "2ab11d8254dac98c2f4122d8acc1437761a1512e6ab58abbe7c2e275a6196e60",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-063",
+   "chapter": "終身財福章",
+   "flags": [
+    "multi_hexagram_block"
+   ],
+   "detail": {
+    "blocks": 3,
+    "bad_groups": [],
+    "spill_blocks": 2,
+    "parsed_ben_bits": "101000",
+    "parsed_dong": [
+     4
+    ],
+    "parsed_bian_bits": "101100",
+    "parsed_ben": "地火明夷",
+    "diff_positions": [
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "午月",
+    "丙子",
+    "地火明夷",
+    "雷火丰"
+   ],
+   "text_sha": "67c85b13161082a3792cf37c6e836f17fc00aa119eb2fd59ec70928baadb7544",
+   "duan_sha": "7cc628760a91954e9f7567d7ec01356c41c573af13ed4ac72df9226d40c003a6",
+   "result_sha": "52ab7d052da1081c9901e0aae19ad2d5cc898ac93b89daf92e3a9070169b802d",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-064",
+   "chapter": "終身財福章",
+   "flags": [
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "110100",
+    "parsed_dong": [
+     4
+    ],
+    "parsed_bian_bits": "110000",
+    "parsed_ben": "雷泽归妹",
+    "diff_positions": [
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "己丑",
+    "雷泽归妹",
+    "地泽临"
+   ],
+   "text_sha": "3783a913e164ed13063a5be8de4f17078a89d99c5a34d2fdd3664cca596c5d4c",
+   "duan_sha": "9c6717597273c96df072e0de29705ce66d8aa18d4c3853f0c35407773f694636",
+   "result_sha": "0d095e0c23b2f85ee76b80bd2c1880eb9cf243155479a4d4e22f8877bdb54f22",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-065",
+   "chapter": "終身財福章",
+   "flags": [
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "110110",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "兑为泽",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "子月",
+    "乙未",
+    "兑为泽",
+    null
+   ],
+   "text_sha": "4b2bab7e470218178c9900d981e461e8593b987ab035bd223add41bb0effb010",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-066",
+   "chapter": "終身財福章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "101110",
+    "parsed_dong": [
+     4,
+     6
+    ],
+    "parsed_bian_bits": "101011",
+    "parsed_ben": "泽火革",
+    "diff_positions": [
+     4,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "卯月",
+    "癸未",
+    "泽火革",
+    "风火家人"
+   ],
+   "text_sha": "8ad584e12bed60e09a77a134eeeb473c5093ca106da8bc54b468f38b320e8622",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-067",
+   "chapter": "終身功名有無章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "101000",
+    "parsed_dong": [
+     4
+    ],
+    "parsed_bian_bits": "101100",
+    "parsed_ben": "地火明夷",
+    "diff_positions": [
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "辰月",
+    "乙未",
+    "地火明夷",
+    "雷火丰"
+   ],
+   "text_sha": "299b6a327f779f9ce43b2f783db1a836f4696ab22887c53c1f2851e7ff991a40",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-068",
+   "chapter": "終身功名有無章",
+   "flags": [
+    "static_gua",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "011001",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "山风蛊",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "戌月",
+    "戊辰",
+    "山风蛊",
+    null
+   ],
+   "text_sha": "b0be6f1ba3427f09e9aac2f84bca267dda06190baeb4e23601fefbe73dfa6a8b",
+   "duan_sha": "fcd536a16f7d69197e08327eb02ddeb59275e68888aadb31725f3ab4258e6f4d",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-069",
+   "chapter": "終身功名有無章",
+   "flags": [
+    "static_gua",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111010",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "水天需",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "戌月",
+    "丁卯",
+    "水天需",
+    null
+   ],
+   "text_sha": "81dfc47d4546057ac50bb14addf28434e4e6f1e8cdf4f9bd101c31935d32541e",
+   "duan_sha": "097396f7aec70797fc364b426566a0b39f19402120c2152dfd343ee0bf0d1c8e",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-070",
+   "chapter": "終身功名有無章",
+   "flags": [
+    "next_case_header",
+    "static_gua",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "001101",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "火山旅",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "乙卯",
+    "火山旅",
+    null
+   ],
+   "text_sha": "889a5491048e526341ecf21e7e10de3383885be817484dae684ab12b6da6caca",
+   "duan_sha": "f759b03ea75a57c6a059f45579ff939c1181a9745af3965ff1bb235972537487",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-071",
+   "chapter": "皆於應期章",
+   "flags": [
+    "static_gua",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "110011",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "风泽中孚",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "辰月",
+    "乙巳",
+    "风泽中孚",
+    null
+   ],
+   "text_sha": "c12a53b2fad4e6e77a02bca460d31d3369aa961e1c507bdccba4095ef70d80db",
+   "duan_sha": "21386b090496eb9a28a7fc66ea6f1845c2c5c9eccf4fcf8de5fb22053c37dc57",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-072",
+   "chapter": "皆於應期章",
+   "flags": [
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "110001",
+    "parsed_dong": [
+     2,
+     6
+    ],
+    "parsed_bian_bits": "100000",
+    "parsed_ben": "山泽损",
+    "diff_positions": [
+     2,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "己卯",
+    "山泽损",
+    "地雷复"
+   ],
+   "text_sha": "561caed7a656d5df6673c0d2759c5ba09f826a6e4b30bd7a11769072ec7cc175",
+   "duan_sha": "76fc83c9dc7b3274102a9bd4750f4b8fc4ae94bf309b128fe4ec714fca35baf4",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-073",
+   "chapter": "皆於應期章",
+   "flags": [
+    "multi_hexagram_block",
+    "bian_missing",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "110011",
+    "parsed_dong": [
+     4,
+     5
+    ],
+    "parsed_bian_bits": "110101",
+    "parsed_ben": "风泽中孚",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "辰月",
+    "乙卯",
+    "风泽中孚",
+    null
+   ],
+   "text_sha": "4b15e1cfe25a35e3670fd744b8471d200d57bc344908dbbff2a8298a81bf9a3d",
+   "duan_sha": "0e37d23a2b6a7e90bd643ac228b8650e8572b3f25a8d5e101e799b434db3026f",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-074",
+   "chapter": "趨避章",
+   "flags": [
+    "ben_name_mismatch",
+    "bian_missing",
+    "zhuang_branch_1",
+    "zhuang_branch_2",
+    "zhuang_branch_3",
+    "zhuang_branch_4",
+    "zhuang_branch_5",
+    "zhuang_branch_6",
+    "zhuang_element_1",
+    "zhuang_element_2",
+    "zhuang_element_3",
+    "zhuang_element_4",
+    "zhuang_element_5",
+    "zhuang_element_6",
+    "zhuang_palace",
+    "zhuang_relative_2",
+    "zhuang_relative_4",
+    "zhuang_relative_5",
+    "zhuang_relative_6",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "100011",
+    "parsed_dong": [
+     2
+    ],
+    "parsed_bian_bits": "110011",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "卯月",
+    "丙寅",
+    "天地否",
+    null
+   ],
+   "text_sha": "29899949a94e6734737efd96ac76371175e82d4492ac5a508509008f457d580c",
+   "duan_sha": "cfc52898c5d5e9c7bed80b1216cfcdba66e162fd00830cc9797d199b0ccb53c9",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-075",
+   "chapter": "趨避章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "100011",
+    "parsed_dong": [
+     2
+    ],
+    "parsed_bian_bits": "110011",
+    "parsed_ben": "风雷益",
+    "diff_positions": [
+     2
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "丑月",
+    "戊子",
+    "风雷益",
+    "风泽中孚"
+   ],
+   "text_sha": "d69dba5743577482c85301a142162aa07f987c38c7ab0faf4a14a47105edd34d",
+   "duan_sha": "d2bf82dbfe6824c291da67c631830de21249af74c89e930e5171cd39d235e60f",
+   "result_sha": "7013fcb446b50126a1fad639c01670b981ae170bbd6647e0a225da909c135830",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-076",
+   "chapter": "趨避章",
+   "flags": [
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "001011",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "风山渐",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "戌月",
+    "戊申",
+    "风山渐",
+    null
+   ],
+   "text_sha": "fbcea30e438e52263eee39a3e8a42a509d67b22c5e28c26eb5e2b0e51499f66b",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-077",
+   "chapter": "趨避章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "static_gua",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 3,
+    "bad_groups": [],
+    "spill_blocks": 2,
+    "parsed_ben_bits": "111110",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "泽天夬",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "庚辰",
+    "泽天夬",
+    null
+   ],
+   "text_sha": "a2f4a3e389d7c82bfeefbd2c9cc113a8ef7a73a95e8acefa8810fc7f7f659d27",
+   "duan_sha": "a6cec23f7895970f018b94ea1a9deb2870bb3ad69c80ec50af1f134dc4688ab6",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-078",
+   "chapter": "趨避章",
+   "flags": [
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "100011",
+    "parsed_dong": [
+     2,
+     4,
+     5
+    ],
+    "parsed_bian_bits": "110101",
+    "parsed_ben": "风雷益",
+    "diff_positions": [
+     2,
+     4,
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "寅月",
+    "丁卯",
+    "风雷益",
+    "火泽睽"
+   ],
+   "text_sha": "58f53ca0512c269a97d2ec453f97f3fb2da96c310e106e23bd9479855e9a5339",
+   "duan_sha": "51800bebaba58d69de84db348ccfbc601de1c9d09c3715a064430698f8f9de0c",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-079",
+   "chapter": "出行章",
+   "flags": [
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "010100",
+    "parsed_dong": [
+     1,
+     2
+    ],
+    "parsed_bian_bits": "100100",
+    "parsed_ben": "雷水解",
+    "diff_positions": [
+     1,
+     2
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "未月",
+    "丙子",
+    "雷水解",
+    "震为雷"
+   ],
+   "text_sha": "140c5ac980408349f45d34b38552c45fdc4d2b165264f17d1a8e2578baf3acaa",
+   "duan_sha": "ebf94afaf341655e823e08a35058d8c1ece19bf347529f25ecf6dd3adeaa1cba",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-080",
+   "chapter": "出行章",
+   "flags": [
+    "bian_missing",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "110000",
+    "parsed_dong": [
+     4,
+     6
+    ],
+    "parsed_bian_bits": "110101",
+    "parsed_ben": "地泽临",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "戊辰",
+    "地泽临",
+    null
+   ],
+   "text_sha": "b7ac2cf3ac6a8d13abef5b19e8b2efe610e396634499b08cb349e62c250acc80",
+   "duan_sha": "01aee0e09dd338fd3ecf070d1538be5251dfc83013344f6c6824c3f9b756ef5e",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-081",
+   "chapter": "出行章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111111",
+    "parsed_dong": [
+     5
+    ],
+    "parsed_bian_bits": "111101",
+    "parsed_ben": "乾为天",
+    "diff_positions": [
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "丙戌",
+    "乾为天",
+    "火天大有"
+   ],
+   "text_sha": "558b4087d3d3bda5f5a5663c9e2f6b53a13c882875cc43de85885b51a6fd06ac",
+   "duan_sha": "3438558ebb596b949695468fc7e4befeb7a61b8d5a8547fc874b32e909eb9acc",
+   "result_sha": "2e92f72b7857df1a19b9e8d9aa583c3c75887a8cefccdab0164adec6932c63ce",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-082",
+   "chapter": "出行章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "110011",
+    "parsed_dong": [
+     5,
+     6
+    ],
+    "parsed_bian_bits": "110000",
+    "parsed_ben": "风泽中孚",
+    "diff_positions": [
+     5,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "未月",
+    "癸亥",
+    "风泽中孚",
+    "地泽临"
+   ],
+   "text_sha": "6cb32ff8b3c545d72a3b2997f321c6e2ea47de131bc5557d6992b94d45106365",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-083",
+   "chapter": "父母壽元章",
+   "flags": [
+    "multi_hexagram_block",
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "011111",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "天风姤",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "丑月",
+    "庚子",
+    "天风姤",
+    null
+   ],
+   "text_sha": "818b4afd490d06fecca4d2058c95cb900d4e7d69d0ad64ca490235281dee218c",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-084",
+   "chapter": "父母壽元章",
+   "flags": [
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "011011",
+    "parsed_dong": [
+     4
+    ],
+    "parsed_bian_bits": "011111",
+    "parsed_ben": "巽为风",
+    "diff_positions": [
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "乙酉",
+    "巽为风",
+    "天风姤"
+   ],
+   "text_sha": "9a8190b371b3e3eed67c5a0d102183d289cb1178872388b91e3f8d72dc544269",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-085",
+   "chapter": "父母壽元章",
+   "flags": [
+    "next_case_header",
+    "static_gua",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "110011",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "风泽中孚",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "卯月",
+    "丙寅",
+    "风泽中孚",
+    null
+   ],
+   "text_sha": "e9f8365b39a34bc3e7b9033ea3ef3dd75e09809941fc37ab2628444b58a660ff",
+   "duan_sha": "0b0b4270a324532c8f2ea10dd376cfac472c9d58b5a27b4e63723a5e994f8d75",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-086",
+   "chapter": "父母壽元章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "duan_not_in_source",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 3,
+    "bad_groups": [],
+    "spill_blocks": 2,
+    "parsed_ben_bits": "110100",
+    "parsed_dong": [
+     2,
+     4
+    ],
+    "parsed_bian_bits": "100000",
+    "parsed_ben": "雷泽归妹",
+    "diff_positions": [
+     2,
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "丑月",
+    "庚子",
+    "雷泽归妹",
+    "地雷复"
+   ],
+   "text_sha": "6ec1e0b5ca75e28ef0d517c13c6b75f734810698c1e6c7164ef4d3824b5ec132",
+   "duan_sha": "64939289009a61a5e0ae5dc4e53ee93204fef8a76cb7a0bfcea41cd7071302c6",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-087",
+   "chapter": "因其身命章",
+   "flags": [
+    "static_gua",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111000",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "地天泰",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "酉月",
+    "辛巳",
+    "地天泰",
+    null
+   ],
+   "text_sha": "170fa2542fcdb857696ee95bac2d9d397e6dad739533fe165bf144598150ed42",
+   "duan_sha": "77478e86e70a3754fed86875ab4c7ed7556c3a9b48cff5ad4638ac794c49bcac",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-088",
+   "chapter": "因其身命章",
+   "flags": [
+    "multi_hexagram_block",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "100111",
+    "parsed_dong": [
+     1,
+     4
+    ],
+    "parsed_bian_bits": "000011",
+    "parsed_ben": "天雷无妄",
+    "diff_positions": [
+     1,
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "丁未",
+    "天雷无妄",
+    "风地观"
+   ],
+   "text_sha": "e282b49636829ce6d310c497fa41afab3a41038d25c6196fd33f26905b97404d",
+   "duan_sha": "74154c890bd5ca2371a7eb38c65cf217d78e8d2ce57ce07e433ee0ff7cbb0feb",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-089",
+   "chapter": "子嗣章",
+   "flags": [
+    "multi_hexagram_block",
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "100000",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "地雷复",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "辛卯",
+    "地雷复",
+    null
+   ],
+   "text_sha": "cf6811b1a494d82aa1338b4c4c5beb1ad472d828f46c81cde44842c84c07a541",
+   "duan_sha": "ff9fa4a6ec84af57326e9d06b784e15f8a4c756f2fcc3e76f823caf4e14af3c9",
+   "result_sha": "de6a1fc894664768ecaf55cbf1367966f4c16f4c260b24744d13d0ef0c3c9e02",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-090",
+   "chapter": "子嗣章",
+   "flags": [
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "011111",
+    "parsed_dong": [
+     2,
+     5
+    ],
+    "parsed_bian_bits": "001101",
+    "parsed_ben": "天风姤",
+    "diff_positions": [
+     2,
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "亥月",
+    "丙辰",
+    "天风姤",
+    "火山旅"
+   ],
+   "text_sha": "f93406c55a70aef1d8b61c823372132be0a91e0dcf61857d53059853d5a2b0a4",
+   "duan_sha": "25a9cf3822b3823cecf5a97c03a1849d71577440ac0e39e0eea284e2f1d6423a",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-091",
+   "chapter": "治經章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "result_not_in_source"
+   ],
+   "detail": {
+    "blocks": 4,
+    "bad_groups": [],
+    "spill_blocks": 3,
+    "parsed_ben_bits": "100011",
+    "parsed_dong": [
+     1
+    ],
+    "parsed_bian_bits": "000011",
+    "parsed_ben": "风雷益",
+    "diff_positions": [
+     1
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "酉月",
+    "丙子",
+    "风雷益",
+    "风地观"
+   ],
+   "text_sha": "15b0e08d41225957689fe476bd11bb338f6ba1d04b32cc36beb2fb3978194a6d",
+   "duan_sha": "10a8bfc21e5f9c968d0214258d6a441d4287242f72bd65032965b786e8361edf",
+   "result_sha": "eff300f8b2c4c2888c2d7c25768410a6bbc14c79545544a707520cc9b7c97395",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-092",
+   "chapter": "童試章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "101100",
+    "parsed_dong": [
+     5
+    ],
+    "parsed_bian_bits": "101110",
+    "parsed_ben": "雷火丰",
+    "diff_positions": [
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "亥月",
+    "丙戌",
+    "雷火丰",
+    "泽火革"
+   ],
+   "text_sha": "66c27f368097120b8a538bdf189e307bb6af65f5c7ba53403c9b823175ebdf20",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-093",
+   "chapter": "歲科考章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "011110",
+    "parsed_dong": [
+     5,
+     6
+    ],
+    "parsed_bian_bits": "011101",
+    "parsed_ben": "泽风大过",
+    "diff_positions": [
+     5,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "乙巳",
+    "泽风大过",
+    "火风鼎"
+   ],
+   "text_sha": "3a988b5430efd79fd478991541fc9267c69e9c38a7026b925dfd3a9178b23f9d",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-094",
+   "chapter": "一定篇篇",
+   "flags": [
+    "next_case_header",
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111000",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "地天泰",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "午月",
+    "乙卯",
+    "地天泰",
+    null
+   ],
+   "text_sha": "bf76ae8631ba5a26729286e84049c7f91996e978ff01695d162bb3b79f16094e",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-095",
+   "chapter": "鄕試章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 4,
+    "bad_groups": [],
+    "spill_blocks": 3,
+    "parsed_ben_bits": "001001",
+    "parsed_dong": [
+     1,
+     3,
+     5
+    ],
+    "parsed_bian_bits": "100011",
+    "parsed_ben": "艮为山",
+    "diff_positions": [
+     1,
+     3,
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "卯月",
+    "甲申",
+    "艮为山",
+    "风雷益"
+   ],
+   "text_sha": "faa222e5f527bf7dfeae12c0ed3fac0fb5d3eb03325536e27f0b86b695193248",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-096",
+   "chapter": "升選候補章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "ben_name_mismatch",
+    "bian_missing",
+    "zhuang_branch_1",
+    "zhuang_branch_2",
+    "zhuang_branch_3",
+    "zhuang_branch_4",
+    "zhuang_branch_5",
+    "zhuang_branch_6",
+    "zhuang_element_2",
+    "zhuang_element_3",
+    "zhuang_element_4",
+    "zhuang_element_5",
+    "zhuang_element_6",
+    "zhuang_palace",
+    "zhuang_relative_1",
+    "zhuang_relative_2",
+    "zhuang_relative_3",
+    "zhuang_relative_5",
+    "zhuang_shi",
+    "zhuang_ying",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "011010",
+    "parsed_dong": [
+     1,
+     3
+    ],
+    "parsed_bian_bits": "110010"
+   },
+   "objective_key": [
+    "申月",
+    "己亥",
+    "天地否",
+    null
+   ],
+   "text_sha": "af5fc0c179bbafbddeee503931d20d6ae9790e133a0cf9c5510d9c6f6961b1a6",
+   "duan_sha": "193ec1014fecae5832633c1d50dfaa14261e6892f21103611dd7b3cc3ce354bd",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-097",
+   "chapter": "升選候補章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "000010",
+    "parsed_dong": [
+     6
+    ],
+    "parsed_bian_bits": "000011",
+    "parsed_ben": "水地比",
+    "diff_positions": [
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "寅月",
+    "乙未",
+    "水地比",
+    "风地观"
+   ],
+   "text_sha": "c5f46e07641959f1921374f1c84e39fb005830c177c8298efa3f541c2ac4e50a",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-098",
+   "chapter": "升遷何方章",
+   "flags": [
+    "incomplete_hexagram_block",
+    "duan_not_in_source",
+    "result_not_in_source"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [
+     3
+    ],
+    "parsed_ben_bits": "110100",
+    "parsed_dong": [
+     1
+    ],
+    "parsed_bian_bits": "010100",
+    "parsed_ben": "雷泽归妹",
+    "diff_positions": [
+     1
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "未月",
+    "己巳",
+    "雷泽归妹",
+    "雷水解"
+   ],
+   "text_sha": "768fd7fefd35abfdb800d7e155133f71256835ba48e85f9cb402591e3aec3a8f",
+   "duan_sha": "51fb15a2ac59117cd143b0dddf0ffc93e6bbea5e66985e63d8e2baec21f5efa9",
+   "result_sha": "6967a32f7df690b8e4e44f554b160fdbd939c672b279dc4c6f8579ad30e96845",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-099",
+   "chapter": "援例章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "000100",
+    "parsed_dong": [
+     5,
+     6
+    ],
+    "parsed_bian_bits": "000111",
+    "parsed_ben": "雷地豫",
+    "diff_positions": [
+     5,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "丑月",
+    "乙卯",
+    "雷地豫",
+    "天地否"
+   ],
+   "text_sha": "e0c828e7d9d83e41f4d5472b85ebd429aaa7bc879eec61079fcea4c10019ffdb",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-100",
+   "chapter": "無職之人而章",
+   "flags": [
+    "multi_hexagram_block",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "110011",
+    "parsed_dong": [
+     5
+    ],
+    "parsed_bian_bits": "110001",
+    "parsed_ben": "风泽中孚",
+    "diff_positions": [
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "戊辰",
+    "风泽中孚",
+    "山泽损"
+   ],
+   "text_sha": "f100141ee7d0eb9eaabb51b0337a4406e77effc7eb8312257ba6b1dcb6888f42",
+   "duan_sha": "623265e7e2c7d8e54bbaca40d43c543ef28ad0f930086927ec804b5e9bfcde3c",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-101",
+   "chapter": "無職之人而章",
+   "flags": [
+    "duan_not_in_source",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "101100",
+    "parsed_dong": [
+     1,
+     6
+    ],
+    "parsed_bian_bits": "001101",
+    "parsed_ben": "雷火丰",
+    "diff_positions": [
+     1,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "未月",
+    "戊申",
+    "雷火丰",
+    "火山旅"
+   ],
+   "text_sha": "7c19d0bc80c97d26f9f4231042fc30075c0a8181d4282126b684c57a88f22bd3",
+   "duan_sha": "74f68a2c61a19de32677401068264a0deca54680c5d162bb857ff7c805bfd63b",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-102",
+   "chapter": "功名到何品級章",
+   "flags": [
+    "multi_hexagram_block",
+    "static_gua",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "001100",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "雷山小过",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "乙卯",
+    "雷山小过",
+    null
+   ],
+   "text_sha": "18640de5a58ea6185de6529ac457c8b9806e4026e0133b11f0d89ba0acb6662d",
+   "duan_sha": "9a8b30e72c6709afedd75c3adfc09478143be462b444be4970babb336595f5fe",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-103",
+   "chapter": "子占父功名章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "010011",
+    "parsed_dong": [
+     1,
+     3,
+     4,
+     6
+    ],
+    "parsed_bian_bits": "111110",
+    "parsed_ben": "风水涣",
+    "diff_positions": [
+     1,
+     3,
+     4,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "卯月",
+    "壬辰",
+    "风水涣",
+    "泽天夬"
+   ],
+   "text_sha": "3952bdd1dec33f3305be7a813bfdd47814a0e9bf6fb00d62f0ed2ffb27e8f2f2",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-104",
+   "chapter": "求財章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 3,
+    "bad_groups": [],
+    "spill_blocks": 2,
+    "parsed_ben_bits": "101110",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "泽火革",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "酉月",
+    "戊午",
+    "泽火革",
+    null
+   ],
+   "text_sha": "7d3da448725852d7063dbf4e034a2eaa839854ba70d7baef94668331c431aa2a",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-105",
+   "chapter": "謁貴求財章",
+   "flags": [
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "101111",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "天火同人",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "丁卯",
+    "天火同人",
+    null
+   ],
+   "text_sha": "8414bb477fb9058a9905335264c4acfc3ee6f33bba88d7efbe688bc45c1e7a9e",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-106",
+   "chapter": "囤貨賣貨章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "100001",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "山雷颐",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "寅月",
+    "己亥",
+    "山雷颐",
+    null
+   ],
+   "text_sha": "682b5d88217918eb686677e4431c5ee5c652b19ea4b7ace3920ae9693d2ccd00",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-107",
+   "chapter": "囤貨賣貨章",
+   "flags": [
+    "static_gua",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "101001",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "山火贲",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "寅月",
+    "己酉",
+    "山火贲",
+    null
+   ],
+   "text_sha": "9132d9608ac7c19e2bb7f9fbee1c3fcab9f6c7275a1b92c796c7a26514b2582c",
+   "duan_sha": "0d736038720a56993c2790b2f983d9902dcc34774c6ab241d5559a930f6f908f",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-108",
+   "chapter": "往何方買賣章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "110000",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "地泽临",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "午月",
+    "戊子",
+    "地泽临",
+    null
+   ],
+   "text_sha": "bf187c577192db1328d77e67a1eb3d9c2e1997f86685ac82e6d7b5d5eeb9eb99",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-109",
+   "chapter": "借貸章",
+   "flags": [
+    "multi_hexagram_block"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "110110",
+    "parsed_dong": [
+     2,
+     5
+    ],
+    "parsed_bian_bits": "100100",
+    "parsed_ben": "兑为泽",
+    "diff_positions": [
+     2,
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "未月",
+    "丁卯",
+    "兑为泽",
+    "震为雷"
+   ],
+   "text_sha": "765d90d9a1485bd465d87412421b12d52905a26964978844d7f6734a13462eb3",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-110",
+   "chapter": "博戲章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "001011",
+    "parsed_dong": [
+     2
+    ],
+    "parsed_bian_bits": "011011",
+    "parsed_ben": "风山渐",
+    "diff_positions": [
+     2
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "戊申",
+    "风山渐",
+    "巽为风"
+   ],
+   "text_sha": "2135526ebe9ec819f19c458544b72bfffcf9239bc923c97fcee0bf150bbcd1bd",
+   "duan_sha": "c47b08e75126ed7c1ecb96b8e18cda1e39681869c7ae843801d8a169df6fb2d1",
+   "result_sha": "5ead65da9c5a490c30da3b5dcdda32c12bb8f09a32ad11421221a28af9a0472a",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-111",
+   "chapter": "婚姻章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "011100",
+    "parsed_dong": [
+     6
+    ],
+    "parsed_bian_bits": "011101",
+    "parsed_ben": "雷风恒",
+    "diff_positions": [
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "子月",
+    "癸酉",
+    "雷风恒",
+    "火风鼎"
+   ],
+   "text_sha": "ac76b1fe519787bdc558862582def99cca066f98cef12264a8e2a93a0e7eae33",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-112",
+   "chapter": "婚姻章",
+   "flags": [
+    "bian_missing"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "110000",
+    "parsed_dong": [
+     2,
+     3,
+     5
+    ],
+    "parsed_bian_bits": "101010",
+    "parsed_ben": "地泽临",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "寅月",
+    "丙午",
+    "地泽临",
+    null
+   ],
+   "text_sha": "e24a2a3700e3c570aedb169227be48e07863b734fabdb9c8ca001f8a849d0d3a",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-113",
+   "chapter": "婚姻章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111010",
+    "parsed_dong": [
+     1,
+     4
+    ],
+    "parsed_bian_bits": "011110",
+    "parsed_ben": "水天需",
+    "diff_positions": [
+     1,
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "己亥",
+    "水天需",
+    "泽风大过"
+   ],
+   "text_sha": "fc0ee9bfe20cf9be354f05b8b3ee757de13d9c8e0bee8e6ed7ebb9bfed815d83",
+   "duan_sha": "c049e4ef1253a8f6902455f36893d65036bd9d0ae42a672519114f601c721ae7",
+   "result_sha": "48a0311b7c7a285f41826a21c65bcddcf57dcbca77109c6279d4e1261f0121fb",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-114",
+   "chapter": "婚姻章",
+   "flags": [
+    "multi_hexagram_block",
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "111000",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "地天泰",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "丁卯",
+    "地天泰",
+    null
+   ],
+   "text_sha": "e2a4a434d82ed9ed79a629a9184cfad5f277ce382c00c45ae8a6f6d9a93b680d",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-115",
+   "chapter": "此婚子嗣有無章",
+   "flags": [
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "101110",
+    "parsed_dong": [
+     2
+    ],
+    "parsed_bian_bits": "111110",
+    "parsed_ben": "泽火革",
+    "diff_positions": [
+     2
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "丁丑",
+    "泽火革",
+    "泽天夬"
+   ],
+   "text_sha": "5e7fdd30a4d8eae2c4a1ac7d9f9df57cb83107c0f72752954ba4c98c60647aa0",
+   "duan_sha": "db9bd03843a413bdd389d2979ef18249fd953dd2e84490e43d28c259370f632d",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-116",
+   "chapter": "胎孕章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "001100",
+    "parsed_dong": [
+     3
+    ],
+    "parsed_bian_bits": "000100",
+    "parsed_ben": "雷山小过",
+    "diff_positions": [
+     3
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "辰月",
+    "戊辰",
+    "雷山小过",
+    "雷地豫"
+   ],
+   "text_sha": "36ca45893085fdf5f8ad13d9397223f3ab584e4ceba588113d2db34bbefe45fb",
+   "duan_sha": "6054270f65e393faea9e5b4b5dc681faf6875b8f76fcd2b043c102eef7b2c6c0",
+   "result_sha": "f5164e7504aafb17a2b24c499f6df396dd0a5f08a6af1a3992b04f5198239856",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-117",
+   "chapter": "問產婦安否章",
+   "flags": [
+    "duan_not_in_source",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "101100",
+    "parsed_dong": [
+     1
+    ],
+    "parsed_bian_bits": "001100",
+    "parsed_ben": "雷火丰",
+    "diff_positions": [
+     1
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "子月",
+    "乙亥",
+    "雷火丰",
+    "雷山小过"
+   ],
+   "text_sha": "99ddecb7f894d61a27e3028d5a236d2647d18cd4841ebd9eaf3db83d952ba5c1",
+   "duan_sha": "872d13d57470e60c2d54a4f6e1504d481f721daa8c845c76d83334c327ac9d79",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-118",
+   "chapter": "占親人在用神章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "001101",
+    "parsed_dong": [
+     4
+    ],
+    "parsed_bian_bits": "001001",
+    "parsed_ben": "火山旅",
+    "diff_positions": [
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "酉月",
+    "戊申",
+    "火山旅",
+    "艮为山"
+   ],
+   "text_sha": "be60f553a12ea950ce9a3922e3404ddadcffe902fe36b342fcb34c517d527c61",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-119",
+   "chapter": "占親人在用神章",
+   "flags": [
+    "next_case_header"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "101110",
+    "parsed_dong": [
+     2
+    ],
+    "parsed_bian_bits": "111110",
+    "parsed_ben": "泽火革",
+    "diff_positions": [
+     2
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "亥月",
+    "甲子",
+    "泽火革",
+    "泽天夬"
+   ],
+   "text_sha": "61951e64a7384665ce3ce883c8e300ea8c1754e08ea8d07cd7119c7795dc708e",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-120",
+   "chapter": "占親人在用神章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "100010",
+    "parsed_dong": [
+     4
+    ],
+    "parsed_bian_bits": "100110",
+    "parsed_ben": "水雷屯",
+    "diff_positions": [
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "未月",
+    "戊戌",
+    "水雷屯",
+    "泽雷随"
+   ],
+   "text_sha": "118a7191ad2b256e0eca87228e701f66e5b20af1b507e3403800238d6107d8bd",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-121",
+   "chapter": "占親人在用神章",
+   "flags": [
+    "multi_hexagram_block",
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "110111",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "天泽履",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "丑月",
+    "庚午",
+    "天泽履",
+    null
+   ],
+   "text_sha": "cbec2855b327f4f7820f665b5bc1f847070e2d0255bd66c9d55cf75b842dd33f",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-122",
+   "chapter": "占親人在用神章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111100",
+    "parsed_dong": [
+     1,
+     5
+    ],
+    "parsed_bian_bits": "011110",
+    "parsed_ben": "雷天大壮",
+    "diff_positions": [
+     1,
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "亥月",
+    "甲子",
+    "雷天大壮",
+    "泽风大过"
+   ],
+   "text_sha": "804e330c1734bcfd83317bbf34b97d77dd0e3ea585cf353b36e932caf3e6c4ca",
+   "duan_sha": "ae89aa6508cdefc7681c31e3824582863588e42b09d44a8d6b940f4c98941182",
+   "result_sha": "c29748e6738848eb0368c29fa3864072d874c64edb82c5802a108438745835c0",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-123",
+   "chapter": "占親人在用神章",
+   "flags": [
+    "duan_not_in_source",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "011001",
+    "parsed_dong": [
+     5
+    ],
+    "parsed_bian_bits": "011011",
+    "parsed_ben": "山风蛊",
+    "diff_positions": [
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "戌月",
+    "丙戌",
+    "山风蛊",
+    "巽为风"
+   ],
+   "text_sha": "3c92f90e26677293c6ac68667aa1c791dd3c125beee8adc63cafa2a3e66469fc",
+   "duan_sha": "e0b7af8b02df05a1535a6f864d505a690fdc7258fab31904e359026f638acf84",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-124",
+   "chapter": "父母弟兄取用神者皆在用神章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "011100",
+    "parsed_dong": [
+     3
+    ],
+    "parsed_bian_bits": "010100",
+    "parsed_ben": "雷风恒",
+    "diff_positions": [
+     3
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "庚寅",
+    "雷风恒",
+    "雷水解"
+   ],
+   "text_sha": "cba2bcc7c73b3b12efeb55adf390ad9ce6e2608844e46aa82d460172b63729ed",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-125",
+   "chapter": "須於元神章",
+   "flags": [
+    "static_gua",
+    "result_not_in_source"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "001111",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "天山遁",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "申月",
+    "壬子",
+    "天山遁",
+    null
+   ],
+   "text_sha": "05b2636ae80b6be8b977f3b22bb64d44ebb52d87d2f97301bedcb2f798c02962",
+   "duan_sha": "2bece765e88d857fff48c0b2945c0e6b7c2ee483f7d5d9da1122acff2e4fe8f5",
+   "result_sha": "240390a6bcc315b19d5afd674fc9b3c4b92335c6eaf083c888e25c2623b151f2",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-126",
+   "chapter": "家宅章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111111",
+    "parsed_dong": [
+     4
+    ],
+    "parsed_bian_bits": "111011",
+    "parsed_ben": "乾为天",
+    "diff_positions": [
+     4
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "戌月",
+    "丙午",
+    "乾为天",
+    "风天小畜"
+   ],
+   "text_sha": "db2a73485b477f752827c8d12e7170a2c3f1da2a14993755840b14dffb267cd6",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-127",
+   "chapter": "入宅六親凶吉章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "static_gua",
+    "result_not_in_source"
+   ],
+   "detail": {
+    "blocks": 4,
+    "bad_groups": [],
+    "spill_blocks": 3,
+    "parsed_ben_bits": "000110",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "泽地萃",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "子月",
+    "丁酉",
+    "泽地萃",
+    null
+   ],
+   "text_sha": "74a05df61cb31a4d51a77c7c73c3fdbfc5cbc4bebbceee20b90a945b9881bd45",
+   "duan_sha": "5bb650485e3c199e85b9166f9c344a730ba9ddb47c4b1d4e801066c15a10b7c6",
+   "result_sha": "d4597661d4545d2b6ad3d271f6405a0d5425a8231ec95b2c2cd5c64055a20d52",
+   "has_result": true,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-128",
+   "chapter": "疾病者災病章",
+   "flags": [
+    "multi_hexagram_block",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "111101",
+    "parsed_dong": [
+     5
+    ],
+    "parsed_bian_bits": "111111",
+    "parsed_ben": "火天大有",
+    "diff_positions": [
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "巳月",
+    "己丑",
+    "火天大有",
+    "乾为天"
+   ],
+   "text_sha": "0a6100f3e3717cf61603bc2f4585823a59e597b457197b420af3bd132f938a0c",
+   "duan_sha": "9367680818682fad7a2fc6dc2f3ec7104ab96a9087b5e5185039a3db950029ba",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-129",
+   "chapter": "占衙宇章",
+   "flags": [
+    "multi_hexagram_block",
+    "static_gua"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "011101",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "火风鼎",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "戌月",
+    "己亥",
+    "火风鼎",
+    null
+   ],
+   "text_sha": "b35972d363b0fbfc8fa56cac19ae54d32e14d747d7509feadc3df4fe38259b54",
+   "duan_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": false
+  },
+  {
+   "new_id": "NU3-130",
+   "chapter": "尋地章",
+   "flags": [
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "100001",
+    "parsed_dong": [
+     4,
+     5
+    ],
+    "parsed_bian_bits": "100111",
+    "parsed_ben": "山雷颐",
+    "diff_positions": [
+     4,
+     5
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "寅月",
+    "戊午",
+    "山雷颐",
+    "天雷无妄"
+   ],
+   "text_sha": "b9429f9f35cc6e8f450da4b630db81037fd2ed2916339ba5cb4b9458ee6968ea",
+   "duan_sha": "6e14683f0f1e12d95057e9402fd5fcc24763ba1d9dcdc577815b6b2f5b349f8d",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-131",
+   "chapter": "尋地章",
+   "flags": [
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "011011",
+    "parsed_dong": [
+     5,
+     6
+    ],
+    "parsed_bian_bits": "011000",
+    "parsed_ben": "巽为风",
+    "diff_positions": [
+     5,
+     6
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "卯月",
+    "戊子",
+    "巽为风",
+    "地风升"
+   ],
+   "text_sha": "85f3d9c786c51987419c22db45923fa534de402bf11b26e752d5657bf5490b0b",
+   "duan_sha": "275379543e803b7822a266d0e6bd3ea620f123a7f89a95ad3d869f8262457a91",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-132",
+   "chapter": "占地形勢章",
+   "flags": [
+    "multi_hexagram_block",
+    "next_case_header",
+    "static_gua",
+    "duan_not_in_source",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 2,
+    "bad_groups": [],
+    "spill_blocks": 1,
+    "parsed_ben_bits": "001110",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "泽山咸",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "丑月",
+    "庚申",
+    "泽山咸",
+    null
+   ],
+   "text_sha": "7545fb540d8c886845cee2882ee4ba33827e02a8b42025e4355a573168617492",
+   "duan_sha": "22928520b87e3341f3547ad76a12a533584732c9ef63fd9b180f8e173dad320d",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-133",
+   "chapter": "點穴章",
+   "flags": [
+    "static_gua",
+    "duan_not_in_source",
+    "duan_without_result"
+   ],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "111100",
+    "parsed_dong": [],
+    "parsed_bian_bits": null,
+    "parsed_ben": "雷天大壮",
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "未月",
+    "乙巳",
+    "雷天大壮",
+    null
+   ],
+   "text_sha": "6b55049809d05af68a6ccb5f9244ba429e845eb928c0f666113cc462c8a66c64",
+   "duan_sha": "238cd7e10748457729da5bc548de24107c28869c91531c5f146c369113d0b82d",
+   "result_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "has_result": false,
+   "has_duan": true
+  },
+  {
+   "new_id": "NU3-134",
+   "chapter": "新亡附葬祖塋章",
+   "flags": [],
+   "detail": {
+    "blocks": 1,
+    "bad_groups": [],
+    "parsed_ben_bits": "100000",
+    "parsed_dong": [
+     1
+    ],
+    "parsed_bian_bits": "000000",
+    "parsed_ben": "地雷复",
+    "diff_positions": [
+     1
+    ],
+    "zhuang_shi_ying_ok": true
+   },
+   "objective_key": [
+    "子月",
+    "丙申",
+    "地雷复",
+    "坤为地"
+   ],
+   "text_sha": "e659fc328db26d21785b2d778a27e387fd2569663ce071a651158620ccbbf788",
+   "duan_sha": "c0f2e5f1694314494092f40cfa0bb72679ecc4b7683a55a4e5a387b51b4112c6",
+   "result_sha": "105c6f932879b97ca6a50aa96f137ac54c7ee2a977b09f15841d557545d254fb",
+   "has_result": true,
+   "has_duan": true
+  }
+ ],
+ "duplicates": {
+  "objective": {
+   "('辰月', '乙丑', '泽雷随', '天地否')": [
+    "NU3-012",
+    "NU3-038"
+   ]
+  },
+  "result": {},
+  "text": {},
+  "month_day": {
+   "('辰月', '戊子')": [
+    "NU3-001",
+    "NU3-026"
+   ],
+   "('申月', '辛卯')": [
+    "NU3-006",
+    "NU3-089"
+   ],
+   "('辰月', '乙丑')": [
+    "NU3-012",
+    "NU3-038"
+   ],
+   "('辰月', '乙未')": [
+    "NU3-014",
+    "NU3-030",
+    "NU3-067"
+   ],
+   "('卯月', '丙寅')": [
+    "NU3-015",
+    "NU3-074",
+    "NU3-085"
+   ],
+   "('酉月', '乙巳')": [
+    "NU3-025",
+    "NU3-044"
+   ],
+   "('巳月', '丙申')": [
+    "NU3-028",
+    "NU3-058"
+   ],
+   "('丑月', '庚子')": [
+    "NU3-032",
+    "NU3-083",
+    "NU3-086"
+   ],
+   "('卯月', '甲申')": [
+    "NU3-033",
+    "NU3-095"
+   ],
+   "('未月', '癸亥')": [
+    "NU3-040",
+    "NU3-082"
+   ],
+   "('巳月', '丁卯')": [
+    "NU3-045",
+    "NU3-114"
+   ],
+   "('午月', '乙卯')": [
+    "NU3-056",
+    "NU3-094"
+   ],
+   "('巳月', '己丑')": [
+    "NU3-064",
+    "NU3-128"
+   ],
+   "('巳月', '乙卯')": [
+    "NU3-070",
+    "NU3-102"
+   ],
+   "('亥月', '甲子')": [
+    "NU3-119",
+    "NU3-122"
+   ]
+  }
+ }
+}

@@ -1,15 +1,27 @@
 # -*- coding: utf-8 -*-
 """
-竞争动态模型 · 2026-12-03
+竞争动态模型 · 2026-12-03（教学演示 + 受控比较）
 
-四个候选数学模型（仅形式比较，不拟合历史参数）：
-  M0 即时：y_t = f(x_t)
-  M1 延迟：y_t = f(x_{t-d})
-  M2 条件：y_t = f(x_t) if trigger_t else y_{t-1}
-  M3 历史：y_t = g(a_t), a_t = a_{t-1} + w(x_t)
+本文件分两层，不能混用：
 
-对应原典问题：胜复、承制、郁发、失期。
-不把示例参数当作古人真实规则；不赋吉凶。
+A. teaching_demo（教学演示，不可用于必要性/普遍性结论）
+   每个示例可为“演示某模型能表达什么”单独选择映射、触发与参数；
+   因此示例之间的差异不能归因于机制，只能说明可表达性。
+   已撤下：
+     D2 原输入 [P,P,S,P] 与目标完全相同；
+     D4 原输入 [S,F,S,F] 与目标完全相同；
+   两者都是目标泄漏，不能作为模型比较证据。
+
+B. controlled（受控比较）
+   同一外部输入、统一输出字母表、固定参数（全局一套，不随场景调整）、
+   独立目标（目标不复制输入，且不由模型生成）。仅用于展示“怎样才算可比”，
+   不是原典机制证据，也不是历史/气象/疾病数据。
+
+M0 即时：y_t = x_t
+M1 延迟：y_t = 复 if x_{t-d} == 胜 else x_t
+M2 条件：y_t = 复 if (x_{t-1} == 胜 且 x_t != 胜) else x_t
+M3 累积：a_t = max(0, a_{t-1} + w(x_t))；y_t = 复 if a_t >= θ else x_t
+
 输出: research/dynamic_models_20261203.json
 """
 
@@ -19,181 +31,288 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "research", "dynamic_models_20261203.json")
 
-# 形式状态：平 / 胜 / 复 / 郁 / 发
-P, S, F, Y, B = "平", "胜", "复", "郁", "发"
+# 统一输出字母表：平 / 胜 / 复
+P, S, F = "平", "胜", "复"
+ALPHABET = (P, S, F)
 
-# 形式模型（示例参数固定，仅说明可表达性）
-def m0(seq, **_):
-    return list(seq)
+# 固定参数：每模型只有一套，先于目标设定，不随场景调整
+FIXED_PARAMS = {
+    "M0": {},
+    "M1": {"d": 2},
+    "M2": {"trigger": "prev_S"},
+    "M3": {"weights": {S: 1, P: -1}, "threshold": 2},
+}
 
 
-def m1(seq, d=2, mapfn=None, **_):
+def m0(x, params):
+    return list(x)
+
+
+def m1(x, params):
+    d = params["d"]
+    return [F if i >= d and x[i - d] == S else x[i] for i in range(len(x))]
+
+
+def m2(x, params):
     out = []
-    for i in range(len(seq)):
-        v = seq[i - d] if i >= d else P
-        out.append(mapfn(v) if mapfn else v)
+    for i, v in enumerate(x):
+        prev = x[i - 1] if i > 0 else P
+        out.append(F if (prev == S and v != S) else v)
     return out
 
 
-def m2(seq, trigger, mapfn=None, **_):
-    out = []
-    last = P
-    for x, t in zip(seq, trigger):
-        v = mapfn(x) if mapfn else x
-        last = v if t else last
-        out.append(last)
-    return out
-
-
-def m3(seq, weights=None, threshold=2, **_):
-    if weights is None:
-        weights = {S: 1, F: -2, Y: 1, B: 2, P: 0}
+def m3(x, params):
+    w = params["weights"]
+    theta = params["threshold"]
     a = 0
     out = []
-    for x in seq:
-        a += weights.get(x, 0)
+    for v in x:
+        a = max(0, a + w.get(v, 0))
+        out.append(F if a >= theta else v)
+    return out
+
+
+MODELS = {"M0": m0, "M1": m1, "M2": m2, "M3": m3}
+
+# ---------------------------------------------------------------------------
+# A. 教学演示：逐例选择映射/触发/参数，只证明“该模型能产生该形状”
+# ---------------------------------------------------------------------------
+TEACHING = [
+    {
+        "id": "T1",
+        "name": "延迟复：先胜，隔两段才复",
+        "input": [P, S, P, P],
+        "target": [P, S, P, F],
+        "claimed_matches": ["M1"],
+        "note": "第二段先胜，隔两段（第四段）才复；仅 M1（d=2）匹配。",
+    },
+    {
+        "id": "T3",
+        "name": "累积小胜成大复",
+        "input": [S, S, P, P],
+        "target": [P, F, P, P],
+        "claimed_matches": ["M3"],
+        "note": "仅 M3（权重 胜+1/平−1、阈值 2）越过阈值；阈值是设定，不是古法。",
+    },
+]
+
+TEACHING_AUDIT = [
+    {"id": "D2", "old_input": [P, P, S, P], "old_target": [P, P, S, P],
+     "reason": "输入与目标完全相同，M0 恒等匹配是定义使然，不构成证据；已撤下。"},
+    {"id": "D4", "old_input": [S, F, S, F], "old_target": [S, F, S, F],
+     "reason": "输入与目标完全相同，且输入已含“复”，目标信息编码进输入；已撤下。"},
+    {"id": "D1/D3", "reason": "保留为教学演示；各例参数不同，不能跨例比较或推出必要性。"},
+]
+
+
+def m3_demo(seq, weights, threshold):
+    """旧教学演示用：累积过阈值即输出复，否则平。"""
+    a = 0
+    out = []
+    for v in seq:
+        a += weights.get(v, 0)
         out.append(F if a >= threshold else P)
     return out
 
 
-# 目标模式（示例序列，不是史料）
-TARGETS = [
+def run_teaching():
+    out = []
+    for t in TEACHING:
+        x = t["input"]
+        # 每个教学例允许自己的映射/触发；这正是它不能用于比较的原因
+        if t["id"] == "T1":
+            models = {
+                "M0": m0(x, {}),
+                "M1": m1(x, {"d": 2}),
+                "M2": [F if trig and x[i] == S else x[i]
+                       for i, trig in enumerate([0, 0, 1, 0])],
+                "M3": m3_demo(x, {S: 1, P: -1}, 1),
+            }
+        else:
+            models = {
+                "M0": m0(x, {}),
+                "M1": [x[i - 2] if i >= 2 else P for i in range(len(x))],
+                "M2": m2(x, {"trigger": "prev_S"}),
+                "M3": m3_demo(x, {S: 1, P: -1}, 2),
+            }
+        matches = [k for k, v in models.items() if v == t["target"]]
+        out.append({
+            "id": t["id"], "name": t["name"], "input": x,
+            "target": t["target"], "models": models,
+            "matches": matches, "claimed_matches": t["claimed_matches"],
+            "note": t["note"],
+        })
+    return out
+
+
+TEACHING_RESULTS = run_teaching()
+
+# 断言：报告所称匹配必须与实际计算一致；且目标不得复制输入
+for t in TEACHING_RESULTS:
+    assert t["target"] != t["input"], "%s 目标复制输入" % t["id"]
+    assert len(t["matches"]) > 0, "%s 无模型匹配" % t["id"]
+    assert set(t["matches"]) == set(t["claimed_matches"]), (
+        "%s 实际匹配 %s 与声称 %s 不一致" % (
+            t["id"], t["matches"], t["claimed_matches"]))
+    for name, seq in t["models"].items():
+        assert len(seq) == len(t["input"]), "%s/%s 输出长度不符" % (t["id"], name)
+        assert set(seq) <= set(ALPHABET), "%s/%s 输出越出字母表" % (t["id"], name)
+
+# ---------------------------------------------------------------------------
+# B. 受控比较：同一外部输入、统一输出、固定参数、独立目标
+#    目标按原典条款分别陈述，不复制输入，也不由 M0–M3 生成。
+# ---------------------------------------------------------------------------
+SCENARIOS = [
     {
-        "id": "D1",
-        "name": "延迟复：先胜，隔两段才复",
+        "id": "C1",
+        "name": "有胜才复（即时）",
+        "input": [P, S, P, P],
+        "target": [P, S, F, P],
+        "basis": "有胜而后复；无胜段不复。",
+    },
+    {
+        "id": "C2",
+        "name": "复气待时（延迟）",
         "input": [S, P, P, P],
-        "target": [P, P, F, P],  # 延迟出现的复
-        "models": {
-            "M0": m0([S, P, P, P]),
-            "M1": m1([S, P, P, P], d=2,
-                     mapfn=lambda x: F if x == S else x),
-            "M2": m2([S, P, P, P], [0, 0, 1, 0],
-                     mapfn=lambda x: F if x == S else x),
-            "M3": m3([S, P, P, P], threshold=1),
-        },
-        "lesson": "M0 不能在当前平段产生先前胜的延迟效应；M1 能延迟，但需要固定 d。",
+        "target": [S, P, F, P],
+        "basis": "胜后不即复，待时而复。与 C1 的差别只在目标时位。",
     },
     {
-        "id": "D2",
-        "name": "无胜不报复",
-        "input": [P, P, S, P],
-        "target": [P, P, S, P],
-        "models": {
-            "M0": m0([P, P, S, P]),
-            "M1": m1([P, P, S, P], d=2),
-            "M2": m2([P, P, S, P], [0, 0, 1, 0]),
-            "M3": m3([P, P, S, P], threshold=1),
-        },
-        "lesson": "M1 会在后段复制先前的胜；若原典要求‘有胜才复’，固定延迟不够。",
-    },
-    {
-        "id": "D3",
-        "name": "累积小胜成大复",
+        "id": "C3",
+        "name": "小胜累积而后复",
         "input": [S, S, P, P],
-        "target": [P, F, P, P],
-        "models": {
-            "M0": m0([S, S, P, P]),
-            "M1": m1([S, S, P, P], d=2),
-            "M2": m2([S, S, P, P], [0, 1, 0, 0]),
-            "M3": m3([S, S, P, P], weights={S: 1, P: -1, F: 0, Y: 0, B: 0},
-                     threshold=2),
-        },
-        "lesson": "M0/M1/M2 没有累积器；M3 用两次小胜越过阈值，但阈值是设定，不是古法。",
+        "target": [S, S, F, P],
+        "basis": "屡胜而势积，后乃复。",
     },
     {
-        "id": "D4",
-        "name": "复后能再胜再复",
-        "input": [S, F, S, F],
+        "id": "C4",
+        "name": "复后复位，再胜再复",
+        "input": [S, P, S, P],
         "target": [S, F, S, F],
-        "models": {
-            "M0": m0([S, F, S, F]),
-            "M1": m1([S, F, S, F], d=1),
-            "M2": m2([S, F, S, F], [1, 1, 1, 1]),
-            "M3": m3([S, F, S, F], threshold=1),
-        },
-        "lesson": "重复胜复可由 M0/M2 表达；M1 需固定延迟；M3 需正确重置累积器。",
+        "basis": "复后不永久占据；可再胜再复。",
+    },
+    {
+        "id": "C5",
+        "name": "无胜不复（空对照）",
+        "input": [P, P, S, P, P],
+        "target": [P, P, S, F, P],
+        "basis": "全段只出现一次胜；复只在其后出现。",
     },
 ]
 
-# 清楚标出各模型的可表达范围
-MODEL_TABLE = [
-    {"id": "M0", "name": "即时", "state": "当前 x_t",
-     "can": "当前态直接决定输出；无记忆",
-     "cannot": "延迟复、累积复、无当前胜的复",
-     "text": "不足以表达胜复/承制的时序"},
-    {"id": "M1", "name": "延迟", "state": "x_{t-d}（d 步历史）",
-     "can": "固定滞后的复/承",
-     "cannot": "无胜的复、累积小胜、变长滞后",
-     "text": "可对应‘复气待时’，但 d 须原文明定；不可拟合"},
-    {"id": "M2", "name": "条件触发", "state": "当前态 + 触发位 + 上一输出",
-     "can": "有胜才复、亢而后承",
-     "cannot": "多次小胜累积、无明示触发",
-     "text": "最接近‘有胜才复/亢而后害’的明文条件"},
-    {"id": "M3", "name": "历史累积", "state": "累积器 a_t + 阈值",
-     "can": "郁极而发、累积后复",
-     "cannot": "没有‘有胜’门控时会过生成",
-     "text": "可对应郁发/胜复的累积面，但阈值/权重无古法，不得冒充"},
+
+def exact_match(pred, target):
+    return int(pred == target)
+
+
+def step_correct(pred, target):
+    return sum(1 for a, b in zip(pred, target) if a == b)
+
+
+CONTROLLED = []
+for sc in SCENARIOS:
+    x = sc["input"]
+    target = sc["target"]
+    assert target != x, "%s 目标复制输入" % sc["id"]
+    assert len(target) == len(x), "%s 目标长度不符" % sc["id"]
+    rows = {}
+    for name, fn in MODELS.items():
+        pred = fn(x, FIXED_PARAMS[name])
+        assert len(pred) == len(x), "%s/%s 输出长度不符" % (sc["id"], name)
+        assert set(pred) <= set(ALPHABET), "%s/%s 输出越出字母表" % (sc["id"], name)
+        rows[name] = {
+            "pred": pred,
+            "exact": bool(exact_match(pred, target)),
+            "step_correct": step_correct(pred, target),
+            "steps": len(target),
+        }
+    CONTROLLED.append({
+        "id": sc["id"], "name": sc["name"], "input": x, "target": target,
+        "basis": sc["basis"], "models": rows,
+    })
+
+# 断言：同一场景四个模型收到的是同一个输入对象/内容
+for sc in CONTROLLED:
+    assert all(m["steps"] == len(sc["input"]) for m in sc["models"].values())
+
+# 汇总：精确匹配数 / 场景数，步级正确率
+SUMMARY = {}
+for name in MODELS:
+    exact = sum(1 for sc in CONTROLLED if sc["models"][name]["exact"])
+    correct = sum(sc["models"][name]["step_correct"] for sc in CONTROLLED)
+    total = sum(len(sc["target"]) for sc in CONTROLLED)
+    SUMMARY[name] = {
+        "exact_scenarios": exact,
+        "scenarios": len(CONTROLLED),
+        "step_accuracy": round(correct / total, 4),
+        "params": FIXED_PARAMS[name],
+    }
+
+# 断言：汇总与逐场景一致；固定参数未被逐场景改写
+for name in MODELS:
+    assert SUMMARY[name]["exact_scenarios"] == sum(
+        1 for sc in CONTROLLED if sc["models"][name]["exact"])
+    assert SUMMARY[name]["scenarios"] == len(CONTROLLED)
+
+# 关键反例：C1 与 C2 外部输入不同、目标时位不同；
+# 固定 d 的 M1 只能匹配其中一种时位。
+C1 = next(sc for sc in CONTROLLED if sc["id"] == "C1")
+C2 = next(sc for sc in CONTROLLED if sc["id"] == "C2")
+assert C1["models"]["M1"]["exact"] != C2["models"]["M1"]["exact"], \
+    "固定 d 的 M1 不应同时匹配两种复气时位"
+
+# 结论只描述本受控组合，不外推必要性
+CONCL = [
+    "D2/D4 因输入=目标而撤下；保留的 D1/D3 只是教学演示，参数逐例不同，不能比较机制。",
+    "受控比较使用同一外部输入、统一输出字母表、固定参数与独立目标；结果只对本组合成场景成立。",
+    "本组合成场景中 M2 精确匹配 %d/%d，M1 %d/%d，M0 %d/%d，M3 %d/%d；场景构成改变会改变排序。" % (
+        SUMMARY["M2"]["exact_scenarios"], len(CONTROLLED),
+        SUMMARY["M1"]["exact_scenarios"], len(CONTROLLED),
+        SUMMARY["M0"]["exact_scenarios"], len(CONTROLLED),
+        SUMMARY["M3"]["exact_scenarios"], len(CONTROLLED)),
+    "C1/C2 的对照说明：目标时位独立于输入；固定延迟 d 不能同时覆盖即时复与延迟复。",
+    "不得据此宣称“条件触发/历史累积/延迟是普遍必要机制”；原典未给阈值、权重、d，保持未知。",
 ]
 
-# 原典问题与必要信息
-TEXT_MAP = [
-    {"problem": "胜复", "input": "先胜/后复、胜气强弱、时间窗",
-     "trigger": "有胜才复；衰则止；复后可再胜",
-     "object": "所胜之气/所复之气", "model": "M2 或 M3（有胜门控）",
-     "not": "M0 即时；M1 固定延迟若无胜门控"},
-    {"problem": "承制", "input": "亢、承、候象、时位",
-     "trigger": "亢而后害，下承制其甚",
-     "object": "被承之气/承者", "model": "M2（条件触发）",
-     "not": "M0 无亢/承条件"},
-    {"problem": "郁发", "input": "郁积、发时、候象",
-     "trigger": "郁极而发",
-     "object": "郁气/发气", "model": "M3（累积+触发）",
-     "not": "M0/M1 无累积"},
-    {"problem": "失期", "input": "应至时刻、实际候象、观察窗",
-     "trigger": "应至实至/未至/先至",
-     "object": "气/候", "model": "观察分类，不是状态转移模型",
-     "not": "用排盘补实际天气"},
-]
-
-# 反例：每个模型至少一个失败模式
-COUNTERS = [
-    {"model": "M0", "target": "D1", "why": "当前段为平，M0 输出平；无法产生延迟的复"},
-    {"model": "M1", "target": "D2", "why": "延迟复制会把无胜的平段误报为胜/复"},
-    {"model": "M2", "target": "D3", "why": "没有单一触发位；两次小胜无法累积"},
-    {"model": "M3", "target": "D2", "why": "若阈值/权重设定不当，无胜也可累积过阈值"},
-]
-
-# 断言：示例输出与目标的关系只作展示，不宣称拟合
-assert len(TARGETS) == 4
-assert len(MODEL_TABLE) == 4
-assert len(COUNTERS) == 4
+for c in CONCL:
+    assert "至少需要" not in c, "结论不得再写必要性断言"
+    assert "普遍必要机制" not in c or "不得" in c
 
 payload = {
     "meta": {
         "date": "2026-12-03",
-        "scope": "即时/延迟/条件/历史累积四类候选动态模型的形式比较",
-        "note": "示例参数仅说明可表达性，不是古人真实参数；不赋吉凶；不预测疾病/灾害。",
+        "status": "teaching_demo_plus_controlled_harness",
+        "evidence_level": "形式演示/方法示例；非原典机制证据，非历史或自然实测",
+        "note": "教学示例不可用于必要性结论；受控比较仅展示同输入/同输出/固定规则/独立目标的比较方法。",
+        "audit": [
+            "D2 原输入与目标相同，已撤下。",
+            "D4 原输入与目标相同且含复，目标泄漏，已撤下。",
+            "旧断言只检查数量；现改为逐例核对实际匹配集与声称匹配集。",
+        ],
     },
-    "targets": TARGETS,
-    "models": MODEL_TABLE,
-    "text_map": TEXT_MAP,
-    "counterexamples": COUNTERS,
-    "conclusion": [
-        "没有单一模型能同时覆盖胜复、承制、郁发、失期：至少需要条件触发、历史累积、延迟三维。",
-        "M0 只适合当前态直接映射；不能表达‘先胜后复’。",
-        "M1 能表达固定延迟，但需要原文明定 d，且不能替代‘有胜才复’。",
-        "M2 最接近明文条件，但不能累积多次小胜。",
-        "M3 能累积，但阈值/权重无古法；只能作候选，不得当真实规则。",
-        "失期是观察分类，不是状态转移；不能用模型补实际候象。",
-    ],
+    "teaching_demo": TEACHING_RESULTS,
+    "teaching_audit": TEACHING_AUDIT,
+    "controlled": {
+        "protocol": {
+            "same_external_input": "同一场景四个模型读取同一 input 序列",
+            "unified_output": "所有模型输出限定为 平/胜/复",
+            "fixed_rules": FIXED_PARAMS,
+            "independent_target": "目标按原典条款单独陈述，不复制输入，不由模型生成",
+        },
+        "scenarios": CONTROLLED,
+        "summary": SUMMARY,
+    },
+    "conclusion": CONCL,
 }
 
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(payload, f, ensure_ascii=False, indent=1)
 
-print("targets", len(TARGETS), "models", len(MODEL_TABLE), "text_map", len(TEXT_MAP))
-for t in TARGETS:
-    t["matches"] = {k: (v == t["target"]) for k, v in t["models"].items()}
-    print(t["id"], t["name"], "target", t["target"],
-          "matches", [k for k, v in t["matches"].items() if v])
+print("teaching", len(TEACHING_RESULTS), "controlled", len(CONTROLLED))
+for t in TEACHING_RESULTS:
+    print(t["id"], "matches", t["matches"], "claimed", t["claimed_matches"])
+for name in ("M0", "M1", "M2", "M3"):
+    print(name, "exact", SUMMARY[name]["exact_scenarios"],
+          "/", SUMMARY[name]["scenarios"],
+          "step_acc", SUMMARY[name]["step_accuracy"])
 print("wrote", OUT)

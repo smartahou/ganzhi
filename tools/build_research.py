@@ -867,6 +867,8 @@ def build_yunqi_dynamic():
     for y in d["traditional"]["years"]:
         segs = []
         for s in y["segments"]:
+            if s.get("pre"):
+                continue
             segs.append({
                 "i": s["i"], "j": s["j"],
                 "yun_step": s["yun_step"], "qi_step": s["qi_step"],
@@ -885,6 +887,7 @@ def build_yunqi_dynamic():
             "upper": y["upper"], "lower": y["lower"],
             "alignments": y["alignments"],
             "zhu_yun": y["zhu_yun"], "ke_yun": y["ke_yun"],
+            "handoff": y.get("handoff"),
             "segments": segs,
             "summary": y["summary"],
             "relation_counts": y["relation_counts"],
@@ -4260,6 +4263,7 @@ TEMPLATE = r"""<!DOCTYPE html>
           <select id="yqdYear"></select>
           <span class="mono muted" id="yqdMeta"></span>
         </div>
+        <div class="notice" id="yqdHandoff" style="margin:10px 0;"></div>
         <div class="yqd-strip" id="yqdStrip"></div>
         <div class="table-wrap" id="yqdTable"></div>
       </div>
@@ -6352,7 +6356,7 @@ const D = __PAYLOAD__;
         (s.pre ? " disc" : "") + '">' +
         "<td>" + esc(s.yun_step) + "</td><td>" + esc(s.qi_step) + "</td>" +
         "<td>" + esc(s.start) + " → " + esc(s.end) +
-        (s.pre ? ' <span class="hyp-kind">前置</span>' : "") + "</td>" +
+        (s.pre ? ' <span class="hyp-kind">交接</span>' : "") + "</td>" +
         "<td>" + esc(s.zhu) + "</td><td>" + esc(s.ke) + "</td>" +
         "<td>" + esc(s.main) + "</td><td>" + esc(s.guest) + "</td>" +
         "<td>" + esc(s.rel_zhu) + "</td><td>" + esc(s.rel_ke) + "</td></tr>";
@@ -6361,6 +6365,13 @@ const D = __PAYLOAD__;
       "<th>运步</th><th>气步</th><th>日期</th><th>主运</th><th>客运</th>" +
       "<th>主气</th><th>客气</th><th>主运/主气</th><th>客运/客气</th>" +
       "</tr></thead><tbody>" + rows + "</tbody></table>";
+    const h = y.handoff;
+    $("#yqdHandoff").innerHTML = h
+      ? "跨年交接：" + esc(h.old_year + " " + h.old_jiazi + " " + h.old_phase + " " + h.old_label) +
+        " 延续；" + esc(h.new_year + " " + h.new_jiazi + " " + h.new_phase + " " + h.new_label) +
+        " 起始；同日约 " + esc(Number(h.duration).toFixed(3)) +
+        " 日（名义）。旧新并存，不是“运气不存在”。"
+      : "";
     $("#yqdStrip").innerHTML = y.segments.map(function (s, i) {
       return '<div class="seg' + (s.pre ? " pre" : "") +
         (i === yqdSegIndex ? " on" : "") + '" data-i="' + i +
@@ -6391,7 +6402,7 @@ const D = __PAYLOAD__;
         esc(a) + "</span>";
     }).join("");
     const preNote = s.pre
-      ? '<div class="notice" style="margin:8px 0 12px;">前置状态：只有一周期已起（未起运/未起气），主客关系不适用；它只影响全长段数，不改变稳态 10 段序列。</div>'
+      ? '<div class="notice" style="margin:8px 0 12px;">交接状态：旧年状态延续与新年状态起始并存，不是“未起/不存在”；它影响全长段数，不改变稳态 10 段序列。</div>'
       : "";
     $("#yqdDetail").innerHTML = "<h3>" + esc(y.year + " " + y.jiazi) +
       ' <span class="sub">' + esc(s.yun_step || "") + " · " + esc(s.qi_step || "") + "</span></h3>" + preNote +
@@ -6433,10 +6444,13 @@ const D = __PAYLOAD__;
       }).join("") + "</tbody></table>";
     const conv = YQD.conventions || [];
     $("#yqdConventions").innerHTML = conv.length
-      ? '<table class="sc-table"><thead><tr><th>口径</th><th>全长段</th><th>前置</th><th>稳态</th><th>最短全长段</th><th>稳态序列同</th></tr></thead><tbody>' +
+      ? '<table class="sc-table"><thead><tr><th>口径</th><th>全长段</th><th>交接方向</th><th>稳态</th><th>最短全长段</th><th>稳态序列同</th></tr></thead><tbody>' +
         conv.map(function (c) {
+          const dir = (c.pre_states || []).map(function (x) {
+            return x[0] === 1 ? "新五运先" : (x[1] === 1 ? "新六气先" : "(" + x.join(",") + ")");
+          }).join(" ") || "同起";
           return "<tr><td>" + esc(c.name) + "</td><td>" + esc(c.segments) +
-            "</td><td>" + esc((c.pre_states || []).map(function (x) { return "(" + x.join(",") + ")"; }).join(" ") || "—") +
+            "</td><td>" + esc(dir) +
             "</td><td>" + esc(c.steady_segments) + "</td><td>" + esc(c.min_dur) +
             "</td><td>" + (c.steady_same_as_primary ? "是" : "否") + "</td></tr>";
         }).join("") + "</tbody></table>"
@@ -6448,13 +6462,15 @@ const D = __PAYLOAD__;
     const segCounts = Object.keys(stable.segment_counts || {}).map(function (k) {
       return k + "段×" + stable.segment_counts[k];
     }).join("，");
-    const preCounts = Object.keys(stable.pre_state_counts || {}).map(function (k) {
-      return k + "×" + stable.pre_state_counts[k];
+    const handoffCounts = Object.keys(stable.handoff_counts || {}).map(function (k) {
+      return (k === "new_yun_first" ? "新五运先" :
+        (k === "new_qi_first" ? "新六气先" : k)) + "×" + stable.handoff_counts[k];
     }).join("，");
     $("#yqdNote").innerHTML = "核心年度状态周期 " +
       ((p.core || {}).periods || ["—"])[0] + " 年；加入岁会/太乙后会合状态周期 " +
       ((p.core_align || {}).periods || ["—"])[0] + " 年。1900–2100 类经交司：" +
-      esc(segCounts) + "（" + esc(preCounts) + "），稳态 10 段、lag 0/1；稳态段长约 " +
+      esc(segCounts) + "（1 交接 + 10 稳态；交接方向 " + esc(handoffCounts) +
+      "），稳态 10 段、lag 0/1；稳态段长约 " +
       (stable.steady_duration_min || "—") + "–" + (stable.steady_duration_max || "—") +
       " 日。日级 vs 节气即时边界日期差 0/0。相位差分析中最大 |lag| = " +
       (isFinite(maxLag) ? maxLag : "—") +

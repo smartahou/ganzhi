@@ -1,0 +1,750 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "scope": "月破/旬空/合绊/暗动/进退的有限状态与古法/野鹤规则版本比较",
+  "note": "规则状态分析；不判现实吉凶；不拟合案例；未知项保留。"
+ },
+ "rules": {
+  "gu": {
+   "name": "古法/诸书",
+   "month_break_blocks_action": true,
+   "month_break_recovers": false,
+   "empty_blocks_action": true,
+   "empty_recovers_on_chong": true,
+   "combined_blocks": true,
+   "dark_move_requires_wang": true,
+   "advance_retreat_survives_kong_po": false
+  },
+  "yehe": {
+   "name": "野鹤修订法",
+   "month_break_blocks_action": false,
+   "month_break_recovers": true,
+   "empty_blocks_action": false,
+   "empty_recovers_on_chong": true,
+   "combined_blocks": true,
+   "dark_move_requires_wang": true,
+   "advance_retreat_survives_kong_po": true
+  }
+ },
+ "single_causes": [
+  {
+   "cause": "month_break",
+   "rule": "gu",
+   "valid": false,
+   "recoveries": [
+    "未知（诸书未给恢复）"
+   ],
+   "post": "未知（月破未给恢复）"
+  },
+  {
+   "cause": "month_break",
+   "rule": "yehe",
+   "valid": true,
+   "recoveries": [],
+   "post": "不适用（当前有效）"
+  },
+  {
+   "cause": "empty",
+   "rule": "gu",
+   "valid": false,
+   "recoveries": [
+    "出空",
+    "冲空",
+    "填实"
+   ],
+   "post": "原效"
+  },
+  {
+   "cause": "empty",
+   "rule": "yehe",
+   "valid": true,
+   "recoveries": [],
+   "post": "不适用（当前有效）"
+  },
+  {
+   "cause": "combined",
+   "rule": "gu",
+   "valid": false,
+   "recoveries": [
+    "冲开合"
+   ],
+   "post": "原效"
+  },
+  {
+   "cause": "combined",
+   "rule": "yehe",
+   "valid": false,
+   "recoveries": [
+    "冲开合"
+   ],
+   "post": "原效"
+  },
+  {
+   "cause": "day_break",
+   "rule": "gu",
+   "valid": false,
+   "recoveries": [
+    "出日/未知"
+   ],
+   "post": "回到原静爻状态"
+  },
+  {
+   "cause": "day_break",
+   "rule": "yehe",
+   "valid": false,
+   "recoveries": [
+    "出日/未知"
+   ],
+   "post": "回到原静爻状态"
+  }
+ ],
+ "compare": [
+  {
+   "config": "月破+动",
+   "flags": [
+    "month_break"
+   ],
+   "motion": "动",
+   "target": "他爻",
+   "wang": true,
+   "support": false,
+   "gu": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "月破"
+    ],
+    "recoveries": [
+     "未知（诸书未给恢复）"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "未知（月破未给恢复）"
+   },
+   "yehe": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": true,
+    "causes": [],
+    "recoveries": [],
+    "current_effect": "原效",
+    "post_recovery_effect": "不适用（当前有效）"
+   },
+   "diff": true
+  },
+  {
+   "config": "月破+变+本位",
+   "flags": [
+    "month_break"
+   ],
+   "motion": "变",
+   "target": "本位",
+   "wang": true,
+   "support": false,
+   "gu": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "月破"
+    ],
+    "recoveries": [
+     "未知（诸书未给恢复）"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "未知（月破未给恢复）"
+   },
+   "yehe": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": true,
+    "causes": [],
+    "recoveries": [],
+    "current_effect": "原效",
+    "post_recovery_effect": "不适用（当前有效）"
+   },
+   "diff": true
+  },
+  {
+   "config": "月破+静",
+   "flags": [
+    "month_break"
+   ],
+   "motion": "静",
+   "target": "他爻",
+   "wang": true,
+   "support": false,
+   "gu": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "月破"
+    ],
+    "recoveries": [
+     "未知（诸书未给恢复）"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "未知（月破未给恢复）"
+   },
+   "yehe": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "月破"
+    ],
+    "recoveries": [
+     "出月",
+     "实破日",
+     "合日"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "原效"
+   },
+   "diff": true
+  },
+  {
+   "config": "月破+静+生助",
+   "flags": [
+    "month_break"
+   ],
+   "motion": "静",
+   "target": "他爻",
+   "wang": true,
+   "support": true,
+   "gu": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "月破"
+    ],
+    "recoveries": [
+     "未知（诸书未给恢复）"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "未知（月破未给恢复）"
+   },
+   "yehe": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "月破"
+    ],
+    "recoveries": [
+     "出月",
+     "实破日",
+     "合日",
+     "日辰/动爻生助"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "原效"
+   },
+   "diff": true
+  },
+  {
+   "config": "旬空+动",
+   "flags": [
+    "empty"
+   ],
+   "motion": "动",
+   "target": "他爻",
+   "wang": true,
+   "support": false,
+   "gu": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "旬空"
+    ],
+    "recoveries": [
+     "出空",
+     "冲空",
+     "填实"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "原效"
+   },
+   "yehe": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": true,
+    "causes": [],
+    "recoveries": [],
+    "current_effect": "原效",
+    "post_recovery_effect": "不适用（当前有效）"
+   },
+   "diff": true
+  },
+  {
+   "config": "旬空+静+旺",
+   "flags": [
+    "empty"
+   ],
+   "motion": "静",
+   "target": "他爻",
+   "wang": true,
+   "support": false,
+   "gu": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "旬空"
+    ],
+    "recoveries": [
+     "出空",
+     "冲空",
+     "填实"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "原效"
+   },
+   "yehe": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": true,
+    "causes": [],
+    "recoveries": [],
+    "current_effect": "原效",
+    "post_recovery_effect": "不适用（当前有效）"
+   },
+   "diff": true
+  },
+  {
+   "config": "旬空+静+休囚",
+   "flags": [
+    "empty"
+   ],
+   "motion": "静",
+   "target": "他爻",
+   "wang": false,
+   "support": false,
+   "gu": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "旬空"
+    ],
+    "recoveries": [
+     "出空",
+     "冲空",
+     "填实"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "原效"
+   },
+   "yehe": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "旬空"
+    ],
+    "recoveries": [
+     "出空",
+     "冲空",
+     "填实"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "原效"
+   },
+   "diff": false
+  },
+  {
+   "config": "合绊+动",
+   "flags": [
+    "combined"
+   ],
+   "motion": "动",
+   "target": "他爻",
+   "wang": true,
+   "support": false,
+   "gu": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "合绊"
+    ],
+    "recoveries": [
+     "冲开合"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "原效"
+   },
+   "yehe": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "合绊"
+    ],
+    "recoveries": [
+     "冲开合"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "原效"
+   },
+   "diff": false
+  },
+  {
+   "config": "日破+静",
+   "flags": [
+    "day_break"
+   ],
+   "motion": "静",
+   "target": "他爻",
+   "wang": false,
+   "support": false,
+   "gu": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "日破"
+    ],
+    "recoveries": [
+     "出日/未知"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "回到原静爻状态"
+   },
+   "yehe": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "日破"
+    ],
+    "recoveries": [
+     "出日/未知"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "回到原静爻状态"
+   },
+   "diff": false
+  },
+  {
+   "config": "暗动+旺静",
+   "flags": [
+    "dark_move"
+   ],
+   "motion": "静",
+   "target": "他爻",
+   "wang": true,
+   "support": false,
+   "gu": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": true,
+    "causes": [],
+    "recoveries": [],
+    "current_effect": "临时激活",
+    "post_recovery_effect": "不适用（当前有效）"
+   },
+   "yehe": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": true,
+    "causes": [],
+    "recoveries": [],
+    "current_effect": "临时激活",
+    "post_recovery_effect": "不适用（当前有效）"
+   },
+   "diff": false
+  },
+  {
+   "config": "暗动+休囚静",
+   "flags": [
+    "dark_move"
+   ],
+   "motion": "静",
+   "target": "他爻",
+   "wang": false,
+   "support": false,
+   "gu": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "日破"
+    ],
+    "recoveries": [
+     "出日/未知"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "回到原静爻状态"
+   },
+   "yehe": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "日破"
+    ],
+    "recoveries": [
+     "出日/未知"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "回到原静爻状态"
+   },
+   "diff": false
+  },
+  {
+   "config": "化进+月破+动",
+   "flags": [
+    "advance",
+    "month_break"
+   ],
+   "motion": "动",
+   "target": "他爻",
+   "wang": true,
+   "support": false,
+   "gu": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "月破"
+    ],
+    "recoveries": [
+     "未知（诸书未给恢复）"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "不进不退（古法）"
+   },
+   "yehe": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": true,
+    "causes": [],
+    "recoveries": [],
+    "current_effect": "进/增强",
+    "post_recovery_effect": "不适用（当前有效）"
+   },
+   "diff": true
+  },
+  {
+   "config": "化退+旬空+动",
+   "flags": [
+    "empty",
+    "retreat"
+   ],
+   "motion": "动",
+   "target": "他爻",
+   "wang": true,
+   "support": false,
+   "gu": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": false,
+    "causes": [
+     "旬空"
+    ],
+    "recoveries": [
+     "出空",
+     "冲空",
+     "填实"
+    ],
+    "current_effect": "无效",
+    "post_recovery_effect": "不进不退（古法）"
+   },
+   "yehe": {
+    "relation_exists": true,
+    "reachable": true,
+    "valid": true,
+    "causes": [],
+    "recoveries": [],
+    "current_effect": "退/减弱",
+    "post_recovery_effect": "不适用（当前有效）"
+   },
+   "diff": true
+  }
+ ],
+ "same_false": [
+  {
+   "cause": "month_break",
+   "gu_valid": false,
+   "yehe_valid": true,
+   "gu_recoveries": [
+    "未知（诸书未给恢复）"
+   ],
+   "yehe_recoveries": [],
+   "gu_post": "未知（月破未给恢复）",
+   "yehe_post": "不适用（当前有效）"
+  },
+  {
+   "cause": "empty",
+   "gu_valid": false,
+   "yehe_valid": true,
+   "gu_recoveries": [
+    "出空",
+    "冲空",
+    "填实"
+   ],
+   "yehe_recoveries": [],
+   "gu_post": "原效",
+   "yehe_post": "不适用（当前有效）"
+  },
+  {
+   "cause": "combined",
+   "gu_valid": false,
+   "yehe_valid": false,
+   "gu_recoveries": [
+    "冲开合"
+   ],
+   "yehe_recoveries": [
+    "冲开合"
+   ],
+   "gu_post": "原效",
+   "yehe_post": "原效"
+  },
+  {
+   "cause": "day_break",
+   "gu_valid": false,
+   "yehe_valid": false,
+   "gu_recoveries": [
+    "出日/未知"
+   ],
+   "yehe_recoveries": [
+    "出日/未知"
+   ],
+   "gu_post": "回到原静爻状态",
+   "yehe_post": "回到原静爻状态"
+  }
+ ],
+ "recovery": [
+  {
+   "event": "出月",
+   "removes": "month_break",
+   "then": "原效（野鹤）/未知（古法）"
+  },
+  {
+   "event": "实破日",
+   "removes": "month_break",
+   "then": "原效（野鹤）"
+  },
+  {
+   "event": "合日",
+   "removes": "month_break",
+   "then": "原效（野鹤）"
+  },
+  {
+   "event": "出空",
+   "removes": "empty",
+   "then": "原效"
+  },
+  {
+   "event": "冲空",
+   "removes": "empty",
+   "then": "原效，且冲空为实"
+  },
+  {
+   "event": "填实",
+   "removes": "empty",
+   "then": "原效"
+  },
+  {
+   "event": "冲开合",
+   "removes": "combined",
+   "then": "原效"
+  },
+  {
+   "event": "出日",
+   "removes": "日破（含休囚暗动）",
+   "then": "回到原静爻状态"
+  }
+ ],
+ "minimal": [
+  {
+   "observable": "valid=False",
+   "problem": "月破/旬空/合绊/日破同观，但恢复条件不同；只记 valid 不够"
+  },
+  {
+   "cause": "月破",
+   "minimal": [
+    "motion",
+    "target",
+    "support",
+    "rule"
+   ],
+   "counterexample": "同是月破+动：古法无效且无恢复，野鹤可伤；同是月破+静：两家都断，野鹤可出月/实破/合日恢复"
+  },
+  {
+   "cause": "旬空",
+   "minimal": [
+    "motion",
+    "wang",
+    "rule"
+   ],
+   "counterexample": "同是旬空：古法动亦空；野鹤动不为空、旺静不作空、休囚静空"
+  },
+  {
+   "cause": "合绊",
+   "minimal": [
+    "combined",
+    "冲开事件"
+   ],
+   "counterexample": "合绊与月破同观为无效，但合绊只待冲开，月破古法无恢复"
+  },
+  {
+   "cause": "日破",
+   "minimal": [
+    "day_break",
+    "wang"
+   ],
+   "counterexample": "日破与月破同观，但日破出日回原静爻，月破野鹤待出月/实破/合日"
+  },
+  {
+   "observable": "valid=True + current=退/减弱",
+   "needed": "retreat + 时间远近 + 规则版本"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ZZBY-YP",
+   "text": "《增删卜易·月破章第二十七》",
+   "quote": "诸书皆以用神临月破如悖时也……虽有日辰之生，亦不能生，动而作忌神者不能为害，作变爻者不能伤克动爻。野鹤曰：予得其验，动则能伤于爻，变则能伤于动……目下虽破，出月则不破，今日虽破，实破之日则不破，合之日则不破……惟而不动又无日辰动爻生助者则到底而破矣。",
+   "url": "research/原典/增刪卜易_wikisource_raw_20260616.txt"
+  },
+  {
+   "id": "ZZBY-XK",
+   "text": "《增删卜易·旬空章第二十六》",
+   "quote": "爻遇旬空，逢冲而有用。旬空得遇日辰冲者，谓之冲空，实不为空，反为有用。倘动爻空者，日辰冲之更实。……动不为空，动而化空，亦不为空，吉凶皆应冲空实空之日。……旺者乃旺之爻而遇旬空不作空论……倘若发动更不为空。",
+   "url": "research/原典/增刪卜易_wikisource_raw_20260616.txt"
+  },
+  {
+   "id": "ZZBY-JT",
+   "text": "《增删卜易·进神退神章第二十九》",
+   "quote": "化进化退，吉凶祸福有喜忌之分，所喜者宜于化进，所忌者宜化退神。……古以动日月化空破谓之不退……此卦官子孙动休囚而化空破，进者进而退者竟退。……动变皆属秋金，当相得令，占近事岂可曰退？若占久远之事，待休囚之时而退者得也。",
+   "url": "research/原典/增刪卜易_wikisource_raw_20260616.txt"
+  },
+  {
+   "id": "ZZBY-AD",
+   "text": "《增删卜易》暗动/日破例",
+   "quote": "世临午火，子日冲之，休囚为日破，不为暗动。……静遇日冲必动……世爻旺静逢冲之日必去。",
+   "url": "research/原典/增刪卜易_wikisource_raw_20260616.txt"
+  },
+  {
+   "id": "ZZBY-HB",
+   "text": "《增删卜易》合绊例",
+   "quote": "动而化合或被日月动爻合者，必有事故，阻滞不行。……动逢合住而留。",
+   "url": "research/原典/增刪卜易_wikisource_raw_20260616.txt"
+  }
+ ],
+ "consequences": [
+  "valid=False 不是充分状态：月破/旬空/合绊/日破的恢复条件不同。",
+  "月破+动在古法为无效，在野鹤为可伤；同一状态因规则版本不同而结论不同。",
+  "旬空+动在古法为暂空，在野鹤为动不为空；需保留版本标签。",
+  "合绊在两家都阻断，但冲开合后恢复原效；与空破恢复不同。",
+  "暗动需旺相静爻；休囚日冲为日破，不是暗动。",
+  "进退在空破/旺衰/时间远近下不同；古法与野鹤不是同一规则。",
+  "恢复后效果不是单一值：月破古法未知、日破回原静爻、空破冲开恢复原效、化进/化退各按进退。",
+  "最小充分状态须含 cause；只含 valid=False 不能预测后续转换。"
+ ]
+}
