@@ -1,0 +1,933 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "scope": "月破/旬空自动识别与有限应期生成；不选吉凶，不预测现实。",
+  "input": "research/oracle_cases/应期生成实验_v2_输入_20261203.json",
+  "policy": [
+   "生成器只读客观输入，不读 author/actual。",
+   "出空、填实、冲空分开，不合并。",
+   "逐爻逐机制比较；并集只作对照，不作主结果。"
+  ]
+ },
+ "summary": {
+  "n_cases": 3,
+  "n_selected_lines": 6,
+  "n_mechanism_sets": 39,
+  "note": "逐线逐机制比较；并集仅对照；覆盖不等于准确率。"
+ },
+ "rows": [
+  {
+   "id": "NU3-001",
+   "month": "辰月",
+   "day": "戊子",
+   "author": [
+    "卯日",
+    "未日"
+   ],
+   "actual": [
+    "卯日",
+    "乙未日"
+   ],
+   "selected_lines": 3,
+   "lines": [
+    {
+     "role": "本",
+     "pos": 4,
+     "branch": "午",
+     "mechanisms": [
+      "empty"
+     ],
+     "sets": {
+      "gu:empty:出空": {
+       "times": [
+        "甲午日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "卯日",
+        "未日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "卯日",
+        "乙未日"
+       ],
+       "unnecessary": [
+        "甲午日"
+       ]
+      },
+      "gu:empty:填实": {
+       "times": [
+        "午日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "卯日",
+        "未日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "卯日",
+        "乙未日"
+       ],
+       "unnecessary": [
+        "午日"
+       ]
+      },
+      "gu:empty:冲空": {
+       "times": [
+        "子日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "卯日",
+        "未日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "卯日",
+        "乙未日"
+       ],
+       "unnecessary": [
+        "子日"
+       ]
+      },
+      "yehe:empty:出空": {
+       "times": [
+        "甲午日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "卯日",
+        "未日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "卯日",
+        "乙未日"
+       ],
+       "unnecessary": [
+        "甲午日"
+       ]
+      },
+      "yehe:empty:填实": {
+       "times": [
+        "午日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "卯日",
+        "未日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "卯日",
+        "乙未日"
+       ],
+       "unnecessary": [
+        "午日"
+       ]
+      },
+      "yehe:empty:冲空": {
+       "times": [
+        "子日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "卯日",
+        "未日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "卯日",
+        "乙未日"
+       ],
+       "unnecessary": [
+        "子日"
+       ]
+      }
+     },
+     "union": {
+      "n": 3,
+      "times": [
+       "甲午日",
+       "午日",
+       "子日"
+      ],
+      "author_covered": [],
+      "author_miss": [
+       "卯日",
+       "未日"
+      ],
+      "actual_covered": [],
+      "actual_miss": [
+       "卯日",
+       "乙未日"
+      ]
+     }
+    },
+    {
+     "role": "本",
+     "pos": 6,
+     "branch": "戌",
+     "mechanisms": [
+      "month_break"
+     ],
+     "sets": {
+      "gu:month_break:未知（无恢复条款）": {
+       "times": [],
+       "n": 0,
+       "author_covered": [],
+       "author_miss": [
+        "卯日",
+        "未日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "卯日",
+        "乙未日"
+       ],
+       "unnecessary": []
+      },
+      "yehe:month_break:出月": {
+       "times": [
+        "巳月"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "卯日",
+        "未日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "卯日",
+        "乙未日"
+       ],
+       "unnecessary": [
+        "巳月"
+       ]
+      },
+      "yehe:month_break:实破日": {
+       "times": [
+        "戌日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "卯日",
+        "未日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "卯日",
+        "乙未日"
+       ],
+       "unnecessary": [
+        "戌日"
+       ]
+      },
+      "yehe:month_break:合日": {
+       "times": [
+        "卯日"
+       ],
+       "n": 1,
+       "author_covered": [
+        "卯日"
+       ],
+       "author_miss": [
+        "未日"
+       ],
+       "actual_covered": [
+        "卯日"
+       ],
+       "actual_miss": [
+        "乙未日"
+       ],
+       "unnecessary": []
+      },
+      "yehe:month_break:生助日": {
+       "times": [
+        "巳日",
+        "午日"
+       ],
+       "n": 2,
+       "author_covered": [],
+       "author_miss": [
+        "卯日",
+        "未日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "卯日",
+        "乙未日"
+       ],
+       "unnecessary": [
+        "巳日",
+        "午日"
+       ]
+      }
+     },
+     "union": {
+      "n": 5,
+      "times": [
+       "巳月",
+       "戌日",
+       "卯日",
+       "巳日",
+       "午日"
+      ],
+      "author_covered": [
+       "卯日"
+      ],
+      "author_miss": [
+       "未日"
+      ],
+      "actual_covered": [
+       "卯日"
+      ],
+      "actual_miss": [
+       "乙未日"
+      ]
+     }
+    },
+    {
+     "role": "变",
+     "pos": 6,
+     "branch": "未",
+     "mechanisms": [
+      "empty"
+     ],
+     "sets": {
+      "gu:empty:出空": {
+       "times": [
+        "乙未日"
+       ],
+       "n": 1,
+       "author_covered": [
+        "未日"
+       ],
+       "author_miss": [
+        "卯日"
+       ],
+       "actual_covered": [
+        "乙未日"
+       ],
+       "actual_miss": [
+        "卯日"
+       ],
+       "unnecessary": []
+      },
+      "gu:empty:填实": {
+       "times": [
+        "未日"
+       ],
+       "n": 1,
+       "author_covered": [
+        "未日"
+       ],
+       "author_miss": [
+        "卯日"
+       ],
+       "actual_covered": [
+        "乙未日"
+       ],
+       "actual_miss": [
+        "卯日"
+       ],
+       "unnecessary": []
+      },
+      "gu:empty:冲空": {
+       "times": [
+        "丑日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "卯日",
+        "未日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "卯日",
+        "乙未日"
+       ],
+       "unnecessary": [
+        "丑日"
+       ]
+      },
+      "yehe:empty:出空": {
+       "times": [
+        "乙未日"
+       ],
+       "n": 1,
+       "author_covered": [
+        "未日"
+       ],
+       "author_miss": [
+        "卯日"
+       ],
+       "actual_covered": [
+        "乙未日"
+       ],
+       "actual_miss": [
+        "卯日"
+       ],
+       "unnecessary": []
+      },
+      "yehe:empty:填实": {
+       "times": [
+        "未日"
+       ],
+       "n": 1,
+       "author_covered": [
+        "未日"
+       ],
+       "author_miss": [
+        "卯日"
+       ],
+       "actual_covered": [
+        "乙未日"
+       ],
+       "actual_miss": [
+        "卯日"
+       ],
+       "unnecessary": []
+      },
+      "yehe:empty:冲空": {
+       "times": [
+        "丑日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "卯日",
+        "未日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "卯日",
+        "乙未日"
+       ],
+       "unnecessary": [
+        "丑日"
+       ]
+      }
+     },
+     "union": {
+      "n": 3,
+      "times": [
+       "乙未日",
+       "未日",
+       "丑日"
+      ],
+      "author_covered": [
+       "未日"
+      ],
+      "author_miss": [
+       "卯日"
+      ],
+      "actual_covered": [
+       "乙未日"
+      ],
+      "actual_miss": [
+       "卯日"
+      ]
+     }
+    }
+   ],
+   "note": "本卦乾为天，变泽天夬；六爻动。"
+  },
+  {
+   "id": "NU3-116",
+   "month": "辰月",
+   "day": "戊辰",
+   "author": [
+    "壬申日"
+   ],
+   "actual": [
+    "壬申日"
+   ],
+   "selected_lines": 1,
+   "lines": [
+    {
+     "role": "本",
+     "pos": 6,
+     "branch": "戌",
+     "mechanisms": [
+      "month_break",
+      "empty"
+     ],
+     "sets": {
+      "gu:month_break:未知（无恢复条款）": {
+       "times": [],
+       "n": 0,
+       "author_covered": [],
+       "author_miss": [
+        "壬申日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "壬申日"
+       ],
+       "unnecessary": []
+      },
+      "yehe:month_break:出月": {
+       "times": [
+        "巳月"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "壬申日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "壬申日"
+       ],
+       "unnecessary": [
+        "巳月"
+       ]
+      },
+      "yehe:month_break:实破日": {
+       "times": [
+        "戌日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "壬申日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "壬申日"
+       ],
+       "unnecessary": [
+        "戌日"
+       ]
+      },
+      "yehe:month_break:合日": {
+       "times": [
+        "卯日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "壬申日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "壬申日"
+       ],
+       "unnecessary": [
+        "卯日"
+       ]
+      },
+      "yehe:month_break:生助日": {
+       "times": [
+        "巳日",
+        "午日"
+       ],
+       "n": 2,
+       "author_covered": [],
+       "author_miss": [
+        "壬申日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "壬申日"
+       ],
+       "unnecessary": [
+        "巳日",
+        "午日"
+       ]
+      },
+      "gu:empty:出空": {
+       "times": [
+        "甲戌日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "壬申日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "壬申日"
+       ],
+       "unnecessary": [
+        "甲戌日"
+       ]
+      },
+      "gu:empty:填实": {
+       "times": [
+        "戌日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "壬申日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "壬申日"
+       ],
+       "unnecessary": [
+        "戌日"
+       ]
+      },
+      "gu:empty:冲空": {
+       "times": [
+        "辰日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "壬申日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "壬申日"
+       ],
+       "unnecessary": [
+        "辰日"
+       ]
+      },
+      "yehe:empty:出空": {
+       "times": [
+        "甲戌日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "壬申日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "壬申日"
+       ],
+       "unnecessary": [
+        "甲戌日"
+       ]
+      },
+      "yehe:empty:填实": {
+       "times": [
+        "戌日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "壬申日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "壬申日"
+       ],
+       "unnecessary": [
+        "戌日"
+       ]
+      },
+      "yehe:empty:冲空": {
+       "times": [
+        "辰日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "壬申日"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "壬申日"
+       ],
+       "unnecessary": [
+        "辰日"
+       ]
+      }
+     },
+     "union": {
+      "n": 7,
+      "times": [
+       "巳月",
+       "戌日",
+       "卯日",
+       "巳日",
+       "午日",
+       "甲戌日",
+       "辰日"
+      ],
+      "author_covered": [],
+      "author_miss": [
+       "壬申日"
+      ],
+      "actual_covered": [],
+      "actual_miss": [
+       "壬申日"
+      ]
+     }
+    }
+   ],
+   "note": "本卦雷山小过，变雷地豫；三爻动。"
+  },
+  {
+   "id": "NU3-042",
+   "month": "未月",
+   "day": "丁亥",
+   "author": [
+    "八月"
+   ],
+   "actual": [
+    "八月"
+   ],
+   "selected_lines": 2,
+   "lines": [
+    {
+     "role": "本",
+     "pos": 1,
+     "branch": "未",
+     "mechanisms": [
+      "empty"
+     ],
+     "sets": {
+      "gu:empty:出空": {
+       "times": [
+        "乙未日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "八月"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "八月"
+       ],
+       "unnecessary": [
+        "乙未日"
+       ]
+      },
+      "gu:empty:填实": {
+       "times": [
+        "未日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "八月"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "八月"
+       ],
+       "unnecessary": [
+        "未日"
+       ]
+      },
+      "gu:empty:冲空": {
+       "times": [
+        "丑日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "八月"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "八月"
+       ],
+       "unnecessary": [
+        "丑日"
+       ]
+      },
+      "yehe:empty:出空": {
+       "times": [
+        "乙未日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "八月"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "八月"
+       ],
+       "unnecessary": [
+        "乙未日"
+       ]
+      },
+      "yehe:empty:填实": {
+       "times": [
+        "未日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "八月"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "八月"
+       ],
+       "unnecessary": [
+        "未日"
+       ]
+      },
+      "yehe:empty:冲空": {
+       "times": [
+        "丑日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "八月"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "八月"
+       ],
+       "unnecessary": [
+        "丑日"
+       ]
+      }
+     },
+     "union": {
+      "n": 3,
+      "times": [
+       "乙未日",
+       "未日",
+       "丑日"
+      ],
+      "author_covered": [],
+      "author_miss": [
+       "八月"
+      ],
+      "actual_covered": [],
+      "actual_miss": [
+       "八月"
+      ]
+     }
+    },
+    {
+     "role": "本",
+     "pos": 4,
+     "branch": "丑",
+     "mechanisms": [
+      "month_break"
+     ],
+     "sets": {
+      "gu:month_break:未知（无恢复条款）": {
+       "times": [],
+       "n": 0,
+       "author_covered": [],
+       "author_miss": [
+        "八月"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "八月"
+       ],
+       "unnecessary": []
+      },
+      "yehe:month_break:出月": {
+       "times": [
+        "申月"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "八月"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "八月"
+       ],
+       "unnecessary": [
+        "申月"
+       ]
+      },
+      "yehe:month_break:实破日": {
+       "times": [
+        "丑日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "八月"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "八月"
+       ],
+       "unnecessary": [
+        "丑日"
+       ]
+      },
+      "yehe:month_break:合日": {
+       "times": [
+        "子日"
+       ],
+       "n": 1,
+       "author_covered": [],
+       "author_miss": [
+        "八月"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "八月"
+       ],
+       "unnecessary": [
+        "子日"
+       ]
+      },
+      "yehe:month_break:生助日": {
+       "times": [
+        "巳日",
+        "午日"
+       ],
+       "n": 2,
+       "author_covered": [],
+       "author_miss": [
+        "八月"
+       ],
+       "actual_covered": [],
+       "actual_miss": [
+        "八月"
+       ],
+       "unnecessary": [
+        "巳日",
+        "午日"
+       ]
+      }
+     },
+     "union": {
+      "n": 5,
+      "times": [
+       "申月",
+       "丑日",
+       "子日",
+       "巳日",
+       "午日"
+      ],
+      "author_covered": [],
+      "author_miss": [
+       "八月"
+      ],
+      "actual_covered": [],
+      "actual_miss": [
+       "八月"
+      ]
+     }
+    }
+   ],
+   "note": "本卦坤为地，变山地剥；上爻动。"
+  }
+ ]
+}

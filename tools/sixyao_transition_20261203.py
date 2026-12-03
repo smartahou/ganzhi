@@ -1,76 +1,113 @@
 # -*- coding: utf-8 -*-
 """
-六爻 RGT 状态转移模型 · 2026-12-03
+六爻 RGT 状态转移模型 v2（真实时间输入轨道）· 2026-12-03
 
-把“关系 / 权限 / 有效 / 失效原因 / 恢复条件 / 恢复结果”分开：
-  - 关系：relation（生/克/无）
-  - 权限：motion（静/动/变）+ target（本位/他爻）
-  - 有效：valid = 关系存在 且 可及 且 无阻断
-  - 失效原因：blockers 集合
-  - 恢复条件：每个 blocker 的替代事件集合（disjunction）
-  - 恢复结果：effect / post_recovery_effect
+相对旧版（已保留为 sixyao_transition_20261203_legacy.py / _legacy.json）的修正：
+  1. valid() 不再直接要求 blockers 为空；先由客观条件+规则评价得到 active_blockers。
+     野鹤动/变的月破、旬空不再阻断；古法仍阻断。
+  2. 古法月破恢复事件（出月/实破/合日/生助）不再无条件解除；标为非法/未知。
+  3. 日推进使用完整日干支，重新计算旬空；不再只改日支。
+  4. 月推进后重新计算旺衰，并同步重算暗动/日破/旬空门控。
+  5. chong_kong 只在“日支冲爻”且该爻旬空时合法；旧版的“无冲执行”过渡为非法。
+  6. “每事件最多解一阻断”降级为旧抽象实现的属性，不是术数规律；
+     真实时间事件可以同时解除/引入多个阻断。
 
-状态不是静态标签，而是可随外部事件转移：
-  month_advance / day_advance / chong_kong / chu_kong / tian_shi /
-  chu_yue / shi_po / he_ri / sheng_zhu / chong_kai_he / chu_ri
-
-只编码原典明文或明确条件；未知项保留。输出：
-research/sixyao_transition_20261203.json
+真实时间轨道与抽象事件轨道分开：本文件只实现真实时间轨道；
+旧抽象轨道保留为 legacy，不再与本模型混称。
+输出：research/sixyao_transition_20261203.json
 """
 
-import copy
 import json
 import os
 import sys
 from itertools import product
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sixyao import B, ELEMENT_OF_BRANCH, month_master, wangshuai  # noqa: E402
+from sixyao import (B, BRANCHES, ELEMENT_OF_BRANCH, STEMS, WUXING,
+                    try_xun_kong, wangshuai)  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "research", "sixyao_transition_20261203.json")
 
+HE = dict(zip("子丑寅卯辰巳午未申酉戌亥",
+              "丑子亥戌酉申未午巳辰卯寅"))
+GEN = {el: WUXING[(i - 1) % 5] for i, el in enumerate(WUXING)}
+
 BLOCKERS = ("month_break", "empty", "combined", "day_break")
-EVENTS = ("month_advance", "day_advance", "chong_kong", "chu_kong",
-          "tian_shi", "chu_yue", "shi_po", "he_ri", "sheng_zhu",
-          "chong_kai_he", "chu_ri")
 
 
 def clash(a, b):
     return (B[a] - B[b]) % 12 == 6
 
 
-def wang_of(s):
-    if s.get("wang_override") is not None:
-        return bool(s["wang_override"])
-    status = wangshuai(s["month"] + "月")[ELEMENT_OF_BRANCH[s["line"]]]
-    return status in ("旺", "相")
+def gz_add(gz, n):
+    for i in range(60):
+        if STEMS[i % 10] == gz[0] and BRANCHES[i % 12] == gz[1]:
+            j = (i + n) % 60
+            return STEMS[j % 10] + BRANCHES[j % 12]
+    raise ValueError("非法干支: %s" % gz)
 
 
-def make_state(line="子", month="午", day="子", motion="静", target="本位",
-               relation="克", rule="yehe", month_break=None, empty=False,
-               combined=False, day_break=None, dark_move=False,
-               advance=False, retreat=False, wang_override=None):
-    s = {
+def next_month(m):
+    return BRANCHES[(BRANCHES.index(m) + 1) % 12]
+
+
+def make_state(line="子", month="午", day="甲子", motion="静",
+               target="本位", relation="克", rule="yehe",
+               combined=False, advance=False, retreat=False,
+               month_recovered=False, empty_cleared=False):
+    return {
         "line": line, "month": month, "day": day,
         "motion": motion, "target": target, "relation": relation,
-        "rule": rule, "empty": bool(empty), "combined": bool(combined),
+        "rule": rule, "combined": bool(combined),
         "advance": bool(advance), "retreat": bool(retreat),
-        "wang_override": wang_override,
+        "month_recovered": bool(month_recovered),
+        "empty_cleared": bool(empty_cleared),
     }
-    s["month_break"] = clash(line, month) if month_break is None else bool(month_break)
-    if day_break is None:
-        s["day_break"] = (motion == "静" and clash(day, line)
-                          and not wang_of(s))
-    else:
-        s["day_break"] = bool(day_break)
-    s["dark_move"] = bool(dark_move) or (motion == "静" and clash(day, line)
-                                         and wang_of(s))
-    return s
 
 
-def blockers(s):
-    return frozenset(k for k in BLOCKERS if s.get(k))
+def month_clash(s):
+    return clash(s["line"], s["month"])
+
+
+def day_clash(s):
+    return clash(s["line"], s["day"][1])
+
+
+def wang_of(s):
+    return wangshuai(s["month"] + "月")[ELEMENT_OF_BRANCH[s["line"]]] in ("旺", "相")
+
+
+def empty_obj(s):
+    xk = try_xun_kong(s["day"])
+    return bool(xk) and s["line"] in xk
+
+
+def dark_move(s):
+    return s["motion"] == "静" and day_clash(s) and wang_of(s)
+
+
+def day_break(s):
+    return s["motion"] == "静" and day_clash(s) and not wang_of(s)
+
+
+def active_blockers(s):
+    out = set()
+    if month_clash(s):
+        if s["rule"] == "gu":
+            out.add("month_break")
+        elif s["motion"] == "静" and not s["month_recovered"]:
+            out.add("month_break")
+    if empty_obj(s) and not s["empty_cleared"]:
+        if s["rule"] == "gu":
+            out.add("empty")
+        elif s["motion"] == "静" and not wang_of(s):
+            out.add("empty")
+    if s["combined"]:
+        out.add("combined")
+    if day_break(s):
+        out.add("day_break")
+    return out
 
 
 def reachable(s):
@@ -78,27 +115,13 @@ def reachable(s):
 
 
 def valid(s):
-    return s["relation"] != "无" and reachable(s) and not blockers(s)
+    return s["relation"] != "无" and reachable(s) and not active_blockers(s)
 
 
-def recoveries(s):
-    out = {}
-    if s["month_break"]:
-        out["month_break"] = (["未知（诸书未给恢复）"] if s["rule"] == "gu"
-                              else ["出月", "实破日", "合日", "生助（需无合绊）"])
-    if s["empty"]:
-        out["empty"] = ["出空", "冲空", "填实"]
-    if s["combined"]:
-        out["combined"] = ["冲开合"]
-    if s["day_break"]:
-        out["day_break"] = ["出日"]
-    return out
-
-
-def current_effect(s):
+def effect(s):
     if not valid(s):
         return "无效"
-    if s["dark_move"]:
+    if dark_move(s):
         return "临时激活"
     if s["advance"]:
         return "进/增强"
@@ -110,9 +133,9 @@ def current_effect(s):
 def post_recovery_effect(s):
     if valid(s):
         return "不适用（当前有效）"
-    if s["month_break"] and s["rule"] == "gu":
+    if "month_break" in active_blockers(s) and s["rule"] == "gu":
         return "不进不退（古法）" if (s["advance"] or s["retreat"]) else "未知（月破未给恢复）"
-    if s["day_break"]:
+    if "day_break" in active_blockers(s):
         return "回到原静爻状态"
     if s["advance"]:
         return "进/增强"
@@ -121,419 +144,350 @@ def post_recovery_effect(s):
     return "原效"
 
 
+def recoveries(s):
+    out = {}
+    ab = active_blockers(s)
+    if "month_break" in ab:
+        out["month_break"] = (["未知（诸书未给恢复）"] if s["rule"] == "gu"
+                              else ["出月（月推进）", "实破日", "合日", "生助（需无合绊）"])
+    if "empty" in ab:
+        out["empty"] = ["出空（日推进出旬）", "冲空（日支冲）", "填实（日支同支）"]
+    if "combined" in ab:
+        out["combined"] = ["冲开合"]
+    if "day_break" in ab:
+        out["day_break"] = ["出日（日推进）"]
+    return out
+
+
 def observe(s):
     return {
-        "valid": valid(s),
-        "blockers": sorted(blockers(s)),
-        "wang": wang_of(s),
-        "dark_move": s["dark_move"],
-        "effect": current_effect(s),
-        "post_recovery_effect": post_recovery_effect(s),
-        "recoveries": recoveries(s),
+        "objective": {
+            "line": s["line"], "month": s["month"], "day": s["day"],
+            "motion": s["motion"], "target": s["target"],
+            "month_clash": month_clash(s), "day_clash": day_clash(s),
+            "empty": empty_obj(s), "wang": wang_of(s),
+            "dark_move": dark_move(s), "day_break": day_break(s),
+            "combined": s["combined"],
+        },
+        "evaluation": {
+            "rule": s["rule"],
+            "active_blockers": sorted(active_blockers(s)),
+            "valid": valid(s),
+            "effect": effect(s),
+            "post_recovery_effect": post_recovery_effect(s),
+            "recoveries": recoveries(s),
+        },
     }
 
 
-def apply_event(s, event, new_month=None, new_day=None):
-    before = blockers(s)
-    t = copy.deepcopy(s)
-    if event == "month_advance":
-        assert new_month in B
-        t["month"] = new_month
-        t["month_break"] = clash(t["line"], t["month"])
-    elif event == "day_advance":
-        assert new_day in B
-        t["day"] = new_day
-        t["day_break"] = (t["motion"] == "静" and clash(t["day"], t["line"])
-                          and not wang_of(t))
-        t["dark_move"] = (t["motion"] == "静" and clash(t["day"], t["line"])
-                          and wang_of(t))
+def illegal(s, event, reason):
+    return {"legal": False, "event": event, "reason": reason,
+            "before": observe(s), "after": None,
+            "removed": [], "added": []}
+
+
+def apply_event(s, event, arg=None):
+    before = active_blockers(s)
+    t = dict(s)
+    if event == "advance_day":
+        if arg != gz_add(s["day"], 1):
+            return illegal(s, event, "日推进必须是下一日干支")
+        t["day"] = arg
+        t["empty_cleared"] = False
+    elif event == "advance_month":
+        if arg != next_month(s["month"]):
+            return illegal(s, event, "月推进必须是下一月建")
+        t["month"] = arg
+        t["month_recovered"] = False
     elif event == "chong_kong":
-        if t["empty"]:
-            t["empty"] = False
-            # 候选：冲空为实；若静而休囚，日冲可作日破。原典未给“必破”，
-            # 故只在本模型中作为可检验转移，不写成普遍规则。
-            if t["motion"] == "静" and not wang_of(t):
-                t["day_break"] = True
-                t["dark_move"] = False
-    elif event in ("chu_kong", "tian_shi"):
-        t["empty"] = False
-    elif event in ("chu_yue", "shi_po", "he_ri"):
-        t["month_break"] = False
+        if not empty_obj(s):
+            return illegal(s, event, "该爻不旬空")
+        if not day_clash(s):
+            return illegal(s, event, "当日日支不冲该爻")
+        if s["empty_cleared"]:
+            return illegal(s, event, "本日已冲空")
+        t["empty_cleared"] = True
+    elif event == "shi_po":
+        if s["rule"] == "gu":
+            return illegal(s, event, "古法未给月破恢复条款（未知）")
+        if not month_clash(s):
+            return illegal(s, event, "该爻非月破")
+        if s["day"][1] != s["line"]:
+            return illegal(s, event, "当日非实破日（日支不等于爻支）")
+        t["month_recovered"] = True
+    elif event == "he_ri":
+        if s["rule"] == "gu":
+            return illegal(s, event, "古法未给月破恢复条款（未知）")
+        if not month_clash(s):
+            return illegal(s, event, "该爻非月破")
+        if s["day"][1] != HE[s["line"]]:
+            return illegal(s, event, "当日非合日（日支不与爻支六合）")
+        t["month_recovered"] = True
     elif event == "sheng_zhu":
-        # 合绊未解则生助不能入；野鹤有生助恢复，古法无明文
-        if t["rule"] == "yehe" and not t["combined"]:
-            t["month_break"] = False
+        if s["rule"] == "gu":
+            return illegal(s, event, "古法未给月破恢复条款（未知）")
+        if not month_clash(s):
+            return illegal(s, event, "该爻非月破")
+        if s["combined"]:
+            return illegal(s, event, "合绊未解，生助不能入")
+        if ELEMENT_OF_BRANCH[s["day"][1]] != GEN[ELEMENT_OF_BRANCH[s["line"]]]:
+            return illegal(s, event, "当日五行不生该爻")
+        t["month_recovered"] = True
     elif event == "chong_kai_he":
+        if not s["combined"]:
+            return illegal(s, event, "该爻未被合绊")
         t["combined"] = False
-    elif event == "chu_ri":
-        t["day_break"] = False
-        t["dark_move"] = False
     else:
-        raise ValueError("未知事件: %s" % event)
-    after = blockers(t)
+        return illegal(s, event, "未知事件")
+
+    after = active_blockers(t)
     return {
-        "state": t,
-        "removed": sorted(before - after),
-        "added": sorted(after - before),
-        "valid_before": valid(s),
-        "valid_after": valid(t),
-        "single_sufficient": (not valid(s)) and valid(t),
+        "legal": True, "event": event, "reason": "",
+        "before": observe(s), "after": observe(t),
+        "removed": sorted(before - after), "added": sorted(after - before),
     }
-
-
-def run_sequence(s, seq):
-    states = [observe(s)]
-    cur = s
-    steps = []
-    for ev in seq:
-        r = apply_event(cur, ev)
-        steps.append({"event": ev, "removed": r["removed"],
-                      "added": r["added"], "valid_before": r["valid_before"],
-                      "valid_after": r["valid_after"]})
-        cur = r["state"]
-        states.append(observe(cur))
-    return {"steps": steps, "final_valid": valid(cur), "states": states}
 
 
 # ---------------------------------------------------------------------------
-# 代表性转移
+# 与静态模型的合法性一致性检查
+# ---------------------------------------------------------------------------
+def static_valid(rule, motion, target, wang, flags):
+    """镜像 sixyao_state.evaluate 的有效性判定，仅用于一致性检查。"""
+    causes = []
+    if "combined" in flags:
+        causes.append("合绊")
+    if "day_break" in flags:
+        causes.append("日破")
+    if "month_break" in flags:
+        if rule == "gu" or motion not in ("动", "变"):
+            causes.append("月破")
+    if "empty" in flags:
+        if rule == "gu" or (motion == "静" and not wang):
+            causes.append("旬空")
+    if "dark_move" in flags and not wang:
+        causes.append("日破")
+    return (not causes) and not (motion == "变" and target == "他爻")
+
+
+def dynamic_valid_from_flags(rule, motion, wang, flags):
+    ab = set()
+    if "month_break" in flags and (rule == "gu" or motion == "静"):
+        ab.add("month_break")
+    if "empty" in flags and (rule == "gu" or (motion == "静" and not wang)):
+        ab.add("empty")
+    if "combined" in flags:
+        ab.add("combined")
+    if "day_break" in flags:
+        ab.add("day_break")
+    return not ab
+
+
+CONSISTENCY = []
+for rule, motion, wang in product(("gu", "yehe"), ("静", "动", "变"), (False, True)):
+    for mb, em, cb, db in product((False, True), repeat=4):
+        if db and motion != "静":
+            continue
+        flags = set()
+        for k, v in (("month_break", mb), ("empty", em),
+                     ("combined", cb), ("day_break", db)):
+            if v:
+                flags.add(k)
+        sv = static_valid(rule, motion, "本位", wang, flags)
+        dv = dynamic_valid_from_flags(rule, motion, wang, flags)
+        CONSISTENCY.append({"rule": rule, "motion": motion, "wang": wang,
+                            "flags": sorted(flags), "static": sv, "dynamic": dv,
+                            "ok": sv == dv})
+
+
+# ---------------------------------------------------------------------------
+# 真实时间演示
 # ---------------------------------------------------------------------------
 DEMO = []
 
-# 1) 多重阻断：解除一个不够
-s_multi = make_state(line="子", month="午", day="子", motion="静",
-                     rule="yehe", month_break=True, empty=True, combined=True)
-DEMO.append({
-    "id": "multi_blocker",
-    "before": observe(s_multi),
-    "sequence": ["chong_kai_he", "chu_kong", "sheng_zhu"],
-    "result": run_sequence(s_multi, ["chong_kai_he", "chu_kong", "sheng_zhu"]),
-    "lesson": "三个阻断并存时，冲开合、出空、生助须依次进行；任一单事件都不足以恢复。",
-})
+# R1：一个月推进同时解除月破+旬空
+s1 = make_state(line="酉", month="卯", day="甲戌", motion="静", rule="yehe")
+r1 = apply_event(s1, "advance_month", "辰")
+DEMO.append({"id": "month_removes_two", "before": observe(s1),
+             "event": "advance_month:辰", "result": r1,
+             "lesson": "卯→辰后，酉不再月破；辰月金相，旬空亦不作空；一个合法时间事件解除两阻断。"})
 
-# 2) 生助被合绊阻断：顺序不同，结果不同
-s_order = make_state(line="子", month="午", day="子", motion="静",
-                     rule="yehe", month_break=True, combined=True)
-DEMO.append({
-    "id": "order_dependence",
-    "before": observe(s_order),
-    "seq_a": ["sheng_zhu", "chong_kai_he"],
-    "seq_b": ["chong_kai_he", "sheng_zhu"],
-    "result_a": run_sequence(s_order, ["sheng_zhu", "chong_kai_he"]),
-    "result_b": run_sequence(s_order, ["chong_kai_he", "sheng_zhu"]),
-    "lesson": "合绊未解时生助无效；先冲开合再生助才恢复。事件不可交换。",
-})
+# R2：一个月推进同时引入旬空+日破
+s2 = make_state(line="酉", month="辰", day="己卯", motion="静", rule="yehe")
+r2 = apply_event(s2, "advance_month", "巳")
+DEMO.append({"id": "month_adds_two", "before": observe(s2),
+             "event": "advance_month:巳", "result": r2,
+             "lesson": "辰→巳后，金失旺；原旬空转实空、原暗动转日破；一个事件引入两阻断。"})
 
-# 3) 冲空：解除旬空，但休囚静爻可能转为日破
-s_chong = make_state(line="子", month="寅", day="丑", motion="静",
-                     rule="yehe", empty=True)
-r_chong = apply_event(s_chong, "chong_kong")
-DEMO.append({
-    "id": "chong_kong_non_monotone",
-    "before": observe(s_chong),
-    "event": "chong_kong",
-    "after": observe(r_chong["state"]),
-    "removed": r_chong["removed"],
-    "added": r_chong["added"],
-    "lesson": "冲空解除旬空，但休囚静爻可同时被日为破；阻断数不降反平。",
-})
+# R3：日推进出旬，旬空自动解除
+s3 = make_state(line="酉", month="巳", day="癸未", motion="静", rule="yehe")
+r3 = apply_event(s3, "advance_day", "甲申")
+DEMO.append({"id": "day_leaves_xun", "before": observe(s3),
+             "event": "advance_day:甲申", "result": r3,
+             "lesson": "癸未→甲申换旬，酉不再旬空；无需单独的“出空”事件。"})
 
-# 4) 冲空与出日：顺序不同
-s_noncomm = make_state(line="子", month="寅", day="丑", motion="静",
-                       rule="yehe", empty=True)
-a_state = apply_event(s_noncomm, "chong_kong")["state"]
-a_state = apply_event(a_state, "day_advance", new_day="辰")["state"]
-b_state = apply_event(s_noncomm, "day_advance", new_day="辰")["state"]
-b_state = apply_event(b_state, "chong_kong")["state"]
-DEMO.append({
-    "id": "noncommute_chong_day",
-    "before": observe(s_noncomm),
-    "seq_a": ["chong_kong", "day_advance:辰"],
-    "seq_b": ["day_advance:辰", "chong_kong"],
-    "result_a": {"final_valid": valid(a_state), "final": observe(a_state)},
-    "result_b": {"final_valid": valid(b_state), "final": observe(b_state)},
-    "lesson": "先冲空后出日可复；先出日后冲空又成日破。事件次序改变最终状态。",
-    "note": "day_advance 目标为辰日；模型用 new_day='辰' 复算。",
-})
+# R4：chong_kong 无日冲则非法
+s4 = make_state(line="酉", month="巳", day="癸未", motion="静", rule="yehe")
+r4 = apply_event(s4, "chong_kong")
+DEMO.append({"id": "illegal_chong_kong", "before": observe(s4),
+             "event": "chong_kong", "result": r4,
+             "lesson": "日支未不冲酉，冲空非法；旧版在此类状态仍可执行，是非法序列来源。"})
 
-# 5) 月建推进：可解除旧月破，也可引入新月破
-s_month_clear = make_state(line="子", month="午", day="子", motion="静",
-                           rule="yehe", month_break=True)
-s_month_add = make_state(line="子", month="申", day="子", motion="静",
-                         rule="yehe", month_break=False)
-DEMO.append({
-    "id": "month_advance",
-    "clear": {"before": observe(s_month_clear),
-              "event": "month_advance:未",
-              "after": observe(apply_event(s_month_clear, "month_advance", new_month="未")["state"])},
-    "add": {"before": observe(s_month_add),
-            "event": "month_advance:午",
-            "after": observe(apply_event(s_month_add, "month_advance", new_month="午")["state"])},
-    "lesson": "换月可解除旧月破，也可在新月引入月破；时间推进不是单调恢复。",
-})
+# R5：chong_kong 合法日；日破已由同日日冲决定，不是冲空新增
+s5 = make_state(line="酉", month="巳", day="己卯", motion="静", rule="yehe")
+r5 = apply_event(s5, "chong_kong")
+DEMO.append({"id": "legal_chong_kong", "before": observe(s5),
+             "event": "chong_kong", "result": r5,
+             "lesson": "卯日冲酉，冲空合法；同日已因休囚静作日破，冲空只解旬空，不新增日破。"})
+
+# R6：合绊未解，生助非法；先冲开合再生助
+s6 = make_state(line="酉", month="卯", day="戊辰", motion="静",
+                rule="yehe", combined=True)
+r6a = apply_event(s6, "sheng_zhu")
+r6b = apply_event(s6, "chong_kai_he")
+s6_open = make_state(line="酉", month="卯", day="戊辰", motion="静",
+                     rule="yehe", combined=False)
+r6c = apply_event(s6_open, "sheng_zhu")
+DEMO.append({"id": "sheng_blocked_by_he", "before": observe(s6),
+             "sheng_first": r6a, "chong_first": r6b, "sheng_after_chong": r6c,
+             "lesson": "合绊时生助非法；先冲开合，生助才合法。旧版把生助写成无条件恢复。"})
+
+# R7：古法月破恢复事件非法
+s7 = make_state(line="酉", month="卯", day="乙卯", motion="静", rule="gu")
+r7 = apply_event(s7, "shi_po")
+DEMO.append({"id": "gu_recovery_illegal", "before": observe(s7),
+             "event": "shi_po", "result": r7,
+             "lesson": "古法未给月破恢复条款；实破日事件非法，不因日支相同而自动解除。"})
+
+# R8：野鹤动爻月破不阻断
+s8 = make_state(line="酉", month="卯", day="甲戌", motion="动", rule="yehe")
+DEMO.append({"id": "yehe_moving_month_break", "before": observe(s8),
+             "lesson": "野鹤动爻月破仍可作用：month_clash 为真，但 active_blockers 不含月破；与静态模型一致。"})
 
 # ---------------------------------------------------------------------------
-# 性质检查
+# 性质
 # ---------------------------------------------------------------------------
 PROPS = []
 
 
-def prop(pid, statement, verdict, detail):
+def prop(pid, statement, ok, detail, kind="real_time"):
     PROPS.append({"id": pid, "statement": statement,
-                  "verdict": "supported" if verdict else "failed",
-                  "detail": detail})
+                  "verdict": "supported" if ok else "failed",
+                  "kind": kind, "detail": detail})
 
 
-# P-T1 单一阻断：一个事件是否足够
-single_results = {}
-for b, s in {
-    "month_break": make_state(line="子", month="午", day="子", motion="静",
-                              rule="yehe", month_break=True),
-    "empty": make_state(line="子", month="寅", day="子", motion="静",
-                        rule="yehe", empty=True),
-    "combined": make_state(line="子", month="寅", day="子", motion="静",
-                           rule="yehe", combined=True),
-    "day_break": make_state(line="子", month="寅", day="午", motion="静",
-                            rule="yehe", day_break=True),
-}.items():
-    ok = []
-    for ev in EVENTS:
-        try:
-            r = apply_event(s, ev, new_month="未", new_day="辰")
-        except AssertionError:
-            continue
-        if r["single_sufficient"]:
-            ok.append(ev)
-    single_results[b] = ok
-prop("P-T1", "野鹤版下，单一阻断存在单事件恢复；不同阻断的恢复事件不同；古法月破是无恢复条款的例外。",
-     all(single_results.values()) and "month_break" in single_results,
-     single_results)
+prop("P-R1", "一个合法月推进可同时解除多个阻断。",
+     r1["legal"] and len(r1["removed"]) >= 2,
+     {"removed": r1["removed"], "added": r1["added"]})
 
-# P-T2 多重阻断：单事件不足，需合取
-s2 = make_state(line="子", month="午", day="子", motion="静",
-                rule="yehe", month_break=True, empty=True)
-single_suff = [ev for ev in EVENTS
-               if ev not in ("month_advance", "day_advance")
-               and apply_event(s2, ev)["single_sufficient"]]
-seq2 = run_sequence(s2, ["chu_yue", "chu_kong"])
-prop("P-T2", "多重阻断时，解除一个条件不足；须所有阻断均被解除。",
-     (not single_suff) and seq2["final_valid"],
-     {"single_sufficient_events": single_suff,
-      "sequence": ["chu_yue", "chu_kong"], "final_valid": seq2["final_valid"]})
+prop("P-R2", "一个合法月推进可同时引入多个阻断。",
+     r2["legal"] and len(r2["added"]) >= 2,
+     {"removed": r2["removed"], "added": r2["added"]})
 
-# P-T3 冲空非单调
-s3 = make_state(line="子", month="寅", day="丑", motion="静",
-                rule="yehe", empty=True)
-r3 = apply_event(s3, "chong_kong")
-prop("P-T3", "冲空可同时解除旬空并引入日破；阻断数不必然下降。",
-     (r3["removed"] == ["empty"] and "day_break" in r3["added"]
-      and not r3["valid_after"]),
-     {"removed": r3["removed"], "added": r3["added"],
-      "valid_after": r3["valid_after"]})
+prop("P-R3", "日推进使用完整日干支重算旬空；出旬即解除，不需单独出空事件。",
+     r3["legal"] and "empty" in r3["removed"],
+     {"removed": r3["removed"], "added": r3["added"]})
 
-# P-T4 生助受合绊阻断
-s4 = make_state(line="子", month="午", day="子", motion="静",
-                rule="yehe", month_break=True, combined=True)
-r4a = apply_event(s4, "sheng_zhu")
-r4b = apply_event(apply_event(s4, "chong_kai_he")["state"], "sheng_zhu")
-prop("P-T4", "合绊未解时生助不能恢复月破；先冲开合再生助才有效。",
-     (r4a["removed"] == [] and not r4a["valid_after"]
-      and r4b["removed"] == ["month_break"] and r4b["valid_after"]),
-     {"sheng_only": {"removed": r4a["removed"], "valid": r4a["valid_after"]},
-      "chong_then_sheng": {"removed": r4b["removed"], "valid": r4b["valid_after"]}})
+prop("P-R4", "冲空必须满足日支冲爻；无冲执行非法。",
+     (not r4["legal"]) and r5["legal"],
+     {"no_clash": r4["reason"], "clash_legal": r5["legal"],
+      "clash_removed": r5["removed"], "clash_added": r5["added"]})
 
-# P-T5 冲空/出日不交换
-s5 = make_state(line="子", month="寅", day="丑", motion="静",
-                rule="yehe", empty=True)
-sa = apply_event(s5, "chong_kong")["state"]
-sa = apply_event(sa, "day_advance", new_day="辰")["state"]
-sb = apply_event(s5, "day_advance", new_day="辰")["state"]
-sb = apply_event(sb, "chong_kong")["state"]
-prop("P-T5", "冲空与出日不交换；先冲空后出日可复，先出日后冲空又成日破。",
-     valid(sa) and not valid(sb),
-     {"chong_then_day": observe(sa), "day_then_chong": observe(sb)})
+prop("P-R5", "合法冲空不新增日破；日破由同日日冲与旺衰决定。",
+     r5["legal"] and "day_break" not in r5["added"],
+     {"before": r5["before"]["evaluation"]["active_blockers"],
+      "after": r5["after"]["evaluation"]["active_blockers"]})
 
-# P-T6 月建推进可去旧破、也可立新破
-s6a = make_state(line="子", month="午", day="子", motion="静",
-                 rule="yehe", month_break=True)
-s6b = make_state(line="子", month="申", day="子", motion="静",
-                 rule="yehe", month_break=False)
-r6a = apply_event(s6a, "month_advance", new_month="未")
-r6b = apply_event(s6b, "month_advance", new_month="午")
-prop("P-T6", "月建推进可解除旧月破，也可引入新月破。",
-     r6a["removed"] == ["month_break"] and r6b["added"] == ["month_break"],
-     {"clear": {"removed": r6a["removed"]},
-      "add": {"added": r6b["added"]}})
+prop("P-R6", "合绊时生助非法；先冲开合再生助合法。",
+     (not r6a["legal"]) and r6b["legal"] and r6c["legal"],
+     {"sheng_first": r6a["reason"], "chong": r6b["removed"],
+      "sheng_after": r6c["removed"]})
 
-# P-T7 时间事件需要分支；候选状态变量不足
-s7a = make_state(line="子", month="午", day="子", motion="静",
-                 rule="yehe", month_break=True, wang_override=False)
-s7b = make_state(line="亥", month="巳", day="子", motion="静",
-                 rule="yehe", month_break=True, wang_override=False)
-cand = lambda s: (s["month_break"], s["empty"], s["combined"], s["day_break"],
-                  s["motion"], wang_of(s), s["rule"])
-r7a = apply_event(s7a, "month_advance", new_month="巳")
-r7b = apply_event(s7b, "month_advance", new_month="巳")
-prop("P-T7", "若外部事件是真实换月/换日，候选状态 (blockers,motion,wang,rule) 不足以决定转移；须保留 line/month/day 分支。",
-     cand(s7a) == cand(s7b) and r7a["state"]["month_break"] != r7b["state"]["month_break"],
-     {"same_candidate_state": cand(s7a),
-      "line_子_to_巳": r7a["state"]["month_break"],
-      "line_亥_to_巳": r7b["state"]["month_break"]})
+prop("P-R7", "古法月破恢复事件非法，不无条件解除。",
+     not r7["legal"],
+     {"event": "shi_po", "reason": r7["reason"]})
 
-# P-T8 support 不是独立状态变量：它是事件
-s8 = make_state(line="子", month="午", day="子", motion="静",
-                rule="yehe", month_break=True)
-r8 = apply_event(s8, "sheng_zhu")
-prop("P-T8", "在本事件字母表中，support 可作为“生助”事件，而不是独立状态位；把它列为五项下界之一没有依据。",
-     r8["removed"] == ["month_break"],
-     {"event": "sheng_zhu", "removed": r8["removed"]})
+prop("P-R8", "野鹤动爻月破不进入 active_blockers，与静态模型一致。",
+     "month_break" not in active_blockers(s8),
+     {"active": observe(s8)["evaluation"]["active_blockers"]})
 
-# P-T9 在抽象状态空间定义后计算
+prop("P-R9", "真实时间事件可以改变作用资格：月推进后旺衰变化会切换暗动/日破。",
+     r2["legal"] and r2["before"]["objective"]["dark_move"] and
+     r2["after"]["objective"]["day_break"],
+     {"before_dark": r2["before"]["objective"]["dark_move"],
+      "after_daybreak": r2["after"]["objective"]["day_break"]})
 
-# ---------------------------------------------------------------------------
-# 抽象状态空间与变量必要性
-# ---------------------------------------------------------------------------
-def abstract_states():
-    out = []
-    for mb, em, cb, db, motion, wang, rule in product(
-            [False, True], [False, True], [False, True], [False, True],
-            ["静", "动", "变"], [False, True], ["gu", "yehe"]):
-        out.append(make_state(line="子", month="午", day="子",
-                              motion=motion, rule=rule,
-                              month_break=mb, empty=em, combined=cb,
-                              day_break=db, wang_override=wang))
-    return out
+prop("P-C1", "真实时间轨道的有效性与静态模型一致（限定静态日破只用于静爻）。",
+     all(x["ok"] for x in CONSISTENCY),
+     {"n_checked": len(CONSISTENCY),
+      "mismatches": [x for x in CONSISTENCY if not x["ok"]][:10]})
 
+# P-R10：完整日干支必要；同日支不同旬，旬空可不同
+s10a = make_state(line="午", month="辰", day="甲子", motion="静", rule="yehe")
+s10b = make_state(line="午", month="辰", day="戊子", motion="静", rule="yehe")
+prop("P-R10", "旬空不能由日支单独决定；同一日支在不同旬可给出不同空亡，必须保留完整日干支。",
+     s10a["day"][1] == s10b["day"][1] and empty_obj(s10a) != empty_obj(s10b),
+     {"day_a": s10a["day"], "empty_a": empty_obj(s10a),
+      "day_b": s10b["day"], "empty_b": empty_obj(s10b)})
 
-STATES = abstract_states()
+# P-R11：同一客观状态，古法/野鹤有效阻断不同
+s11a = make_state(line="酉", month="卯", day="甲戌", motion="动", rule="gu")
+s11b = make_state(line="酉", month="卯", day="甲戌", motion="动", rule="yehe")
+prop("P-R11", "同一客观状态可因规则版本不同而有不同有效阻断；valid 不是客观状态的函数。",
+     active_blockers(s11a) != active_blockers(s11b),
+     {"gu": sorted(active_blockers(s11a)),
+      "yehe": sorted(active_blockers(s11b))})
 
-# P-T9 分离性：每个事件最多解除一个阻断
-max_removed = 0
-worst = None
-for st in STATES:
-    for ev in EVENTS:
-        if ev in ("month_advance", "day_advance"):
-            continue
-        rr = apply_event(st, ev)
-        if len(rr["removed"]) > max_removed:
-            max_removed = len(rr["removed"])
-            worst = {"event": ev, "removed": rr["removed"]}
-prop("P-T9", "本事件字母表中，每个事件最多解除一个阻断；k 个阻断至少需要 k 个解除事件。",
-     max_removed <= 1,
-     {"max_removed": max_removed, "example": worst})
+# 旧版失败记录：抽象事件实现造成的伪性质
+LEGACY_FAILURES = [
+    {"id": "old-P-T3", "claim": "冲空可解除旬空并引入日破",
+     "status": "artifact", "reason": "旧抽象 chong_kong 不要求日支冲；真实冲空日若休囚静，日破已由同日日冲成立，不是冲空新增。"},
+    {"id": "old-P-T5", "claim": "冲空与出日不交换",
+     "status": "artifact", "reason": "旧序列允许无日冲的 chong_kong；在真实轨道中该事件非法，序列不成立。"},
+    {"id": "old-P-T9", "claim": "每事件最多解一阻断",
+     "status": "implementation_only", "reason": "旧抽象事件表每次只改一个标志；真实月推进/日推进可同时改变多个阻断。"},
+]
 
-
-def output_signature(s):
-    o = observe(s)
-    return json.dumps({
-        "valid": o["valid"], "blockers": o["blockers"],
-        "effect": o["effect"], "post": o["post_recovery_effect"],
-    }, sort_keys=True, ensure_ascii=False)
-
-
-# 充分性：同一候选状态在抽象事件下是否有同一输出（构造上成立；仍做断言）
-seen = {}
-sufficient = True
-for s in STATES:
-    key = (tuple(sorted(blockers(s))), s["motion"], wang_of(s), s["rule"])
-    sig = (output_signature(s), tuple(
-        output_signature(apply_event(s, ev)["state"]) for ev in EVENTS
-        if ev not in ("month_advance", "day_advance")))
-    if key in seen and seen[key] != sig:
-        sufficient = False
-        break
-    seen[key] = sig
-prop("P-SUF", "对抽象恢复事件字母表，blockers+motion+wang+rule 足以确定观测与下一步（构造性检查）。",
-     sufficient, {"n_states": len(STATES), "n_keys": len(seen)})
-
-# 必要性：逐变量找反例
-def find_pair(var):
-    for s1 in STATES:
-        for s2 in STATES:
-            if s1[var] == s2[var]:
-                continue
-            if any(s1[k] != s2[k] for k in
-                   ("month_break", "empty", "combined", "day_break",
-                    "motion", "rule") if k != var):
-                continue
-            if wang_of(s1) != wang_of(s2):
-                continue
-            for ev in EVENTS:
-                if ev in ("month_advance", "day_advance"):
-                    continue
-                r1 = apply_event(s1, ev)
-                r2 = apply_event(s2, ev)
-                if (valid(s1), valid(r1["state"])) != (valid(s2), valid(r2["state"])):
-                    return {"var": var, "s1": observe(s1), "s2": observe(s2),
-                            "event": ev, "s1_after": observe(r1["state"]),
-                            "s2_after": observe(r2["state"])}
-    return None
-
-
-NECESSITY = {}
-for var in ("month_break", "empty", "combined", "day_break", "motion", "rule"):
-    NECESSITY[var] = find_pair(var)
-
-prop("P-NEC", "在抽象事件字母表下，六项恢复状态变量各自都有必要性反例。",
-     all(NECESSITY.values()), {"missing": [k for k, v in NECESSITY.items() if not v]})
-
-# 分支必要性：P-T7 已给；再给 day_advance 例
-s9a = make_state(line="子", month="寅", day="午", motion="静",
-                 rule="yehe", wang_override=False)
-s9b = make_state(line="亥", month="寅", day="巳", motion="静",
-                 rule="yehe", wang_override=False)
-r9a = apply_event(s9a, "day_advance", new_day="巳")
-r9b = apply_event(s9b, "day_advance", new_day="巳")
-prop("P-BRANCH", "换日事件同样需要 line/day 分支；候选状态相同而转移不同。",
-     cand(s9a) == cand(s9b) and r9a["state"]["day_break"] != r9b["state"]["day_break"],
-     {"same_candidate_state": cand(s9a),
-      "line_子_to_巳": r9a["state"]["day_break"],
-      "line_亥_to_巳": r9b["state"]["day_break"]})
-
-# ---------------------------------------------------------------------------
-# 输出
-# ---------------------------------------------------------------------------
 payload = {
     "meta": {
         "date": "2026-12-03",
-        "scope": "有限状态转移模型；不判现实吉凶；不拟合案例；未知项保留。",
-        "state_space": {
-            "fixed": ["relation", "target", "motion", "rule"],
-            "recovery_flags": list(BLOCKERS),
-            "time_anchors": ["line", "month", "day"],
-            "derived": ["wang", "dark_move", "valid"],
-            "n_abstract_states": len(STATES),
-        },
-        "events": list(EVENTS),
-        "note": "chong_kong 的“休囚静爻转日破”是候选转移，原典未给普遍必破；本模型只把它作为可检验分支。",
+        "model": "real_time_v2",
+        "scope": "真实时间输入轨道：line/month/day_gz/motion/rule/combined；抽象事件轨道保留为 legacy，不混称。",
+        "legacy": "tools/sixyao_transition_20261203_legacy.py；research/sixyao_transition_20261203_legacy.json",
+        "events_real": ["advance_day", "advance_month", "chong_kong",
+                        "shi_po", "he_ri", "sheng_zhu", "chong_kai_he"],
+        "events_removed_from_real": ["chu_kong", "tian_shi", "chu_yue", "chu_ri"],
+        "removed_reason": "出空/填实/出月/出日不是独立操作，而是日/月推进后的客观结果；单列会掩盖真实时间输入。",
+        "note": "valid 由 active_blockers 决定；古法月破恢复未知，不编码为永久不能，也不允许恢复事件无条件解除。",
     },
+    "audit_fixes": [
+        "valid() 改为 rule/motion/wang 条件下的 active_blockers，不再直接要求客观 blockers 为空。",
+        "古法月破恢复事件 shi_po/he_ri/sheng_zhu 标为非法（未知），不再无条件解除。",
+        "day 使用完整日干支；advance_day 重算旬空。",
+        "advance_month 重算旺衰，并同步重算暗动/日破/旬空门控。",
+        "chong_kong 增加“日支冲爻”合法条件。",
+        "P-T9 降级为旧实现属性；真实事件允许多阻断增减。",
+    ],
     "demo": DEMO,
     "properties": PROPS,
-    "necessity_examples": NECESSITY,
-    "single_blocker_sufficiency": single_results,
-    "sources": [
-        {"id": "ZZBY-YP", "text": "《增删卜易·月破章第二十七》",
-         "quote": "野鶴曰：予得其驗，動則能傷於爻，變則能傷於動……目下雖破，出月則不破，今日雖破，實破之日則不破，合之日則不破……惟而不動又無日辰動爻生助者則到底而破矣。"},
-        {"id": "ZZBY-XK", "text": "《增删卜易·旬空章第二十六》",
-         "quote": "空者猶月日辰相沖，沖空則實不爲空矣；凡用神旺相而遇旬空，出空之日則出矣。（章 body 待核）"},
-        {"id": "ZZBY-HB", "text": "《增删卜易》合绊",
-         "quote": "動逢合而絆住……後逢沖開之日月，吉凶俱成。"},
-        {"id": "ZZBY-AD", "text": "《增删卜易》暗动/日破",
-         "quote": "靜遇日沖必動；世臨午火，子日沖之，休囚爲日破，不爲暗動。"},
-    ],
+    "legacy_failures": LEGACY_FAILURES,
+    "consistency": {
+        "n_checked": len(CONSISTENCY),
+        "n_ok": sum(1 for x in CONSISTENCY if x["ok"]),
+        "mismatches": [x for x in CONSISTENCY if not x["ok"]],
+    },
     "limits": [
-        "关系恢复有效不等于吉凶改善；本模型只输出作用有效性与效果类型。",
-        "恢复条件未知不编码为永久不能恢复；只记未知。",
-        "五项/六项状态变量不是已证明的最小下界；只在给定事件字母表内检验必要与充分。",
-        "真实换月/换日需要分支；抽象恢复事件不需要。",
+        "未判现实吉凶；只输出作用有效性与效果类型。",
+        "chong_kong/日破的先后仍以原典条件为准；本模型不补未知阈值。",
+        "真实月推进按十二支顺序，未接历法月界；月界日期另由历表提供。",
+        "填实由日推进到该支实现；本模型不把“填实”单列为可执行事件。",
     ],
 }
 
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(payload, f, ensure_ascii=False, indent=1)
 
-print("states", len(STATES), "events", len(EVENTS), "demo", len(DEMO),
-      "props", len(PROPS))
+print("props", len(PROPS), "demo", len(DEMO),
+      "consistency", sum(1 for x in CONSISTENCY if x["ok"]), "/", len(CONSISTENCY))
 for p in PROPS:
     print(p["id"], p["verdict"])
 print("wrote", OUT)

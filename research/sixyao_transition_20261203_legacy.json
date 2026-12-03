@@ -1,0 +1,1137 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "scope": "有限状态转移模型；不判现实吉凶；不拟合案例；未知项保留。",
+  "state_space": {
+   "fixed": [
+    "relation",
+    "target",
+    "motion",
+    "rule"
+   ],
+   "recovery_flags": [
+    "month_break",
+    "empty",
+    "combined",
+    "day_break"
+   ],
+   "time_anchors": [
+    "line",
+    "month",
+    "day"
+   ],
+   "derived": [
+    "wang",
+    "dark_move",
+    "valid"
+   ],
+   "n_abstract_states": 192
+  },
+  "events": [
+   "month_advance",
+   "day_advance",
+   "chong_kong",
+   "chu_kong",
+   "tian_shi",
+   "chu_yue",
+   "shi_po",
+   "he_ri",
+   "sheng_zhu",
+   "chong_kai_he",
+   "chu_ri"
+  ],
+  "note": "chong_kong 的“休囚静爻转日破”是候选转移，原典未给普遍必破；本模型只把它作为可检验分支。"
+ },
+ "demo": [
+  {
+   "id": "multi_blocker",
+   "before": {
+    "valid": false,
+    "blockers": [
+     "combined",
+     "empty",
+     "month_break"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "原效",
+    "recoveries": {
+     "month_break": [
+      "出月",
+      "实破日",
+      "合日",
+      "生助（需无合绊）"
+     ],
+     "empty": [
+      "出空",
+      "冲空",
+      "填实"
+     ],
+     "combined": [
+      "冲开合"
+     ]
+    }
+   },
+   "sequence": [
+    "chong_kai_he",
+    "chu_kong",
+    "sheng_zhu"
+   ],
+   "result": {
+    "steps": [
+     {
+      "event": "chong_kai_he",
+      "removed": [
+       "combined"
+      ],
+      "added": [],
+      "valid_before": false,
+      "valid_after": false
+     },
+     {
+      "event": "chu_kong",
+      "removed": [
+       "empty"
+      ],
+      "added": [],
+      "valid_before": false,
+      "valid_after": false
+     },
+     {
+      "event": "sheng_zhu",
+      "removed": [
+       "month_break"
+      ],
+      "added": [],
+      "valid_before": false,
+      "valid_after": true
+     }
+    ],
+    "final_valid": true,
+    "states": [
+     {
+      "valid": false,
+      "blockers": [
+       "combined",
+       "empty",
+       "month_break"
+      ],
+      "wang": false,
+      "dark_move": false,
+      "effect": "无效",
+      "post_recovery_effect": "原效",
+      "recoveries": {
+       "month_break": [
+        "出月",
+        "实破日",
+        "合日",
+        "生助（需无合绊）"
+       ],
+       "empty": [
+        "出空",
+        "冲空",
+        "填实"
+       ],
+       "combined": [
+        "冲开合"
+       ]
+      }
+     },
+     {
+      "valid": false,
+      "blockers": [
+       "empty",
+       "month_break"
+      ],
+      "wang": false,
+      "dark_move": false,
+      "effect": "无效",
+      "post_recovery_effect": "原效",
+      "recoveries": {
+       "month_break": [
+        "出月",
+        "实破日",
+        "合日",
+        "生助（需无合绊）"
+       ],
+       "empty": [
+        "出空",
+        "冲空",
+        "填实"
+       ]
+      }
+     },
+     {
+      "valid": false,
+      "blockers": [
+       "month_break"
+      ],
+      "wang": false,
+      "dark_move": false,
+      "effect": "无效",
+      "post_recovery_effect": "原效",
+      "recoveries": {
+       "month_break": [
+        "出月",
+        "实破日",
+        "合日",
+        "生助（需无合绊）"
+       ]
+      }
+     },
+     {
+      "valid": true,
+      "blockers": [],
+      "wang": false,
+      "dark_move": false,
+      "effect": "原效",
+      "post_recovery_effect": "不适用（当前有效）",
+      "recoveries": {}
+     }
+    ]
+   },
+   "lesson": "三个阻断并存时，冲开合、出空、生助须依次进行；任一单事件都不足以恢复。"
+  },
+  {
+   "id": "order_dependence",
+   "before": {
+    "valid": false,
+    "blockers": [
+     "combined",
+     "month_break"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "原效",
+    "recoveries": {
+     "month_break": [
+      "出月",
+      "实破日",
+      "合日",
+      "生助（需无合绊）"
+     ],
+     "combined": [
+      "冲开合"
+     ]
+    }
+   },
+   "seq_a": [
+    "sheng_zhu",
+    "chong_kai_he"
+   ],
+   "seq_b": [
+    "chong_kai_he",
+    "sheng_zhu"
+   ],
+   "result_a": {
+    "steps": [
+     {
+      "event": "sheng_zhu",
+      "removed": [],
+      "added": [],
+      "valid_before": false,
+      "valid_after": false
+     },
+     {
+      "event": "chong_kai_he",
+      "removed": [
+       "combined"
+      ],
+      "added": [],
+      "valid_before": false,
+      "valid_after": false
+     }
+    ],
+    "final_valid": false,
+    "states": [
+     {
+      "valid": false,
+      "blockers": [
+       "combined",
+       "month_break"
+      ],
+      "wang": false,
+      "dark_move": false,
+      "effect": "无效",
+      "post_recovery_effect": "原效",
+      "recoveries": {
+       "month_break": [
+        "出月",
+        "实破日",
+        "合日",
+        "生助（需无合绊）"
+       ],
+       "combined": [
+        "冲开合"
+       ]
+      }
+     },
+     {
+      "valid": false,
+      "blockers": [
+       "combined",
+       "month_break"
+      ],
+      "wang": false,
+      "dark_move": false,
+      "effect": "无效",
+      "post_recovery_effect": "原效",
+      "recoveries": {
+       "month_break": [
+        "出月",
+        "实破日",
+        "合日",
+        "生助（需无合绊）"
+       ],
+       "combined": [
+        "冲开合"
+       ]
+      }
+     },
+     {
+      "valid": false,
+      "blockers": [
+       "month_break"
+      ],
+      "wang": false,
+      "dark_move": false,
+      "effect": "无效",
+      "post_recovery_effect": "原效",
+      "recoveries": {
+       "month_break": [
+        "出月",
+        "实破日",
+        "合日",
+        "生助（需无合绊）"
+       ]
+      }
+     }
+    ]
+   },
+   "result_b": {
+    "steps": [
+     {
+      "event": "chong_kai_he",
+      "removed": [
+       "combined"
+      ],
+      "added": [],
+      "valid_before": false,
+      "valid_after": false
+     },
+     {
+      "event": "sheng_zhu",
+      "removed": [
+       "month_break"
+      ],
+      "added": [],
+      "valid_before": false,
+      "valid_after": true
+     }
+    ],
+    "final_valid": true,
+    "states": [
+     {
+      "valid": false,
+      "blockers": [
+       "combined",
+       "month_break"
+      ],
+      "wang": false,
+      "dark_move": false,
+      "effect": "无效",
+      "post_recovery_effect": "原效",
+      "recoveries": {
+       "month_break": [
+        "出月",
+        "实破日",
+        "合日",
+        "生助（需无合绊）"
+       ],
+       "combined": [
+        "冲开合"
+       ]
+      }
+     },
+     {
+      "valid": false,
+      "blockers": [
+       "month_break"
+      ],
+      "wang": false,
+      "dark_move": false,
+      "effect": "无效",
+      "post_recovery_effect": "原效",
+      "recoveries": {
+       "month_break": [
+        "出月",
+        "实破日",
+        "合日",
+        "生助（需无合绊）"
+       ]
+      }
+     },
+     {
+      "valid": true,
+      "blockers": [],
+      "wang": false,
+      "dark_move": false,
+      "effect": "原效",
+      "post_recovery_effect": "不适用（当前有效）",
+      "recoveries": {}
+     }
+    ]
+   },
+   "lesson": "合绊未解时生助无效；先冲开合再生助才恢复。事件不可交换。"
+  },
+  {
+   "id": "chong_kong_non_monotone",
+   "before": {
+    "valid": false,
+    "blockers": [
+     "empty"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "原效",
+    "recoveries": {
+     "empty": [
+      "出空",
+      "冲空",
+      "填实"
+     ]
+    }
+   },
+   "event": "chong_kong",
+   "after": {
+    "valid": false,
+    "blockers": [
+     "day_break"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "回到原静爻状态",
+    "recoveries": {
+     "day_break": [
+      "出日"
+     ]
+    }
+   },
+   "removed": [
+    "empty"
+   ],
+   "added": [
+    "day_break"
+   ],
+   "lesson": "冲空解除旬空，但休囚静爻可同时被日为破；阻断数不降反平。"
+  },
+  {
+   "id": "noncommute_chong_day",
+   "before": {
+    "valid": false,
+    "blockers": [
+     "empty"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "原效",
+    "recoveries": {
+     "empty": [
+      "出空",
+      "冲空",
+      "填实"
+     ]
+    }
+   },
+   "seq_a": [
+    "chong_kong",
+    "day_advance:辰"
+   ],
+   "seq_b": [
+    "day_advance:辰",
+    "chong_kong"
+   ],
+   "result_a": {
+    "final_valid": true,
+    "final": {
+     "valid": true,
+     "blockers": [],
+     "wang": false,
+     "dark_move": false,
+     "effect": "原效",
+     "post_recovery_effect": "不适用（当前有效）",
+     "recoveries": {}
+    }
+   },
+   "result_b": {
+    "final_valid": false,
+    "final": {
+     "valid": false,
+     "blockers": [
+      "day_break"
+     ],
+     "wang": false,
+     "dark_move": false,
+     "effect": "无效",
+     "post_recovery_effect": "回到原静爻状态",
+     "recoveries": {
+      "day_break": [
+       "出日"
+      ]
+     }
+    }
+   },
+   "lesson": "先冲空后出日可复；先出日后冲空又成日破。事件次序改变最终状态。",
+   "note": "day_advance 目标为辰日；模型用 new_day='辰' 复算。"
+  },
+  {
+   "id": "month_advance",
+   "clear": {
+    "before": {
+     "valid": false,
+     "blockers": [
+      "month_break"
+     ],
+     "wang": false,
+     "dark_move": false,
+     "effect": "无效",
+     "post_recovery_effect": "原效",
+     "recoveries": {
+      "month_break": [
+       "出月",
+       "实破日",
+       "合日",
+       "生助（需无合绊）"
+      ]
+     }
+    },
+    "event": "month_advance:未",
+    "after": {
+     "valid": true,
+     "blockers": [],
+     "wang": false,
+     "dark_move": false,
+     "effect": "原效",
+     "post_recovery_effect": "不适用（当前有效）",
+     "recoveries": {}
+    }
+   },
+   "add": {
+    "before": {
+     "valid": true,
+     "blockers": [],
+     "wang": true,
+     "dark_move": false,
+     "effect": "原效",
+     "post_recovery_effect": "不适用（当前有效）",
+     "recoveries": {}
+    },
+    "event": "month_advance:午",
+    "after": {
+     "valid": false,
+     "blockers": [
+      "month_break"
+     ],
+     "wang": false,
+     "dark_move": false,
+     "effect": "无效",
+     "post_recovery_effect": "原效",
+     "recoveries": {
+      "month_break": [
+       "出月",
+       "实破日",
+       "合日",
+       "生助（需无合绊）"
+      ]
+     }
+    }
+   },
+   "lesson": "换月可解除旧月破，也可在新月引入月破；时间推进不是单调恢复。"
+  }
+ ],
+ "properties": [
+  {
+   "id": "P-T1",
+   "statement": "野鹤版下，单一阻断存在单事件恢复；不同阻断的恢复事件不同；古法月破是无恢复条款的例外。",
+   "verdict": "supported",
+   "detail": {
+    "month_break": [
+     "month_advance",
+     "chu_yue",
+     "shi_po",
+     "he_ri",
+     "sheng_zhu"
+    ],
+    "empty": [
+     "chu_kong",
+     "tian_shi"
+    ],
+    "combined": [
+     "chong_kai_he"
+    ],
+    "day_break": [
+     "day_advance",
+     "chu_ri"
+    ]
+   }
+  },
+  {
+   "id": "P-T2",
+   "statement": "多重阻断时，解除一个条件不足；须所有阻断均被解除。",
+   "verdict": "supported",
+   "detail": {
+    "single_sufficient_events": [],
+    "sequence": [
+     "chu_yue",
+     "chu_kong"
+    ],
+    "final_valid": true
+   }
+  },
+  {
+   "id": "P-T3",
+   "statement": "冲空可同时解除旬空并引入日破；阻断数不必然下降。",
+   "verdict": "supported",
+   "detail": {
+    "removed": [
+     "empty"
+    ],
+    "added": [
+     "day_break"
+    ],
+    "valid_after": false
+   }
+  },
+  {
+   "id": "P-T4",
+   "statement": "合绊未解时生助不能恢复月破；先冲开合再生助才有效。",
+   "verdict": "supported",
+   "detail": {
+    "sheng_only": {
+     "removed": [],
+     "valid": false
+    },
+    "chong_then_sheng": {
+     "removed": [
+      "month_break"
+     ],
+     "valid": true
+    }
+   }
+  },
+  {
+   "id": "P-T5",
+   "statement": "冲空与出日不交换；先冲空后出日可复，先出日后冲空又成日破。",
+   "verdict": "supported",
+   "detail": {
+    "chong_then_day": {
+     "valid": true,
+     "blockers": [],
+     "wang": false,
+     "dark_move": false,
+     "effect": "原效",
+     "post_recovery_effect": "不适用（当前有效）",
+     "recoveries": {}
+    },
+    "day_then_chong": {
+     "valid": false,
+     "blockers": [
+      "day_break"
+     ],
+     "wang": false,
+     "dark_move": false,
+     "effect": "无效",
+     "post_recovery_effect": "回到原静爻状态",
+     "recoveries": {
+      "day_break": [
+       "出日"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "P-T6",
+   "statement": "月建推进可解除旧月破，也可引入新月破。",
+   "verdict": "supported",
+   "detail": {
+    "clear": {
+     "removed": [
+      "month_break"
+     ]
+    },
+    "add": {
+     "added": [
+      "month_break"
+     ]
+    }
+   }
+  },
+  {
+   "id": "P-T7",
+   "statement": "若外部事件是真实换月/换日，候选状态 (blockers,motion,wang,rule) 不足以决定转移；须保留 line/month/day 分支。",
+   "verdict": "supported",
+   "detail": {
+    "same_candidate_state": [
+     true,
+     false,
+     false,
+     false,
+     "静",
+     false,
+     "yehe"
+    ],
+    "line_子_to_巳": false,
+    "line_亥_to_巳": true
+   }
+  },
+  {
+   "id": "P-T8",
+   "statement": "在本事件字母表中，support 可作为“生助”事件，而不是独立状态位；把它列为五项下界之一没有依据。",
+   "verdict": "supported",
+   "detail": {
+    "event": "sheng_zhu",
+    "removed": [
+     "month_break"
+    ]
+   }
+  },
+  {
+   "id": "P-T9",
+   "statement": "本事件字母表中，每个事件最多解除一个阻断；k 个阻断至少需要 k 个解除事件。",
+   "verdict": "supported",
+   "detail": {
+    "max_removed": 1,
+    "example": {
+     "event": "chu_ri",
+     "removed": [
+      "day_break"
+     ]
+    }
+   }
+  },
+  {
+   "id": "P-SUF",
+   "statement": "对抽象恢复事件字母表，blockers+motion+wang+rule 足以确定观测与下一步（构造性检查）。",
+   "verdict": "supported",
+   "detail": {
+    "n_states": 192,
+    "n_keys": 192
+   }
+  },
+  {
+   "id": "P-NEC",
+   "statement": "在抽象事件字母表下，六项恢复状态变量各自都有必要性反例。",
+   "verdict": "supported",
+   "detail": {
+    "missing": []
+   }
+  },
+  {
+   "id": "P-BRANCH",
+   "statement": "换日事件同样需要 line/day 分支；候选状态相同而转移不同。",
+   "verdict": "supported",
+   "detail": {
+    "same_candidate_state": [
+     false,
+     false,
+     false,
+     true,
+     "静",
+     false,
+     "yehe"
+    ],
+    "line_子_to_巳": false,
+    "line_亥_to_巳": true
+   }
+  }
+ ],
+ "necessity_examples": {
+  "month_break": {
+   "var": "month_break",
+   "s1": {
+    "valid": true,
+    "blockers": [],
+    "wang": false,
+    "dark_move": false,
+    "effect": "原效",
+    "post_recovery_effect": "不适用（当前有效）",
+    "recoveries": {}
+   },
+   "s2": {
+    "valid": false,
+    "blockers": [
+     "month_break"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "未知（月破未给恢复）",
+    "recoveries": {
+     "month_break": [
+      "未知（诸书未给恢复）"
+     ]
+    }
+   },
+   "event": "chong_kong",
+   "s1_after": {
+    "valid": true,
+    "blockers": [],
+    "wang": false,
+    "dark_move": false,
+    "effect": "原效",
+    "post_recovery_effect": "不适用（当前有效）",
+    "recoveries": {}
+   },
+   "s2_after": {
+    "valid": false,
+    "blockers": [
+     "month_break"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "未知（月破未给恢复）",
+    "recoveries": {
+     "month_break": [
+      "未知（诸书未给恢复）"
+     ]
+    }
+   }
+  },
+  "empty": {
+   "var": "empty",
+   "s1": {
+    "valid": true,
+    "blockers": [],
+    "wang": false,
+    "dark_move": false,
+    "effect": "原效",
+    "post_recovery_effect": "不适用（当前有效）",
+    "recoveries": {}
+   },
+   "s2": {
+    "valid": false,
+    "blockers": [
+     "empty"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "原效",
+    "recoveries": {
+     "empty": [
+      "出空",
+      "冲空",
+      "填实"
+     ]
+    }
+   },
+   "event": "chong_kong",
+   "s1_after": {
+    "valid": true,
+    "blockers": [],
+    "wang": false,
+    "dark_move": false,
+    "effect": "原效",
+    "post_recovery_effect": "不适用（当前有效）",
+    "recoveries": {}
+   },
+   "s2_after": {
+    "valid": false,
+    "blockers": [
+     "day_break"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "回到原静爻状态",
+    "recoveries": {
+     "day_break": [
+      "出日"
+     ]
+    }
+   }
+  },
+  "combined": {
+   "var": "combined",
+   "s1": {
+    "valid": true,
+    "blockers": [],
+    "wang": false,
+    "dark_move": false,
+    "effect": "原效",
+    "post_recovery_effect": "不适用（当前有效）",
+    "recoveries": {}
+   },
+   "s2": {
+    "valid": false,
+    "blockers": [
+     "combined"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "原效",
+    "recoveries": {
+     "combined": [
+      "冲开合"
+     ]
+    }
+   },
+   "event": "chong_kong",
+   "s1_after": {
+    "valid": true,
+    "blockers": [],
+    "wang": false,
+    "dark_move": false,
+    "effect": "原效",
+    "post_recovery_effect": "不适用（当前有效）",
+    "recoveries": {}
+   },
+   "s2_after": {
+    "valid": false,
+    "blockers": [
+     "combined"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "原效",
+    "recoveries": {
+     "combined": [
+      "冲开合"
+     ]
+    }
+   }
+  },
+  "day_break": {
+   "var": "day_break",
+   "s1": {
+    "valid": true,
+    "blockers": [],
+    "wang": false,
+    "dark_move": false,
+    "effect": "原效",
+    "post_recovery_effect": "不适用（当前有效）",
+    "recoveries": {}
+   },
+   "s2": {
+    "valid": false,
+    "blockers": [
+     "day_break"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "回到原静爻状态",
+    "recoveries": {
+     "day_break": [
+      "出日"
+     ]
+    }
+   },
+   "event": "chong_kong",
+   "s1_after": {
+    "valid": true,
+    "blockers": [],
+    "wang": false,
+    "dark_move": false,
+    "effect": "原效",
+    "post_recovery_effect": "不适用（当前有效）",
+    "recoveries": {}
+   },
+   "s2_after": {
+    "valid": false,
+    "blockers": [
+     "day_break"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "回到原静爻状态",
+    "recoveries": {
+     "day_break": [
+      "出日"
+     ]
+    }
+   }
+  },
+  "motion": {
+   "var": "motion",
+   "s1": {
+    "valid": false,
+    "blockers": [
+     "empty"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "原效",
+    "recoveries": {
+     "empty": [
+      "出空",
+      "冲空",
+      "填实"
+     ]
+    }
+   },
+   "s2": {
+    "valid": false,
+    "blockers": [
+     "empty"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "原效",
+    "recoveries": {
+     "empty": [
+      "出空",
+      "冲空",
+      "填实"
+     ]
+    }
+   },
+   "event": "chong_kong",
+   "s1_after": {
+    "valid": false,
+    "blockers": [
+     "day_break"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "回到原静爻状态",
+    "recoveries": {
+     "day_break": [
+      "出日"
+     ]
+    }
+   },
+   "s2_after": {
+    "valid": true,
+    "blockers": [],
+    "wang": false,
+    "dark_move": false,
+    "effect": "原效",
+    "post_recovery_effect": "不适用（当前有效）",
+    "recoveries": {}
+   }
+  },
+  "rule": {
+   "var": "rule",
+   "s1": {
+    "valid": false,
+    "blockers": [
+     "month_break"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "未知（月破未给恢复）",
+    "recoveries": {
+     "month_break": [
+      "未知（诸书未给恢复）"
+     ]
+    }
+   },
+   "s2": {
+    "valid": false,
+    "blockers": [
+     "month_break"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "原效",
+    "recoveries": {
+     "month_break": [
+      "出月",
+      "实破日",
+      "合日",
+      "生助（需无合绊）"
+     ]
+    }
+   },
+   "event": "sheng_zhu",
+   "s1_after": {
+    "valid": false,
+    "blockers": [
+     "month_break"
+    ],
+    "wang": false,
+    "dark_move": false,
+    "effect": "无效",
+    "post_recovery_effect": "未知（月破未给恢复）",
+    "recoveries": {
+     "month_break": [
+      "未知（诸书未给恢复）"
+     ]
+    }
+   },
+   "s2_after": {
+    "valid": true,
+    "blockers": [],
+    "wang": false,
+    "dark_move": false,
+    "effect": "原效",
+    "post_recovery_effect": "不适用（当前有效）",
+    "recoveries": {}
+   }
+  }
+ },
+ "single_blocker_sufficiency": {
+  "month_break": [
+   "month_advance",
+   "chu_yue",
+   "shi_po",
+   "he_ri",
+   "sheng_zhu"
+  ],
+  "empty": [
+   "chu_kong",
+   "tian_shi"
+  ],
+  "combined": [
+   "chong_kai_he"
+  ],
+  "day_break": [
+   "day_advance",
+   "chu_ri"
+  ]
+ },
+ "sources": [
+  {
+   "id": "ZZBY-YP",
+   "text": "《增删卜易·月破章第二十七》",
+   "quote": "野鶴曰：予得其驗，動則能傷於爻，變則能傷於動……目下雖破，出月則不破，今日雖破，實破之日則不破，合之日則不破……惟而不動又無日辰動爻生助者則到底而破矣。"
+  },
+  {
+   "id": "ZZBY-XK",
+   "text": "《增删卜易·旬空章第二十六》",
+   "quote": "空者猶月日辰相沖，沖空則實不爲空矣；凡用神旺相而遇旬空，出空之日則出矣。（章 body 待核）"
+  },
+  {
+   "id": "ZZBY-HB",
+   "text": "《增删卜易》合绊",
+   "quote": "動逢合而絆住……後逢沖開之日月，吉凶俱成。"
+  },
+  {
+   "id": "ZZBY-AD",
+   "text": "《增删卜易》暗动/日破",
+   "quote": "靜遇日沖必動；世臨午火，子日沖之，休囚爲日破，不爲暗動。"
+  }
+ ],
+ "limits": [
+  "关系恢复有效不等于吉凶改善；本模型只输出作用有效性与效果类型。",
+  "恢复条件未知不编码为永久不能恢复；只记未知。",
+  "五项/六项状态变量不是已证明的最小下界；只在给定事件字母表内检验必要与充分。",
+  "真实换月/换日需要分支；抽象恢复事件不需要。"
+ ]
+}

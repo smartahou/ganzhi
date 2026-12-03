@@ -1,0 +1,549 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "source": "research/原典/增刪卜易_wikisource_raw_20260616.txt",
+  "policy": "只索引结构；不抽取原文；不生成新案例。"
+ },
+ "summary": {
+  "n_chapters": 36,
+  "n_used": 8,
+  "n_placeholder": 25,
+  "n_candidate_new": 0,
+  "n_toc_only": 3,
+  "source_sha256": "897f963b938ec4582bc892465301b831a6439216f317841f44b888117704ca07",
+  "note": "candidate_new 仅指当前转录本有正文且未在 v3 使用的章；placeholder 表示正文未随本转录本提供。"
+ },
+ "chapters": [
+  {
+   "title": "八卦章第一",
+   "titles": [
+    "八卦章第一",
+    "八卦章第一"
+   ],
+   "base": "八卦章",
+   "line": 127,
+   "char_start": 3218,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "八宮章第三",
+   "titles": [
+    "八宮章第三"
+   ],
+   "base": "八宮章",
+   "line": 129,
+   "char_start": 3232,
+   "placeholder": false,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "toc_only"
+  },
+  {
+   "title": "渾天甲子章第四",
+   "titles": [
+    "渾天甲子章第四",
+    "渾天甲子章第四"
+   ],
+   "base": "渾天甲子章",
+   "line": 130,
+   "char_start": 3239,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "六親歌章第五",
+   "titles": [
+    "六親歌章第五",
+    "六親歌章第五"
+   ],
+   "base": "六親歌章",
+   "line": 131,
+   "char_start": 3248,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "世應章第六",
+   "titles": [
+    "世應章第六",
+    "世應章第六"
+   ],
+   "base": "世應章",
+   "line": 132,
+   "char_start": 3256,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "動變章第七",
+   "titles": [
+    "動變章第七",
+    "動變章第七"
+   ],
+   "base": "動變章",
+   "line": 133,
+   "char_start": 3263,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 1,
+   "v3_clean": 0,
+   "status": "used"
+  },
+  {
+   "title": "用神章第八",
+   "titles": [
+    "用神章第八",
+    "用神章第八"
+   ],
+   "base": "用神章",
+   "line": 134,
+   "char_start": 3270,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 7,
+   "v3_clean": 1,
+   "status": "used"
+  },
+  {
+   "title": "用神元神忌神仇神章第九",
+   "titles": [
+    "用神元神忌神仇神章第九",
+    "用神元神忌神仇神章第九"
+   ],
+   "base": "用神元神忌神仇神章",
+   "line": 135,
+   "char_start": 3277,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "元神忌神衰旺章第十",
+   "titles": [
+    "元神忌神衰旺章第十",
+    "元神忌神衰旺章第十"
+   ],
+   "base": "元神忌神衰旺章",
+   "line": 136,
+   "char_start": 3290,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "五行相生章第十一",
+   "titles": [
+    "五行相生章第十一",
+    "五行相生章第十一"
+   ],
+   "base": "五行相生章",
+   "line": 137,
+   "char_start": 3301,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "五行相克章第十二",
+   "titles": [
+    "五行相克章第十二",
+    "五行相克章第十二"
+   ],
+   "base": "五行相克章",
+   "line": 138,
+   "char_start": 3311,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "克處逢生章第十三",
+   "titles": [
+    "克處逢生章第十三",
+    "克處逢生章第十三"
+   ],
+   "base": "克處逢生章",
+   "line": 139,
+   "char_start": 3321,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "動靜生克章第十四",
+   "titles": [
+    "動靜生克章第十四",
+    "動靜生克章第十四"
+   ],
+   "base": "動靜生克章",
+   "line": 140,
+   "char_start": 3331,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "動變靜生克沖合章第十五四",
+   "titles": [
+    "動變靜生克沖合章第十五四"
+   ],
+   "base": "動變靜生克沖合章",
+   "line": 141,
+   "char_start": 3341,
+   "placeholder": false,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "toc_only"
+  },
+  {
+   "title": "時旺相章第又十五",
+   "titles": [
+    "時旺相章第又十五"
+   ],
+   "base": "時旺相章第又十五",
+   "line": 142,
+   "char_start": 3355,
+   "placeholder": false,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "toc_only"
+  },
+  {
+   "title": "月將章第十六",
+   "titles": [
+    "月將章第十六",
+    "月將章第十六"
+   ],
+   "base": "月將章",
+   "line": 143,
+   "char_start": 3365,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 1,
+   "v3_clean": 0,
+   "status": "used"
+  },
+  {
+   "title": "日辰章第十七",
+   "titles": [
+    "日辰章第十七",
+    "日辰章第十七"
+   ],
+   "base": "日辰章",
+   "line": 144,
+   "char_start": 3373,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 1,
+   "v3_clean": 0,
+   "status": "used"
+  },
+  {
+   "title": "六神章第十八",
+   "titles": [
+    "六神章第十八",
+    "六神章第十八"
+   ],
+   "base": "六神章",
+   "line": 145,
+   "char_start": 3381,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 7,
+   "v3_clean": 0,
+   "status": "used"
+  },
+  {
+   "title": "六合章第十九",
+   "titles": [
+    "六合章第十九",
+    "六合章第十九"
+   ],
+   "base": "六合章",
+   "line": 146,
+   "char_start": 3389,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "六沖章第二十",
+   "titles": [
+    "六沖章第二十",
+    "六沖章第二十"
+   ],
+   "base": "六沖章",
+   "line": 147,
+   "char_start": 3397,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "三刑章第二十一",
+   "titles": [
+    "三刑章第二十一",
+    "三刑章第二十一"
+   ],
+   "base": "三刑章",
+   "line": 148,
+   "char_start": 3405,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "暗動章第二十二",
+   "titles": [
+    "暗動章第二十二",
+    "暗動章第二十二"
+   ],
+   "base": "暗動章",
+   "line": 149,
+   "char_start": 3414,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "動散章第二十三",
+   "titles": [
+    "動散章第二十三",
+    "動散章第二十三"
+   ],
+   "base": "動散章",
+   "line": 150,
+   "char_start": 3423,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "卦變生克墓絕章第二十四",
+   "titles": [
+    "卦變生克墓絕章第二十四",
+    "卦變生克墓絕章第二十四"
+   ],
+   "base": "卦變生克墓絕章",
+   "line": 151,
+   "char_start": 3432,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "反伏章第二十五",
+   "titles": [
+    "反伏章第二十五",
+    "反伏章第二十五"
+   ],
+   "base": "反伏章",
+   "line": 152,
+   "char_start": 3445,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "旬空章第二十六",
+   "titles": [
+    "旬空章第二十六",
+    "旬空章第二十六"
+   ],
+   "base": "旬空章",
+   "line": 153,
+   "char_start": 3454,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "生旺墓絕章第又二十六",
+   "titles": [
+    "生旺墓絕章第又二十六",
+    "生旺墓絕章第又二十六"
+   ],
+   "base": "生旺墓絕章第又二十六",
+   "line": 154,
+   "char_start": 3463,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "各門類題頭總注章第又二十六",
+   "titles": [
+    "各門類題頭總注章第又二十六",
+    "各門類題頭總注章第又二十六"
+   ],
+   "base": "各門類題頭總注章第又二十六",
+   "line": 155,
+   "char_start": 3475,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "各門類應期總注章第又二十六",
+   "titles": [
+    "各門類應期總注章第又二十六",
+    "各門類應期總注章第又二十六"
+   ],
+   "base": "各門類應期總注章第又二十六",
+   "line": 156,
+   "char_start": 3490,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "歸魂遊魂章第又二十六",
+   "titles": [
+    "歸魂遊魂章第又二十六",
+    "歸魂遊魂章第又二十六"
+   ],
+   "base": "歸魂遊魂章第又二十六",
+   "line": 157,
+   "char_start": 3505,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "月破章第二十七",
+   "titles": [
+    "月破章第二十七"
+   ],
+   "base": "月破章",
+   "line": 161,
+   "char_start": 3530,
+   "placeholder": false,
+   "has_body": false,
+   "v3_units": 2,
+   "v3_clean": 0,
+   "status": "used"
+  },
+  {
+   "title": "身命章第三十六",
+   "titles": [
+    "身命章第三十六"
+   ],
+   "base": "身命章",
+   "line": 165,
+   "char_start": 3624,
+   "placeholder": false,
+   "has_body": false,
+   "v3_units": 2,
+   "v3_clean": 0,
+   "status": "used"
+  },
+  {
+   "title": "謁貴求財章第六十九",
+   "titles": [
+    "謁貴求財章第六十九"
+   ],
+   "base": "謁貴求財章",
+   "line": 169,
+   "char_start": 3974,
+   "placeholder": false,
+   "has_body": false,
+   "v3_units": 2,
+   "v3_clean": 0,
+   "status": "used"
+  },
+  {
+   "title": "卦象圖第二",
+   "titles": [
+    "卦象圖第二"
+   ],
+   "base": "卦象圖",
+   "line": 174,
+   "char_start": 4675,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "八宮圖第三",
+   "titles": [
+    "八宮圖第三"
+   ],
+   "base": "八宮圖",
+   "line": 176,
+   "char_start": 4703,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  },
+  {
+   "title": "動變生克沖合章第十五",
+   "titles": [
+    "動變生克沖合章第十五"
+   ],
+   "base": "動變生克沖合章",
+   "line": 200,
+   "char_start": 5074,
+   "placeholder": true,
+   "has_body": false,
+   "v3_units": 0,
+   "v3_clean": 0,
+   "status": "placeholder"
+  }
+ ]
+}
