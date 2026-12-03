@@ -1,0 +1,520 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "source": {
+   "title": "增删卜易 新增占例候选（卷之二/三/四）·未阅留出",
+   "date": "2026-06-16",
+   "source_file": "research/原典/增刪卜易_wikisource_raw_20260616.txt",
+   "source_sha256": "897f963b938ec4582bc892465301b831a6439216f317841f44b888117704ca07",
+   "status": "raw_candidates_待装卦复核",
+   "note": "逐字原文抽取,本卦/变卦/动爻/月日/用神/结果字段均待人工装卦复核,不得直接入统计;与旧30例(卷之一)不重叠;未阅,供将来模型检验前先冻结口径."
+  },
+  "policy": "只做结构/哈希/截断/冲突检查；不输出原文；不用原文调模型。"
+ },
+ "summary": {
+  "n_cases": 40,
+  "n_complete_objective_fields": 0,
+  "n_ready_candidates": 0,
+  "n_short_text": 0,
+  "n_truncation_marker": 0,
+  "n_yongshen_present": 0,
+  "duplicate_text_groups": {},
+  "source_sha_ok": true,
+  "note": "40 段原文不等于 40 个样本；客观字段未补齐前不得入统计/盲测。"
+ },
+ "rows": [
+  {
+   "new_id": "NU-001",
+   "volume": "卷之二",
+   "text_sha256": "9fe27c7b3175bbad01d5fd3a4e2858bc4c74cabf0600ebd6110ef2a3a206f243",
+   "text_len": 479,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-002",
+   "volume": "卷之二",
+   "text_sha256": "052dab26b7c9d41e758cef489500ab2dbbc3ff15a5bb0abe8716552c62d8d445",
+   "text_len": 738,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-003",
+   "volume": "卷之二",
+   "text_sha256": "f72b171f8dccdc09f943b886e660765e9cc33dc7cac248f942ed717bb0ce869e",
+   "text_len": 734,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-004",
+   "volume": "卷之二",
+   "text_sha256": "d29396f2a5a13e727eb7ab0cbd3ddf9f641cda1bd122fae97f0ac670ab48e452",
+   "text_len": 749,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-005",
+   "volume": "卷之二",
+   "text_sha256": "d65c54d96ab62b7e2055f7fee36fe3905416a7fac982cad1afffa7db3a4e583a",
+   "text_len": 732,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-006",
+   "volume": "卷之二",
+   "text_sha256": "09123b1e7656806a4a64b0ddf0dc460cbd970a78af41bb6fae283fd0fb457607",
+   "text_len": 707,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-007",
+   "volume": "卷之二",
+   "text_sha256": "0d51a40ee0117138bc20c84ba716668105ad3392b368594497df282727624909",
+   "text_len": 705,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-008",
+   "volume": "卷之二",
+   "text_sha256": "8af54f60e5a5ae7c84da2287a3049dabf868aecd24a92f5a891a276ae150c1e3",
+   "text_len": 703,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-009",
+   "volume": "卷之二",
+   "text_sha256": "ea38268617edbfff3da2c618574d6ce8e1f0dc75118702edaca6fa9c6380f41e",
+   "text_len": 708,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-010",
+   "volume": "卷之二",
+   "text_sha256": "d1e3afa66936fcec24266eae4835cf042d08b4dfc857d6244a2fdaa2d9125151",
+   "text_len": 708,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-011",
+   "volume": "卷之二",
+   "text_sha256": "b692b2f1bed5c1760d07de50cf6597e484887fd0086d5312a8db27da0a576354",
+   "text_len": 700,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-012",
+   "volume": "卷之二",
+   "text_sha256": "7290ff926ca5b27322088b7593024583931eacf7a290f0bd28dbe29408a99a99",
+   "text_len": 731,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-013",
+   "volume": "卷之二",
+   "text_sha256": "28f00b533d3e24fee59193e4152877d7a734297dfbcf7c5619766295ad08326f",
+   "text_len": 729,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-014",
+   "volume": "卷之二",
+   "text_sha256": "5d73caebfc046c282ef34b5084fb7e09f423a001f467a808b20c71d614d65229",
+   "text_len": 715,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-015",
+   "volume": "卷之二",
+   "text_sha256": "e1bddeeac4e3ca52ed49cb36afc5cee48ab7050e28214502beda21082fdb1b4f",
+   "text_len": 722,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-016",
+   "volume": "卷之二",
+   "text_sha256": "a6f23781b5f2ee4f0c9436e28be0abce9828f0ffa5a7c8d163c715ef893ee741",
+   "text_len": 761,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-017",
+   "volume": "卷之二",
+   "text_sha256": "9e7c95c256773470cb6b9843caff025ed1123214775c437b1ee30028019f0b1d",
+   "text_len": 757,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-018",
+   "volume": "卷之二",
+   "text_sha256": "4a0d4e21d18064cd8b770dba22b703bd4f248b478fc77df5951bac357e8b6c20",
+   "text_len": 738,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-019",
+   "volume": "卷之二",
+   "text_sha256": "d262934bdc08122f35a076047d3b38fc60d2d7a7843666bc513e83e90751f97e",
+   "text_len": 746,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-020",
+   "volume": "卷之二",
+   "text_sha256": "d11d556482d38ab8380fa17476282d1ca1cc8ba69938790c66c26b7eb623e429",
+   "text_len": 757,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-021",
+   "volume": "卷之二",
+   "text_sha256": "352134dec42e9815fdb787ef8bef228d40dad231a0123b91128b12596eb107d5",
+   "text_len": 721,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-022",
+   "volume": "卷之二",
+   "text_sha256": "c3524ee504d43552f301960ba078dac48a0317bb5055784e9c2d8977bbcc36e4",
+   "text_len": 744,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-023",
+   "volume": "卷之二",
+   "text_sha256": "7571fcafde76577ed13da68e3383f1303ffb7a5b8d7a1af71b97b3f2e1156328",
+   "text_len": 714,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-024",
+   "volume": "卷之二",
+   "text_sha256": "ad4bf76c466c3f753f90a93b289cc3ed20e0a860f3882c443c8ffadb7aa6ec9d",
+   "text_len": 734,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-025",
+   "volume": "卷之二",
+   "text_sha256": "d2b083ba648812ebcb0f7de949a188fb1ec6a9386e81621641f0fb302c6b8b3e",
+   "text_len": 734,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-026",
+   "volume": "卷之二",
+   "text_sha256": "0e7194f5bd10d983a95dbcfbe95090996f214dae4ad7d74edc7c7f7f555f3237",
+   "text_len": 747,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-027",
+   "volume": "卷之二",
+   "text_sha256": "1f28664d9f2ec6a467f6f081682754a3210c52c1fe2f04108a5299b1b984e302",
+   "text_len": 734,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-028",
+   "volume": "卷之二",
+   "text_sha256": "e216739e3c57c52f3f3ae0fd15d47f3d9db30b6489bc7aa2d27f9e5bad7c0974",
+   "text_len": 732,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-029",
+   "volume": "卷之二",
+   "text_sha256": "66f088c68f540b627dae810c9e6621740099e7026479ec61c69f7d194a406402",
+   "text_len": 743,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-030",
+   "volume": "卷之二",
+   "text_sha256": "306423776d6a9730fbeab40ec4b4537c7859678543f85da673f10b410926632f",
+   "text_len": 713,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-031",
+   "volume": "卷之二",
+   "text_sha256": "33a02d319e733afef68f80b80075934a3f36a4ad95cfafc62bca982b443cdd7a",
+   "text_len": 719,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-032",
+   "volume": "卷之二",
+   "text_sha256": "0be2cf284af27e9cf6cc406a9966fc2c8634a616a06d400114f232d7e457af1b",
+   "text_len": 727,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-033",
+   "volume": "卷之二",
+   "text_sha256": "6148c89b077b86f5a1ca3bd639cd59d6e7e81f5279377fdaf9f9cc0f62a49f4e",
+   "text_len": 752,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-034",
+   "volume": "卷之二",
+   "text_sha256": "8316b113dfeaf6cc2869a795ad78562d87f2b8d9e98c8806bcbe16563241fb39",
+   "text_len": 717,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-035",
+   "volume": "卷之二",
+   "text_sha256": "8c684435665b06712a12d2474ec314c7b3fc1b6311411401d84c286ece59e249",
+   "text_len": 720,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-036",
+   "volume": "卷之二",
+   "text_sha256": "840307dcc061bb9a37226551651694169a6a0e8501196e498be8c29716e2bf46",
+   "text_len": 739,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-037",
+   "volume": "卷之二",
+   "text_sha256": "9daca78593f7aa3aaf4abe9074b5a0b80bb513d7882c4acb44569dc5976971dc",
+   "text_len": 728,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-038",
+   "volume": "卷之二",
+   "text_sha256": "cdd1216204bcc6101153736f8160f57b190a150cc3ad85fb217e8c345f3e4a50",
+   "text_len": 734,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-039",
+   "volume": "卷之二",
+   "text_sha256": "b19d9da6c4c03d80f1b779ccf86c766cc6f1c29228ac6223b1cf5be5a9ef8ed6",
+   "text_len": 717,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  },
+  {
+   "new_id": "NU-040",
+   "volume": "卷之二",
+   "text_sha256": "ee96d4cb1bd0c75c0fc0d3125e9ef5af0dbf89ea35c72719d75337ba8652a8fc",
+   "text_len": 723,
+   "flags": [
+    "missing:ben,bian,dong,month,day"
+   ],
+   "objective_fields_present": [],
+   "yongshen_present": false,
+   "audit": "待装卦复核"
+  }
+ ],
+ "v3": {
+  "n_units": 134,
+  "n_unique_ids": 134,
+  "n_objective": 134,
+  "n_zhuang": 134,
+  "n_bian_zhuang": 89,
+  "n_duan": 70,
+  "n_result": 32,
+  "n_full_chain": 32,
+  "duplicate_input_groups": 1,
+  "duplicate_extra_cases": 1,
+  "note": "134 单元不等于 134 样本；最多 32 条全链候选，仍需事件簇去重与装卦复核。"
+ }
+}

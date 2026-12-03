@@ -1,0 +1,409 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "status": "candidate_input_only_not_frozen",
+  "note": "未装卦/未补齐字段；不得当独立留出。"
+ },
+ "cases": [
+  {
+   "new_id": "NU-001",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-002",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-003",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-004",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-005",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-006",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-007",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-008",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-009",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-010",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-011",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-012",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-013",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-014",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-015",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-016",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-017",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-018",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-019",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-020",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-021",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-022",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-023",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-024",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-025",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-026",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-027",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-028",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-029",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-030",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-031",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-032",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-033",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-034",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-035",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-036",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-037",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-038",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-039",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  },
+  {
+   "new_id": "NU-040",
+   "volume": "卷之二",
+   "ben": null,
+   "bian": null,
+   "dong": null,
+   "month": null,
+   "day": null,
+   "ready": false
+  }
+ ]
+}

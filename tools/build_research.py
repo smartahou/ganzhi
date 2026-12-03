@@ -871,6 +871,7 @@ def build_yunqi_dynamic():
                 "i": s["i"], "j": s["j"],
                 "yun_step": s["yun_step"], "qi_step": s["qi_step"],
                 "start": s["start_date"], "end": s["end_date"],
+                "dur": s["dur"], "pre": s.get("pre", False),
                 "zhu": s["zhu_yun"], "ke": s["ke_yun"],
                 "main": s["main_qi"], "guest": s["guest_qi"],
                 "zhu_e": s["zhu_yun_e"], "ke_e": s["ke_yun_e"],
@@ -901,6 +902,8 @@ def build_yunqi_dynamic():
         "sources": [{"id": s["id"], "text": s["text"], "section": s.get("section", ""),
                      "url": s["url"]} for s in d["meta"]["sources"]],
         "stable": d["traditional"]["stable"],
+        "conventions": d["traditional"]["conventions"],
+        "convention_diff": d["traditional"]["convention_date_diff_1900_2100"],
         "report": "research/五运六气动态结构与周期耦合_20261203.md",
         "source_manifest": "research/sources/运气原典清单_20261203.json",
     }
@@ -3397,6 +3400,11 @@ TEMPLATE = r"""<!DOCTYPE html>
   .yq-cell.has { color: var(--gold-soft); border-color: var(--gold-dim); }
   .yq-cell.on { background: var(--gold); color: #15120c; border-color: var(--gold); }
   .yq-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 12px 0 14px; }
+  .yqd-strip { display: flex; height: 32px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin: 10px 0 12px; }
+  .yqd-strip .seg { display: flex; align-items: center; justify-content: center; min-width: 18px; border-right: 1px solid var(--line); background: var(--panel2); color: var(--muted); font-family: var(--mono); font-size: 9.5px; cursor: pointer; }
+  .yqd-strip .seg:last-child { border-right: 0; }
+  .yqd-strip .seg.pre { background: rgba(201,169,110,.13); color: var(--faint); }
+  .yqd-strip .seg.on { background: var(--gold); color: #15120c; }
   .yq-summary .cell { background: var(--panel2); padding: 10px 12px; }
   .yq-summary .k { color: var(--faint); font-size: 10.5px; }
   .yq-summary .v { color: var(--gold-soft); font-family: var(--serif); font-size: 18px; }
@@ -4252,12 +4260,15 @@ TEMPLATE = r"""<!DOCTYPE html>
           <select id="yqdYear"></select>
           <span class="mono muted" id="yqdMeta"></span>
         </div>
+        <div class="yqd-strip" id="yqdStrip"></div>
         <div class="table-wrap" id="yqdTable"></div>
       </div>
       <div class="panel-box" id="yqdDetail" style="margin-top:14px;"></div>
       <div class="panel-box" style="margin-top:14px;">
         <h3>结构结果与边界</h3>
         <div class="table-wrap" id="yqdTheorems"></div>
+        <h4 style="margin-top:14px;">交司口径对照（2024）</h4>
+        <div class="table-wrap" id="yqdConventions"></div>
         <p class="fine" id="yqdNote" style="margin-top:10px;"></p>
       </div>
     </div>
@@ -6310,6 +6321,14 @@ const D = __PAYLOAD__;
     return (YQD.years || [])[yqdYearIndex] || null;
   }
 
+  function firstSteadyIndex(y) {
+    if (!y || !y.segments) return 0;
+    for (let i = 0; i < y.segments.length; i++) {
+      if (!y.segments[i].pre) return i;
+    }
+    return 0;
+  }
+
   function renderYqdYears() {
     if (!YQD.years || !YQD.years.length) return;
     $("#yqdYear").innerHTML = YQD.years.map(function (y, i) {
@@ -6318,7 +6337,7 @@ const D = __PAYLOAD__;
     }).join("");
     $("#yqdYear").onchange = function () {
       yqdYearIndex = Number(this.value);
-      yqdSegIndex = 0;
+      yqdSegIndex = firstSteadyIndex(yqdYear());
       renderYqdTable(); renderYqdDetail();
     };
   }
@@ -6329,9 +6348,11 @@ const D = __PAYLOAD__;
     $("#yqdMeta").textContent = y.jiazi + " · " + y.u + "运" + y.excess +
       " · 司天 " + y.upper + " · 在泉 " + y.lower;
     const rows = y.segments.map(function (s, i) {
-      return '<tr data-i="' + i + '" class="' + (i === yqdSegIndex ? "on" : "") + '">' +
+      return '<tr data-i="' + i + '" class="' + (i === yqdSegIndex ? "on" : "") +
+        (s.pre ? " disc" : "") + '">' +
         "<td>" + esc(s.yun_step) + "</td><td>" + esc(s.qi_step) + "</td>" +
-        "<td>" + esc(s.start) + " → " + esc(s.end) + "</td>" +
+        "<td>" + esc(s.start) + " → " + esc(s.end) +
+        (s.pre ? ' <span class="hyp-kind">前置</span>' : "") + "</td>" +
         "<td>" + esc(s.zhu) + "</td><td>" + esc(s.ke) + "</td>" +
         "<td>" + esc(s.main) + "</td><td>" + esc(s.guest) + "</td>" +
         "<td>" + esc(s.rel_zhu) + "</td><td>" + esc(s.rel_ke) + "</td></tr>";
@@ -6340,6 +6361,19 @@ const D = __PAYLOAD__;
       "<th>运步</th><th>气步</th><th>日期</th><th>主运</th><th>客运</th>" +
       "<th>主气</th><th>客气</th><th>主运/主气</th><th>客运/客气</th>" +
       "</tr></thead><tbody>" + rows + "</tbody></table>";
+    $("#yqdStrip").innerHTML = y.segments.map(function (s, i) {
+      return '<div class="seg' + (s.pre ? " pre" : "") +
+        (i === yqdSegIndex ? " on" : "") + '" data-i="' + i +
+        '" style="flex-grow:' + Math.max(Number(s.dur) || 0.01, 0.01) +
+        ';" title="' + esc(s.yun_step + " · " + s.qi_step + " · " + s.start + "→" + s.end) +
+        '">' + esc(s.i + "/" + s.j) + "</div>";
+    }).join("");
+    $$("#yqdStrip .seg").forEach(function (el) {
+      el.addEventListener("click", function () {
+        yqdSegIndex = Number(el.getAttribute("data-i"));
+        renderYqdTable(); renderYqdDetail();
+      });
+    });
     $$("#yqdTable tbody tr").forEach(function (tr) {
       tr.addEventListener("click", function () {
         yqdSegIndex = Number(tr.getAttribute("data-i"));
@@ -6356,8 +6390,11 @@ const D = __PAYLOAD__;
       return '<span class="hyp-kind" style="color:var(--gold-soft);border-color:var(--gold-dim);">' +
         esc(a) + "</span>";
     }).join("");
+    const preNote = s.pre
+      ? '<div class="notice" style="margin:8px 0 12px;">前置状态：只有一周期已起（未起运/未起气），主客关系不适用；它只影响全长段数，不改变稳态 10 段序列。</div>'
+      : "";
     $("#yqdDetail").innerHTML = "<h3>" + esc(y.year + " " + y.jiazi) +
-      ' <span class="sub">' + esc(s.yun_step || "") + " · " + esc(s.qi_step || "") + "</span></h3>" +
+      ' <span class="sub">' + esc(s.yun_step || "") + " · " + esc(s.qi_step || "") + "</span></h3>" + preNote +
       '<div class="yq-summary">' +
       '<div class="cell"><div class="k">中运</div><div class="v">' + esc(y.u) +
       '</div><div class="s">' + esc(y.p) + " · " + esc(y.excess) + "</div></div>" +
@@ -6394,22 +6431,41 @@ const D = __PAYLOAD__;
         return "<tr><td>" + esc(t.id) + "</td><td>" + esc(t.tag) + "</td><td>" +
           esc(t.statement) + "</td></tr>";
       }).join("") + "</tbody></table>";
+    const conv = YQD.conventions || [];
+    $("#yqdConventions").innerHTML = conv.length
+      ? '<table class="sc-table"><thead><tr><th>口径</th><th>全长段</th><th>前置</th><th>稳态</th><th>最短全长段</th><th>稳态序列同</th></tr></thead><tbody>' +
+        conv.map(function (c) {
+          return "<tr><td>" + esc(c.name) + "</td><td>" + esc(c.segments) +
+            "</td><td>" + esc((c.pre_states || []).map(function (x) { return "(" + x.join(",") + ")"; }).join(" ") || "—") +
+            "</td><td>" + esc(c.steady_segments) + "</td><td>" + esc(c.min_dur) +
+            "</td><td>" + (c.steady_same_as_primary ? "是" : "否") + "</td></tr>";
+        }).join("") + "</tbody></table>"
+      : "";
     const p = YQD.period || {};
     const stable = YQD.stable || {};
     const phase = YQD.phase || [];
     const maxLag = Math.max.apply(null, phase.map(function (x) { return x.max_abs_lag || 0; }));
+    const segCounts = Object.keys(stable.segment_counts || {}).map(function (k) {
+      return k + "段×" + stable.segment_counts[k];
+    }).join("，");
+    const preCounts = Object.keys(stable.pre_state_counts || {}).map(function (k) {
+      return k + "×" + stable.pre_state_counts[k];
+    }).join("，");
     $("#yqdNote").innerHTML = "核心年度状态周期 " +
       ((p.core || {}).periods || ["—"])[0] + " 年；加入岁会/太乙后会合状态周期 " +
-      ((p.core_align || {}).periods || ["—"])[0] + " 年。1900–2100 传统交司每年 10 段，lag 0/1；段长约 " +
-      (stable.duration_min || "—") + "–" + (stable.duration_max || "—") +
-      " 日。相位差分析中最大 |lag| = " + (isFinite(maxLag) ? maxLag : "—") +
-      "；同步循环是额外假设，不能默认。详见 " +
+      ((p.core_align || {}).periods || ["—"])[0] + " 年。1900–2100 类经交司：" +
+      esc(segCounts) + "（" + esc(preCounts) + "），稳态 10 段、lag 0/1；稳态段长约 " +
+      (stable.steady_duration_min || "—") + "–" + (stable.steady_duration_max || "—") +
+      " 日。日级 vs 节气即时边界日期差 0/0。相位差分析中最大 |lag| = " +
+      (isFinite(maxLag) ? maxLag : "—") +
+      "；同步循环是额外假设，不能默认。h[0]/刻制为名义值，不作古代刻制换算。详见 " +
       '<a href="' + esc(YQD.report || "#") + '">研究报告</a> 与 ' +
       '<a href="' + esc(YQD.source_manifest || "#") + '">原典清单</a>。';
   }
 
   function initYqd() {
     if (!YQD.years || !YQD.years.length) return;
+    yqdSegIndex = firstSteadyIndex(YQD.years[0]);
     renderYqdYears(); renderYqdTable(); renderYqdDetail(); renderYqdTheorems();
   }
 

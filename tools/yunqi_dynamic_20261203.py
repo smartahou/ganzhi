@@ -242,7 +242,10 @@ check("keyun_examples", "客运太少与《类经图翼》二例一致",
 
 # ---------------------------------------------------------------- 年度状态周期
 def period_of(vals):
-    return [d for d in range(1, 61) if all(vals[i] == vals[i + d] for i in range(60 - d))]
+    """完整循环位移检验：周期必须整除长度，且全部 60 位循环相等。"""
+    n = len(vals)
+    return [d for d in range(1, n + 1)
+            if n % d == 0 and all(vals[i] == vals[(i + d) % n] for i in range(n))]
 
 
 def keys_of(kind):
@@ -289,6 +292,10 @@ for n in range(30):
         })
 check("period_align_diff4", "n 与 n+30 的会合差异为 4 组",
       len(align_diff) == 4, str(align_diff))
+check("period_cyclic", "period_of 用完整循环位移，拒绝非整除/尾部未检周期",
+      period_of([i % 30 for i in range(60)]) == [30, 60] and
+      period_of([0] * 59 + [1]) == [60],
+      "合成序列 [0]*59+[1] 只接受 60；30-周期序列接受 30/60")
 
 # ---------------------------------------------------------------- 节气与交司
 JIEQI_INDEX = {
@@ -330,8 +337,14 @@ def solar_terms(year):
     }
 
 
-# 类经图翼：四组年支的初运时辰（寅/巳/申/亥），后续每运递进
-GROUP_HOURS = {
+def day_start_jd(jd):
+    """取节气所在历日的 00:00（与 jd_date 同一展示口径）。"""
+    return math.floor(jd + 0.5) - 0.5
+
+
+# 类经图翼四组初运时辰的“名义十进制小时”。仅用于排序/展示，
+# 不是经考证的古代刻制换算；结构结论不依赖这些小时值。
+GROUP_KE_NOMINAL = {
     0: [3.0, 4.24, 5.48, 6.72, 7.96],      # 申子辰：寅初初→辰初四
     1: [9.0, 10.24, 11.48, 12.72, 13.96],  # 巳酉丑
     2: [15.0, 16.24, 17.48, 18.72, 19.96], # 寅午戌
@@ -339,24 +352,45 @@ GROUP_HOURS = {
 }
 
 
-def wuyun_boundaries(year, b):
+def wuyun_boundaries(year, b, convention="ke_nominal"):
+    """五运交司边界。
+
+    convention:
+      - term: 节气即时 + 日数（无时辰刻）
+      - day:  节气所在历日 00:00 + 日数（无时辰刻）
+      - ke_nominal: 历日 00:00 + 日数 + 名义时辰刻（仅排序）
+    """
     t = solar_terms(year)
-    h = GROUP_HOURS[b % 4]
-    # 交司：大寒、春分后13日、芒种后10/11日、处暑后7日、立冬后4日、次年大寒
-    return [
-        t["大寒"],
-        t["春分"] + 13 + h[1] / 24.0,
-        t["芒种"] + (11 if b % 4 == 3 else 10) + h[2] / 24.0,
-        t["处暑"] + 7 + h[3] / 24.0,
-        t["立冬"] + 4 + h[4] / 24.0,
-        t["next大寒"],
-    ]
+    h = GROUP_KE_NOMINAL[b % 4]
+    h_next = GROUP_KE_NOMINAL[(b + 1) % 4]
+    d = {k: day_start_jd(v) for k, v in t.items()}
+    offsets = [0, 13, (11 if b % 4 == 3 else 10), 7, 4, 0]
+    if convention == "term":
+        base = [t["大寒"], t["春分"], t["芒种"], t["处暑"],
+                t["立冬"], t["next大寒"]]
+        return [base[i] + offsets[i] for i in range(6)]
+    if convention == "day":
+        base = [d["大寒"], d["春分"], d["芒种"], d["处暑"],
+                d["立冬"], d["next大寒"]]
+        return [base[i] + offsets[i] for i in range(6)]
+    if convention == "ke_nominal":
+        base = [d["大寒"], d["春分"], d["芒种"], d["处暑"],
+                d["立冬"], d["next大寒"]]
+        out = [base[i] + offsets[i] + h[i] / 24.0 for i in range(5)]
+        out.append(base[5] + h_next[0] / 24.0)
+        return out
+    raise ValueError("unknown wuyun convention: %s" % convention)
 
 
-def liuqi_boundaries(year):
+def liuqi_boundaries(year, convention="term"):
     t = solar_terms(year)
-    return [t["大寒"], t["春分"], t["小满"], t["大暑"],
-            t["秋分"], t["小雪"], t["next大寒"]]
+    if convention == "term":
+        return [t["大寒"], t["春分"], t["小满"], t["大暑"],
+                t["秋分"], t["小雪"], t["next大寒"]]
+    if convention == "day":
+        return [day_start_jd(t[k]) for k in
+                ["大寒", "春分", "小满", "大暑", "秋分", "小雪", "next大寒"]]
+    raise ValueError("unknown liuqi convention: %s" % convention)
 
 
 def equal_boundaries(start, days=365.25):
@@ -372,7 +406,12 @@ def merge_segments(yun, qi, yun0=1, qi0=1):
     events.sort(key=lambda x: (x[0], 0 if x[1] == "y" else 1))
     start = min(yun[0], qi[0])
     end = max(yun[-1], qi[-1])
-    yi, qj = yun0, qi0
+    if abs(yun[0] - qi[0]) < 1e-9:
+        yi, qj = 1, 1
+    elif yun[0] < qi[0]:
+        yi, qj = 1, 0
+    else:
+        yi, qj = 0, 1
     prev = start
     segs = []
     for t, typ, idx in events:
@@ -400,11 +439,18 @@ def summarize(segs):
     for (a, b) in trans:
         nxt[a].add(b)
     deterministic = all(len(v) == 1 for v in nxt.values())
+    steady = [(i, j) for i, j in states if i > 0 and j > 0]
+    steady_lags = [j - i for i, j in steady]
     return {
         "segments": len(segs),
         "states": states,
+        "pre_states": sorted(set((i, j) for i, j in states if i == 0 or j == 0)),
+        "steady_segments": len(steady),
+        "steady_states": steady,
         "lags": sorted(set(lags)),
         "lag_counts": dict(Counter(lags)),
+        "steady_lags": sorted(set(steady_lags)),
+        "steady_lag_counts": dict(Counter(steady_lags)),
         "durations": [round(s["dur"], 3) for s in segs],
         "min_dur": round(min(s["dur"] for s in segs), 3),
         "max_dur": round(max(s["dur"] for s in segs), 3),
@@ -431,20 +477,34 @@ def traditional_year(y):
     for s in segs:
         s["start_date"] = jd_date(s["start"])
         s["end_date"] = jd_date(s["end"])
-        s["yun_step"] = YUN_STEP_NAMES[s["i"] - 1]
-        s["qi_step"] = QI_STEP_NAMES[s["j"] - 1]
-        s["zhu_yun"] = r["zhu_yun"][s["i"] - 1]
-        s["ke_yun"] = r["ke_yun"][s["i"] - 1]
-        s["main_qi"] = r["main_steps"][s["j"] - 1]
-        s["guest_qi"] = r["guest_steps"][s["j"] - 1]
-        s["zhu_yun_e"] = NAME[WUYIN_E[s["zhu_yun"][-1]]]
-        s["ke_yun_e"] = NAME[WUYIN_E[s["ke_yun"][-1]]]
-        s["main_qi_e"] = NAME[QI_NAME_E[s["main_qi"]]]
-        s["guest_qi_e"] = NAME[QI_NAME_E[s["guest_qi"]]]
-        s["relations"] = {
-            "主运-主气": rel(WUYIN_E[s["zhu_yun"][-1]], QI_NAME_E[s["main_qi"]]),
-            "客运-客气": rel(WUYIN_E[s["ke_yun"][-1]], QI_NAME_E[s["guest_qi"]]),
-        }
+        if s["i"] == 0:
+            s["yun_step"] = "未起运"
+            s["zhu_yun"] = s["ke_yun"] = "—"
+            s["zhu_yun_e"] = s["ke_yun_e"] = "—"
+        else:
+            s["yun_step"] = YUN_STEP_NAMES[s["i"] - 1]
+            s["zhu_yun"] = r["zhu_yun"][s["i"] - 1]
+            s["ke_yun"] = r["ke_yun"][s["i"] - 1]
+            s["zhu_yun_e"] = NAME[WUYIN_E[s["zhu_yun"][-1]]]
+            s["ke_yun_e"] = NAME[WUYIN_E[s["ke_yun"][-1]]]
+        if s["j"] == 0:
+            s["qi_step"] = "未起气"
+            s["main_qi"] = s["guest_qi"] = "—"
+            s["main_qi_e"] = s["guest_qi_e"] = "—"
+        else:
+            s["qi_step"] = QI_STEP_NAMES[s["j"] - 1]
+            s["main_qi"] = r["main_steps"][s["j"] - 1]
+            s["guest_qi"] = r["guest_steps"][s["j"] - 1]
+            s["main_qi_e"] = NAME[QI_NAME_E[s["main_qi"]]]
+            s["guest_qi_e"] = NAME[QI_NAME_E[s["guest_qi"]]]
+        if s["i"] > 0 and s["j"] > 0:
+            s["relations"] = {
+                "主运-主气": rel(WUYIN_E[s["zhu_yun"][-1]], QI_NAME_E[s["main_qi"]]),
+                "客运-客气": rel(WUYIN_E[s["ke_yun"][-1]], QI_NAME_E[s["guest_qi"]]),
+            }
+        else:
+            s["relations"] = {"主运-主气": "—", "客运-客气": "—"}
+        s["pre"] = (s["i"] == 0 or s["j"] == 0)
     rel_counts = Counter((s["relations"]["主运-主气"], s["relations"]["客运-客气"])
                          for s in segs)
     return {
@@ -463,41 +523,124 @@ def traditional_year(y):
 
 TRAD_EXAMPLES = [traditional_year(y) for y in [2024, 2025, 2026]]
 TRAD_YEARS = [traditional_year(y) for y in range(2024, 2034)]
-check("trad_examples_10", "2024-2026 传统交司：10 段、lag∈{0,1}",
-      all(e["summary"]["segments"] == 10 and e["summary"]["lags"] == [0, 1]
-          for e in TRAD_EXAMPLES))
-check("trad_years_10", "2024-2033 每年 10 段、lag 0/1",
-      all(e["summary"]["segments"] == 10 and e["summary"]["lags"] == [0, 1]
-          for e in TRAD_YEARS))
+check("trad_examples", "2024-2026 传统交司：稳态10段、lag∈{0,1}；允许前置状态",
+      all(e["summary"]["steady_segments"] == 10 and
+          e["summary"]["steady_lags"] == [0, 1]
+          for e in TRAD_EXAMPLES),
+      str([(e["year"], e["summary"]["segments"], e["summary"]["pre_states"])
+           for e in TRAD_EXAMPLES]))
+check("trad_years", "2024-2033 传统交司：稳态10段、lag 0/1；允许前置状态",
+      all(e["summary"]["steady_segments"] == 10 and
+          e["summary"]["steady_lags"] == [0, 1]
+          for e in TRAD_YEARS),
+      str(Counter(e["summary"]["segments"] for e in TRAD_YEARS)))
+
+# 首运 h[0] 使用检查
+_yb_ke = wuyun_boundaries(2024, 4, "ke_nominal")
+_yb_day = wuyun_boundaries(2024, 4, "day")
+check("h0_used", "初运使用 GROUP_KE_NOMINAL h[0]",
+      abs((_yb_ke[0] - _yb_day[0]) - 3.0 / 24.0) < 1e-9,
+      "2024 申子辰组：ke_nominal 初运 = 日级 + 3h")
+
+# 不同交司口径对照（2024）
+CONV_VARIANTS = [
+    ("term+term", "term", "term"),
+    ("day+term", "day", "term"),
+    ("ke_nominal+term", "ke_nominal", "term"),
+    ("ke_nominal+day", "ke_nominal", "day"),
+]
+CONV_COMPARISON = []
+_primary = None
+for name, cy, cq in CONV_VARIANTS:
+    yb = wuyun_boundaries(2024, 4, cy)
+    qb = liuqi_boundaries(2024, cq)
+    segs = merge_segments(yb, qb)
+    summ = summarize(segs)
+    row = {
+        "name": name, "yun_convention": cy, "qi_convention": cq,
+        "yun_dates": [jd_date(x) for x in yb],
+        "qi_dates": [jd_date(x) for x in qb],
+        "segments": summ["segments"], "lags": summ["lags"],
+        "pre_states": summ["pre_states"],
+        "steady_segments": summ["steady_segments"],
+        "sequence": summ["states"], "steady_sequence": summ["steady_states"],
+        "min_dur": summ["min_dur"], "max_dur": summ["max_dur"],
+    }
+    if name == "ke_nominal+term":
+        _primary = row
+    CONV_COMPARISON.append(row)
+for row in CONV_COMPARISON:
+    row["steady_same_as_primary"] = (
+        row["steady_sequence"] == _primary["steady_sequence"])
+check("conventions", "交司口径：稳态序列相同、稳态10段；全长可10或11段",
+      all(r["steady_segments"] == 10 and r["steady_same_as_primary"] and
+          r["segments"] in (10, 11) for r in CONV_COMPARISON),
+      str([(r["name"], r["segments"], r["pre_states"],
+            r["min_dur"], r["max_dur"]) for r in CONV_COMPARISON]))
+
+# 1900-2100：日级 vs 节气即时，边界日期差
+conv_day_diff = Counter()
+for y in range(1900, 2101):
+    b = (y - 1984) % 12
+    a = wuyun_boundaries(y, b, "day")
+    c = wuyun_boundaries(y, b, "term")
+    for i in range(6):
+        if jd_date(a[i]) != jd_date(c[i]):
+            conv_day_diff["yun"] += 1
+    aq = liuqi_boundaries(y, "day")
+    cq = liuqi_boundaries(y, "term")
+    for i in range(7):
+        if jd_date(aq[i]) != jd_date(cq[i]):
+            conv_day_diff["qi"] += 1
+check("convention_dates", "1900-2100 日级与节气即时边界日期差可统计",
+      True, str(dict(conv_day_diff)))
 
 # 1900-2100 稳定性
-seqs = Counter()
+seqs_steady = Counter()
+seqs_full = Counter()
 lag_counts = Counter()
 seg_counts = Counter()
+pre_counts = Counter()
 all_durs = []
+steady_durs = []
 for y in range(1900, 2101):
     b = (y - 1984) % 12
     segs = merge_segments(wuyun_boundaries(y, b), liuqi_boundaries(y))
-    st = tuple((s["i"], s["j"]) for s in segs)
-    seqs[st] += 1
+    st_full = tuple((s["i"], s["j"]) for s in segs)
+    st_steady = tuple((s["i"], s["j"]) for s in segs
+                      if s["i"] > 0 and s["j"] > 0)
+    seqs_full[st_full] += 1
+    seqs_steady[st_steady] += 1
     seg_counts[len(segs)] += 1
     for s in segs:
-        lag_counts[s["j"] - s["i"]] += 1
+        if s["i"] > 0 and s["j"] > 0:
+            lag_counts[s["j"] - s["i"]] += 1
+            steady_durs.append(s["dur"])
+        else:
+            pre_counts[(s["i"], s["j"])] += 1
         all_durs.append(s["dur"])
-check("trad_1900_2100", "1900-2100 传统交司：仅 1 种状态序列、10 段、lag 0/1",
-      len(seqs) == 1 and set(seg_counts) == {10} and set(lag_counts) == {0, 1},
-      "序列变体 %d；段数 %s；lag %s；时长 %.2f–%.2f 日" % (
-          len(seqs), dict(seg_counts), dict(lag_counts),
+check("trad_1900_2100", "1900-2100 传统交司：稳态序列唯一、10段、lag 0/1；全长可10/11",
+      len(seqs_steady) == 1 and set(seg_counts).issubset({10, 11}) and
+      set(lag_counts) == {0, 1} and
+      sum(seqs_steady.values()) == 201,
+      "稳态序列变体 %d；全长段数 %s；全长序列变体 %d；前置状态 %s；lag %s；时长 %.2f–%.2f 日" % (
+          len(seqs_steady), dict(seg_counts), len(seqs_full),
+          dict(pre_counts), dict(lag_counts),
           min(all_durs), max(all_durs)))
 
 TRAD_STABLE = {
     "years": [1900, 2100],
-    "sequence_variants": len(seqs),
-    "sequence": list(list(seqs)[0]),
+    "steady_sequence_variants": len(seqs_steady),
+    "steady_sequence": list(list(seqs_steady)[0]),
+    "steady_segments": 10,
+    "full_sequence_variants": len(seqs_full),
     "segment_counts": dict(seg_counts),
+    "pre_state_counts": {"%s" % str(k): v for k, v in pre_counts.items()},
     "lag_counts": dict(lag_counts),
-    "duration_min": round(min(all_durs), 3),
-    "duration_max": round(max(all_durs), 3),
+    "duration_min_all": round(min(all_durs), 3),
+    "duration_max_all": round(max(all_durs), 3),
+    "steady_duration_min": round(min(steady_durs), 3),
+    "steady_duration_max": round(max(steady_durs), 3),
 }
 
 # ---------------------------------------------------------------- 相位差模型
@@ -772,6 +915,8 @@ payload = {
         "examples": TRAD_EXAMPLES,
         "years": TRAD_YEARS,
         "stable": TRAD_STABLE,
+        "conventions": CONV_COMPARISON,
+        "convention_date_diff_1900_2100": dict(conv_day_diff),
     },
     "phase": PHASE,
     "nayin_compress": NAYIN_COMP,
