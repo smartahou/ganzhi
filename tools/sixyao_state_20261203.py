@@ -21,7 +21,7 @@ RULES = {
     "gu": {
         "name": "古法/诸书",
         "month_break_blocks_action": True,   # 动、变皆不能为害/伤动
-        "month_break_recovers": False,       # 诸书未给恢复，保留未知
+        "month_break_recovery_specified": False,  # 诸书未给恢复条款，不等于永久不能恢复
         "empty_blocks_action": True,         # 空则暂不生效
         "empty_recovers_on_chong": True,     # 冲空则实（黄金策/野鹤引）
         "combined_blocks": True,
@@ -31,7 +31,7 @@ RULES = {
     "yehe": {
         "name": "野鹤修订法",
         "month_break_blocks_action": False,  # 动则能伤，变则能伤动
-        "month_break_recovers": True,        # 出月/实破/合日
+        "month_break_recovery_specified": True,   # 出月/实破/合日
         "empty_blocks_action": False,        # 动不为空；旺者不作空论
         "empty_recovers_on_chong": True,
         "combined_blocks": True,
@@ -75,16 +75,16 @@ def evaluate(flags, motion="动", target="他爻", wang=True, support=False,
         r["month_break_blocks_action"] or motion not in ("动", "变"))
     if blocked_month:
         causes.append("月破")
-        if r["month_break_recovers"]:
+        if r["month_break_recovery_specified"]:
             recoveries.extend(["出月", "实破日", "合日"])
             if support:
                 recoveries.append("日辰/动爻生助")
         else:
             recoveries.append("未知（诸书未给恢复）")
 
-    # 旬空门控：古法全断；野鹤动不为空、旺不作空
+    # 旬空门控：古法全断；野鹤动不为空（含动而化空），旺静不作空
     blocked_empty = "empty" in flags and (
-        r["empty_blocks_action"] or (motion != "动" and not wang))
+        r["empty_blocks_action"] or (motion == "静" and not wang))
     if blocked_empty:
         causes.append("旬空")
         recoveries.extend(["出空", "冲空", "填实"])
@@ -123,7 +123,7 @@ def evaluate(flags, motion="动", target="他爻", wang=True, support=False,
         post = "无关系"
     elif not reachable:
         post = "仅本位可作用"
-    elif blocked_month and not r["month_break_recovers"]:
+    elif blocked_month and not r["month_break_recovery_specified"]:
         if "advance" in flags or "retreat" in flags:
             post = "不进不退（古法）"
         else:
@@ -185,12 +185,30 @@ for label, flags, motion, target, wang, support in configs:
                  support=support, rule="gu")
     y = evaluate(flags, motion=motion, target=target, wang=wang,
                  support=support, rule="yehe")
+    d_valid = g["valid"] != y["valid"]
+    d_rec = g["recoveries"] != y["recoveries"]
+    d_post = g["post_recovery_effect"] != y["post_recovery_effect"]
+    # 主差异：先有效性，再恢复条件，最后恢复结果；其余记次要差异
+    if d_valid:
+        primary = "S(有效性门控)"
+    elif d_rec:
+        primary = "C(恢复条件)"
+    elif d_post:
+        primary = "O(恢复结果)"
+    else:
+        primary = ""
+    secondary = []
+    if d_rec and primary != "C(恢复条件)":
+        secondary.append("C(恢复条件)")
+    if d_post and primary != "O(恢复结果)":
+        secondary.append("O(恢复结果)")
     COMPARE.append({
         "config": label, "flags": sorted(flags), "motion": motion,
         "target": target, "wang": wang, "support": support,
         "gu": g, "yehe": y,
-        "diff": (g["valid"] != y["valid"] or
-                 g["post_recovery_effect"] != y["post_recovery_effect"]),
+        "diff": bool(primary),
+        "diff_type": [primary] if primary else [],
+        "diff_secondary": secondary,
     })
 
 # 同一有效=假但不同原因：后续恢复不同
@@ -218,7 +236,7 @@ RECOVERY = [
 ]
 
 MINIMAL = [
-    {"observable": "valid=False", "problem": "月破/旬空/合绊/日破同观，但恢复条件不同；只记 valid 不够"},
+    {"observable": "valid=False", "problem": "月破/旬空/合绊/日破同观，但恢复条件不同；只记 valid 不够；本表是候选状态，不称最小下界"},
     {"cause": "月破", "minimal": ["motion", "target", "support", "rule"],
      "counterexample": "同是月破+动：古法无效且无恢复，野鹤可伤；同是月破+静：两家都断，野鹤可出月/实破/合日恢复"},
     {"cause": "旬空", "minimal": ["motion", "wang", "rule"],
@@ -248,6 +266,17 @@ SOURCES = [
      "url": "research/原典/增刪卜易_wikisource_raw_20260616.txt"},
 ]
 
+# 关键断言：旬空对动/变/静旺/静休、越位、多重阻断
+assert evaluate({"empty"}, motion="变", target="本位", rule="yehe")["valid"]
+assert not evaluate({"empty"}, motion="变", target="本位", rule="gu")["valid"]
+assert not evaluate({}, motion="变", target="他爻", rule="yehe")["valid"]
+assert evaluate({"empty"}, motion="静", target="本位", wang=True,
+                rule="yehe")["valid"]
+assert not evaluate({"empty"}, motion="静", target="本位", wang=False,
+                    rule="yehe")["valid"]
+_multi = evaluate({"month_break", "empty"}, motion="动", rule="gu")
+assert not _multi["valid"] and len(_multi["causes"]) >= 2
+
 payload = {
     "meta": {
         "date": "2026-12-03",
@@ -269,7 +298,7 @@ payload = {
         "暗动需旺相静爻；休囚日冲为日破，不是暗动。",
         "进退在空破/旺衰/时间远近下不同；古法与野鹤不是同一规则。",
         "恢复后效果不是单一值：月破古法未知、日破回原静爻、空破冲开恢复原效、化进/化退各按进退。",
-        "最小充分状态须含 cause；只含 valid=False 不能预测后续转换。",
+        "候选状态须含 cause；是否最小须按事件字母表与输出另行证明；只含 valid=False 不能预测后续转换。",
     ],
 }
 

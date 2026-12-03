@@ -385,6 +385,27 @@ summary = {
     "counting_note": "n_moving_with_bian 指原文首块有动爻且有变列（含 v3 变卦字段为空的 9 条）；n_static 指无动爻；两类互斥。",
 }
 
+L3_SRC = os.path.join(ROOT, "research", "oracle_cases",
+                      "v3全链32_核验_20260616.json")
+L3_VS_CLEAN = None
+if os.path.exists(L3_SRC):
+    with open(L3_SRC, encoding="utf-8") as f:
+        L3 = json.load(f)
+    l3_ids = {str(r.get("id")) for r in L3 if r.get("L3")}
+    clean_ids = {r["new_id"] for r in clean_full}
+    only_l3 = sorted(l3_ids - clean_ids)
+    L3_VS_CLEAN = {
+        "l3_ids": sorted(l3_ids),
+        "clean_ids": sorted(clean_ids),
+        "only_l3": only_l3,
+        "only_clean": sorted(clean_ids - l3_ids),
+        "only_l3_reasons": {
+            rid: next((r["flags"] for r in rows if r["new_id"] == rid), [])
+            for rid in only_l3
+        },
+        "note": "9 L3 与 7 clean 同属 NU3 v3；差异仅为 only_l3；不能把两者说成不同案例集。",
+    }
+
 payload = {
     "meta": {
         "date": "2026-12-03",
@@ -400,6 +421,7 @@ payload = {
     },
     "summary": summary,
     "rows": rows,
+    "l3_vs_clean": L3_VS_CLEAN,
     "duplicates": {
         "objective": {str(k): v for k, v in obj_dup.items()},
         "result": {k: v for k, v in res_dup.items()},

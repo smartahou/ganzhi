@@ -1,0 +1,341 @@
+{
+ "meta": {
+  "date": "2026-12-03",
+  "scope": "月破/旬空的有限应期生成；只报覆盖与候选数，不报准确率。",
+  "policy": [
+   "预测来自冻结规则，不来自结果反推。",
+   "作者断语时间与实际时间分别比较。",
+   "不构建完整吉凶模型；不预测现实。",
+   "古法月破无恢复条款记未知，不编码为永不恢复。"
+  ]
+ },
+ "summary": {
+  "n_cases": 3,
+  "n_mechanisms": 5,
+  "note": "候选取自有限机制；未覆盖不等于规则错，覆盖也不等于预测准。"
+ },
+ "rows": [
+  {
+   "id": "NU3-001",
+   "month": "辰月",
+   "day": "戊子",
+   "lines": [
+    {
+     "branch": "戌",
+     "mechanisms": [
+      "month_break"
+     ]
+    },
+    {
+     "branch": "未",
+     "mechanisms": [
+      "empty"
+     ]
+    }
+   ],
+   "author": [
+    "卯日",
+    "未日"
+   ],
+   "actual": [
+    "卯日",
+    "乙未日"
+   ],
+   "note": "父母戌土月破应卯日合；父化未土旬空应乙未日填实/出空。",
+   "by_rule": {
+    "gu": {
+     "generated": [
+      {
+       "line": "戌",
+       "mechanism": "month_break",
+       "times": [],
+       "note": "古法未给恢复条款（未知）"
+      },
+      {
+       "line": "未",
+       "mechanism": "empty",
+       "times": [
+        "丑日",
+        "未日",
+        "乙未日"
+       ],
+       "note": "出空/冲空/填实"
+      }
+     ],
+     "time_set": [
+      "丑日",
+      "未日",
+      "乙未日"
+     ],
+     "n_candidates": 3,
+     "author_covered": [
+      "未日"
+     ],
+     "author_uncovered": [
+      "卯日"
+     ],
+     "actual_covered": [
+      "乙未日"
+     ],
+     "actual_uncovered": [
+      "卯日"
+     ]
+    },
+    "yehe": {
+     "generated": [
+      {
+       "line": "戌",
+       "mechanism": "month_break",
+       "times": [
+        "卯日",
+        "戌日",
+        "巳日",
+        "午日",
+        "巳月"
+       ],
+       "note": "野鹤：出月/实破/合日/生助"
+      },
+      {
+       "line": "未",
+       "mechanism": "empty",
+       "times": [
+        "丑日",
+        "未日",
+        "乙未日"
+       ],
+       "note": "出空/冲空/填实"
+      }
+     ],
+     "time_set": [
+      "卯日",
+      "戌日",
+      "巳日",
+      "午日",
+      "巳月",
+      "丑日",
+      "未日",
+      "乙未日"
+     ],
+     "n_candidates": 8,
+     "author_covered": [
+      "卯日",
+      "未日"
+     ],
+     "author_uncovered": [],
+     "actual_covered": [
+      "卯日",
+      "乙未日"
+     ],
+     "actual_uncovered": []
+    }
+   }
+  },
+  {
+   "id": "NU3-116",
+   "month": "辰月",
+   "day": "戊辰",
+   "lines": [
+    {
+     "branch": "戌",
+     "mechanisms": [
+      "month_break",
+      "empty"
+     ]
+    }
+   ],
+   "author": [
+    "壬申日"
+   ],
+   "actual": [
+    "壬申日"
+   ],
+   "note": "戌土月破+旬空；作者断壬申日生女。生成器不覆盖申日，作负对照。",
+   "by_rule": {
+    "gu": {
+     "generated": [
+      {
+       "line": "戌",
+       "mechanism": "month_break",
+       "times": [],
+       "note": "古法未给恢复条款（未知）"
+      },
+      {
+       "line": "戌",
+       "mechanism": "empty",
+       "times": [
+        "辰日",
+        "戌日",
+        "甲戌日"
+       ],
+       "note": "出空/冲空/填实"
+      }
+     ],
+     "time_set": [
+      "辰日",
+      "戌日",
+      "甲戌日"
+     ],
+     "n_candidates": 3,
+     "author_covered": [],
+     "author_uncovered": [
+      "壬申日"
+     ],
+     "actual_covered": [],
+     "actual_uncovered": [
+      "壬申日"
+     ]
+    },
+    "yehe": {
+     "generated": [
+      {
+       "line": "戌",
+       "mechanism": "month_break",
+       "times": [
+        "卯日",
+        "戌日",
+        "巳日",
+        "午日",
+        "巳月"
+       ],
+       "note": "野鹤：出月/实破/合日/生助"
+      },
+      {
+       "line": "戌",
+       "mechanism": "empty",
+       "times": [
+        "辰日",
+        "戌日",
+        "甲戌日"
+       ],
+       "note": "出空/冲空/填实"
+      }
+     ],
+     "time_set": [
+      "卯日",
+      "戌日",
+      "巳日",
+      "午日",
+      "巳月",
+      "辰日",
+      "甲戌日"
+     ],
+     "n_candidates": 7,
+     "author_covered": [],
+     "author_uncovered": [
+      "壬申日"
+     ],
+     "actual_covered": [],
+     "actual_uncovered": [
+      "壬申日"
+     ]
+    }
+   }
+  },
+  {
+   "id": "NU3-042",
+   "month": "未月",
+   "day": "丁亥",
+   "lines": [
+    {
+     "branch": "丑",
+     "mechanisms": [
+      "month_break"
+     ]
+    },
+    {
+     "branch": "未",
+     "mechanisms": [
+      "empty"
+     ]
+    }
+   ],
+   "author": [
+    "八月"
+   ],
+   "actual": [
+    "八月"
+   ],
+   "note": "丑土月破、未土旬空；作者断八月，属月尺度；生成器只列日/月支候选。",
+   "by_rule": {
+    "gu": {
+     "generated": [
+      {
+       "line": "丑",
+       "mechanism": "month_break",
+       "times": [],
+       "note": "古法未给恢复条款（未知）"
+      },
+      {
+       "line": "未",
+       "mechanism": "empty",
+       "times": [
+        "丑日",
+        "未日",
+        "乙未日"
+       ],
+       "note": "出空/冲空/填实"
+      }
+     ],
+     "time_set": [
+      "丑日",
+      "未日",
+      "乙未日"
+     ],
+     "n_candidates": 3,
+     "author_covered": [],
+     "author_uncovered": [
+      "八月"
+     ],
+     "actual_covered": [],
+     "actual_uncovered": [
+      "八月"
+     ]
+    },
+    "yehe": {
+     "generated": [
+      {
+       "line": "丑",
+       "mechanism": "month_break",
+       "times": [
+        "子日",
+        "丑日",
+        "巳日",
+        "午日",
+        "申月"
+       ],
+       "note": "野鹤：出月/实破/合日/生助"
+      },
+      {
+       "line": "未",
+       "mechanism": "empty",
+       "times": [
+        "丑日",
+        "未日",
+        "乙未日"
+       ],
+       "note": "出空/冲空/填实"
+      }
+     ],
+     "time_set": [
+      "子日",
+      "丑日",
+      "巳日",
+      "午日",
+      "申月",
+      "未日",
+      "乙未日"
+     ],
+     "n_candidates": 7,
+     "author_covered": [],
+     "author_uncovered": [
+      "八月"
+     ],
+     "actual_covered": [],
+     "actual_uncovered": [
+      "八月"
+     ]
+    }
+   }
+  }
+ ]
+}

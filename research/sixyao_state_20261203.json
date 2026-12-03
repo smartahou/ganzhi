@@ -8,7 +8,7 @@
   "gu": {
    "name": "古法/诸书",
    "month_break_blocks_action": true,
-   "month_break_recovers": false,
+   "month_break_recovery_specified": false,
    "empty_blocks_action": true,
    "empty_recovers_on_chong": true,
    "combined_blocks": true,
@@ -18,7 +18,7 @@
   "yehe": {
    "name": "野鹤修订法",
    "month_break_blocks_action": false,
-   "month_break_recovers": true,
+   "month_break_recovery_specified": true,
    "empty_blocks_action": false,
    "empty_recovers_on_chong": true,
    "combined_blocks": true,
@@ -130,7 +130,14 @@
     "current_effect": "原效",
     "post_recovery_effect": "不适用（当前有效）"
    },
-   "diff": true
+   "diff": true,
+   "diff_type": [
+    "S(有效性门控)"
+   ],
+   "diff_secondary": [
+    "C(恢复条件)",
+    "O(恢复结果)"
+   ]
   },
   {
    "config": "月破+变+本位",
@@ -163,7 +170,14 @@
     "current_effect": "原效",
     "post_recovery_effect": "不适用（当前有效）"
    },
-   "diff": true
+   "diff": true,
+   "diff_type": [
+    "S(有效性门控)"
+   ],
+   "diff_secondary": [
+    "C(恢复条件)",
+    "O(恢复结果)"
+   ]
   },
   {
    "config": "月破+静",
@@ -202,7 +216,13 @@
     "current_effect": "无效",
     "post_recovery_effect": "原效"
    },
-   "diff": true
+   "diff": true,
+   "diff_type": [
+    "C(恢复条件)"
+   ],
+   "diff_secondary": [
+    "O(恢复结果)"
+   ]
   },
   {
    "config": "月破+静+生助",
@@ -242,7 +262,13 @@
     "current_effect": "无效",
     "post_recovery_effect": "原效"
    },
-   "diff": true
+   "diff": true,
+   "diff_type": [
+    "C(恢复条件)"
+   ],
+   "diff_secondary": [
+    "O(恢复结果)"
+   ]
   },
   {
    "config": "旬空+动",
@@ -277,7 +303,14 @@
     "current_effect": "原效",
     "post_recovery_effect": "不适用（当前有效）"
    },
-   "diff": true
+   "diff": true,
+   "diff_type": [
+    "S(有效性门控)"
+   ],
+   "diff_secondary": [
+    "C(恢复条件)",
+    "O(恢复结果)"
+   ]
   },
   {
    "config": "旬空+静+旺",
@@ -312,7 +345,14 @@
     "current_effect": "原效",
     "post_recovery_effect": "不适用（当前有效）"
    },
-   "diff": true
+   "diff": true,
+   "diff_type": [
+    "S(有效性门控)"
+   ],
+   "diff_secondary": [
+    "C(恢复条件)",
+    "O(恢复结果)"
+   ]
   },
   {
    "config": "旬空+静+休囚",
@@ -353,7 +393,9 @@
     "current_effect": "无效",
     "post_recovery_effect": "原效"
    },
-   "diff": false
+   "diff": false,
+   "diff_type": [],
+   "diff_secondary": []
   },
   {
    "config": "合绊+动",
@@ -390,7 +432,9 @@
     "current_effect": "无效",
     "post_recovery_effect": "原效"
    },
-   "diff": false
+   "diff": false,
+   "diff_type": [],
+   "diff_secondary": []
   },
   {
    "config": "日破+静",
@@ -427,7 +471,9 @@
     "current_effect": "无效",
     "post_recovery_effect": "回到原静爻状态"
    },
-   "diff": false
+   "diff": false,
+   "diff_type": [],
+   "diff_secondary": []
   },
   {
    "config": "暗动+旺静",
@@ -456,7 +502,9 @@
     "current_effect": "临时激活",
     "post_recovery_effect": "不适用（当前有效）"
    },
-   "diff": false
+   "diff": false,
+   "diff_type": [],
+   "diff_secondary": []
   },
   {
    "config": "暗动+休囚静",
@@ -493,7 +541,9 @@
     "current_effect": "无效",
     "post_recovery_effect": "回到原静爻状态"
    },
-   "diff": false
+   "diff": false,
+   "diff_type": [],
+   "diff_secondary": []
   },
   {
    "config": "化进+月破+动",
@@ -527,7 +577,14 @@
     "current_effect": "进/增强",
     "post_recovery_effect": "不适用（当前有效）"
    },
-   "diff": true
+   "diff": true,
+   "diff_type": [
+    "S(有效性门控)"
+   ],
+   "diff_secondary": [
+    "C(恢复条件)",
+    "O(恢复结果)"
+   ]
   },
   {
    "config": "化退+旬空+动",
@@ -563,7 +620,14 @@
     "current_effect": "退/减弱",
     "post_recovery_effect": "不适用（当前有效）"
    },
-   "diff": true
+   "diff": true,
+   "diff_type": [
+    "S(有效性门控)"
+   ],
+   "diff_secondary": [
+    "C(恢复条件)",
+    "O(恢复结果)"
+   ]
   }
  ],
  "same_false": [
@@ -663,7 +727,7 @@
  "minimal": [
   {
    "observable": "valid=False",
-   "problem": "月破/旬空/合绊/日破同观，但恢复条件不同；只记 valid 不够"
+   "problem": "月破/旬空/合绊/日破同观，但恢复条件不同；只记 valid 不够；本表是候选状态，不称最小下界"
   },
   {
    "cause": "月破",
@@ -745,6 +809,6 @@
   "暗动需旺相静爻；休囚日冲为日破，不是暗动。",
   "进退在空破/旺衰/时间远近下不同；古法与野鹤不是同一规则。",
   "恢复后效果不是单一值：月破古法未知、日破回原静爻、空破冲开恢复原效、化进/化退各按进退。",
-  "最小充分状态须含 cause；只含 valid=False 不能预测后续转换。"
+  "候选状态须含 cause；是否最小须按事件字母表与输出另行证明；只含 valid=False 不能预测后续转换。"
  ]
 }

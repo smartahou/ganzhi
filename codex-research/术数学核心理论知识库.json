@@ -1055,13 +1055,25 @@
       "编号": "M28",
       "名称": "六爻时间门控与古法/野鹤规则竞争",
       "假定": "《增删卜易》月破章/进神退神章等文本；古法（诸书）与野鹤修订法两版本；月破/旬空/合绊/暗动/进退五类门控",
-      "判据": "13个配置、8个版本差异；月破+动与月破+变本位：古法无效且无恢复，野鹤有效；旬空+动/旺静：古法空、野鹤不空；旬空+静休囚两版皆空；合绊两版皆断、冲开恢复；暗动需旺，休囚为日破；日破出日回原静爻；化进+月破/化退+旬空古法不进不退、野鹤可进退。valid=False不是充分状态；最小充分状态须含cause+motion+target+wang+support+rule。应期种子14条：exact4、member3、branch1、relative3、miss1、abstain2；宽窗/相对日不计精确，不作准确率。原创命题P-S1有效性非恢复充分统计量、P-S2规则版本不可消去、P-S3恢复非恒等、P-S4最小状态五项下界、P-S5应期宽窗不可识别",
+      "判据": "13个配置、8个版本差异，其中6个主差异为S(有效性门控)、2个为C(恢复条件)；月破+动与月破+变本位：古法无效且无恢复，野鹤有效；旬空+动/旺静：古法空、野鹤不空；旬空+静休囚两版皆空；合绊两版皆断、冲开恢复；暗动需旺，休囚为日破；日破出日回原静爻；化进+月破/化退+旬空古法不进不退、野鹤可进退。valid=False不是充分状态；候选状态含cause+rule+motion+wang+target(authority)；support是事件sheng_zhu，不是状态位；真实换月/换日还需line/month/day分支；不称无条件最小下界。应期种子14条(修正后)：exact4、member3、relative3、partial1、miss1、event_mismatch2；宽窗/相对日/同集合/事件错配不计精确，不作准确率。原创命题P-S1有效性非恢复充分统计量、P-S2规则版本不可消去、P-S3恢复非恒等、P-S4候选状态条件必要性、P-S5应期宽窗不可识别",
       "已复算": [],
       "方法": "有限状态/规则版本冻结/同状态对照/最小反例",
       "限制": "规则状态分析，不判现实吉凶；未拟合案例；旬空章/暗动章正文待逐字核；古法为诸书概称，个别书可能有恢复条款",
-      "复核数据": "research/sixyao_state_20261203.json；research/oracle_cases/应期验证_种子_20261203.json；research/oracle_cases/应期验证_结果_20261203.json",
-      "复核程序": "tools/sixyao_state_20261203.py；tools/yingqi_verify.py",
+      "复核数据": "research/sixyao_state_20261203.json；research/oracle_cases/应期验证_种子_20261203.json；research/oracle_cases/应期验证_结果_20261203.json；research/oracle_cases/应期验证_结果_旧版_20261203.json",
+      "复核程序": "tools/sixyao_state_20261203.py；tools/yingqi_verify.py；tools/test_yingqi_verify.py",
       "出处": "research/六爻时间门控与规则竞争_20261203.md"
+    },
+    {
+      "编号": "M29",
+      "名称": "六爻RGT状态转移与应期生成",
+      "假定": "月破/旬空/合绊/日破四类阻断；11个外部事件；古法/野鹤两版；应期生成仅限月破/旬空；3个生成实验案例",
+      "判据": "192个抽象状态、11事件；P-T1–P-T9、P-SUF、P-NEC、P-BRANCH全部复算通过；多重阻断须全部解除；冲空可去空添破；合绊阻断生助；冲空与出日不交换；换月/换日可去旧立新；每事件最多解一阻断；support是事件非状态；抽象事件下blockers+motion+wang+rule充分且六项变量各有必要；真实换月/换日需line/month/day分支。应期修正程序13项单元测试通过；9L3与7clean同属NU3 v3，差异仅006(缺失变卦)、125(静卦+结果不在本段)。生成实验NU3-001：古法月破漏卯日、野鹤覆盖卯/未；NU3-116/042为负对照/尺度反例",
+      "已复算": [],
+      "方法": "有限状态转移/事件序列/非交换性/必要性枚举/有限规则生成/单元测试",
+      "限制": "chong_kong休囚转日破为候选转移，原典未明普遍必破；未拟合案例；不作准确率/现实吉凶；古法为诸书概称，具体版本待核",
+      "复核数据": "research/sixyao_transition_20261203.json；research/oracle_cases/应期生成实验_输入_20261203.json；research/oracle_cases/应期生成实验_结果_20261203.json；research/oracle_cases/v3_独立校验_20261203.json",
+      "复核程序": "tools/sixyao_transition_20261203.py；tools/yingqi_generate_20261203.py；tools/case_v3_verify.py",
+      "出处": "research/六爻RGT状态转移_20261203.md；research/六爻时间门控与规则竞争_20261203.md"
     }
   ],
   "原典规则": [

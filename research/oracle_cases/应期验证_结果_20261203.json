@@ -6,35 +6,32 @@
   "policy": [
    "预测与结果分开录入；不把结果里的时间解释反写成预测。",
    "宽窗口（多年/多月/明日）命中不记为精确。",
+   "相对日/相对年须有占问日期或占问年锚点才可换算；无锚点记 unverified。",
+   "预测事项与实际事项须一致；不一致记 event_mismatch，不因时间巧合记命中。",
    "无法确认答案未阅的样本只称复现或诊断。"
-  ]
+  ],
+  "legacy": "旧版结果保留在 research/oracle_cases/应期验证_结果_旧版_20261203.json"
  },
  "summary": {
   "n_seed": 14,
   "status_counts": {
    "exact": 4,
    "member": 3,
-   "branch": 1,
+   "same_set": 0,
+   "branch": 0,
    "relative": 3,
-   "partial": 0,
+   "unverified": 0,
+   "partial": 1,
    "miss": 1,
-   "abstain": 2
+   "abstain": 0,
+   "event_mismatch": 2,
+   "invalid_ganzhi": 0
   },
-  "by_rule_version": {
-   "野鹤": {
-    "branch": 1,
-    "exact": 4,
-    "member": 3,
-    "miss": 1,
-    "relative": 3,
-    "abstain": 2
-   }
-  },
-  "n_exact": 4,
-  "n_member": 3,
-  "n_weak": 4,
-  "n_partial_or_miss": 1,
-  "note": "种子为人工摘录的明确时间短语；exact/member/branch/relative 均不等于模型准确率；宽窗口命中不计精确。"
+  "n_counted_exact": 4,
+  "n_event_mismatch": 2,
+  "n_invalid_ganzhi": 0,
+  "n_anchor_used": 5,
+  "note": "所有状态均不等于模型准确率；exact 仅指文本内时间可对齐；宽窗/相对日/同集合不计精确。"
  },
  "rows": [
   {
@@ -48,8 +45,14 @@
     "戌日",
     "申时"
    ],
-   "status": "branch",
-   "matches": [
+   "预测事项": "雨",
+   "实际事项": "雨",
+   "time_status": "partial",
+   "final_status": "partial",
+   "event_status": "match",
+   "counted_as_exact": false,
+   "anchor_used": false,
+   "details": [
     {
      "actual": "day_branch:戌",
      "match": "branch"
@@ -60,8 +63,11 @@
     }
    ],
    "unconfirmed_predicted": [],
-   "coverage": 1,
-   "note": "断壬戌日必雨；结果戌日申时雨。日支一致，时为附加。"
+   "invalid_tokens": [],
+   "hits": [
+    "branch"
+   ],
+   "note": "断壬戌日必雨；结果戌日申时雨。日支一致，时为未预判细节；按严格规则整例记 partial。"
   },
   {
    "id": "NU3-116",
@@ -73,15 +79,24 @@
    "actual": [
     "壬申日"
    ],
-   "status": "exact",
-   "matches": [
+   "预测事项": "生产",
+   "实际事项": "生产",
+   "time_status": "exact",
+   "final_status": "exact",
+   "event_status": "match",
+   "counted_as_exact": true,
+   "anchor_used": false,
+   "details": [
     {
      "actual": "day_gz:壬申",
      "match": "exact"
     }
    ],
    "unconfirmed_predicted": [],
-   "coverage": 1,
+   "invalid_tokens": [],
+   "hits": [
+    "exact"
+   ],
    "note": "断壬申日生女；结果同日。"
   },
   {
@@ -94,15 +109,24 @@
    "actual": [
     "巳日"
    ],
-   "status": "exact",
-   "matches": [
+   "预测事项": "行人归",
+   "实际事项": "行人归",
+   "time_status": "exact",
+   "final_status": "exact",
+   "event_status": "match",
+   "counted_as_exact": true,
+   "anchor_used": false,
+   "details": [
     {
      "actual": "day_branch:巳",
      "match": "exact"
     }
    ],
    "unconfirmed_predicted": [],
-   "coverage": 1,
+   "invalid_tokens": [],
+   "hits": [
+    "exact"
+   ],
    "note": "断巳日必到；结果巳日到。"
   },
   {
@@ -115,15 +139,24 @@
    "actual": [
     "午年"
    ],
-   "status": "member",
-   "matches": [
+   "预测事项": "功名",
+   "实际事项": "功名",
+   "time_status": "member",
+   "final_status": "member",
+   "event_status": "match",
+   "counted_as_exact": false,
+   "anchor_used": false,
+   "details": [
     {
      "actual": "year_branch:午",
      "match": "member"
     }
    ],
    "unconfirmed_predicted": [],
-   "coverage": 1,
+   "invalid_tokens": [],
+   "hits": [
+    "member"
+   ],
    "note": "断巳午年富贵；结果午年保举。宽年窗命中，记 member 不记单年精确。"
   },
   {
@@ -136,15 +169,24 @@
    "actual": [
     "八月"
    ],
-   "status": "exact",
-   "matches": [
+   "预测事项": "子病",
+   "实际事项": "子病",
+   "time_status": "exact",
+   "final_status": "exact",
+   "event_status": "match",
+   "counted_as_exact": true,
+   "anchor_used": false,
+   "details": [
     {
      "actual": "month_num:八",
      "match": "exact"
     }
    ],
    "unconfirmed_predicted": [],
-   "coverage": 1,
+   "invalid_tokens": [],
+   "hits": [
+    "exact"
+   ],
    "note": "断八月防之；结果八月其子惊风。"
   },
   {
@@ -158,10 +200,16 @@
     "本日",
     "申时"
    ],
-   "status": "miss",
-   "matches": [
+   "预测事项": "雨",
+   "实际事项": "雨",
+   "time_status": "miss",
+   "final_status": "miss",
+   "event_status": "match",
+   "counted_as_exact": false,
+   "anchor_used": true,
+   "details": [
     {
-     "actual": "rel:0",
+     "actual": "rel_day:0",
      "match": "miss"
     },
     {
@@ -170,9 +218,10 @@
     }
    ],
    "unconfirmed_predicted": [
-    "rel:1"
+    "rel_day:1"
    ],
-   "coverage": 1,
+   "invalid_tokens": [],
+   "hits": [],
    "note": "断今日无雨、明日有雨；结果本日申时雨。预判滞后一日，记 miss。"
   },
   {
@@ -188,22 +237,31 @@
     "酉时",
     "次日"
    ],
-   "status": "relative",
-   "matches": [
+   "预测事项": "阴晴",
+   "实际事项": "阴晴",
+   "time_status": "relative",
+   "final_status": "relative",
+   "event_status": "match",
+   "counted_as_exact": false,
+   "anchor_used": true,
+   "details": [
     {
      "actual": "hour:酉",
      "match": "exact"
     },
     {
-     "actual": "rel:1",
+     "actual": "rel_day:1",
      "match": "relative"
     }
    ],
    "unconfirmed_predicted": [
-    "rel:1",
     "day_branch:辰"
    ],
-   "coverage": 3,
+   "invalid_tokens": [],
+   "hits": [
+    "exact",
+    "relative"
+   ],
    "note": "断今日酉时见日、明日阴云；结果酉时天开、次日雨。时与相对日命中，辰日未直证。"
   },
   {
@@ -216,15 +274,24 @@
    "actual": [
     "子年"
    ],
-   "status": "exact",
-   "matches": [
+   "预测事项": "安葬/母亡",
+   "实际事项": "安葬/母亡",
+   "time_status": "exact",
+   "final_status": "exact",
+   "event_status": "match",
+   "counted_as_exact": true,
+   "anchor_used": false,
+   "details": [
     {
      "actual": "year_branch:子",
      "match": "exact"
     }
    ],
    "unconfirmed_predicted": [],
-   "coverage": 1,
+   "invalid_tokens": [],
+   "hits": [
+    "exact"
+   ],
    "note": "断化六冲不久、子年死母合葬；结果子年。"
   },
   {
@@ -237,15 +304,24 @@
    "actual": [
     "午时"
    ],
-   "status": "member",
-   "matches": [
+   "预测事项": "博戏",
+   "实际事项": "博戏",
+   "time_status": "member",
+   "final_status": "member",
+   "event_status": "match",
+   "counted_as_exact": false,
+   "anchor_used": false,
+   "details": [
     {
      "actual": "hour:午",
      "match": "member"
     }
    ],
    "unconfirmed_predicted": [],
-   "coverage": 1,
+   "invalid_tokens": [],
+   "hits": [
+    "member"
+   ],
    "note": "断巳午时克子孙；结果午时大败。宽时窗命中。"
   },
   {
@@ -258,16 +334,25 @@
    "actual": [
     "本日"
    ],
-   "status": "relative",
-   "matches": [
+   "预测事项": "子病",
+   "实际事项": "子病",
+   "time_status": "relative",
+   "final_status": "relative",
+   "event_status": "match",
+   "counted_as_exact": false,
+   "anchor_used": true,
+   "details": [
     {
-     "actual": "rel:0",
+     "actual": "rel_day:0",
      "match": "relative"
     }
    ],
    "unconfirmed_predicted": [],
-   "coverage": 1,
-   "note": "断今日即愈；结果本日愈。相对日命中。"
+   "invalid_tokens": [],
+   "hits": [
+    "relative"
+   ],
+   "note": "断今日即愈；结果本日愈。相对日命中，非绝对日精确。"
   },
   {
    "id": "NU3-024",
@@ -279,15 +364,24 @@
    "actual": [
     "五月"
    ],
-   "status": "member",
-   "matches": [
+   "预测事项": "官灾",
+   "实际事项": "官灾",
+   "time_status": "member",
+   "final_status": "member",
+   "event_status": "match",
+   "counted_as_exact": false,
+   "anchor_used": false,
+   "details": [
     {
      "actual": "month_num:五",
      "match": "member"
     }
    ],
    "unconfirmed_predicted": [],
-   "coverage": 1,
+   "invalid_tokens": [],
+   "hits": [
+    "member"
+   ],
    "note": "断五六月还见凶灾；结果五月下狱。宽月窗命中。"
   },
   {
@@ -301,17 +395,26 @@
    "actual": [
     "次日"
    ],
-   "status": "relative",
-   "matches": [
+   "预测事项": "病",
+   "实际事项": "病",
+   "time_status": "relative",
+   "final_status": "relative",
+   "event_status": "match",
+   "counted_as_exact": false,
+   "anchor_used": true,
+   "details": [
     {
-     "actual": "rel:1",
+     "actual": "rel_day:1",
      "match": "relative"
     }
    ],
    "unconfirmed_predicted": [
     "day_branch:辰"
    ],
-   "coverage": 2,
+   "invalid_tokens": [],
+   "hits": [
+    "relative"
+   ],
    "note": "断明日辰日遇良医；结果次日愈。相对日命中，辰日未直证。"
   },
   {
@@ -326,11 +429,17 @@
     "次年",
     "午年"
    ],
-   "status": "abstain",
-   "matches": [
+   "预测事项": "入宅择日",
+   "实际事项": "升官",
+   "time_status": "event_mismatch",
+   "final_status": "event_mismatch",
+   "event_status": "mismatch",
+   "counted_as_exact": false,
+   "anchor_used": true,
+   "details": [
     {
      "actual": "rel_year:1",
-     "match": "none"
+     "match": "unverified"
     },
     {
      "actual": "year_branch:午",
@@ -339,10 +448,11 @@
    ],
    "unconfirmed_predicted": [
     "hour_set:寅卯",
-    "month:申"
+    "month_branch:申"
    ],
-   "coverage": 2,
-   "note": "断寅卯时、申月吉；结果次年一岁两升、午年升官，时间与所断不同；记 miss 并标事件疑似错配。"
+   "invalid_tokens": [],
+   "hits": [],
+   "note": "所断为入宅择时/月，结果记次年升官、午年再升；事项不一致，记 event_mismatch。"
   },
   {
    "id": "NU3-098",
@@ -354,8 +464,14 @@
    "actual": [
     "八月"
    ],
-   "status": "abstain",
-   "matches": [
+   "预测事项": "任地",
+   "实际事项": "丁艰",
+   "time_status": "event_mismatch",
+   "final_status": "event_mismatch",
+   "event_status": "mismatch",
+   "counted_as_exact": false,
+   "anchor_used": false,
+   "details": [
     {
      "actual": "month_num:八",
      "match": "none"
@@ -364,8 +480,9 @@
    "unconfirmed_predicted": [
     "other:真定"
    ],
-   "coverage": 1,
-   "note": "所断为地点而非时间；记 abstain，不让地点词冒充应期。"
+   "invalid_tokens": [],
+   "hits": [],
+   "note": "所断为任地而非时间，结果记八月丁艰；事项不一致，记 event_mismatch。"
   }
  ]
 }

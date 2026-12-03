@@ -4395,6 +4395,44 @@
    "has_duan": true
   }
  ],
+ "l3_vs_clean": {
+  "l3_ids": [
+   "NU3-006",
+   "NU3-064",
+   "NU3-081",
+   "NU3-110",
+   "NU3-113",
+   "NU3-116",
+   "NU3-122",
+   "NU3-125",
+   "NU3-134"
+  ],
+  "clean_ids": [
+   "NU3-064",
+   "NU3-081",
+   "NU3-110",
+   "NU3-113",
+   "NU3-116",
+   "NU3-122",
+   "NU3-134"
+  ],
+  "only_l3": [
+   "NU3-006",
+   "NU3-125"
+  ],
+  "only_clean": [],
+  "only_l3_reasons": {
+   "NU3-006": [
+    "next_case_header",
+    "bian_missing"
+   ],
+   "NU3-125": [
+    "static_gua",
+    "result_not_in_source"
+   ]
+  },
+  "note": "9 L3 与 7 clean 同属 NU3 v3；差异仅为 only_l3；不能把两者说成不同案例集。"
+ },
  "duplicates": {
   "objective": {
    "('辰月', '乙丑', '泽雷随', '天地否')": [
