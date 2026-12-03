@@ -1,0 +1,25 @@
+{
+ "meta": {
+  "date": "2026-12-04",
+  "scope": "本地 events 库 A 类可行性审计；不声称‘历史上不存在’，只称‘当前资产不足’。",
+  "files": [
+   "events.v0.8.0.json",
+   "events.sample.json"
+  ]
+ },
+ "counts": {
+  "topic_rows": 3,
+  "tang_song_topic_rows": 0,
+  "tang_song_with_choice_word": 0,
+  "eligible_with_day_and_candidate_set": 0
+ },
+ "tang_song_rows": [],
+ "with_choice_rows": [],
+ "eligible": [],
+ "conclusion": "当前本地 events 库中没有同时具备‘唐宋祭祀/册封/山陵 + 明确日 + 择日/改卜 + 可重建候选集’的 A 类样本；A-01 定量采用研究暂不可执行。这是资产不足的负可行性结果，不是‘古人未择日’的证伪。",
+ "next": [
+  "外部取得《旧唐书·礼仪志》《宋史·礼志》《宋会要辑稿》礼类中带‘择日/改卜’的册封/山陵原文。",
+  "每次记录同时保存：原始纪日、当时历法、候选日集、选择理由、独立史源。",
+  "先过 GATE-CHRONO，再进 A-01；无候选集则只作定性采用证据。"
+ ]
+}

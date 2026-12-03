@@ -1,7 +1,7 @@
 {
  "meta": {
   "date": "2026-12-04",
-  "scope": "历史纪日核验 v0.1；sxtwl 农历/日干支 + JDN 儒略转换；不判史实真伪，只报口径/冲突。",
+  "scope": "历史纪日核验 v0.2；候选带JDN；A/B/C 分准入；不判史实真伪。",
   "warning": "sxtwl 的历史农历/公历换算并非唯一真值；结果只用于研究分级，不作历史定论。"
  },
  "cases": [
@@ -21,19 +21,58 @@
    ],
    "claimed_gz": "丙子",
    "calendar_context": "gregorian",
-   "source_note": "《遁甲演义》拆补例；农历与公历同日丙子。",
-   "candidates": {
-    "lunar": "丙子",
-    "solar_gregorian": "丙子"
-   },
-   "matches": [
-    "lunar",
-    "solar_gregorian"
+   "internal_plate_input": true,
+   "source_note": "《遁甲演义》拆补例；农历与格里同日丙子。",
+   "candidates": [
+    {
+     "source": "原始农历→格里",
+     "kind": "original_lunar",
+     "calendar": "lunar",
+     "date": [
+      1596,
+      1,
+      9,
+      false
+     ],
+     "jdn": 2304023,
+     "solar_from_lunar": [
+      1596,
+      2,
+      6
+     ],
+     "gz": "丙子",
+     "precision": "day",
+     "matches_claim": true
+    },
+    {
+     "source": "格里日期→干支",
+     "kind": "solar_gregorian",
+     "calendar": "gregorian",
+     "date": [
+      1596,
+      2,
+      6
+     ],
+     "jdn": 2304023,
+     "gz": "丙子",
+     "precision": "day",
+     "matches_claim": true
+    }
    ],
-   "status": "consistent",
-   "use": {
-    "B_internal_reproduction": true,
+   "primary_source": "原始农历→格里",
+   "primary_match": true,
+   "same_day_matches": [
+    "原始农历→格里",
+    "格里日期→干支"
+   ],
+   "gz_only_matches": [],
+   "source_conflicts": [],
+   "variant_pending": false,
+   "date_status": "consistent",
+   "reason": "主源与所有同日/声明候选相符",
+   "admission": {
     "A_historical_adoption": true,
+    "B_internal_reproduction": true,
     "C_effect": false
    }
   },
@@ -53,24 +92,76 @@
    ],
    "claimed_gz": "甲子",
    "calendar_context": "ambiguous",
-   "source_note": "《遁甲演义》超接例；农历四月初五=甲子；公历4/29在sxtwl口径为辛未，存在历法/转换口径差。",
-   "candidates": {
-    "lunar": "甲子",
-    "solar_gregorian": "辛未",
-    "solar_julian_to_greg": "戊寅",
-    "solar_julian_greg_date": [
-     1246,
-     5,
-     6
-    ]
-   },
-   "matches": [
-    "lunar"
+   "internal_plate_input": true,
+   "source_note": "《遁甲演义》超接例；农历四月初五=甲子；格里4/29为辛未，存在历法/转换差。",
+   "candidates": [
+    {
+     "source": "原始农历→格里",
+     "kind": "original_lunar",
+     "calendar": "lunar",
+     "date": [
+      1246,
+      4,
+      5,
+      false
+     ],
+     "jdn": 2176264,
+     "solar_from_lunar": [
+      1246,
+      4,
+      22
+     ],
+     "gz": "甲子",
+     "precision": "day",
+     "matches_claim": true
+    },
+    {
+     "source": "格里日期→干支",
+     "kind": "solar_gregorian",
+     "calendar": "gregorian",
+     "date": [
+      1246,
+      4,
+      29
+     ],
+     "jdn": 2176271,
+     "gz": "辛未",
+     "precision": "day",
+     "matches_claim": false
+    },
+    {
+     "source": "儒略日期→JDN→格里",
+     "kind": "solar_julian",
+     "calendar": "julian",
+     "date": [
+      1246,
+      4,
+      29
+     ],
+     "jdn": 2176278,
+     "gregorian_equiv": [
+      1246,
+      5,
+      6
+     ],
+     "gz": "戊寅",
+     "precision": "day",
+     "matches_claim": false
+    }
    ],
-   "status": "multi_caliber",
-   "use": {
+   "primary_source": "原始农历→格里",
+   "primary_match": true,
+   "same_day_matches": [
+    "原始农历→格里"
+   ],
+   "gz_only_matches": [],
+   "source_conflicts": [],
+   "variant_pending": false,
+   "date_status": "multi_caliber",
+   "reason": "至少一个候选相符，但主源/其他声明候选不符，或存在同干支异JDN候选",
+   "admission": {
+    "A_historical_adoption": true,
     "B_internal_reproduction": true,
-    "A_historical_adoption": false,
     "C_effect": false
    }
   },
@@ -90,39 +181,196 @@
    ],
    "claimed_gz": "己卯",
    "calendar_context": "ambiguous",
-   "historical_alternative": "《建炎以来系年要录》初四戊申；sxtwl 农历1129-11-04=戊申，与史载替代日一致。",
-   "source_note": "《六壬断案》祈雪案；与《建炎以来系年要录》及寿星历表冲突，内部纪日不可靠。",
-   "candidates": {
-    "lunar": "戊申",
-    "solar_gregorian": "丙辰",
-    "solar_julian_to_greg": "癸亥",
-    "solar_julian_greg_date": [
-     1129,
-     12,
-     31
-    ]
-   },
-   "matches": [],
-   "status": "conflict",
-   "use": {
-    "B_internal_reproduction": false,
+   "internal_plate_input": true,
+   "independent_gz": "戊申",
+   "independent_source": "《建炎以来系年要录》",
+   "independent_note": "十一月乙巳朔，初四戊申；sxtwl 农历1129-11-04亦为戊申。",
+   "source_note": "《六壬断案》祈雪案；案本己卯与独立史源戊申冲突。",
+   "candidates": [
+    {
+     "source": "原始农历→格里",
+     "kind": "original_lunar",
+     "calendar": "lunar",
+     "date": [
+      1129,
+      11,
+      4,
+      false
+     ],
+     "jdn": 2133768,
+     "solar_from_lunar": [
+      1129,
+      12,
+      16
+     ],
+     "gz": "戊申",
+     "precision": "day",
+     "matches_claim": false
+    },
+    {
+     "source": "格里日期→干支",
+     "kind": "solar_gregorian",
+     "calendar": "gregorian",
+     "date": [
+      1129,
+      12,
+      24
+     ],
+     "jdn": 2133776,
+     "gz": "丙辰",
+     "precision": "day",
+     "matches_claim": false
+    },
+    {
+     "source": "儒略日期→JDN→格里",
+     "kind": "solar_julian",
+     "calendar": "julian",
+     "date": [
+      1129,
+      12,
+      24
+     ],
+     "jdn": 2133783,
+     "gregorian_equiv": [
+      1129,
+      12,
+      31
+     ],
+     "gz": "癸亥",
+     "precision": "day",
+     "matches_claim": false
+    }
+   ],
+   "primary_source": "原始农历→格里",
+   "primary_match": false,
+   "same_day_matches": [],
+   "gz_only_matches": [],
+   "source_conflicts": [
+    {
+     "source": "《建炎以来系年要录》",
+     "gz": "戊申",
+     "note": "十一月乙巳朔，初四戊申；sxtwl 农历1129-11-04亦为戊申。"
+    }
+   ],
+   "variant_pending": true,
+   "date_status": "conflict",
+   "reason": "所有同日候选均不符声明；只表示计算与声明冲突，不单独断言史料内部矛盾",
+   "admission": {
     "A_historical_adoption": false,
+    "B_internal_reproduction": true,
+    "C_effect": false
+   }
+  },
+  {
+   "id": "HX-NODATE",
+   "label": "无日期候选测试",
+   "claimed_gz": "甲子",
+   "calendar_context": "ambiguous",
+   "internal_plate_input": false,
+   "source_note": "测试 insufficient。",
+   "candidates": [],
+   "primary_source": null,
+   "primary_match": false,
+   "same_day_matches": [],
+   "gz_only_matches": [],
+   "source_conflicts": [],
+   "variant_pending": false,
+   "date_status": "insufficient",
+   "reason": "无可用日期候选",
+   "admission": {
+    "A_historical_adoption": false,
+    "B_internal_reproduction": false,
+    "C_effect": false
+   }
+  },
+  {
+   "id": "HX-60DAY",
+   "label": "同干支异JDN测试（2026-02-04 与 2026-04-05）",
+   "solar": [
+    2026,
+    2,
+    4
+   ],
+   "alt_solar": [
+    [
+     2026,
+     4,
+     5,
+     "60日后候选"
+    ]
+   ],
+   "claimed_gz": "己酉",
+   "calendar_context": "gregorian",
+   "internal_plate_input": false,
+   "source_note": "两日期日干支相同但相差60日；测试不得判 consistent。",
+   "candidates": [
+    {
+     "source": "格里日期→干支",
+     "kind": "solar_gregorian",
+     "calendar": "gregorian",
+     "date": [
+      2026,
+      2,
+      4
+     ],
+     "jdn": 2461076,
+     "gz": "己酉",
+     "precision": "day",
+     "matches_claim": true
+    },
+    {
+     "source": "60日后候选",
+     "kind": "human_or_alt_solar",
+     "calendar": "gregorian",
+     "date": [
+      2026,
+      4,
+      5
+     ],
+     "jdn": 2461136,
+     "gz": "己酉",
+     "precision": "day",
+     "matches_claim": true
+    }
+   ],
+   "primary_source": "格里日期→干支",
+   "primary_match": true,
+   "same_day_matches": [
+    "格里日期→干支"
+   ],
+   "gz_only_matches": [
+    "60日后候选"
+   ],
+   "source_conflicts": [
+    {
+     "source": "同干支但异JDN的候选",
+     "gz": "己酉",
+     "note": "日干支相同但绝对日期相差>1日；不能当同一日。"
+    }
+   ],
+   "variant_pending": true,
+   "date_status": "multi_caliber",
+   "reason": "至少一个候选相符，但主源/其他声明候选不符，或存在同干支异JDN候选",
+   "admission": {
+    "A_historical_adoption": false,
+    "B_internal_reproduction": false,
     "C_effect": false
    }
   }
  ],
  "categories": {
-  "consistent": "所有可用口径一致且与史载相符",
-  "multi_caliber": "至少一个口径相符、至少一个不符；可能存在历法/转换差",
-  "insufficient": "缺少可用历法/日期/干支数据",
-  "conflict": "所有可用口径都不符；内部纪日冲突或史载有误",
-  "variant_pending": "存在异文/转录待核（本批未列）"
+  "consistent": "主源同日候选与声明相符，且无同干支异日候选",
+  "multi_caliber": "存在同日候选相符但主源不符，或仅有同干支异JDN候选",
+  "insufficient": "无候选或主源缺失",
+  "conflict": "所有同日候选均不符；只表示计算-声明冲突",
+  "variant_pending": "独立史源/异文与主源不一致"
  },
  "conclusions": [
-  "万历二十四年正月初九：农历与公历均丙子，consistent；可用于B类原典复现。",
-  "淳祐六年四月初五：农历四月初五=甲子；公历4/29在sxtwl为辛未；属 multi_caliber（历法/转换口径差），不能直接判史载错误。",
-  "建炎三年十一月初四：农历、公历均不符己卯；属 conflict；sxtwl 农历=戊申，与《建炎以来系年要录》初四戊申的替代纪日一致，说明案本‘己卯’不可靠。祈雪案只能作内部盘式复现，不可作可靠历史纪日/预测命中样本。",
-  "工具输出必须绑定历法口径；同一“月日”在不同历法下可能不同日干支。",
-  "A类历史采用研究只取 consistent；B类可用 consistent/multi_caliber 并注明口径；C类不启动。"
+  "万历二十四年正月初九：主源农历与格里同日丙子，consistent；A/B 均可用。",
+  "淳祐六年四月初五：农历四月初五=甲子，格里4/29在sxtwl为辛未；multi_caliber；A可按农历主源准入，B可用，须注口径。",
+  "建炎三年十一月初四：案本己卯与农历/格里均不符；独立史源与sxtwl农历均为戊申；conflict + variant_pending；A 不准入，B 仍可作内部盘式复盘。",
+  "同干支异JDN（60日）测试：不判 consistent；必须带JDN。",
+  "无候选测试：insufficient，不再误报 conflict。",
+  "A 类以主源/声明历法为准，不机械要求所有辅助换算一致；C 类不启动。"
  ]
 }

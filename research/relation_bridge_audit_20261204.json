@@ -1,0 +1,289 @@
+{
+ "meta": {
+  "date": "2026-12-04",
+  "scope": "H-关系层强版本的最小反例审查；不判吉凶。",
+  "target": "20261216_DGG_生成效力裁决_桥理论.md（Claude）"
+ },
+ "same_element_diff_relation": [
+  {
+   "element": "水",
+   "a": "子",
+   "b": "亥",
+   "a_profile": {
+    "element": "水",
+    "liuhe": "丑",
+    "sanhe_group": [
+     "申",
+     "子",
+     "辰"
+    ],
+    "xing": "卯",
+    "hai": "未",
+    "chong": "午"
+   },
+   "b_profile": {
+    "element": "水",
+    "liuhe": "寅",
+    "sanhe_group": [
+     "亥",
+     "卯",
+     "未"
+    ],
+    "xing": "亥",
+    "hai": "申",
+    "chong": "巳"
+   },
+   "note": "同五行但六合/三合/刑害/冲 profile 不同；元素层无法区分。"
+  },
+  {
+   "element": "土",
+   "a": "丑",
+   "b": "辰",
+   "a_profile": {
+    "element": "土",
+    "liuhe": "子",
+    "sanhe_group": [
+     "巳",
+     "酉",
+     "丑"
+    ],
+    "xing": "戌",
+    "hai": "午",
+    "chong": "未"
+   },
+   "b_profile": {
+    "element": "土",
+    "liuhe": "酉",
+    "sanhe_group": [
+     "申",
+     "子",
+     "辰"
+    ],
+    "xing": "辰",
+    "hai": "卯",
+    "chong": "戌"
+   },
+   "note": "同五行但六合/三合/刑害/冲 profile 不同；元素层无法区分。"
+  },
+  {
+   "element": "木",
+   "a": "寅",
+   "b": "卯",
+   "a_profile": {
+    "element": "木",
+    "liuhe": "亥",
+    "sanhe_group": [
+     "寅",
+     "午",
+     "戌"
+    ],
+    "xing": "巳",
+    "hai": "巳",
+    "chong": "申"
+   },
+   "b_profile": {
+    "element": "木",
+    "liuhe": "戌",
+    "sanhe_group": [
+     "亥",
+     "卯",
+     "未"
+    ],
+    "xing": "子",
+    "hai": "辰",
+    "chong": "酉"
+   },
+   "note": "同五行但六合/三合/刑害/冲 profile 不同；元素层无法区分。"
+  },
+  {
+   "element": "火",
+   "a": "巳",
+   "b": "午",
+   "a_profile": {
+    "element": "火",
+    "liuhe": "申",
+    "sanhe_group": [
+     "巳",
+     "酉",
+     "丑"
+    ],
+    "xing": "申",
+    "hai": "寅",
+    "chong": "亥"
+   },
+   "b_profile": {
+    "element": "火",
+    "liuhe": "未",
+    "sanhe_group": [
+     "寅",
+     "午",
+     "戌"
+    ],
+    "xing": "午",
+    "hai": "丑",
+    "chong": "子"
+   },
+   "note": "同五行但六合/三合/刑害/冲 profile 不同；元素层无法区分。"
+  },
+  {
+   "element": "金",
+   "a": "申",
+   "b": "酉",
+   "a_profile": {
+    "element": "金",
+    "liuhe": "巳",
+    "sanhe_group": [
+     "申",
+     "子",
+     "辰"
+    ],
+    "xing": "寅",
+    "hai": "亥",
+    "chong": "寅"
+   },
+   "b_profile": {
+    "element": "金",
+    "liuhe": "辰",
+    "sanhe_group": [
+     "巳",
+     "酉",
+     "丑"
+    ],
+    "xing": "酉",
+    "hai": "戌",
+    "chong": "卯"
+   },
+   "note": "同五行但六合/三合/刑害/冲 profile 不同；元素层无法区分。"
+  }
+ ],
+ "sanhe_ternary": [
+  {
+   "group": "申子辰",
+   "pairs": [
+    {
+     "pair": "申子",
+     "relations": []
+    },
+    {
+     "pair": "申辰",
+     "relations": []
+    },
+    {
+     "pair": "子辰",
+     "relations": []
+    }
+   ],
+   "all_pairs_lack_relation": true,
+   "note": "三合为三元关系；三成员之间无六合/冲/刑/害二元关系时仍可成局。"
+  },
+  {
+   "group": "亥卯未",
+   "pairs": [
+    {
+     "pair": "亥卯",
+     "relations": []
+    },
+    {
+     "pair": "亥未",
+     "relations": []
+    },
+    {
+     "pair": "卯未",
+     "relations": []
+    }
+   ],
+   "all_pairs_lack_relation": true,
+   "note": "三合为三元关系；三成员之间无六合/冲/刑/害二元关系时仍可成局。"
+  },
+  {
+   "group": "寅午戌",
+   "pairs": [
+    {
+     "pair": "寅午",
+     "relations": []
+    },
+    {
+     "pair": "寅戌",
+     "relations": []
+    },
+    {
+     "pair": "午戌",
+     "relations": []
+    }
+   ],
+   "all_pairs_lack_relation": true,
+   "note": "三合为三元关系；三成员之间无六合/冲/刑/害二元关系时仍可成局。"
+  },
+  {
+   "group": "巳酉丑",
+   "pairs": [
+    {
+     "pair": "巳酉",
+     "relations": []
+    },
+    {
+     "pair": "巳丑",
+     "relations": []
+    },
+    {
+     "pair": "酉丑",
+     "relations": []
+    }
+   ],
+   "all_pairs_lack_relation": true,
+   "note": "三合为三元关系；三成员之间无六合/冲/刑/害二元关系时仍可成局。"
+  }
+ ],
+ "liuhe_vs_wuxing": {
+  "pair": "子丑",
+  "liuhe": true,
+  "elements": [
+   "水",
+   "土"
+  ],
+  "wuxing_relation": "土克水（丑克子）",
+  "note": "六合不是生克链；把合归约为生克会丢失合。"
+ },
+ "xing_vs_sheng": {
+  "pair": "子卯",
+  "xing": true,
+  "elements": [
+   "水",
+   "木"
+  ],
+  "wuxing_relation": "水生木",
+  "note": "刑与生同向但不同关系；刑不能由生克链推出。"
+ },
+ "kong": {
+  "甲子旬": [
+   "戌",
+   "亥"
+  ],
+  "甲戌旬": [
+   "申",
+   "酉"
+  ],
+  "note": "戌亥在甲子旬空，在甲戌旬不空；同支同五行，空亡状态由旬锚点决定。"
+ },
+ "taiyi_role": {
+  "row": "太乙秘书第十四局（丁丑 己丑 辛丑 癸丑 乙丑）",
+  "原文": "太乙在六宫…主大将一宫，外迫…客算九和，客大将九宫发…",
+  "主大将": "一宫外迫（弱）",
+  "客大将": "九宫发（强）",
+  "note": "主客是固定角色标签，不由克/生优势端决定；弱主仍是主，强客仍是客。"
+ },
+ "gate": {
+  "example": "六爻月破/旬空",
+  "note": "月破=与月建冲的二元门控；旬空=旬内无支的二元门控。它们不是旺衰标量增益。"
+ },
+ "conclusions": [
+  "同五行不同关系：子/亥同水，但六合、三合组、刑、害、冲 profile 不同；仅用五行编码无法区分。",
+  "三合是三元关系：申子辰三成员之间无六合/冲/刑/害二元关系，仍可成局；不能无损化为成员两两二元关系，需三元 hyperedge 或组状态。",
+  "六合不是生克：子丑合，五行土克水；合与克是不同关系。",
+  "刑不是生克：子卯刑，五行水生木；同向但不同关系。",
+  "空亡需要旬锚点：戌亥在甲子旬空、在甲戌旬不空；同支同五行不能定空。",
+  "主客是角色标签，不是克/生优势端：太乙主将囚、客将发，角色仍为主/客。",
+  "旺衰不是单一标量：月破/旬空是二元门控，不是连续强度。",
+  "故 H-关系层强版本（全部关系=生克五关系×旺衰标量×方向）不成立；弱版本（部分生克/制化可分解，角色/门控/多元关系需另列）可保留。"
+ ]
+}
