@@ -1,0 +1,465 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "source": "吴羽论文表五 pp.424-428；《宋会要辑稿》《宋史》《续资治通鉴长编》。",
+  "scope": "宋代择日专题 v0.1；明堂九月辛日可行集；原定/改期/权停；神在日与主凶神煞。",
+  "warning": "表五的 a/b 为论文判定；a（太平兴国三年）日表未取得，不能独立重算；b 可用35神在日复核。"
+ },
+ "events": [
+  {
+   "id": "SONG-1006-ZHENG",
+   "year": 1006,
+   "era": "景德三年",
+   "month": 1,
+   "leap": false,
+   "event": "正月孟享",
+   "planned_gz": "乙卯",
+   "planned_day": 12,
+   "actual_gz": "辛酉",
+   "actual_day": 18,
+   "cancelled": false,
+   "reason": "先选十二日乙卯，后改十八日辛酉；原因史未明",
+   "ritual": "孟享太庙；月内择日",
+   "source": "《宋会要辑稿》礼17之30；吴羽表五 p.424",
+   "paper_a": "√",
+   "paper_b": "√",
+   "huanghei": "黑道",
+   "main_shensha": "乙卯重折、辛酉征冲",
+   "reliability": "具体日期与干支明载",
+   "feasible_set": null,
+   "feasible_n": null,
+   "actual_in_feasible": null,
+   "day_checks": {
+    "planned": {
+     "lunar_day": 12,
+     "gz": "乙卯",
+     "solar": [
+      1006,
+      2,
+      12
+     ],
+     "jdn": 2088536,
+     "shenzai_b": true
+    },
+    "actual": {
+     "lunar_day": 18,
+     "gz": "辛酉",
+     "solar": [
+      1006,
+      2,
+      18
+     ],
+     "jdn": 2088542,
+     "shenzai_b": true
+    }
+   }
+  },
+  {
+   "id": "SONG-1007-QI",
+   "year": 1007,
+   "era": "景德四年",
+   "month": 7,
+   "leap": false,
+   "event": "孟秋飨太庙",
+   "planned_gz": "辛未",
+   "planned_day": 9,
+   "actual_gz": null,
+   "actual_day": null,
+   "cancelled": true,
+   "reason": "因故权停；原因史未明",
+   "ritual": "孟秋飨太庙；月内择日",
+   "source": "《宋会要辑稿》礼17之30-31；吴羽表五 p.425",
+   "paper_a": "×",
+   "paper_b": "√",
+   "huanghei": "黄道",
+   "main_shensha": "月煞",
+   "reliability": "原定日期明载，实际未行",
+   "feasible_set": null,
+   "feasible_n": null,
+   "actual_in_feasible": null,
+   "day_checks": {
+    "planned": {
+     "lunar_day": 7,
+     "gz": "辛未",
+     "solar": [
+      1007,
+      8,
+      22
+     ],
+     "jdn": 2089092,
+     "shenzai_b": true
+    }
+   }
+  },
+  {
+   "id": "SONG-1050-MT",
+   "year": 1050,
+   "era": "皇祐二年",
+   "month": 9,
+   "leap": false,
+   "event": "季秋大享明堂",
+   "planned_gz": null,
+   "planned_day": null,
+   "actual_gz": "辛亥",
+   "actual_day": 27,
+   "cancelled": false,
+   "reason": "礼官议郊用辛；通礼祠明堂亦用辛；司天择日得辛亥",
+   "ritual": "九月辛日",
+   "source": "《续资治通鉴长编》卷一六八；吴羽 p.423-424",
+   "paper_a": "×",
+   "paper_b": "×",
+   "huanghei": null,
+   "main_shensha": "非神在日",
+   "reliability": "诏书与日期明载；九月二十七",
+   "feasible_set": [
+    {
+     "lunar_day": 7,
+     "gz": "辛卯",
+     "solar": [
+      1050,
+      9,
+      25
+     ],
+     "jdn": 2104832,
+     "shenzai_b": true
+    },
+    {
+     "lunar_day": 17,
+     "gz": "辛丑",
+     "solar": [
+      1050,
+      10,
+      5
+     ],
+     "jdn": 2104842,
+     "shenzai_b": false
+    },
+    {
+     "lunar_day": 27,
+     "gz": "辛亥",
+     "solar": [
+      1050,
+      10,
+      15
+     ],
+     "jdn": 2104852,
+     "shenzai_b": false
+    }
+   ],
+   "feasible_n": 3,
+   "actual_in_feasible": true,
+   "actual_day_calc": 27,
+   "feasible_shenzai_b": [
+    "辛卯"
+   ],
+   "feasible_shenzai_b_n": 1,
+   "actual_shenzai_b": false,
+   "shenzai_rule_would_pick": "辛卯",
+   "actual_contradicts_shenzai": true,
+   "day_checks": {
+    "actual": {
+     "lunar_day": 27,
+     "gz": "辛亥",
+     "solar": [
+      1050,
+      10,
+      15
+     ],
+     "jdn": 2104852,
+     "shenzai_b": false
+    }
+   }
+  },
+  {
+   "id": "SONG-1182-MT",
+   "year": 1182,
+   "era": "淳熙九年",
+   "month": 9,
+   "leap": false,
+   "event": "季秋大享明堂",
+   "planned_gz": null,
+   "planned_day": null,
+   "actual_gz": "辛巳",
+   "actual_day": null,
+   "cancelled": false,
+   "reason": "九月辛日择吉；非神在日",
+   "ritual": "九月辛日",
+   "source": "《宋史》卷三五《孝宗》；吴羽 p.424",
+   "paper_a": "×",
+   "paper_b": "×",
+   "huanghei": null,
+   "main_shensha": "非神在日",
+   "reliability": "干支明载，日号未载",
+   "feasible_set": [
+    {
+     "lunar_day": 3,
+     "gz": "辛未",
+     "solar": [
+      1182,
+      10,
+      2
+     ],
+     "jdn": 2153051,
+     "shenzai_b": true
+    },
+    {
+     "lunar_day": 13,
+     "gz": "辛巳",
+     "solar": [
+      1182,
+      10,
+      12
+     ],
+     "jdn": 2153061,
+     "shenzai_b": false
+    },
+    {
+     "lunar_day": 23,
+     "gz": "辛卯",
+     "solar": [
+      1182,
+      10,
+      22
+     ],
+     "jdn": 2153071,
+     "shenzai_b": true
+    }
+   ],
+   "feasible_n": 3,
+   "actual_in_feasible": true,
+   "actual_day_calc": 13,
+   "feasible_shenzai_b": [
+    "辛未",
+    "辛卯"
+   ],
+   "feasible_shenzai_b_n": 2,
+   "actual_shenzai_b": false,
+   "shenzai_rule_would_pick": "辛未",
+   "actual_contradicts_shenzai": true,
+   "day_checks": {
+    "actual": {
+     "lunar_day": 13,
+     "gz": "辛巳",
+     "solar": [
+      1182,
+      10,
+      12
+     ],
+     "jdn": 2153061,
+     "shenzai_b": false
+    }
+   }
+  },
+  {
+   "id": "SONG-1188-MT",
+   "year": 1188,
+   "era": "淳熙十五年",
+   "month": 9,
+   "leap": false,
+   "event": "季秋大享明堂",
+   "planned_gz": null,
+   "planned_day": null,
+   "actual_gz": "辛丑",
+   "actual_day": null,
+   "cancelled": false,
+   "reason": "九月辛日择吉；非神在日",
+   "ritual": "九月辛日",
+   "source": "《宋史》卷三五《孝宗》；吴羽 p.424",
+   "paper_a": "×",
+   "paper_b": "×",
+   "huanghei": null,
+   "main_shensha": "非神在日",
+   "reliability": "干支明载，日号未载",
+   "feasible_set": [
+    {
+     "lunar_day": 8,
+     "gz": "辛丑",
+     "solar": [
+      1188,
+      9,
+      30
+     ],
+     "jdn": 2155241,
+     "shenzai_b": false
+    },
+    {
+     "lunar_day": 18,
+     "gz": "辛亥",
+     "solar": [
+      1188,
+      10,
+      10
+     ],
+     "jdn": 2155251,
+     "shenzai_b": false
+    },
+    {
+     "lunar_day": 28,
+     "gz": "辛酉",
+     "solar": [
+      1188,
+      10,
+      20
+     ],
+     "jdn": 2155261,
+     "shenzai_b": true
+    }
+   ],
+   "feasible_n": 3,
+   "actual_in_feasible": true,
+   "actual_day_calc": 8,
+   "feasible_shenzai_b": [
+    "辛酉"
+   ],
+   "feasible_shenzai_b_n": 1,
+   "actual_shenzai_b": false,
+   "shenzai_rule_would_pick": "辛酉",
+   "actual_contradicts_shenzai": true,
+   "day_checks": {
+    "actual": {
+     "lunar_day": 8,
+     "gz": "辛丑",
+     "solar": [
+      1188,
+      9,
+      30
+     ],
+     "jdn": 2155241,
+     "shenzai_b": false
+    }
+   }
+  },
+  {
+   "id": "SONG-1188-04",
+   "year": 1188,
+   "era": "淳熙十五年",
+   "month": 4,
+   "leap": false,
+   "event": "孟夏荐飨太庙、别庙",
+   "planned_gz": "壬辰",
+   "planned_day": 26,
+   "actual_gz": null,
+   "actual_day": null,
+   "cancelled": true,
+   "reason": "拟四月二十六日壬辰，因故权停；原因史未明",
+   "ritual": "孟夏荐飨；月内择日",
+   "source": "《宋会要辑稿》礼17之41；吴羽表五 p.428",
+   "paper_a": "×",
+   "paper_b": "×",
+   "huanghei": "黄道",
+   "main_shensha": "月煞、毁败",
+   "reliability": "拟日明载，实际未行",
+   "feasible_set": null,
+   "feasible_n": null,
+   "actual_in_feasible": null,
+   "day_checks": {
+    "planned": {
+     "lunar_day": 26,
+     "gz": "壬辰",
+     "solar": [
+      1188,
+      5,
+      24
+     ],
+     "jdn": 2155112,
+     "shenzai_b": false
+    }
+   }
+  },
+  {
+   "id": "SONG-1189-04",
+   "year": 1189,
+   "era": "淳熙十六年",
+   "month": 4,
+   "leap": false,
+   "event": "有事于太庙",
+   "planned_gz": null,
+   "planned_day": null,
+   "actual_gz": "丙寅",
+   "actual_day": 6,
+   "cancelled": false,
+   "reason": "实际行礼",
+   "ritual": "孟夏荐飨；月内择日",
+   "source": "《宋史》卷三六《光宗》；吴羽表五 p.428",
+   "paper_a": "×",
+   "paper_b": "×",
+   "huanghei": "黄道",
+   "main_shensha": "血忌",
+   "reliability": "日期干支明载",
+   "feasible_set": null,
+   "feasible_n": null,
+   "actual_in_feasible": null,
+   "day_checks": {
+    "actual": {
+     "lunar_day": 6,
+     "gz": "丙寅",
+     "solar": [
+      1189,
+      4,
+      23
+     ],
+     "jdn": 2155446,
+     "shenzai_b": false
+    }
+   }
+  },
+  {
+   "id": "SONG-1194-12",
+   "year": 1194,
+   "era": "绍熙五年",
+   "month": 12,
+   "leap": false,
+   "event": "祔孝宗神主于太庙",
+   "planned_gz": null,
+   "planned_day": null,
+   "actual_gz": "甲戌",
+   "actual_day": 18,
+   "cancelled": false,
+   "reason": "祔庙行礼",
+   "ritual": "祔庙；月内择日",
+   "source": "《宋史》卷三五《孝宗》；吴羽表五 p.428",
+   "paper_a": "√",
+   "paper_b": "√",
+   "huanghei": "黄道",
+   "main_shensha": "受死",
+   "reliability": "日期干支明载",
+   "feasible_set": null,
+   "feasible_n": null,
+   "actual_in_feasible": null,
+   "day_checks": {
+    "actual": {
+     "lunar_day": 18,
+     "gz": "甲戌",
+     "solar": [
+      1195,
+      1,
+      30
+     ],
+     "jdn": 2157554,
+     "shenzai_b": true
+    }
+   }
+  }
+ ],
+ "summary": {
+  "n": 8,
+  "mingtang": [
+   "SONG-1050-MT",
+   "SONG-1182-MT",
+   "SONG-1188-MT"
+  ],
+  "cancelled": [
+   "SONG-1007-QI",
+   "SONG-1188-04"
+  ]
+ },
+ "conclusions": [
+  "明堂礼制要求‘九月辛日’，可行集应只枚举九月辛日，而不是整月所有日期。",
+  "1050九月辛日可行集=辛卯7、辛丑17、辛亥27；实际选辛亥27。1182可行集=辛未3、辛巳13、辛卯23；实际选辛巳13。1188可行集=辛丑8、辛亥18、辛酉28；实际选辛丑8。三例实际日均在可行集内。",
+  "三例可行集都含至少一个《历事明原》35神在日：1050有辛卯、1182有辛未/辛卯、1188有辛酉；但实际都选了非神在日（辛亥/辛巳/辛丑）。这是事件级规则排除：神在日不是明堂画日的决定规则。",
+  "1006正月孟享先选乙卯、后改辛酉；两日a/b均为神在日，且各有凶煞（重折/征冲），改期不能由神在日解释。",
+  "1007七月原定辛未为b神在、a非神在，因故权停；原因史未明，不能反推规则。",
+  "原定日与改期日可能同时满足神在规则；改期本身不证明某神煞发挥作用。",
+  "表五多数条目只有实际日，没有原定日/可行集；目前只有明堂三例与两条权停适合事件级规则排除。"
+ ]
+}

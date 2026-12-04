@@ -143,12 +143,28 @@ EXAMPLES = {
 }
 
 PERIODS = {
-    "五福": 225, "大游": 288, "小游": 24, "君基": 360, "臣基": 360,
-    "民基": 360, "四神": 180, "天乙": 180, "直符": 180,
+    "五福": 225, "大游": 288, "小游": 24, "君基": 360, "臣基": 36,
+    "民基": 12, "四神": 36, "天乙": 36, "直符": 36,
 }
 CORE = 72
-COMBINED_CORE = lcm_all([CORE] + list(PERIODS.values()))
-WITH_EXTRA = lcm_all([COMBINED_CORE, 4560, 456])
+PALACE_LAYER = [45, 36, 3, 30, 3, 1, 3, 3, 3]
+YEAR_LAYER = [225, 288, 24, 360, 36, 12, 36, 36, 36]
+YUANJI_LAYER = [225, 4320, 240, 360, 360, 360, 180, 180, 180]
+COMBINED_PALACE = lcm_all([CORE] + PALACE_LAYER)
+COMBINED_YEAR = lcm_all([CORE] + YEAR_LAYER)
+COMBINED_YUANJI = lcm_all([CORE] + YUANJI_LAYER)
+WITH_EXTRA = lcm_all([CORE] + YUANJI_LAYER + [4560, 456])
+
+# 教学计算：把五福积年13,331同时代入其他神将，只为展示函数形式；
+# 未经原典证明这些神将在724年共用同一积年，不能当历史盘局。
+TEACHING_NOTE = "以下君基/臣基/民基/四神/天乙/直符用13,331仅为函数演示；" \
+                "各神将的独立历元/积年未由原典证明相同，不能作为724年历史盘局。"
+for k in ("junji", "chenji", "minji", "sishen", "tianyi", "zhifu"):
+    EXAMPLES[k]["historical_use"] = False
+    EXAMPLES[k]["note"] = TEACHING_NOTE
+EXAMPLES["wufu"]["historical_use"] = True
+EXAMPLES["dayou"]["historical_use"] = "partial: 371元法与原文合；宫位为推算"
+EXAMPLES["xiaoyou"]["historical_use"] = "structural: 与核心岁计太乙同构"
 
 # 五福宫位/入宫年对相位的可辨识性
 WUFU_INFO = {
@@ -169,8 +185,13 @@ PAYLOAD = {
     "examples": EXAMPLES,
     "periods": PERIODS,
     "core_period": CORE,
-    "combined_period_core_plus_gods": COMBINED_CORE,
-    "combined_with_extra_4560_456": WITH_EXTRA,
+    "period_layers": {
+        "palace_min": {"values": PALACE_LAYER, "lcm_with_core": COMBINED_PALACE},
+        "with_year_in": {"values": YEAR_LAYER, "lcm_with_core": COMBINED_YEAR},
+        "with_yuanji": {"values": YUANJI_LAYER, "lcm_with_core": COMBINED_YUANJI},
+        "with_4560_456": {"lcm_with_core": WITH_EXTRA},
+    },
+    "teaching_note": TEACHING_NOTE,
     "wufu_identifiability": WUFU_INFO,
     "checks": [
         {"item": "五福开元甲子",
@@ -188,7 +209,8 @@ PAYLOAD = {
         "小游：大周240、小周24、3年一宫、起1宫；3,361得1宫、入宫2年，与核心岁计太乙同构（小游即岁计太乙的另一种积年口径）。",
         "君基30年一邦、臣基3年一邦、民基1年一邦，均360年12邦，起戌顺行。",
         "四神/天乙/直符：180年、36年一纪、3年一宫，九宫+绛/明/玉共12位；四神起1宫、天乙起6宫、直符起5宫。",
-        "核心72局+五福+大游+小游+三基+四神/天乙/直符的最小共同周期为7200=2^5·3^2·5^2；再加入候选4560/456才得136800。136800不是金镜本文诸神的完整最小周期。",
+        "核心72局+五福+大游+小游+三基+四神/天乙/直符：宫位层lcm=360；含入宫年层lcm=7200；含元纪标签（大游4320、小游240等）lcm=21600；再加候选4560/456得410400。",
+        "因此136800只是{360,240,225,288,4560,456}这组的共同倍数；它没有纳入大游元法4320，若纳入则升至410400。7200只是‘含入宫年’层，21600是‘含元纪’层，都不是已证的完整盘局最小周期。",
         "五福宫位只有5种，单看宫位可容45个相位；加‘入宫年’才唯一确定 mod225。宫位不能区分一年偏移，入宫年可以。",
         "地乙：卷05标题有，正文未给独立推法；标未知，不臆造。",
     ],
@@ -198,6 +220,6 @@ if __name__ == "__main__":
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(PAYLOAD, f, ensure_ascii=False, indent=1, default=str)
     print("examples", json.dumps(EXAMPLES, ensure_ascii=False, indent=1))
-    print("combined core+gods", COMBINED_CORE, "with 4560/456", WITH_EXTRA)
+    print("period layers", COMBINED_PALACE, COMBINED_YEAR, COMBINED_YUANJI, WITH_EXTRA)
     print("checks", PAYLOAD["checks"])
     print("wrote", OUT)
