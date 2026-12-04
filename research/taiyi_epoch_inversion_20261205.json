@@ -24,27 +24,30 @@
     261,
     333
    ],
-   "offset_tests": {
-    "offset_0": {
-     "p": 45,
-     "state": {
-      "palace": 1,
-      "tianmu_pos": "巳",
-      "jishen": "丑",
-      "shiji_pos": "午"
-     },
-     "match": false
-    },
-    "offset_-1": {
-     "p": 45,
-     "state": {
-      "palace": 1,
-      "tianmu_pos": "巽",
-      "jishen": "寅",
-      "shiji_pos": "辰"
-     },
-     "match": true
-    }
+   "identifiability": {
+    "identifiable_quantity": "q=p+offset",
+    "q_compatible": [
+     44,
+     116,
+     188,
+     260,
+     332
+    ],
+    "offset_-1_p": [
+     45,
+     117,
+     189,
+     261,
+     333
+    ],
+    "offset_0_p": [
+     44,
+     116,
+     188,
+     260,
+     332
+    ],
+    "warning": "数据本身不能选择offset；offset=-1与offset=0只是对同一q的两种参数化。不能先用offset=-1选出p，再用该p证明offset=-1正确（循环论证）。"
    }
   },
   {
@@ -66,27 +69,30 @@
     261,
     333
    ],
-   "offset_tests": {
-    "offset_0": {
-     "p": 45,
-     "state": {
-      "palace": 9,
-      "tianmu_pos": "亥",
-      "jishen": "未",
-      "shiji_pos": "午"
-     },
-     "match": false
-    },
-    "offset_-1": {
-     "p": 45,
-     "state": {
-      "palace": 9,
-      "tianmu_pos": "乾",
-      "jishen": "申",
-      "shiji_pos": "辰"
-     },
-     "match": true
-    }
+   "identifiability": {
+    "identifiable_quantity": "q=p+offset",
+    "q_compatible": [
+     44,
+     116,
+     188,
+     260,
+     332
+    ],
+    "offset_-1_p": [
+     45,
+     117,
+     189,
+     261,
+     333
+    ],
+    "offset_0_p": [
+     44,
+     116,
+     188,
+     260,
+     332
+    ],
+    "warning": "数据本身不能选择offset；offset=-1与offset=0只是对同一q的两种参数化。不能先用offset=-1选出p，再用该p证明offset=-1正确（循环论证）。"
    }
   }
  ],
@@ -109,9 +115,14 @@
     "zhu": 7,
     "ke": 13,
     "jishen": "寅",
-    "shiji": "大武"
+    "shiji": "大武",
+    "zhu_da": 7,
+    "zhu_can": 1,
+    "ke_da": 3,
+    "ke_can": 9
    },
-   "all_match": true
+   "six_fields_match": true,
+   "ten_fields_match": true
   },
   {
    "no": 22,
@@ -131,9 +142,14 @@
     "zhu": 16,
     "ke": 30,
     "jishen": "巳",
-    "shiji": "天道"
+    "shiji": "天道",
+    "zhu_da": 6,
+    "zhu_can": 8,
+    "ke_da": 3,
+    "ke_can": 9
    },
-   "all_match": true
+   "six_fields_match": true,
+   "ten_fields_match": true
   }
  ],
  "field_identifiability": {
@@ -513,8 +529,8 @@
   "warning": "136800 是这些候选周期的共同倍数，不是已证的完整盘局最小周期；若某神将实际最小周期小于候选值，或周期之间不独立，真实 lcm 会更小。"
  },
  "conclusions": [
-  "万历戊子阳遁/阴遁实录可用作真实历元反演的观测；offset=-1（局号49=0-index 48）可精确复现太乙宫、文昌、计神、始击，offset=0 不行。这说明起算规则可造成一年相位偏移。",
-  "在 offset=-1 下，单年四字段仍只能把相位缩小到5个（相差72年）候选，不能唯一确定360相位；需第二份不同年份的记录或文本自载积年。",
+  "万历戊子阳遁/阴遁实录：在固定 offset=-1（文本局号49=0-index48）时 p=45 可复现四字段；但数据本身只识别 q=p+offset=44，固定 offset=0 时 p=44 给出同一状态。不能先用offset=-1选p、再用该p证明offset=-1正确（循环论证）。",
+  "固定任一offset后，单年四字段仍只能把q缩小到5个（相差72年）候选，不能唯一确定360相位；需第二份不同年份的记录或文本自载积年。",
   "单个神将只能把相位缩小到 360/周期 个候选：宫45、天目40、计神30、始击20、主算40、客算10（以1588阳遁为例）；组合后 palace+tianmu+jishen 已缩到5。",
   "核心字段最小周期：太乙宫24、天目18、计神12、始击36、主算72、客算72；完整核心状态72。360=lcm(72,60)，是72局+干支的共同周期，不是lcm(24,18,60)。",
   "周期等价只在同一相位类内成立；E1≡E2 mod360 才有相同核心状态与干支，不能把360等价当历史历元相同。",

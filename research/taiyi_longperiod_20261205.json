@@ -1,0 +1,130 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "source": "《太乙金镜式经》卷05（维基文库 oldid 773936）；research/原典库/太乙金镜式经__卷05.txt。",
+  "scope": "长周期神将的历元、周期、宫位、入宫年；真实开元甲子算例；与核心72局的周期耦合。不判吉凶。"
+ },
+ "examples": {
+  "year": 724,
+  "jiyuan": 13331,
+  "wufu": {
+   "jiyuan": 13331,
+   "p": 55,
+   "palace_index": 1,
+   "palace": "黄始宫",
+   "position": "艮",
+   "direction": "辽东艮地/东北",
+   "year_in": 11
+  },
+  "dayou": {
+   "jiyuan": 13331,
+   "yuan_year": 371,
+   "zhou_year": 83,
+   "palace_index": 2,
+   "palace": 9,
+   "year_in": 12
+  },
+  "xiaoyou": {
+   "jiyuan": 3361,
+   "p": 1,
+   "zhou_year": 1,
+   "palace_index": 0,
+   "palace": 1,
+   "year_in": 2
+  },
+  "junji": {
+   "jiyuan": 13331,
+   "p": 11,
+   "bang_index": 0,
+   "bang": "戌",
+   "year_in": 12
+  },
+  "chenji": {
+   "jiyuan": 13331,
+   "p": 11,
+   "small_cycle_year": 11,
+   "bang_index": 3,
+   "bang": "丑",
+   "year_in": 3
+  },
+  "minji": {
+   "jiyuan": 13331,
+   "p": 11,
+   "bang_index": 11,
+   "bang": "酉"
+  },
+  "sishen": {
+   "jiyuan": 13331,
+   "p": 11,
+   "ji": 1,
+   "ji_year": 11,
+   "palace_index": 3,
+   "palace": 4,
+   "year_in": 3,
+   "label": "四神"
+  },
+  "tianyi": {
+   "jiyuan": 13331,
+   "p": 11,
+   "ji": 1,
+   "ji_year": 11,
+   "palace_index": 3,
+   "palace": 9,
+   "year_in": 3,
+   "label": "天乙"
+  },
+  "zhifu": {
+   "jiyuan": 13331,
+   "p": 11,
+   "ji": 1,
+   "ji_year": 11,
+   "palace_index": 3,
+   "palace": 8,
+   "year_in": 3,
+   "label": "直符"
+  }
+ },
+ "periods": {
+  "五福": 225,
+  "大游": 288,
+  "小游": 24,
+  "君基": 360,
+  "臣基": 360,
+  "民基": 360,
+  "四神": 180,
+  "天乙": 180,
+  "直符": 180
+ },
+ "core_period": 72,
+ "combined_period_core_plus_gods": 7200,
+ "combined_with_extra_4560_456": 136800,
+ "wufu_identifiability": {
+  "palace_only_candidates": 45,
+  "palace_and_year_candidates": 1,
+  "one_year_offset_sensitivity": "宫位对55/56两年相同（均黄始），入宫年11/12不同；故宫位不能区分一年偏移，入宫年可以。"
+ },
+ "checks": [
+  {
+   "item": "五福开元甲子",
+   "expected": "辽东黄始宫，入宫11年",
+   "got": "辽东艮地/东北，入宫11年",
+   "match": true
+  },
+  {
+   "item": "大游元法",
+   "expected": "积年13331以4320除余371",
+   "got": 371,
+   "match": true
+  }
+ ],
+ "conclusions": [
+  "五福：225年一周，45年一宫，顺序乾（黄秘）→艮（黄始）→巽（黄室）→坤（黄庭）→中（玄师）；用(积年−1) mod225，开元甲子13,331得黄始、入宫11年，与原文合。",
+  "大游：元法4320、小周288、36年一宫、起7宫不游中五；13,331 mod4320=371，371 mod288=83，得9宫、入宫12年；371与原文‘三百七十一年’合。",
+  "小游：大周240、小周24、3年一宫、起1宫；3,361得1宫、入宫2年，与核心岁计太乙同构（小游即岁计太乙的另一种积年口径）。",
+  "君基30年一邦、臣基3年一邦、民基1年一邦，均360年12邦，起戌顺行。",
+  "四神/天乙/直符：180年、36年一纪、3年一宫，九宫+绛/明/玉共12位；四神起1宫、天乙起6宫、直符起5宫。",
+  "核心72局+五福+大游+小游+三基+四神/天乙/直符的最小共同周期为7200=2^5·3^2·5^2；再加入候选4560/456才得136800。136800不是金镜本文诸神的完整最小周期。",
+  "五福宫位只有5种，单看宫位可容45个相位；加‘入宫年’才唯一确定 mod225。宫位不能区分一年偏移，入宫年可以。",
+  "地乙：卷05标题有，正文未给独立推法；标未知，不臆造。"
+ ]
+}

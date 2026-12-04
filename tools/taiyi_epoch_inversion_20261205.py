@@ -122,21 +122,29 @@ REAL = [
     },
 ]
 
+def compatible_q(year, section, obs):
+    """q=p+offset 是可识别量；这里固定 offset=0 枚举 q。"""
+    return [q for q in range(360)
+            if all(state_fields(q, year, section, 0).get(k) == v for k, v in obs.items())]
+
+
 real_results = []
 for rec in REAL:
     phases = compatible_phases(rec["year"], rec["section"], rec["obs"])
-    # 两种起算口径：在兼容相位上比较，否则p=0会同时失败
-    tests = {}
-    test_p = phases[0] if phases else 0
-    for off in (0, -1):
-        f = state_fields(test_p, rec["year"], rec["section"], off)
-        tests[f"offset_{off}"] = {
-            "p": test_p,
-            "state": {k: f[k] for k in rec["obs"]},
-            "match": all(f.get(k) == v for k, v in rec["obs"].items()),
-        }
+    qs = compatible_q(rec["year"], rec["section"], rec["obs"])
+    # p 与 offset 完全混淆：只识别 q=p+offset。
+    # 固定 offset=-1 时 p=q+1；固定 offset=0 时 p=q。
+    ident = {
+        "identifiable_quantity": "q=p+offset",
+        "q_compatible": qs,
+        "offset_-1_p": [((q + 1) % 360) for q in qs],
+        "offset_0_p": qs,
+        "warning": "数据本身不能选择offset；offset=-1与offset=0只是对同一q的两种参数化。"
+                   "不能先用offset=-1选出p，再用该p证明offset=-1正确（循环论证）。",
+    }
     real_results.append({**rec, "compatible_count": len(phases),
-                         "compatible_phases": phases, "offset_tests": tests})
+                         "compatible_phases": phases,
+                         "identifiability": ident})
 
 # 单字段/组合的可辨识性（以 1588 阳遁为例）
 FIELD_OBS = {}
@@ -179,13 +187,21 @@ for rec in JINJING:
     sp = A.POS_TO_SHEN.get(shiji_pos(st))
     zhu = A.path_sum(tm_pos, st["palace"]) if tm_pos else None
     ke = A.path_sum(A.SHEN_TO_POS.get(sp), st["palace"]) if sp else None
+    zd = A.ten_drop(zhu) if zhu is not None else None
+    zc = A.ten_drop(zd * 3) if zd is not None else None
+    kd = A.ten_drop(ke) if ke is not None else None
+    kc = A.ten_drop(kd * 3) if kd is not None else None
+    six = (st["palace"], st["tianmu"], zhu, ke, st["jishen"], sp)
+    six_expected = (rec["palace"], rec["tianmu"], rec["zhu"], rec["ke"], rec["jishen"], rec["shiji"])
+    ten = six + (zd, zc, kd, kc)
+    ten_expected = six_expected + (rec["zhu_da"], rec["zhu_can"], rec["ke_da"], rec["ke_can"])
     cross.append({
         **rec,
         "calc": {"palace": st["palace"], "tianmu": st["tianmu"], "zhu": zhu,
-                 "ke": ke, "jishen": st["jishen"], "shiji": sp},
-        "all_match": (st["palace"] == rec["palace"] and st["tianmu"] == rec["tianmu"]
-                      and zhu == rec["zhu"] and ke == rec["ke"]
-                      and st["jishen"] == rec["jishen"] and sp == rec["shiji"]),
+                 "ke": ke, "jishen": st["jishen"], "shiji": sp,
+                 "zhu_da": zd, "zhu_can": zc, "ke_da": kd, "ke_can": kc},
+        "six_fields_match": six == six_expected,
+        "ten_fields_match": ten == ten_expected,
     })
 
 # 各字段最小周期
@@ -249,8 +265,8 @@ PAYLOAD = {
                    "若某神将实际最小周期小于候选值，或周期之间不独立，真实 lcm 会更小。",
     },
     "conclusions": [
-        "万历戊子阳遁/阴遁实录可用作真实历元反演的观测；offset=-1（局号49=0-index 48）可精确复现太乙宫、文昌、计神、始击，offset=0 不行。这说明起算规则可造成一年相位偏移。",
-        "在 offset=-1 下，单年四字段仍只能把相位缩小到5个（相差72年）候选，不能唯一确定360相位；需第二份不同年份的记录或文本自载积年。",
+        "万历戊子阳遁/阴遁实录：在固定 offset=-1（文本局号49=0-index48）时 p=45 可复现四字段；但数据本身只识别 q=p+offset=44，固定 offset=0 时 p=44 给出同一状态。不能先用offset=-1选p、再用该p证明offset=-1正确（循环论证）。",
+        "固定任一offset后，单年四字段仍只能把q缩小到5个（相差72年）候选，不能唯一确定360相位；需第二份不同年份的记录或文本自载积年。",
         "单个神将只能把相位缩小到 360/周期 个候选：宫45、天目40、计神30、始击20、主算40、客算10（以1588阳遁为例）；组合后 palace+tianmu+jishen 已缩到5。",
         "核心字段最小周期：太乙宫24、天目18、计神12、始击36、主算72、客算72；完整核心状态72。360=lcm(72,60)，是72局+干支的共同周期，不是lcm(24,18,60)。",
         "周期等价只在同一相位类内成立；E1≡E2 mod360 才有相同核心状态与干支，不能把360等价当历史历元相同。",
