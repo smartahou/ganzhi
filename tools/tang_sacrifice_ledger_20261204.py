@@ -159,36 +159,54 @@ def audit_event(e):
         "paper_matches": {"a": a, "b": b, "c": c, "d": d},
         "note": note,
     }
-    found = []
+    # 1) 日号复算：只有日号存在且干支相符，才算“日号+干支”强核验
+    by_day = None
     if day_num:
         info = lunar_day_info(year, month, day_num, leap)
         if info:
             ld, solar, jdn, gz_calc = info
-            rec["by_day_number"] = {
+            gz_match = gz_calc in (gz, gz_alt) if gz_alt else gz_calc == gz
+            by_day = {
                 "lunar_day": ld, "solar": solar, "jdn": jdn, "gz_calc": gz_calc,
-                "gz_match": gz_calc in (gz, gz_alt) if gz_alt else gz_calc == gz,
+                "gz_match": gz_match,
             }
-            found.append(gz_calc)
-    # 月内按干支查找（可与日号互证）
+    # 2) 月内按干支查找：只证明“存在相容日期”，不等于历史纪日已独立核实
+    gz_search = []
     for cand in [gz] + ([gz_alt] if gz_alt else []):
         info = find_in_lunar_month(year, month, leap, cand)
         if info:
             ld, solar, jdn, gz_calc = info
-            found.append({
+            gz_search.append({
                 "claimed_gz": cand, "lunar_day": ld, "solar": solar, "jdn": jdn,
             })
-    rec["gz_found"] = found
-    if found:
-        rec["date_status"] = "found"
-    elif day_num and rec.get("by_day_number"):
-        rec["date_status"] = "day_number_only"
+    rec["by_day_number"] = by_day
+    rec["gz_search"] = gz_search
+    if by_day:
+        rec["date_status"] = "day_number_gz_match" if by_day["gz_match"] else "day_number_gz_conflict"
+        rec["verification_level"] = "day_number+gz" if by_day["gz_match"] else "day_number_conflict"
+    elif gz_search:
+        rec["date_status"] = "gz_search_only"
+        rec["verification_level"] = "month_search_only"
     else:
         rec["date_status"] = "gz_not_in_month"
-    # d 列独立重算：声明干支或其异文是否在三十五神在日
-    gz_all = [g for g in (gz, gz_alt) if g]
-    d_calc = "√" if any(g in SHENZAI_35 for g in gz_all) else "×"
-    rec["d_recalc"] = d_calc
-    rec["d_matches_paper"] = (d_calc == d) if d in ("√", "×") else None
+        rec["verification_level"] = "unverified"
+    # 3) d列分口径：主记载、异文、OR 分别报告
+    d_primary = "√" if gz in SHENZAI_35 else "×"
+    d_alt = ("√" if gz_alt in SHENZAI_35 else "×") if gz_alt else None
+    d_or = "√" if (d_primary == "√" or d_alt == "√") else "×"
+    rec["d_recalc"] = {
+        "primary": d_primary, "alt": d_alt, "or": d_or, "paper": d,
+        "paper_matches_primary": (d_primary == d) if d in ("√", "×") else None,
+        "paper_matches_or": (d_or == d) if d in ("√", "×") else None,
+        "from_day_number": ("√" if by_day["gz_calc"] in SHENZAI_35 else "×") if by_day else None,
+    }
+    # 4) 原始史源定位：论文表四为二手整理；逐条正史卷次待补，不伪造
+    rec["source"] = {
+        "secondary": f"吴羽表四 p.{page}；章群《唐代祠祭论稿》表（转引）",
+        "primary": "待补（正史/会要卷次）",
+        "source_status": "secondary_only_pending_primary",
+        "paper_note": note,
+    }
     return rec
 
 
@@ -198,9 +216,20 @@ ROWS = [audit_event(e) for e in EVENTS_RAW]
 from collections import Counter
 match_counts = {k: Counter(r["paper_matches"][k] for r in ROWS) for k in "abcd"}
 status_counts = Counter(r["date_status"] for r in ROWS)
-d_agree = sum(1 for r in ROWS if r["d_matches_paper"])
-d_total = sum(1 for r in ROWS if r["d_matches_paper"] is not None)
-gz_found = sum(1 for r in ROWS if r["date_status"] == "found")
+level_counts = Counter(r["verification_level"] for r in ROWS)
+d_primary_agree = sum(1 for r in ROWS if r["d_recalc"]["paper_matches_primary"])
+d_or_agree = sum(1 for r in ROWS if r["d_recalc"]["paper_matches_or"])
+d_total = sum(1 for r in ROWS if r["d_recalc"]["paper"] in ("√", "×"))
+day_number_conflicts = [
+    {"section": r["page"], "event": r["event"], "year": r["year"],
+     "month": r["lunar_month"], "day_num": r["day_num"],
+     "claimed": r["claimed_gz"], "alt": r["claimed_gz_alt"],
+     "day_number_gz": r["by_day_number"]["gz_calc"],
+     "day_number_d": r["d_recalc"]["from_day_number"],
+     "paper_d": r["d_recalc"]["paper"]}
+    for r in ROWS if r["date_status"] == "day_number_gz_conflict"
+]
+gz_search_only = [r for r in ROWS if r["date_status"] == "gz_search_only"]
 
 PAYLOAD = {
     "meta": {
@@ -236,16 +265,48 @@ PAYLOAD = {
     "summary": {
         "n_events": len(ROWS),
         "date_status": dict(status_counts),
-        "gz_found": gz_found,
+        "verification_level": dict(level_counts),
+        "day_number_conflicts": day_number_conflicts,
+        "gz_search_only": len(gz_search_only),
         "paper_match_counts": {k: dict(v) for k, v in match_counts.items()},
-        "d_recalc_agree": {"ok": d_agree, "n": d_total,
-                           "rate": round(d_agree / d_total, 4) if d_total else None},
+        "d_recalc_primary_agree": {"ok": d_primary_agree, "n": d_total,
+                                   "rate": round(d_primary_agree / d_total, 4) if d_total else None},
+        "d_recalc_or_agree": {"ok": d_or_agree, "n": d_total,
+                              "rate": round(d_or_agree / d_total, 4) if d_total else None},
     },
+    "tang_huiyao_variant": {
+        "derived_total": 79,
+        "derived_fixed": 45,
+        "derived_select": 34,
+        "derivation": "79−34=45；45是差额回推，不是原文句。",
+        "variant_45_witness": "识典古籍系统本出现‘四十五祭’字样；本阶段未取得影印本/中华点校本对照。",
+        "status": "差额推导与异本文句分开登记；异本待影校，不合并为同一原文。",
+    },
+    "statistics_caveats": [
+        "a/c/d 的二项检验只是探索性描述：假设事件相互独立、日期近似均匀，未控制固定礼制、月份、时代和规则适用范围。",
+        "事件存在聚集：同次仪式、连续祭祀、同一皇帝行程会使样本非独立；不能按47条独立同分布计算p值。",
+        "不能把‘不显著’解释为古人随机择日；也不能把低于均匀基线直接解释为有意回避某规则。",
+        "a/b/c缺完整逐日吉日表；d虽可复现，但其命中率接近随机基线，不能证明采用。",
+    ],
+    "song_events": [
+        {"year": 1050, "era": "皇祐二年", "month": 9, "day_gz": "辛亥",
+         "note": "《续资治通鉴长编》卷一六八：诏以季秋辛亥大飨明堂；九月二十七。",
+         "shenzai_35": "辛亥" in SHENZAI_35, "source": "吴羽 p.423-424 引"},
+        {"year": 1182, "era": "淳熙九年", "month": 9, "day_gz": "辛巳",
+         "note": "季秋大享明堂；非神在日。", "shenzai_35": "辛巳" in SHENZAI_35,
+         "source": "吴羽 p.424 引"},
+        {"year": 1188, "era": "淳熙十五年", "month": 9, "day_gz": "辛丑",
+         "note": "季秋大享明堂；非神在日。", "shenzai_35": "辛丑" in SHENZAI_35,
+         "source": "吴羽 p.424 引"},
+    ],
+    "song_assessment": "宋会要107=59+48内部自洽，画日决策链清楚；但目前可抽出的明堂/太庙实例仍少，尚不足以做A类定量研究。",
     "conclusions": [
-        "《唐会要》的 79/45/34 关系是 79 总祭、34 择日、45 刻定；45 为差额，不是另一处‘四十五祭’原文。",
+        "《唐会要》的 79/45/34 关系是 79 总祭、34 择日、45 刻定；45 为差额回推，与异本‘四十五祭’句分开登记，待影校。",
         "论文表三只有十个月有择日事项（缺三、六月），不能按十二月平均分配。",
-        "表四 51 条事件已逐条带页码、年号、月、日号、干支、星命月、异文与论文 a/b/c/d 匹配列。",
-        "d 列可由《历事明原》三十五神在日独立重算；a/b/c 缺原始日表，暂不能独立重算。",
+        "表四 51 条事件已逐条带页码、年号、月、日号、干支、星命月、异文与论文 a/b/c/d 匹配列；每条另记二手来源，正史卷次待补。",
+        "日号复算与月内干支搜索已分开：只有‘日号+干支相符’才是强核验；月内找到干支只证明存在相容日期，不等于历史纪日已独立核实。",
+        "d 列按主记载、异文、OR 三种口径分别报告；论文 d 列与 OR 口径一致，不能把 OR 命中当作主记载命中。",
+        "a/b/c 缺原始日表，暂不能独立重算；二项检验仅作探索性描述，未控制事件聚集、礼制固定与时代差异。",
         "若干条目论文已注‘本月无某干支’；本次用 sxtwl 逐月查找可把这些条目单列，不与正常纪日混算。",
     ],
 }
@@ -253,10 +314,11 @@ PAYLOAD = {
 if __name__ == "__main__":
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(PAYLOAD, f, ensure_ascii=False, indent=1, default=str)
-    print("events", len(ROWS), "status", dict(status_counts))
+    print("events", len(ROWS), "status", dict(status_counts), "levels", dict(level_counts))
     print("paper match counts", {k: dict(v) for k, v in match_counts.items()})
-    print("d recalc agree", d_agree, "/", d_total)
+    print("d agree primary", d_primary_agree, "/", d_total, "OR", d_or_agree, "/", d_total)
+    print("day-number conflicts", len(day_number_conflicts), "gz-search-only", len(gz_search_only))
     for r in ROWS[:8]:
         print(r["page"], r["event"], r["year"], r["lunar_month"], r["claimed_gz"],
-              r["date_status"], r["d_recalc"], r["paper_matches"]["d"])
+              r["date_status"], r["d_recalc"]["or"], r["paper_matches"]["d"])
     print("wrote", OUT)

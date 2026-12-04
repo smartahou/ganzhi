@@ -1,0 +1,524 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "scope": "历元相位反演：输入年份/神将/宫位，输出所有兼容 p∈Z360；核验各字段最小周期与候选周期 lcm；不把周期等价当历史历元相同。",
+  "phase_model": "state(Y)=f((p+Y) mod360)，p=该年积年相位；等价于积年 E≡p+Y (mod360)。"
+ },
+ "real_records": [
+  {
+   "id": "WL-WZ-YANG-1588",
+   "year": 1588,
+   "section": "阳",
+   "obs": {
+    "palace": 1,
+    "tianmu_pos": "巽",
+    "jishen": "寅",
+    "shiji_pos": "辰"
+   },
+   "source": "《太乙秘书》行526/531/533/535：万历戊子阳遁一宫，文昌巽，计神寅，始击辰。",
+   "compatible_count": 5,
+   "compatible_phases": [
+    45,
+    117,
+    189,
+    261,
+    333
+   ],
+   "offset_tests": {
+    "offset_0": {
+     "p": 45,
+     "state": {
+      "palace": 1,
+      "tianmu_pos": "巳",
+      "jishen": "丑",
+      "shiji_pos": "午"
+     },
+     "match": false
+    },
+    "offset_-1": {
+     "p": 45,
+     "state": {
+      "palace": 1,
+      "tianmu_pos": "巽",
+      "jishen": "寅",
+      "shiji_pos": "辰"
+     },
+     "match": true
+    }
+   }
+  },
+  {
+   "id": "WL-WZ-YIN-1588",
+   "year": 1588,
+   "section": "阴",
+   "obs": {
+    "palace": 9,
+    "tianmu_pos": "乾",
+    "jishen": "申",
+    "shiji_pos": "辰"
+   },
+   "source": "《太乙秘书》行526/531/533/535：万历戊子阴遁九宫，文昌乾，计神申，始击辰。",
+   "compatible_count": 5,
+   "compatible_phases": [
+    45,
+    117,
+    189,
+    261,
+    333
+   ],
+   "offset_tests": {
+    "offset_0": {
+     "p": 45,
+     "state": {
+      "palace": 9,
+      "tianmu_pos": "亥",
+      "jishen": "未",
+      "shiji_pos": "午"
+     },
+     "match": false
+    },
+    "offset_-1": {
+     "p": 45,
+     "state": {
+      "palace": 9,
+      "tianmu_pos": "乾",
+      "jishen": "申",
+      "shiji_pos": "辰"
+     },
+     "match": true
+    }
+   }
+  }
+ ],
+ "cross_text_validation": [
+  {
+   "no": 1,
+   "palace": 1,
+   "tianmu": "武德",
+   "zhu": 7,
+   "zhu_da": 7,
+   "zhu_can": 1,
+   "ke": 13,
+   "ke_da": 3,
+   "ke_can": 9,
+   "jishen": "寅",
+   "shiji": "大武",
+   "calc": {
+    "palace": 1,
+    "tianmu": "武德",
+    "zhu": 7,
+    "ke": 13,
+    "jishen": "寅",
+    "shiji": "大武"
+   },
+   "all_match": true
+  },
+  {
+   "no": 22,
+   "palace": 9,
+   "tianmu": "阴德",
+   "zhu": 16,
+   "zhu_da": 6,
+   "zhu_can": 8,
+   "ke": 30,
+   "ke_da": 3,
+   "ke_can": 9,
+   "jishen": "巳",
+   "shiji": "天道",
+   "calc": {
+    "palace": 9,
+    "tianmu": "阴德",
+    "zhu": 16,
+    "ke": 30,
+    "jishen": "巳",
+    "shiji": "天道"
+   },
+   "all_match": true
+  }
+ ],
+ "field_identifiability": {
+  "palace": {
+   "observed": 2,
+   "compatible_count": 45,
+   "phases": [
+    0,
+    1,
+    2,
+    24,
+    25,
+    26,
+    48,
+    49,
+    50,
+    72,
+    73,
+    74,
+    96,
+    97,
+    98,
+    120,
+    121,
+    122,
+    144,
+    145,
+    146,
+    168,
+    169,
+    170
+   ]
+  },
+  "tianmu_pos": {
+   "observed": "乾",
+   "compatible_count": 40,
+   "phases": [
+    0,
+    1,
+    18,
+    19,
+    36,
+    37,
+    54,
+    55,
+    72,
+    73,
+    90,
+    91,
+    108,
+    109,
+    126,
+    127,
+    144,
+    145,
+    162,
+    163,
+    180,
+    181,
+    198,
+    199
+   ]
+  },
+  "jishen": {
+   "observed": "亥",
+   "compatible_count": 30,
+   "phases": [
+    0,
+    12,
+    24,
+    36,
+    48,
+    60,
+    72,
+    84,
+    96,
+    108,
+    120,
+    132,
+    144,
+    156,
+    168,
+    180,
+    192,
+    204,
+    216,
+    228,
+    240,
+    252,
+    264,
+    276
+   ]
+  },
+  "shiji_pos": {
+   "observed": "丑",
+   "compatible_count": 20,
+   "phases": [
+    0,
+    7,
+    36,
+    43,
+    72,
+    79,
+    108,
+    115,
+    144,
+    151,
+    180,
+    187,
+    216,
+    223,
+    252,
+    259,
+    288,
+    295,
+    324,
+    331
+   ]
+  },
+  "zhu_suan": {
+   "observed": 25,
+   "compatible_count": 40,
+   "phases": [
+    0,
+    1,
+    2,
+    28,
+    31,
+    32,
+    59,
+    63,
+    72,
+    73,
+    74,
+    100,
+    103,
+    104,
+    131,
+    135,
+    144,
+    145,
+    146,
+    172,
+    175,
+    176,
+    203,
+    207
+   ]
+  },
+  "ke_suan": {
+   "observed": 17,
+   "compatible_count": 20,
+   "phases": [
+    0,
+    17,
+    20,
+    39,
+    72,
+    89,
+    92,
+    111,
+    144,
+    161,
+    164,
+    183,
+    216,
+    233,
+    236,
+    255,
+    288,
+    305,
+    308,
+    327
+   ]
+  }
+ },
+ "combo_identifiability": [
+  {
+   "label": "palace",
+   "n": 45,
+   "phases": [
+    0,
+    1,
+    2,
+    24,
+    25,
+    26,
+    48,
+    49,
+    50,
+    72,
+    73,
+    74,
+    96,
+    97,
+    98,
+    120,
+    121,
+    122,
+    144,
+    145,
+    146,
+    168,
+    169,
+    170,
+    192,
+    193,
+    194,
+    216,
+    217,
+    218,
+    240,
+    241,
+    242,
+    264,
+    265,
+    266,
+    288,
+    289,
+    290,
+    312,
+    313,
+    314,
+    336,
+    337,
+    338
+   ]
+  },
+  {
+   "label": "palace+tianmu",
+   "n": 10,
+   "phases": [
+    0,
+    1,
+    72,
+    73,
+    144,
+    145,
+    216,
+    217,
+    288,
+    289
+   ]
+  },
+  {
+   "label": "palace+tianmu+jishen",
+   "n": 5,
+   "phases": [
+    0,
+    72,
+    144,
+    216,
+    288
+   ]
+  },
+  {
+   "label": "palace+tianmu+jishen+shiji",
+   "n": 5,
+   "phases": [
+    0,
+    72,
+    144,
+    216,
+    288
+   ]
+  },
+  {
+   "label": "all6",
+   "n": 5,
+   "phases": [
+    0,
+    72,
+    144,
+    216,
+    288
+   ]
+  }
+ ],
+ "minimal_periods": {
+  "palace": 24,
+  "tianmu_pos": 18,
+  "jishen": 12,
+  "shiji_pos": 36,
+  "zhu_suan": 72,
+  "ke_suan": 72
+ },
+ "period_findings": {
+  "core_state_periods": {
+   "palace": 24,
+   "tianmu_pos": 18,
+   "jishen": 12,
+   "shiji_pos": 36,
+   "zhu_suan": 72,
+   "ke_suan": 72
+  },
+  "core_full_period": 72,
+  "note_360": "360=lcm(72,60)，是72局状态与干支60的最小共同周期，不是lcm(24,18,60)；计神实际为12周期，不是60。",
+  "correction": "上一阶段‘360=lcm(24,18,60)’应更正为：太乙宫24、天目18、计神12、始击36、主客算72；360=lcm(72,60)。"
+ },
+ "stated_jiyuan": {
+  "jinian_10155505": {
+   "jiyuan": 10155505,
+   "mod360": 265,
+   "offset0_yang": {
+    "r72": 49,
+    "palace": 1,
+    "tianmu": "太神",
+    "jishen": "丑"
+   },
+   "offset_minus1_yang": {
+    "r72": 48,
+    "palace": 1,
+    "tianmu": "太炅",
+    "jishen": "寅"
+   },
+   "offset0_yin": {
+    "r72": 49,
+    "palace": 9,
+    "tianmu": "大义",
+    "jishen": "未"
+   },
+   "offset_minus1_yin": {
+    "r72": 48,
+    "palace": 9,
+    "tianmu": "阴德",
+    "jishen": "申"
+   }
+  },
+  "zushu_1938145": {
+   "jiyuan": 1938145,
+   "mod360": 265,
+   "offset0_yang": {
+    "r72": 49,
+    "palace": 1,
+    "tianmu": "太神",
+    "jishen": "丑"
+   },
+   "offset_minus1_yang": {
+    "r72": 48,
+    "palace": 1,
+    "tianmu": "太炅",
+    "jishen": "寅"
+   },
+   "offset0_yin": {
+    "r72": 49,
+    "palace": 9,
+    "tianmu": "大义",
+    "jishen": "未"
+   },
+   "offset_minus1_yin": {
+    "r72": 48,
+    "palace": 9,
+    "tianmu": "阴德",
+    "jishen": "申"
+   }
+  }
+ },
+ "period_arithmetic": {
+  "candidates": [
+   360,
+   240,
+   225,
+   288,
+   4560,
+   456
+  ],
+  "lcm": 136800,
+  "factor_note": {
+   "360": "2^3*3^2*5",
+   "240": "2^4*3*5",
+   "225": "3^2*5^2",
+   "288": "2^5*3^2",
+   "4560": "2^4*3*5*19",
+   "456": "2^3*3*19；456|4560",
+   "lcm": "2^5*3^2*5^2*19 = 136800"
+  },
+  "warning": "136800 是这些候选周期的共同倍数，不是已证的完整盘局最小周期；若某神将实际最小周期小于候选值，或周期之间不独立，真实 lcm 会更小。"
+ },
+ "conclusions": [
+  "万历戊子阳遁/阴遁实录可用作真实历元反演的观测；offset=-1（局号49=0-index 48）可精确复现太乙宫、文昌、计神、始击，offset=0 不行。这说明起算规则可造成一年相位偏移。",
+  "在 offset=-1 下，单年四字段仍只能把相位缩小到5个（相差72年）候选，不能唯一确定360相位；需第二份不同年份的记录或文本自载积年。",
+  "单个神将只能把相位缩小到 360/周期 个候选：宫45、天目40、计神30、始击20、主算40、客算10（以1588阳遁为例）；组合后 palace+tianmu+jishen 已缩到5。",
+  "核心字段最小周期：太乙宫24、天目18、计神12、始击36、主算72、客算72；完整核心状态72。360=lcm(72,60)，是72局+干支的共同周期，不是lcm(24,18,60)。",
+  "周期等价只在同一相位类内成立；E1≡E2 mod360 才有相同核心状态与干支，不能把360等价当历史历元相同。",
+  "136800 只是候选周期 360/240/225/288/4560/456 的lcm；456|4560，故由其余五项决定；不能直接称为完整太乙盘最小周期。",
+  "日期精度、转录错误和异说会改变观测集；反演应输出兼容集而非单一历元。"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "scope": "86项/42参数计数比不是比特压缩比；按参数域与复日映射域重算描述长度。"
+ },
+ "count_ratio": {
+  "entries": 86,
+  "params": 42,
+  "ratio": 2.05,
+  "warning": "这是条目计数比，不是bits比。"
+ },
+ "selector_bits": 11.814,
+ "selector_detail": {
+  "longsheng_start_points": 5,
+  "longsheng_stage_labels": 12,
+  "offset_selectors": 4,
+  "translation_offsets": 3,
+  "wuhe_pairs": 5,
+  "liuhe_axis": 1
+ },
+ "scenarios": {
+  "furi_domain_10": {
+   "param_bits": 51.677,
+   "vs_28_distinct_days": {
+    "bits": 165.393,
+    "ratio": 3.2
+   },
+   "vs_86_entries": {
+    "bits": 507.993,
+    "ratio": 9.83
+   }
+  },
+  "furi_domain_12": {
+   "param_bits": 54.833,
+   "vs_28_distinct_days": {
+    "bits": 165.393,
+    "ratio": 3.02
+   },
+   "vs_86_entries": {
+    "bits": 507.993,
+    "ratio": 9.26
+   }
+  },
+  "furi_domain_60": {
+   "param_bits": 82.696,
+   "vs_28_distinct_days": {
+    "bits": 165.393,
+    "ratio": 2.0
+   },
+   "vs_86_entries": {
+    "bits": 507.993,
+    "ratio": 6.14
+   }
+  }
+ },
+ "conclusions": [
+  "2.05×只是86/42的计数比；按不同值28个计，参数模型约2.0–3.2×；按86条表项计，约6.1–9.8×；取决于复日映射域。",
+  "复日映射是12项表，按log2(10/12/60)计差别显著，不能只算log2(12)。",
+  "参数模型还需算子程序与共享表成本；直接表也可共享查表。公平比较必须固定编码。",
+  "生成式描述可能更短，但压缩倍数不是固定2.05×；不推翻生成/语义/裁决三层分离。"
+ ]
+}
