@@ -1,0 +1,1989 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "source": "《奇门旨归》卷三十八 25 课；Claude QZG 主表；转盘复核。",
+  "scope": "值符/值使层、格命中、作者局 vs 超接局传播。",
+  "warning": "本书为飞盘；转盘只复现值符/值使层，不完整复现飞盘天盘干。"
+ },
+ "summary": {
+  "n": 25,
+  "zf_tian_match": 19,
+  "zf_tian_n": 19,
+  "zf_di_match": 1,
+  "zf_di_n": 1,
+  "di_zf_match": 1,
+  "zs_match": 19,
+  "zs_n": 19,
+  "pair_total": 15,
+  "pair_present": 8,
+  "prop_n": 9,
+  "prop_zf_changed": 9,
+  "prop_zs_changed": 9,
+  "prop_door_changed": 8,
+  "prop_door_invariant": [
+   "QZG-06"
+  ]
+ },
+ "rows": [
+  {
+   "id": "QZG-01",
+   "stated": {
+    "day_gz": "乙巳",
+    "hour_gz": "甲申",
+    "dun": "阴",
+    "ju": 4
+   },
+   "hour_gz": "甲申",
+   "yong": "符使同泊坤；天庚加地庚，庚为贼",
+   "parsed": {
+    "zf": "坤",
+    "zs": "坤",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": []
+   },
+   "plate": {
+    "H": 2,
+    "Sg": 2,
+    "Pf": 2,
+    "zs_door": "死",
+    "doors": {
+     "1": "休",
+     "8": "生",
+     "3": "伤",
+     "4": "杜",
+     "9": "景",
+     "2": "死",
+     "7": "惊",
+     "6": "开"
+    },
+    "tianpan": {
+     "1": "辛",
+     "8": "癸",
+     "3": "己",
+     "4": "戊",
+     "9": "壬",
+     "2": "庚",
+     "7": "丁",
+     "6": "丙"
+    },
+    "dipan": {
+     "4": "戊",
+     "3": "己",
+     "2": "庚",
+     "1": "辛",
+     "9": "壬",
+     "8": "癸",
+     "7": "丁",
+     "6": "丙",
+     "5": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {},
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-02",
+   "stated": {
+    "day_gz": "庚午",
+    "hour_gz": "庚辰",
+    "dun": "阳",
+    "ju": 3
+   },
+   "hour_gz": "庚辰",
+   "yong": "值符（客）泊中加地庚；值使（我）泊坎受克；杜门；天庚加地丙",
+   "parsed": {
+    "zf": "中",
+    "zs": "坎",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": []
+   },
+   "plate": {
+    "H": 4,
+    "Sg": 5,
+    "Pf": 1,
+    "zs_door": "杜",
+    "doors": {
+     "1": "杜",
+     "8": "景",
+     "3": "死",
+     "4": "惊",
+     "9": "开",
+     "2": "休",
+     "7": "生",
+     "6": "伤"
+    },
+    "tianpan": {
+     "1": "壬",
+     "8": "辛",
+     "3": "丙",
+     "4": "癸",
+     "9": "戊",
+     "2": "己",
+     "7": "丁",
+     "6": "乙"
+    },
+    "dipan": {
+     "3": "戊",
+     "4": "己",
+     "5": "庚",
+     "6": "辛",
+     "7": "壬",
+     "8": "癸",
+     "9": "丁",
+     "1": "丙",
+     "2": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {},
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": false,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-03",
+   "stated": {
+    "day_gz": "庚辰",
+    "hour_gz": "辛巳",
+    "dun": "阳",
+    "ju": 2
+   },
+   "hour_gz": "辛巳",
+   "yong": "值符（我）泊中坐太阴，天丙暗伏；值使同伤门（敌）泊坎受中五土克",
+   "parsed": {
+    "zf": "中",
+    "zs": "坎",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": []
+   },
+   "plate": {
+    "H": 3,
+    "Sg": 5,
+    "Pf": 1,
+    "zs_door": "伤",
+    "doors": {
+     "1": "伤",
+     "8": "杜",
+     "3": "景",
+     "4": "死",
+     "9": "惊",
+     "2": "开",
+     "7": "休",
+     "6": "生"
+    },
+    "tianpan": {
+     "1": "戊",
+     "8": "癸",
+     "3": "壬",
+     "4": "乙",
+     "9": "丁",
+     "2": "己",
+     "7": "庚",
+     "6": "丙"
+    },
+    "dipan": {
+     "2": "戊",
+     "3": "己",
+     "4": "庚",
+     "5": "辛",
+     "6": "壬",
+     "7": "癸",
+     "8": "丁",
+     "9": "丙",
+     "1": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {},
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": true,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-04",
+   "stated": {
+    "day_gz": "丙午",
+    "hour_gz": "丙申",
+    "dun": "阳",
+    "ju": 2
+   },
+   "hour_gz": "丙申",
+   "yong": "值符（我）泊离，辛加丙天地合，戊加丙青龙回首；值使同伤门（敌）泊中，乙加辛龙逃走",
+   "parsed": {
+    "zf": "离",
+    "zs": null,
+    "di_zf": "中",
+    "zf_layer": "天",
+    "pairs": [
+     [
+      "辛",
+      "丙"
+     ],
+     [
+      "戊",
+      "丙"
+     ],
+     [
+      "乙",
+      "辛"
+     ]
+    ]
+   },
+   "plate": {
+    "H": 5,
+    "Sg": 9,
+    "Pf": 4,
+    "zs_door": "死",
+    "doors": {
+     "1": "伤",
+     "8": "杜",
+     "3": "景",
+     "4": "死",
+     "9": "惊",
+     "2": "开",
+     "7": "休",
+     "6": "生"
+    },
+    "tianpan": {
+     "1": "丁",
+     "8": "己",
+     "3": "庚",
+     "4": "丙",
+     "9": "戊",
+     "2": "癸",
+     "7": "壬",
+     "6": "乙"
+    },
+    "dipan": {
+     "2": "戊",
+     "3": "己",
+     "4": "庚",
+     "5": "辛",
+     "6": "壬",
+     "7": "癸",
+     "8": "丁",
+     "9": "丙",
+     "1": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": true,
+   "zs_match": false,
+   "pair_hits": {
+    "辛+丙": [],
+    "戊+丙": [
+     9
+    ],
+    "乙+辛": []
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-05",
+   "stated": {
+    "day_gz": "癸丑",
+    "hour_gz": "乙卯",
+    "dun": "阳",
+    "ju": 8
+   },
+   "hour_gz": "乙卯",
+   "yong": "值符泊兑；丁奇同辅星临开门（应验神符经第五十六局）",
+   "parsed": {
+    "zf": "兑",
+    "zs": null,
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": []
+   },
+   "plate": {
+    "H": 4,
+    "Sg": 7,
+    "Pf": 5,
+    "zs_door": "杜",
+    "doors": {
+     "1": "惊",
+     "8": "开",
+     "3": "休",
+     "4": "生",
+     "9": "伤",
+     "2": "杜",
+     "7": "景",
+     "6": "死"
+    },
+    "tianpan": {
+     "1": "辛",
+     "8": "乙",
+     "3": "丙",
+     "4": "庚",
+     "9": "戊",
+     "2": "壬",
+     "7": "癸",
+     "6": "己"
+    },
+    "dipan": {
+     "8": "戊",
+     "9": "己",
+     "1": "庚",
+     "2": "辛",
+     "3": "壬",
+     "4": "癸",
+     "5": "丁",
+     "6": "丙",
+     "7": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": false,
+   "pair_hits": {},
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": true,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-06",
+   "stated": {
+    "day_gz": "甲寅",
+    "hour_gz": "癸酉",
+    "dun": "阳",
+    "ju": 5
+   },
+   "hour_gz": "癸酉",
+   "yong": "值符同禽星戊仪泊坎，坐太常",
+   "parsed": {
+    "zf": "坎",
+    "zs": null,
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": []
+   },
+   "plate": {
+    "H": 5,
+    "Sg": 1,
+    "Pf": 2,
+    "zs_door": "死",
+    "doors": {
+     "1": "休",
+     "8": "生",
+     "3": "伤",
+     "4": "杜",
+     "9": "景",
+     "2": "死",
+     "7": "惊",
+     "6": "开"
+    },
+    "tianpan": {
+     "1": "丁",
+     "8": "庚",
+     "3": "己",
+     "4": "癸",
+     "9": "辛",
+     "2": "丙",
+     "7": "乙",
+     "6": "壬"
+    },
+    "dipan": {
+     "5": "戊",
+     "6": "己",
+     "7": "庚",
+     "8": "辛",
+     "9": "壬",
+     "1": "癸",
+     "2": "丁",
+     "3": "丙",
+     "4": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": false,
+   "pair_hits": {},
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": true,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-07",
+   "stated": {
+    "day_gz": "戊申",
+    "hour_gz": "丙辰",
+    "dun": "阳",
+    "ju": 8
+   },
+   "hour_gz": "丙辰",
+   "yong": "符使同杜门天辅泊乾，坐丙奇太阴，天丙飞伏；癸仪加地丙克入",
+   "parsed": {
+    "zf": null,
+    "zs": null,
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": []
+   },
+   "plate": {
+    "H": 4,
+    "Sg": 6,
+    "Pf": 6,
+    "zs_door": "杜",
+    "doors": {
+     "1": "景",
+     "8": "死",
+     "3": "惊",
+     "4": "开",
+     "9": "休",
+     "2": "生",
+     "7": "伤",
+     "6": "杜"
+    },
+    "tianpan": {
+     "1": "己",
+     "8": "辛",
+     "3": "乙",
+     "4": "丙",
+     "9": "庚",
+     "2": "戊",
+     "7": "壬",
+     "6": "癸"
+    },
+    "dipan": {
+     "8": "戊",
+     "9": "己",
+     "1": "庚",
+     "2": "辛",
+     "3": "壬",
+     "4": "癸",
+     "5": "丁",
+     "6": "丙",
+     "7": "乙"
+    }
+   },
+   "zf_tian_match": false,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": false,
+   "pair_hits": {},
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-08",
+   "stated": {
+    "day_gz": "戊申",
+    "hour_gz": "乙卯",
+    "dun": "阳",
+    "ju": 8
+   },
+   "hour_gz": "乙卯",
+   "yong": "值符泊兑，坐六合乙奇；值使同杜门芮星泊中，九地加螣蛇，辛加丁，乙奇飞伏",
+   "parsed": {
+    "zf": "兑",
+    "zs": "中",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": [
+     [
+      "辛",
+      "丁"
+     ]
+    ]
+   },
+   "plate": {
+    "H": 4,
+    "Sg": 7,
+    "Pf": 5,
+    "zs_door": "杜",
+    "doors": {
+     "1": "惊",
+     "8": "开",
+     "3": "休",
+     "4": "生",
+     "9": "伤",
+     "2": "杜",
+     "7": "景",
+     "6": "死"
+    },
+    "tianpan": {
+     "1": "辛",
+     "8": "乙",
+     "3": "丙",
+     "4": "庚",
+     "9": "戊",
+     "2": "壬",
+     "7": "癸",
+     "6": "己"
+    },
+    "dipan": {
+     "8": "戊",
+     "9": "己",
+     "1": "庚",
+     "2": "辛",
+     "3": "壬",
+     "4": "癸",
+     "5": "丁",
+     "6": "丙",
+     "7": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {
+    "辛+丁": []
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-09",
+   "stated": {
+    "day_gz": "丙午",
+    "hour_gz": "壬辰",
+    "dun": "阳",
+    "ju": 8
+   },
+   "hour_gz": "壬辰",
+   "yong": "五不遇（时干克日干）；值符同杜门泊震，壬水生之，太阴照之，天蓬飞临生木；天庚飞临但气泄",
+   "parsed": {
+    "zf": "震",
+    "zs": null,
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": []
+   },
+   "plate": {
+    "H": 1,
+    "Sg": 3,
+    "Pf": 9,
+    "zs_door": "休",
+    "doors": {
+     "1": "景",
+     "8": "死",
+     "3": "惊",
+     "4": "开",
+     "9": "休",
+     "2": "生",
+     "7": "伤",
+     "6": "杜"
+    },
+    "tianpan": {
+     "1": "乙",
+     "8": "丙",
+     "3": "庚",
+     "4": "戊",
+     "9": "壬",
+     "2": "癸",
+     "7": "己",
+     "6": "辛"
+    },
+    "dipan": {
+     "8": "戊",
+     "9": "己",
+     "1": "庚",
+     "2": "辛",
+     "3": "壬",
+     "4": "癸",
+     "5": "丁",
+     "6": "丙",
+     "7": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": false,
+   "pair_hits": {},
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-10",
+   "stated": {
+    "day_gz": "甲戌",
+    "hour_gz": "壬申",
+    "dun": "阴",
+    "ju": 3
+   },
+   "hour_gz": "壬申",
+   "yong": "时干壬为值符（主）泊艮；时支乙为值使（兵）泊巽；巽木克艮土；惊门克星，星克宫；白虎坐地；九天到",
+   "parsed": {
+    "zf": "艮",
+    "zs": "巽",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": []
+   },
+   "plate": {
+    "H": 3,
+    "Sg": 8,
+    "Pf": 4,
+    "zs_door": "伤",
+    "doors": {
+     "1": "开",
+     "8": "休",
+     "3": "生",
+     "4": "伤",
+     "9": "杜",
+     "2": "景",
+     "7": "死",
+     "6": "惊"
+    },
+    "tianpan": {
+     "1": "壬",
+     "8": "戊",
+     "3": "乙",
+     "4": "辛",
+     "9": "己",
+     "2": "癸",
+     "7": "丁",
+     "6": "庚"
+    },
+    "dipan": {
+     "3": "戊",
+     "2": "己",
+     "1": "庚",
+     "9": "辛",
+     "8": "壬",
+     "7": "癸",
+     "6": "丁",
+     "5": "丙",
+     "4": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {},
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-11",
+   "stated": {
+    "day_gz": "庚午",
+    "hour_gz": "乙酉",
+    "dun": "阳",
+    "ju": 7
+   },
+   "hour_gz": "乙酉",
+   "yong": "值符同中门天英泊乾，庚加乙克入；值使同景门天辅泊坎，门受克；勾陈加螣蛇；乙奇暗伏加辛，龙逃走",
+   "parsed": {
+    "zf": "乾",
+    "zs": "坎",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": [
+     [
+      "庚",
+      "乙"
+     ]
+    ]
+   },
+   "plate": {
+    "H": 9,
+    "Sg": 6,
+    "Pf": 1,
+    "zs_door": "景",
+    "doors": {
+     "1": "景",
+     "8": "死",
+     "3": "惊",
+     "4": "开",
+     "9": "休",
+     "2": "生",
+     "7": "伤",
+     "6": "杜"
+    },
+    "tianpan": {
+     "1": "壬",
+     "8": "戊",
+     "3": "乙",
+     "4": "辛",
+     "9": "己",
+     "2": "癸",
+     "7": "丁",
+     "6": "庚"
+    },
+    "dipan": {
+     "7": "戊",
+     "8": "己",
+     "9": "庚",
+     "1": "辛",
+     "2": "壬",
+     "3": "癸",
+     "4": "丁",
+     "5": "丙",
+     "6": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {
+    "庚+乙": [
+     6
+    ]
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-12",
+   "stated": {
+    "day_gz": "癸酉",
+    "hour_gz": "庚午",
+    "dun": "阳",
+    "ju": 7
+   },
+   "hour_gz": "戊午",
+   "yong": "符使同泊兑，癸加戊天地合；开门官星同天心辛仪泊坎生宫；六合、乙奇同临",
+   "parsed": {
+    "zf": "兑",
+    "zs": "兑",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": [
+     [
+      "癸",
+      "戊"
+     ]
+    ]
+   },
+   "plate": {
+    "H": 3,
+    "Sg": 7,
+    "Pf": 7,
+    "zs_door": "伤",
+    "doors": {
+     "1": "景",
+     "8": "死",
+     "3": "惊",
+     "4": "开",
+     "9": "休",
+     "2": "生",
+     "7": "伤",
+     "6": "杜"
+    },
+    "tianpan": {
+     "1": "庚",
+     "8": "壬",
+     "3": "戊",
+     "4": "乙",
+     "9": "辛",
+     "2": "己",
+     "7": "癸",
+     "6": "丁"
+    },
+    "dipan": {
+     "7": "戊",
+     "8": "己",
+     "9": "庚",
+     "1": "辛",
+     "2": "壬",
+     "3": "癸",
+     "4": "丁",
+     "5": "丙",
+     "6": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {
+    "癸+戊": [
+     7
+    ]
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-13",
+   "stated": {
+    "day_gz": "丙午",
+    "hour_gz": "甲午",
+    "dun": "阴",
+    "ju": 3
+   },
+   "hour_gz": "甲午",
+   "yong": "符使同泊离，辛加辛同临己；开门官星泊乾，六合加六合，丁奇加丁奇",
+   "parsed": {
+    "zf": "离",
+    "zs": "离",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": [
+     [
+      "辛",
+      "辛"
+     ]
+    ]
+   },
+   "plate": {
+    "H": 9,
+    "Sg": 9,
+    "Pf": 9,
+    "zs_door": "景",
+    "doors": {
+     "1": "休",
+     "8": "生",
+     "3": "伤",
+     "4": "杜",
+     "9": "景",
+     "2": "死",
+     "7": "惊",
+     "6": "开"
+    },
+    "tianpan": {
+     "1": "庚",
+     "8": "壬",
+     "3": "戊",
+     "4": "乙",
+     "9": "辛",
+     "2": "己",
+     "7": "癸",
+     "6": "丁"
+    },
+    "dipan": {
+     "3": "戊",
+     "2": "己",
+     "1": "庚",
+     "9": "辛",
+     "8": "壬",
+     "7": "癸",
+     "6": "丁",
+     "5": "丙",
+     "4": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {
+    "辛+辛": [
+     9
+    ]
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-14",
+   "stated": {
+    "day_gz": "甲戌",
+    "hour_gz": "己巳",
+    "dun": "阳",
+    "ju": 7
+   },
+   "hour_gz": "己巳",
+   "yong": "值符同伤门泊兑，门受宫克，坐螣蛇；值使同惊门泊震，门迫，勾陈飞临；壬加癸生宫，己暗克；太常吉神",
+   "parsed": {
+    "zf": "兑",
+    "zs": "震",
+    "di_zf": null,
+    "zf_layer": "地",
+    "pairs": [
+     [
+      "壬",
+      "癸"
+     ]
+    ]
+   },
+   "plate": {
+    "H": 7,
+    "Sg": 8,
+    "Pf": 3,
+    "zs_door": "惊",
+    "doors": {
+     "1": "景",
+     "8": "死",
+     "3": "惊",
+     "4": "开",
+     "9": "休",
+     "2": "生",
+     "7": "伤",
+     "6": "杜"
+    },
+    "tianpan": {
+     "1": "壬",
+     "8": "戊",
+     "3": "乙",
+     "4": "辛",
+     "9": "己",
+     "2": "癸",
+     "7": "丁",
+     "6": "庚"
+    },
+    "dipan": {
+     "7": "戊",
+     "8": "己",
+     "9": "庚",
+     "1": "辛",
+     "2": "壬",
+     "3": "癸",
+     "4": "丁",
+     "5": "丙",
+     "6": "乙"
+    }
+   },
+   "zf_tian_match": false,
+   "zf_di_match": true,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {
+    "壬+癸": []
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-15",
+   "stated": {
+    "day_gz": "乙未",
+    "hour_gz": "辛巳",
+    "dun": "阳",
+    "ju": 5
+   },
+   "hour_gz": "辛巳",
+   "yong": "天芮病神泊巽受宫克；天辛暗伏加乙成虎猖狂；年命日干庚同死门飞入离，庚被火克，门受火生",
+   "parsed": {
+    "zf": null,
+    "zs": null,
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": []
+   },
+   "plate": {
+    "H": 6,
+    "Sg": 8,
+    "Pf": 4,
+    "zs_door": "开",
+    "doors": {
+     "1": "景",
+     "8": "死",
+     "3": "惊",
+     "4": "开",
+     "9": "休",
+     "2": "生",
+     "7": "伤",
+     "6": "杜"
+    },
+    "tianpan": {
+     "1": "庚",
+     "8": "己",
+     "3": "癸",
+     "4": "辛",
+     "9": "丙",
+     "2": "乙",
+     "7": "壬",
+     "6": "丁"
+    },
+    "dipan": {
+     "5": "戊",
+     "6": "己",
+     "7": "庚",
+     "8": "辛",
+     "9": "壬",
+     "1": "癸",
+     "2": "丁",
+     "3": "丙",
+     "4": "乙"
+    }
+   },
+   "zf_tian_match": false,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": false,
+   "pair_hits": {},
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": true,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-16",
+   "stated": {
+    "day_gz": "辛亥",
+    "hour_gz": "丁酉",
+    "dun": "阴",
+    "ju": 7
+   },
+   "hour_gz": "丁酉",
+   "yong": "值符主考、值使帘官、辛日干士子、丁奇文章同聚坎一宫；杜门天辅同临",
+   "parsed": {
+    "zf": "坎",
+    "zs": "坎",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": []
+   },
+   "plate": {
+    "H": 4,
+    "Sg": 1,
+    "Pf": 1,
+    "zs_door": "杜",
+    "doors": {
+     "1": "杜",
+     "8": "景",
+     "3": "死",
+     "4": "惊",
+     "9": "开",
+     "2": "休",
+     "7": "生",
+     "6": "伤"
+    },
+    "tianpan": {
+     "1": "辛",
+     "8": "丙",
+     "3": "癸",
+     "4": "戊",
+     "9": "己",
+     "2": "丁",
+     "7": "乙",
+     "6": "壬"
+    },
+    "dipan": {
+     "7": "戊",
+     "6": "己",
+     "5": "庚",
+     "4": "辛",
+     "3": "壬",
+     "2": "癸",
+     "1": "丁",
+     "9": "丙",
+     "8": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {},
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": true,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-17",
+   "stated": {
+    "day_gz": "乙卯",
+    "hour_gz": "丙戌",
+    "dun": "阴",
+    "ju": 9
+   },
+   "hour_gz": "丙戌",
+   "yong": "值符主考泊坤，庚加丙太白入荧伏干格；值使帘官泊中，坐太阴乙奇；丙值符暗伏",
+   "parsed": {
+    "zf": "坤",
+    "zs": "中",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": [
+     [
+      "庚",
+      "丙"
+     ]
+    ]
+   },
+   "plate": {
+    "H": 7,
+    "Sg": 2,
+    "Pf": 5,
+    "zs_door": "惊",
+    "doors": {
+     "1": "生",
+     "8": "伤",
+     "3": "杜",
+     "4": "景",
+     "9": "死",
+     "2": "惊",
+     "7": "开",
+     "6": "休"
+    },
+    "tianpan": {
+     "1": "己",
+     "8": "丁",
+     "3": "癸",
+     "4": "戊",
+     "9": "丙",
+     "2": "庚",
+     "7": "辛",
+     "6": "乙"
+    },
+    "dipan": {
+     "9": "戊",
+     "8": "己",
+     "7": "庚",
+     "6": "辛",
+     "5": "壬",
+     "4": "癸",
+     "3": "丁",
+     "2": "丙",
+     "1": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {
+    "庚+丙": [
+     2
+    ]
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": false,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-18",
+   "stated": {
+    "day_gz": "壬子",
+    "hour_gz": "乙巳",
+    "dun": "阳",
+    "ju": 4
+   },
+   "hour_gz": "乙巳",
+   "yong": "值符泊震，乙奇升殿得禄，天壬生之；值使泊离，乙奇暗伏生宫，震木生离火",
+   "parsed": {
+    "zf": "震",
+    "zs": "离",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": []
+   },
+   "plate": {
+    "H": 8,
+    "Sg": 3,
+    "Pf": 9,
+    "zs_door": "生",
+    "doors": {
+     "1": "死",
+     "8": "惊",
+     "3": "开",
+     "4": "休",
+     "9": "生",
+     "2": "伤",
+     "7": "杜",
+     "6": "景"
+    },
+    "tianpan": {
+     "1": "庚",
+     "8": "丁",
+     "3": "壬",
+     "4": "乙",
+     "9": "戊",
+     "2": "癸",
+     "7": "丙",
+     "6": "辛"
+    },
+    "dipan": {
+     "4": "戊",
+     "5": "己",
+     "6": "庚",
+     "7": "辛",
+     "8": "壬",
+     "9": "癸",
+     "1": "丁",
+     "2": "丙",
+     "3": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {},
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": false,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-19",
+   "stated": {
+    "day_gz": "丁酉",
+    "hour_gz": "甲辰",
+    "dun": "阴",
+    "ju": 6
+   },
+   "hour_gz": "甲辰",
+   "yong": "甲辰遁壬，符使同伏坤，受死门芮星重重土克",
+   "parsed": {
+    "zf": "坤",
+    "zs": "坤",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": []
+   },
+   "plate": {
+    "H": 2,
+    "Sg": 2,
+    "Pf": 2,
+    "zs_door": "死",
+    "doors": {
+     "1": "休",
+     "8": "生",
+     "3": "伤",
+     "4": "杜",
+     "9": "景",
+     "2": "死",
+     "7": "惊",
+     "6": "开"
+    },
+    "tianpan": {
+     "1": "癸",
+     "8": "丙",
+     "3": "辛",
+     "4": "庚",
+     "9": "丁",
+     "2": "壬",
+     "7": "乙",
+     "6": "戊"
+    },
+    "dipan": {
+     "6": "戊",
+     "5": "己",
+     "4": "庚",
+     "3": "辛",
+     "2": "壬",
+     "1": "癸",
+     "9": "丁",
+     "8": "丙",
+     "7": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {},
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-20",
+   "stated": {
+    "day_gz": "己亥",
+    "hour_gz": "戊辰",
+    "dun": "阳",
+    "ju": 8
+   },
+   "hour_gz": "戊辰",
+   "yong": "值符泊艮内界，戊加戊；值使泊震内界，壬加壬；开门官星泊坎内界秉令，太阴加太阴；庚加庚助开门；丙奇暗伏",
+   "parsed": {
+    "zf": "艮",
+    "zs": "震",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": [
+     [
+      "戊",
+      "戊"
+     ],
+     [
+      "壬",
+      "壬"
+     ],
+     [
+      "庚",
+      "庚"
+     ]
+    ]
+   },
+   "plate": {
+    "H": 8,
+    "Sg": 8,
+    "Pf": 3,
+    "zs_door": "生",
+    "doors": {
+     "1": "开",
+     "8": "休",
+     "3": "生",
+     "4": "伤",
+     "9": "杜",
+     "2": "景",
+     "7": "死",
+     "6": "惊"
+    },
+    "tianpan": {
+     "1": "庚",
+     "8": "戊",
+     "3": "壬",
+     "4": "癸",
+     "9": "己",
+     "2": "辛",
+     "7": "乙",
+     "6": "丙"
+    },
+    "dipan": {
+     "8": "戊",
+     "9": "己",
+     "1": "庚",
+     "2": "辛",
+     "3": "壬",
+     "4": "癸",
+     "5": "丁",
+     "6": "丙",
+     "7": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {
+    "戊+戊": [
+     8
+    ],
+    "壬+壬": [
+     3
+    ],
+    "庚+庚": [
+     1
+    ]
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-21",
+   "stated": {
+    "day_gz": "壬辰",
+    "hour_gz": "己酉",
+    "dun": "阴",
+    "ju": 7
+   },
+   "hour_gz": "己酉",
+   "yong": "值使泊兑，辛加壬，天辛秉；天芮胎神泊中，癸仪螣蛇同临",
+   "parsed": {
+    "zf": null,
+    "zs": "兑",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": [
+     [
+      "辛",
+      "壬"
+     ]
+    ]
+   },
+   "plate": {
+    "H": 3,
+    "Sg": 6,
+    "Pf": 7,
+    "zs_door": "伤",
+    "doors": {
+     "1": "景",
+     "8": "死",
+     "3": "惊",
+     "4": "开",
+     "9": "休",
+     "2": "生",
+     "7": "伤",
+     "6": "杜"
+    },
+    "tianpan": {
+     "1": "辛",
+     "8": "丙",
+     "3": "癸",
+     "4": "戊",
+     "9": "己",
+     "2": "丁",
+     "7": "乙",
+     "6": "壬"
+    },
+    "dipan": {
+     "7": "戊",
+     "6": "己",
+     "5": "庚",
+     "4": "辛",
+     "3": "壬",
+     "2": "癸",
+     "1": "丁",
+     "9": "丙",
+     "8": "乙"
+    }
+   },
+   "zf_tian_match": false,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {
+    "辛+壬": []
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-22",
+   "stated": {
+    "day_gz": "甲午",
+    "hour_gz": "丁卯",
+    "dun": "阴",
+    "ju": 1
+   },
+   "hour_gz": "丁卯",
+   "yong": "值使泊兑，壬加辛；天庚在坤加乙",
+   "parsed": {
+    "zf": null,
+    "zs": "兑",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": [
+     [
+      "壬",
+      "辛"
+     ]
+    ]
+   },
+   "plate": {
+    "H": 1,
+    "Sg": 4,
+    "Pf": 7,
+    "zs_door": "休",
+    "doors": {
+     "1": "伤",
+     "8": "杜",
+     "3": "景",
+     "4": "死",
+     "9": "惊",
+     "2": "开",
+     "7": "休",
+     "6": "生"
+    },
+    "tianpan": {
+     "1": "乙",
+     "8": "辛",
+     "3": "壬",
+     "4": "戊",
+     "9": "庚",
+     "2": "丙",
+     "7": "丁",
+     "6": "己"
+    },
+    "dipan": {
+     "1": "戊",
+     "9": "己",
+     "8": "庚",
+     "7": "辛",
+     "6": "壬",
+     "5": "癸",
+     "4": "丁",
+     "3": "丙",
+     "2": "乙"
+    }
+   },
+   "zf_tian_match": false,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {
+    "壬+辛": []
+   },
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": true,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-23",
+   "stated": {
+    "day_gz": "己卯",
+    "hour_gz": "戊辰",
+    "dun": "阴",
+    "ju": 9
+   },
+   "hour_gz": "戊辰",
+   "yong": "值符在离；值使同景门泊中，太阴照；庚格在兑，天地同临比和",
+   "parsed": {
+    "zf": "离",
+    "zs": "中",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": []
+   },
+   "plate": {
+    "H": 9,
+    "Sg": 9,
+    "Pf": 5,
+    "zs_door": "景",
+    "doors": {
+     "1": "开",
+     "8": "休",
+     "3": "生",
+     "4": "伤",
+     "9": "杜",
+     "2": "景",
+     "7": "死",
+     "6": "惊"
+    },
+    "tianpan": {
+     "1": "乙",
+     "8": "己",
+     "3": "丁",
+     "4": "癸",
+     "9": "戊",
+     "2": "丙",
+     "7": "庚",
+     "6": "辛"
+    },
+    "dipan": {
+     "9": "戊",
+     "8": "己",
+     "7": "庚",
+     "6": "辛",
+     "5": "壬",
+     "4": "癸",
+     "3": "丁",
+     "2": "丙",
+     "1": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {},
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": false,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-24",
+   "stated": {
+    "day_gz": "己未",
+    "hour_gz": "辛未",
+    "dun": "阳",
+    "ju": 8
+   },
+   "hour_gz": "辛未",
+   "yong": "值使泊乾，生门飞临乾；勾陈加九地",
+   "parsed": {
+    "zf": null,
+    "zs": "乾",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": []
+   },
+   "plate": {
+    "H": 8,
+    "Sg": 2,
+    "Pf": 6,
+    "zs_door": "生",
+    "doors": {
+     "1": "伤",
+     "8": "杜",
+     "3": "景",
+     "4": "死",
+     "9": "惊",
+     "2": "开",
+     "7": "休",
+     "6": "生"
+    },
+    "tianpan": {
+     "1": "己",
+     "8": "辛",
+     "3": "乙",
+     "4": "丙",
+     "9": "庚",
+     "2": "戊",
+     "7": "壬",
+     "6": "癸"
+    },
+    "dipan": {
+     "8": "戊",
+     "9": "己",
+     "1": "庚",
+     "2": "辛",
+     "3": "壬",
+     "4": "癸",
+     "5": "丁",
+     "6": "丙",
+     "7": "乙"
+    }
+   },
+   "zf_tian_match": false,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {},
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-25",
+   "stated": {
+    "day_gz": "己卯",
+    "hour_gz": "丙寅",
+    "dun": "阴",
+    "ju": 3
+   },
+   "hour_gz": "丙寅",
+   "yong": "值符（主）泊中，戊加丙青龙回首，九地；值使（贼）泊坎，宫受我克，庚坐地，白虎同伤门，丙暗伏加庚成荧入白",
+   "parsed": {
+    "zf": "中",
+    "zs": "坎",
+    "di_zf": null,
+    "zf_layer": "天",
+    "pairs": [
+     [
+      "戊",
+      "丙"
+     ]
+    ]
+   },
+   "plate": {
+    "H": 3,
+    "Sg": 5,
+    "Pf": 1,
+    "zs_door": "伤",
+    "doors": {
+     "1": "伤",
+     "8": "杜",
+     "3": "景",
+     "4": "死",
+     "9": "惊",
+     "2": "开",
+     "7": "休",
+     "6": "生"
+    },
+    "tianpan": {
+     "1": "己",
+     "8": "癸",
+     "3": "丁",
+     "4": "庚",
+     "9": "壬",
+     "2": "戊",
+     "7": "乙",
+     "6": "辛"
+    },
+    "dipan": {
+     "3": "戊",
+     "2": "己",
+     "1": "庚",
+     "9": "辛",
+     "8": "壬",
+     "7": "癸",
+     "6": "丁",
+     "5": "丙",
+     "4": "乙"
+    }
+   },
+   "zf_tian_match": true,
+   "zf_di_match": false,
+   "di_zf_match": false,
+   "zs_match": true,
+   "pair_hits": {
+    "戊+丙": []
+   },
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": false,
+   "ju_match_v2": false
+  }
+ ],
+ "propagation": [
+  {
+   "id": "QZG-02",
+   "stated": {
+    "day_gz": "庚午",
+    "hour_gz": "庚辰",
+    "dun": "阳",
+    "ju": 3
+   },
+   "chaojie": {
+    "dun": "阴",
+    "ju": 3,
+    "jie": "夏至",
+    "mode": "超神"
+   },
+   "stated_plate": {
+    "H": 4,
+    "Sg": 5,
+    "Pf": 1,
+    "zs_door": "杜"
+   },
+   "chaojie_plate": {
+    "H": 2,
+    "Sg": 1,
+    "Pf": 5,
+    "zs_door": "死"
+   },
+   "zf_changed": true,
+   "zs_changed": true,
+   "door_diff_n": 8
+  },
+  {
+   "id": "QZG-03",
+   "stated": {
+    "day_gz": "庚辰",
+    "hour_gz": "辛巳",
+    "dun": "阳",
+    "ju": 2
+   },
+   "chaojie": {
+    "dun": "阳",
+    "ju": 3,
+    "jie": "大寒",
+    "mode": "超神"
+   },
+   "stated_plate": {
+    "H": 3,
+    "Sg": 5,
+    "Pf": 1,
+    "zs_door": "伤"
+   },
+   "chaojie_plate": {
+    "H": 4,
+    "Sg": 6,
+    "Pf": 2,
+    "zs_door": "杜"
+   },
+   "zf_changed": true,
+   "zs_changed": true,
+   "door_diff_n": 8
+  },
+  {
+   "id": "QZG-05",
+   "stated": {
+    "day_gz": "癸丑",
+    "hour_gz": "乙卯",
+    "dun": "阳",
+    "ju": 8
+   },
+   "chaojie": {
+    "dun": "阳",
+    "ju": 9,
+    "jie": "雨水",
+    "mode": "超神"
+   },
+   "stated_plate": {
+    "H": 4,
+    "Sg": 7,
+    "Pf": 5,
+    "zs_door": "杜"
+   },
+   "chaojie_plate": {
+    "H": 5,
+    "Sg": 8,
+    "Pf": 3,
+    "zs_door": "死"
+   },
+   "zf_changed": true,
+   "zs_changed": true,
+   "door_diff_n": 8
+  },
+  {
+   "id": "QZG-06",
+   "stated": {
+    "day_gz": "甲寅",
+    "hour_gz": "癸酉",
+    "dun": "阳",
+    "ju": 5
+   },
+   "chaojie": {
+    "dun": "阳",
+    "ju": 6,
+    "jie": "雨水",
+    "mode": "超神"
+   },
+   "stated_plate": {
+    "H": 5,
+    "Sg": 1,
+    "Pf": 2,
+    "zs_door": "死"
+   },
+   "chaojie_plate": {
+    "H": 6,
+    "Sg": 2,
+    "Pf": 6,
+    "zs_door": "开"
+   },
+   "zf_changed": true,
+   "zs_changed": true,
+   "door_diff_n": 0
+  },
+  {
+   "id": "QZG-15",
+   "stated": {
+    "day_gz": "乙未",
+    "hour_gz": "辛巳",
+    "dun": "阳",
+    "ju": 5
+   },
+   "chaojie": {
+    "dun": "阳",
+    "ju": 6,
+    "jie": "芒种",
+    "mode": "超神"
+   },
+   "stated_plate": {
+    "H": 6,
+    "Sg": 8,
+    "Pf": 4,
+    "zs_door": "开"
+   },
+   "chaojie_plate": {
+    "H": 7,
+    "Sg": 9,
+    "Pf": 5,
+    "zs_door": "惊"
+   },
+   "zf_changed": true,
+   "zs_changed": true,
+   "door_diff_n": 8
+  },
+  {
+   "id": "QZG-16",
+   "stated": {
+    "day_gz": "辛亥",
+    "hour_gz": "丁酉",
+    "dun": "阴",
+    "ju": 7
+   },
+   "chaojie": {
+    "dun": "阴",
+    "ju": 6,
+    "jie": "寒露",
+    "mode": "超神"
+   },
+   "stated_plate": {
+    "H": 4,
+    "Sg": 1,
+    "Pf": 1,
+    "zs_door": "杜"
+   },
+   "chaojie_plate": {
+    "H": 3,
+    "Sg": 9,
+    "Pf": 9,
+    "zs_door": "伤"
+   },
+   "zf_changed": true,
+   "zs_changed": true,
+   "door_diff_n": 8
+  },
+  {
+   "id": "QZG-22",
+   "stated": {
+    "day_gz": "甲午",
+    "hour_gz": "丁卯",
+    "dun": "阴",
+    "ju": 1
+   },
+   "chaojie": {
+    "dun": "阴",
+    "ju": 9,
+    "jie": "白露",
+    "mode": "超神"
+   },
+   "stated_plate": {
+    "H": 1,
+    "Sg": 4,
+    "Pf": 7,
+    "zs_door": "休"
+   },
+   "chaojie_plate": {
+    "H": 9,
+    "Sg": 3,
+    "Pf": 6,
+    "zs_door": "景"
+   },
+   "zf_changed": true,
+   "zs_changed": true,
+   "door_diff_n": 8
+  },
+  {
+   "id": "QZG-23",
+   "stated": {
+    "day_gz": "己卯",
+    "hour_gz": "戊辰",
+    "dun": "阴",
+    "ju": 9
+   },
+   "chaojie": {
+    "dun": "阴",
+    "ju": 6,
+    "jie": "白露",
+    "mode": "超神"
+   },
+   "stated_plate": {
+    "H": 9,
+    "Sg": 9,
+    "Pf": 5,
+    "zs_door": "景"
+   },
+   "chaojie_plate": {
+    "H": 6,
+    "Sg": 6,
+    "Pf": 2,
+    "zs_door": "开"
+   },
+   "zf_changed": true,
+   "zs_changed": true,
+   "door_diff_n": 8
+  },
+  {
+   "id": "QZG-25",
+   "stated": {
+    "day_gz": "己卯",
+    "hour_gz": "丙寅",
+    "dun": "阴",
+    "ju": 3
+   },
+   "chaojie": {
+    "dun": "阴",
+    "ju": 5,
+    "jie": "霜降",
+    "mode": "超神"
+   },
+   "stated_plate": {
+    "H": 3,
+    "Sg": 5,
+    "Pf": 1,
+    "zs_door": "伤"
+   },
+   "chaojie_plate": {
+    "H": 5,
+    "Sg": 7,
+    "Pf": 9,
+    "zs_door": "死"
+   },
+   "zf_changed": true,
+   "zs_changed": true,
+   "door_diff_n": 8
+  }
+ ]
+}

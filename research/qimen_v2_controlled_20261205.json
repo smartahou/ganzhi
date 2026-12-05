@@ -1,0 +1,1882 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "scope": "A 闰长、B 闰后归属、C 同时、D 阈值、E 连续状态；29例；1346轨迹；7305日覆盖。",
+  "source": "《遁甲演义》卷一；Claude v2 对账；qimen_core/qimen_continuous。",
+  "note": "7305 = 15*365 + 5*366；旧 6720 = 20*12*28；旧有效 6596；缺口 709 = 585+124。"
+ },
+ "validation": {
+  "v1_5day_th8": {
+   "n": 29,
+   "match": 28,
+   "misses": [
+    {
+     "input": [
+      1346,
+      6,
+      2,
+      false
+     ],
+     "expected": {
+      "ju": 9,
+      "yuan": "上"
+     },
+     "got": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神"
+     }
+    }
+   ]
+  },
+  "v15_15day_nopost_th8": {
+   "n": 29,
+   "match": 25,
+   "misses": [
+    {
+     "input": [
+      1346,
+      5,
+      16,
+      false
+     ],
+     "expected": {
+      "ju": 6,
+      "yuan": "闰"
+     },
+     "got": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "置闰(闰)"
+     }
+    },
+    {
+     "input": [
+      1346,
+      6,
+      2,
+      false
+     ],
+     "expected": {
+      "ju": 9,
+      "yuan": "上"
+     },
+     "got": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神"
+     }
+    },
+    {
+     "input": [
+      1598,
+      11,
+      13,
+      false
+     ],
+     "expected": {
+      "ju": 4,
+      "yuan": "闰"
+     },
+     "got": {
+      "jie": "大雪",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "置闰(闰)"
+     }
+    },
+    {
+     "input": [
+      1601,
+      5,
+      12,
+      false
+     ],
+     "expected": {
+      "ju": 6,
+      "yuan": "闰"
+     },
+     "got": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "置闰(闰)"
+     }
+    }
+   ]
+  },
+  "v2_15day_post_th8": {
+   "n": 29,
+   "match": 29,
+   "misses": []
+  },
+  "v1_5day_th9": {
+   "n": 29,
+   "match": 28,
+   "misses": [
+    {
+     "input": [
+      1346,
+      6,
+      2,
+      false
+     ],
+     "expected": {
+      "ju": 9,
+      "yuan": "上"
+     },
+     "got": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神"
+     }
+    }
+   ]
+  },
+  "v15_15day_nopost_th9": {
+   "n": 29,
+   "match": 25,
+   "misses": [
+    {
+     "input": [
+      1346,
+      5,
+      16,
+      false
+     ],
+     "expected": {
+      "ju": 6,
+      "yuan": "闰"
+     },
+     "got": {
+      "jie": "夏至",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "超神"
+     }
+    },
+    {
+     "input": [
+      1346,
+      6,
+      2,
+      false
+     ],
+     "expected": {
+      "ju": 9,
+      "yuan": "上"
+     },
+     "got": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神"
+     }
+    },
+    {
+     "input": [
+      1598,
+      11,
+      13,
+      false
+     ],
+     "expected": {
+      "ju": 4,
+      "yuan": "闰"
+     },
+     "got": {
+      "jie": "大雪",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "置闰(闰)"
+     }
+    },
+    {
+     "input": [
+      1601,
+      5,
+      12,
+      false
+     ],
+     "expected": {
+      "ju": 6,
+      "yuan": "闰"
+     },
+     "got": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "置闰(闰)"
+     }
+    }
+   ]
+  },
+  "v2_15day_post_th9": {
+   "n": 29,
+   "match": 27,
+   "misses": [
+    {
+     "input": [
+      1346,
+      5,
+      16,
+      false
+     ],
+     "expected": {
+      "ju": 6,
+      "yuan": "闰"
+     },
+     "got": {
+      "jie": "夏至",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "超神"
+     }
+    },
+    {
+     "input": [
+      1346,
+      6,
+      2,
+      false
+     ],
+     "expected": {
+      "ju": 9,
+      "yuan": "上"
+     },
+     "got": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神"
+     }
+    }
+   ]
+  },
+  "v1_5day_th10": {
+   "n": 29,
+   "match": 28,
+   "misses": [
+    {
+     "input": [
+      1346,
+      6,
+      2,
+      false
+     ],
+     "expected": {
+      "ju": 9,
+      "yuan": "上"
+     },
+     "got": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神"
+     }
+    }
+   ]
+  },
+  "v15_15day_nopost_th10": {
+   "n": 29,
+   "match": 25,
+   "misses": [
+    {
+     "input": [
+      1346,
+      5,
+      16,
+      false
+     ],
+     "expected": {
+      "ju": 6,
+      "yuan": "闰"
+     },
+     "got": {
+      "jie": "夏至",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "超神"
+     }
+    },
+    {
+     "input": [
+      1346,
+      6,
+      2,
+      false
+     ],
+     "expected": {
+      "ju": 9,
+      "yuan": "上"
+     },
+     "got": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神"
+     }
+    },
+    {
+     "input": [
+      1598,
+      11,
+      13,
+      false
+     ],
+     "expected": {
+      "ju": 4,
+      "yuan": "闰"
+     },
+     "got": {
+      "jie": "大雪",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "置闰(闰)"
+     }
+    },
+    {
+     "input": [
+      1601,
+      5,
+      12,
+      false
+     ],
+     "expected": {
+      "ju": 6,
+      "yuan": "闰"
+     },
+     "got": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "置闰(闰)"
+     }
+    }
+   ]
+  },
+  "v2_15day_post_th10": {
+   "n": 29,
+   "match": 27,
+   "misses": [
+    {
+     "input": [
+      1346,
+      5,
+      16,
+      false
+     ],
+     "expected": {
+      "ju": 6,
+      "yuan": "闰"
+     },
+     "got": {
+      "jie": "夏至",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "超神"
+     }
+    },
+    {
+     "input": [
+      1346,
+      6,
+      2,
+      false
+     ],
+     "expected": {
+      "ju": 9,
+      "yuan": "上"
+     },
+     "got": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神"
+     }
+    }
+   ]
+  }
+ },
+ "trace_1346": [
+  {
+   "solar": [
+    1346,
+    5,
+    22
+   ],
+   "gz": "己卯",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    5,
+    23
+   ],
+   "gz": "庚辰",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    5,
+    24
+   ],
+   "gz": "辛巳",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    5,
+    25
+   ],
+   "gz": "壬午",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    5,
+    26
+   ],
+   "gz": "癸未",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    5,
+    27
+   ],
+   "gz": "甲申",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    5,
+    28
+   ],
+   "gz": "乙酉",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    5,
+    29
+   ],
+   "gz": "丙戌",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    5,
+    30
+   ],
+   "gz": "丁亥",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    5,
+    31
+   ],
+   "gz": "戊子",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    1
+   ],
+   "gz": "己丑",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    2
+   ],
+   "gz": "庚寅",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    3
+   ],
+   "gz": "辛卯",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    4
+   ],
+   "gz": "壬辰",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    5
+   ],
+   "gz": "癸巳",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "置闰(超)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    6
+   ],
+   "gz": "甲午",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰)"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰)"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "上",
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    7
+   ],
+   "gz": "乙未",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰)"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰)"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "上",
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    8
+   ],
+   "gz": "丙申",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰)"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰)"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "上",
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    9
+   ],
+   "gz": "丁酉",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰)"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰)"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "上",
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    10
+   ],
+   "gz": "戊戌",
+   "v1_5day": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰)"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰)"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "上",
+    "dun": "阳",
+    "ju": 6,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    11
+   ],
+   "gz": "己亥",
+   "v1_5day": {
+    "jie": "夏至",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "置闰(闰)"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "中",
+    "dun": "阳",
+    "ju": 3,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    12
+   ],
+   "gz": "庚子",
+   "v1_5day": {
+    "jie": "夏至",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "置闰(闰)"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "中",
+    "dun": "阳",
+    "ju": 3,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    13
+   ],
+   "gz": "辛丑",
+   "v1_5day": {
+    "jie": "夏至",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "芒种",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "置闰(闰)"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "中",
+    "dun": "阳",
+    "ju": 3,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    14
+   ],
+   "gz": "壬寅",
+   "v1_5day": {
+    "jie": "夏至",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "夏至",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "中",
+    "dun": "阳",
+    "ju": 3,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    15
+   ],
+   "gz": "癸卯",
+   "v1_5day": {
+    "jie": "夏至",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "夏至",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 3,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "中",
+    "dun": "阳",
+    "ju": 3,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    16
+   ],
+   "gz": "甲辰",
+   "v1_5day": {
+    "jie": "夏至",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "夏至",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "下",
+    "dun": "阳",
+    "ju": 9,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    17
+   ],
+   "gz": "乙巳",
+   "v1_5day": {
+    "jie": "夏至",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "夏至",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "下",
+    "dun": "阳",
+    "ju": 9,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    18
+   ],
+   "gz": "丙午",
+   "v1_5day": {
+    "jie": "夏至",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "夏至",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "下",
+    "dun": "阳",
+    "ju": 9,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    19
+   ],
+   "gz": "丁未",
+   "v1_5day": {
+    "jie": "夏至",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "夏至",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "下",
+    "dun": "阳",
+    "ju": 9,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    20
+   ],
+   "gz": "戊申",
+   "v1_5day": {
+    "jie": "夏至",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "夏至",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 6,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "芒种",
+    "yuan": "闰",
+    "run_yuan": "下",
+    "dun": "阳",
+    "ju": 9,
+    "mode": "置闰(闰15日)"
+   }
+  },
+  {
+   "solar": [
+    1346,
+    6,
+    21
+   ],
+   "gz": "己酉",
+   "v1_5day": {
+    "jie": "小暑",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 8,
+    "mode": "超神"
+   },
+   "v15_15day_nopost": {
+    "jie": "小暑",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 8,
+    "mode": "超神"
+   },
+   "v2_15day_post": {
+    "jie": "夏至",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 9,
+    "mode": "闰后接气"
+   }
+  }
+ ],
+ "full_7305": {
+  "total": 7305,
+  "valid": 7170,
+  "diff": 3114,
+  "diff_rate_total": 0.4263,
+  "diff_rate_valid": 0.4343,
+  "errors": {
+   "no_term_in_group": 135
+  },
+  "samples": [
+   {
+    "date": [
+     2024,
+     1,
+     1
+    ],
+    "gz": "甲子",
+    "v2": {
+     "jie": "小寒",
+     "yuan": "上",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 2,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 1,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     2
+    ],
+    "gz": "乙丑",
+    "v2": {
+     "jie": "小寒",
+     "yuan": "上",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 2,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 1,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     3
+    ],
+    "gz": "丙寅",
+    "v2": {
+     "jie": "小寒",
+     "yuan": "上",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 2,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 1,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     4
+    ],
+    "gz": "丁卯",
+    "v2": {
+     "jie": "小寒",
+     "yuan": "上",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 2,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 1,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     5
+    ],
+    "gz": "戊辰",
+    "v2": {
+     "jie": "小寒",
+     "yuan": "上",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 2,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 1,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     6
+    ],
+    "gz": "己巳",
+    "v2": {
+     "jie": "小寒",
+     "yuan": "中",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 8,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "小寒",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 5,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     7
+    ],
+    "gz": "庚午",
+    "v2": {
+     "jie": "小寒",
+     "yuan": "中",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 8,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "小寒",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 5,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     8
+    ],
+    "gz": "辛未",
+    "v2": {
+     "jie": "小寒",
+     "yuan": "中",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 8,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "小寒",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 5,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     9
+    ],
+    "gz": "壬申",
+    "v2": {
+     "jie": "小寒",
+     "yuan": "中",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 8,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "小寒",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 5,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     10
+    ],
+    "gz": "癸酉",
+    "v2": {
+     "jie": "小寒",
+     "yuan": "中",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 8,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "小寒",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 5,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     16
+    ],
+    "gz": "己卯",
+    "v2": {
+     "jie": "大寒",
+     "yuan": "上",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 3,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "小寒",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 2,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     17
+    ],
+    "gz": "庚辰",
+    "v2": {
+     "jie": "大寒",
+     "yuan": "上",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 3,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "小寒",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 2,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     18
+    ],
+    "gz": "辛巳",
+    "v2": {
+     "jie": "大寒",
+     "yuan": "上",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 3,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "小寒",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 2,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     19
+    ],
+    "gz": "壬午",
+    "v2": {
+     "jie": "大寒",
+     "yuan": "上",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 3,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "小寒",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 2,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     20
+    ],
+    "gz": "癸未",
+    "v2": {
+     "jie": "大寒",
+     "yuan": "上",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 3,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "大寒",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 6,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     21
+    ],
+    "gz": "甲申",
+    "v2": {
+     "jie": "大寒",
+     "yuan": "中",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 9,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "大寒",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 6,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     22
+    ],
+    "gz": "乙酉",
+    "v2": {
+     "jie": "大寒",
+     "yuan": "中",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 9,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "大寒",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 6,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     23
+    ],
+    "gz": "丙戌",
+    "v2": {
+     "jie": "大寒",
+     "yuan": "中",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 9,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "大寒",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 6,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     24
+    ],
+    "gz": "丁亥",
+    "v2": {
+     "jie": "大寒",
+     "yuan": "中",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 9,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "大寒",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 6,
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     25
+    ],
+    "gz": "戊子",
+    "v2": {
+     "jie": "大寒",
+     "yuan": "中",
+     "run_yuan": null,
+     "dun": "阳",
+     "ju": 9,
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "大寒",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 6,
+     "mode": "拆补(下残局)"
+    }
+   }
+  ]
+ },
+ "pairwise_7305": {
+  "v1_vs_v15": 15,
+  "v15_vs_v2": 151,
+  "v1_vs_v2": 166,
+  "n": 7170
+ },
+ "continuous_builder": {
+  "n": 7305,
+  "mismatch_n": 0,
+  "mismatch": []
+ }
+}
