@@ -1,0 +1,3484 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "source": "《遁甲演义》卷一《超神接气置闰诀》及所附超接引例；通行二十四节气三元定局表。",
+  "theorem": "取节气 S 前最近上元符头 U-（甲/己且支子午卯酉）与后最近上元符头 U+。S-U-≤9 为超神；U+-S≤4 为接气/拆补（S..U+-1 下残局，U+起上元）；中间区芒种/大雪为置闰（U-起上/中/下，U-+15 起 5 日闰），余为接气。",
+  "note": "上元符头不是任意甲/己日，而是支属子午卯酉的甲/己日，每15日一次；这是判定定理的关键。",
+  "scope": "日级定局；时家奇门另需时柱、值符值使、寄宫。拆补法按‘永远下残局’实现，与超接法并列比较。"
+ },
+ "validation": {
+  "n": 29,
+  "match": 28,
+  "rate": 0.9655,
+  "chaibu_match": 19,
+  "chaibu_rate": 0.6552,
+  "rows": [
+   {
+    "input_lunar": [
+     1596,
+     1,
+     9,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     6
+    ],
+    "gz": "丙子",
+    "expected": {
+     "ju": 2,
+     "yuan": "下"
+    },
+    "note": "万历二十四年正月初九立春；立春下局残局",
+    "chaojie": {
+     "solar": [
+      1596,
+      2,
+      6
+     ],
+     "jdn": 2304023,
+     "gz": "丙子",
+     "U": 2304011,
+     "U_gz": "甲子",
+     "q": 2,
+     "method": "chaojie",
+     "group_term": "立春",
+     "p": 2,
+     "jie": "立春",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 2,
+     "mode": "接气",
+     "run": false,
+     "dS": 12,
+     "prev_term": "大寒"
+    },
+    "chaibu": {
+     "solar": [
+      1596,
+      2,
+      6
+     ],
+     "jdn": 2304023,
+     "gz": "丙子",
+     "U": 2304011,
+     "U_gz": "甲子",
+     "q": 2,
+     "method": "chaibu",
+     "group_term": "立春",
+     "p": 2,
+     "jie": "立春",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 2,
+     "mode": "拆补(下残局)",
+     "U_used": 2304026
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1596,
+     1,
+     10,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     7
+    ],
+    "gz": "丁丑",
+    "expected": {
+     "ju": 2,
+     "yuan": "下"
+    },
+    "note": "借立春下局",
+    "chaojie": {
+     "solar": [
+      1596,
+      2,
+      7
+     ],
+     "jdn": 2304024,
+     "gz": "丁丑",
+     "U": 2304011,
+     "U_gz": "甲子",
+     "q": 2,
+     "method": "chaojie",
+     "group_term": "立春",
+     "p": 2,
+     "jie": "立春",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 2,
+     "mode": "接气",
+     "run": false,
+     "dS": 12,
+     "prev_term": "大寒"
+    },
+    "chaibu": {
+     "solar": [
+      1596,
+      2,
+      7
+     ],
+     "jdn": 2304024,
+     "gz": "丁丑",
+     "U": 2304011,
+     "U_gz": "甲子",
+     "q": 2,
+     "method": "chaibu",
+     "group_term": "立春",
+     "p": 2,
+     "jie": "立春",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 2,
+     "mode": "拆补(下残局)",
+     "U_used": 2304026
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1596,
+     1,
+     11,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     8
+    ],
+    "gz": "戊寅",
+    "expected": {
+     "ju": 2,
+     "yuan": "下"
+    },
+    "note": "借立春下局",
+    "chaojie": {
+     "solar": [
+      1596,
+      2,
+      8
+     ],
+     "jdn": 2304025,
+     "gz": "戊寅",
+     "U": 2304011,
+     "U_gz": "甲子",
+     "q": 2,
+     "method": "chaojie",
+     "group_term": "立春",
+     "p": 2,
+     "jie": "立春",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 2,
+     "mode": "接气",
+     "run": false,
+     "dS": 12,
+     "prev_term": "大寒"
+    },
+    "chaibu": {
+     "solar": [
+      1596,
+      2,
+      8
+     ],
+     "jdn": 2304025,
+     "gz": "戊寅",
+     "U": 2304011,
+     "U_gz": "甲子",
+     "q": 2,
+     "method": "chaibu",
+     "group_term": "立春",
+     "p": 2,
+     "jie": "立春",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 2,
+     "mode": "拆补(下残局)",
+     "U_used": 2304026
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1596,
+     1,
+     12,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     9
+    ],
+    "gz": "己卯",
+    "expected": {
+     "ju": 8,
+     "yuan": "上"
+    },
+    "note": "己卯符头到，立春上局阳八",
+    "chaojie": {
+     "solar": [
+      1596,
+      2,
+      9
+     ],
+     "jdn": 2304026,
+     "gz": "己卯",
+     "U": 2304026,
+     "U_gz": "己卯",
+     "q": 0,
+     "method": "chaojie",
+     "group_term": "雨水",
+     "p": 2,
+     "jie": "立春",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 8,
+     "mode": "接气",
+     "run": false,
+     "dS": 12,
+     "prev_term": "立春"
+    },
+    "chaibu": {
+     "solar": [
+      1596,
+      2,
+      9
+     ],
+     "jdn": 2304026,
+     "gz": "己卯",
+     "U": 2304026,
+     "U_gz": "己卯",
+     "q": 0,
+     "method": "chaibu",
+     "group_term": "雨水",
+     "p": 2,
+     "jie": "立春",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 8,
+     "mode": "拆补(下残局)",
+     "U_used": 2304026
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1596,
+     1,
+     17,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     14
+    ],
+    "gz": "甲申",
+    "expected": {
+     "ju": 5,
+     "yuan": "中"
+    },
+    "note": "甲申，立春中局阳五",
+    "chaojie": {
+     "solar": [
+      1596,
+      2,
+      14
+     ],
+     "jdn": 2304031,
+     "gz": "甲申",
+     "U": 2304026,
+     "U_gz": "己卯",
+     "q": 1,
+     "method": "chaojie",
+     "group_term": "雨水",
+     "p": 2,
+     "jie": "立春",
+     "yuan": "中",
+     "dun": "阳",
+     "ju": 5,
+     "mode": "接气",
+     "run": false,
+     "dS": 12,
+     "prev_term": "立春"
+    },
+    "chaibu": {
+     "solar": [
+      1596,
+      2,
+      14
+     ],
+     "jdn": 2304031,
+     "gz": "甲申",
+     "U": 2304026,
+     "U_gz": "己卯",
+     "q": 1,
+     "method": "chaibu",
+     "group_term": "雨水",
+     "p": 2,
+     "jie": "立春",
+     "yuan": "中",
+     "dun": "阳",
+     "ju": 5,
+     "mode": "拆补(下残局)",
+     "U_used": 2304026
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1596,
+     1,
+     22,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     19
+    ],
+    "gz": "己丑",
+    "expected": {
+     "ju": 2,
+     "yuan": "下"
+    },
+    "note": "己丑，补立春下局阳二",
+    "chaojie": {
+     "solar": [
+      1596,
+      2,
+      19
+     ],
+     "jdn": 2304036,
+     "gz": "己丑",
+     "U": 2304026,
+     "U_gz": "己卯",
+     "q": 2,
+     "method": "chaojie",
+     "group_term": "雨水",
+     "p": 2,
+     "jie": "立春",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 2,
+     "mode": "接气",
+     "run": false,
+     "dS": 12,
+     "prev_term": "立春"
+    },
+    "chaibu": {
+     "solar": [
+      1596,
+      2,
+      19
+     ],
+     "jdn": 2304036,
+     "gz": "己丑",
+     "U": 2304026,
+     "U_gz": "己卯",
+     "q": 2,
+     "method": "chaibu",
+     "group_term": "雨水",
+     "p": 2,
+     "jie": "立春",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 2,
+     "mode": "拆补(下残局)",
+     "U_used": 2304026
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1596,
+     1,
+     24,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     21
+    ],
+    "gz": "辛卯",
+    "expected": {
+     "ju": 3,
+     "yuan": "下"
+    },
+    "note": "辛卯雨水；雨水下局残局",
+    "chaojie": {
+     "solar": [
+      1596,
+      2,
+      21
+     ],
+     "jdn": 2304038,
+     "gz": "辛卯",
+     "U": 2304026,
+     "U_gz": "己卯",
+     "q": 2,
+     "method": "chaojie",
+     "group_term": "雨水",
+     "p": 2,
+     "jie": "雨水",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 3,
+     "mode": "接气",
+     "run": false,
+     "dS": 12,
+     "prev_term": "立春"
+    },
+    "chaibu": {
+     "solar": [
+      1596,
+      2,
+      21
+     ],
+     "jdn": 2304038,
+     "gz": "辛卯",
+     "U": 2304026,
+     "U_gz": "己卯",
+     "q": 2,
+     "method": "chaibu",
+     "group_term": "雨水",
+     "p": 2,
+     "jie": "雨水",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 3,
+     "mode": "拆补(下残局)",
+     "U_used": 2304041
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1596,
+     1,
+     27,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     24
+    ],
+    "gz": "甲午",
+    "expected": {
+     "ju": 9,
+     "yuan": "上"
+    },
+    "note": "甲午，雨水上局阳九",
+    "chaojie": {
+     "solar": [
+      1596,
+      2,
+      24
+     ],
+     "jdn": 2304041,
+     "gz": "甲午",
+     "U": 2304041,
+     "U_gz": "甲午",
+     "q": 0,
+     "method": "chaojie",
+     "group_term": "惊蛰",
+     "p": 2,
+     "jie": "雨水",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 9,
+     "mode": "接气",
+     "run": false,
+     "dS": 12,
+     "prev_term": "雨水"
+    },
+    "chaibu": {
+     "solar": [
+      1596,
+      2,
+      24
+     ],
+     "jdn": 2304041,
+     "gz": "甲午",
+     "U": 2304041,
+     "U_gz": "甲午",
+     "q": 0,
+     "method": "chaibu",
+     "group_term": "惊蛰",
+     "p": 2,
+     "jie": "雨水",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 9,
+     "mode": "拆补(下残局)",
+     "U_used": 2304041
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1596,
+     2,
+     2,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     29
+    ],
+    "gz": "己亥",
+    "expected": {
+     "ju": 6,
+     "yuan": "中"
+    },
+    "note": "己亥，雨水中局阳六",
+    "chaojie": {
+     "solar": [
+      1596,
+      2,
+      29
+     ],
+     "jdn": 2304046,
+     "gz": "己亥",
+     "U": 2304041,
+     "U_gz": "甲午",
+     "q": 1,
+     "method": "chaojie",
+     "group_term": "惊蛰",
+     "p": 2,
+     "jie": "雨水",
+     "yuan": "中",
+     "dun": "阳",
+     "ju": 6,
+     "mode": "接气",
+     "run": false,
+     "dS": 12,
+     "prev_term": "雨水"
+    },
+    "chaibu": {
+     "solar": [
+      1596,
+      2,
+      29
+     ],
+     "jdn": 2304046,
+     "gz": "己亥",
+     "U": 2304041,
+     "U_gz": "甲午",
+     "q": 1,
+     "method": "chaibu",
+     "group_term": "惊蛰",
+     "p": 2,
+     "jie": "雨水",
+     "yuan": "中",
+     "dun": "阳",
+     "ju": 6,
+     "mode": "拆补(下残局)",
+     "U_used": 2304041
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1596,
+     2,
+     7,
+     false
+    ],
+    "solar": [
+     1596,
+     3,
+     5
+    ],
+    "gz": "甲辰",
+    "expected": {
+     "ju": 3,
+     "yuan": "下"
+    },
+    "note": "甲辰，雨水下局阳三",
+    "chaojie": {
+     "solar": [
+      1596,
+      3,
+      5
+     ],
+     "jdn": 2304051,
+     "gz": "甲辰",
+     "U": 2304041,
+     "U_gz": "甲午",
+     "q": 2,
+     "method": "chaojie",
+     "group_term": "惊蛰",
+     "p": 2,
+     "jie": "雨水",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 3,
+     "mode": "接气",
+     "run": false,
+     "dS": 12,
+     "prev_term": "雨水"
+    },
+    "chaibu": {
+     "solar": [
+      1596,
+      3,
+      5
+     ],
+     "jdn": 2304051,
+     "gz": "甲辰",
+     "U": 2304041,
+     "U_gz": "甲午",
+     "q": 2,
+     "method": "chaibu",
+     "group_term": "惊蛰",
+     "p": 2,
+     "jie": "雨水",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 3,
+     "mode": "拆补(下残局)",
+     "U_used": 2304041
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1596,
+     2,
+     9,
+     false
+    ],
+    "solar": [
+     1596,
+     3,
+     7
+    ],
+    "gz": "丙午",
+    "expected": {
+     "ju": 4,
+     "yuan": "下"
+    },
+    "note": "丙午惊蛰；惊蛰下局残局",
+    "chaojie": {
+     "solar": [
+      1596,
+      3,
+      7
+     ],
+     "jdn": 2304053,
+     "gz": "丙午",
+     "U": 2304041,
+     "U_gz": "甲午",
+     "q": 2,
+     "method": "chaojie",
+     "group_term": "惊蛰",
+     "p": 2,
+     "jie": "惊蛰",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 4,
+     "mode": "接气",
+     "run": false,
+     "dS": 12,
+     "prev_term": "雨水"
+    },
+    "chaibu": {
+     "solar": [
+      1596,
+      3,
+      7
+     ],
+     "jdn": 2304053,
+     "gz": "丙午",
+     "U": 2304041,
+     "U_gz": "甲午",
+     "q": 2,
+     "method": "chaibu",
+     "group_term": "惊蛰",
+     "p": 2,
+     "jie": "惊蛰",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 4,
+     "mode": "拆补(下残局)",
+     "U_used": 2304056
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1596,
+     2,
+     12,
+     false
+    ],
+    "solar": [
+     1596,
+     3,
+     10
+    ],
+    "gz": "己酉",
+    "expected": {
+     "ju": 1,
+     "yuan": "上"
+    },
+    "note": "己酉，惊蛰上局阳一",
+    "chaojie": {
+     "solar": [
+      1596,
+      3,
+      10
+     ],
+     "jdn": 2304056,
+     "gz": "己酉",
+     "U": 2304056,
+     "U_gz": "己酉",
+     "q": 0,
+     "method": "chaojie",
+     "group_term": "春分",
+     "p": 2,
+     "jie": "惊蛰",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 1,
+     "mode": "接气",
+     "run": false,
+     "dS": 12,
+     "prev_term": "惊蛰"
+    },
+    "chaibu": {
+     "solar": [
+      1596,
+      3,
+      10
+     ],
+     "jdn": 2304056,
+     "gz": "己酉",
+     "U": 2304056,
+     "U_gz": "己酉",
+     "q": 0,
+     "method": "chaibu",
+     "group_term": "春分",
+     "p": 2,
+     "jie": "惊蛰",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 1,
+     "mode": "拆补(下残局)",
+     "U_used": 2304056
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1596,
+     2,
+     17,
+     false
+    ],
+    "solar": [
+     1596,
+     3,
+     15
+    ],
+    "gz": "甲寅",
+    "expected": {
+     "ju": 7,
+     "yuan": "中"
+    },
+    "note": "甲寅，惊蛰中局阳七",
+    "chaojie": {
+     "solar": [
+      1596,
+      3,
+      15
+     ],
+     "jdn": 2304061,
+     "gz": "甲寅",
+     "U": 2304056,
+     "U_gz": "己酉",
+     "q": 1,
+     "method": "chaojie",
+     "group_term": "春分",
+     "p": 2,
+     "jie": "惊蛰",
+     "yuan": "中",
+     "dun": "阳",
+     "ju": 7,
+     "mode": "接气",
+     "run": false,
+     "dS": 12,
+     "prev_term": "惊蛰"
+    },
+    "chaibu": {
+     "solar": [
+      1596,
+      3,
+      15
+     ],
+     "jdn": 2304061,
+     "gz": "甲寅",
+     "U": 2304056,
+     "U_gz": "己酉",
+     "q": 1,
+     "method": "chaibu",
+     "group_term": "春分",
+     "p": 2,
+     "jie": "惊蛰",
+     "yuan": "中",
+     "dun": "阳",
+     "ju": 7,
+     "mode": "拆补(下残局)",
+     "U_used": 2304056
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1596,
+     2,
+     22,
+     false
+    ],
+    "solar": [
+     1596,
+     3,
+     20
+    ],
+    "gz": "己未",
+    "expected": {
+     "ju": 4,
+     "yuan": "下"
+    },
+    "note": "己未，惊蛰下局阳四",
+    "chaojie": {
+     "solar": [
+      1596,
+      3,
+      20
+     ],
+     "jdn": 2304066,
+     "gz": "己未",
+     "U": 2304056,
+     "U_gz": "己酉",
+     "q": 2,
+     "method": "chaojie",
+     "group_term": "春分",
+     "p": 2,
+     "jie": "惊蛰",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 4,
+     "mode": "接气",
+     "run": false,
+     "dS": 12,
+     "prev_term": "惊蛰"
+    },
+    "chaibu": {
+     "solar": [
+      1596,
+      3,
+      20
+     ],
+     "jdn": 2304066,
+     "gz": "己未",
+     "U": 2304056,
+     "U_gz": "己酉",
+     "q": 2,
+     "method": "chaibu",
+     "group_term": "春分",
+     "p": 2,
+     "jie": "惊蛰",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 4,
+     "mode": "拆补(下残局)",
+     "U_used": 2304056
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1246,
+     4,
+     5,
+     false
+    ],
+    "solar": [
+     1246,
+     4,
+     22
+    ],
+    "gz": "甲子",
+    "expected": {
+     "ju": 4,
+     "yuan": "上"
+    },
+    "note": "淳祐六年立夏超用；立夏上局阳四",
+    "chaojie": {
+     "solar": [
+      1246,
+      4,
+      22
+     ],
+     "jdn": 2176271,
+     "gz": "甲子",
+     "U": 2176271,
+     "U_gz": "甲子",
+     "q": 0,
+     "method": "chaojie",
+     "group_term": "立夏",
+     "p": 1,
+     "jie": "立夏",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 4,
+     "mode": "超神",
+     "run": false,
+     "dS": 8,
+     "prev_term": "谷雨"
+    },
+    "chaibu": {
+     "solar": [
+      1246,
+      4,
+      22
+     ],
+     "jdn": 2176271,
+     "gz": "甲子",
+     "U": 2176271,
+     "U_gz": "甲子",
+     "q": 0,
+     "method": "chaibu",
+     "group_term": "立夏",
+     "p": 1,
+     "jie": "谷雨",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 5,
+     "mode": "拆补(下残局)",
+     "U_used": 2176271
+    },
+    "match": true,
+    "chaibu_match": false
+   },
+   {
+    "input_lunar": [
+     1246,
+     4,
+     10,
+     false
+    ],
+    "solar": [
+     1246,
+     4,
+     27
+    ],
+    "gz": "己巳",
+    "expected": {
+     "ju": 1,
+     "yuan": "中"
+    },
+    "note": "己巳，立夏中局阳一",
+    "chaojie": {
+     "solar": [
+      1246,
+      4,
+      27
+     ],
+     "jdn": 2176276,
+     "gz": "己巳",
+     "U": 2176271,
+     "U_gz": "甲子",
+     "q": 1,
+     "method": "chaojie",
+     "group_term": "立夏",
+     "p": 1,
+     "jie": "立夏",
+     "yuan": "中",
+     "dun": "阳",
+     "ju": 1,
+     "mode": "超神",
+     "run": false,
+     "dS": 8,
+     "prev_term": "谷雨"
+    },
+    "chaibu": {
+     "solar": [
+      1246,
+      4,
+      27
+     ],
+     "jdn": 2176276,
+     "gz": "己巳",
+     "U": 2176271,
+     "U_gz": "甲子",
+     "q": 1,
+     "method": "chaibu",
+     "group_term": "立夏",
+     "p": 1,
+     "jie": "谷雨",
+     "yuan": "中",
+     "dun": "阳",
+     "ju": 2,
+     "mode": "拆补(下残局)",
+     "U_used": 2176271
+    },
+    "match": true,
+    "chaibu_match": false
+   },
+   {
+    "input_lunar": [
+     1246,
+     4,
+     16,
+     false
+    ],
+    "solar": [
+     1246,
+     5,
+     3
+    ],
+    "gz": "乙亥",
+    "expected": {
+     "ju": 7,
+     "yuan": "下"
+    },
+    "note": "甲戌，立夏下局阳七",
+    "chaojie": {
+     "solar": [
+      1246,
+      5,
+      3
+     ],
+     "jdn": 2176282,
+     "gz": "乙亥",
+     "U": 2176271,
+     "U_gz": "甲子",
+     "q": 2,
+     "method": "chaojie",
+     "group_term": "立夏",
+     "p": 1,
+     "jie": "立夏",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 7,
+     "mode": "超神",
+     "run": false,
+     "dS": 8,
+     "prev_term": "谷雨"
+    },
+    "chaibu": {
+     "solar": [
+      1246,
+      5,
+      3
+     ],
+     "jdn": 2176282,
+     "gz": "乙亥",
+     "U": 2176271,
+     "U_gz": "甲子",
+     "q": 2,
+     "method": "chaibu",
+     "group_term": "立夏",
+     "p": 1,
+     "jie": "立夏",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 7,
+     "mode": "拆补(下残局)",
+     "U_used": 2176286
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1247,
+     2,
+     25,
+     false
+    ],
+    "solar": [
+     1247,
+     4,
+     2
+    ],
+    "gz": "己酉",
+    "expected": {
+     "ju": 4,
+     "yuan": "上"
+    },
+    "note": "淳祐七年清明接气；清明上局阳四",
+    "chaojie": {
+     "solar": [
+      1247,
+      4,
+      2
+     ],
+     "jdn": 2176616,
+     "gz": "己酉",
+     "U": 2176616,
+     "U_gz": "己酉",
+     "q": 0,
+     "method": "chaojie",
+     "group_term": "谷雨",
+     "p": 2,
+     "jie": "清明",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 4,
+     "mode": "接气",
+     "run": false,
+     "dS": 11,
+     "prev_term": "清明"
+    },
+    "chaibu": {
+     "solar": [
+      1247,
+      4,
+      2
+     ],
+     "jdn": 2176616,
+     "gz": "己酉",
+     "U": 2176616,
+     "U_gz": "己酉",
+     "q": 0,
+     "method": "chaibu",
+     "group_term": "谷雨",
+     "p": 2,
+     "jie": "清明",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 4,
+     "mode": "拆补(下残局)",
+     "U_used": 2176616
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1346,
+     5,
+     1,
+     false
+    ],
+    "solar": [
+     1346,
+     5,
+     22
+    ],
+    "gz": "己卯",
+    "expected": {
+     "ju": 6,
+     "yuan": "上"
+    },
+    "note": "丙戌年芒种超用；芒种上局阳六",
+    "chaojie": {
+     "solar": [
+      1346,
+      5,
+      22
+     ],
+     "jdn": 2212826,
+     "gz": "己卯",
+     "U": 2212826,
+     "U_gz": "己卯",
+     "q": 0,
+     "method": "chaojie",
+     "group_term": "芒种",
+     "p": 1,
+     "jie": "芒种",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 6,
+     "mode": "超神",
+     "run": true,
+     "dS": 8,
+     "prev_term": "小满"
+    },
+    "chaibu": {
+     "solar": [
+      1346,
+      5,
+      22
+     ],
+     "jdn": 2212826,
+     "gz": "己卯",
+     "U": 2212826,
+     "U_gz": "己卯",
+     "q": 0,
+     "method": "chaibu",
+     "group_term": "芒种",
+     "p": 1,
+     "jie": "小满",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 5,
+     "mode": "拆补(下残局)",
+     "U_used": 2212826
+    },
+    "match": true,
+    "chaibu_match": false
+   },
+   {
+    "input_lunar": [
+     1346,
+     5,
+     6,
+     false
+    ],
+    "solar": [
+     1346,
+     5,
+     27
+    ],
+    "gz": "甲申",
+    "expected": {
+     "ju": 3,
+     "yuan": "中"
+    },
+    "note": "甲申，芒种中局阳三",
+    "chaojie": {
+     "solar": [
+      1346,
+      5,
+      27
+     ],
+     "jdn": 2212831,
+     "gz": "甲申",
+     "U": 2212826,
+     "U_gz": "己卯",
+     "q": 1,
+     "method": "chaojie",
+     "group_term": "芒种",
+     "p": 1,
+     "jie": "芒种",
+     "yuan": "中",
+     "dun": "阳",
+     "ju": 3,
+     "mode": "超神",
+     "run": true,
+     "dS": 8,
+     "prev_term": "小满"
+    },
+    "chaibu": {
+     "solar": [
+      1346,
+      5,
+      27
+     ],
+     "jdn": 2212831,
+     "gz": "甲申",
+     "U": 2212826,
+     "U_gz": "己卯",
+     "q": 1,
+     "method": "chaibu",
+     "group_term": "芒种",
+     "p": 1,
+     "jie": "小满",
+     "yuan": "中",
+     "dun": "阳",
+     "ju": 2,
+     "mode": "拆补(下残局)",
+     "U_used": 2212826
+    },
+    "match": true,
+    "chaibu_match": false
+   },
+   {
+    "input_lunar": [
+     1346,
+     5,
+     11,
+     false
+    ],
+    "solar": [
+     1346,
+     6,
+     1
+    ],
+    "gz": "己丑",
+    "expected": {
+     "ju": 9,
+     "yuan": "下"
+    },
+    "note": "己丑，芒种下局阳九",
+    "chaojie": {
+     "solar": [
+      1346,
+      6,
+      1
+     ],
+     "jdn": 2212836,
+     "gz": "己丑",
+     "U": 2212826,
+     "U_gz": "己卯",
+     "q": 2,
+     "method": "chaojie",
+     "group_term": "芒种",
+     "p": 1,
+     "jie": "芒种",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 9,
+     "mode": "超神",
+     "run": true,
+     "dS": 8,
+     "prev_term": "小满"
+    },
+    "chaibu": {
+     "solar": [
+      1346,
+      6,
+      1
+     ],
+     "jdn": 2212836,
+     "gz": "己丑",
+     "U": 2212826,
+     "U_gz": "己卯",
+     "q": 2,
+     "method": "chaibu",
+     "group_term": "芒种",
+     "p": 1,
+     "jie": "芒种",
+     "yuan": "下",
+     "dun": "阳",
+     "ju": 9,
+     "mode": "拆补(下残局)",
+     "U_used": 2212841
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1346,
+     5,
+     16,
+     false
+    ],
+    "solar": [
+     1346,
+     6,
+     6
+    ],
+    "gz": "甲午",
+    "expected": {
+     "ju": 6,
+     "yuan": "闰"
+    },
+    "note": "甲午，芒种闰奇重复上局阳六",
+    "chaojie": {
+     "solar": [
+      1346,
+      6,
+      6
+     ],
+     "jdn": 2212841,
+     "gz": "甲午",
+     "U": 2212841,
+     "U_gz": "甲午",
+     "q": 0,
+     "method": "chaojie",
+     "group_term": "夏至",
+     "p": 1,
+     "jie": "芒种",
+     "yuan": "闰",
+     "dun": "阳",
+     "ju": 6,
+     "mode": "置闰(闰)",
+     "run": true,
+     "dS": 8,
+     "prev_term": "小满"
+    },
+    "chaibu": {
+     "solar": [
+      1346,
+      6,
+      6
+     ],
+     "jdn": 2212841,
+     "gz": "甲午",
+     "U": 2212841,
+     "U_gz": "甲午",
+     "q": 0,
+     "method": "chaibu",
+     "group_term": "夏至",
+     "p": 1,
+     "jie": "芒种",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 6,
+     "mode": "拆补(下残局)",
+     "U_used": 2212841
+    },
+    "match": true,
+    "chaibu_match": false
+   },
+   {
+    "input_lunar": [
+     1346,
+     6,
+     2,
+     false
+    ],
+    "solar": [
+     1346,
+     6,
+     21
+    ],
+    "gz": "己酉",
+    "expected": {
+     "ju": 9,
+     "yuan": "上"
+    },
+    "note": "己酉，夏至上局阴九",
+    "chaojie": {
+     "solar": [
+      1346,
+      6,
+      21
+     ],
+     "jdn": 2212856,
+     "gz": "己酉",
+     "U": 2212856,
+     "U_gz": "己酉",
+     "q": 0,
+     "method": "chaojie",
+     "group_term": "小暑",
+     "p": 1,
+     "jie": "小暑",
+     "yuan": "上",
+     "dun": "阴",
+     "ju": 8,
+     "mode": "超神",
+     "run": false,
+     "dS": 9,
+     "prev_term": "夏至"
+    },
+    "chaibu": {
+     "solar": [
+      1346,
+      6,
+      21
+     ],
+     "jdn": 2212856,
+     "gz": "己酉",
+     "U": 2212856,
+     "U_gz": "己酉",
+     "q": 0,
+     "method": "chaibu",
+     "group_term": "小暑",
+     "p": 1,
+     "jie": "夏至",
+     "yuan": "上",
+     "dun": "阴",
+     "ju": 9,
+     "mode": "拆补(下残局)",
+     "U_used": 2212856
+    },
+    "match": false,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1598,
+     1,
+     8,
+     false
+    ],
+    "solar": [
+     1598,
+     2,
+     13
+    ],
+    "gz": "甲午",
+    "expected": {
+     "ju": 9,
+     "yuan": "上"
+    },
+    "note": "万历二十六年雨水超用；雨水上局阳九",
+    "chaojie": {
+     "solar": [
+      1598,
+      2,
+      13
+     ],
+     "jdn": 2304761,
+     "gz": "甲午",
+     "U": 2304761,
+     "U_gz": "甲午",
+     "q": 0,
+     "method": "chaojie",
+     "group_term": "雨水",
+     "p": 1,
+     "jie": "雨水",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 9,
+     "mode": "超神",
+     "run": false,
+     "dS": 7,
+     "prev_term": "立春"
+    },
+    "chaibu": {
+     "solar": [
+      1598,
+      2,
+      13
+     ],
+     "jdn": 2304761,
+     "gz": "甲午",
+     "U": 2304761,
+     "U_gz": "甲午",
+     "q": 0,
+     "method": "chaibu",
+     "group_term": "雨水",
+     "p": 1,
+     "jie": "立春",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 8,
+     "mode": "拆补(下残局)",
+     "U_used": 2304761
+    },
+    "match": true,
+    "chaibu_match": false
+   },
+   {
+    "input_lunar": [
+     1598,
+     10,
+     27,
+     false
+    ],
+    "solar": [
+     1598,
+     11,
+     25
+    ],
+    "gz": "己卯",
+    "expected": {
+     "ju": 4,
+     "yuan": "上"
+    },
+    "note": "万历二十六年大雪超用；大雪上局阴四",
+    "chaojie": {
+     "solar": [
+      1598,
+      11,
+      25
+     ],
+     "jdn": 2305046,
+     "gz": "己卯",
+     "U": 2305046,
+     "U_gz": "己卯",
+     "q": 0,
+     "method": "chaojie",
+     "group_term": "大雪",
+     "p": 2,
+     "jie": "大雪",
+     "yuan": "上",
+     "dun": "阴",
+     "ju": 4,
+     "mode": "置闰(超)",
+     "run": true,
+     "dS": 11,
+     "prev_term": "小雪"
+    },
+    "chaibu": {
+     "solar": [
+      1598,
+      11,
+      25
+     ],
+     "jdn": 2305046,
+     "gz": "己卯",
+     "U": 2305046,
+     "U_gz": "己卯",
+     "q": 0,
+     "method": "chaibu",
+     "group_term": "大雪",
+     "p": 2,
+     "jie": "小雪",
+     "yuan": "上",
+     "dun": "阴",
+     "ju": 5,
+     "mode": "拆补(下残局)",
+     "U_used": 2305046
+    },
+    "match": true,
+    "chaibu_match": false
+   },
+   {
+    "input_lunar": [
+     1598,
+     11,
+     13,
+     false
+    ],
+    "solar": [
+     1598,
+     12,
+     10
+    ],
+    "gz": "甲午",
+    "expected": {
+     "ju": 4,
+     "yuan": "闰"
+    },
+    "note": "甲午，大雪闰奇重复上局阴四",
+    "chaojie": {
+     "solar": [
+      1598,
+      12,
+      10
+     ],
+     "jdn": 2305061,
+     "gz": "甲午",
+     "U": 2305061,
+     "U_gz": "甲午",
+     "q": 0,
+     "method": "chaojie",
+     "group_term": "冬至",
+     "p": 2,
+     "jie": "大雪",
+     "yuan": "闰",
+     "dun": "阴",
+     "ju": 4,
+     "mode": "置闰(闰)",
+     "run": true,
+     "dS": 11,
+     "prev_term": "小雪"
+    },
+    "chaibu": {
+     "solar": [
+      1598,
+      12,
+      10
+     ],
+     "jdn": 2305061,
+     "gz": "甲午",
+     "U": 2305061,
+     "U_gz": "甲午",
+     "q": 0,
+     "method": "chaibu",
+     "group_term": "冬至",
+     "p": 2,
+     "jie": "大雪",
+     "yuan": "上",
+     "dun": "阴",
+     "ju": 4,
+     "mode": "拆补(下残局)",
+     "U_used": 2305061
+    },
+    "match": true,
+    "chaibu_match": false
+   },
+   {
+    "input_lunar": [
+     1599,
+     5,
+     17,
+     false
+    ],
+    "solar": [
+     1599,
+     7,
+     8
+    ],
+    "gz": "甲子",
+    "expected": {
+     "ju": 8,
+     "yuan": "上"
+    },
+    "note": "万历二十七年小暑正授；小暑上局阴八",
+    "chaojie": {
+     "solar": [
+      1599,
+      7,
+      8
+     ],
+     "jdn": 2305271,
+     "gz": "甲子",
+     "U": 2305271,
+     "U_gz": "甲子",
+     "q": 0,
+     "method": "chaojie",
+     "group_term": "小暑",
+     "p": 0,
+     "jie": "小暑",
+     "yuan": "上",
+     "dun": "阴",
+     "ju": 8,
+     "mode": "超神",
+     "run": false,
+     "dS": 0,
+     "prev_term": "夏至"
+    },
+    "chaibu": {
+     "solar": [
+      1599,
+      7,
+      8
+     ],
+     "jdn": 2305271,
+     "gz": "甲子",
+     "U": 2305271,
+     "U_gz": "甲子",
+     "q": 0,
+     "method": "chaibu",
+     "group_term": "小暑",
+     "p": 0,
+     "jie": "小暑",
+     "yuan": "上",
+     "dun": "阴",
+     "ju": 8,
+     "mode": "拆补(下残局)",
+     "U_used": 2305271
+    },
+    "match": true,
+    "chaibu_match": true
+   },
+   {
+    "input_lunar": [
+     1601,
+     4,
+     27,
+     false
+    ],
+    "solar": [
+     1601,
+     5,
+     28
+    ],
+    "gz": "甲午",
+    "expected": {
+     "ju": 6,
+     "yuan": "上"
+    },
+    "note": "万历二十九年芒种超用；芒种上局阳六",
+    "chaojie": {
+     "solar": [
+      1601,
+      5,
+      28
+     ],
+     "jdn": 2305961,
+     "gz": "甲午",
+     "U": 2305961,
+     "U_gz": "甲午",
+     "q": 0,
+     "method": "chaojie",
+     "group_term": "芒种",
+     "p": 2,
+     "jie": "芒种",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 6,
+     "mode": "置闰(超)",
+     "run": true,
+     "dS": 10,
+     "prev_term": "小满"
+    },
+    "chaibu": {
+     "solar": [
+      1601,
+      5,
+      28
+     ],
+     "jdn": 2305961,
+     "gz": "甲午",
+     "U": 2305961,
+     "U_gz": "甲午",
+     "q": 0,
+     "method": "chaibu",
+     "group_term": "芒种",
+     "p": 2,
+     "jie": "小满",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 5,
+     "mode": "拆补(下残局)",
+     "U_used": 2305961
+    },
+    "match": true,
+    "chaibu_match": false
+   },
+   {
+    "input_lunar": [
+     1601,
+     5,
+     12,
+     false
+    ],
+    "solar": [
+     1601,
+     6,
+     12
+    ],
+    "gz": "己酉",
+    "expected": {
+     "ju": 6,
+     "yuan": "闰"
+    },
+    "note": "己酉，芒种闰奇重复上局阳六",
+    "chaojie": {
+     "solar": [
+      1601,
+      6,
+      12
+     ],
+     "jdn": 2305976,
+     "gz": "己酉",
+     "U": 2305976,
+     "U_gz": "己酉",
+     "q": 0,
+     "method": "chaojie",
+     "group_term": "夏至",
+     "p": 1,
+     "jie": "芒种",
+     "yuan": "闰",
+     "dun": "阳",
+     "ju": 6,
+     "mode": "置闰(闰)",
+     "run": true,
+     "dS": 10,
+     "prev_term": "小满"
+    },
+    "chaibu": {
+     "solar": [
+      1601,
+      6,
+      12
+     ],
+     "jdn": 2305976,
+     "gz": "己酉",
+     "U": 2305976,
+     "U_gz": "己酉",
+     "q": 0,
+     "method": "chaibu",
+     "group_term": "夏至",
+     "p": 1,
+     "jie": "芒种",
+     "yuan": "上",
+     "dun": "阳",
+     "ju": 6,
+     "mode": "拆补(下残局)",
+     "U_used": 2305976
+    },
+    "match": true,
+    "chaibu_match": false
+   }
+  ]
+ },
+ "diff_2024_2043": {
+  "cells": 6596,
+  "different": 2844,
+  "rate": 0.4312,
+  "by_delta": [
+   {
+    "same_dun": false,
+    "delta_mod9": 0,
+    "n": 27
+   },
+   {
+    "same_dun": false,
+    "delta_mod9": 3,
+    "n": 40
+   },
+   {
+    "same_dun": false,
+    "delta_mod9": 6,
+    "n": 33
+   },
+   {
+    "same_dun": true,
+    "delta_mod9": 0,
+    "n": 3752
+   },
+   {
+    "same_dun": true,
+    "delta_mod9": 1,
+    "n": 537
+   },
+   {
+    "same_dun": true,
+    "delta_mod9": 2,
+    "n": 60
+   },
+   {
+    "same_dun": true,
+    "delta_mod9": 3,
+    "n": 726
+   },
+   {
+    "same_dun": true,
+    "delta_mod9": 4,
+    "n": 49
+   },
+   {
+    "same_dun": true,
+    "delta_mod9": 5,
+    "n": 41
+   },
+   {
+    "same_dun": true,
+    "delta_mod9": 6,
+    "n": 696
+   },
+   {
+    "same_dun": true,
+    "delta_mod9": 7,
+    "n": 66
+   },
+   {
+    "same_dun": true,
+    "delta_mod9": 8,
+    "n": 569
+   }
+  ],
+  "by_term": [
+   {
+    "term": "冬至",
+    "n": 239,
+    "diff": 104,
+    "rate": 0.435
+   },
+   {
+    "term": "处暑",
+    "n": 260,
+    "diff": 114,
+    "rate": 0.438
+   },
+   {
+    "term": "夏至",
+    "n": 264,
+    "diff": 113,
+    "rate": 0.428
+   },
+   {
+    "term": "大寒",
+    "n": 251,
+    "diff": 120,
+    "rate": 0.478
+   },
+   {
+    "term": "大暑",
+    "n": 248,
+    "diff": 113,
+    "rate": 0.456
+   },
+   {
+    "term": "大雪",
+    "n": 366,
+    "diff": 182,
+    "rate": 0.497
+   },
+   {
+    "term": "寒露",
+    "n": 296,
+    "diff": 116,
+    "rate": 0.392
+   },
+   {
+    "term": "小寒",
+    "n": 282,
+    "diff": 105,
+    "rate": 0.372
+   },
+   {
+    "term": "小暑",
+    "n": 293,
+    "diff": 113,
+    "rate": 0.386
+   },
+   {
+    "term": "小满",
+    "n": 193,
+    "diff": 119,
+    "rate": 0.617
+   },
+   {
+    "term": "小雪",
+    "n": 196,
+    "diff": 116,
+    "rate": 0.592
+   },
+   {
+    "term": "惊蛰",
+    "n": 299,
+    "diff": 119,
+    "rate": 0.398
+   },
+   {
+    "term": "春分",
+    "n": 249,
+    "diff": 120,
+    "rate": 0.482
+   },
+   {
+    "term": "清明",
+    "n": 292,
+    "diff": 101,
+    "rate": 0.346
+   },
+   {
+    "term": "白露",
+    "n": 281,
+    "diff": 113,
+    "rate": 0.402
+   },
+   {
+    "term": "秋分",
+    "n": 276,
+    "diff": 123,
+    "rate": 0.446
+   },
+   {
+    "term": "立冬",
+    "n": 292,
+    "diff": 112,
+    "rate": 0.384
+   },
+   {
+    "term": "立夏",
+    "n": 287,
+    "diff": 108,
+    "rate": 0.376
+   },
+   {
+    "term": "立春",
+    "n": 277,
+    "diff": 99,
+    "rate": 0.357
+   },
+   {
+    "term": "立秋",
+    "n": 284,
+    "diff": 114,
+    "rate": 0.401
+   },
+   {
+    "term": "芒种",
+    "n": 353,
+    "diff": 168,
+    "rate": 0.476
+   },
+   {
+    "term": "谷雨",
+    "n": 275,
+    "diff": 120,
+    "rate": 0.436
+   },
+   {
+    "term": "雨水",
+    "n": 295,
+    "diff": 120,
+    "rate": 0.407
+   },
+   {
+    "term": "霜降",
+    "n": 248,
+    "diff": 112,
+    "rate": 0.452
+   }
+  ],
+  "by_mode": [
+   {
+    "mode": "接气",
+    "n": 1979,
+    "diff": 0,
+    "rate": 0.0
+   },
+   {
+    "mode": "置闰(超)",
+    "n": 175,
+    "diff": 131,
+    "rate": 0.749
+   },
+   {
+    "mode": "置闰(闰)",
+    "n": 85,
+    "diff": 0,
+    "rate": 0.0
+   },
+   {
+    "mode": "超神",
+    "n": 4357,
+    "diff": 2713,
+    "rate": 0.623
+   }
+  ],
+  "samples": [
+   {
+    "date": [
+     2024,
+     1,
+     1
+    ],
+    "gz": "甲子",
+    "chaojie": {
+     "jie": "小寒",
+     "yuan": "上",
+     "ju": 2,
+     "dun": "阳",
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "ju": 1,
+     "dun": "阳",
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     2
+    ],
+    "gz": "乙丑",
+    "chaojie": {
+     "jie": "小寒",
+     "yuan": "上",
+     "ju": 2,
+     "dun": "阳",
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "ju": 1,
+     "dun": "阳",
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     3
+    ],
+    "gz": "丙寅",
+    "chaojie": {
+     "jie": "小寒",
+     "yuan": "上",
+     "ju": 2,
+     "dun": "阳",
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "ju": 1,
+     "dun": "阳",
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     4
+    ],
+    "gz": "丁卯",
+    "chaojie": {
+     "jie": "小寒",
+     "yuan": "上",
+     "ju": 2,
+     "dun": "阳",
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "ju": 1,
+     "dun": "阳",
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     5
+    ],
+    "gz": "戊辰",
+    "chaojie": {
+     "jie": "小寒",
+     "yuan": "上",
+     "ju": 2,
+     "dun": "阳",
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "ju": 1,
+     "dun": "阳",
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     6
+    ],
+    "gz": "己巳",
+    "chaojie": {
+     "jie": "小寒",
+     "yuan": "中",
+     "ju": 8,
+     "dun": "阳",
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "小寒",
+     "yuan": "下",
+     "ju": 5,
+     "dun": "阳",
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     7
+    ],
+    "gz": "庚午",
+    "chaojie": {
+     "jie": "小寒",
+     "yuan": "中",
+     "ju": 8,
+     "dun": "阳",
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "小寒",
+     "yuan": "下",
+     "ju": 5,
+     "dun": "阳",
+     "mode": "拆补(下残局)"
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     8
+    ],
+    "gz": "辛未",
+    "chaojie": {
+     "jie": "小寒",
+     "yuan": "中",
+     "ju": 8,
+     "dun": "阳",
+     "mode": "超神"
+    },
+    "chaibu": {
+     "jie": "小寒",
+     "yuan": "下",
+     "ju": 5,
+     "dun": "阳",
+     "mode": "拆补(下残局)"
+    }
+   }
+  ]
+ },
+ "plate_propagation": {
+  "n": 20,
+  "zf_diff": 20,
+  "zs_diff": 20,
+  "dgan_mean": 9.0,
+  "door_mean": 0.0,
+  "samples": [
+   {
+    "date": [
+     2024,
+     1,
+     1
+    ],
+    "gz": "甲子",
+    "A_chaojie": {
+     "jie": "小寒",
+     "yuan": "上",
+     "ju": 2,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "ju": 1,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 2,
+      "zf_star": "天芮",
+      "zs_door": "死",
+      "Pf": 2,
+      "Sg": 2
+     },
+     "B": {
+      "H": 1,
+      "zf_star": "天蓬",
+      "zs_door": "休",
+      "Pf": 1,
+      "Sg": 1
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     2
+    ],
+    "gz": "乙丑",
+    "A_chaojie": {
+     "jie": "小寒",
+     "yuan": "上",
+     "ju": 2,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "ju": 1,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 2,
+      "zf_star": "天芮",
+      "zs_door": "死",
+      "Pf": 2,
+      "Sg": 2
+     },
+     "B": {
+      "H": 1,
+      "zf_star": "天蓬",
+      "zs_door": "休",
+      "Pf": 1,
+      "Sg": 1
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     3
+    ],
+    "gz": "丙寅",
+    "A_chaojie": {
+     "jie": "小寒",
+     "yuan": "上",
+     "ju": 2,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "ju": 1,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 2,
+      "zf_star": "天芮",
+      "zs_door": "死",
+      "Pf": 2,
+      "Sg": 2
+     },
+     "B": {
+      "H": 1,
+      "zf_star": "天蓬",
+      "zs_door": "休",
+      "Pf": 1,
+      "Sg": 1
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     4
+    ],
+    "gz": "丁卯",
+    "A_chaojie": {
+     "jie": "小寒",
+     "yuan": "上",
+     "ju": 2,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "ju": 1,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 2,
+      "zf_star": "天芮",
+      "zs_door": "死",
+      "Pf": 2,
+      "Sg": 2
+     },
+     "B": {
+      "H": 1,
+      "zf_star": "天蓬",
+      "zs_door": "休",
+      "Pf": 1,
+      "Sg": 1
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     5
+    ],
+    "gz": "戊辰",
+    "A_chaojie": {
+     "jie": "小寒",
+     "yuan": "上",
+     "ju": 2,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "冬至",
+     "yuan": "上",
+     "ju": 1,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 2,
+      "zf_star": "天芮",
+      "zs_door": "死",
+      "Pf": 2,
+      "Sg": 2
+     },
+     "B": {
+      "H": 1,
+      "zf_star": "天蓬",
+      "zs_door": "休",
+      "Pf": 1,
+      "Sg": 1
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     6
+    ],
+    "gz": "己巳",
+    "A_chaojie": {
+     "jie": "小寒",
+     "yuan": "中",
+     "ju": 8,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "小寒",
+     "yuan": "下",
+     "ju": 5,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 8,
+      "zf_star": "天任",
+      "zs_door": "生",
+      "Pf": 8,
+      "Sg": 8
+     },
+     "B": {
+      "H": 5,
+      "zf_star": "天禽",
+      "zs_door": "死",
+      "Pf": 2,
+      "Sg": 5
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     7
+    ],
+    "gz": "庚午",
+    "A_chaojie": {
+     "jie": "小寒",
+     "yuan": "中",
+     "ju": 8,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "小寒",
+     "yuan": "下",
+     "ju": 5,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 8,
+      "zf_star": "天任",
+      "zs_door": "生",
+      "Pf": 8,
+      "Sg": 8
+     },
+     "B": {
+      "H": 5,
+      "zf_star": "天禽",
+      "zs_door": "死",
+      "Pf": 2,
+      "Sg": 5
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     8
+    ],
+    "gz": "辛未",
+    "A_chaojie": {
+     "jie": "小寒",
+     "yuan": "中",
+     "ju": 8,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "小寒",
+     "yuan": "下",
+     "ju": 5,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 8,
+      "zf_star": "天任",
+      "zs_door": "生",
+      "Pf": 8,
+      "Sg": 8
+     },
+     "B": {
+      "H": 5,
+      "zf_star": "天禽",
+      "zs_door": "死",
+      "Pf": 2,
+      "Sg": 5
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     9
+    ],
+    "gz": "壬申",
+    "A_chaojie": {
+     "jie": "小寒",
+     "yuan": "中",
+     "ju": 8,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "小寒",
+     "yuan": "下",
+     "ju": 5,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 8,
+      "zf_star": "天任",
+      "zs_door": "生",
+      "Pf": 8,
+      "Sg": 8
+     },
+     "B": {
+      "H": 5,
+      "zf_star": "天禽",
+      "zs_door": "死",
+      "Pf": 2,
+      "Sg": 5
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     10
+    ],
+    "gz": "癸酉",
+    "A_chaojie": {
+     "jie": "小寒",
+     "yuan": "中",
+     "ju": 8,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "小寒",
+     "yuan": "下",
+     "ju": 5,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 8,
+      "zf_star": "天任",
+      "zs_door": "生",
+      "Pf": 8,
+      "Sg": 8
+     },
+     "B": {
+      "H": 5,
+      "zf_star": "天禽",
+      "zs_door": "死",
+      "Pf": 2,
+      "Sg": 5
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     16
+    ],
+    "gz": "己卯",
+    "A_chaojie": {
+     "jie": "大寒",
+     "yuan": "上",
+     "ju": 3,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "小寒",
+     "yuan": "上",
+     "ju": 2,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 3,
+      "zf_star": "天冲",
+      "zs_door": "伤",
+      "Pf": 3,
+      "Sg": 3
+     },
+     "B": {
+      "H": 2,
+      "zf_star": "天芮",
+      "zs_door": "死",
+      "Pf": 2,
+      "Sg": 2
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     17
+    ],
+    "gz": "庚辰",
+    "A_chaojie": {
+     "jie": "大寒",
+     "yuan": "上",
+     "ju": 3,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "小寒",
+     "yuan": "上",
+     "ju": 2,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 3,
+      "zf_star": "天冲",
+      "zs_door": "伤",
+      "Pf": 3,
+      "Sg": 3
+     },
+     "B": {
+      "H": 2,
+      "zf_star": "天芮",
+      "zs_door": "死",
+      "Pf": 2,
+      "Sg": 2
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     18
+    ],
+    "gz": "辛巳",
+    "A_chaojie": {
+     "jie": "大寒",
+     "yuan": "上",
+     "ju": 3,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "小寒",
+     "yuan": "上",
+     "ju": 2,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 3,
+      "zf_star": "天冲",
+      "zs_door": "伤",
+      "Pf": 3,
+      "Sg": 3
+     },
+     "B": {
+      "H": 2,
+      "zf_star": "天芮",
+      "zs_door": "死",
+      "Pf": 2,
+      "Sg": 2
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     19
+    ],
+    "gz": "壬午",
+    "A_chaojie": {
+     "jie": "大寒",
+     "yuan": "上",
+     "ju": 3,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "小寒",
+     "yuan": "上",
+     "ju": 2,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 3,
+      "zf_star": "天冲",
+      "zs_door": "伤",
+      "Pf": 3,
+      "Sg": 3
+     },
+     "B": {
+      "H": 2,
+      "zf_star": "天芮",
+      "zs_door": "死",
+      "Pf": 2,
+      "Sg": 2
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     20
+    ],
+    "gz": "癸未",
+    "A_chaojie": {
+     "jie": "大寒",
+     "yuan": "上",
+     "ju": 3,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "大寒",
+     "yuan": "下",
+     "ju": 6,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 3,
+      "zf_star": "天冲",
+      "zs_door": "伤",
+      "Pf": 3,
+      "Sg": 3
+     },
+     "B": {
+      "H": 6,
+      "zf_star": "天心",
+      "zs_door": "开",
+      "Pf": 6,
+      "Sg": 6
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     21
+    ],
+    "gz": "甲申",
+    "A_chaojie": {
+     "jie": "大寒",
+     "yuan": "中",
+     "ju": 9,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "大寒",
+     "yuan": "下",
+     "ju": 6,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 9,
+      "zf_star": "天英",
+      "zs_door": "景",
+      "Pf": 9,
+      "Sg": 9
+     },
+     "B": {
+      "H": 6,
+      "zf_star": "天心",
+      "zs_door": "开",
+      "Pf": 6,
+      "Sg": 6
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     22
+    ],
+    "gz": "乙酉",
+    "A_chaojie": {
+     "jie": "大寒",
+     "yuan": "中",
+     "ju": 9,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "大寒",
+     "yuan": "下",
+     "ju": 6,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 9,
+      "zf_star": "天英",
+      "zs_door": "景",
+      "Pf": 9,
+      "Sg": 9
+     },
+     "B": {
+      "H": 6,
+      "zf_star": "天心",
+      "zs_door": "开",
+      "Pf": 6,
+      "Sg": 6
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     23
+    ],
+    "gz": "丙戌",
+    "A_chaojie": {
+     "jie": "大寒",
+     "yuan": "中",
+     "ju": 9,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "大寒",
+     "yuan": "下",
+     "ju": 6,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 9,
+      "zf_star": "天英",
+      "zs_door": "景",
+      "Pf": 9,
+      "Sg": 9
+     },
+     "B": {
+      "H": 6,
+      "zf_star": "天心",
+      "zs_door": "开",
+      "Pf": 6,
+      "Sg": 6
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     24
+    ],
+    "gz": "丁亥",
+    "A_chaojie": {
+     "jie": "大寒",
+     "yuan": "中",
+     "ju": 9,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "大寒",
+     "yuan": "下",
+     "ju": 6,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 9,
+      "zf_star": "天英",
+      "zs_door": "景",
+      "Pf": 9,
+      "Sg": 9
+     },
+     "B": {
+      "H": 6,
+      "zf_star": "天心",
+      "zs_door": "开",
+      "Pf": 6,
+      "Sg": 6
+     }
+    }
+   },
+   {
+    "date": [
+     2024,
+     1,
+     25
+    ],
+    "gz": "戊子",
+    "A_chaojie": {
+     "jie": "大寒",
+     "yuan": "中",
+     "ju": 9,
+     "dun": "阳"
+    },
+    "B_chaibu": {
+     "jie": "大寒",
+     "yuan": "下",
+     "ju": 6,
+     "dun": "阳"
+    },
+    "compare": {
+     "dgan_diff_n": 9,
+     "dgan_diff_palaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "zf_diff": true,
+     "zs_diff": true,
+     "door_diff_n": 0,
+     "door_diff_palaces": [],
+     "A": {
+      "H": 9,
+      "zf_star": "天英",
+      "zs_door": "景",
+      "Pf": 9,
+      "Sg": 9
+     },
+     "B": {
+      "H": 6,
+      "zf_star": "天心",
+      "zs_door": "开",
+      "Pf": 6,
+      "Sg": 6
+     }
+    }
+   }
+  ]
+ },
+ "layer_propagation_matrix": {
+  "note": "同遁、同局数差Δ、同时辰；比较八门/天盘九星/八神布局是否恒等。地盘干与值符值使必变（局差Δ≠0）。",
+  "yang": {
+   "door_inv": 1284,
+   "star_inv": 1176,
+   "god_inv": 120,
+   "n": 4320,
+   "by_delta": {
+    "1": {
+     "n": 60,
+     "door_inv": 15,
+     "star_inv": 16,
+     "god_inv": 0
+    },
+    "2": {
+     "n": 60,
+     "door_inv": 18,
+     "star_inv": 16,
+     "god_inv": 0
+    },
+    "3": {
+     "n": 60,
+     "door_inv": 24,
+     "star_inv": 16,
+     "god_inv": 7
+    },
+    "4": {
+     "n": 60,
+     "door_inv": 16,
+     "star_inv": 16,
+     "god_inv": 0
+    },
+    "5": {
+     "n": 60,
+     "door_inv": 20,
+     "star_inv": 20,
+     "god_inv": 0
+    },
+    "6": {
+     "n": 60,
+     "door_inv": 23,
+     "star_inv": 15,
+     "god_inv": 7
+    },
+    "7": {
+     "n": 60,
+     "door_inv": 17,
+     "star_inv": 16,
+     "god_inv": 0
+    },
+    "8": {
+     "n": 60,
+     "door_inv": 16,
+     "star_inv": 16,
+     "god_inv": 0
+    }
+   }
+  },
+  "yin": {
+   "door_inv": 1284,
+   "star_inv": 1176,
+   "god_inv": 120,
+   "n": 4320,
+   "by_delta": {
+    "1": {
+     "n": 60,
+     "door_inv": 15,
+     "star_inv": 16,
+     "god_inv": 0
+    },
+    "2": {
+     "n": 60,
+     "door_inv": 17,
+     "star_inv": 16,
+     "god_inv": 0
+    },
+    "3": {
+     "n": 60,
+     "door_inv": 16,
+     "star_inv": 16,
+     "god_inv": 6
+    },
+    "4": {
+     "n": 60,
+     "door_inv": 19,
+     "star_inv": 20,
+     "god_inv": 0
+    },
+    "5": {
+     "n": 60,
+     "door_inv": 16,
+     "star_inv": 16,
+     "god_inv": 0
+    },
+    "6": {
+     "n": 60,
+     "door_inv": 25,
+     "star_inv": 17,
+     "god_inv": 7
+    },
+    "7": {
+     "n": 60,
+     "door_inv": 18,
+     "star_inv": 16,
+     "god_inv": 0
+    },
+    "8": {
+     "n": 60,
+     "door_inv": 15,
+     "star_inv": 16,
+     "god_inv": 0
+    }
+   }
+  }
+ }
+}

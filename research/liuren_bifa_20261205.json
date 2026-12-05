@@ -1,0 +1,1023 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "source": "《六壬大全》卷十一《毕法赋》上、卷十二《毕法赋》下（四库全书本，维基文库转录）",
+  "scope": "抽取100法名目（原文第52/53号重出），按事项与机制关键词归类；统计正文所含课例（干支日+加）。",
+  "note": "归类为关键词近似，供检索；不是原书分类。不做吉凶预测。"
+ },
+ "n_fa": 100,
+ "matter_counts": {
+  "官禄科第": 13,
+  "出行迁移": 9,
+  "谋为成败": 22,
+  "家宅": 21,
+  "词讼盗贼": 16,
+  "求财": 10,
+  "婚姻胎产": 4,
+  "疾病丧死": 8
+ },
+ "mechanism_counts": {
+  "引从": 3,
+  "贵神天乙": 10,
+  "旺衰生死": 14,
+  "白虎": 7,
+  "空亡": 8,
+  "合冲": 5,
+  "传财化鬼": 2,
+  "墓库": 7,
+  "螣蛇": 1,
+  "类神不在": 3
+ },
+ "n_day_examples": 734,
+ "n_jia_examples": 466,
+ "fa": [
+  {
+   "idx": 1,
+   "num_cn": "一",
+   "name": "前后引从升迁吉",
+   "matters": [
+    "官禄科第",
+    "出行迁移",
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "引从"
+   ]
+  },
+  {
+   "idx": 2,
+   "num_cn": "二",
+   "name": "首尾相见始终宜",
+   "matters": [
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "引从"
+   ]
+  },
+  {
+   "idx": 3,
+   "num_cn": "三",
+   "name": "帘幕贵人高甲第",
+   "matters": [
+    "官禄科第"
+   ],
+   "mechanisms": [
+    "贵神天乙"
+   ]
+  },
+  {
+   "idx": 4,
+   "num_cn": "四",
+   "name": "催官使者赴官期",
+   "matters": [
+    "官禄科第"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 5,
+   "num_cn": "五",
+   "name": "六阳数足须公用",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 6,
+   "num_cn": "六",
+   "name": "六阴相继尽昏迷",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 7,
+   "num_cn": "七",
+   "name": "旺禄临身徒妄作",
+   "matters": [
+    "官禄科第"
+   ],
+   "mechanisms": [
+    "旺衰生死"
+   ]
+  },
+  {
+   "idx": 8,
+   "num_cn": "八",
+   "name": "权摄不正禄临支",
+   "matters": [
+    "官禄科第",
+    "家宅"
+   ],
+   "mechanisms": [
+    "旺衰生死"
+   ]
+  },
+  {
+   "idx": 9,
+   "num_cn": "九",
+   "name": "避难逃生须弃旧",
+   "matters": [
+    "出行迁移"
+   ],
+   "mechanisms": [
+    "旺衰生死"
+   ]
+  },
+  {
+   "idx": 10,
+   "num_cn": "十",
+   "name": "朽木难雕别作为",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 11,
+   "num_cn": "十一",
+   "name": "众鬼虽彰全不畏",
+   "matters": [
+    "词讼盗贼"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 12,
+   "num_cn": "十二",
+   "name": "虽忧狐假虎威仪",
+   "matters": [],
+   "mechanisms": [
+    "白虎"
+   ]
+  },
+  {
+   "idx": 13,
+   "num_cn": "十三",
+   "name": "鬼贼当时无畏忌",
+   "matters": [
+    "词讼盗贼"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 14,
+   "num_cn": "十四",
+   "name": "传财太旺反财亏",
+   "matters": [
+    "求财"
+   ],
+   "mechanisms": [
+    "旺衰生死"
+   ]
+  },
+  {
+   "idx": 15,
+   "num_cn": "十五",
+   "name": "脱上逢脱防虚诈",
+   "matters": [
+    "求财"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 16,
+   "num_cn": "十六",
+   "name": "空上乘空事莫追",
+   "matters": [
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "空亡"
+   ]
+  },
+  {
+   "idx": 17,
+   "num_cn": "十七",
+   "name": "进茹空亡宜退步",
+   "matters": [],
+   "mechanisms": [
+    "空亡"
+   ]
+  },
+  {
+   "idx": 18,
+   "num_cn": "十八",
+   "name": "踏脚空亡进用宜",
+   "matters": [],
+   "mechanisms": [
+    "空亡"
+   ]
+  },
+  {
+   "idx": 19,
+   "num_cn": "十九",
+   "name": "胎财生气妻怀孕",
+   "matters": [
+    "求财",
+    "婚姻胎产"
+   ],
+   "mechanisms": [
+    "旺衰生死"
+   ]
+  },
+  {
+   "idx": 20,
+   "num_cn": "二十",
+   "name": "胎财死气损胎推",
+   "matters": [
+    "求财",
+    "婚姻胎产",
+    "疾病丧死"
+   ],
+   "mechanisms": [
+    "旺衰生死"
+   ]
+  },
+  {
+   "idx": 21,
+   "num_cn": "二十一",
+   "name": "交车相合交关利",
+   "matters": [],
+   "mechanisms": [
+    "合冲"
+   ]
+  },
+  {
+   "idx": 22,
+   "num_cn": "二十二",
+   "name": "上下皆合两心齐",
+   "matters": [],
+   "mechanisms": [
+    "合冲"
+   ]
+  },
+  {
+   "idx": 23,
+   "num_cn": "二十三",
+   "name": "彼求我事支传干",
+   "matters": [
+    "家宅",
+    "谋为成败"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 24,
+   "num_cn": "二十四",
+   "name": "我求彼事干传支",
+   "matters": [
+    "家宅",
+    "谋为成败"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 25,
+   "num_cn": "二十五",
+   "name": "金日逢丁凶祸动",
+   "matters": [
+    "出行迁移",
+    "谋为成败"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 26,
+   "num_cn": "二十六",
+   "name": "水日逢丁财动之",
+   "matters": [
+    "求财",
+    "出行迁移"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 27,
+   "num_cn": "二十七",
+   "name": "传财化鬼财休觅",
+   "matters": [
+    "求财",
+    "词讼盗贼"
+   ],
+   "mechanisms": [
+    "传财化鬼"
+   ]
+  },
+  {
+   "idx": 28,
+   "num_cn": "二十八",
+   "name": "传鬼化财钱险危",
+   "matters": [
+    "求财",
+    "词讼盗贼"
+   ],
+   "mechanisms": [
+    "传财化鬼"
+   ]
+  },
+  {
+   "idx": 29,
+   "num_cn": "二十九",
+   "name": "眷属丰盈居狭宅",
+   "matters": [
+    "家宅"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 30,
+   "num_cn": "三十",
+   "name": "屋宅宽广致人衰",
+   "matters": [
+    "家宅"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 31,
+   "num_cn": "三十一",
+   "name": "三传递生人举荐",
+   "matters": [
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "旺衰生死"
+   ]
+  },
+  {
+   "idx": 32,
+   "num_cn": "三十二",
+   "name": "三传互克众人欺",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 33,
+   "num_cn": "三十三",
+   "name": "有始无终难变易",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 34,
+   "num_cn": "三十四",
+   "name": "苦去甘来乐里悲",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 35,
+   "num_cn": "三十五",
+   "name": "人宅受脱俱招盗",
+   "matters": [
+    "求财",
+    "词讼盗贼",
+    "家宅"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 36,
+   "num_cn": "三十六",
+   "name": "干支皆败事倾颓",
+   "matters": [
+    "家宅",
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "旺衰生死"
+   ]
+  },
+  {
+   "idx": 37,
+   "num_cn": "三十七",
+   "name": "末助初兮三等讼",
+   "matters": [
+    "词讼盗贼"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 38,
+   "num_cn": "三十八",
+   "name": "闭口卦体两般推",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 39,
+   "num_cn": "三十九",
+   "name": "太阳照武宜擒贼",
+   "matters": [
+    "词讼盗贼"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 40,
+   "num_cn": "四十",
+   "name": "后合占婚岂用媒",
+   "matters": [
+    "婚姻胎产"
+   ],
+   "mechanisms": [
+    "合冲"
+   ]
+  },
+  {
+   "idx": 41,
+   "num_cn": "四十一",
+   "name": "富贵干支逢禄马",
+   "matters": [
+    "官禄科第",
+    "家宅"
+   ],
+   "mechanisms": [
+    "旺衰生死",
+    "贵神天乙"
+   ]
+  },
+  {
+   "idx": 42,
+   "num_cn": "四十二",
+   "name": "尊崇传内遇三奇",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 43,
+   "num_cn": "四十三",
+   "name": "害贵讼直作曲断",
+   "matters": [
+    "官禄科第",
+    "词讼盗贼"
+   ],
+   "mechanisms": [
+    "贵神天乙"
+   ]
+  },
+  {
+   "idx": 44,
+   "num_cn": "四十四",
+   "name": "课传俱贵转无依",
+   "matters": [
+    "官禄科第"
+   ],
+   "mechanisms": [
+    "贵神天乙"
+   ]
+  },
+  {
+   "idx": 45,
+   "num_cn": "四十五",
+   "name": "昼夜贵加求两贵",
+   "matters": [
+    "官禄科第"
+   ],
+   "mechanisms": [
+    "贵神天乙"
+   ]
+  },
+  {
+   "idx": 46,
+   "num_cn": "四十六",
+   "name": "贵人差迭事参差",
+   "matters": [
+    "官禄科第",
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "贵神天乙"
+   ]
+  },
+  {
+   "idx": 47,
+   "num_cn": "四十七",
+   "name": "贵虽在狱宜临干",
+   "matters": [
+    "官禄科第",
+    "家宅"
+   ],
+   "mechanisms": [
+    "贵神天乙"
+   ]
+  },
+  {
+   "idx": 48,
+   "num_cn": "四十八",
+   "name": "鬼乘天乙乃神祗",
+   "matters": [
+    "词讼盗贼"
+   ],
+   "mechanisms": [
+    "贵神天乙"
+   ]
+  },
+  {
+   "idx": 49,
+   "num_cn": "四十九",
+   "name": "两贵受克难干贵",
+   "matters": [
+    "官禄科第",
+    "家宅"
+   ],
+   "mechanisms": [
+    "贵神天乙"
+   ]
+  },
+  {
+   "idx": 50,
+   "num_cn": "五十",
+   "name": "二贵皆空虚喜期",
+   "matters": [
+    "官禄科第"
+   ],
+   "mechanisms": [
+    "空亡",
+    "贵神天乙"
+   ]
+  },
+  {
+   "idx": 51,
+   "num_cn": "五十一",
+   "name": "魁度天门关隔定",
+   "matters": [
+    "词讼盗贼"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 52,
+   "num_cn": "五十三",
+   "name": "罡塞鬼户任谋为",
+   "matters": [
+    "词讼盗贼",
+    "谋为成败"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 53,
+   "num_cn": "五十三",
+   "name": "两蛇夹墓凶难免",
+   "matters": [
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "墓库",
+    "螣蛇"
+   ]
+  },
+  {
+   "idx": 54,
+   "num_cn": "五十四",
+   "name": "虎视逢虎力难施",
+   "matters": [],
+   "mechanisms": [
+    "白虎"
+   ]
+  },
+  {
+   "idx": 55,
+   "num_cn": "五十五",
+   "name": "所谋多拙逢网罗",
+   "matters": [
+    "词讼盗贼",
+    "谋为成败"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 56,
+   "num_cn": "五十六",
+   "name": "天网自裹己招非",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 57,
+   "num_cn": "五十七",
+   "name": "费有余而得不足",
+   "matters": [
+    "求财"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 58,
+   "num_cn": "五十八",
+   "name": "用破身心无所归",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 59,
+   "num_cn": "五十九",
+   "name": "华盖覆日人昏晦",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 60,
+   "num_cn": "六十",
+   "name": "太阳射宅屋光辉",
+   "matters": [
+    "家宅"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 61,
+   "num_cn": "六十一",
+   "name": "干乘墓虎无占病",
+   "matters": [
+    "疾病丧死",
+    "家宅"
+   ],
+   "mechanisms": [
+    "墓库",
+    "白虎"
+   ]
+  },
+  {
+   "idx": 62,
+   "num_cn": "六十二",
+   "name": "支乘墓虎有伏尸",
+   "matters": [
+    "疾病丧死",
+    "家宅"
+   ],
+   "mechanisms": [
+    "墓库",
+    "白虎"
+   ]
+  },
+  {
+   "idx": 63,
+   "num_cn": "六十三",
+   "name": "彼此全伤防两损",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 64,
+   "num_cn": "六十四",
+   "name": "夫妇芜淫各有私",
+   "matters": [
+    "婚姻胎产"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 65,
+   "num_cn": "六十五",
+   "name": "干墓并关人宅废",
+   "matters": [
+    "家宅"
+   ],
+   "mechanisms": [
+    "墓库"
+   ]
+  },
+  {
+   "idx": 66,
+   "num_cn": "六十六",
+   "name": "支坟财并旅程稽",
+   "matters": [
+    "求财",
+    "出行迁移",
+    "家宅"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 67,
+   "num_cn": "六十七",
+   "name": "受虎克神为病症",
+   "matters": [
+    "疾病丧死"
+   ],
+   "mechanisms": [
+    "白虎"
+   ]
+  },
+  {
+   "idx": 68,
+   "num_cn": "六十八",
+   "name": "制鬼之位乃良医",
+   "matters": [
+    "疾病丧死",
+    "词讼盗贼"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 69,
+   "num_cn": "六十九",
+   "name": "虎乘遁鬼殃非浅",
+   "matters": [
+    "词讼盗贼"
+   ],
+   "mechanisms": [
+    "白虎"
+   ]
+  },
+  {
+   "idx": 70,
+   "num_cn": "七十",
+   "name": "鬼临三四讼灾随",
+   "matters": [
+    "词讼盗贼"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 71,
+   "num_cn": "七十一",
+   "name": "病符克宅全家患",
+   "matters": [
+    "疾病丧死",
+    "家宅"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 72,
+   "num_cn": "七十二",
+   "name": "丧吊全逢挂缟衣",
+   "matters": [
+    "疾病丧死"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 73,
+   "num_cn": "七十三",
+   "name": "前后逼迫难进退",
+   "matters": [
+    "出行迁移"
+   ],
+   "mechanisms": [
+    "引从"
+   ]
+  },
+  {
+   "idx": 74,
+   "num_cn": "七十四",
+   "name": "空空如也事休追",
+   "matters": [
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "空亡"
+   ]
+  },
+  {
+   "idx": 75,
+   "num_cn": "七十五",
+   "name": "宾主不投刑在上",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 76,
+   "num_cn": "七十六",
+   "name": "彼此猜忌害相随",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 77,
+   "num_cn": "七十七",
+   "name": "互生俱生凡事益",
+   "matters": [
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "旺衰生死"
+   ]
+  },
+  {
+   "idx": 78,
+   "num_cn": "七十八",
+   "name": "互旺皆旺坐谋宜",
+   "matters": [
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "旺衰生死"
+   ]
+  },
+  {
+   "idx": 79,
+   "num_cn": "七十九",
+   "name": "干支值绝凡谋决",
+   "matters": [
+    "家宅",
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "旺衰生死"
+   ]
+  },
+  {
+   "idx": 80,
+   "num_cn": "八十",
+   "name": "人宅皆死各衰羸",
+   "matters": [
+    "疾病丧死",
+    "家宅"
+   ],
+   "mechanisms": [
+    "旺衰生死"
+   ]
+  },
+  {
+   "idx": 81,
+   "num_cn": "八十一",
+   "name": "传墓入墓分憎爱",
+   "matters": [],
+   "mechanisms": [
+    "墓库"
+   ]
+  },
+  {
+   "idx": 82,
+   "num_cn": "八十二",
+   "name": "不行传者考初时",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 83,
+   "num_cn": "八十三",
+   "name": "万事喜忻三六合",
+   "matters": [
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "合冲"
+   ]
+  },
+  {
+   "idx": 84,
+   "num_cn": "八十四",
+   "name": "合中犯杀蜜中砒",
+   "matters": [],
+   "mechanisms": [
+    "合冲"
+   ]
+  },
+  {
+   "idx": 85,
+   "num_cn": "八十五",
+   "name": "初遭夹克不由己",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 86,
+   "num_cn": "八十六",
+   "name": "将逢内战所谋危",
+   "matters": [
+    "谋为成败"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 87,
+   "num_cn": "八十七",
+   "name": "人宅坐墓甘招晦",
+   "matters": [
+    "家宅"
+   ],
+   "mechanisms": [
+    "墓库"
+   ]
+  },
+  {
+   "idx": 88,
+   "num_cn": "八十八",
+   "name": "干支乘墓各昏迷",
+   "matters": [
+    "家宅"
+   ],
+   "mechanisms": [
+    "墓库"
+   ]
+  },
+  {
+   "idx": 89,
+   "num_cn": "八十九",
+   "name": "任信丁马须言动",
+   "matters": [
+    "出行迁移"
+   ],
+   "mechanisms": []
+  },
+  {
+   "idx": 90,
+   "num_cn": "九十",
+   "name": "来去俱空岂动宜",
+   "matters": [
+    "出行迁移"
+   ],
+   "mechanisms": [
+    "空亡"
+   ]
+  },
+  {
+   "idx": 91,
+   "num_cn": "九十一",
+   "name": "虎临干鬼凶速速",
+   "matters": [
+    "词讼盗贼",
+    "家宅",
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "白虎"
+   ]
+  },
+  {
+   "idx": 92,
+   "num_cn": "九十二",
+   "name": "龙加生气吉迟迟",
+   "matters": [
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "旺衰生死"
+   ]
+  },
+  {
+   "idx": 93,
+   "num_cn": "九十三",
+   "name": "妄用三传灾福异",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 94,
+   "num_cn": "九十四",
+   "name": "喜惧空亡乃妙机",
+   "matters": [],
+   "mechanisms": [
+    "空亡"
+   ]
+  },
+  {
+   "idx": 95,
+   "num_cn": "九十五",
+   "name": "六爻现卦防其克",
+   "matters": [],
+   "mechanisms": []
+  },
+  {
+   "idx": 96,
+   "num_cn": "九十六",
+   "name": "旬内空亡逐类推",
+   "matters": [],
+   "mechanisms": [
+    "空亡"
+   ]
+  },
+  {
+   "idx": 97,
+   "num_cn": "九十七",
+   "name": "所筮不入仍凭类",
+   "matters": [],
+   "mechanisms": [
+    "类神不在"
+   ]
+  },
+  {
+   "idx": 98,
+   "num_cn": "九十八",
+   "name": "非占现类勿言之",
+   "matters": [],
+   "mechanisms": [
+    "类神不在"
+   ]
+  },
+  {
+   "idx": 99,
+   "num_cn": "九十九",
+   "name": "常问不应逢吉象",
+   "matters": [
+    "谋为成败"
+   ],
+   "mechanisms": [
+    "类神不在"
+   ]
+  },
+  {
+   "idx": 100,
+   "num_cn": "一百",
+   "name": "已灾凶逃返无疑",
+   "matters": [
+    "出行迁移",
+    "谋为成败"
+   ],
+   "mechanisms": []
+  }
+ ]
+}

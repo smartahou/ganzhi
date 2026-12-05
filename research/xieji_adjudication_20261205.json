@@ -1,0 +1,402 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "source": "《钦定协纪辨方书》卷十《宜忌》（四库全书本，维基文库转录）",
+  "scope": "事项分类、专忌/德解、六等裁决表、铺注去取规则的抽取与内部一致性检验；不判具体日吉凶。"
+ },
+ "matter_taxonomy": {
+  "祭祀礼仪": [
+   "祭祀",
+   "祈福求嗣"
+  ],
+  "政务官禄": [
+   "上册进表章",
+   "颁诏",
+   "施恩封拜",
+   "诏命公卿招贤",
+   "举正直",
+   "宣布政事",
+   "庆赐赏贺宴会",
+   "冠带",
+   "上官赴任临政亲民"
+  ],
+  "出行迁移": [
+   "行幸遣使",
+   "般移",
+   "远回"
+  ],
+  "军事征伐": [
+   "安抚边境选将训兵出师"
+  ],
+  "婚嫁生育": [
+   "结婚姻纳采问名嫁娶",
+   "进人口"
+  ],
+  "医疗解除": [
+   "求医疗病",
+   "解除"
+  ],
+  "营建修造": [
+   "裁制",
+   "营建宫室修宫室缮城郭",
+   "兴造动土竖柱上梁",
+   "修仓库",
+   "修置产室",
+   "开渠穿井",
+   "安碓磑",
+   "补垣塞穴",
+   "修饰垣墙",
+   "平治道涂",
+   "破屋坏垣",
+   "筑隄防"
+  ],
+  "求财市易": [
+   "鼓铸",
+   "经络",
+   "酝酿",
+   "开市立券交易",
+   "纳财",
+   "开仓库出货财"
+  ],
+  "家宅": [
+   "安床"
+  ],
+  "农畜": [
+   "栽种",
+   "牧养",
+   "纳畜",
+   "伐木",
+   "捕捉",
+   "畋猎",
+   "取鱼"
+  ],
+  "丧葬": [
+   "破土安葬",
+   "启攒"
+  ]
+ },
+ "n_matters": 47,
+ "levels": [
+  "上",
+  "上次",
+  "中",
+  "中次",
+  "下",
+  "最下"
+ ],
+ "level_semantics": {
+  "上": "吉足胜凶",
+  "上次": "吉足抵凶",
+  "中": "吉不抵凶",
+  "中次": "凶胜于吉",
+  "下": "凶又逢凶",
+  "最下": "凶叠大凶"
+ },
+ "level_table": {
+  "上": {
+   "德": "宜",
+   "无德": "宜"
+  },
+  "上次": {
+   "德": "宜",
+   "无德": "宜忌"
+  },
+  "中": {
+   "德": "宜",
+   "无德": "忌"
+  },
+  "中次": {
+   "德": "宜忌",
+   "无德": "忌"
+  },
+  "下": {
+   "德": "忌",
+   "无德": "皆忌"
+  },
+  "最下": {
+   "德": "皆忌",
+   "无德": "皆忌"
+  }
+ },
+ "zhuanji": {
+  "兵禁": "虽与德合赦愿併無解於其逆",
+  "四废": "與德合併則德亦無氣故猶忌",
+  "往亡": "雖值德合赦願不能無疑故與併猶忌",
+  "四忌四穷(婚葬)": "八日皆以旺极为凶故德神不能化解",
+  "上朔": "陰陽與歲德俱盡…與德合赦願義不相屬故與併猶忌",
+  "晦日": "月盡之日…與德合赦願義不相屬故與併猶忌",
+  "四离四绝": "二氣五行分判之日…與德合赦願義不相屬",
+  "血忌": "與德合赦願併猶忌",
+  "触水龙": "德合不外解(取水忌)",
+  "土符地囊归忌": "與德合義不相屬故與併猶忌",
+  "月破值灾煞又值月厌": "雖與德神併仍諸事皆忌",
+  "四废值月破": "既廢而又逢衝故諸事皆忌",
+  "阴阳大会/大会/小会/阴位": "諸事皆忌(值德仍忌)"
+ },
+ "de_shen": [
+  "天德",
+  "月德",
+  "天德合",
+  "月德合",
+  "天赦",
+  "天愿"
+ ],
+ "puzhu_rules": [
+  "先依用事次第，察其所宜忌之日，于某日下注宜某事、忌某事；次按宜忌较量吉凶轻重以定去取。",
+  "吉足胜凶从宜不从忌者，如遇德犹忌之事则仍注忌。",
+  "吉凶相抵不注宜亦不注忌者，如遇德犹忌之事则仍注忌。",
+  "德合赦愿月恩四相时德等日，不注忌进人口、安床、经络、酝酿、开市立券交易、纳财、开仓库出货财；如遇德犹忌及从忌不从宜之日则仍注忌。",
+  "忌诏命公卿招贤，不注宜施恩封拜举正直袭爵受封；反之亦然（同类互掩）。",
+  "吉凶相抵不注忌祈福，亦不注忌求嗣（同类联动）。",
+  "宜宣政事之日遇往亡，则改宣为布。",
+  "月厌忌行幸上官，不注宜颁诏施恩封拜诏命公卿招贤举正直；遇宜宣政事则改宣为布。",
+  "开日不注宜破土安葬启攒，亦不注忌；遇忌则注。",
+  "土府土符地囊止注忌补垣，亦不注宜塞穴。"
+ ],
+ "decision_matrix": [
+  {
+   "level": "上",
+   "has_de": true,
+   "zhuanji": false,
+   "denote_yi": true,
+   "denote_ji": false,
+   "all_ji": false,
+   "base": "宜"
+  },
+  {
+   "level": "上",
+   "has_de": true,
+   "zhuanji": true,
+   "denote_yi": true,
+   "denote_ji": true,
+   "all_ji": false,
+   "base": "宜"
+  },
+  {
+   "level": "上",
+   "has_de": false,
+   "zhuanji": false,
+   "denote_yi": true,
+   "denote_ji": false,
+   "all_ji": false,
+   "base": "宜"
+  },
+  {
+   "level": "上",
+   "has_de": false,
+   "zhuanji": true,
+   "denote_yi": true,
+   "denote_ji": true,
+   "all_ji": false,
+   "base": "宜"
+  },
+  {
+   "level": "上次",
+   "has_de": true,
+   "zhuanji": false,
+   "denote_yi": true,
+   "denote_ji": false,
+   "all_ji": false,
+   "base": "宜"
+  },
+  {
+   "level": "上次",
+   "has_de": true,
+   "zhuanji": true,
+   "denote_yi": true,
+   "denote_ji": true,
+   "all_ji": false,
+   "base": "宜"
+  },
+  {
+   "level": "上次",
+   "has_de": false,
+   "zhuanji": false,
+   "denote_yi": true,
+   "denote_ji": true,
+   "all_ji": false,
+   "base": "宜忌"
+  },
+  {
+   "level": "上次",
+   "has_de": false,
+   "zhuanji": true,
+   "denote_yi": true,
+   "denote_ji": true,
+   "all_ji": false,
+   "base": "宜忌"
+  },
+  {
+   "level": "中",
+   "has_de": true,
+   "zhuanji": false,
+   "denote_yi": true,
+   "denote_ji": false,
+   "all_ji": false,
+   "base": "宜"
+  },
+  {
+   "level": "中",
+   "has_de": true,
+   "zhuanji": true,
+   "denote_yi": true,
+   "denote_ji": true,
+   "all_ji": false,
+   "base": "宜"
+  },
+  {
+   "level": "中",
+   "has_de": false,
+   "zhuanji": false,
+   "denote_yi": false,
+   "denote_ji": true,
+   "all_ji": false,
+   "base": "忌"
+  },
+  {
+   "level": "中",
+   "has_de": false,
+   "zhuanji": true,
+   "denote_yi": false,
+   "denote_ji": true,
+   "all_ji": false,
+   "base": "忌"
+  },
+  {
+   "level": "中次",
+   "has_de": true,
+   "zhuanji": false,
+   "denote_yi": true,
+   "denote_ji": true,
+   "all_ji": false,
+   "base": "宜忌"
+  },
+  {
+   "level": "中次",
+   "has_de": true,
+   "zhuanji": true,
+   "denote_yi": true,
+   "denote_ji": true,
+   "all_ji": false,
+   "base": "宜忌"
+  },
+  {
+   "level": "中次",
+   "has_de": false,
+   "zhuanji": false,
+   "denote_yi": false,
+   "denote_ji": true,
+   "all_ji": false,
+   "base": "忌"
+  },
+  {
+   "level": "中次",
+   "has_de": false,
+   "zhuanji": true,
+   "denote_yi": false,
+   "denote_ji": true,
+   "all_ji": false,
+   "base": "忌"
+  },
+  {
+   "level": "下",
+   "has_de": true,
+   "zhuanji": false,
+   "denote_yi": false,
+   "denote_ji": true,
+   "all_ji": false,
+   "base": "忌"
+  },
+  {
+   "level": "下",
+   "has_de": true,
+   "zhuanji": true,
+   "denote_yi": false,
+   "denote_ji": true,
+   "all_ji": false,
+   "base": "忌"
+  },
+  {
+   "level": "下",
+   "has_de": false,
+   "zhuanji": false,
+   "denote_yi": false,
+   "denote_ji": true,
+   "all_ji": true,
+   "base": "皆忌"
+  },
+  {
+   "level": "下",
+   "has_de": false,
+   "zhuanji": true,
+   "denote_yi": false,
+   "denote_ji": true,
+   "all_ji": true,
+   "base": "皆忌"
+  },
+  {
+   "level": "最下",
+   "has_de": true,
+   "zhuanji": false,
+   "denote_yi": false,
+   "denote_ji": true,
+   "all_ji": true,
+   "base": "皆忌"
+  },
+  {
+   "level": "最下",
+   "has_de": true,
+   "zhuanji": true,
+   "denote_yi": false,
+   "denote_ji": true,
+   "all_ji": true,
+   "base": "皆忌"
+  },
+  {
+   "level": "最下",
+   "has_de": false,
+   "zhuanji": false,
+   "denote_yi": false,
+   "denote_ji": true,
+   "all_ji": true,
+   "base": "皆忌"
+  },
+  {
+   "level": "最下",
+   "has_de": false,
+   "zhuanji": true,
+   "denote_yi": false,
+   "denote_ji": true,
+   "all_ji": true,
+   "base": "皆忌"
+  }
+ ],
+ "consistency_checks": [
+  {
+   "name": "上等不论德从宜",
+   "pass": true
+  },
+  {
+   "name": "最下遇德仍皆忌",
+   "pass": true
+  },
+  {
+   "name": "下等不遇德诸事皆忌",
+   "pass": true
+  },
+  {
+   "name": "中等不遇德从忌不从宜",
+   "pass": true
+  },
+  {
+   "name": "专忌覆盖：上等从宜遇专忌仍注忌",
+   "pass": true
+  }
+ ],
+ "conclusions": [
+  "六等并非连续打分，而是三级‘吉/凶相对强弱’×‘有无德’的离散裁决表；‘德’只改变相邻两等的取舍，不能把最下等解为可用。",
+  "专忌集是德解的硬边界：兵禁/四废/往亡/上朔/晦/四离四绝/血忌/触水龙/土符地囊归忌/月破叠灾厌/四废叠月破/大会小会阴位，遇德仍忌甚至诸事皆忌。",
+  "铺注规则显示：宜忌不是简单并列，而是先按用事生成，再按轻重去取，且同类事项联动（诏命↔封拜、祈福↔求嗣、开市↔立券交易↔纳财），并有‘改宣为布’等指名替换。",
+  "‘吉凶相抵不注宜亦不注忌’意味着历日铺注省略并不等于中性，须结合德犹忌与同类联动还原。"
+ ]
+}

@@ -1,0 +1,2575 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "source": "《六壬大全》卷七—卷十课经集；卷十一/十二毕法赋；liuren_kegjing_cases_20261205.json。",
+  "scope": "案例层审计：章节名 vs 具体九宗门 vs 特殊课体；修复别责四课不全判据与中末。",
+  "warning": "不做吉凶预测；只做结构复现与信息层分析。"
+ },
+ "audit": {
+  "reference_n": 34,
+  "comparable_n": 13,
+  "v2_match": 12,
+  "v2_mismatch": [
+   {
+    "section": "知一课",
+    "specific": "比用",
+    "day": "乙卯",
+    "shi": "寅",
+    "jiang": "子",
+    "v2_rule": "涉害",
+    "v2_sanc": "丑亥酉",
+    "sentence": "假如乙卯日寅时子将占，二下贼其上，当取亥加丑为用，乃为比用格。"
+   }
+  ],
+  "special_layer": [
+   {
+    "section": "龙德课",
+    "day": "癸酉",
+    "shi": "酉",
+    "jiang": "巳",
+    "v2_rule": "涉害",
+    "v2_sanc": "巳丑酉",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "官爵课",
+    "day": "丁亥",
+    "shi": "巳",
+    "jiang": "戌",
+    "v2_rule": "贼克",
+    "v2_sanc": "巳戌卯",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "轩盖课",
+    "day": "甲子",
+    "shi": "卯",
+    "jiang": "子",
+    "v2_rule": "贼克",
+    "v2_sanc": "午卯子",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "铸印课",
+    "day": "丙子",
+    "shi": "未",
+    "jiang": "子",
+    "v2_rule": "贼克",
+    "v2_sanc": "巳戌卯",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "和美课",
+    "day": "壬午",
+    "shi": "巳",
+    "jiang": "丑",
+    "v2_rule": "贼克",
+    "v2_sanc": "戌午寅",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "闭口课",
+    "day": "甲申",
+    "shi": "卯",
+    "jiang": "子",
+    "v2_rule": "贼克",
+    "v2_sanc": "巳寅亥",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "游子课",
+    "day": "乙巳",
+    "shi": "午",
+    "jiang": "酉",
+    "v2_rule": "比用",
+    "v2_sanc": "未戌丑",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "三交课",
+    "day": "戊子",
+    "shi": "午",
+    "jiang": "酉",
+    "v2_rule": "遥克",
+    "v2_sanc": "卯午酉",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "冲破课",
+    "day": "庚子",
+    "shi": "未",
+    "jiang": "戌",
+    "v2_rule": "遥克",
+    "v2_sanc": "午酉子",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "芜淫课",
+    "day": "乙卯",
+    "shi": "午",
+    "jiang": "未",
+    "v2_rule": "贼克",
+    "v2_sanc": "辰巳午",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "芜淫课",
+    "day": "乙亥",
+    "shi": "巳",
+    "jiang": "子",
+    "v2_rule": "涉害",
+    "v2_sanc": "午丑申",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "解离课",
+    "day": "甲子",
+    "shi": "未",
+    "jiang": "酉",
+    "v2_rule": "涉害",
+    "v2_sanc": "辰午申",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "二烦课",
+    "day": "己卯",
+    "shi": "子",
+    "jiang": "酉",
+    "v2_rule": "遥克",
+    "v2_sanc": "子酉午",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "二烦课",
+    "day": "壬子",
+    "shi": "卯",
+    "jiang": "午",
+    "v2_rule": "遥克",
+    "v2_sanc": "午酉子",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "龙战课",
+    "day": "丁卯",
+    "shi": "辰",
+    "jiang": "戌",
+    "v2_rule": "返吟",
+    "v2_sanc": "卯酉卯",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "鬼墓课",
+    "day": "壬申",
+    "shi": "丑",
+    "jiang": "午",
+    "v2_rule": "贼克",
+    "v2_sanc": "辰酉寅",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "鬼墓课",
+    "day": "壬戌",
+    "shi": "巳",
+    "jiang": "子",
+    "v2_rule": "贼克",
+    "v2_sanc": "午丑申",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "励德课",
+    "day": "戊子",
+    "shi": "申",
+    "jiang": "午",
+    "v2_rule": "贼克",
+    "v2_sanc": "丑亥酉",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "盘珠课",
+    "day": "乙巳",
+    "shi": "酉",
+    "jiang": "巳",
+    "v2_rule": "遥克",
+    "v2_sanc": "酉巳丑",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "元胎课",
+    "day": "甲寅",
+    "shi": "寅",
+    "jiang": "巳",
+    "v2_rule": "涉害",
+    "v2_sanc": "申亥寅",
+    "note": "课体名层，不能与九宗门直接比对"
+   },
+   {
+    "section": "连珠课",
+    "day": "乙丑",
+    "shi": "酉",
+    "jiang": "戌",
+    "v2_rule": "贼克",
+    "v2_sanc": "寅卯辰",
+    "note": "课体名层，不能与九宗门直接比对"
+   }
+  ],
+  "old_section_match": 26,
+  "old_reference_n": 34,
+  "reclassified_4_zhike": [
+   "丁卯",
+   "庚戌",
+   "甲午"
+  ]
+ },
+ "same_sanc_different_ke": [
+  {
+   "sanc": "丑亥酉",
+   "n": 4,
+   "kes": [
+    "比用",
+    "涉害",
+    "特殊课体"
+   ],
+   "examples": [
+    {
+     "section": "知一课",
+     "specific": "涉害",
+     "day": "丁卯",
+     "shi": "丑",
+     "jiang": "亥",
+     "sentence": "如正月丁卯日丑时亥将占，二下贼上，若论仲季，则丑加卯前行，只历辰中乙木一重归本家丑位；以亥加丑前行辰、戊、未、己、戌土位五重归本家亥位，此涉害深者当取亥加丑为用，为涉害课。"
+    },
+    {
+     "section": "知一课",
+     "specific": "比用",
+     "day": "乙卯",
+     "shi": "寅",
+     "jiang": "子",
+     "sentence": "假如乙卯日寅时子将占，二下贼其上，当取亥加丑为用，乃为比用格。"
+    },
+    {
+     "section": "九丑课",
+     "specific": "特殊课体",
+     "day": "乙卯",
+     "shi": "子",
+     "jiang": "戌",
+     "sentence": "如二月将乙卯日子时占，丑临支时加仲又加卯上发用，为九丑课。"
+    },
+    {
+     "section": "励德课",
+     "specific": "特殊课体",
+     "day": "戊子",
+     "shi": "申",
+     "jiang": "午",
+     "sentence": "如戊子日申时午将占，昼丑加卯，为励德也。"
+    }
+   ]
+  },
+  {
+   "sanc": "午辰寅",
+   "n": 4,
+   "kes": [
+    "涉害",
+    "特殊课体"
+   ],
+   "examples": [
+    {
+     "section": "知一课",
+     "specific": "涉害",
+     "day": "庚子",
+     "shi": "戌",
+     "jiang": "申",
+     "sentence": "如四月庚子日戌时申将占，二上克下，以午加庚四孟位者用，为见机格。"
+    },
+    {
+     "section": "繁昌课",
+     "specific": "特殊课体",
+     "day": "壬申",
+     "shi": "未",
+     "jiang": "巳",
+     "sentence": "如壬申日未时巳将，夫行年甲寅，妻行年己亥，上下相生作合，乘本命旺气，为繁昌课德孕课。"
+    },
+    {
+     "section": "刑伤课",
+     "specific": "特殊课体",
+     "day": "庚午",
+     "shi": "寅",
+     "jiang": "子",
+     "sentence": "如庚午日寅时子将占，午为支刑临日用，为刑伤课。"
+    },
+    {
+     "section": "天网课",
+     "specific": "特殊课体",
+     "day": "庚辰",
+     "shi": "午",
+     "jiang": "辰",
+     "sentence": "如庚辰日午时辰将，午加庚，用时俱克日，为天网课。"
+    }
+   ]
+  },
+  {
+   "sanc": "午卯子",
+   "n": 3,
+   "kes": [
+    "特殊课体",
+    "贼克"
+   ],
+   "examples": [
+    {
+     "section": "元首课",
+     "specific": "贼克",
+     "day": "甲子",
+     "shi": "卯",
+     "jiang": "子",
+     "sentence": "如甲子日卯时子将占，寅命，行年在未，一上克下，午加酉为用，曰元首课。此必正月仍用子将也，不然，发用何言旺相？"
+    },
+    {
+     "section": "轩盖课",
+     "specific": "特殊课体",
+     "day": "甲子",
+     "shi": "卯",
+     "jiang": "子",
+     "sentence": "如甲子日卯时子将，三传卯午子，为轩盖课。"
+    },
+    {
+     "section": "杂状课",
+     "specific": "特殊课体",
+     "day": "甲子",
+     "shi": "寅",
+     "jiang": "亥",
+     "sentence": "象曰：“五行阴阳，万物纯杂。凶视救神，吉防害鬼。数目日期，颜色物类。觅物寻人，克应可取。”如甲乙初用亥例，为生杂家，是上祖本姓人居住。庚辛日用丑例，是死杂家，有两姓同居也。如戌为五数，加未八数，吉凶应在五八四十日，或四个月也。旺相倍数，休囚"
+    }
+   ]
+  },
+  {
+   "sanc": "申亥寅",
+   "n": 3,
+   "kes": [
+    "特殊课体",
+    "贼克"
+   ],
+   "examples": [
+    {
+     "section": "重审课",
+     "specific": "贼克",
+     "day": "丙戌",
+     "shi": "巳",
+     "jiang": "申",
+     "sentence": "如四月丙戌日巳时申将，子命行年在酉，申加巳一下贼上发用，为重审课。四月如何申为相？取用长生也。"
+    },
+    {
+     "section": "亨通课",
+     "specific": "特殊课体",
+     "day": "丙戌",
+     "shi": "申",
+     "jiang": "亥",
+     "sentence": "如丙戌日申时亥将，申加丙为用，初传申生中亥，亥生末传寅，寅生日干丙火，为亨通课。"
+    },
+    {
+     "section": "元胎课",
+     "specific": "特殊课体",
+     "day": "甲寅",
+     "shi": "寅",
+     "jiang": "巳",
+     "sentence": "如甲寅日寅时巳将占，三传申亥寅孟神，为元胎课。"
+    }
+   ]
+  },
+  {
+   "sanc": "子申辰",
+   "n": 2,
+   "kes": [
+    "涉害",
+    "特殊课体"
+   ],
+   "examples": [
+    {
+     "section": "知一课",
+     "specific": "涉害",
+     "day": "庚寅",
+     "shi": "卯",
+     "jiang": "亥",
+     "sentence": "涉害用仲季者为察微也，主产妇惊恐。如魁罡临四孟发用，即主伤产妇也。如正月庚寅日卯时占事，戌加寅为初传，是河魁临孟也。又酉时占事，天罡临寅亦是也。"
+    },
+    {
+     "section": "合欢课",
+     "specific": "特殊课体",
+     "day": "戊申",
+     "shi": "子",
+     "jiang": "申",
+     "sentence": "如戊申日子时申将，子与干上丑作六合，加辰发用。戊日天干上丑遁得癸作合，支辰与三传合作三合，亥命见未为贵人，行年在辰见子为青龙，日辰阴阳上下作三合，四杀没于四维，又乘吉将，为合欢课。"
+    }
+   ]
+  },
+  {
+   "sanc": "巳丑酉",
+   "n": 2,
+   "kes": [
+    "特殊课体",
+    "贼克"
+   ],
+   "examples": [
+    {
+     "section": "元首课",
+     "specific": "贼克",
+     "day": "丁丑",
+     "shi": "子",
+     "jiang": "申",
+     "sentence": "如四月丁丑日子时申将占，巳加酉为用，曰元首课。"
+    },
+    {
+     "section": "龙德课",
+     "specific": "特殊课体",
+     "day": "癸酉",
+     "shi": "酉",
+     "jiang": "巳",
+     "sentence": "如癸巳年七月癸酉日酉时巳将，巳为太岁，又为月将，又为日贵加酉，上克下为用，龙德课也。"
+    }
+   ]
+  },
+  {
+   "sanc": "申戌子",
+   "n": 2,
+   "kes": [
+    "昴星",
+    "涉害"
+   ],
+   "examples": [
+    {
+     "section": "知一课",
+     "specific": "涉害",
+     "day": "甲午",
+     "shi": "辰",
+     "jiang": "午",
+     "sentence": "如六月甲午日辰时午将占，课得辰加寅，历卯木一重归本家辰位；申加午，历丁火一重归本家申位，乃涉害相等，刚日以日上先见神为用，柔日以辰上先见神为用，名曰缀瑕。"
+    },
+    {
+     "section": "昴星课",
+     "specific": "昴星",
+     "day": "乙未",
+     "shi": "寅",
+     "jiang": "辰",
+     "sentence": "五柔日看天上从魁临地盘下之神为用也。假如乙未日寅时辰将占，一课寅乙，二课子寅，三课巳未，四课卯巳，上下无克又无遥克，当以昴星观之，从魁加亥，亥为初传，寅作初传，巳作末传，取上卦为例也。"
+    }
+   ]
+  }
+ ],
+ "bifa": {
+  "n_fa": 100,
+  "matter_counts": {
+   "官禄科第": 13,
+   "出行迁移": 9,
+   "谋为成败": 22,
+   "家宅": 21,
+   "词讼盗贼": 16,
+   "求财": 10,
+   "婚姻胎产": 4,
+   "疾病丧死": 8
+  },
+  "mechanism_counts": {
+   "引从": 3,
+   "贵神天乙": 10,
+   "旺衰生死": 14,
+   "白虎": 7,
+   "空亡": 8,
+   "合冲": 5,
+   "传财化鬼": 2,
+   "墓库": 7,
+   "螣蛇": 1,
+   "类神不在": 3
+  },
+  "n_day_examples": 734,
+  "n_jia_examples": 466,
+  "note": "同一日课可在不同‘法’下读；法由事项/机制关键词索引，不是三传的单值函数。"
+ },
+ "rows": [
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "元首课",
+   "specific": "贼克",
+   "sentence_ambiguous": false,
+   "day": "甲子",
+   "shi": "卯",
+   "jiang": "子",
+   "d": 9,
+   "sentence": "如甲子日卯时子将占，寅命，行年在未，一上克下，午加酉为用，曰元首课。此必正月仍用子将也，不然，发用何言旺相？",
+   "stated_sanc": null,
+   "old_rule": "上克下唯一",
+   "old_sanc": "午卯子",
+   "v2_rule": "贼克",
+   "v2_sanc": "午卯子",
+   "v2_detail": {
+    "base": "上克下"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "元首课",
+   "specific": "贼克",
+   "sentence_ambiguous": false,
+   "day": "丁丑",
+   "shi": "子",
+   "jiang": "申",
+   "d": 8,
+   "sentence": "如四月丁丑日子时申将占，巳加酉为用，曰元首课。",
+   "stated_sanc": null,
+   "old_rule": "上克下唯一",
+   "old_sanc": "巳丑酉",
+   "v2_rule": "贼克",
+   "v2_sanc": "巳丑酉",
+   "v2_detail": {
+    "base": "上克下"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "元首课",
+   "specific": "贼克",
+   "sentence_ambiguous": false,
+   "day": "甲寅",
+   "shi": "子",
+   "jiang": "亥",
+   "d": 11,
+   "sentence": "元首卦，尊制卑，贵制贱，占事多顺，忧喜皆实，皆以神将吉凶。凡事宜先，事起男子。然就以神将支干四时，以休旺年命三传推测，乃见吉凶。如一上克下为用，而上休囚死气，下却旺相、德合、岁月建，乃下返胜上。如正月甲寅日日上酉加之为用，虽是元首，奈酉金囚",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "丑子亥",
+   "v2_rule": "涉害",
+   "v2_sanc": "丑子亥",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "丑",
+      "depth": 1,
+      "p": "寅",
+      "rank": 0
+     },
+     {
+      "upper": "子",
+      "depth": 1,
+      "p": "丑",
+      "rank": 2
+     },
+     {
+      "upper": "丑",
+      "depth": 1,
+      "p": "寅",
+      "rank": 0
+     },
+     {
+      "upper": "子",
+      "depth": 1,
+      "p": "丑",
+      "rank": 2
+     }
+    ],
+    "tie": "rule_anchor"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "重审课",
+   "specific": "贼克",
+   "sentence_ambiguous": false,
+   "day": "丙戌",
+   "shi": "巳",
+   "jiang": "申",
+   "d": 3,
+   "sentence": "如四月丙戌日巳时申将，子命行年在酉，申加巳一下贼上发用，为重审课。四月如何申为相？取用长生也。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "申亥寅",
+   "v2_rule": "贼克",
+   "v2_sanc": "申亥寅",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "知一课",
+   "specific": "比用",
+   "sentence_ambiguous": false,
+   "day": "壬辰",
+   "shi": "巳",
+   "jiang": "辰",
+   "d": 11,
+   "sentence": "如八月壬辰日巳时辰将占，得二上克下，壬日属阳日，取戌加壬与日比发用，曰知一课。",
+   "stated_sanc": null,
+   "old_rule": "比用唯一",
+   "old_sanc": "戌酉申",
+   "v2_rule": "比用",
+   "v2_sanc": "戌酉申",
+   "v2_detail": {}
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "知一课",
+   "specific": "涉害",
+   "sentence_ambiguous": false,
+   "day": "丁卯",
+   "shi": "丑",
+   "jiang": "亥",
+   "d": 10,
+   "sentence": "如正月丁卯日丑时亥将占，二下贼上，若论仲季，则丑加卯前行，只历辰中乙木一重归本家丑位；以亥加丑前行辰、戊、未、己、戌土位五重归本家亥位，此涉害深者当取亥加丑为用，为涉害课。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "丑亥酉",
+   "v2_rule": "涉害",
+   "v2_sanc": "丑亥酉",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "丑",
+      "depth": 2,
+      "p": "卯",
+      "rank": 1
+     },
+     {
+      "upper": "亥",
+      "depth": 1,
+      "p": "丑",
+      "rank": 2
+     }
+    ],
+    "tie": "depth_only"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "知一课",
+   "specific": "涉害",
+   "sentence_ambiguous": false,
+   "day": "庚子",
+   "shi": "戌",
+   "jiang": "申",
+   "d": 10,
+   "sentence": "如四月庚子日戌时申将占，二上克下，以午加庚四孟位者用，为见机格。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "午辰寅",
+   "v2_rule": "涉害",
+   "v2_sanc": "午辰寅",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "午",
+      "depth": 0,
+      "p": "申",
+      "rank": 0
+     },
+     {
+      "upper": "戌",
+      "depth": 0,
+      "p": "子",
+      "rank": 1
+     }
+    ],
+    "tie": "depth_only"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "知一课",
+   "specific": "涉害",
+   "sentence_ambiguous": false,
+   "day": "庚戌",
+   "shi": "辰",
+   "jiang": "申",
+   "d": 4,
+   "sentence": "如庚戌日辰时申将占，得二上克下，以辰加子四仲位用，曰察微格。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "寅午戌",
+   "v2_rule": "涉害",
+   "v2_sanc": "寅午戌",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "辰",
+      "depth": 0,
+      "p": "子",
+      "rank": 1
+     },
+     {
+      "upper": "寅",
+      "depth": 2,
+      "p": "戌",
+      "rank": 2
+     }
+    ],
+    "tie": "depth_only"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "知一课",
+   "specific": "涉害",
+   "sentence_ambiguous": false,
+   "day": "甲午",
+   "shi": "辰",
+   "jiang": "午",
+   "d": 2,
+   "sentence": "如六月甲午日辰时午将占，课得辰加寅，历卯木一重归本家辰位；申加午，历丁火一重归本家申位，乃涉害相等，刚日以日上先见神为用，柔日以辰上先见神为用，名曰缀瑕。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "申戌子",
+   "v2_rule": "涉害",
+   "v2_sanc": "申戌子",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "辰",
+      "depth": 1,
+      "p": "寅",
+      "rank": 0
+     },
+     {
+      "upper": "申",
+      "depth": 2,
+      "p": "午",
+      "rank": 1
+     }
+    ],
+    "tie": "depth_only"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "知一课",
+   "specific": "比用",
+   "sentence_ambiguous": false,
+   "day": "乙卯",
+   "shi": "寅",
+   "jiang": "子",
+   "d": 10,
+   "sentence": "假如乙卯日寅时子将占，二下贼其上，当取亥加丑为用，乃为比用格。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "丑亥酉",
+   "v2_rule": "涉害",
+   "v2_sanc": "丑亥酉",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "丑",
+      "depth": 2,
+      "p": "卯",
+      "rank": 1
+     },
+     {
+      "upper": "亥",
+      "depth": 1,
+      "p": "丑",
+      "rank": 2
+     }
+    ],
+    "tie": "depth_only"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "知一课",
+   "specific": "涉害",
+   "sentence_ambiguous": false,
+   "day": "庚寅",
+   "shi": "卯",
+   "jiang": "亥",
+   "d": 8,
+   "sentence": "涉害用仲季者为察微也，主产妇惊恐。如魁罡临四孟发用，即主伤产妇也。如正月庚寅日卯时占事，戌加寅为初传，是河魁临孟也。又酉时占事，天罡临寅亦是也。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "子申辰",
+   "v2_rule": "涉害",
+   "v2_sanc": "子申辰",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "子",
+      "depth": 2,
+      "p": "辰",
+      "rank": 2
+     },
+     {
+      "upper": "戌",
+      "depth": 1,
+      "p": "寅",
+      "rank": 0
+     }
+    ],
+    "tie": "depth_only"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "遥克课",
+   "specific": "遥克",
+   "sentence_ambiguous": false,
+   "day": "壬辰",
+   "shi": "巳",
+   "jiang": "申",
+   "d": 3,
+   "sentence": "如壬辰日巳时申将占，课上下俱无克，取遥克，则以辰上阴神戌土克日干壬水为用，曰蒿矢格。",
+   "stated_sanc": null,
+   "old_rule": "遥克",
+   "old_sanc": "戌丑辰",
+   "v2_rule": "遥克",
+   "v2_sanc": "戌丑辰",
+   "v2_detail": {
+    "mode": "神遥克日",
+    "candidates": [
+     "未",
+     "戌"
+    ],
+    "biyong": true
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "遥克课",
+   "specific": "遥克",
+   "sentence_ambiguous": false,
+   "day": "壬申",
+   "shi": "申",
+   "jiang": "亥",
+   "d": 3,
+   "sentence": "如壬申日申时亥将占，用日克神、巳加寅为用，曰弹射。",
+   "stated_sanc": null,
+   "old_rule": "遥克",
+   "old_sanc": "巳申亥",
+   "v2_rule": "遥克",
+   "v2_sanc": "巳申亥",
+   "v2_detail": {
+    "mode": "日遥克神",
+    "candidates": [
+     "巳"
+    ]
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "昴星课",
+   "specific": "昴星",
+   "sentence_ambiguous": false,
+   "day": "戊申",
+   "shi": "卯",
+   "jiang": "辰",
+   "d": 1,
+   "sentence": "假如戊申日卯时辰将占，刚日昴星取酉上戌为用，曰虎视格。",
+   "stated_sanc": null,
+   "old_rule": "昴星",
+   "old_sanc": "戌酉午",
+   "v2_rule": "昴星",
+   "v2_sanc": "戌酉午",
+   "v2_detail": {
+    "initial": "戌",
+    "middle": "酉",
+    "final": "午",
+    "mode": "刚日仰"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "昴星课",
+   "specific": "昴星",
+   "sentence_ambiguous": false,
+   "day": "丁丑",
+   "shi": "辰",
+   "jiang": "丑",
+   "d": 9,
+   "sentence": "假如丁丑日辰时丑将占，柔日昴宿取酉下神为用子。",
+   "stated_sanc": null,
+   "old_rule": "昴星",
+   "old_sanc": "子辰戌",
+   "v2_rule": "昴星",
+   "v2_sanc": "子辰戌",
+   "v2_detail": {
+    "initial": "子",
+    "middle": "辰",
+    "final": "戌",
+    "mode": "柔日俯"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "昴星课",
+   "specific": "昴星",
+   "sentence_ambiguous": false,
+   "day": "乙未",
+   "shi": "寅",
+   "jiang": "辰",
+   "d": 2,
+   "sentence": "五柔日看天上从魁临地盘下之神为用也。假如乙未日寅时辰将占，一课寅乙，二课子寅，三课巳未，四课卯巳，上下无克又无遥克，当以昴星观之，从魁加亥，亥为初传，寅作初传，巳作末传，取上卦为例也。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "申戌子",
+   "v2_rule": "贼克",
+   "v2_sanc": "申戌子",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "别责课",
+   "specific": "别责",
+   "sentence_ambiguous": true,
+   "day": "丙辰",
+   "shi": "卯",
+   "jiang": "辰",
+   "d": 1,
+   "sentence": "如丙辰日卯时辰将占，昴星四课不备，刚日取丙合辛，辛寄于戌，即戌上亥发用。",
+   "stated_sanc": null,
+   "old_rule": "昴星",
+   "old_sanc": "戌巳午",
+   "v2_rule": "别责",
+   "v2_sanc": "亥午午",
+   "v2_detail": {
+    "mode": "刚日干合",
+    "uppers": [
+     "午",
+     "巳",
+     "未"
+    ],
+    "zhongmo": "午"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "八专课",
+   "specific": "八专",
+   "sentence_ambiguous": false,
+   "day": "甲寅",
+   "shi": "辰",
+   "jiang": "丑",
+   "d": 9,
+   "sentence": "如甲寅日辰时丑将占，刚日顺数至丑用，曰八专课。",
+   "stated_sanc": null,
+   "old_rule": "八专",
+   "old_sanc": "丑亥亥",
+   "v2_rule": "八专",
+   "v2_sanc": "丑亥亥",
+   "v2_detail": {
+    "initial": "丑",
+    "middle": "亥",
+    "final": "亥",
+    "mode": "日阳顺三"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "八专课",
+   "specific": "八专",
+   "sentence_ambiguous": false,
+   "day": "丁未",
+   "shi": "丑",
+   "jiang": "辰",
+   "d": 3,
+   "sentence": "如丁未日丑时辰将占，八专课遇天后入传，名帷薄不修格。",
+   "stated_sanc": null,
+   "old_rule": "八专",
+   "old_sanc": "亥戌戌",
+   "v2_rule": "八专",
+   "v2_sanc": "亥戌戌",
+   "v2_detail": {
+    "initial": "亥",
+    "middle": "戌",
+    "final": "戌",
+    "mode": "辰阴逆三"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "八专课",
+   "specific": "八专",
+   "sentence_ambiguous": false,
+   "day": "己未",
+   "shi": "未",
+   "jiang": "酉",
+   "d": 2,
+   "sentence": "如己未日未时酉将占，三传皆日上神归，为独足格。",
+   "stated_sanc": null,
+   "old_rule": "八专",
+   "old_sanc": "酉酉酉",
+   "v2_rule": "八专",
+   "v2_sanc": "酉酉酉",
+   "v2_detail": {
+    "initial": "酉",
+    "middle": "酉",
+    "final": "酉",
+    "mode": "辰阴逆三"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "八专课",
+   "specific": "八专",
+   "sentence_ambiguous": false,
+   "day": "庚申",
+   "shi": "申",
+   "jiang": "亥",
+   "d": 3,
+   "sentence": "如阳日八专，庚申日亥将申时占，一课亥庚，二课寅亥，下二课俱同，无克，从申上亥顺数三辰得丑为初传，日辰上见亥为中末也。又如己未日亥时酉将占，一课酉己，二课亥酉，辰上二课同无克，从亥逆数三辰至酉，复以本日所得之神见酉为中末传也，此课三酉，是独脚",
+   "stated_sanc": null,
+   "old_rule": "八专",
+   "old_sanc": "丑亥亥",
+   "v2_rule": "八专",
+   "v2_sanc": "丑亥亥",
+   "v2_detail": {
+    "initial": "丑",
+    "middle": "亥",
+    "final": "亥",
+    "mode": "日阳顺三"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "伏吟课",
+   "specific": "伏吟",
+   "sentence_ambiguous": false,
+   "day": "癸丑",
+   "shi": "午",
+   "jiang": "午",
+   "d": 0,
+   "sentence": "如癸丑日午时午将占，日上神丑加癸用，为伏吟课。",
+   "stated_sanc": null,
+   "old_rule": "伏吟",
+   "old_sanc": "丑戌未",
+   "v2_rule": "伏吟",
+   "v2_sanc": "丑戌未",
+   "v2_detail": {
+    "initial": "丑",
+    "middle": "戌",
+    "final": "未",
+    "anchor": "日",
+    "first_relation": "上克下"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "伏吟课",
+   "specific": "伏吟",
+   "sentence_ambiguous": false,
+   "day": "丙辰",
+   "shi": "申",
+   "jiang": "申",
+   "d": 0,
+   "sentence": "如丙辰日申时申将占，伏吟无克，刚日以巳为用，曰自任格。",
+   "stated_sanc": null,
+   "old_rule": "伏吟",
+   "old_sanc": "巳申寅",
+   "v2_rule": "伏吟",
+   "v2_sanc": "巳申寅",
+   "v2_detail": {
+    "initial": "巳",
+    "middle": "申",
+    "final": "寅",
+    "anchor": "日",
+    "first_relation": null
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "伏吟课",
+   "specific": "伏吟",
+   "sentence_ambiguous": false,
+   "day": "丁丑",
+   "shi": "未",
+   "jiang": "未",
+   "d": 0,
+   "sentence": "假如丁丑日未时未将占，伏吟无克，柔日用丑，为自信格。",
+   "stated_sanc": null,
+   "old_rule": "伏吟",
+   "old_sanc": "丑戌未",
+   "v2_rule": "伏吟",
+   "v2_sanc": "丑戌未",
+   "v2_detail": {
+    "initial": "丑",
+    "middle": "戌",
+    "final": "未",
+    "anchor": "支",
+    "first_relation": null
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "伏吟课",
+   "specific": "伏吟",
+   "sentence_ambiguous": false,
+   "day": "壬辰",
+   "shi": "酉",
+   "jiang": "酉",
+   "d": 0,
+   "sentence": "假如壬辰日酉时酉将占，刚日用自刑，中传支辰，又自刑，取冲戌为末传，曰杜传格。",
+   "stated_sanc": null,
+   "old_rule": "伏吟",
+   "old_sanc": "亥辰戌",
+   "v2_rule": "伏吟",
+   "v2_sanc": "亥辰戌",
+   "v2_detail": {
+    "initial": "亥",
+    "middle": "辰",
+    "final": "戌",
+    "anchor": "日",
+    "first_relation": null
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "返吟课",
+   "specific": "返吟",
+   "sentence_ambiguous": false,
+   "day": "庚戌",
+   "shi": "寅",
+   "jiang": "申",
+   "d": 6,
+   "sentence": "如庚戌日寅时申将占，十二神各居冲位，为返吟格。",
+   "stated_sanc": null,
+   "old_rule": "返吟-贼克",
+   "old_sanc": "寅申寅",
+   "v2_rule": "返吟",
+   "v2_sanc": "寅申寅",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "返吟课",
+   "specific": "返吟",
+   "sentence_ambiguous": false,
+   "day": "辛丑",
+   "shi": "巳",
+   "jiang": "亥",
+   "d": 6,
+   "sentence": "假如正月辛丑日巳时亥将占，反吟无克，以丑支遥射巳上亥为用，曰井栏射格。",
+   "stated_sanc": null,
+   "old_rule": "返吟-井栏",
+   "old_sanc": "亥巳亥",
+   "v2_rule": "返吟",
+   "v2_sanc": "亥巳亥",
+   "v2_detail": {
+    "note": "井栏"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "三阳课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "乙丑",
+   "shi": "酉",
+   "jiang": "戌",
+   "d": 1,
+   "sentence": "如乙丑日酉时戌将，天乙子临亥顺行，日辰在天乙前，寅为旺气加丑发用，为三阳课也。",
+   "stated_sanc": null,
+   "old_rule": "上克下唯一",
+   "old_sanc": "寅卯辰",
+   "v2_rule": "贼克",
+   "v2_sanc": "寅卯辰",
+   "v2_detail": {
+    "base": "上克下"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "六仪课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "丙辰",
+   "shi": "寅",
+   "jiang": "未",
+   "d": 5,
+   "sentence": "如丙辰日寅时未将，寅为旬仪，又为支仪，加酉，一下贼克上为六仪课。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "寅未子",
+   "v2_rule": "贼克",
+   "v2_sanc": "寅未子",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "六仪课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "戊寅",
+   "shi": "戌",
+   "jiang": "卯",
+   "d": 5,
+   "sentence": "如子年戌月戊寅日戌时卯将，子为太岁，又为日财德合加未为用，初传青龙，末传六合，为时泰课。",
+   "stated_sanc": null,
+   "old_rule": "比用唯一",
+   "old_sanc": "子巳戌",
+   "v2_rule": "比用",
+   "v2_sanc": "子巳戌",
+   "v2_detail": {}
+  },
+  {
+   "volume": "六壬大全__7.txt",
+   "section": "龙德课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "癸酉",
+   "shi": "酉",
+   "jiang": "巳",
+   "d": 8,
+   "sentence": "如癸巳年七月癸酉日酉时巳将，巳为太岁，又为月将，又为日贵加酉，上克下为用，龙德课也。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "巳丑酉",
+   "v2_rule": "涉害",
+   "v2_sanc": "巳丑酉",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "巳",
+      "depth": 0,
+      "p": "酉",
+      "rank": 1
+     },
+     {
+      "upper": "巳",
+      "depth": 0,
+      "p": "酉",
+      "rank": 1
+     }
+    ],
+    "tie": "rule_anchor"
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "官爵课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "丁亥",
+   "shi": "巳",
+   "jiang": "戌",
+   "d": 5,
+   "sentence": "如未年二月丁亥日巳时戌将，癸亥生命，行年在午上见亥，岁月日命俱马在巳发用，传见魁常，为官爵课也。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "巳戌卯",
+   "v2_rule": "贼克",
+   "v2_sanc": "巳戌卯",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "富贵课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "辛巳",
+   "shi": "丑",
+   "jiang": "戌",
+   "d": 9,
+   "sentence": "如二月辛巳日丑时戌将，寅命行年巳占，寅为天乙旺气临行年，日支巳相气，上下木火相生发用，为富贵课。",
+   "stated_sanc": null,
+   "old_rule": "遥克",
+   "old_sanc": "寅亥申",
+   "v2_rule": "遥克",
+   "v2_sanc": "寅亥申",
+   "v2_detail": {
+    "mode": "日遥克神",
+    "candidates": [
+     "寅"
+    ]
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "轩盖课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "甲子",
+   "shi": "卯",
+   "jiang": "子",
+   "d": 9,
+   "sentence": "如甲子日卯时子将，三传卯午子，为轩盖课。",
+   "stated_sanc": "卯午子",
+   "old_rule": "上克下唯一",
+   "old_sanc": "午卯子",
+   "v2_rule": "贼克",
+   "v2_sanc": "午卯子",
+   "v2_detail": {
+    "base": "上克下"
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "铸印课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "丙子",
+   "shi": "未",
+   "jiang": "子",
+   "d": 5,
+   "sentence": "如丙子日未时子将，巳加子用，传遇天魁，末乘太常，为铸印课。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "巳戌卯",
+   "v2_rule": "贼克",
+   "v2_sanc": "巳戌卯",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "斫轮课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "辛丑",
+   "shi": "辰",
+   "jiang": "亥",
+   "d": 7,
+   "sentence": "如辛丑日辰时亥将，一下克上，卯加申为用，曰斫轮课。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "卯戌巳",
+   "v2_rule": "贼克",
+   "v2_sanc": "卯戌巳",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "引从课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "壬子",
+   "shi": "巳",
+   "jiang": "戌",
+   "d": 5,
+   "sentence": "假如壬子日巳时戌将，初传巳加子，末传卯加戌，拱定干神为二贵引从天干格课。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "巳戌卯",
+   "v2_rule": "贼克",
+   "v2_sanc": "巳戌卯",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "亨通课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "丙戌",
+   "shi": "申",
+   "jiang": "亥",
+   "d": 3,
+   "sentence": "如丙戌日申时亥将，申加丙为用，初传申生中亥，亥生末传寅，寅生日干丙火，为亨通课。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "申亥寅",
+   "v2_rule": "贼克",
+   "v2_sanc": "申亥寅",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "繁昌课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "壬申",
+   "shi": "未",
+   "jiang": "巳",
+   "d": 10,
+   "sentence": "如壬申日未时巳将，夫行年甲寅，妻行年己亥，上下相生作合，乘本命旺气，为繁昌课德孕课。",
+   "stated_sanc": null,
+   "old_rule": "上克下唯一",
+   "old_sanc": "午辰寅",
+   "v2_rule": "贼克",
+   "v2_sanc": "午辰寅",
+   "v2_detail": {
+    "base": "上克下"
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "旺孕格",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "丁丑",
+   "shi": "卯",
+   "jiang": "辰",
+   "d": 1,
+   "sentence": "如春占，夫年立午，妻年立寅，春木旺火相，是夫妻之年俱立旺相之乡，受气岁中，必产贵子。如子临年，当八月丁丑日卯时受孕大吉。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "申酉戌",
+   "v2_rule": "贼克",
+   "v2_sanc": "申酉戌",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "荣华课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "丙申",
+   "shi": "卯",
+   "jiang": "子",
+   "d": 9,
+   "sentence": "如丙申日卯时子将，干上寅为驿马，支上巳为日禄，初传巳为相气，加申为用，末传亥为贵人，寅命上亥为贵人，行年巳为禄，上见寅马，俱乘吉将，为荣华课。",
+   "stated_sanc": null,
+   "old_rule": "上克下唯一",
+   "old_sanc": "巳寅亥",
+   "v2_rule": "贼克",
+   "v2_sanc": "巳寅亥",
+   "v2_detail": {
+    "base": "上克下"
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "合欢课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "戊申",
+   "shi": "子",
+   "jiang": "申",
+   "d": 8,
+   "sentence": "如戊申日子时申将，子与干上丑作六合，加辰发用。戊日天干上丑遁得癸作合，支辰与三传合作三合，亥命见未为贵人，行年在辰见子为青龙，日辰阴阳上下作三合，四杀没于四维，又乘吉将，为合欢课。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "子申辰",
+   "v2_rule": "贼克",
+   "v2_sanc": "子申辰",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "和美课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "壬午",
+   "shi": "巳",
+   "jiang": "丑",
+   "d": 8,
+   "sentence": "如壬午日巳时丑将占，戌加寅为用，三传戌午寅，干上未与中传作六合，传逢三合，日辰上下作三合，日辰旺气，传财得用为合，和美课也。",
+   "stated_sanc": "戌午寅",
+   "old_rule": "下贼上唯一",
+   "old_sanc": "戌午寅",
+   "v2_rule": "贼克",
+   "v2_sanc": "戌午寅",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "斩关课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "甲寅",
+   "shi": "亥",
+   "jiang": "未",
+   "d": 8,
+   "sentence": "如甲寅日亥时未将占，戌加寅为用，曰斩关课。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "戌午寅",
+   "v2_rule": "涉害",
+   "v2_sanc": "戌午寅",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "戌",
+      "depth": 1,
+      "p": "寅",
+      "rank": 0
+     },
+     {
+      "upper": "戌",
+      "depth": 1,
+      "p": "寅",
+      "rank": 0
+     }
+    ],
+    "tie": "rule_anchor"
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "闭口课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "甲申",
+   "shi": "卯",
+   "jiang": "子",
+   "d": 9,
+   "sentence": "如甲申日卯时子将占，巳为旬尾加申用，为闭口课。",
+   "stated_sanc": null,
+   "old_rule": "上克下唯一",
+   "old_sanc": "巳寅亥",
+   "v2_rule": "贼克",
+   "v2_sanc": "巳寅亥",
+   "v2_detail": {
+    "base": "上克下"
+   }
+  },
+  {
+   "volume": "六壬大全__8.txt",
+   "section": "闭口课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "乙未",
+   "shi": "卯",
+   "jiang": "寅",
+   "d": 11,
+   "sentence": "如乙未日卯时寅将占，首尾加支干，为一旬周遍格。",
+   "stated_sanc": null,
+   "old_rule": "昴星",
+   "old_sanc": "戌卯午",
+   "v2_rule": "昴星",
+   "v2_sanc": "戌卯午",
+   "v2_detail": {
+    "initial": "戌",
+    "middle": "卯",
+    "final": "午",
+    "mode": "柔日俯"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "游子课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "乙巳",
+   "shi": "午",
+   "jiang": "酉",
+   "d": 3,
+   "sentence": "如三月将，乙巳日午时，三传土遇丁马用，为游子课。",
+   "stated_sanc": null,
+   "old_rule": "比用唯一",
+   "old_sanc": "未戌丑",
+   "v2_rule": "比用",
+   "v2_sanc": "未戌丑",
+   "v2_detail": {}
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "三交课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "戊子",
+   "shi": "午",
+   "jiang": "酉",
+   "d": 3,
+   "sentence": "如戊子日午时酉将，卯加子为用，传逢卯午酉乘太阴，为三交课。",
+   "stated_sanc": "卯午酉",
+   "old_rule": "遥克",
+   "old_sanc": "卯午酉",
+   "v2_rule": "遥克",
+   "v2_sanc": "卯午酉",
+   "v2_detail": {
+    "mode": "神遥克日",
+    "candidates": [
+     "卯"
+    ]
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "赘婿课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "甲戌",
+   "shi": "卯",
+   "jiang": "亥",
+   "d": 8,
+   "sentence": "如甲戌日卯时亥将，用戌加甲，干克支，为赘婿课。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "戌午寅",
+   "v2_rule": "贼克",
+   "v2_sanc": "戌午寅",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "赘婿课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "丙申",
+   "shi": "辰",
+   "jiang": "丑",
+   "d": 9,
+   "sentence": "又如丙申日辰时丑将占，巳加申，干克支，亦为赘婿。",
+   "stated_sanc": null,
+   "old_rule": "上克下唯一",
+   "old_sanc": "巳寅亥",
+   "v2_rule": "贼克",
+   "v2_sanc": "巳寅亥",
+   "v2_detail": {
+    "base": "上克下"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "冲破课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "庚子",
+   "shi": "未",
+   "jiang": "戌",
+   "d": 3,
+   "sentence": "冲破，干支冲神加破为用，或用神与岁月日时冲破亦是。冲者，冲动意，亦反复意。破者，解散意，亦破损意，如子年庚子日未时戌将，三传午酉子，午为岁冲、日冲，酉为岁破、日破。冲又加卯破为用，又甲年忌见申冲亥破。冲破并而为课，故名冲破。",
+   "stated_sanc": "午酉子",
+   "old_rule": "遥克",
+   "old_sanc": "午酉子",
+   "v2_rule": "遥克",
+   "v2_sanc": "午酉子",
+   "v2_detail": {
+    "mode": "神遥克日",
+    "candidates": [
+     "午"
+    ]
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "淫泆课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "辛未",
+   "shi": "申",
+   "jiang": "辰",
+   "d": 8,
+   "sentence": "象曰：男子就室，女妇有家。阴私莫禁，淫欲转加。嫁娶不吉，逃亡可嘉。捕捉难获，访人自差。如与三交并，为浊滥淫泆，所私非一人一处而已。加天罗地网甚凶，又主恶声。如子日丑为天罗，未为地网，并天烦主男遭杀伤；并地烦主女遭杀伤；并二烦九丑，男女皆遭杀",
+   "stated_sanc": null,
+   "old_rule": "比用唯一",
+   "old_sanc": "卯亥未",
+   "v2_rule": "比用",
+   "v2_sanc": "卯亥未",
+   "v2_detail": {}
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "淫泆课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "戊戌",
+   "shi": "辰",
+   "jiang": "午",
+   "d": 2,
+   "sentence": "如戊戌日辰时午将，子加戌为用，初传天后，末传六合，为泆女格。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "子寅辰",
+   "v2_rule": "贼克",
+   "v2_sanc": "子寅辰",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "芜淫课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "乙卯",
+   "shi": "午",
+   "jiang": "未",
+   "d": 1,
+   "sentence": "如乙卯日午时未将，柔日从辰上起第一课，盖巳辰之阴神不复作日之阳神，此二阴一阳不备，曰芜淫课。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "辰巳午",
+   "v2_rule": "贼克",
+   "v2_sanc": "辰巳午",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "芜淫课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "乙亥",
+   "shi": "巳",
+   "jiang": "子",
+   "d": 7,
+   "sentence": "又如乙亥日巳时子将，为阴不备课也，此二阳一阴。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "午丑申",
+   "v2_rule": "涉害",
+   "v2_sanc": "午丑申",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "午",
+      "depth": 1,
+      "p": "亥",
+      "rank": 0
+     },
+     {
+      "upper": "午",
+      "depth": 1,
+      "p": "亥",
+      "rank": 0
+     }
+    ],
+    "tie": "rule_anchor"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "芜淫课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "甲子",
+   "shi": "卯",
+   "jiang": "亥",
+   "d": 8,
+   "sentence": "如甲子日卯时亥将占，四课备，日辰交克，芜淫课。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "戌午寅",
+   "v2_rule": "贼克",
+   "v2_sanc": "戌午寅",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "解离课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "甲子",
+   "shi": "未",
+   "jiang": "酉",
+   "d": 2,
+   "sentence": "如三月甲子日未时酉将，夫年立寅，妻年立午，值三合，逢春旺相气，为旺孕格。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "辰午申",
+   "v2_rule": "涉害",
+   "v2_sanc": "辰午申",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "辰",
+      "depth": 1,
+      "p": "寅",
+      "rank": 0
+     },
+     {
+      "upper": "辰",
+      "depth": 1,
+      "p": "寅",
+      "rank": 0
+     }
+    ],
+    "tie": "rule_anchor"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "度厄课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "甲子",
+   "shi": "丑",
+   "jiang": "申",
+   "d": 7,
+   "sentence": "如甲子日丑时申将占，三上俱克下，为幼度厄课。",
+   "stated_sanc": null,
+   "old_rule": "比用唯一",
+   "old_sanc": "寅酉辰",
+   "v2_rule": "比用",
+   "v2_sanc": "寅酉辰",
+   "v2_detail": {}
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "度厄课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "壬申",
+   "shi": "子",
+   "jiang": "未",
+   "d": 7,
+   "sentence": "又如壬申日子时未将，占三下俱贼上，为长度厄。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "戌巳子",
+   "v2_rule": "涉害",
+   "v2_sanc": "戌巳子",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "午",
+      "depth": 1,
+      "p": "亥",
+      "rank": 0
+     },
+     {
+      "upper": "卯",
+      "depth": 1,
+      "p": "申",
+      "rank": 0
+     },
+     {
+      "upper": "戌",
+      "depth": 2,
+      "p": "卯",
+      "rank": 1
+     }
+    ],
+    "tie": "depth_only"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "无禄绝嗣课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "己巳",
+   "shi": "寅",
+   "jiang": "酉",
+   "d": 7,
+   "sentence": "如三月己巳日寅时酉将占，四上俱克下，为无禄格。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "子未寅",
+   "v2_rule": "涉害",
+   "v2_sanc": "子未寅",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "寅",
+      "depth": 0,
+      "p": "未",
+      "rank": 2
+     },
+     {
+      "upper": "酉",
+      "depth": 0,
+      "p": "寅",
+      "rank": 0
+     },
+     {
+      "upper": "子",
+      "depth": 2,
+      "p": "巳",
+      "rank": 0
+     },
+     {
+      "upper": "未",
+      "depth": 0,
+      "p": "子",
+      "rank": 1
+     }
+    ],
+    "tie": "depth_only"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "无禄绝嗣课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "庚辰",
+   "shi": "辰",
+   "jiang": "亥",
+   "d": 7,
+   "sentence": "如正月庚辰日辰时亥将占，四下俱贼上，为绝嗣格。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "戌巳子",
+   "v2_rule": "涉害",
+   "v2_sanc": "戌巳子",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "卯",
+      "depth": 1,
+      "p": "申",
+      "rank": 0
+     },
+     {
+      "upper": "戌",
+      "depth": 2,
+      "p": "卯",
+      "rank": 1
+     },
+     {
+      "upper": "亥",
+      "depth": 2,
+      "p": "辰",
+      "rank": 2
+     },
+     {
+      "upper": "午",
+      "depth": 1,
+      "p": "亥",
+      "rank": 0
+     }
+    ],
+    "tie": "depth_only"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "《观月经》无禄卦",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "己未",
+   "shi": "辰",
+   "jiang": "亥",
+   "d": 7,
+   "sentence": "四课俱临下者，为无禄卦。如发用是水神，末传得金神为救。发用是金神，三传见土神为救神。吾者，父也，其五行并用，此断之假令己未日亥将辰时，占四上克下，取比用，酉为金神发用，中传辰土生金为父，末传亥水为子，即有救也。虽是无禄卦，不言绝也。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "酉辰亥",
+   "v2_rule": "涉害",
+   "v2_sanc": "酉辰亥",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "寅",
+      "depth": 0,
+      "p": "未",
+      "rank": 2
+     },
+     {
+      "upper": "酉",
+      "depth": 0,
+      "p": "寅",
+      "rank": 0
+     },
+     {
+      "upper": "寅",
+      "depth": 0,
+      "p": "未",
+      "rank": 2
+     },
+     {
+      "upper": "酉",
+      "depth": 0,
+      "p": "寅",
+      "rank": 0
+     }
+    ],
+    "tie": "forced_first"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "迍福课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "癸酉",
+   "shi": "午",
+   "jiang": "亥",
+   "d": 5,
+   "sentence": "如癸酉日午时亥将春占，未上死气，下为寅木所胜，俯仰丘仇，乘朱雀凶将，末传相气贵人为迍福课。",
+   "stated_sanc": null,
+   "old_rule": "比用唯一",
+   "old_sanc": "未子巳",
+   "v2_rule": "比用",
+   "v2_sanc": "未子巳",
+   "v2_detail": {}
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "侵害课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "丙子",
+   "shi": "申",
+   "jiang": "卯",
+   "d": 7,
+   "sentence": "如丙子日申时卯将占，子日未害并用子，为侵害课。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "子未寅",
+   "v2_rule": "涉害",
+   "v2_sanc": "子未寅",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "子",
+      "depth": 2,
+      "p": "巳",
+      "rank": 0
+     },
+     {
+      "upper": "未",
+      "depth": 0,
+      "p": "子",
+      "rank": 1
+     },
+     {
+      "upper": "未",
+      "depth": 0,
+      "p": "子",
+      "rank": 1
+     },
+     {
+      "upper": "寅",
+      "depth": 0,
+      "p": "未",
+      "rank": 2
+     }
+    ],
+    "tie": "depth_only"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "刑伤课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "庚午",
+   "shi": "寅",
+   "jiang": "子",
+   "d": 10,
+   "sentence": "如庚午日寅时子将占，午为支刑临日用，为刑伤课。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "午辰寅",
+   "v2_rule": "涉害",
+   "v2_sanc": "午辰寅",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "午",
+      "depth": 0,
+      "p": "申",
+      "rank": 0
+     },
+     {
+      "upper": "寅",
+      "depth": 0,
+      "p": "辰",
+      "rank": 2
+     }
+    ],
+    "tie": "depth_only"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "刑伤课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "庚子",
+   "shi": "戌",
+   "jiang": "亥",
+   "d": 1,
+   "sentence": "如庚子日戌时亥将，占走奴仆。支刑在卯下，加寅，主去东北方，追之可获。应在刑受克。金德，木刑也。若占贵人君子，日德在申下，加未，主往西南寻之可见，应德受生日时到也。其二者配为德刑格。",
+   "stated_sanc": null,
+   "old_rule": "比用唯一",
+   "old_sanc": "寅卯辰",
+   "v2_rule": "比用",
+   "v2_sanc": "寅卯辰",
+   "v2_detail": {}
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "二烦课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "丙午",
+   "shi": "午",
+   "jiang": "卯",
+   "d": 9,
+   "sentence": "如九月初三丙午日午时卯将占，寅命，行年在午。月将为日宿，躔氐二度。月宿躔氐五度。太阳太阴俱值卯宫加午为仲。辰为斗罡临未，二并为天地烦，曰二烦课也。",
+   "stated_sanc": null,
+   "old_rule": "遥克",
+   "old_sanc": "子酉午",
+   "v2_rule": "遥克",
+   "v2_sanc": "子酉午",
+   "v2_detail": {
+    "mode": "神遥克日",
+    "candidates": [
+     "亥",
+     "子"
+    ],
+    "biyong": true
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "二烦课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "己卯",
+   "shi": "子",
+   "jiang": "酉",
+   "d": 9,
+   "sentence": "如三月十五己卯日子时酉将，男命行年在子，日宿酉并临子为加仲，罡下系未，为天烦格。又女命行年在午，月宿卯并临午为加仲，罡下系未，为地烦格也。",
+   "stated_sanc": null,
+   "old_rule": "遥克",
+   "old_sanc": "子酉午",
+   "v2_rule": "遥克",
+   "v2_sanc": "子酉午",
+   "v2_detail": {
+    "mode": "日遥克神",
+    "candidates": [
+     "子"
+    ]
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "二烦课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "壬子",
+   "shi": "卯",
+   "jiang": "午",
+   "d": 3,
+   "sentence": "占主极凶，春夏尚可生，秋冬必死，百事祸散复至，殃及子孙，喜者反怒，解者更结，虽有吉神不救。日宿临卯午，为春夏天烦，男犯刑囚徒配。临酉子为秋冬天烦，男犯刀刑法，死不葬。月宿临卯午，为春夏地烦，女产难，斗讼血流。临酉子为秋冬地烦，女犯重法，为男",
+   "stated_sanc": "午酉子",
+   "old_rule": "遥克",
+   "old_sanc": "午酉子",
+   "v2_rule": "遥克",
+   "v2_sanc": "午酉子",
+   "v2_detail": {
+    "mode": "日遥克神",
+    "candidates": [
+     "巳",
+     "午"
+    ],
+    "biyong": true
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "天网课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "庚辰",
+   "shi": "午",
+   "jiang": "辰",
+   "d": 10,
+   "sentence": "如庚辰日午时辰将，午加庚，用时俱克日，为天网课。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "午辰寅",
+   "v2_rule": "涉害",
+   "v2_sanc": "午辰寅",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "午",
+      "depth": 0,
+      "p": "申",
+      "rank": 0
+     },
+     {
+      "upper": "寅",
+      "depth": 0,
+      "p": "辰",
+      "rank": 2
+     }
+    ],
+    "tie": "depth_only"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "天网课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "甲寅",
+   "shi": "酉",
+   "jiang": "辰",
+   "d": 7,
+   "sentence": "如甲寅日辰将酉时，用酉俱克日，并日前冲位为罗网格。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "酉辰亥",
+   "v2_rule": "涉害",
+   "v2_sanc": "酉辰亥",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "酉",
+      "depth": 0,
+      "p": "寅",
+      "rank": 0
+     },
+     {
+      "upper": "酉",
+      "depth": 0,
+      "p": "寅",
+      "rank": 0
+     }
+    ],
+    "tie": "rule_anchor"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "魄化课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "甲戌",
+   "shi": "寅",
+   "jiang": "戌",
+   "d": 8,
+   "sentence": "白虎西方本是金，性专刑杀忌加临。若遇死神相会合，日辰年上见灾侵。遇此即名魄化卦。假如无病也昏沉。二月寅时甲戌日，胜光为虎是其阴。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "戌午寅",
+   "v2_rule": "贼克",
+   "v2_sanc": "戌午寅",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "三阴课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "癸丑",
+   "shi": "卯",
+   "jiang": "子",
+   "d": 9,
+   "sentence": "如正月癸丑日卯时子将，占人申命，行年在丑，天乙乘巳加申，逆理天乙，日辰在天乙后，戌为死乘白虎凶将加癸为用，卯时属木，克人年丑土，为三阴课。",
+   "stated_sanc": null,
+   "old_rule": "上克下唯一",
+   "old_sanc": "戌未辰",
+   "v2_rule": "贼克",
+   "v2_sanc": "戌未辰",
+   "v2_detail": {
+    "base": "上克下"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "龙战课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "丁卯",
+   "shi": "辰",
+   "jiang": "戌",
+   "d": 6,
+   "sentence": "如丁卯日辰时戌将占，卯加酉发用，人年立卯地，为龙战课。",
+   "stated_sanc": null,
+   "old_rule": "返吟-贼克",
+   "old_sanc": "卯酉卯",
+   "v2_rule": "返吟",
+   "v2_sanc": "卯酉卯",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "死奇课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "甲子",
+   "shi": "丑",
+   "jiang": "巳",
+   "d": 4,
+   "sentence": "如甲子日丑时巳将占，辰为天罡，加子为用，死奇课。",
+   "stated_sanc": null,
+   "old_rule": "上克下唯一",
+   "old_sanc": "辰申子",
+   "v2_rule": "贼克",
+   "v2_sanc": "辰申子",
+   "v2_detail": {
+    "base": "上克下"
+   }
+  },
+  {
+   "volume": "六壬大全__9.txt",
+   "section": "灾厄课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "乙亥",
+   "shi": "卯",
+   "jiang": "亥",
+   "d": 8,
+   "sentence": "如亥年正月将，乙亥日卯时占，未为丧车，春占死气，加亥乘虎，亥年未为岁虎，曰灾厄课。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "未卯亥",
+   "v2_rule": "涉害",
+   "v2_sanc": "未卯亥",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "未",
+      "depth": 0,
+      "p": "亥",
+      "rank": 0
+     },
+     {
+      "upper": "卯",
+      "depth": 0,
+      "p": "未",
+      "rank": 2
+     }
+    ],
+    "tie": "depth_only"
+   }
+  },
+  {
+   "volume": "六壬大全__10.txt",
+   "section": "九丑课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "乙卯",
+   "shi": "子",
+   "jiang": "戌",
+   "d": 10,
+   "sentence": "如二月将乙卯日子时占，丑临支时加仲又加卯上发用，为九丑课。",
+   "stated_sanc": null,
+   "old_rule": "涉害",
+   "old_sanc": "丑亥酉",
+   "v2_rule": "涉害",
+   "v2_sanc": "丑亥酉",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "丑",
+      "depth": 2,
+      "p": "卯",
+      "rank": 1
+     },
+     {
+      "upper": "亥",
+      "depth": 1,
+      "p": "丑",
+      "rank": 2
+     }
+    ],
+    "tie": "depth_only"
+   }
+  },
+  {
+   "volume": "六壬大全__10.txt",
+   "section": "鬼墓课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "壬申",
+   "shi": "丑",
+   "jiang": "午",
+   "d": 5,
+   "sentence": "如壬申日丑时午将，壬日属水，以辰为墓，又为日鬼，加日发用为鬼墓。",
+   "stated_sanc": null,
+   "old_rule": "上克下唯一",
+   "old_sanc": "辰酉寅",
+   "v2_rule": "贼克",
+   "v2_sanc": "辰酉寅",
+   "v2_detail": {
+    "base": "上克下"
+   }
+  },
+  {
+   "volume": "六壬大全__10.txt",
+   "section": "鬼墓课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "壬戌",
+   "shi": "巳",
+   "jiang": "子",
+   "d": 7,
+   "sentence": "如壬戌日巳时，丑月子将，命在戊子，七月二十六日中洲版本为二十七日。卯时生，行年未交，生在酉上见辰墓，将乘螣蛇，为墓门开格。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "午丑申",
+   "v2_rule": "贼克",
+   "v2_sanc": "午丑申",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__10.txt",
+   "section": "励德课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "戊子",
+   "shi": "申",
+   "jiang": "午",
+   "d": 10,
+   "sentence": "如戊子日申时午将占，昼丑加卯，为励德也。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "丑亥酉",
+   "v2_rule": "贼克",
+   "v2_sanc": "丑亥酉",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__10.txt",
+   "section": "励德课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "辛丑",
+   "shi": "寅",
+   "jiang": "丑",
+   "d": 11,
+   "sentence": "夫天乙为门内君子，处事之所，小吏犯罪而到。如日辰阴阳俱在天乙后，为微服格。主君子迁官，小人退职，事体稍迟，大干则可，小处则不可也。如辛丑日寅时丑将。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "子亥戌",
+   "v2_rule": "贼克",
+   "v2_sanc": "子亥戌",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__10.txt",
+   "section": "盘珠课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "乙巳",
+   "shi": "酉",
+   "jiang": "巳",
+   "d": 8,
+   "sentence": "凡太岁、月建及日、时并三传皆在四课之中，曰盘珠课也。如甲子年七月乙巳日酉时巳将占，岁月日时皆在四课之上，为天心格。主事远大非常，及干朝廷，可以成就。如辛亥日占，三传戌酉申，皆在四课之上，为回还格，主谋为得遂，吉凶之事皆成。此二格合一，如盘中",
+   "stated_sanc": "戌酉申",
+   "old_rule": "遥克",
+   "old_sanc": "酉巳丑",
+   "v2_rule": "遥克",
+   "v2_sanc": "酉巳丑",
+   "v2_detail": {
+    "mode": "神遥克日",
+    "candidates": [
+     "申",
+     "酉"
+    ],
+    "biyong": true
+   }
+  },
+  {
+   "volume": "六壬大全__10.txt",
+   "section": "盘珠课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "甲子",
+   "shi": "丑",
+   "jiang": "子",
+   "d": 11,
+   "sentence": "如庚戌年十二丑月甲子日丑时子将占，子加丑为用，年月日时、三传皆在四课之上，曰盘珠课。",
+   "stated_sanc": null,
+   "old_rule": "比用唯一",
+   "old_sanc": "子亥戌",
+   "v2_rule": "比用",
+   "v2_sanc": "子亥戌",
+   "v2_detail": {}
+  },
+  {
+   "volume": "六壬大全__10.txt",
+   "section": "盘珠课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "戊子",
+   "shi": "子",
+   "jiang": "未",
+   "d": 7,
+   "sentence": "如戊子日子时未将占，三传俱在四课之上，为回还格。",
+   "stated_sanc": null,
+   "old_rule": "下贼上唯一",
+   "old_sanc": "子未寅",
+   "v2_rule": "贼克",
+   "v2_sanc": "子未寅",
+   "v2_detail": {
+    "base": "下贼上"
+   }
+  },
+  {
+   "volume": "六壬大全__10.txt",
+   "section": "元胎课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "甲寅",
+   "shi": "寅",
+   "jiang": "巳",
+   "d": 3,
+   "sentence": "如甲寅日寅时巳将占，三传申亥寅孟神，为元胎课。",
+   "stated_sanc": "申亥寅",
+   "old_rule": "涉害",
+   "old_sanc": "申亥寅",
+   "v2_rule": "涉害",
+   "v2_sanc": "申亥寅",
+   "v2_detail": {
+    "rows": [
+     {
+      "upper": "申",
+      "depth": 1,
+      "p": "巳",
+      "rank": 0
+     },
+     {
+      "upper": "申",
+      "depth": 1,
+      "p": "巳",
+      "rank": 0
+     }
+    ],
+    "tie": "forced_first"
+   }
+  },
+  {
+   "volume": "六壬大全__10.txt",
+   "section": "连珠课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "乙丑",
+   "shi": "酉",
+   "jiang": "戌",
+   "d": 1,
+   "sentence": "如乙丑日酉时戌将占，三传寅卯辰，为连珠课。",
+   "stated_sanc": "寅卯辰",
+   "old_rule": "上克下唯一",
+   "old_sanc": "寅卯辰",
+   "v2_rule": "贼克",
+   "v2_sanc": "寅卯辰",
+   "v2_detail": {
+    "base": "上克下"
+   }
+  },
+  {
+   "volume": "六壬大全__10.txt",
+   "section": "杂状课",
+   "specific": "特殊课体",
+   "sentence_ambiguous": false,
+   "day": "甲子",
+   "shi": "寅",
+   "jiang": "亥",
+   "d": 9,
+   "sentence": "象曰：“五行阴阳，万物纯杂。凶视救神，吉防害鬼。数目日期，颜色物类。觅物寻人，克应可取。”如甲乙初用亥例，为生杂家，是上祖本姓人居住。庚辛日用丑例，是死杂家，有两姓同居也。如戌为五数，加未八数，吉凶应在五八四十日，或四个月也。旺相倍数，休囚",
+   "stated_sanc": null,
+   "old_rule": "上克下唯一",
+   "old_sanc": "午卯子",
+   "v2_rule": "贼克",
+   "v2_sanc": "午卯子",
+   "v2_detail": {
+    "base": "上克下"
+   }
+  }
+ ]
+}
