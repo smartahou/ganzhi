@@ -1,0 +1,1721 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "source": "《奇门旨归》卷三十八占验课（清朱浩文，识典古籍影印/录文）",
+  "scope": "25条占验课的输入结构化、纪日复核与定局复核；不重排时盘、不评断语对错。",
+  "note": "农历日期→公历用 sxtwl；日/时干支独立复算；局数对照现行超接/拆补程序。"
+ },
+ "summary": {
+  "n": 25,
+  "date_match": 24,
+  "hour_match": 24,
+  "ju_match_chaojie": 16,
+  "ju_match_chaibu": 20,
+  "ju_match_v2": 16,
+  "mismatch_ids": [
+   "QZG-02",
+   "QZG-03",
+   "QZG-05",
+   "QZG-06",
+   "QZG-15",
+   "QZG-16",
+   "QZG-22",
+   "QZG-23",
+   "QZG-25"
+  ],
+  "mismatch_v2_ids": [
+   "QZG-02",
+   "QZG-03",
+   "QZG-05",
+   "QZG-06",
+   "QZG-15",
+   "QZG-16",
+   "QZG-22",
+   "QZG-23",
+   "QZG-25"
+  ],
+  "date_mismatch_ids": [
+   "QZG-23"
+  ],
+  "hour_mismatch_ids": [
+   "QZG-12"
+  ]
+ },
+ "cases": [
+  {
+   "id": "QZG-01",
+   "era": "咸丰癸丑",
+   "gregorian_year": 1853,
+   "lunar": [
+    1853,
+    9,
+    3,
+    false
+   ],
+   "solar": [
+    1853,
+    10,
+    5
+   ],
+   "hour_branch": "申",
+   "stated": {
+    "day_gz": "乙巳",
+    "hour_gz": "甲申",
+    "dun": "阴",
+    "ju": 4
+   },
+   "recalc": {
+    "day_gz": "乙巳",
+    "hour_gz": "甲申"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "符使同泊坤；天庚加地庚，庚为贼",
+   "judgment": "贼势猖狂，城为所踞",
+   "result": "城陷（数定）",
+   "chaojie": {
+    "jie": "秋分",
+    "yuan": "下",
+    "dun": "阴",
+    "ju": 4,
+    "mode": "接气",
+    "run": false,
+    "dS": 14,
+    "group_term": "寒露",
+    "p": 2,
+    "U_gz": "甲午"
+   },
+   "chaibu": {
+    "jie": "秋分",
+    "yuan": "下",
+    "dun": "阴",
+    "ju": 4,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "秋分",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 4,
+    "mode": "接气",
+    "run": false,
+    "dS": 14,
+    "group_term": "寒露",
+    "p": 2,
+    "U_gz": "甲午"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-02",
+   "era": "乙卯",
+   "gregorian_year": 1855,
+   "lunar": [
+    1855,
+    5,
+    9,
+    false
+   ],
+   "solar": [
+    1855,
+    6,
+    22
+   ],
+   "hour_branch": "辰",
+   "stated": {
+    "day_gz": "庚午",
+    "hour_gz": "庚辰",
+    "dun": "阳",
+    "ju": 3
+   },
+   "recalc": {
+    "day_gz": "庚午",
+    "hour_gz": "庚辰"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值符（客）泊中加地庚；值使（我）泊坎受克；杜门；天庚加地丙",
+   "judgment": "飞宫格凶不可当；太白入荧，白入荧兮贼即来；主宫不吉",
+   "result": "城为贼陷，屠戮一空",
+   "chaojie": {
+    "jie": "夏至",
+    "yuan": "中",
+    "dun": "阴",
+    "ju": 3,
+    "mode": "超神",
+    "run": false,
+    "dS": 6,
+    "group_term": "夏至",
+    "p": 1,
+    "U_gz": "甲子"
+   },
+   "chaibu": {
+    "jie": "夏至",
+    "yuan": "下",
+    "dun": "阴",
+    "ju": 6,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "夏至",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 3,
+    "mode": "超神",
+    "run": false,
+    "dS": 6,
+    "group_term": "夏至",
+    "p": 1,
+    "U_gz": "甲子"
+   },
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": false,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-03",
+   "era": "光绪乙亥",
+   "gregorian_year": 1875,
+   "lunar": [
+    1875,
+    12,
+    17,
+    false
+   ],
+   "solar": [
+    1876,
+    1,
+    13
+   ],
+   "hour_branch": "巳",
+   "stated": {
+    "day_gz": "庚辰",
+    "hour_gz": "辛巳",
+    "dun": "阳",
+    "ju": 2
+   },
+   "recalc": {
+    "day_gz": "庚辰",
+    "hour_gz": "辛巳"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值符（我）泊中坐太阴，天丙暗伏；值使同伤门（敌）泊坎受中五土克",
+   "judgment": "吉无不利；战胜攻取",
+   "result": "出门有功",
+   "chaojie": {
+    "jie": "大寒",
+    "yuan": "上",
+    "dun": "阳",
+    "ju": 3,
+    "mode": "超神",
+    "run": false,
+    "dS": 8,
+    "group_term": "大寒",
+    "p": 1,
+    "U_gz": "己卯"
+   },
+   "chaibu": {
+    "jie": "小寒",
+    "yuan": "上",
+    "dun": "阳",
+    "ju": 2,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "大寒",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 3,
+    "mode": "超神",
+    "run": false,
+    "dS": 8,
+    "group_term": "大寒",
+    "p": 1,
+    "U_gz": "己卯"
+   },
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": true,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-04",
+   "era": "丙子",
+   "gregorian_year": 1876,
+   "lunar": [
+    1876,
+    1,
+    14,
+    false
+   ],
+   "solar": [
+    1876,
+    2,
+    8
+   ],
+   "hour_branch": "申",
+   "stated": {
+    "day_gz": "丙午",
+    "hour_gz": "丙申",
+    "dun": "阳",
+    "ju": 2
+   },
+   "recalc": {
+    "day_gz": "丙午",
+    "hour_gz": "丙申"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值符（我）泊离，辛加丙天地合，戊加丙青龙回首；值使同伤门（敌）泊中，乙加辛龙逃走",
+   "judgment": "利客不利主；拔塞攻卡往无不利",
+   "result": "以数十人袭破卡",
+   "chaojie": {
+    "jie": "立春",
+    "yuan": "下",
+    "dun": "阳",
+    "ju": 2,
+    "mode": "超神",
+    "run": false,
+    "dS": 8,
+    "group_term": "立春",
+    "p": 1,
+    "U_gz": "甲午"
+   },
+   "chaibu": {
+    "jie": "立春",
+    "yuan": "下",
+    "dun": "阳",
+    "ju": 2,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "立春",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 2,
+    "mode": "超神",
+    "run": false,
+    "dS": 8,
+    "group_term": "立春",
+    "p": 1,
+    "U_gz": "甲午"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-05",
+   "era": "丙子",
+   "gregorian_year": 1876,
+   "lunar": [
+    1876,
+    1,
+    21,
+    false
+   ],
+   "solar": [
+    1876,
+    2,
+    15
+   ],
+   "hour_branch": "卯",
+   "stated": {
+    "day_gz": "癸丑",
+    "hour_gz": "乙卯",
+    "dun": "阳",
+    "ju": 8
+   },
+   "recalc": {
+    "day_gz": "癸丑",
+    "hour_gz": "乙卯"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值符泊兑；丁奇同辅星临开门（应验神符经第五十六局）",
+   "judgment": "豹变南山，出师大胜捷，无往不利",
+   "result": "出师大胜",
+   "chaojie": {
+    "jie": "雨水",
+    "yuan": "上",
+    "dun": "阳",
+    "ju": 9,
+    "mode": "超神",
+    "run": false,
+    "dS": 8,
+    "group_term": "雨水",
+    "p": 1,
+    "U_gz": "己酉"
+   },
+   "chaibu": {
+    "jie": "立春",
+    "yuan": "上",
+    "dun": "阳",
+    "ju": 8,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "雨水",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 9,
+    "mode": "超神",
+    "run": false,
+    "dS": 8,
+    "group_term": "雨水",
+    "p": 1,
+    "U_gz": "己酉"
+   },
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": true,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-06",
+   "era": "丙子",
+   "gregorian_year": 1876,
+   "lunar": [
+    1876,
+    1,
+    22,
+    false
+   ],
+   "solar": [
+    1876,
+    2,
+    16
+   ],
+   "hour_branch": "酉",
+   "stated": {
+    "day_gz": "甲寅",
+    "hour_gz": "癸酉",
+    "dun": "阳",
+    "ju": 5
+   },
+   "recalc": {
+    "day_gz": "甲寅",
+    "hour_gz": "癸酉"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值符同禽星戊仪泊坎，坐太常",
+   "judgment": "天禽主宰，戊为十干之首，主帅在天；攻克无不利",
+   "result": "攻克无不利",
+   "chaojie": {
+    "jie": "雨水",
+    "yuan": "中",
+    "dun": "阳",
+    "ju": 6,
+    "mode": "超神",
+    "run": false,
+    "dS": 8,
+    "group_term": "雨水",
+    "p": 1,
+    "U_gz": "己酉"
+   },
+   "chaibu": {
+    "jie": "立春",
+    "yuan": "中",
+    "dun": "阳",
+    "ju": 5,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "雨水",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "超神",
+    "run": false,
+    "dS": 8,
+    "group_term": "雨水",
+    "p": 1,
+    "U_gz": "己酉"
+   },
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": true,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-07",
+   "era": "甲申",
+   "gregorian_year": 1884,
+   "lunar": [
+    1884,
+    4,
+    4,
+    false
+   ],
+   "solar": [
+    1884,
+    4,
+    28
+   ],
+   "hour_branch": "辰",
+   "stated": {
+    "day_gz": "戊申",
+    "hour_gz": "丙辰",
+    "dun": "阳",
+    "ju": 8
+   },
+   "recalc": {
+    "day_gz": "戊申",
+    "hour_gz": "丙辰"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "符使同杜门天辅泊乾，坐丙奇太阴，天丙飞伏；癸仪加地丙克入",
+   "judgment": "丙丁月不利，腊月丁丑尤甚；武官以杜门为官星，符使同临；乾为首，天辅文星，太阴吉神",
+   "result": "法夷败；补授广西提督、太子少保",
+   "chaojie": {
+    "jie": "谷雨",
+    "yuan": "下",
+    "dun": "阳",
+    "ju": 8,
+    "mode": "超神",
+    "run": false,
+    "dS": 6,
+    "group_term": "谷雨",
+    "p": 1,
+    "U_gz": "甲午"
+   },
+   "chaibu": {
+    "jie": "谷雨",
+    "yuan": "下",
+    "dun": "阳",
+    "ju": 8,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "谷雨",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 8,
+    "mode": "超神",
+    "run": false,
+    "dS": 6,
+    "group_term": "谷雨",
+    "p": 1,
+    "U_gz": "甲午"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-08",
+   "era": "甲申",
+   "gregorian_year": 1884,
+   "lunar": [
+    1884,
+    4,
+    4,
+    false
+   ],
+   "solar": [
+    1884,
+    4,
+    28
+   ],
+   "hour_branch": "卯",
+   "stated": {
+    "day_gz": "戊申",
+    "hour_gz": "乙卯",
+    "dun": "阳",
+    "ju": 8
+   },
+   "recalc": {
+    "day_gz": "戊申",
+    "hour_gz": "乙卯"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值符泊兑，坐六合乙奇；值使同杜门芮星泊中，九地加螣蛇，辛加丁，乙奇飞伏",
+   "judgment": "战有功；九地主土地；螣蛇虚花耗散，中五寄宫，甫报捷而卒于军；乙奇伏局外",
+   "result": "战有功，伤发卒于军",
+   "chaojie": {
+    "jie": "谷雨",
+    "yuan": "下",
+    "dun": "阳",
+    "ju": 8,
+    "mode": "超神",
+    "run": false,
+    "dS": 6,
+    "group_term": "谷雨",
+    "p": 1,
+    "U_gz": "甲午"
+   },
+   "chaibu": {
+    "jie": "谷雨",
+    "yuan": "下",
+    "dun": "阳",
+    "ju": 8,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "谷雨",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 8,
+    "mode": "超神",
+    "run": false,
+    "dS": 6,
+    "group_term": "谷雨",
+    "p": 1,
+    "U_gz": "甲午"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-09",
+   "era": "甲申",
+   "gregorian_year": 1884,
+   "lunar": [
+    1884,
+    4,
+    2,
+    false
+   ],
+   "solar": [
+    1884,
+    4,
+    26
+   ],
+   "hour_branch": "辰",
+   "stated": {
+    "day_gz": "丙午",
+    "hour_gz": "壬辰",
+    "dun": "阳",
+    "ju": 8
+   },
+   "recalc": {
+    "day_gz": "丙午",
+    "hour_gz": "壬辰"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "五不遇（时干克日干）；值符同杜门泊震，壬水生之，太阴照之，天蓬飞临生木；天庚飞临但气泄",
+   "judgment": "两载未接仗；但须防堵不必交锋；天丙暗伏，终吉",
+   "result": "后充总统，授柳庆镇",
+   "chaojie": {
+    "jie": "谷雨",
+    "yuan": "下",
+    "dun": "阳",
+    "ju": 8,
+    "mode": "超神",
+    "run": false,
+    "dS": 6,
+    "group_term": "谷雨",
+    "p": 1,
+    "U_gz": "甲午"
+   },
+   "chaibu": {
+    "jie": "谷雨",
+    "yuan": "下",
+    "dun": "阳",
+    "ju": 8,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "谷雨",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 8,
+    "mode": "超神",
+    "run": false,
+    "dS": 6,
+    "group_term": "谷雨",
+    "p": 1,
+    "U_gz": "甲午"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-10",
+   "era": "甲申",
+   "gregorian_year": 1884,
+   "lunar": [
+    1884,
+    10,
+    3,
+    false
+   ],
+   "solar": [
+    1884,
+    11,
+    20
+   ],
+   "hour_branch": "申",
+   "stated": {
+    "day_gz": "甲戌",
+    "hour_gz": "壬申",
+    "dun": "阴",
+    "ju": 3
+   },
+   "recalc": {
+    "day_gz": "甲戌",
+    "hour_gz": "壬申"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "时干壬为值符（主）泊艮；时支乙为值使（兵）泊巽；巽木克艮土；惊门克星，星克宫；白虎坐地；九天到",
+   "judgment": "惊疑反复、口舌凶残；凶不在外人而在主帅飞临；应乙酉日，自壬申顺数十四",
+   "result": "马厂兵勇遣散滋事，杀十四人",
+   "chaojie": {
+    "jie": "立冬",
+    "yuan": "下",
+    "dun": "阴",
+    "ju": 3,
+    "mode": "接气",
+    "run": false,
+    "dS": 12,
+    "group_term": "小雪",
+    "p": 2,
+    "U_gz": "甲子"
+   },
+   "chaibu": {
+    "jie": "立冬",
+    "yuan": "下",
+    "dun": "阴",
+    "ju": 3,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "立冬",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 3,
+    "mode": "接气",
+    "run": false,
+    "dS": 12,
+    "group_term": "小雪",
+    "p": 2,
+    "U_gz": "甲子"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-11",
+   "era": "乙酉",
+   "gregorian_year": 1885,
+   "lunar": [
+    1885,
+    1,
+    30,
+    false
+   ],
+   "solar": [
+    1885,
+    3,
+    16
+   ],
+   "hour_branch": "酉",
+   "stated": {
+    "day_gz": "庚午",
+    "hour_gz": "乙酉",
+    "dun": "阳",
+    "ju": 7
+   },
+   "recalc": {
+    "day_gz": "庚午",
+    "hour_gz": "乙酉"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值符同中门天英泊乾，庚加乙克入；值使同景门天辅泊坎，门受克；勾陈加螣蛇；乙奇暗伏加辛，龙逃走",
+   "judgment": "暗伤不能免；应酉日时，龙逃走亦在辛",
+   "result": "盛庆绂革职降教授",
+   "chaojie": {
+    "jie": "惊蛰",
+    "yuan": "中",
+    "dun": "阳",
+    "ju": 7,
+    "mode": "接气",
+    "run": false,
+    "dS": 10,
+    "group_term": "春分",
+    "p": 2,
+    "U_gz": "甲子"
+   },
+   "chaibu": {
+    "jie": "惊蛰",
+    "yuan": "中",
+    "dun": "阳",
+    "ju": 7,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "惊蛰",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 7,
+    "mode": "接气",
+    "run": false,
+    "dS": 10,
+    "group_term": "春分",
+    "p": 2,
+    "U_gz": "甲子"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-12",
+   "era": "乙酉",
+   "gregorian_year": 1885,
+   "lunar": [
+    1885,
+    2,
+    3,
+    false
+   ],
+   "solar": [
+    1885,
+    3,
+    19
+   ],
+   "hour_branch": "午",
+   "stated": {
+    "day_gz": "癸酉",
+    "hour_gz": "庚午",
+    "dun": "阳",
+    "ju": 7
+   },
+   "recalc": {
+    "day_gz": "癸酉",
+    "hour_gz": "戊午"
+   },
+   "date_match": true,
+   "hour_match": false,
+   "yongshen": "符使同泊兑，癸加戊天地合；开门官星同天心辛仪泊坎生宫；六合、乙奇同临",
+   "judgment": "得奇得门得星得神，全吉；坎为内界应速；应午日时",
+   "result": "二十四日甲午补授安仁县",
+   "chaojie": {
+    "jie": "惊蛰",
+    "yuan": "中",
+    "dun": "阳",
+    "ju": 7,
+    "mode": "接气",
+    "run": false,
+    "dS": 10,
+    "group_term": "春分",
+    "p": 2,
+    "U_gz": "甲子"
+   },
+   "chaibu": {
+    "jie": "惊蛰",
+    "yuan": "中",
+    "dun": "阳",
+    "ju": 7,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "惊蛰",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 7,
+    "mode": "接气",
+    "run": false,
+    "dS": 10,
+    "group_term": "春分",
+    "p": 2,
+    "U_gz": "甲子"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-13",
+   "era": "丙戌",
+   "gregorian_year": 1886,
+   "lunar": [
+    1886,
+    9,
+    16,
+    false
+   ],
+   "solar": [
+    1886,
+    10,
+    13
+   ],
+   "hour_branch": "午",
+   "stated": {
+    "day_gz": "丙午",
+    "hour_gz": "甲午",
+    "dun": "阴",
+    "ju": 3
+   },
+   "recalc": {
+    "day_gz": "丙午",
+    "hour_gz": "甲午"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "符使同泊离，辛加辛同临己；开门官星泊乾，六合加六合，丁奇加丁奇",
+   "judgment": "至吉；乾西北，应西北缺且速；丁奇应丁日时",
+   "result": "次日丁未署荆州府",
+   "chaojie": {
+    "jie": "寒露",
+    "yuan": "下",
+    "dun": "阴",
+    "ju": 3,
+    "mode": "超神",
+    "run": false,
+    "dS": 7,
+    "group_term": "寒露",
+    "p": 1,
+    "U_gz": "甲午"
+   },
+   "chaibu": {
+    "jie": "寒露",
+    "yuan": "下",
+    "dun": "阴",
+    "ju": 3,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "寒露",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 3,
+    "mode": "超神",
+    "run": false,
+    "dS": 7,
+    "group_term": "寒露",
+    "p": 1,
+    "U_gz": "甲午"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-14",
+   "era": "丁亥",
+   "gregorian_year": 1887,
+   "lunar": [
+    1887,
+    4,
+    17,
+    false
+   ],
+   "solar": [
+    1887,
+    5,
+    9
+   ],
+   "hour_branch": "巳",
+   "stated": {
+    "day_gz": "甲戌",
+    "hour_gz": "己巳",
+    "dun": "阳",
+    "ju": 7
+   },
+   "recalc": {
+    "day_gz": "甲戌",
+    "hour_gz": "己巳"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值符同伤门泊兑，门受宫克，坐螣蛇；值使同惊门泊震，门迫，勾陈飞临；壬加癸生宫，己暗克；太常吉神",
+   "judgment": "暗中勾绞惊疑；本年平安，终难全吉；壬与丁合化，己为值使",
+   "result": "次年四月丁巳开缺送部引见",
+   "chaojie": {
+    "jie": "立夏",
+    "yuan": "下",
+    "dun": "阳",
+    "ju": 7,
+    "mode": "超神",
+    "run": false,
+    "dS": 7,
+    "group_term": "立夏",
+    "p": 1,
+    "U_gz": "甲子"
+   },
+   "chaibu": {
+    "jie": "立夏",
+    "yuan": "下",
+    "dun": "阳",
+    "ju": 7,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "立夏",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 7,
+    "mode": "超神",
+    "run": false,
+    "dS": 7,
+    "group_term": "立夏",
+    "p": 1,
+    "U_gz": "甲子"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-15",
+   "era": "丁亥",
+   "gregorian_year": 1887,
+   "lunar": [
+    1887,
+    4,
+    8,
+    true
+   ],
+   "solar": [
+    1887,
+    5,
+    30
+   ],
+   "hour_branch": "巳",
+   "stated": {
+    "day_gz": "乙未",
+    "hour_gz": "辛巳",
+    "dun": "阳",
+    "ju": 5
+   },
+   "recalc": {
+    "day_gz": "乙未",
+    "hour_gz": "辛巳"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "天芮病神泊巽受宫克；天辛暗伏加乙成虎猖狂；年命日干庚同死门飞入离，庚被火克，门受火生",
+   "judgment": "病减而终不吉",
+   "result": "初八至十一大减，十二日酉时逝",
+   "chaojie": {
+    "jie": "芒种",
+    "yuan": "上",
+    "dun": "阳",
+    "ju": 6,
+    "mode": "超神",
+    "run": true,
+    "dS": 8,
+    "group_term": "芒种",
+    "p": 1,
+    "U_gz": "甲午"
+   },
+   "chaibu": {
+    "jie": "小满",
+    "yuan": "上",
+    "dun": "阳",
+    "ju": 5,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "芒种",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 6,
+    "mode": "超神",
+    "run": true,
+    "dS": 8,
+    "group_term": "芒种",
+    "p": 1,
+    "U_gz": "甲午"
+   },
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": true,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-16",
+   "era": "戊子",
+   "gregorian_year": 1888,
+   "lunar": [
+    1888,
+    9,
+    3,
+    false
+   ],
+   "solar": [
+    1888,
+    10,
+    7
+   ],
+   "hour_branch": "酉",
+   "stated": {
+    "day_gz": "辛亥",
+    "hour_gz": "丁酉",
+    "dun": "阴",
+    "ju": 7
+   },
+   "recalc": {
+    "day_gz": "辛亥",
+    "hour_gz": "丁酉"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值符主考、值使帘官、辛日干士子、丁奇文章同聚坎一宫；杜门天辅同临",
+   "judgment": "全美格；杜门属四，受坎生，应中四人",
+   "result": "中四人（第二、第六、散榜二）",
+   "chaojie": {
+    "jie": "寒露",
+    "yuan": "上",
+    "dun": "阴",
+    "ju": 6,
+    "mode": "超神",
+    "run": false,
+    "dS": 3,
+    "group_term": "寒露",
+    "p": 0,
+    "U_gz": "己酉"
+   },
+   "chaibu": {
+    "jie": "秋分",
+    "yuan": "上",
+    "dun": "阴",
+    "ju": 7,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "寒露",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 6,
+    "mode": "超神",
+    "run": false,
+    "dS": 3,
+    "group_term": "寒露",
+    "p": 0,
+    "U_gz": "己酉"
+   },
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": true,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-17",
+   "era": "戊子",
+   "gregorian_year": 1888,
+   "lunar": [
+    1888,
+    9,
+    7,
+    false
+   ],
+   "solar": [
+    1888,
+    10,
+    11
+   ],
+   "hour_branch": "戌",
+   "stated": {
+    "day_gz": "乙卯",
+    "hour_gz": "丙戌",
+    "dun": "阴",
+    "ju": 9
+   },
+   "recalc": {
+    "day_gz": "乙卯",
+    "hour_gz": "丙戌"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值符主考泊坤，庚加丙太白入荧伏干格；值使帘官泊中，坐太阴乙奇；丙值符暗伏",
+   "judgment": "中则定有；中五半阴半阳，只中副榜",
+   "result": "仅中副榜一人",
+   "chaojie": {
+    "jie": "寒露",
+    "yuan": "中",
+    "dun": "阴",
+    "ju": 9,
+    "mode": "超神",
+    "run": false,
+    "dS": 3,
+    "group_term": "寒露",
+    "p": 0,
+    "U_gz": "己酉"
+   },
+   "chaibu": {
+    "jie": "寒露",
+    "yuan": "下",
+    "dun": "阴",
+    "ju": 3,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "寒露",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 9,
+    "mode": "超神",
+    "run": false,
+    "dS": 3,
+    "group_term": "寒露",
+    "p": 0,
+    "U_gz": "己酉"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": false,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-18",
+   "era": "己丑",
+   "gregorian_year": 1889,
+   "lunar": [
+    1889,
+    3,
+    7,
+    false
+   ],
+   "solar": [
+    1889,
+    4,
+    6
+   ],
+   "hour_branch": "巳",
+   "stated": {
+    "day_gz": "壬子",
+    "hour_gz": "乙巳",
+    "dun": "阳",
+    "ju": 4
+   },
+   "recalc": {
+    "day_gz": "壬子",
+    "hour_gz": "乙巳"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值符泊震，乙奇升殿得禄，天壬生之；值使泊离，乙奇暗伏生宫，震木生离火",
+   "judgment": "符使相生，木火通明，官星显耀，升迁不次；乙为日奇应太阳",
+   "result": "是日巳时太阳大现；升迁应验",
+   "chaojie": {
+    "jie": "清明",
+    "yuan": "上",
+    "dun": "阳",
+    "ju": 4,
+    "mode": "超神",
+    "run": false,
+    "dS": 1,
+    "group_term": "清明",
+    "p": 0,
+    "U_gz": "己酉"
+   },
+   "chaibu": {
+    "jie": "清明",
+    "yuan": "下",
+    "dun": "阳",
+    "ju": 7,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "清明",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 4,
+    "mode": "超神",
+    "run": false,
+    "dS": 1,
+    "group_term": "清明",
+    "p": 0,
+    "U_gz": "己酉"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": false,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-19",
+   "era": "庚寅",
+   "gregorian_year": 1890,
+   "lunar": [
+    1890,
+    10,
+    1,
+    false
+   ],
+   "solar": [
+    1890,
+    11,
+    12
+   ],
+   "hour_branch": "辰",
+   "stated": {
+    "day_gz": "丁酉",
+    "hour_gz": "甲辰",
+    "dun": "阴",
+    "ju": 6
+   },
+   "recalc": {
+    "day_gz": "丁酉",
+    "hour_gz": "甲辰"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "甲辰遁壬，符使同伏坤，受死门芮星重重土克",
+   "judgment": "卒于官之象",
+   "result": "十二月初四戊辰时卒于署",
+   "chaojie": {
+    "jie": "立冬",
+    "yuan": "上",
+    "dun": "阴",
+    "ju": 6,
+    "mode": "接气",
+    "run": false,
+    "dS": 13,
+    "group_term": "小雪",
+    "p": 2,
+    "U_gz": "甲午"
+   },
+   "chaibu": {
+    "jie": "立冬",
+    "yuan": "上",
+    "dun": "阴",
+    "ju": 6,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "立冬",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 6,
+    "mode": "接气",
+    "run": false,
+    "dS": 13,
+    "group_term": "小雪",
+    "p": 2,
+    "U_gz": "甲午"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-20",
+   "era": "庚寅",
+   "gregorian_year": 1890,
+   "lunar": [
+    1890,
+    12,
+    4,
+    false
+   ],
+   "solar": [
+    1891,
+    1,
+    13
+   ],
+   "hour_branch": "辰",
+   "stated": {
+    "day_gz": "己亥",
+    "hour_gz": "戊辰",
+    "dun": "阳",
+    "ju": 8
+   },
+   "recalc": {
+    "day_gz": "己亥",
+    "hour_gz": "戊辰"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值符泊艮内界，戊加戊；值使泊震内界，壬加壬；开门官星泊坎内界秉令，太阴加太阴；庚加庚助开门；丙奇暗伏",
+   "judgment": "福力猛速；官星显",
+   "result": "黄藩台是时病故出缺，次日升署藩篆",
+   "chaojie": {
+    "jie": "小寒",
+    "yuan": "中",
+    "dun": "阳",
+    "ju": 8,
+    "mode": "接气",
+    "run": false,
+    "dS": 12,
+    "group_term": "大寒",
+    "p": 2,
+    "U_gz": "甲午"
+   },
+   "chaibu": {
+    "jie": "小寒",
+    "yuan": "中",
+    "dun": "阳",
+    "ju": 8,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "小寒",
+    "yuan": "中",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 8,
+    "mode": "接气",
+    "run": false,
+    "dS": 12,
+    "group_term": "大寒",
+    "p": 2,
+    "U_gz": "甲午"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-21",
+   "era": "壬辰",
+   "gregorian_year": 1892,
+   "lunar": [
+    1892,
+    7,
+    7,
+    false
+   ],
+   "solar": [
+    1892,
+    8,
+    28
+   ],
+   "hour_branch": "酉",
+   "stated": {
+    "day_gz": "壬辰",
+    "hour_gz": "己酉",
+    "dun": "阴",
+    "ju": 7
+   },
+   "recalc": {
+    "day_gz": "壬辰",
+    "hour_gz": "己酉"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值使泊兑，辛加壬，天辛秉；天芮胎神泊中，癸仪螣蛇同临",
+   "judgment": "辛亥时必生；癸阴、螣蛇阴神，应是女喜",
+   "result": "亥正生女",
+   "chaojie": {
+    "jie": "处暑",
+    "yuan": "下",
+    "dun": "阴",
+    "ju": 7,
+    "mode": "超神",
+    "run": false,
+    "dS": 8,
+    "group_term": "处暑",
+    "p": 1,
+    "U_gz": "己卯"
+   },
+   "chaibu": {
+    "jie": "处暑",
+    "yuan": "下",
+    "dun": "阴",
+    "ju": 7,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "处暑",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 7,
+    "mode": "超神",
+    "run": false,
+    "dS": 8,
+    "group_term": "处暑",
+    "p": 1,
+    "U_gz": "己卯"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-22",
+   "era": "壬辰",
+   "gregorian_year": 1892,
+   "lunar": [
+    1892,
+    7,
+    9,
+    false
+   ],
+   "solar": [
+    1892,
+    8,
+    30
+   ],
+   "hour_branch": "卯",
+   "stated": {
+    "day_gz": "甲午",
+    "hour_gz": "丁卯",
+    "dun": "阴",
+    "ju": 1
+   },
+   "recalc": {
+    "day_gz": "甲午",
+    "hour_gz": "丁卯"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值使泊兑，壬加辛；天庚在坤加乙",
+   "judgment": "初十乙未辛巳时必过；庚格临乙，值使在辛",
+   "result": "初十巳正到；罗氏通书作阴九局，讹",
+   "chaojie": {
+    "jie": "白露",
+    "yuan": "上",
+    "dun": "阴",
+    "ju": 9,
+    "mode": "超神",
+    "run": false,
+    "dS": 8,
+    "group_term": "白露",
+    "p": 1,
+    "U_gz": "甲午"
+   },
+   "chaibu": {
+    "jie": "处暑",
+    "yuan": "上",
+    "dun": "阴",
+    "ju": 1,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "白露",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 9,
+    "mode": "超神",
+    "run": false,
+    "dS": 8,
+    "group_term": "白露",
+    "p": 1,
+    "U_gz": "甲午"
+   },
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": true,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-23",
+   "era": "乙酉",
+   "gregorian_year": 1885,
+   "lunar": [
+    1885,
+    8,
+    8,
+    false
+   ],
+   "solar": [
+    1885,
+    9,
+    16
+   ],
+   "hour_branch": "辰",
+   "stated": {
+    "day_gz": "己卯",
+    "hour_gz": "戊辰",
+    "dun": "阴",
+    "ju": 9
+   },
+   "recalc": {
+    "day_gz": "甲戌",
+    "hour_gz": "戊辰"
+   },
+   "date_match": false,
+   "hour_match": true,
+   "yongshen": "值符在离；值使同景门泊中，太阴照；庚格在兑，天地同临比和",
+   "judgment": "本日庚午时必到",
+   "result": "午时果到",
+   "chaojie": {
+    "jie": "白露",
+    "yuan": "下",
+    "dun": "阴",
+    "ju": 6,
+    "mode": "超神",
+    "run": false,
+    "dS": 1,
+    "group_term": "白露",
+    "p": 0,
+    "U_gz": "甲子"
+   },
+   "chaibu": {
+    "jie": "白露",
+    "yuan": "下",
+    "dun": "阴",
+    "ju": 6,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "白露",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 6,
+    "mode": "超神",
+    "run": false,
+    "dS": 1,
+    "group_term": "白露",
+    "p": 0,
+    "U_gz": "甲子"
+   },
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": false,
+   "ju_match_v2": false
+  },
+  {
+   "id": "QZG-24",
+   "era": "乙酉",
+   "gregorian_year": 1885,
+   "lunar": [
+    1885,
+    3,
+    20,
+    false
+   ],
+   "solar": [
+    1885,
+    5,
+    4
+   ],
+   "hour_branch": "未",
+   "stated": {
+    "day_gz": "己未",
+    "hour_gz": "辛未",
+    "dun": "阳",
+    "ju": 8
+   },
+   "recalc": {
+    "day_gz": "己未",
+    "hour_gz": "辛未"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值使泊乾，生门飞临乾；勾陈加九地",
+   "judgment": "体圆色白，外白内黄，物有相连",
+   "result": "碗盖盛鸡卵",
+   "chaojie": {
+    "jie": "谷雨",
+    "yuan": "下",
+    "dun": "阳",
+    "ju": 8,
+    "mode": "接气",
+    "run": false,
+    "dS": 11,
+    "group_term": "立夏",
+    "p": 2,
+    "U_gz": "己酉"
+   },
+   "chaibu": {
+    "jie": "谷雨",
+    "yuan": "下",
+    "dun": "阳",
+    "ju": 8,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "谷雨",
+    "yuan": "下",
+    "run_yuan": null,
+    "dun": "阳",
+    "ju": 8,
+    "mode": "接气",
+    "run": false,
+    "dS": 11,
+    "group_term": "立夏",
+    "p": 2,
+    "U_gz": "己酉"
+   },
+   "ju_match_chaojie": true,
+   "ju_match_chaibu": true,
+   "ju_match_v2": true
+  },
+  {
+   "id": "QZG-25",
+   "era": "光绪庚辰",
+   "gregorian_year": 1880,
+   "lunar": [
+    1880,
+    9,
+    14,
+    false
+   ],
+   "solar": [
+    1880,
+    10,
+    17
+   ],
+   "hour_branch": "寅",
+   "stated": {
+    "day_gz": "己卯",
+    "hour_gz": "丙寅",
+    "dun": "阴",
+    "ju": 3
+   },
+   "recalc": {
+    "day_gz": "己卯",
+    "hour_gz": "丙寅"
+   },
+   "date_match": true,
+   "hour_match": true,
+   "yongshen": "值符（主）泊中，戊加丙青龙回首，九地；值使（贼）泊坎，宫受我克，庚坐地，白虎同伤门，丙暗伏加庚成荧入白",
+   "judgment": "全吉；荧入白兮贼即去，大兵一到即平",
+   "result": "贼首自缢，余党悉降",
+   "chaojie": {
+    "jie": "霜降",
+    "yuan": "上",
+    "dun": "阴",
+    "ju": 5,
+    "mode": "超神",
+    "run": false,
+    "dS": 6,
+    "group_term": "霜降",
+    "p": 1,
+    "U_gz": "己卯"
+   },
+   "chaibu": {
+    "jie": "寒露",
+    "yuan": "上",
+    "dun": "阴",
+    "ju": 6,
+    "mode": "拆补(下残局)"
+   },
+   "v2": {
+    "jie": "霜降",
+    "yuan": "上",
+    "run_yuan": null,
+    "dun": "阴",
+    "ju": 5,
+    "mode": "超神",
+    "run": false,
+    "dS": 6,
+    "group_term": "霜降",
+    "p": 1,
+    "U_gz": "己卯"
+   },
+   "ju_match_chaojie": false,
+   "ju_match_chaibu": false,
+   "ju_match_v2": false
+  }
+ ]
+}

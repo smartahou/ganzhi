@@ -1,0 +1,466 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "source": "协纪卷10六等原文 + 2024日课",
+  "scope": "六等候选形式化；G/X权重为研究者设定，不是原典数值",
+  "warning": "不作现实吉凶预测；只比较规则结构与事项分辨率。"
+ },
+ "six_grades_text": "上吉足胜凶从宜不从忌；上次吉足抵凶遇德从宜不从忌不遇从宜亦从忌；中等吉不抵凶遇德从宜不从忌不遇从忌不从宜；中次凶胜于吉遇德从宜亦从忌不遇从忌不从宜；其下凶又逢凶遇德从忌不从宜不遇诸事皆忌；最下凶叠大凶遇德仍诸事皆忌。",
+ "schemes": {
+  "tiered_max": {
+   "outcome_distribution": {
+    "祭祀": {
+     "混": 57,
+     "不可": 198,
+     "可": 111
+    },
+    "嫁娶": {
+     "可": 133,
+     "不可": 217,
+     "混": 16
+    },
+    "修造动土": {
+     "混": 30,
+     "不可": 199,
+     "可": 137
+    },
+    "出行": {
+     "可": 82,
+     "不可": 237,
+     "混": 47
+    },
+    "安葬": {
+     "混": 24,
+     "不可": 263,
+     "可": 79
+    }
+   },
+   "same_day_flip_days": 127,
+   "same_day_flip_rate": 0.347,
+   "jaccard": {
+    "pairwise": {
+     "祭祀|嫁娶": 0.506,
+     "祭祀|修造动土": 0.771,
+     "祭祀|出行": 0.582,
+     "祭祀|安葬": 0.638,
+     "嫁娶|修造动土": 0.627,
+     "嫁娶|出行": 0.617,
+     "嫁娶|安葬": 0.504,
+     "修造动土|出行": 0.48,
+     "修造动土|安葬": 0.51,
+     "出行|安葬": 0.695
+    },
+    "mean": 0.593
+   },
+   "compare_strict": {
+    "祭祀": {
+     "six_yes": 111,
+     "six_mix": 57,
+     "strict_yes": 125,
+     "six_yes_strict_no": 24,
+     "six_no_strict_yes": 38,
+     "six_mix_strict_yes": 38
+    },
+    "嫁娶": {
+     "six_yes": 133,
+     "six_mix": 16,
+     "strict_yes": 102,
+     "six_yes_strict_no": 31,
+     "six_no_strict_yes": 0,
+     "six_mix_strict_yes": 0
+    },
+    "修造动土": {
+     "six_yes": 137,
+     "six_mix": 30,
+     "strict_yes": 118,
+     "six_yes_strict_no": 30,
+     "six_no_strict_yes": 11,
+     "six_mix_strict_yes": 11
+    },
+    "出行": {
+     "six_yes": 82,
+     "six_mix": 47,
+     "strict_yes": 82,
+     "six_yes_strict_no": 31,
+     "six_no_strict_yes": 31,
+     "six_mix_strict_yes": 31
+    },
+    "安葬": {
+     "six_yes": 79,
+     "six_mix": 24,
+     "strict_yes": 57,
+     "six_yes_strict_no": 22,
+     "six_no_strict_yes": 0,
+     "six_mix_strict_yes": 0
+    }
+   }
+  },
+  "tiered_sum": {
+   "outcome_distribution": {
+    "祭祀": {
+     "混": 52,
+     "不可": 203,
+     "可": 111
+    },
+    "嫁娶": {
+     "可": 132,
+     "不可": 222,
+     "混": 12
+    },
+    "修造动土": {
+     "混": 27,
+     "不可": 200,
+     "可": 139
+    },
+    "出行": {
+     "可": 77,
+     "不可": 247,
+     "混": 42
+    },
+    "安葬": {
+     "混": 16,
+     "不可": 277,
+     "可": 73
+    }
+   },
+   "same_day_flip_days": 142,
+   "same_day_flip_rate": 0.388,
+   "jaccard": {
+    "pairwise": {
+     "祭祀|嫁娶": 0.482,
+     "祭祀|修造动土": 0.761,
+     "祭祀|出行": 0.528,
+     "祭祀|安葬": 0.586,
+     "嫁娶|修造动土": 0.594,
+     "嫁娶|出行": 0.583,
+     "嫁娶|安葬": 0.464,
+     "修造动土|出行": 0.43,
+     "修造动土|安葬": 0.462,
+     "出行|安葬": 0.667
+    },
+    "mean": 0.556
+   },
+   "compare_strict": {
+    "祭祀": {
+     "six_yes": 111,
+     "six_mix": 52,
+     "strict_yes": 125,
+     "six_yes_strict_no": 24,
+     "six_no_strict_yes": 38,
+     "six_mix_strict_yes": 38
+    },
+    "嫁娶": {
+     "six_yes": 132,
+     "six_mix": 12,
+     "strict_yes": 102,
+     "six_yes_strict_no": 30,
+     "six_no_strict_yes": 0,
+     "six_mix_strict_yes": 0
+    },
+    "修造动土": {
+     "six_yes": 139,
+     "six_mix": 27,
+     "strict_yes": 118,
+     "six_yes_strict_no": 32,
+     "six_no_strict_yes": 11,
+     "six_mix_strict_yes": 11
+    },
+    "出行": {
+     "six_yes": 77,
+     "six_mix": 42,
+     "strict_yes": 82,
+     "six_yes_strict_no": 26,
+     "six_no_strict_yes": 31,
+     "six_mix_strict_yes": 31
+    },
+    "安葬": {
+     "six_yes": 73,
+     "six_mix": 16,
+     "strict_yes": 57,
+     "six_yes_strict_no": 16,
+     "six_no_strict_yes": 0,
+     "six_mix_strict_yes": 0
+    }
+   }
+  },
+  "equal_max": {
+   "outcome_distribution": {
+    "祭祀": {
+     "混": 90,
+     "不可": 192,
+     "可": 84
+    },
+    "嫁娶": {
+     "可": 90,
+     "不可": 214,
+     "混": 62
+    },
+    "修造动土": {
+     "混": 89,
+     "不可": 193,
+     "可": 84
+    },
+    "出行": {
+     "可": 90,
+     "不可": 234,
+     "混": 42
+    },
+    "安葬": {
+     "混": 31,
+     "不可": 257,
+     "可": 78
+    }
+   },
+   "same_day_flip_days": 129,
+   "same_day_flip_rate": 0.3525,
+   "jaccard": {
+    "pairwise": {
+     "祭祀|嫁娶": 0.812,
+     "祭祀|修造动土": 1.0,
+     "祭祀|出行": 0.812,
+     "祭祀|安葬": 0.929,
+     "嫁娶|修造动土": 0.812,
+     "嫁娶|出行": 1.0,
+     "嫁娶|安葬": 0.75,
+     "修造动土|出行": 0.812,
+     "修造动土|安葬": 0.929,
+     "出行|安葬": 0.75
+    },
+    "mean": 0.861
+   },
+   "compare_strict": {
+    "祭祀": {
+     "six_yes": 84,
+     "six_mix": 90,
+     "strict_yes": 125,
+     "six_yes_strict_no": 32,
+     "six_no_strict_yes": 73,
+     "six_mix_strict_yes": 73
+    },
+    "嫁娶": {
+     "six_yes": 90,
+     "six_mix": 62,
+     "strict_yes": 102,
+     "six_yes_strict_no": 39,
+     "six_no_strict_yes": 51,
+     "six_mix_strict_yes": 51
+    },
+    "修造动土": {
+     "six_yes": 84,
+     "six_mix": 89,
+     "strict_yes": 118,
+     "six_yes_strict_no": 38,
+     "six_no_strict_yes": 72,
+     "six_mix_strict_yes": 72
+    },
+    "出行": {
+     "six_yes": 90,
+     "six_mix": 42,
+     "strict_yes": 82,
+     "six_yes_strict_no": 39,
+     "six_no_strict_yes": 31,
+     "six_mix_strict_yes": 31
+    },
+    "安葬": {
+     "six_yes": 78,
+     "six_mix": 31,
+     "strict_yes": 57,
+     "six_yes_strict_no": 29,
+     "six_no_strict_yes": 8,
+     "six_mix_strict_yes": 8
+    }
+   }
+  },
+  "equal_sum": {
+   "outcome_distribution": {
+    "祭祀": {
+     "混": 83,
+     "不可": 188,
+     "可": 95
+    },
+    "嫁娶": {
+     "可": 91,
+     "不可": 212,
+     "混": 63
+    },
+    "修造动土": {
+     "混": 74,
+     "不可": 178,
+     "可": 114
+    },
+    "出行": {
+     "可": 82,
+     "不可": 235,
+     "混": 49
+    },
+    "安葬": {
+     "混": 38,
+     "不可": 257,
+     "可": 71
+    }
+   },
+   "same_day_flip_days": 140,
+   "same_day_flip_rate": 0.3825,
+   "jaccard": {
+    "pairwise": {
+     "祭祀|嫁娶": 0.632,
+     "祭祀|修造动土": 0.756,
+     "祭祀|出行": 0.654,
+     "祭祀|安葬": 0.747,
+     "嫁娶|修造动土": 0.589,
+     "嫁娶|出行": 0.901,
+     "嫁娶|安葬": 0.653,
+     "修造动土|出行": 0.556,
+     "修造动土|安葬": 0.595,
+     "出行|安葬": 0.719
+    },
+    "mean": 0.68
+   },
+   "compare_strict": {
+    "祭祀": {
+     "six_yes": 95,
+     "six_mix": 83,
+     "strict_yes": 125,
+     "six_yes_strict_no": 27,
+     "six_no_strict_yes": 57,
+     "six_mix_strict_yes": 57
+    },
+    "嫁娶": {
+     "six_yes": 91,
+     "six_mix": 63,
+     "strict_yes": 102,
+     "six_yes_strict_no": 31,
+     "six_no_strict_yes": 42,
+     "six_mix_strict_yes": 42
+    },
+    "修造动土": {
+     "six_yes": 114,
+     "six_mix": 74,
+     "strict_yes": 118,
+     "six_yes_strict_no": 33,
+     "six_no_strict_yes": 37,
+     "six_mix_strict_yes": 37
+    },
+    "出行": {
+     "six_yes": 82,
+     "six_mix": 49,
+     "strict_yes": 82,
+     "six_yes_strict_no": 31,
+     "six_no_strict_yes": 31,
+     "six_mix_strict_yes": 31
+    },
+    "安葬": {
+     "six_yes": 71,
+     "six_mix": 38,
+     "strict_yes": 57,
+     "six_yes_strict_no": 22,
+     "six_no_strict_yes": 8,
+     "six_mix_strict_yes": 8
+    }
+   }
+  },
+  "de_heavy_max": {
+   "outcome_distribution": {
+    "祭祀": {
+     "混": 55,
+     "不可": 192,
+     "可": 119
+    },
+    "嫁娶": {
+     "可": 141,
+     "不可": 214,
+     "混": 11
+    },
+    "修造动土": {
+     "混": 28,
+     "不可": 193,
+     "可": 145
+    },
+    "出行": {
+     "可": 90,
+     "不可": 234,
+     "混": 42
+    },
+    "安葬": {
+     "混": 23,
+     "不可": 257,
+     "可": 86
+    }
+   },
+   "same_day_flip_days": 129,
+   "same_day_flip_rate": 0.3525,
+   "jaccard": {
+    "pairwise": {
+     "祭祀|嫁娶": 0.52,
+     "祭祀|修造动土": 0.784,
+     "祭祀|出行": 0.595,
+     "祭祀|安葬": 0.653,
+     "嫁娶|修造动土": 0.634,
+     "嫁娶|出行": 0.638,
+     "嫁娶|安葬": 0.513,
+     "修造动土|出行": 0.497,
+     "修造动土|安葬": 0.53,
+     "出行|安葬": 0.692
+    },
+    "mean": 0.606
+   },
+   "compare_strict": {
+    "祭祀": {
+     "six_yes": 119,
+     "six_mix": 55,
+     "strict_yes": 125,
+     "six_yes_strict_no": 32,
+     "six_no_strict_yes": 38,
+     "six_mix_strict_yes": 38
+    },
+    "嫁娶": {
+     "six_yes": 141,
+     "six_mix": 11,
+     "strict_yes": 102,
+     "six_yes_strict_no": 39,
+     "six_no_strict_yes": 0,
+     "six_mix_strict_yes": 0
+    },
+    "修造动土": {
+     "six_yes": 145,
+     "six_mix": 28,
+     "strict_yes": 118,
+     "six_yes_strict_no": 38,
+     "six_no_strict_yes": 11,
+     "six_mix_strict_yes": 11
+    },
+    "出行": {
+     "six_yes": 90,
+     "six_mix": 42,
+     "strict_yes": 82,
+     "six_yes_strict_no": 39,
+     "six_no_strict_yes": 31,
+     "six_mix_strict_yes": 31
+    },
+    "安葬": {
+     "six_yes": 86,
+     "six_mix": 23,
+     "strict_yes": 57,
+     "six_yes_strict_no": 29,
+     "six_no_strict_yes": 0,
+     "six_mix_strict_yes": 0
+    }
+   }
+  }
+ },
+ "congzhong_vs_congduo": {
+  "note": "tiered_max=从重（取最重神），tiered_sum=从多（累加）。原典只说各从重论，未给统一加法公式。",
+  "max_flip": 0.347,
+  "sum_flip": 0.388,
+  "max_jaccard": 0.593,
+  "sum_jaccard": 0.556
+ },
+ "jaccard_comparison": {
+  "strict_mean": 0.457,
+  "six_tiered_max": 0.593,
+  "six_tiered_sum": 0.556,
+  "six_equal_max": 0.861,
+  "six_equal_sum": 0.68,
+  "six_de_heavy": 0.606
+ }
+}

@@ -468,14 +468,14 @@ for dun in ("阳", "阴"):
          "by_delta": {}}
     for A in range(1, 10):
         for delta in range(1, 9):
-            B = ((A - 1 + delta) % 9) + 1
+            Bju = ((A - 1 + delta) % 9) + 1
             cnt = {"n": 0, "door_inv": 0, "star_inv": 0, "god_inv": 0}
             for hour in HOURS:
-                pa = plate(dun, A, hour); pb = plate(dun, B, hour)
+                pa = plate(dun, A, hour); pb = plate(dun, Bju, hour)
                 da = door_layout(pa["zs_door"], pa["Pf"]) if pa["Pf"] != 5 else door_layout(pa["zs_door"], 2)
                 db = door_layout(pb["zs_door"], pb["Pf"]) if pb["Pf"] != 5 else door_layout(pb["zs_door"], 2)
-                sa = star_layout(dun, A, hour); sb = star_layout(dun, B, hour)
-                ga = god_layout(dun, A, hour); gb = god_layout(dun, B, hour)
+                sa = star_layout(dun, A, hour); sb = star_layout(dun, Bju, hour)
+                ga = god_layout(dun, A, hour); gb = god_layout(dun, Bju, hour)
                 cnt["n"] += 1
                 cnt["door_inv"] += (da == db)
                 cnt["star_inv"] += (sa == sb)

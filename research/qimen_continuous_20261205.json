@@ -1,0 +1,2655 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "source": "《遁甲演义》卷一超神接气置闰诀；15日闰见“自甲午至戊申，计十五日，重复大雪节”。",
+  "scope": "5日闰 vs 15日闰；阈值8/9/10；连续回看；拆补对照；2024–2043 差异；层级传播。",
+  "warning": "29例使用原典节气覆盖，属规则复现，不是独立历算验证。1346例仍单独列出，不归因历法。"
+ },
+ "validation": {
+  "n": 29,
+  "by_config": {
+   "run5_th8": {
+    "match": 28,
+    "n": 29
+   },
+   "run5_th9": {
+    "match": 27,
+    "n": 29
+   },
+   "run5_th10": {
+    "match": 27,
+    "n": 29
+   },
+   "run15_th8": {
+    "match": 25,
+    "n": 29
+   },
+   "run15_th9": {
+    "match": 25,
+    "n": 29
+   },
+   "run15_th10": {
+    "match": 25,
+    "n": 29
+   }
+  },
+  "rows": [
+   {
+    "input_lunar": [
+     1596,
+     1,
+     9,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     6
+    ],
+    "gz": "丙子",
+    "expected": {
+     "ju": 2,
+     "yuan": "下"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1596,
+     1,
+     10,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     7
+    ],
+    "gz": "丁丑",
+    "expected": {
+     "ju": 2,
+     "yuan": "下"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1596,
+     1,
+     11,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     8
+    ],
+    "gz": "戊寅",
+    "expected": {
+     "ju": 2,
+     "yuan": "下"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1596,
+     1,
+     12,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     9
+    ],
+    "gz": "己卯",
+    "expected": {
+     "ju": 8,
+     "yuan": "上"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "立春",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "立春",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "立春",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "立春",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "立春",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "立春",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1596,
+     1,
+     17,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     14
+    ],
+    "gz": "甲申",
+    "expected": {
+     "ju": 5,
+     "yuan": "中"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "立春",
+      "yuan": "中",
+      "ju": 5,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "立春",
+      "yuan": "中",
+      "ju": 5,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "立春",
+      "yuan": "中",
+      "ju": 5,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "立春",
+      "yuan": "中",
+      "ju": 5,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "立春",
+      "yuan": "中",
+      "ju": 5,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "立春",
+      "yuan": "中",
+      "ju": 5,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1596,
+     1,
+     22,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     19
+    ],
+    "gz": "己丑",
+    "expected": {
+     "ju": 2,
+     "yuan": "下"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "立春",
+      "yuan": "下",
+      "ju": 2,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1596,
+     1,
+     24,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     21
+    ],
+    "gz": "辛卯",
+    "expected": {
+     "ju": 3,
+     "yuan": "下"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "雨水",
+      "yuan": "下",
+      "ju": 3,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "雨水",
+      "yuan": "下",
+      "ju": 3,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "雨水",
+      "yuan": "下",
+      "ju": 3,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "雨水",
+      "yuan": "下",
+      "ju": 3,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "雨水",
+      "yuan": "下",
+      "ju": 3,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "雨水",
+      "yuan": "下",
+      "ju": 3,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1596,
+     1,
+     27,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     24
+    ],
+    "gz": "甲午",
+    "expected": {
+     "ju": 9,
+     "yuan": "上"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "雨水",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "雨水",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "雨水",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "雨水",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "雨水",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "雨水",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1596,
+     2,
+     2,
+     false
+    ],
+    "solar": [
+     1596,
+     2,
+     29
+    ],
+    "gz": "己亥",
+    "expected": {
+     "ju": 6,
+     "yuan": "中"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "雨水",
+      "yuan": "中",
+      "ju": 6,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "雨水",
+      "yuan": "中",
+      "ju": 6,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "雨水",
+      "yuan": "中",
+      "ju": 6,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "雨水",
+      "yuan": "中",
+      "ju": 6,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "雨水",
+      "yuan": "中",
+      "ju": 6,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "雨水",
+      "yuan": "中",
+      "ju": 6,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1596,
+     2,
+     7,
+     false
+    ],
+    "solar": [
+     1596,
+     3,
+     5
+    ],
+    "gz": "甲辰",
+    "expected": {
+     "ju": 3,
+     "yuan": "下"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "雨水",
+      "yuan": "下",
+      "ju": 3,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "雨水",
+      "yuan": "下",
+      "ju": 3,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "雨水",
+      "yuan": "下",
+      "ju": 3,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "雨水",
+      "yuan": "下",
+      "ju": 3,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "雨水",
+      "yuan": "下",
+      "ju": 3,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "雨水",
+      "yuan": "下",
+      "ju": 3,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1596,
+     2,
+     9,
+     false
+    ],
+    "solar": [
+     1596,
+     3,
+     7
+    ],
+    "gz": "丙午",
+    "expected": {
+     "ju": 4,
+     "yuan": "下"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "惊蛰",
+      "yuan": "下",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "惊蛰",
+      "yuan": "下",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "惊蛰",
+      "yuan": "下",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "惊蛰",
+      "yuan": "下",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "惊蛰",
+      "yuan": "下",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "惊蛰",
+      "yuan": "下",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1596,
+     2,
+     12,
+     false
+    ],
+    "solar": [
+     1596,
+     3,
+     10
+    ],
+    "gz": "己酉",
+    "expected": {
+     "ju": 1,
+     "yuan": "上"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "惊蛰",
+      "yuan": "上",
+      "ju": 1,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "惊蛰",
+      "yuan": "上",
+      "ju": 1,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "惊蛰",
+      "yuan": "上",
+      "ju": 1,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "惊蛰",
+      "yuan": "上",
+      "ju": 1,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "惊蛰",
+      "yuan": "上",
+      "ju": 1,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "惊蛰",
+      "yuan": "上",
+      "ju": 1,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1596,
+     2,
+     17,
+     false
+    ],
+    "solar": [
+     1596,
+     3,
+     15
+    ],
+    "gz": "甲寅",
+    "expected": {
+     "ju": 7,
+     "yuan": "中"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "惊蛰",
+      "yuan": "中",
+      "ju": 7,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "惊蛰",
+      "yuan": "中",
+      "ju": 7,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "惊蛰",
+      "yuan": "中",
+      "ju": 7,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "惊蛰",
+      "yuan": "中",
+      "ju": 7,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "惊蛰",
+      "yuan": "中",
+      "ju": 7,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "惊蛰",
+      "yuan": "中",
+      "ju": 7,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1596,
+     2,
+     22,
+     false
+    ],
+    "solar": [
+     1596,
+     3,
+     20
+    ],
+    "gz": "己未",
+    "expected": {
+     "ju": 4,
+     "yuan": "下"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "惊蛰",
+      "yuan": "下",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "惊蛰",
+      "yuan": "下",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "惊蛰",
+      "yuan": "下",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "惊蛰",
+      "yuan": "下",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "惊蛰",
+      "yuan": "下",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "惊蛰",
+      "yuan": "下",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1246,
+     4,
+     5,
+     false
+    ],
+    "solar": [
+     1246,
+     4,
+     22
+    ],
+    "gz": "甲子",
+    "expected": {
+     "ju": 4,
+     "yuan": "上"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "立夏",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "立夏",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "立夏",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "立夏",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "立夏",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "立夏",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "超神",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1246,
+     4,
+     10,
+     false
+    ],
+    "solar": [
+     1246,
+     4,
+     27
+    ],
+    "gz": "己巳",
+    "expected": {
+     "ju": 1,
+     "yuan": "中"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "立夏",
+      "yuan": "中",
+      "ju": 1,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "立夏",
+      "yuan": "中",
+      "ju": 1,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "立夏",
+      "yuan": "中",
+      "ju": 1,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "立夏",
+      "yuan": "中",
+      "ju": 1,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "立夏",
+      "yuan": "中",
+      "ju": 1,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "立夏",
+      "yuan": "中",
+      "ju": 1,
+      "mode": "超神",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1246,
+     4,
+     16,
+     false
+    ],
+    "solar": [
+     1246,
+     5,
+     3
+    ],
+    "gz": "乙亥",
+    "expected": {
+     "ju": 7,
+     "yuan": "下"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "立夏",
+      "yuan": "下",
+      "ju": 7,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "立夏",
+      "yuan": "下",
+      "ju": 7,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "立夏",
+      "yuan": "下",
+      "ju": 7,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "立夏",
+      "yuan": "下",
+      "ju": 7,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "立夏",
+      "yuan": "下",
+      "ju": 7,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "立夏",
+      "yuan": "下",
+      "ju": 7,
+      "mode": "超神",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1247,
+     2,
+     25,
+     false
+    ],
+    "solar": [
+     1247,
+     4,
+     2
+    ],
+    "gz": "己酉",
+    "expected": {
+     "ju": 4,
+     "yuan": "上"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "清明",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "清明",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "清明",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "清明",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "清明",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "清明",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "接气",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1346,
+     5,
+     1,
+     false
+    ],
+    "solar": [
+     1346,
+     5,
+     22
+    ],
+    "gz": "己卯",
+    "expected": {
+     "ju": 6,
+     "yuan": "上"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "超神",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1346,
+     5,
+     6,
+     false
+    ],
+    "solar": [
+     1346,
+     5,
+     27
+    ],
+    "gz": "甲申",
+    "expected": {
+     "ju": 3,
+     "yuan": "中"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "芒种",
+      "yuan": "中",
+      "ju": 3,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "芒种",
+      "yuan": "中",
+      "ju": 3,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "芒种",
+      "yuan": "中",
+      "ju": 3,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "芒种",
+      "yuan": "中",
+      "ju": 3,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "芒种",
+      "yuan": "中",
+      "ju": 3,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "芒种",
+      "yuan": "中",
+      "ju": 3,
+      "mode": "超神",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1346,
+     5,
+     11,
+     false
+    ],
+    "solar": [
+     1346,
+     6,
+     1
+    ],
+    "gz": "己丑",
+    "expected": {
+     "ju": 9,
+     "yuan": "下"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "芒种",
+      "yuan": "下",
+      "ju": 9,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "芒种",
+      "yuan": "下",
+      "ju": 9,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "芒种",
+      "yuan": "下",
+      "ju": 9,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "芒种",
+      "yuan": "下",
+      "ju": 9,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "芒种",
+      "yuan": "下",
+      "ju": 9,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "芒种",
+      "yuan": "下",
+      "ju": 9,
+      "mode": "超神",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1346,
+     5,
+     16,
+     false
+    ],
+    "solar": [
+     1346,
+     6,
+     6
+    ],
+    "gz": "甲午",
+    "expected": {
+     "ju": 6,
+     "yuan": "闰"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "芒种",
+      "yuan": "闰",
+      "ju": 6,
+      "mode": "置闰(闰)",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "夏至",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "超神",
+      "match": false
+     },
+     "run5_th10": {
+      "jie": "夏至",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "超神",
+      "match": false
+     },
+     "run15_th8": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "置闰(闰)",
+      "match": false
+     },
+     "run15_th9": {
+      "jie": "夏至",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "超神",
+      "match": false
+     },
+     "run15_th10": {
+      "jie": "夏至",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "超神",
+      "match": false
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1346,
+     6,
+     2,
+     false
+    ],
+    "solar": [
+     1346,
+     6,
+     21
+    ],
+    "gz": "己酉",
+    "expected": {
+     "ju": 9,
+     "yuan": "上"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神",
+      "match": false
+     },
+     "run5_th9": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神",
+      "match": false
+     },
+     "run5_th10": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神",
+      "match": false
+     },
+     "run15_th8": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神",
+      "match": false
+     },
+     "run15_th9": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神",
+      "match": false
+     },
+     "run15_th10": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神",
+      "match": false
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1598,
+     1,
+     8,
+     false
+    ],
+    "solar": [
+     1598,
+     2,
+     13
+    ],
+    "gz": "甲午",
+    "expected": {
+     "ju": 9,
+     "yuan": "上"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "雨水",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "雨水",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "雨水",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "雨水",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "雨水",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "雨水",
+      "yuan": "上",
+      "ju": 9,
+      "mode": "超神",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1598,
+     10,
+     27,
+     false
+    ],
+    "solar": [
+     1598,
+     11,
+     25
+    ],
+    "gz": "己卯",
+    "expected": {
+     "ju": 4,
+     "yuan": "上"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "大雪",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "置闰(超)",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "大雪",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "置闰(超)",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "大雪",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "置闰(超)",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "大雪",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "置闰(超)",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "大雪",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "置闰(超)",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "大雪",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "置闰(超)",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1598,
+     11,
+     13,
+     false
+    ],
+    "solar": [
+     1598,
+     12,
+     10
+    ],
+    "gz": "甲午",
+    "expected": {
+     "ju": 4,
+     "yuan": "闰"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "大雪",
+      "yuan": "闰",
+      "ju": 4,
+      "mode": "置闰(闰)",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "大雪",
+      "yuan": "闰",
+      "ju": 4,
+      "mode": "置闰(闰)",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "大雪",
+      "yuan": "闰",
+      "ju": 4,
+      "mode": "置闰(闰)",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "大雪",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "置闰(闰)",
+      "match": false
+     },
+     "run15_th9": {
+      "jie": "大雪",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "置闰(闰)",
+      "match": false
+     },
+     "run15_th10": {
+      "jie": "大雪",
+      "yuan": "上",
+      "ju": 4,
+      "mode": "置闰(闰)",
+      "match": false
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1599,
+     5,
+     17,
+     false
+    ],
+    "solar": [
+     1599,
+     7,
+     8
+    ],
+    "gz": "甲子",
+    "expected": {
+     "ju": 8,
+     "yuan": "上"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "小暑",
+      "yuan": "上",
+      "ju": 8,
+      "mode": "超神",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1601,
+     4,
+     27,
+     false
+    ],
+    "solar": [
+     1601,
+     5,
+     28
+    ],
+    "gz": "甲午",
+    "expected": {
+     "ju": 6,
+     "yuan": "上"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "置闰(超)",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "置闰(超)",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "置闰(超)",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "置闰(超)",
+      "match": true
+     },
+     "run15_th9": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "置闰(超)",
+      "match": true
+     },
+     "run15_th10": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "置闰(超)",
+      "match": true
+     }
+    }
+   },
+   {
+    "input_lunar": [
+     1601,
+     5,
+     12,
+     false
+    ],
+    "solar": [
+     1601,
+     6,
+     12
+    ],
+    "gz": "己酉",
+    "expected": {
+     "ju": 6,
+     "yuan": "闰"
+    },
+    "states": {
+     "run5_th8": {
+      "jie": "芒种",
+      "yuan": "闰",
+      "ju": 6,
+      "mode": "置闰(闰)",
+      "match": true
+     },
+     "run5_th9": {
+      "jie": "芒种",
+      "yuan": "闰",
+      "ju": 6,
+      "mode": "置闰(闰)",
+      "match": true
+     },
+     "run5_th10": {
+      "jie": "芒种",
+      "yuan": "闰",
+      "ju": 6,
+      "mode": "置闰(闰)",
+      "match": true
+     },
+     "run15_th8": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "置闰(闰)",
+      "match": false
+     },
+     "run15_th9": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "置闰(闰)",
+      "match": false
+     },
+     "run15_th10": {
+      "jie": "芒种",
+      "yuan": "上",
+      "ju": 6,
+      "mode": "置闰(闰)",
+      "match": false
+     }
+    }
+   }
+  ]
+ },
+ "case_1346": [
+  {
+   "run_len": 5,
+   "threshold": 8,
+   "jie": "小暑",
+   "yuan": "上",
+   "ju": 8,
+   "mode": "超神",
+   "dS": 9
+  },
+  {
+   "run_len": 5,
+   "threshold": 9,
+   "jie": "小暑",
+   "yuan": "上",
+   "ju": 8,
+   "mode": "超神",
+   "dS": 9
+  },
+  {
+   "run_len": 5,
+   "threshold": 10,
+   "jie": "小暑",
+   "yuan": "上",
+   "ju": 8,
+   "mode": "超神",
+   "dS": 9
+  },
+  {
+   "run_len": 15,
+   "threshold": 8,
+   "jie": "小暑",
+   "yuan": "上",
+   "ju": 8,
+   "mode": "超神",
+   "dS": 9
+  },
+  {
+   "run_len": 15,
+   "threshold": 9,
+   "jie": "小暑",
+   "yuan": "上",
+   "ju": 8,
+   "mode": "超神",
+   "dS": 9
+  },
+  {
+   "run_len": 15,
+   "threshold": 10,
+   "jie": "小暑",
+   "yuan": "上",
+   "ju": 8,
+   "mode": "超神",
+   "dS": 9
+  }
+ ],
+ "run_stats": {
+  "run5_th8": {
+   "n": 6596,
+   "run_days": 260,
+   "run_yuan_days": 85
+  },
+  "run5_th9": {
+   "n": 6596,
+   "run_days": 250,
+   "run_yuan_days": 75
+  },
+  "run5_th10": {
+   "n": 6596,
+   "run_days": 240,
+   "run_yuan_days": 65
+  },
+  "run15_th8": {
+   "n": 6596,
+   "run_days": 365,
+   "run_yuan_days": 190
+  },
+  "run15_th9": {
+   "n": 6596,
+   "run_days": 348,
+   "run_yuan_days": 173
+  },
+  "run15_th10": {
+   "n": 6596,
+   "run_days": 329,
+   "run_yuan_days": 154
+  }
+ },
+ "pair_5_vs_15": {
+  "n": 6596,
+  "diff": 15,
+  "rate": 0.0023,
+  "by_delta": [
+   {
+    "same_dun": false,
+    "delta": 0,
+    "n": 15
+   }
+  ],
+  "samples": [
+   {
+    "date": [
+     2033,
+     6,
+     17
+    ],
+    "gz": "己亥",
+    "s5": {
+     "jie": "夏至",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "芒种",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "置闰(闰)"
+    }
+   },
+   {
+    "date": [
+     2033,
+     6,
+     18
+    ],
+    "gz": "庚子",
+    "s5": {
+     "jie": "夏至",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "芒种",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "置闰(闰)"
+    }
+   },
+   {
+    "date": [
+     2033,
+     6,
+     19
+    ],
+    "gz": "辛丑",
+    "s5": {
+     "jie": "夏至",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "芒种",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "置闰(闰)"
+    }
+   },
+   {
+    "date": [
+     2033,
+     6,
+     20
+    ],
+    "gz": "壬寅",
+    "s5": {
+     "jie": "夏至",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "芒种",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "置闰(闰)"
+    }
+   },
+   {
+    "date": [
+     2035,
+     12,
+     19
+    ],
+    "gz": "甲寅",
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    }
+   },
+   {
+    "date": [
+     2035,
+     12,
+     20
+    ],
+    "gz": "乙卯",
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    }
+   },
+   {
+    "date": [
+     2035,
+     12,
+     21
+    ],
+    "gz": "丙辰",
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    }
+   },
+   {
+    "date": [
+     2038,
+     12,
+     18
+    ],
+    "gz": "己巳",
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    }
+   },
+   {
+    "date": [
+     2038,
+     12,
+     19
+    ],
+    "gz": "庚午",
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    }
+   },
+   {
+    "date": [
+     2038,
+     12,
+     20
+    ],
+    "gz": "辛未",
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    }
+   },
+   {
+    "date": [
+     2038,
+     12,
+     21
+    ],
+    "gz": "壬申",
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    }
+   },
+   {
+    "date": [
+     2041,
+     12,
+     17
+    ],
+    "gz": "甲申",
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    }
+   },
+   {
+    "date": [
+     2041,
+     12,
+     18
+    ],
+    "gz": "乙酉",
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    }
+   },
+   {
+    "date": [
+     2041,
+     12,
+     19
+    ],
+    "gz": "丙戌",
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    }
+   },
+   {
+    "date": [
+     2041,
+     12,
+     20
+    ],
+    "gz": "丁亥",
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    }
+   }
+  ]
+ },
+ "layer_propagation": {
+  "n": 15,
+  "dgan_mean": 8.0,
+  "zf_diff": 0,
+  "zs_diff": 0,
+  "door_mean": 0.0,
+  "star_mean": 0.0,
+  "god_mean": 6.0,
+  "samples": [
+   {
+    "date": [
+     2033,
+     6,
+     17
+    ],
+    "s5": {
+     "jie": "夏至",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "芒种",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   },
+   {
+    "date": [
+     2033,
+     6,
+     18
+    ],
+    "s5": {
+     "jie": "夏至",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "芒种",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   },
+   {
+    "date": [
+     2033,
+     6,
+     19
+    ],
+    "s5": {
+     "jie": "夏至",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "芒种",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   },
+   {
+    "date": [
+     2033,
+     6,
+     20
+    ],
+    "s5": {
+     "jie": "夏至",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "芒种",
+     "yuan": "中",
+     "ju": 3,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   },
+   {
+    "date": [
+     2035,
+     12,
+     19
+    ],
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   },
+   {
+    "date": [
+     2035,
+     12,
+     20
+    ],
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   },
+   {
+    "date": [
+     2035,
+     12,
+     21
+    ],
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   },
+   {
+    "date": [
+     2038,
+     12,
+     18
+    ],
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   },
+   {
+    "date": [
+     2038,
+     12,
+     19
+    ],
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   },
+   {
+    "date": [
+     2038,
+     12,
+     20
+    ],
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   },
+   {
+    "date": [
+     2038,
+     12,
+     21
+    ],
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   },
+   {
+    "date": [
+     2041,
+     12,
+     17
+    ],
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   },
+   {
+    "date": [
+     2041,
+     12,
+     18
+    ],
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   },
+   {
+    "date": [
+     2041,
+     12,
+     19
+    ],
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   },
+   {
+    "date": [
+     2041,
+     12,
+     20
+    ],
+    "s5": {
+     "jie": "冬至",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "超神"
+    },
+    "s15": {
+     "jie": "大雪",
+     "yuan": "中",
+     "ju": 7,
+     "mode": "置闰(闰)"
+    },
+    "cmp": {
+     "dgan_diff": 8,
+     "zf_diff": false,
+     "zs_diff": false,
+     "door_diff": 0,
+     "star_diff": 0,
+     "god_diff": 6
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-05",
+ "source": "維基文庫長編四庫本 search snippets",
+ "queries": [
+  {
+   "query": "明堂+擇日",
+   "error": "failed"
+  },
+  {
+   "query": "山陵+擇日",
+   "error": "failed"
+  },
+  {
+   "query": "冊命+擇日",
+   "error": "failed"
+  },
+  {
+   "query": "權停+祭祀",
+   "error": "failed"
+  },
+  {
+   "query": "改日+祭祀",
+   "error": "failed"
+  },
+  {
+   "query": "涓日",
+   "error": "failed"
+  }
+ ]
+}
