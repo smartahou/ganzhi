@@ -1,0 +1,330 @@
+{
+ "meta": {
+  "version": "v2-corrected 2026-12-05",
+  "source": "《五禮通考》卷二十九明堂所引宋史/玉海/文獻通考；协纪辨方书篇首奏议 35 神在日。",
+  "shenzai_days": [
+   "丁丑",
+   "丁亥",
+   "丁卯",
+   "丁巳",
+   "丁未",
+   "丁酉",
+   "丙午",
+   "丙戌",
+   "丙申",
+   "丙辰",
+   "乙丑",
+   "乙卯",
+   "乙巳",
+   "乙未",
+   "乙酉",
+   "壬午",
+   "壬申",
+   "己丑",
+   "己卯",
+   "己未",
+   "己酉",
+   "庚戌",
+   "庚辰",
+   "戊午",
+   "戊申",
+   "戊辰",
+   "甲午",
+   "甲子",
+   "甲戌",
+   "甲申",
+   "癸亥",
+   "癸酉",
+   "辛卯",
+   "辛未",
+   "辛酉"
+  ],
+  "corrections": [
+   "35 神在日含辛卯；1050 九月辛卯为神在，辛丑/辛亥非。",
+   "1182/1188 已属既有111条，非新增独立事件。",
+   "1140 庚戌在神在集合，辛亥不在；异文不能都判非神在，剔除 solid。",
+   "剔除1140后南宋明堂实际日5条（1131/1134/1179/1182/1188），不是7条。",
+   "sxtwl 1582年前日期不笼统称公历，标 solar_backcalc + caveat。"
+  ]
+ },
+ "records": [
+  {
+   "id": "MT-1050",
+   "dynasty": "北宋",
+   "reign": "皇祐二年",
+   "actual_gz": "辛亥",
+   "candidate_gzs": [
+    "辛卯",
+    "辛丑",
+    "辛亥"
+   ],
+   "in_111": true,
+   "new_independent": false,
+   "status": "actual",
+   "source": "《續資治通鑑長編》卷168：詔以季秋辛亥大饗明堂……司天擇日而得辛亥，蓋九月二十七也。",
+   "note": "九月三個辛日中辛卯為神在，辛丑/辛亥非神在；實際選辛亥（非神在）。",
+   "hits": [
+    {
+     "lunar_day": 27,
+     "solar_backcalc": [
+      1050,
+      10,
+      15
+     ],
+     "gz": "辛亥",
+     "shenzai": false
+    }
+   ],
+   "actual_shenzai": false,
+   "calendar_caveat": "sxtwl 回推；1582 年前未强制统一为儒略历/公历，solar_backcalc 仅作索引，不作历史公历断言。",
+   "candidate_days": [
+    {
+     "lunar_day": 7,
+     "solar_backcalc": [
+      1050,
+      9,
+      25
+     ],
+     "gz": "辛卯",
+     "shenzai": true
+    },
+    {
+     "lunar_day": 17,
+     "solar_backcalc": [
+      1050,
+      10,
+      5
+     ],
+     "gz": "辛丑",
+     "shenzai": false
+    },
+    {
+     "lunar_day": 27,
+     "solar_backcalc": [
+      1050,
+      10,
+      15
+     ],
+     "gz": "辛亥",
+     "shenzai": false
+    }
+   ],
+   "candidate_contains_shenzai": true
+  },
+  {
+   "id": "MT-1131",
+   "dynasty": "南宋",
+   "reign": "紹興元年",
+   "actual_gz": "辛亥",
+   "in_111": false,
+   "new_independent": true,
+   "status": "actual",
+   "source": "《宋史·高宗本紀》：紹興元年九月辛亥合祭天地于明堂。",
+   "note": "辛亥非神在；九月另有辛卯（神在）/辛丑（非），但原文只載辛亥。",
+   "hits": [
+    {
+     "lunar_day": 18,
+     "solar_backcalc": [
+      1131,
+      10,
+      10
+     ],
+     "gz": "辛亥",
+     "shenzai": false
+    }
+   ],
+   "actual_shenzai": false,
+   "calendar_caveat": "sxtwl 回推；1582 年前未强制统一为儒略历/公历，solar_backcalc 仅作索引，不作历史公历断言。"
+  },
+  {
+   "id": "MT-1134",
+   "dynasty": "南宋",
+   "reign": "紹興四年",
+   "actual_gz": "辛酉",
+   "in_111": false,
+   "new_independent": true,
+   "status": "actual",
+   "source": "《宋史·高宗本紀》：四年九月辛酉合祭天地于明堂。",
+   "note": "辛酉為神在。",
+   "hits": [
+    {
+     "lunar_day": 15,
+     "solar_backcalc": [
+      1134,
+      10,
+      4
+     ],
+     "gz": "辛酉",
+     "shenzai": true
+    }
+   ],
+   "actual_shenzai": true,
+   "calendar_caveat": "sxtwl 回推；1582 年前未强制统一为儒略历/公历，solar_backcalc 仅作索引，不作历史公历断言。"
+  },
+  {
+   "id": "MT-1140",
+   "dynasty": "南宋",
+   "reign": "紹興十年",
+   "actual_gz": "辛亥",
+   "alt_gz": "庚戌",
+   "in_111": false,
+   "new_independent": true,
+   "status": "ambiguous",
+   "source": "《玉海》：九月十日辛亥復行明堂禮；《宋史》紀作庚戌；秦蕙田案‘必有一誤’。",
+   "note": "庚戌在35神在集合內，辛亥不在；兩種異文不能都判非神在。剔除 solid 統計，列異文敏感性。",
+   "hits": [
+    {
+     "lunar_day": 9,
+     "solar_backcalc": [
+      1140,
+      10,
+      21
+     ],
+     "gz": "庚戌",
+     "shenzai": true
+    },
+    {
+     "lunar_day": 10,
+     "solar_backcalc": [
+      1140,
+      10,
+      22
+     ],
+     "gz": "辛亥",
+     "shenzai": false
+    }
+   ],
+   "actual_shenzai": true,
+   "calendar_caveat": "sxtwl 回推；1582 年前未强制统一为儒略历/公历，solar_backcalc 仅作索引，不作历史公历断言。"
+  },
+  {
+   "id": "MT-1179",
+   "dynasty": "南宋",
+   "reign": "淳熙六年",
+   "actual_gz": "辛未",
+   "in_111": false,
+   "new_independent": true,
+   "status": "actual",
+   "source": "《宋史·孝宗本紀》：淳熙六年九月辛未合祭天地于明堂。",
+   "note": "辛未為神在。",
+   "hits": [
+    {
+     "lunar_day": 16,
+     "solar_backcalc": [
+      1179,
+      10,
+      18
+     ],
+     "gz": "辛未",
+     "shenzai": true
+    }
+   ],
+   "actual_shenzai": true,
+   "calendar_caveat": "sxtwl 回推；1582 年前未强制统一为儒略历/公历，solar_backcalc 仅作索引，不作历史公历断言。"
+  },
+  {
+   "id": "MT-1182",
+   "dynasty": "南宋",
+   "reign": "淳熙九年",
+   "actual_gz": "辛巳",
+   "in_111": true,
+   "new_independent": false,
+   "status": "actual",
+   "source": "《宋史·孝宗本紀》：淳熙九年九月辛巳大享明堂。",
+   "note": "已進入既有111條；辛巳非神在。重複列入只為合併樣本，不計新增。",
+   "hits": [
+    {
+     "lunar_day": 13,
+     "solar_backcalc": [
+      1182,
+      10,
+      12
+     ],
+     "gz": "辛巳",
+     "shenzai": false
+    }
+   ],
+   "actual_shenzai": false,
+   "calendar_caveat": "sxtwl 回推；1582 年前未强制统一为儒略历/公历，solar_backcalc 仅作索引，不作历史公历断言。"
+  },
+  {
+   "id": "MT-1188",
+   "dynasty": "南宋",
+   "reign": "淳熙十五年",
+   "actual_gz": "辛丑",
+   "in_111": true,
+   "new_independent": false,
+   "status": "actual",
+   "source": "《宋史·孝宗本紀》：十五年九月辛丑大享明堂，以太祖太宗配。",
+   "note": "已進入既有111條；辛丑非神在。重複列入只為合併樣本，不計新增。",
+   "hits": [
+    {
+     "lunar_day": 8,
+     "solar_backcalc": [
+      1188,
+      9,
+      30
+     ],
+     "gz": "辛丑",
+     "shenzai": false
+    }
+   ],
+   "actual_shenzai": false,
+   "calendar_caveat": "sxtwl 回推；1582 年前未强制统一为儒略历/公历，solar_backcalc 仅作索引，不作历史公历断言。"
+  },
+  {
+   "id": "MT-1189",
+   "dynasty": "南宋",
+   "reign": "淳熙十六年",
+   "actual_gz": "癸酉",
+   "in_111": false,
+   "new_independent": false,
+   "status": "decree",
+   "source": "《宋史·光宗本紀》：淳熙十六年閏五月癸酉詔季秋有事于明堂。",
+   "note": "詔命日，不是行禮日；不計入神在率。",
+   "hits": [
+    {
+     "lunar_day": 14,
+     "solar_backcalc": [
+      1189,
+      6,
+      29
+     ],
+     "gz": "癸酉",
+     "shenzai": true
+    }
+   ],
+   "actual_shenzai": true,
+   "calendar_caveat": "sxtwl 回推；1582 年前未强制统一为儒略历/公历，solar_backcalc 仅作索引，不作历史公历断言。"
+  }
+ ],
+ "southern_song_actual_5": {
+  "ids": [
+   "MT-1131",
+   "MT-1134",
+   "MT-1179",
+   "MT-1182",
+   "MT-1188"
+  ],
+  "n": 5,
+  "shenzai": 2,
+  "shenzai_ids": [
+   "MT-1134",
+   "MT-1179"
+  ]
+ },
+ "new_independent_actual": {
+  "ids": [
+   "MT-1131",
+   "MT-1134",
+   "MT-1179"
+  ],
+  "n": 3,
+  "shenzai": 2,
+  "shenzai_ids": [
+   "MT-1134",
+   "MT-1179"
+  ]
+ },
+ "finding": "1050 可行集含神在辛卯而实际选非神在辛亥；南宋5条中神在2条（1134辛酉、1179辛未）。神在不是明堂必要条件；辛日礼制约束更强。"
+}

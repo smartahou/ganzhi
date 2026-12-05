@@ -1,0 +1,119 @@
+{
+ "date": "2026-12-05",
+ "source": "NOAA GHCN-Daily CHM00054511 Beijing",
+ "units": "TAVG/mean in 0.1 C; temperature from GHCN-Daily TAVG (or (TMAX+TMIN)/2)",
+ "windows": {
+  "1951-2023": {
+   "戊 vs 非戊 annual": {
+    "label": "戊 vs 非戊 annual",
+    "nA": 7,
+    "nB": 66,
+    "meanA": 125.3,
+    "meanB": 123.93,
+    "raw_obs": 1.368,
+    "raw_p": 0.72,
+    "detrend_obs": 0.975,
+    "detrend_p": 0.6624
+   },
+   "丙 vs 非丙 annual": {
+    "label": "丙 vs 非丙 annual",
+    "nA": 7,
+    "nB": 66,
+    "meanA": 120.28,
+    "meanB": 124.46,
+    "raw_obs": -4.184,
+    "raw_p": 0.2699,
+    "detrend_obs": -3.791,
+    "detrend_p": 0.0873
+   },
+   "戊 vs 非戊 summer": {
+    "label": "戊 vs 非戊 summer",
+    "nA": 7,
+    "nB": 66,
+    "meanA": 254.94,
+    "meanB": 254.02,
+    "raw_obs": 0.924,
+    "raw_p": 0.8155,
+    "detrend_obs": 0.582,
+    "detrend_p": 0.8367
+   },
+   "丙 vs 非丙 summer": {
+    "label": "丙 vs 非丙 summer",
+    "nA": 7,
+    "nB": 66,
+    "meanA": 249.04,
+    "meanB": 254.65,
+    "raw_obs": -5.603,
+    "raw_p": 0.1489,
+    "detrend_obs": -5.261,
+    "detrend_p": 0.0669
+   },
+   "戊夏 天符vs天刑": {
+    "nA": 4,
+    "nB": 3,
+    "meanA": 252.53,
+    "meanB": 258.16,
+    "raw_obs": -5.627,
+    "raw_p": 0.6013,
+    "detrend_obs": -5.627,
+    "detrend_p": 0.2886
+   }
+  },
+  "1961-2020": {
+   "戊 vs 非戊 annual": {
+    "label": "戊 vs 非戊 annual",
+    "nA": 6,
+    "nB": 54,
+    "meanA": 126.25,
+    "meanB": 125.24,
+    "raw_obs": 1.01,
+    "raw_p": 0.7954,
+    "detrend_obs": -0.075,
+    "detrend_p": 0.975
+   },
+   "丙 vs 非丙 annual": {
+    "label": "丙 vs 非丙 annual",
+    "nA": 6,
+    "nB": 54,
+    "meanA": 122.81,
+    "meanB": 125.62,
+    "raw_obs": -2.817,
+    "raw_p": 0.4706,
+    "detrend_obs": -3.034,
+    "detrend_p": 0.215
+   },
+   "戊 vs 非戊 summer": {
+    "label": "戊 vs 非戊 summer",
+    "nA": 6,
+    "nB": 54,
+    "meanA": 255.62,
+    "meanB": 254.91,
+    "raw_obs": 0.719,
+    "raw_p": 0.8567,
+    "detrend_obs": -0.199,
+    "detrend_p": 0.9482
+   },
+   "丙 vs 非丙 summer": {
+    "label": "丙 vs 非丙 summer",
+    "nA": 6,
+    "nB": 54,
+    "meanA": 250.69,
+    "meanB": 255.45,
+    "raw_obs": -4.764,
+    "raw_p": 0.2291,
+    "detrend_obs": -4.947,
+    "detrend_p": 0.1078
+   },
+   "戊夏 天符vs天刑": {
+    "nA": 4,
+    "nB": 2,
+    "meanA": 252.53,
+    "meanB": 261.81,
+    "raw_obs": -9.277,
+    "raw_p": 0.3325,
+    "detrend_obs": -4.318,
+    "detrend_p": 0.5978
+   }
+  }
+ }
+}

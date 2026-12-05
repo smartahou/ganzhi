@@ -1,0 +1,4222 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "scope": "2024–2043 完整 7305 日中 no_term_in_group 的 135 例分类与 fallback 影响。",
+  "note": "no_term_in_group 是 15 日组内无节气；不是历法缺数据。fallback 是候选，不是传统规则。"
+ },
+ "n": 135,
+ "categories": {
+  "next_term_inside_next_group": 135
+ },
+ "by_month": {
+  "3": 11,
+  "4": 4,
+  "5": 26,
+  "6": 28,
+  "7": 30,
+  "8": 21,
+  "9": 15
+ },
+ "by_gap_next": {
+  "0": 135
+ },
+ "near_run_trigger": 30,
+ "rows": [
+  {
+   "date": [
+    2025,
+    8,
+    8
+   ],
+   "gz": "己酉",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2025,
+    8,
+    9
+   ],
+   "gz": "庚戌",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2025,
+    8,
+    10
+   ],
+   "gz": "辛亥",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2025,
+    8,
+    11
+   ],
+   "gz": "壬子",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2025,
+    8,
+    12
+   ],
+   "gz": "癸丑",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2025,
+    8,
+    13
+   ],
+   "gz": "甲寅",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2025,
+    8,
+    14
+   ],
+   "gz": "乙卯",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2025,
+    8,
+    15
+   ],
+   "gz": "丙辰",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2025,
+    8,
+    16
+   ],
+   "gz": "丁巳",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2025,
+    8,
+    17
+   ],
+   "gz": "戊午",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2025,
+    8,
+    18
+   ],
+   "gz": "己未",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2025,
+    8,
+    19
+   ],
+   "gz": "庚申",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2025,
+    8,
+    20
+   ],
+   "gz": "辛酉",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2025,
+    8,
+    21
+   ],
+   "gz": "壬戌",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2025,
+    8,
+    22
+   ],
+   "gz": "癸亥",
+   "U": 2460896,
+   "U_date": [
+    2025,
+    8,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立秋",
+   "prev_date": [
+    2025,
+    8,
+    7
+   ],
+   "next_term": "处暑",
+   "next_date": [
+    2025,
+    8,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    3,
+    21
+   ],
+   "gz": "甲午",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    3,
+    22
+   ],
+   "gz": "乙未",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    3,
+    23
+   ],
+   "gz": "丙申",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    3,
+    24
+   ],
+   "gz": "丁酉",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    3,
+    25
+   ],
+   "gz": "戊戌",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    3,
+    26
+   ],
+   "gz": "己亥",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    3,
+    27
+   ],
+   "gz": "庚子",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    3,
+    28
+   ],
+   "gz": "辛丑",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    3,
+    29
+   ],
+   "gz": "壬寅",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    3,
+    30
+   ],
+   "gz": "癸卯",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    3,
+    31
+   ],
+   "gz": "甲辰",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    4,
+    1
+   ],
+   "gz": "乙巳",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    4,
+    2
+   ],
+   "gz": "丙午",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    4,
+    3
+   ],
+   "gz": "丁未",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2026,
+    4,
+    4
+   ],
+   "gz": "戊申",
+   "U": 2461121,
+   "U_date": [
+    2026,
+    3,
+    21
+   ],
+   "U_gz": "甲午",
+   "prev_term": "春分",
+   "prev_date": [
+    2026,
+    3,
+    20
+   ],
+   "next_term": "清明",
+   "next_date": [
+    2026,
+    4,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    7,
+    23
+   ],
+   "gz": "己酉",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    7,
+    24
+   ],
+   "gz": "庚戌",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    7,
+    25
+   ],
+   "gz": "辛亥",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    7,
+    26
+   ],
+   "gz": "壬子",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    7,
+    27
+   ],
+   "gz": "癸丑",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    7,
+    28
+   ],
+   "gz": "甲寅",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    7,
+    29
+   ],
+   "gz": "乙卯",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    7,
+    30
+   ],
+   "gz": "丙辰",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    7,
+    31
+   ],
+   "gz": "丁巳",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    8,
+    1
+   ],
+   "gz": "戊午",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    8,
+    2
+   ],
+   "gz": "己未",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    8,
+    3
+   ],
+   "gz": "庚申",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    8,
+    4
+   ],
+   "gz": "辛酉",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    8,
+    5
+   ],
+   "gz": "壬戌",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2028,
+    8,
+    6
+   ],
+   "gz": "癸亥",
+   "U": 2461976,
+   "U_date": [
+    2028,
+    7,
+    23
+   ],
+   "U_gz": "己酉",
+   "prev_term": "大暑",
+   "prev_date": [
+    2028,
+    7,
+    22
+   ],
+   "next_term": "立秋",
+   "next_date": [
+    2028,
+    8,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    8
+   ],
+   "gz": "己酉",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    9
+   ],
+   "gz": "庚戌",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    10
+   ],
+   "gz": "辛亥",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    11
+   ],
+   "gz": "壬子",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    12
+   ],
+   "gz": "癸丑",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    13
+   ],
+   "gz": "甲寅",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    14
+   ],
+   "gz": "乙卯",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    15
+   ],
+   "gz": "丙辰",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    16
+   ],
+   "gz": "丁巳",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    17
+   ],
+   "gz": "戊午",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    18
+   ],
+   "gz": "己未",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    19
+   ],
+   "gz": "庚申",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    20
+   ],
+   "gz": "辛酉",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    21
+   ],
+   "gz": "壬戌",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2031,
+    7,
+    22
+   ],
+   "gz": "癸亥",
+   "U": 2463056,
+   "U_date": [
+    2031,
+    7,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小暑",
+   "prev_date": [
+    2031,
+    7,
+    7
+   ],
+   "next_term": "大暑",
+   "next_date": [
+    2031,
+    7,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2034,
+    6,
+    22
+   ],
+   "gz": "己酉",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2034,
+    6,
+    23
+   ],
+   "gz": "庚戌",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2034,
+    6,
+    24
+   ],
+   "gz": "辛亥",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2034,
+    6,
+    25
+   ],
+   "gz": "壬子",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2034,
+    6,
+    26
+   ],
+   "gz": "癸丑",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2034,
+    6,
+    27
+   ],
+   "gz": "甲寅",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2034,
+    6,
+    28
+   ],
+   "gz": "乙卯",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2034,
+    6,
+    29
+   ],
+   "gz": "丙辰",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2034,
+    6,
+    30
+   ],
+   "gz": "丁巳",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2034,
+    7,
+    1
+   ],
+   "gz": "戊午",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2034,
+    7,
+    2
+   ],
+   "gz": "己未",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2034,
+    7,
+    3
+   ],
+   "gz": "庚申",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2034,
+    7,
+    4
+   ],
+   "gz": "辛酉",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2034,
+    7,
+    5
+   ],
+   "gz": "壬戌",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2034,
+    7,
+    6
+   ],
+   "gz": "癸亥",
+   "U": 2464136,
+   "U_date": [
+    2034,
+    6,
+    22
+   ],
+   "U_gz": "己酉",
+   "prev_term": "夏至",
+   "prev_date": [
+    2034,
+    6,
+    21
+   ],
+   "next_term": "小暑",
+   "next_date": [
+    2034,
+    7,
+    7
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    6
+   ],
+   "gz": "己酉",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    7
+   ],
+   "gz": "庚戌",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    8
+   ],
+   "gz": "辛亥",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    9
+   ],
+   "gz": "壬子",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    10
+   ],
+   "gz": "癸丑",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    11
+   ],
+   "gz": "甲寅",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    12
+   ],
+   "gz": "乙卯",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    13
+   ],
+   "gz": "丙辰",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    14
+   ],
+   "gz": "丁巳",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    15
+   ],
+   "gz": "戊午",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    16
+   ],
+   "gz": "己未",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    17
+   ],
+   "gz": "庚申",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    18
+   ],
+   "gz": "辛酉",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    19
+   ],
+   "gz": "壬戌",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2037,
+    6,
+    20
+   ],
+   "gz": "癸亥",
+   "U": 2465216,
+   "U_date": [
+    2037,
+    6,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "芒种",
+   "prev_date": [
+    2037,
+    6,
+    5
+   ],
+   "next_term": "夏至",
+   "next_date": [
+    2037,
+    6,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": true
+  },
+  {
+   "date": [
+    2040,
+    5,
+    21
+   ],
+   "gz": "己酉",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2040,
+    5,
+    22
+   ],
+   "gz": "庚戌",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2040,
+    5,
+    23
+   ],
+   "gz": "辛亥",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2040,
+    5,
+    24
+   ],
+   "gz": "壬子",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2040,
+    5,
+    25
+   ],
+   "gz": "癸丑",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2040,
+    5,
+    26
+   ],
+   "gz": "甲寅",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2040,
+    5,
+    27
+   ],
+   "gz": "乙卯",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2040,
+    5,
+    28
+   ],
+   "gz": "丙辰",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2040,
+    5,
+    29
+   ],
+   "gz": "丁巳",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2040,
+    5,
+    30
+   ],
+   "gz": "戊午",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2040,
+    5,
+    31
+   ],
+   "gz": "己未",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2040,
+    6,
+    1
+   ],
+   "gz": "庚申",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2040,
+    6,
+    2
+   ],
+   "gz": "辛酉",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2040,
+    6,
+    3
+   ],
+   "gz": "壬戌",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2040,
+    6,
+    4
+   ],
+   "gz": "癸亥",
+   "U": 2466296,
+   "U_date": [
+    2040,
+    5,
+    21
+   ],
+   "U_gz": "己酉",
+   "prev_term": "小满",
+   "prev_date": [
+    2040,
+    5,
+    20
+   ],
+   "next_term": "芒种",
+   "next_date": [
+    2040,
+    6,
+    5
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    8
+   ],
+   "gz": "己酉",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    9
+   ],
+   "gz": "庚戌",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    10
+   ],
+   "gz": "辛亥",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    11
+   ],
+   "gz": "壬子",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    12
+   ],
+   "gz": "癸丑",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    13
+   ],
+   "gz": "甲寅",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    14
+   ],
+   "gz": "乙卯",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    15
+   ],
+   "gz": "丙辰",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    16
+   ],
+   "gz": "丁巳",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    17
+   ],
+   "gz": "戊午",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    18
+   ],
+   "gz": "己未",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    19
+   ],
+   "gz": "庚申",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    20
+   ],
+   "gz": "辛酉",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    21
+   ],
+   "gz": "壬戌",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2042,
+    9,
+    22
+   ],
+   "gz": "癸亥",
+   "U": 2467136,
+   "U_date": [
+    2042,
+    9,
+    8
+   ],
+   "U_gz": "己酉",
+   "prev_term": "白露",
+   "prev_date": [
+    2042,
+    9,
+    7
+   ],
+   "next_term": "秋分",
+   "next_date": [
+    2042,
+    9,
+    23
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    6
+   ],
+   "gz": "己酉",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    7
+   ],
+   "gz": "庚戌",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    8
+   ],
+   "gz": "辛亥",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    9
+   ],
+   "gz": "壬子",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    10
+   ],
+   "gz": "癸丑",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    11
+   ],
+   "gz": "甲寅",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    12
+   ],
+   "gz": "乙卯",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    13
+   ],
+   "gz": "丙辰",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    14
+   ],
+   "gz": "丁巳",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    15
+   ],
+   "gz": "戊午",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    16
+   ],
+   "gz": "己未",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    17
+   ],
+   "gz": "庚申",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    18
+   ],
+   "gz": "辛酉",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    19
+   ],
+   "gz": "壬戌",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  },
+  {
+   "date": [
+    2043,
+    5,
+    20
+   ],
+   "gz": "癸亥",
+   "U": 2467376,
+   "U_date": [
+    2043,
+    5,
+    6
+   ],
+   "U_gz": "己酉",
+   "prev_term": "立夏",
+   "prev_date": [
+    2043,
+    5,
+    5
+   ],
+   "next_term": "小满",
+   "next_date": [
+    2043,
+    5,
+    21
+   ],
+   "gap_next_after_group": 0,
+   "gap_prev": 1,
+   "category": "next_term_inside_next_group",
+   "near_run_trigger": false
+  }
+ ],
+ "fallback": {
+  "n": 135,
+  "valid": 135,
+  "diff5v15": 0
+ },
+ "conclusion": [
+  "135 例全部是 15 日符头组 [U,U+15) 内无节气，前后节气均存在；不是 sxtwl 缺数据。",
+  "gap_next 多为 1–5 日：下一节气在组结束后 1–5 日，属 15 日 vs 15.2184 日相位漂移造成的合法相位间隙。",
+  "简单 group_term 无法给这些组合法 term，故报 no_term_in_group；这是算法无法处理合法状态，不是日期无效。",
+  "nearest-term fallback 可覆盖，但它是候选规则；不能把 fallback 后的复现率当作原典正确率。"
+ ]
+}

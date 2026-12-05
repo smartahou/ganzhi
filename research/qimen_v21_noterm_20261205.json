@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "scope": "135 no_term 的 v2.1 修复；prev下/next上两版边界对照；29例与7305覆盖。",
+  "note": "边界补局是候选，不是原典定理；不得用修复后覆盖率冒充原典正确率。"
+ },
+ "validation": {
+  "prev_down": {
+   "n": 29,
+   "match": 29,
+   "miss": []
+  },
+  "next_up": {
+   "n": 29,
+   "match": 29,
+   "miss": []
+  }
+ },
+ "coverage": {
+  "prev_down": {
+   "total": 7305,
+   "valid": 7305,
+   "errors": 0,
+   "fixed_cats": {
+    "边界补局(prev下)": 105,
+    "闰后接气": 15,
+    "置闰(闰)": 15
+   },
+   "both": 7305,
+   "diff5v15": 176,
+   "diff_rate": 0.0241
+  },
+  "next_up": {
+   "total": 7305,
+   "valid": 7305,
+   "errors": 0,
+   "fixed_cats": {
+    "边界补局(next上)": 105,
+    "闰后接气": 15,
+    "置闰(闰)": 15
+   },
+   "both": 7305,
+   "diff5v15": 176,
+   "diff_rate": 0.0241
+  }
+ }
+}
