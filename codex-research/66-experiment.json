@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-07",
+  "status": "executable structural specification",
+  "scope": "Independent model competition in finite rule domains. No sealed source or real-world outcome file is an input.",
+  "liuren": {
+    "population": "All 60 day pillars × 12 shifts (month general minus hour). Only the ordinary 贼克/比用 stage is scored. Shift 0 dispatches to 伏吟. Compare both inclusive and exclusive shift 6 summaries.",
+    "reference": "下贼上 pool when nonempty, otherwise 上克下. Keep distinct upper branches. If any candidate matches day-stem parity, keep the parity matches. Defer if multiple remain. Distinguish missing direct candidate, special plate and tie.",
+    "models": ["direction_only", "parity_first", "unfiltered", "multiplicity", "typed_rank", "all_24_strict_type_orders", "integer_linear_rank_grid"],
+    "metrics": ["exact candidate set", "exact unique, wrong unique, extra unique, defer", "rule traces", "legal counterexample", "minimum feature subsets for reproducing outputs"],
+    "public_cross_text": "Only the first three examples in 《大六壬指南》 贼克 and 比用 paragraphs with explicit day, hour, general and three transmissions. Published illustrations, not blind.",
+    "modern_timestamp_stress": "For each of 720 opportunities, retain two adjacent hour alternatives (equivalently adjacent shifts), with equal artificial endpoint weights. Compare fixed endpoints and consensus over both at loss 1 for an incompatible exact label, 0 for a compatible label, 1/4 for abstaining. Score dispatch/set labels, not worldly outcomes."
+  },
+  "zeri": {
+    "population": "《协纪辨方书》卷十月破专条, 12 month branches × 5 legal day stems for the opposite branch. Unit is symbolic month-pillar/day-pillar phase, not dated frequencies.",
+    "source_scope": "Compare only the disposition of the 月破 prohibition at 祭祀, with local month-derived shocks, 德 variants and original four absolute exceptions. Keep independent 许可 out of inferred outputs.",
+    "comparators": ["month-only hard gate", "core-only 天德/月德", "generic de overrides", "scoped text model", "all 4 combinations of 灾煞 and 月厌 with 月破 fixed"],
+    "metrics": ["coverage and disposition counts", "witnesses of impossible combinations and conflicting outputs", "alias state under reference support", "gate-ablation disagreements"]
+  },
+  "algebra": {
+    "nayin": "Compare literal 49 arithmetic, 隔八 traversal and compact residue on all 60 pillars. Enumerate all bijections on five color labels under the separate CRT stem experiment. Reproduce competing structures and report identifiability.",
+    "stem": "Compare ordinary stem five-phase assignment and 五运 phase assignment separately. Complete 10 × 10 distinct ordered lookup cell count includes equal stems. Exact cyclic refinement under day-stem successor. Enumerate all 12 phase rotations for 月破 and all fixed-point-free affine reflection anchor options.",
+    "path_gain": "Closed or deterministically rescaled scalar effects, five origins and two positive gains per origin. Compare same-endpoint paths of length zero to four, analytical loop/shortcut invariants, unit-rescaling invariance, and operation-order ratios. Use three fixed rational model families (potential-only, homogeneous shortcut, inhomogeneous shortcut) and extend family tests by a finite rational weight grid."
+  },
+  "author_exploratory_competition": {
+    "source": "Previously exposed research/liuren_semantic60_20261206.json. Author labels only, no independently adjudicated consequences.",
+    "input_columns": ["cid", "header", "matter_group"],
+    "admission": "Unique literal valid 日干支, 月将, 时 in header. No guessed missing input. Same day×shift shares test block. Use all admitted pos/mixed/neg; exclude other endpoints. No chapter, original judgement, hidden manual features, or copied predictions.",
+    "method": "Read only formatted inputs during feature extraction. Compare leave-one-plate-block-out smoothed global label and matter label against same models augmented by resolution class for traditional, parity-first or direction-only, and placebo shift +1 in traditional. Comparable sample given frozen header filter.",
+    "estimator": "Global Dirichlet 1 per category, matter uses parent prior with equivalent size 3, scope update uses the global or matter prior with equivalent size 3. Training-only counts. argmax tie fixed mixed/pos/neg.",
+    "metrics": ["coverage", "paired multiclass log loss", "Brier score", "exact author label", "paired grade changes", "leave-one-block-out"],
+    "status": "Exploratory and already exposed. Any gain is provisional. No use of B4/B5 or modern confirmatory observations."
+  },
+  "ise_historical_competition": {
+    "admission": "Single open case from 本朝世紀 quoted by 細井浩志 pp. 148–149, added after the structural census. 戊辰, 亥時, 午将. No training or blind designation.",
+    "compare": "Use identity of 日干 vs recipient of 寄宫 in first-lesson phase, hold the plate and later lessons fixed. Score the initial and three transmissions separately from the allowed cause of 傍茹. Reconstruct 30-day interval from 戌 number and its ground palace. Preserve distinct original and scholar-inferred fields."
+  },
+  "status_of_evidence": "Fixed comparisons, training-only counts in the author experiment, and no empirical confirmatory claim."
+}

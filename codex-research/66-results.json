@@ -1,0 +1,2980 @@
+{
+  "algebra": {
+    "nayin": {
+      "rows": [
+        {
+          "pair": "甲子乙丑",
+          "table": "金",
+          "49": "金",
+          "traversal": "金",
+          "residue": "金",
+          "count_stem": "金"
+        },
+        {
+          "pair": "丙寅丁卯",
+          "table": "火",
+          "49": "火",
+          "traversal": "火",
+          "residue": "火",
+          "count_stem": "火"
+        },
+        {
+          "pair": "戊辰己巳",
+          "table": "木",
+          "49": "木",
+          "traversal": "木",
+          "residue": "木",
+          "count_stem": "木"
+        },
+        {
+          "pair": "庚午辛未",
+          "table": "土",
+          "49": "土",
+          "traversal": "土",
+          "residue": "土",
+          "count_stem": "土"
+        },
+        {
+          "pair": "壬申癸酉",
+          "table": "金",
+          "49": "金",
+          "traversal": "金",
+          "residue": "金",
+          "count_stem": "金"
+        },
+        {
+          "pair": "甲戌乙亥",
+          "table": "火",
+          "49": "火",
+          "traversal": "火",
+          "residue": "火",
+          "count_stem": "火"
+        },
+        {
+          "pair": "丙子丁丑",
+          "table": "水",
+          "49": "水",
+          "traversal": "水",
+          "residue": "水",
+          "count_stem": "水"
+        },
+        {
+          "pair": "戊寅己卯",
+          "table": "土",
+          "49": "土",
+          "traversal": "土",
+          "residue": "土",
+          "count_stem": "土"
+        },
+        {
+          "pair": "庚辰辛巳",
+          "table": "金",
+          "49": "金",
+          "traversal": "金",
+          "residue": "金",
+          "count_stem": "金"
+        },
+        {
+          "pair": "壬午癸未",
+          "table": "木",
+          "49": "木",
+          "traversal": "木",
+          "residue": "木",
+          "count_stem": "木"
+        },
+        {
+          "pair": "甲申乙酉",
+          "table": "水",
+          "49": "水",
+          "traversal": "水",
+          "residue": "水",
+          "count_stem": "水"
+        },
+        {
+          "pair": "丙戌丁亥",
+          "table": "土",
+          "49": "土",
+          "traversal": "土",
+          "residue": "土",
+          "count_stem": "土"
+        },
+        {
+          "pair": "戊子己丑",
+          "table": "火",
+          "49": "火",
+          "traversal": "火",
+          "residue": "火",
+          "count_stem": "火"
+        },
+        {
+          "pair": "庚寅辛卯",
+          "table": "木",
+          "49": "木",
+          "traversal": "木",
+          "residue": "木",
+          "count_stem": "木"
+        },
+        {
+          "pair": "壬辰癸巳",
+          "table": "水",
+          "49": "水",
+          "traversal": "水",
+          "residue": "水",
+          "count_stem": "水"
+        },
+        {
+          "pair": "甲午乙未",
+          "table": "金",
+          "49": "金",
+          "traversal": "金",
+          "residue": "金",
+          "count_stem": "金"
+        },
+        {
+          "pair": "丙申丁酉",
+          "table": "火",
+          "49": "火",
+          "traversal": "火",
+          "residue": "火",
+          "count_stem": "火"
+        },
+        {
+          "pair": "戊戌己亥",
+          "table": "木",
+          "49": "木",
+          "traversal": "木",
+          "residue": "木",
+          "count_stem": "木"
+        },
+        {
+          "pair": "庚子辛丑",
+          "table": "土",
+          "49": "土",
+          "traversal": "土",
+          "residue": "土",
+          "count_stem": "土"
+        },
+        {
+          "pair": "壬寅癸卯",
+          "table": "金",
+          "49": "金",
+          "traversal": "金",
+          "residue": "金",
+          "count_stem": "金"
+        },
+        {
+          "pair": "甲辰乙巳",
+          "table": "火",
+          "49": "火",
+          "traversal": "火",
+          "residue": "火",
+          "count_stem": "火"
+        },
+        {
+          "pair": "丙午丁未",
+          "table": "水",
+          "49": "水",
+          "traversal": "水",
+          "residue": "水",
+          "count_stem": "水"
+        },
+        {
+          "pair": "戊申己酉",
+          "table": "土",
+          "49": "土",
+          "traversal": "土",
+          "residue": "土",
+          "count_stem": "土"
+        },
+        {
+          "pair": "庚戌辛亥",
+          "table": "金",
+          "49": "金",
+          "traversal": "金",
+          "residue": "金",
+          "count_stem": "金"
+        },
+        {
+          "pair": "壬子癸丑",
+          "table": "木",
+          "49": "木",
+          "traversal": "木",
+          "residue": "木",
+          "count_stem": "木"
+        },
+        {
+          "pair": "甲寅乙卯",
+          "table": "水",
+          "49": "水",
+          "traversal": "水",
+          "residue": "水",
+          "count_stem": "水"
+        },
+        {
+          "pair": "丙辰丁巳",
+          "table": "土",
+          "49": "土",
+          "traversal": "土",
+          "residue": "土",
+          "count_stem": "土"
+        },
+        {
+          "pair": "戊午己未",
+          "table": "火",
+          "49": "火",
+          "traversal": "火",
+          "residue": "火",
+          "count_stem": "火"
+        },
+        {
+          "pair": "庚申辛酉",
+          "table": "木",
+          "49": "木",
+          "traversal": "木",
+          "residue": "木",
+          "count_stem": "木"
+        },
+        {
+          "pair": "壬戌癸亥",
+          "table": "水",
+          "49": "水",
+          "traversal": "水",
+          "residue": "水",
+          "count_stem": "水"
+        }
+      ],
+      "matches_out_of_60": {
+        "49": 60,
+        "traversal": 60,
+        "residue": 60,
+        "count_stem": 60
+      }
+    },
+    "stem": {
+      "same_relation_cells": 20,
+      "best_perm_relation_cells": 50,
+      "relation_joint_table": [
+        [
+          10,
+          5,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          5,
+          10,
+          5,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          5,
+          10
+        ],
+        [
+          5,
+          10,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          10,
+          5
+        ]
+      ],
+      "crt_carry_disagreements": 25,
+      "natal_successor_refinement": [
+        5,
+        10
+      ],
+      "transport_successor_refinement": [
+        5
+      ],
+      "joint_successor_refinement": [
+        10
+      ],
+      "static_phase_relabellings_matching_natal": 0,
+      "parity_aware_transform_all_100": true
+    },
+    "path_gains": {
+      "families": {
+        "potential_only": {
+          "loop_and_q": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "order_ratios": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "path_independent_through_length_4": true,
+          "commutes": true
+        },
+        "homogeneous_shortcut": {
+          "loop_and_q": [
+            "1",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2"
+          ],
+          "order_ratios": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "path_independent_through_length_4": false,
+          "commutes": true
+        },
+        "inhomogeneous_shortcut": {
+          "loop_and_q": [
+            "1",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "order_ratios": [
+            "2",
+            "3/2",
+            "4/3",
+            "5/4",
+            "1/5"
+          ],
+          "path_independent_through_length_4": false,
+          "commutes": false
+        }
+      },
+      "grid_checked": 81,
+      "grid_exact": 1,
+      "phase_sign_assignment_compatible_with_s_squared_equals_k": false
+    },
+    "anchors": {
+      "fixed_point_free_reflections": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "rotations_preserving_month_break": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  "liuren": {
+    "opportunities": 720,
+    "reference_counts": {
+      "伏吟专门": 60,
+      "初传": 466,
+      "待涉害": 82,
+      "无课内克": 112
+    },
+    "models": {
+      "typed_rank": {
+        "total": 720,
+        "exact": 720,
+        "exact_unique": 466,
+        "wrong_unique": 0,
+        "extra_unique": 0,
+        "missed_unique": 0
+      },
+      "direction_only": {
+        "total": 720,
+        "exact": 606,
+        "exact_unique": 369,
+        "wrong_unique": 0,
+        "extra_unique": 0,
+        "missed_unique": 97,
+        "first_disagreement": {
+          "day": "甲子",
+          "shift": 5,
+          "hour_general_example": "子时巳将",
+          "lessons": [
+            [
+              "未甲",
+              1,
+              0
+            ],
+            [
+              "子未",
+              1,
+              1
+            ],
+            [
+              "巳子",
+              1,
+              0
+            ],
+            [
+              "戌巳",
+              null,
+              1
+            ]
+          ],
+          "reference": [
+            "初传",
+            "子"
+          ],
+          "alternative": [
+            "待涉害",
+            "子巳未"
+          ]
+        }
+      },
+      "parity_first": {
+        "total": 720,
+        "exact": 679,
+        "exact_unique": 425,
+        "wrong_unique": 37,
+        "extra_unique": 0,
+        "missed_unique": 4,
+        "first_disagreement": {
+          "day": "乙丑",
+          "shift": 2,
+          "hour_general_example": "子时寅将",
+          "lessons": [
+            [
+              "午乙",
+              null,
+              0
+            ],
+            [
+              "申午",
+              1,
+              0
+            ],
+            [
+              "卯丑",
+              0,
+              1
+            ],
+            [
+              "巳卯",
+              null,
+              1
+            ]
+          ],
+          "reference": [
+            "初传",
+            "申"
+          ],
+          "alternative": [
+            "初传",
+            "卯"
+          ]
+        },
+        "first_wrong_unique": {
+          "day": "乙丑",
+          "shift": 2,
+          "hour_general_example": "子时寅将",
+          "lessons": [
+            [
+              "午乙",
+              null,
+              0
+            ],
+            [
+              "申午",
+              1,
+              0
+            ],
+            [
+              "卯丑",
+              0,
+              1
+            ],
+            [
+              "巳卯",
+              null,
+              1
+            ]
+          ],
+          "reference": [
+            "初传",
+            "申"
+          ],
+          "alternative": [
+            "初传",
+            "卯"
+          ]
+        }
+      },
+      "unfiltered": {
+        "total": 720,
+        "exact": 473,
+        "exact_unique": 242,
+        "wrong_unique": 0,
+        "extra_unique": 0,
+        "missed_unique": 224,
+        "first_disagreement": {
+          "day": "甲子",
+          "shift": 1,
+          "hour_general_example": "子时丑将",
+          "lessons": [
+            [
+              "卯甲",
+              null,
+              0
+            ],
+            [
+              "辰卯",
+              1,
+              1
+            ],
+            [
+              "丑子",
+              0,
+              0
+            ],
+            [
+              "寅丑",
+              0,
+              1
+            ]
+          ],
+          "reference": [
+            "初传",
+            "辰"
+          ],
+          "alternative": [
+            "待涉害",
+            "丑寅辰"
+          ]
+        }
+      },
+      "multiplicity": {
+        "total": 720,
+        "exact": 474,
+        "exact_unique": 248,
+        "wrong_unique": 7,
+        "extra_unique": 7,
+        "missed_unique": 211,
+        "first_disagreement": {
+          "day": "甲子",
+          "shift": 1,
+          "hour_general_example": "子时丑将",
+          "lessons": [
+            [
+              "卯甲",
+              null,
+              0
+            ],
+            [
+              "辰卯",
+              1,
+              1
+            ],
+            [
+              "丑子",
+              0,
+              0
+            ],
+            [
+              "寅丑",
+              0,
+              1
+            ]
+          ],
+          "reference": [
+            "初传",
+            "辰"
+          ],
+          "alternative": [
+            "待涉害",
+            "丑寅辰"
+          ]
+        },
+        "first_wrong_unique": {
+          "day": "乙酉",
+          "shift": 5,
+          "hour_general_example": "子时巳将",
+          "lessons": [
+            [
+              "酉乙",
+              0,
+              1
+            ],
+            [
+              "寅酉",
+              1,
+              0
+            ],
+            [
+              "寅酉",
+              1,
+              0
+            ],
+            [
+              "未寅",
+              1,
+              1
+            ]
+          ],
+          "reference": [
+            "初传",
+            "未"
+          ],
+          "alternative": [
+            "初传",
+            "寅"
+          ]
+        }
+      }
+    },
+    "without_fuyin_fanyin": {
+      "typed_rank": {
+        "total": 600,
+        "exact": 600,
+        "exact_unique": 418,
+        "wrong_unique": 0,
+        "extra_unique": 0,
+        "missed_unique": 0
+      },
+      "direction_only": {
+        "total": 600,
+        "exact": 502,
+        "exact_unique": 337,
+        "wrong_unique": 0,
+        "extra_unique": 0,
+        "missed_unique": 81,
+        "first_disagreement": {
+          "day": "甲子",
+          "shift": 5,
+          "hour_general_example": "子时巳将",
+          "lessons": [
+            [
+              "未甲",
+              1,
+              0
+            ],
+            [
+              "子未",
+              1,
+              1
+            ],
+            [
+              "巳子",
+              1,
+              0
+            ],
+            [
+              "戌巳",
+              null,
+              1
+            ]
+          ],
+          "reference": [
+            "初传",
+            "子"
+          ],
+          "alternative": [
+            "待涉害",
+            "子巳未"
+          ]
+        }
+      },
+      "parity_first": {
+        "total": 600,
+        "exact": 559,
+        "exact_unique": 377,
+        "wrong_unique": 37,
+        "extra_unique": 0,
+        "missed_unique": 4,
+        "first_disagreement": {
+          "day": "乙丑",
+          "shift": 2,
+          "hour_general_example": "子时寅将",
+          "lessons": [
+            [
+              "午乙",
+              null,
+              0
+            ],
+            [
+              "申午",
+              1,
+              0
+            ],
+            [
+              "卯丑",
+              0,
+              1
+            ],
+            [
+              "巳卯",
+              null,
+              1
+            ]
+          ],
+          "reference": [
+            "初传",
+            "申"
+          ],
+          "alternative": [
+            "初传",
+            "卯"
+          ]
+        },
+        "first_wrong_unique": {
+          "day": "乙丑",
+          "shift": 2,
+          "hour_general_example": "子时寅将",
+          "lessons": [
+            [
+              "午乙",
+              null,
+              0
+            ],
+            [
+              "申午",
+              1,
+              0
+            ],
+            [
+              "卯丑",
+              0,
+              1
+            ],
+            [
+              "巳卯",
+              null,
+              1
+            ]
+          ],
+          "reference": [
+            "初传",
+            "申"
+          ],
+          "alternative": [
+            "初传",
+            "卯"
+          ]
+        }
+      },
+      "unfiltered": {
+        "total": 600,
+        "exact": 401,
+        "exact_unique": 238,
+        "wrong_unique": 0,
+        "extra_unique": 0,
+        "missed_unique": 180,
+        "first_disagreement": {
+          "day": "甲子",
+          "shift": 1,
+          "hour_general_example": "子时丑将",
+          "lessons": [
+            [
+              "卯甲",
+              null,
+              0
+            ],
+            [
+              "辰卯",
+              1,
+              1
+            ],
+            [
+              "丑子",
+              0,
+              0
+            ],
+            [
+              "寅丑",
+              0,
+              1
+            ]
+          ],
+          "reference": [
+            "初传",
+            "辰"
+          ],
+          "alternative": [
+            "待涉害",
+            "丑寅辰"
+          ]
+        }
+      },
+      "multiplicity": {
+        "total": 600,
+        "exact": 402,
+        "exact_unique": 244,
+        "wrong_unique": 7,
+        "extra_unique": 7,
+        "missed_unique": 167,
+        "first_disagreement": {
+          "day": "甲子",
+          "shift": 1,
+          "hour_general_example": "子时丑将",
+          "lessons": [
+            [
+              "卯甲",
+              null,
+              0
+            ],
+            [
+              "辰卯",
+              1,
+              1
+            ],
+            [
+              "丑子",
+              0,
+              0
+            ],
+            [
+              "寅丑",
+              0,
+              1
+            ]
+          ],
+          "reference": [
+            "初传",
+            "辰"
+          ],
+          "alternative": [
+            "待涉害",
+            "丑寅辰"
+          ]
+        },
+        "first_wrong_unique": {
+          "day": "乙酉",
+          "shift": 5,
+          "hour_general_example": "子时巳将",
+          "lessons": [
+            [
+              "酉乙",
+              0,
+              1
+            ],
+            [
+              "寅酉",
+              1,
+              0
+            ],
+            [
+              "寅酉",
+              1,
+              0
+            ],
+            [
+              "未寅",
+              1,
+              1
+            ]
+          ],
+          "reference": [
+            "初传",
+            "未"
+          ],
+          "alternative": [
+            "初传",
+            "寅"
+          ]
+        }
+      }
+    },
+    "strict_orders_matching": [
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "ordinary_strict_orders_matching": [
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "linear_weights_matching": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "role_order": [
+      "上克异",
+      "上克同",
+      "下贼异",
+      "下贼同"
+    ],
+    "adjacent_order_witnesses": [
+      {
+        "reversed_pair": [
+          0,
+          1
+        ],
+        "day": "甲子",
+        "shift": 7,
+        "hour_general_example": "子时未将",
+        "lessons": [
+          [
+            "酉甲",
+            0,
+            0
+          ],
+          [
+            "辰酉",
+            null,
+            1
+          ],
+          [
+            "未子",
+            0,
+            0
+          ],
+          [
+            "寅未",
+            0,
+            1
+          ]
+        ],
+        "reference": [
+          "初传",
+          "寅"
+        ],
+        "alternative": [
+          "待涉害",
+          "未酉"
+        ]
+      },
+      {
+        "reversed_pair": [
+          1,
+          2
+        ],
+        "day": "乙丑",
+        "shift": 2,
+        "hour_general_example": "子时寅将",
+        "lessons": [
+          [
+            "午乙",
+            null,
+            0
+          ],
+          [
+            "申午",
+            1,
+            0
+          ],
+          [
+            "卯丑",
+            0,
+            1
+          ],
+          [
+            "巳卯",
+            null,
+            1
+          ]
+        ],
+        "reference": [
+          "初传",
+          "申"
+        ],
+        "alternative": [
+          "初传",
+          "卯"
+        ]
+      },
+      {
+        "reversed_pair": [
+          2,
+          3
+        ],
+        "day": "甲子",
+        "shift": 5,
+        "hour_general_example": "子时巳将",
+        "lessons": [
+          [
+            "未甲",
+            1,
+            0
+          ],
+          [
+            "子未",
+            1,
+            1
+          ],
+          [
+            "巳子",
+            1,
+            0
+          ],
+          [
+            "戌巳",
+            null,
+            1
+          ]
+        ],
+        "reference": [
+          "初传",
+          "子"
+        ],
+        "alternative": [
+          "待涉害",
+          "巳未"
+        ]
+      }
+    ],
+    "minimum_feature_sets_in_tested_family": {
+      "minimal": [
+        [
+          "day_parity",
+          "is_伏吟",
+          "lower_attack_pool",
+          "upper_attack_pool"
+        ]
+      ],
+      "collision_indices": {
+        "empty": [
+          0,
+          1
+        ],
+        "day_parity": [
+          0,
+          1
+        ],
+        "is_伏吟": [
+          1,
+          3
+        ],
+        "lower_attack_pool": [
+          0,
+          4
+        ],
+        "upper_attack_pool": [
+          0,
+          2
+        ],
+        "day_parity+is_伏吟": [
+          1,
+          3
+        ],
+        "day_parity+lower_attack_pool": [
+          0,
+          4
+        ],
+        "day_parity+upper_attack_pool": [
+          0,
+          2
+        ],
+        "is_伏吟+lower_attack_pool": [
+          4,
+          7
+        ],
+        "is_伏吟+upper_attack_pool": [
+          2,
+          3
+        ],
+        "lower_attack_pool+upper_attack_pool": [
+          2,
+          12
+        ],
+        "day_parity+is_伏吟+lower_attack_pool": [
+          4,
+          7
+        ],
+        "day_parity+is_伏吟+upper_attack_pool": [
+          2,
+          3
+        ],
+        "day_parity+lower_attack_pool+upper_attack_pool": [
+          0,
+          33
+        ],
+        "is_伏吟+lower_attack_pool+upper_attack_pool": [
+          247,
+          258
+        ]
+      },
+      "collision_inputs": {
+        "empty": [
+          [
+            "甲子",
+            0,
+            [
+              "伏吟专门",
+              ""
+            ]
+          ],
+          [
+            "甲子",
+            1,
+            [
+              "初传",
+              "辰"
+            ]
+          ]
+        ],
+        "day_parity": [
+          [
+            "甲子",
+            0,
+            [
+              "伏吟专门",
+              ""
+            ]
+          ],
+          [
+            "甲子",
+            1,
+            [
+              "初传",
+              "辰"
+            ]
+          ]
+        ],
+        "is_伏吟": [
+          [
+            "甲子",
+            1,
+            [
+              "初传",
+              "辰"
+            ]
+          ],
+          [
+            "甲子",
+            3,
+            [
+              "初传",
+              "申"
+            ]
+          ]
+        ],
+        "lower_attack_pool": [
+          [
+            "甲子",
+            0,
+            [
+              "伏吟专门",
+              ""
+            ]
+          ],
+          [
+            "甲子",
+            4,
+            [
+              "初传",
+              "辰"
+            ]
+          ]
+        ],
+        "upper_attack_pool": [
+          [
+            "甲子",
+            0,
+            [
+              "伏吟专门",
+              ""
+            ]
+          ],
+          [
+            "甲子",
+            2,
+            [
+              "初传",
+              "辰"
+            ]
+          ]
+        ],
+        "day_parity+is_伏吟": [
+          [
+            "甲子",
+            1,
+            [
+              "初传",
+              "辰"
+            ]
+          ],
+          [
+            "甲子",
+            3,
+            [
+              "初传",
+              "申"
+            ]
+          ]
+        ],
+        "day_parity+lower_attack_pool": [
+          [
+            "甲子",
+            0,
+            [
+              "伏吟专门",
+              ""
+            ]
+          ],
+          [
+            "甲子",
+            4,
+            [
+              "初传",
+              "辰"
+            ]
+          ]
+        ],
+        "day_parity+upper_attack_pool": [
+          [
+            "甲子",
+            0,
+            [
+              "伏吟专门",
+              ""
+            ]
+          ],
+          [
+            "甲子",
+            2,
+            [
+              "初传",
+              "辰"
+            ]
+          ]
+        ],
+        "is_伏吟+lower_attack_pool": [
+          [
+            "甲子",
+            4,
+            [
+              "初传",
+              "辰"
+            ]
+          ],
+          [
+            "甲子",
+            7,
+            [
+              "初传",
+              "寅"
+            ]
+          ]
+        ],
+        "is_伏吟+upper_attack_pool": [
+          [
+            "甲子",
+            2,
+            [
+              "初传",
+              "辰"
+            ]
+          ],
+          [
+            "甲子",
+            3,
+            [
+              "初传",
+              "申"
+            ]
+          ]
+        ],
+        "lower_attack_pool+upper_attack_pool": [
+          [
+            "甲子",
+            2,
+            [
+              "初传",
+              "辰"
+            ]
+          ],
+          [
+            "乙丑",
+            0,
+            [
+              "伏吟专门",
+              ""
+            ]
+          ]
+        ],
+        "day_parity+is_伏吟+lower_attack_pool": [
+          [
+            "甲子",
+            4,
+            [
+              "初传",
+              "辰"
+            ]
+          ],
+          [
+            "甲子",
+            7,
+            [
+              "初传",
+              "寅"
+            ]
+          ]
+        ],
+        "day_parity+is_伏吟+upper_attack_pool": [
+          [
+            "甲子",
+            2,
+            [
+              "初传",
+              "辰"
+            ]
+          ],
+          [
+            "甲子",
+            3,
+            [
+              "初传",
+              "申"
+            ]
+          ]
+        ],
+        "day_parity+lower_attack_pool+upper_attack_pool": [
+          [
+            "甲子",
+            0,
+            [
+              "伏吟专门",
+              ""
+            ]
+          ],
+          [
+            "丙寅",
+            9,
+            [
+              "无课内克",
+              ""
+            ]
+          ]
+        ],
+        "is_伏吟+lower_attack_pool+upper_attack_pool": [
+          [
+            "甲申",
+            7,
+            [
+              "初传",
+              "戌"
+            ]
+          ],
+          [
+            "乙酉",
+            6,
+            [
+              "初传",
+              "卯"
+            ]
+          ]
+        ]
+      }
+    },
+    "adjacent_shift_stress": {
+      "same": 42,
+      "different": 678,
+      "one_dispatch_one_unique": 348,
+      "single_endpoint_expected": "113/240",
+      "consensus_expected_and_worst": "113/480",
+      "single_endpoint_worst": "113/120",
+      "consensus_coverage": "7/120"
+    },
+    "guide_examples": [
+      {
+        "name": "重审",
+        "day": "甲子",
+        "hour": "寅",
+        "general": "戌",
+        "transmissions": "戌午寅",
+        "source": "戌午寅",
+        "match": true
+      },
+      {
+        "name": "元首",
+        "day": "丁丑",
+        "hour": "子",
+        "general": "申",
+        "transmissions": "巳丑酉",
+        "source": "巳丑酉",
+        "match": true
+      },
+      {
+        "name": "比用",
+        "day": "戊寅",
+        "hour": "子",
+        "general": "巳",
+        "transmissions": "子巳戌",
+        "source": "子巳戌",
+        "match": true
+      }
+    ]
+  },
+  "zeri": {
+    "rows": [
+      {
+        "month": "子",
+        "day": "庚午",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": true,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "忌",
+          "core_only": "忌",
+          "all_four": "忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "子",
+        "day": "壬午",
+        "de": [
+          "月德"
+        ],
+        "de_named": true,
+        "de_core": true,
+        "shock": true,
+        "hard": false,
+        "disaster": true,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "从本条解除",
+          "core_only": "从本条解除",
+          "all_four": "从本条解除",
+          "blanket_de": "不忌",
+          "no_absolute_date": "从本条解除"
+        }
+      },
+      {
+        "month": "子",
+        "day": "甲午",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": true,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "忌",
+          "core_only": "忌",
+          "all_four": "忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "子",
+        "day": "丙午",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": true,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "忌",
+          "core_only": "忌",
+          "all_four": "忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "子",
+        "day": "戊午",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": true,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "忌",
+          "core_only": "忌",
+          "all_four": "忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "丑",
+        "day": "辛未",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "丑",
+        "day": "癸未",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "丑",
+        "day": "乙未",
+        "de": [
+          "天德合",
+          "月德合"
+        ],
+        "de_named": true,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "不忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "丑",
+        "day": "丁未",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": true,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": true,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "硬忌",
+          "core_only": "硬忌",
+          "all_four": "硬忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "丑",
+        "day": "己未",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "寅",
+        "day": "壬申",
+        "de": [
+          "天德合"
+        ],
+        "de_named": true,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "不忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "寅",
+        "day": "甲申",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "寅",
+        "day": "丙申",
+        "de": [
+          "月德"
+        ],
+        "de_named": true,
+        "de_core": true,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "不忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "寅",
+        "day": "戊申",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "寅",
+        "day": "庚申",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "卯",
+        "day": "癸酉",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": true,
+        "disaster": true,
+        "aversion": true,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": true,
+        "month_only": true,
+        "results": {
+          "scoped": "硬忌",
+          "core_only": "硬忌",
+          "all_four": "硬忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "硬忌"
+        }
+      },
+      {
+        "month": "卯",
+        "day": "乙酉",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": true,
+        "disaster": true,
+        "aversion": true,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": true,
+        "month_only": true,
+        "results": {
+          "scoped": "硬忌",
+          "core_only": "硬忌",
+          "all_four": "硬忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "硬忌"
+        }
+      },
+      {
+        "month": "卯",
+        "day": "丁酉",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": true,
+        "disaster": true,
+        "aversion": true,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": true,
+        "month_only": true,
+        "results": {
+          "scoped": "硬忌",
+          "core_only": "硬忌",
+          "all_four": "硬忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "硬忌"
+        }
+      },
+      {
+        "month": "卯",
+        "day": "己酉",
+        "de": [
+          "月德合"
+        ],
+        "de_named": true,
+        "de_core": false,
+        "shock": true,
+        "hard": true,
+        "disaster": true,
+        "aversion": true,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": true,
+        "month_only": true,
+        "results": {
+          "scoped": "硬忌",
+          "core_only": "硬忌",
+          "all_four": "硬忌",
+          "blanket_de": "不忌",
+          "no_absolute_date": "硬忌"
+        }
+      },
+      {
+        "month": "卯",
+        "day": "辛酉",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": true,
+        "disaster": true,
+        "aversion": true,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": true,
+        "month_only": true,
+        "results": {
+          "scoped": "硬忌",
+          "core_only": "硬忌",
+          "all_four": "硬忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "硬忌"
+        }
+      },
+      {
+        "month": "辰",
+        "day": "甲戌",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "辰",
+        "day": "丙戌",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "辰",
+        "day": "戊戌",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "辰",
+        "day": "庚戌",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "辰",
+        "day": "壬戌",
+        "de": [
+          "天德",
+          "月德"
+        ],
+        "de_named": true,
+        "de_core": true,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "不忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "巳",
+        "day": "乙亥",
+        "de": [
+          "月德合"
+        ],
+        "de_named": true,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "不忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "巳",
+        "day": "丁亥",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "巳",
+        "day": "己亥",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "巳",
+        "day": "辛亥",
+        "de": [
+          "天德"
+        ],
+        "de_named": false,
+        "de_core": true,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "不忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "巳",
+        "day": "癸亥",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": true,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": true,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "硬忌",
+          "core_only": "硬忌",
+          "all_four": "硬忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "午",
+        "day": "甲子",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": true,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "忌",
+          "core_only": "忌",
+          "all_four": "忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "午",
+        "day": "丙子",
+        "de": [
+          "月德"
+        ],
+        "de_named": true,
+        "de_core": true,
+        "shock": true,
+        "hard": false,
+        "disaster": true,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "从本条解除",
+          "core_only": "从本条解除",
+          "all_four": "从本条解除",
+          "blanket_de": "不忌",
+          "no_absolute_date": "从本条解除"
+        }
+      },
+      {
+        "month": "午",
+        "day": "戊子",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": true,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "忌",
+          "core_only": "忌",
+          "all_four": "忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "午",
+        "day": "庚子",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": true,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "忌",
+          "core_only": "忌",
+          "all_four": "忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "午",
+        "day": "壬子",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": true,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "忌",
+          "core_only": "忌",
+          "all_four": "忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "未",
+        "day": "乙丑",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": true,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "忌",
+          "core_only": "忌",
+          "all_four": "忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "未",
+        "day": "丁丑",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": true,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "忌",
+          "core_only": "忌",
+          "all_four": "忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "未",
+        "day": "己丑",
+        "de": [
+          "天德合",
+          "月德合"
+        ],
+        "de_named": true,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": true,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "从本条解除",
+          "core_only": "忌",
+          "all_four": "从本条解除",
+          "blanket_de": "不忌",
+          "no_absolute_date": "从本条解除"
+        }
+      },
+      {
+        "month": "未",
+        "day": "辛丑",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": true,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "忌",
+          "core_only": "忌",
+          "all_four": "忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "未",
+        "day": "癸丑",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": true,
+        "disaster": false,
+        "aversion": false,
+        "punishment": true,
+        "absolute_date": true,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "硬忌",
+          "core_only": "硬忌",
+          "all_four": "硬忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "申",
+        "day": "丙寅",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": true,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "忌",
+          "core_only": "忌",
+          "all_four": "忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "申",
+        "day": "戊寅",
+        "de": [
+          "天德合"
+        ],
+        "de_named": true,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": true,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "从本条解除",
+          "core_only": "忌",
+          "all_four": "从本条解除",
+          "blanket_de": "不忌",
+          "no_absolute_date": "从本条解除"
+        }
+      },
+      {
+        "month": "申",
+        "day": "庚寅",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": true,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "忌",
+          "core_only": "忌",
+          "all_four": "忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "申",
+        "day": "壬寅",
+        "de": [
+          "月德"
+        ],
+        "de_named": true,
+        "de_core": true,
+        "shock": true,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": true,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "从本条解除",
+          "core_only": "从本条解除",
+          "all_four": "从本条解除",
+          "blanket_de": "不忌",
+          "no_absolute_date": "从本条解除"
+        }
+      },
+      {
+        "month": "申",
+        "day": "甲寅",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": true,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "忌",
+          "core_only": "忌",
+          "all_four": "忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "忌"
+        }
+      },
+      {
+        "month": "酉",
+        "day": "丁卯",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": true,
+        "disaster": true,
+        "aversion": true,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": true,
+        "month_only": true,
+        "results": {
+          "scoped": "硬忌",
+          "core_only": "硬忌",
+          "all_four": "硬忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "硬忌"
+        }
+      },
+      {
+        "month": "酉",
+        "day": "己卯",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": true,
+        "disaster": true,
+        "aversion": true,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": true,
+        "month_only": true,
+        "results": {
+          "scoped": "硬忌",
+          "core_only": "硬忌",
+          "all_four": "硬忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "硬忌"
+        }
+      },
+      {
+        "month": "酉",
+        "day": "辛卯",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": true,
+        "disaster": true,
+        "aversion": true,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": true,
+        "month_only": true,
+        "results": {
+          "scoped": "硬忌",
+          "core_only": "硬忌",
+          "all_four": "硬忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "硬忌"
+        }
+      },
+      {
+        "month": "酉",
+        "day": "癸卯",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": true,
+        "hard": true,
+        "disaster": true,
+        "aversion": true,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": true,
+        "month_only": true,
+        "results": {
+          "scoped": "硬忌",
+          "core_only": "硬忌",
+          "all_four": "硬忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "硬忌"
+        }
+      },
+      {
+        "month": "酉",
+        "day": "乙卯",
+        "de": [
+          "月德合"
+        ],
+        "de_named": true,
+        "de_core": false,
+        "shock": true,
+        "hard": true,
+        "disaster": true,
+        "aversion": true,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": true,
+        "month_only": true,
+        "results": {
+          "scoped": "硬忌",
+          "core_only": "硬忌",
+          "all_four": "硬忌",
+          "blanket_de": "不忌",
+          "no_absolute_date": "硬忌"
+        }
+      },
+      {
+        "month": "戌",
+        "day": "戊辰",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "戌",
+        "day": "庚辰",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "戌",
+        "day": "壬辰",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "戌",
+        "day": "甲辰",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "戌",
+        "day": "丙辰",
+        "de": [
+          "天德",
+          "月德"
+        ],
+        "de_named": true,
+        "de_core": true,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "不忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "亥",
+        "day": "己巳",
+        "de": [
+          "月德合"
+        ],
+        "de_named": true,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "不忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "亥",
+        "day": "辛巳",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "亥",
+        "day": "癸巳",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "亥",
+        "day": "乙巳",
+        "de": [
+          "天德"
+        ],
+        "de_named": false,
+        "de_core": true,
+        "shock": false,
+        "hard": false,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": false,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "须另验宜神",
+          "core_only": "须另验宜神",
+          "all_four": "须另验宜神",
+          "blanket_de": "不忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      },
+      {
+        "month": "亥",
+        "day": "丁巳",
+        "de": [],
+        "de_named": false,
+        "de_core": false,
+        "shock": false,
+        "hard": true,
+        "disaster": false,
+        "aversion": false,
+        "punishment": false,
+        "absolute_date": true,
+        "hard_triplet": false,
+        "month_only": false,
+        "results": {
+          "scoped": "硬忌",
+          "core_only": "硬忌",
+          "all_four": "硬忌",
+          "blanket_de": "忌",
+          "no_absolute_date": "须另验宜神"
+        }
+      }
+    ],
+    "reference_counts": {
+      "忌": 14,
+      "从本条解除": 5,
+      "须另验宜神": 27,
+      "硬忌": 14
+    },
+    "disagreements": {
+      "scoped": 0,
+      "core_only": 2,
+      "all_four": 0,
+      "no_absolute_date": 4
+    },
+    "disaster_aversion_grid": {
+      "00": 40,
+      "01": 0,
+      "10": 10,
+      "11": 10
+    },
+    "hard_gate_same_as_aversion_on_monthpo": true,
+    "hard_gate_disagreements_if_month_only": 4,
+    "blanket_de_errors_on_explicit_block_or_release": 2,
+    "minimal_feature_sets": {
+      "minimal": [
+        [
+          "de_named",
+          "shock",
+          "hard"
+        ],
+        [
+          "de_named",
+          "hard",
+          "month"
+        ]
+      ],
+      "collision_indices": {
+        "empty": [
+          0,
+          1
+        ],
+        "de_named": [
+          0,
+          5
+        ],
+        "shock": [
+          0,
+          1
+        ],
+        "hard": [
+          0,
+          1
+        ],
+        "month": [
+          0,
+          1
+        ],
+        "de_named+shock": [
+          5,
+          8
+        ],
+        "de_named+hard": [
+          0,
+          5
+        ],
+        "de_named+month": [
+          5,
+          8
+        ],
+        "shock+hard": [
+          0,
+          1
+        ],
+        "shock+month": [
+          0,
+          1
+        ],
+        "hard+month": [
+          0,
+          1
+        ],
+        "de_named+shock+month": [
+          5,
+          8
+        ],
+        "shock+hard+month": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "historical_ise": {
+    "date_as_read_in_print": "仁平元年五月廿九日戊辰亥时，六月节。提交仁平元年六月廿七日。",
+    "offset": 7,
+    "source": {
+      "transmissions": "午丑申",
+      "bangju": true,
+      "extra_patterns": [
+        "気",
+        "三光"
+      ],
+      "after_incident_days": 30
+    },
+    "variants": {
+      "literal_stem_soil": {
+        "lessons": [
+          [
+            "子戊",
+            1,
+            1
+          ],
+          [
+            "未子",
+            0,
+            0
+          ],
+          [
+            "亥辰",
+            1,
+            0
+          ],
+          [
+            "午亥",
+            1,
+            1
+          ]
+        ],
+        "through_biyong": [
+          "待涉害",
+          "子午"
+        ],
+        "after_hosoi_reading_of_senko_sha": "子",
+        "three_transmissions_after_tie_break": "子未寅",
+        "eligible_for_bangju_under_hosoi_reconstruction": true,
+        "matches_original_transmissions": false,
+        "matches_original_bangju": true
+      },
+      "palace_proxy_fire": {
+        "lessons": [
+          [
+            "子丙",
+            0,
+            1
+          ],
+          [
+            "未子",
+            0,
+            0
+          ],
+          [
+            "亥辰",
+            1,
+            0
+          ],
+          [
+            "午亥",
+            1,
+            1
+          ]
+        ],
+        "through_biyong": [
+          "初传",
+          "午"
+        ],
+        "after_hosoi_reading_of_senko_sha": "午",
+        "three_transmissions_after_tie_break": "午丑申",
+        "eligible_for_bangju_under_hosoi_reconstruction": false,
+        "matches_original_transmissions": true,
+        "matches_original_bangju": false
+      }
+    },
+    "days_from_he_kui": {
+      "he_kui_over": "卯",
+      "span": 30
+    }
+  }
+}

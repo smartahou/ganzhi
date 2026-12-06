@@ -1,0 +1,3665 @@
+{
+  "feature_sha256": "8f85f70686ca1e0cc98cadd73499afc66466d19e1130f35d33b44984ecbb06a9",
+  "scored": 45,
+  "input_admitted": 49,
+  "input_rejected": 11,
+  "blocks": 45,
+  "labels": {
+    "mixed": 23,
+    "neg": 15,
+    "pos": 7
+  },
+  "metrics": {
+    "global": {
+      "correct": 23,
+      "logloss": 1.0421811344591516,
+      "brier": 0.6296665157688245,
+      "gains_vs_matter": 10,
+      "losses_vs_matter": 0
+    },
+    "matter": {
+      "correct": 13,
+      "logloss": 0.9424091145191876,
+      "brier": 0.5977685145014472,
+      "gains_vs_matter": 0,
+      "losses_vs_matter": 0
+    },
+    "traditional_on_global": {
+      "correct": 19,
+      "logloss": 1.049146571301839,
+      "brier": 0.6468843158498203,
+      "gains_vs_matter": 8,
+      "losses_vs_matter": 2
+    },
+    "traditional_on_matter": {
+      "correct": 12,
+      "logloss": 1.0192015562950518,
+      "brier": 0.6438608763171073,
+      "gains_vs_matter": 0,
+      "losses_vs_matter": 1
+    },
+    "parity_first_on_matter": {
+      "correct": 12,
+      "logloss": 1.0192015562950518,
+      "brier": 0.6438608763171073,
+      "gains_vs_matter": 0,
+      "losses_vs_matter": 1
+    },
+    "direction_only_on_matter": {
+      "correct": 11,
+      "logloss": 1.0373316066964517,
+      "brier": 0.6626857358902535,
+      "gains_vs_matter": 0,
+      "losses_vs_matter": 2
+    },
+    "next_shift_placebo_on_matter": {
+      "correct": 17,
+      "logloss": 0.9700394128219276,
+      "brier": 0.6015324426357903,
+      "gains_vs_matter": 4,
+      "losses_vs_matter": 0
+    }
+  },
+  "rows": [
+    {
+      "cid": "LR-004",
+      "block": [
+        "庚寅",
+        9
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.47044917257683216,
+            "pos": 0.028368794326241134,
+            "neg": 0.5011820330969267
+          },
+          "logloss": 0.7540673543217855,
+          "brier": 0.5324122976152551
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        },
+        "parity_first_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        },
+        "direction_only_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.45094562647754133,
+            "pos": 0.0070921985815602835,
+            "neg": 0.5419621749408984
+          },
+          "logloss": 0.7964085088817117,
+          "brier": 0.5952340034315289
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6028368794326241,
+            "pos": 0.02127659574468085,
+            "neg": 0.375886524822695
+          },
+          "logloss": 0.5061086338878519,
+          "brier": 0.2994819174085811
+        }
+      }
+    },
+    {
+      "cid": "LR-005",
+      "block": [
+        "辛卯",
+        5
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5295508274231678,
+            "pos": 0.028368794326241134,
+            "neg": 0.442080378250591
+          },
+          "logloss": 0.8162635621916914,
+          "brier": 0.5925031716490898
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.11870100783874579,
+            "neg": 0.34098544232922734
+          },
+          "logloss": 1.0759154937265474,
+          "brier": 0.7403288486160242
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5490543735224587,
+            "pos": 0.0070921985815602835,
+            "neg": 0.4438534278959811
+          },
+          "logloss": 0.8122608884020338,
+          "brier": 0.6108100140279105
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        }
+      }
+    },
+    {
+      "cid": "LR-006",
+      "block": [
+        "辛巳",
+        5
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.47044917257683216,
+            "pos": 0.028368794326241134,
+            "neg": 0.5011820330969267
+          },
+          "logloss": 0.7540673543217855,
+          "brier": 0.5324122976152551
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        },
+        "parity_first_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        },
+        "direction_only_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.45094562647754133,
+            "pos": 0.0070921985815602835,
+            "neg": 0.5419621749408984
+          },
+          "logloss": 0.7964085088817117,
+          "brier": 0.5952340034315289
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        }
+      }
+    },
+    {
+      "cid": "LR-008",
+      "block": [
+        "庚辰",
+        4
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5295508274231678,
+            "pos": 0.028368794326241134,
+            "neg": 0.442080378250591
+          },
+          "logloss": 0.8162635621916914,
+          "brier": 0.5925031716490898
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.11870100783874579,
+            "neg": 0.34098544232922734
+          },
+          "logloss": 1.0759154937265474,
+          "brier": 0.7403288486160242
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5490543735224587,
+            "pos": 0.0070921985815602835,
+            "neg": 0.4438534278959811
+          },
+          "logloss": 0.8122608884020338,
+          "brier": 0.6108100140279105
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        }
+      }
+    },
+    {
+      "cid": "LR-010",
+      "block": [
+        "庚寅",
+        5
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.47044917257683216,
+            "pos": 0.028368794326241134,
+            "neg": 0.5011820330969267
+          },
+          "logloss": 0.7540673543217855,
+          "brier": 0.5324122976152551
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        },
+        "parity_first_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        },
+        "direction_only_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4018912529550827,
+            "pos": 0.014184397163120567,
+            "neg": 0.5839243498817966
+          },
+          "logloss": 0.9115737419960163,
+          "brier": 0.698902916799401
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        }
+      }
+    },
+    {
+      "cid": "LR-012",
+      "block": [
+        "癸丑",
+        4
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.47044917257683216,
+            "pos": 0.028368794326241134,
+            "neg": 0.5011820330969267
+          },
+          "logloss": 0.7540673543217855,
+          "brier": 0.5324122976152551
+        },
+        "traditional_on_global": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.3670212765957447,
+            "pos": 0.37765957446808507,
+            "neg": 0.2553191489361702
+          },
+          "logloss": 1.0023354582326898,
+          "brier": 0.6084766862833861
+        },
+        "traditional_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4704491725768321,
+            "pos": 0.028368794326241134,
+            "neg": 0.5011820330969267
+          },
+          "logloss": 0.7540673543217856,
+          "brier": 0.5324122976152552
+        },
+        "parity_first_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4704491725768321,
+            "pos": 0.028368794326241134,
+            "neg": 0.5011820330969267
+          },
+          "logloss": 0.7540673543217856,
+          "brier": 0.5324122976152552
+        },
+        "direction_only_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4018912529550827,
+            "pos": 0.014184397163120567,
+            "neg": 0.5839243498817966
+          },
+          "logloss": 0.9115737419960163,
+          "brier": 0.698902916799401
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        }
+      }
+    },
+    {
+      "cid": "LR-014",
+      "block": [
+        "壬戌",
+        6
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.47044917257683216,
+            "pos": 0.028368794326241134,
+            "neg": 0.5011820330969267
+          },
+          "logloss": 0.7540673543217855,
+          "brier": 0.5324122976152551
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        },
+        "parity_first_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        },
+        "direction_only_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.45094562647754133,
+            "pos": 0.0070921985815602835,
+            "neg": 0.5419621749408984
+          },
+          "logloss": 0.7964085088817117,
+          "brier": 0.5952340034315289
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        }
+      }
+    },
+    {
+      "cid": "LR-044",
+      "block": [
+        "丁丑",
+        11
+      ],
+      "label": "pos",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6563011456628478,
+            "pos": 0.18821603927986905,
+            "neg": 0.15548281505728312
+          },
+          "logloss": 1.6701648308083454,
+          "brier": 1.1138992984589668
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.09070548712206046,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 2.4001374262040605,
+          "brier": 1.2549021943723044
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7968903436988544,
+            "pos": 0.05646481178396071,
+            "neg": 0.14664484451718493
+          },
+          "logloss": 2.8741376351342813,
+          "brier": 1.5467975817058244
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7968903436988544,
+            "pos": 0.05646481178396071,
+            "neg": 0.14664484451718493
+          },
+          "logloss": 2.8741376351342813,
+          "brier": 1.5467975817058244
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7743226041098381,
+            "pos": 0.06273867975995634,
+            "neg": 0.1629387161302055
+          },
+          "logloss": 2.768777119476455,
+          "brier": 1.5045833028677105
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6563011456628478,
+            "pos": 0.18821603927986905,
+            "neg": 0.15548281505728312
+          },
+          "logloss": 1.6701648308083454,
+          "brier": 1.1138992984589668
+        }
+      }
+    },
+    {
+      "cid": "LR-047",
+      "block": [
+        "戊辰",
+        2
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.574468085106383,
+            "pos": 0.27004909983633385,
+            "neg": 0.15548281505728312
+          },
+          "logloss": 0.5543107357057294,
+          "brier": 0.27817883269358
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.672340425531915,
+            "pos": 0.18101472995090015,
+            "neg": 0.14664484451718493
+          },
+          "logloss": 0.39699048111719204,
+          "brier": 0.1616318396232732
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.672340425531915,
+            "pos": 0.18101472995090015,
+            "neg": 0.14664484451718493
+          },
+          "logloss": 0.39699048111719204,
+          "brier": 0.1616318396232732
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6359338061465721,
+            "pos": 0.2011274777232224,
+            "neg": 0.1629387161302055
+          },
+          "logloss": 0.4526607994444388,
+          "brier": 0.19954548101638675
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5446808510638299,
+            "pos": 0.3620294599018003,
+            "neg": 0.09328968903436988
+          },
+          "logloss": 0.6075552502245416,
+          "brier": 0.3470838233048769
+        }
+      }
+    },
+    {
+      "cid": "LR-048",
+      "block": [
+        "丙寅",
+        3
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.574468085106383,
+            "pos": 0.27004909983633385,
+            "neg": 0.15548281505728312
+          },
+          "logloss": 0.5543107357057294,
+          "brier": 0.27817883269358
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.672340425531915,
+            "pos": 0.18101472995090015,
+            "neg": 0.14664484451718493
+          },
+          "logloss": 0.39699048111719204,
+          "brier": 0.1616318396232732
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.672340425531915,
+            "pos": 0.18101472995090015,
+            "neg": 0.14664484451718493
+          },
+          "logloss": 0.39699048111719204,
+          "brier": 0.1616318396232732
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6359338061465721,
+            "pos": 0.2011274777232224,
+            "neg": 0.1629387161302055
+          },
+          "logloss": 0.4526607994444388,
+          "brier": 0.19954548101638675
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6359338061465721,
+            "pos": 0.2011274777232224,
+            "neg": 0.1629387161302055
+          },
+          "logloss": 0.4526607994444388,
+          "brier": 0.19954548101638675
+        }
+      }
+    },
+    {
+      "cid": "LR-049",
+      "block": [
+        "庚戌",
+        7
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.574468085106383,
+            "pos": 0.27004909983633385,
+            "neg": 0.15548281505728312
+          },
+          "logloss": 0.5543107357057294,
+          "brier": 0.27817883269358
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.672340425531915,
+            "pos": 0.18101472995090015,
+            "neg": 0.14664484451718493
+          },
+          "logloss": 0.39699048111719204,
+          "brier": 0.1616318396232732
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.672340425531915,
+            "pos": 0.18101472995090015,
+            "neg": 0.14664484451718493
+          },
+          "logloss": 0.39699048111719204,
+          "brier": 0.1616318396232732
+        },
+        "direction_only_on_matter": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.4308510638297873,
+            "pos": 0.4525368248772504,
+            "neg": 0.11661211129296234
+          },
+          "logloss": 0.8419928081575103,
+          "brier": 0.5423184739138702
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6359338061465721,
+            "pos": 0.2011274777232224,
+            "neg": 0.1629387161302055
+          },
+          "logloss": 0.4526607994444388,
+          "brier": 0.19954548101638675
+        }
+      }
+    },
+    {
+      "cid": "LR-052",
+      "block": [
+        "癸亥",
+        2
+      ],
+      "label": "pos",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6563011456628478,
+            "pos": 0.18821603927986905,
+            "neg": 0.15548281505728312
+          },
+          "logloss": 1.6701648308083454,
+          "brier": 1.1138992984589668
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6329787234042553,
+            "pos": 0.11170212765957446,
+            "neg": 0.2553191489361702
+          },
+          "logloss": 2.191919525106526,
+          "brier": 1.254923042100498
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6563011456628478,
+            "pos": 0.18821603927986905,
+            "neg": 0.15548281505728312
+          },
+          "logloss": 1.6701648308083454,
+          "brier": 1.1138992984589668
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6563011456628478,
+            "pos": 0.18821603927986905,
+            "neg": 0.15548281505728312
+          },
+          "logloss": 1.6701648308083454,
+          "brier": 1.1138992984589668
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7422258592471358,
+            "pos": 0.14116202945990178,
+            "neg": 0.11661211129296234
+          },
+          "logloss": 1.9578469032601264,
+          "brier": 1.302100270276786
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7743226041098381,
+            "pos": 0.06273867975995634,
+            "neg": 0.1629387161302055
+          },
+          "logloss": 2.768777119476455,
+          "brier": 1.5045833028677105
+        }
+      }
+    },
+    {
+      "cid": "LR-053",
+      "block": [
+        "丁丑",
+        2
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.574468085106383,
+            "pos": 0.27004909983633385,
+            "neg": 0.15548281505728312
+          },
+          "logloss": 0.5543107357057294,
+          "brier": 0.27817883269358
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.672340425531915,
+            "pos": 0.18101472995090015,
+            "neg": 0.14664484451718493
+          },
+          "logloss": 0.39699048111719204,
+          "brier": 0.1616318396232732
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.672340425531915,
+            "pos": 0.18101472995090015,
+            "neg": 0.14664484451718493
+          },
+          "logloss": 0.39699048111719204,
+          "brier": 0.1616318396232732
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6359338061465721,
+            "pos": 0.2011274777232224,
+            "neg": 0.1629387161302055
+          },
+          "logloss": 0.4526607994444388,
+          "brier": 0.19954548101638675
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5446808510638299,
+            "pos": 0.3620294599018003,
+            "neg": 0.09328968903436988
+          },
+          "logloss": 0.6075552502245416,
+          "brier": 0.3470838233048769
+        }
+      }
+    },
+    {
+      "cid": "LR-104",
+      "block": [
+        "丙寅",
+        5
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5063829787234042,
+            "pos": 0.10212765957446808,
+            "neg": 0.39148936170212767
+          },
+          "logloss": 0.9377969370951186,
+          "brier": 0.6371389769126301
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.11870100783874579,
+            "neg": 0.34098544232922734
+          },
+          "logloss": 1.0759154937265474,
+          "brier": 0.7403288486160242
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5038297872340426,
+            "pos": 0.06127659574468085,
+            "neg": 0.4348936170212766
+          },
+          "logloss": 0.8326538363745549,
+          "brier": 0.5769444997736533
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5038297872340426,
+            "pos": 0.06127659574468085,
+            "neg": 0.4348936170212766
+          },
+          "logloss": 0.8326538363745549,
+          "brier": 0.5769444997736533
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5063829787234042,
+            "pos": 0.10212765957446808,
+            "neg": 0.3914893617021276
+          },
+          "logloss": 0.9377969370951188,
+          "brier": 0.6371389769126303
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.37978723404255316,
+            "pos": 0.07659574468085106,
+            "neg": 0.5436170212765957
+          },
+          "logloss": 0.6095102850603452,
+          "brier": 0.3583906745133545
+        }
+      }
+    },
+    {
+      "cid": "LR-113",
+      "block": [
+        "己酉",
+        2
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.2936170212765957,
+            "pos": 0.10212765957446808,
+            "neg": 0.6042553191489362
+          },
+          "logloss": 1.2254790095468997,
+          "brier": 0.8745314622000906
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.17617021276595743,
+            "pos": 0.06127659574468085,
+            "neg": 0.7625531914893617
+          },
+          "logloss": 1.7363046333128904,
+          "brier": 1.2639377093707562
+        },
+        "parity_first_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.17617021276595743,
+            "pos": 0.06127659574468085,
+            "neg": 0.7625531914893617
+          },
+          "logloss": 1.7363046333128904,
+          "brier": 1.2639377093707562
+        },
+        "direction_only_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.2202127659574468,
+            "pos": 0.07659574468085106,
+            "neg": 0.7031914893617022
+          },
+          "logloss": 1.5131610819986805,
+          "brier": 1.1084133091896788
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.2936170212765957,
+            "pos": 0.10212765957446808,
+            "neg": 0.6042553191489362
+          },
+          "logloss": 1.2254790095468997,
+          "brier": 0.8745314622000906
+        }
+      }
+    },
+    {
+      "cid": "LR-152",
+      "block": [
+        "庚辰",
+        8
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6329787234042553,
+            "pos": 0.1276595744680851,
+            "neg": 0.2393617021276596
+          },
+          "logloss": 1.4297794730596294,
+          "brier": 0.9955296514259845
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.11870100783874579,
+            "neg": 0.34098544232922734
+          },
+          "logloss": 1.0759154937265474,
+          "brier": 0.7403288486160242
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7247340425531915,
+            "pos": 0.09574468085106383,
+            "neg": 0.17952127659574468
+          },
+          "logloss": 1.7174615455114104,
+          "brier": 1.2075918119058398
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7247340425531915,
+            "pos": 0.09574468085106383,
+            "neg": 0.17952127659574468
+          },
+          "logloss": 1.7174615455114104,
+          "brier": 1.2075918119058398
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6329787234042553,
+            "pos": 0.1276595744680851,
+            "neg": 0.2393617021276596
+          },
+          "logloss": 1.4297794730596294,
+          "brier": 0.9955296514259845
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7247340425531915,
+            "pos": 0.09574468085106383,
+            "neg": 0.17952127659574468
+          },
+          "logloss": 1.7174615455114104,
+          "brier": 1.2075918119058398
+        }
+      }
+    },
+    {
+      "cid": "LR-154",
+      "block": [
+        "乙酉",
+        5
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.3670212765957447,
+            "pos": 0.1276595744680851,
+            "neg": 0.5053191489361701
+          },
+          "logloss": 1.0023354582326898,
+          "brier": 0.6723064735174287
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.2752659574468085,
+            "pos": 0.09574468085106383,
+            "neg": 0.6289893617021276
+          },
+          "logloss": 1.2900175306844708,
+          "brier": 0.9300340934812132
+        },
+        "parity_first_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.2752659574468085,
+            "pos": 0.09574468085106383,
+            "neg": 0.6289893617021276
+          },
+          "logloss": 1.2900175306844708,
+          "brier": 0.9300340934812132
+        },
+        "direction_only_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.3670212765957446,
+            "pos": 0.1276595744680851,
+            "neg": 0.5053191489361701
+          },
+          "logloss": 1.00233545823269,
+          "brier": 0.6723064735174288
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.2752659574468085,
+            "pos": 0.09574468085106383,
+            "neg": 0.6289893617021276
+          },
+          "logloss": 1.2900175306844708,
+          "brier": 0.9300340934812132
+        }
+      }
+    },
+    {
+      "cid": "LR-158",
+      "block": [
+        "丁巳",
+        4
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        }
+      }
+    },
+    {
+      "cid": "LR-160",
+      "block": [
+        "乙亥",
+        2
+      ],
+      "label": "pos",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.09070548712206046,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 2.4001374262040605,
+          "brier": 1.2549021943723044
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        }
+      }
+    },
+    {
+      "cid": "LR-165",
+      "block": [
+        "甲寅",
+        4
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.2553191489361702,
+            "pos": 0.41843971631205673,
+            "neg": 0.3262411347517731
+          },
+          "logloss": 1.1201184938890731,
+          "brier": 0.6942306725013832
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5886524822695035,
+            "pos": 0.0851063829787234,
+            "neg": 0.3262411347517731
+          },
+          "logloss": 1.1201184938890731,
+          "brier": 0.8077058498063476
+        },
+        "traditional_on_matter": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.2553191489361702,
+            "pos": 0.41843971631205673,
+            "neg": 0.3262411347517731
+          },
+          "logloss": 1.1201184938890731,
+          "brier": 0.6942306725013832
+        },
+        "parity_first_on_matter": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.2553191489361702,
+            "pos": 0.41843971631205673,
+            "neg": 0.3262411347517731
+          },
+          "logloss": 1.1201184938890731,
+          "brier": 0.6942306725013832
+        },
+        "direction_only_on_matter": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.2553191489361702,
+            "pos": 0.41843971631205673,
+            "neg": 0.3262411347517731
+          },
+          "logloss": 1.1201184938890731,
+          "brier": 0.6942306725013832
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.15319148936170213,
+            "pos": 0.451063829787234,
+            "neg": 0.39574468085106385
+          },
+          "logloss": 0.926986020990903,
+          "brier": 0.592050701674966
+        }
+      }
+    },
+    {
+      "cid": "LR-167",
+      "block": [
+        "丙申",
+        0
+      ],
+      "label": "pos",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.2553191489361702,
+            "pos": 0.24113475177304963,
+            "neg": 0.5035460992907801
+          },
+          "logloss": 1.4223993657620069,
+          "brier": 0.8946230068910015
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5063829787234042,
+            "pos": 0.28936170212765955,
+            "neg": 0.20425531914893616
+          },
+          "logloss": 1.2400778089680524,
+          "brier": 0.8031507469443188
+        },
+        "traditional_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.2553191489361702,
+            "pos": 0.24113475177304963,
+            "neg": 0.5035460992907801
+          },
+          "logloss": 1.4223993657620069,
+          "brier": 0.8946230068910015
+        },
+        "parity_first_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.2553191489361702,
+            "pos": 0.24113475177304963,
+            "neg": 0.5035460992907801
+          },
+          "logloss": 1.4223993657620069,
+          "brier": 0.8946230068910015
+        },
+        "direction_only_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.2553191489361702,
+            "pos": 0.24113475177304963,
+            "neg": 0.5035460992907801
+          },
+          "logloss": 1.4223993657620069,
+          "brier": 0.8946230068910015
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.2553191489361702,
+            "pos": 0.24113475177304963,
+            "neg": 0.5035460992907801
+          },
+          "logloss": 1.4223993657620069,
+          "brier": 0.8946230068910015
+        }
+      }
+    },
+    {
+      "cid": "LR-170",
+      "block": [
+        "甲子",
+        7
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.2553191489361702,
+            "pos": 0.41843971631205673,
+            "neg": 0.3262411347517731
+          },
+          "logloss": 1.1201184938890731,
+          "brier": 0.6942306725013832
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.11870100783874579,
+            "neg": 0.34098544232922734
+          },
+          "logloss": 1.0759154937265474,
+          "brier": 0.7403288486160242
+        },
+        "traditional_on_matter": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.19148936170212766,
+            "pos": 0.5638297872340425,
+            "neg": 0.2446808510638298
+          },
+          "logloss": 1.4078005663408542,
+          "brier": 0.9250792213671343
+        },
+        "parity_first_on_matter": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.19148936170212766,
+            "pos": 0.5638297872340425,
+            "neg": 0.2446808510638298
+          },
+          "logloss": 1.4078005663408542,
+          "brier": 0.9250792213671343
+        },
+        "direction_only_on_matter": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.2553191489361702,
+            "pos": 0.41843971631205673,
+            "neg": 0.3262411347517731
+          },
+          "logloss": 1.1201184938890731,
+          "brier": 0.6942306725013832
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.15319148936170213,
+            "pos": 0.451063829787234,
+            "neg": 0.39574468085106385
+          },
+          "logloss": 0.926986020990903,
+          "brier": 0.592050701674966
+        }
+      }
+    },
+    {
+      "cid": "LR-172",
+      "block": [
+        "丁亥",
+        5
+      ],
+      "label": "pos",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.2553191489361702,
+            "pos": 0.24113475177304963,
+            "neg": 0.5035460992907801
+          },
+          "logloss": 1.4223993657620069,
+          "brier": 0.8946230068910015
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.09070548712206046,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 2.4001374262040605,
+          "brier": 1.2549021943723044
+        },
+        "traditional_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.19148936170212766,
+            "pos": 0.18085106382978722,
+            "neg": 0.6276595744680851
+          },
+          "logloss": 1.7100814382137879,
+          "brier": 1.1016296966953374
+        },
+        "parity_first_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.19148936170212766,
+            "pos": 0.18085106382978722,
+            "neg": 0.6276595744680851
+          },
+          "logloss": 1.7100814382137879,
+          "brier": 1.1016296966953374
+        },
+        "direction_only_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.2553191489361702,
+            "pos": 0.24113475177304963,
+            "neg": 0.5035460992907801
+          },
+          "logloss": 1.4223993657620069,
+          "brier": 0.8946230068910015
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.15319148936170213,
+            "pos": 0.14468085106382977,
+            "neg": 0.7021276595744681
+          },
+          "logloss": 1.9332249895279976,
+          "brier": 1.2480217292892712
+        }
+      }
+    },
+    {
+      "cid": "LR-205",
+      "block": [
+        "丁酉",
+        2
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6936170212765957,
+            "pos": 0.10212765957446808,
+            "neg": 0.20425531914893616
+          },
+          "logloss": 0.3658353133373966,
+          "brier": 0.14602082390221818
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.8161702127659574,
+            "pos": 0.06127659574468085,
+            "neg": 0.1225531914893617
+          },
+          "logloss": 0.20313235169482122,
+          "brier": 0.05256749660479858
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.8161702127659574,
+            "pos": 0.06127659574468085,
+            "neg": 0.1225531914893617
+          },
+          "logloss": 0.20313235169482122,
+          "brier": 0.05256749660479858
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.8161702127659574,
+            "pos": 0.06127659574468085,
+            "neg": 0.1225531914893617
+          },
+          "logloss": 0.20313235169482122,
+          "brier": 0.05256749660479858
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.8161702127659574,
+            "pos": 0.06127659574468085,
+            "neg": 0.1225531914893617
+          },
+          "logloss": 0.20313235169482122,
+          "brier": 0.05256749660479858
+        }
+      }
+    },
+    {
+      "cid": "LR-207",
+      "block": [
+        "庚申",
+        10
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6936170212765957,
+            "pos": 0.10212765957446808,
+            "neg": 0.20425531914893616
+          },
+          "logloss": 0.3658353133373966,
+          "brier": 0.14602082390221818
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.8161702127659574,
+            "pos": 0.06127659574468085,
+            "neg": 0.1225531914893617
+          },
+          "logloss": 0.20313235169482122,
+          "brier": 0.05256749660479858
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.8161702127659574,
+            "pos": 0.06127659574468085,
+            "neg": 0.1225531914893617
+          },
+          "logloss": 0.20313235169482122,
+          "brier": 0.05256749660479858
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.8161702127659574,
+            "pos": 0.06127659574468085,
+            "neg": 0.1225531914893617
+          },
+          "logloss": 0.20313235169482122,
+          "brier": 0.05256749660479858
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.8161702127659574,
+            "pos": 0.06127659574468085,
+            "neg": 0.1225531914893617
+          },
+          "logloss": 0.20313235169482122,
+          "brier": 0.05256749660479858
+        }
+      }
+    },
+    {
+      "cid": "LR-009",
+      "block": [
+        "壬寅",
+        5
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5295508274231678,
+            "pos": 0.028368794326241134,
+            "neg": 0.442080378250591
+          },
+          "logloss": 0.8162635621916914,
+          "brier": 0.5925031716490898
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.11870100783874579,
+            "neg": 0.34098544232922734
+          },
+          "logloss": 1.0759154937265474,
+          "brier": 0.7403288486160242
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5981087470449172,
+            "pos": 0.014184397163120567,
+            "neg": 0.3877068557919621
+          },
+          "logloss": 0.9475057512220797,
+          "brier": 0.732838164858687
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        }
+      }
+    },
+    {
+      "cid": "LR-011",
+      "block": [
+        "丁巳",
+        10
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5295508274231678,
+            "pos": 0.028368794326241134,
+            "neg": 0.442080378250591
+          },
+          "logloss": 0.8162635621916914,
+          "brier": 0.5925031716490898
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.11870100783874579,
+            "neg": 0.34098544232922734
+          },
+          "logloss": 1.0759154937265474,
+          "brier": 0.7403288486160242
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5490543735224587,
+            "pos": 0.0070921985815602835,
+            "neg": 0.4438534278959811
+          },
+          "logloss": 0.8122608884020338,
+          "brier": 0.6108100140279105
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        }
+      }
+    },
+    {
+      "cid": "LR-015",
+      "block": [
+        "癸亥",
+        10
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.47044917257683216,
+            "pos": 0.028368794326241134,
+            "neg": 0.5011820330969267
+          },
+          "logloss": 0.7540673543217855,
+          "brier": 0.5324122976152551
+        },
+        "traditional_on_global": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.41134751773049644,
+            "pos": 0.0851063829787234,
+            "neg": 0.5035460992907801
+          },
+          "logloss": 0.888316879831749,
+          "brier": 0.6073135154167295
+        },
+        "traditional_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.3528368794326241,
+            "pos": 0.02127659574468085,
+            "neg": 0.625886524822695
+          },
+          "logloss": 1.0417494267735665,
+          "brier": 0.8110067401036165
+        },
+        "parity_first_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.3528368794326241,
+            "pos": 0.02127659574468085,
+            "neg": 0.625886524822695
+          },
+          "logloss": 1.0417494267735665,
+          "brier": 0.8110067401036165
+        },
+        "direction_only_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.3528368794326241,
+            "pos": 0.02127659574468085,
+            "neg": 0.625886524822695
+          },
+          "logloss": 1.0417494267735665,
+          "brier": 0.8110067401036165
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        }
+      }
+    },
+    {
+      "cid": "LR-016",
+      "block": [
+        "戊申",
+        4
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5295508274231678,
+            "pos": 0.028368794326241134,
+            "neg": 0.442080378250591
+          },
+          "logloss": 0.8162635621916914,
+          "brier": 0.5925031716490898
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.11870100783874579,
+            "neg": 0.34098544232922734
+          },
+          "logloss": 1.0759154937265474,
+          "brier": 0.7403288486160242
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5490543735224587,
+            "pos": 0.0070921985815602835,
+            "neg": 0.4438534278959811
+          },
+          "logloss": 0.8122608884020338,
+          "brier": 0.6108100140279105
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        }
+      }
+    },
+    {
+      "cid": "LR-017",
+      "block": [
+        "戊子",
+        5
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.47044917257683216,
+            "pos": 0.028368794326241134,
+            "neg": 0.5011820330969267
+          },
+          "logloss": 0.7540673543217855,
+          "brier": 0.5324122976152551
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        },
+        "parity_first_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        },
+        "direction_only_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.45094562647754133,
+            "pos": 0.0070921985815602835,
+            "neg": 0.5419621749408984
+          },
+          "logloss": 0.7964085088817117,
+          "brier": 0.5952340034315289
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        }
+      }
+    },
+    {
+      "cid": "LR-018",
+      "block": [
+        "丙戌",
+        8
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5295508274231678,
+            "pos": 0.028368794326241134,
+            "neg": 0.442080378250591
+          },
+          "logloss": 0.8162635621916914,
+          "brier": 0.5925031716490898
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5886524822695035,
+            "pos": 0.0851063829787234,
+            "neg": 0.3262411347517731
+          },
+          "logloss": 1.1201184938890731,
+          "brier": 0.8077058498063476
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6471631205673759,
+            "pos": 0.02127659574468085,
+            "neg": 0.3315602836879432
+          },
+          "logloss": 1.1039456346434724,
+          "brier": 0.8660844524923295
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6471631205673759,
+            "pos": 0.02127659574468085,
+            "neg": 0.3315602836879432
+          },
+          "logloss": 1.1039456346434724,
+          "brier": 0.8660844524923295
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6471631205673759,
+            "pos": 0.02127659574468085,
+            "neg": 0.3315602836879432
+          },
+          "logloss": 1.1039456346434724,
+          "brier": 0.8660844524923295
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5295508274231678,
+            "pos": 0.028368794326241134,
+            "neg": 0.44208037825059093
+          },
+          "logloss": 0.8162635621916915,
+          "brier": 0.5925031716490899
+        }
+      }
+    },
+    {
+      "cid": "LR-019",
+      "block": [
+        "癸巳",
+        3
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.47044917257683216,
+            "pos": 0.028368794326241134,
+            "neg": 0.5011820330969267
+          },
+          "logloss": 0.7540673543217855,
+          "brier": 0.5324122976152551
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        },
+        "parity_first_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.4274231678486997,
+            "pos": 0.0056737588652482265,
+            "neg": 0.566903073286052
+          },
+          "logloss": 0.8499807310882019,
+          "brier": 0.6492555147572502
+        },
+        "direction_only_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.45094562647754133,
+            "pos": 0.0070921985815602835,
+            "neg": 0.5419621749408984
+          },
+          "logloss": 0.7964085088817117,
+          "brier": 0.5952340034315289
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6028368794326241,
+            "pos": 0.02127659574468085,
+            "neg": 0.375886524822695
+          },
+          "logloss": 0.5061086338878519,
+          "brier": 0.2994819174085811
+        }
+      }
+    },
+    {
+      "cid": "LR-041",
+      "block": [
+        "癸卯",
+        1
+      ],
+      "label": "pos",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.09070548712206046,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 2.4001374262040605,
+          "brier": 1.2549021943723044
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        }
+      }
+    },
+    {
+      "cid": "LR-042",
+      "block": [
+        "戊申",
+        10
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5295508274231678,
+            "pos": 0.028368794326241134,
+            "neg": 0.442080378250591
+          },
+          "logloss": 0.8162635621916914,
+          "brier": 0.5925031716490898
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.11870100783874579,
+            "neg": 0.34098544232922734
+          },
+          "logloss": 1.0759154937265474,
+          "brier": 0.7403288486160242
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5490543735224587,
+            "pos": 0.0070921985815602835,
+            "neg": 0.4438534278959811
+          },
+          "logloss": 0.8122608884020338,
+          "brier": 0.6108100140279105
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        }
+      }
+    },
+    {
+      "cid": "LR-043",
+      "block": [
+        "甲寅",
+        5
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5295508274231678,
+            "pos": 0.028368794326241134,
+            "neg": 0.442080378250591
+          },
+          "logloss": 0.8162635621916914,
+          "brier": 0.5925031716490898
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.11870100783874579,
+            "neg": 0.34098544232922734
+          },
+          "logloss": 1.0759154937265474,
+          "brier": 0.7403288486160242
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5981087470449172,
+            "pos": 0.014184397163120567,
+            "neg": 0.3877068557919621
+          },
+          "logloss": 0.9475057512220797,
+          "brier": 0.732838164858687
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5059101654846336,
+            "pos": 0.0056737588652482265,
+            "neg": 0.4884160756501182
+          },
+          "logloss": 0.7165876223607398,
+          "brier": 0.5176953987335761
+        }
+      }
+    },
+    {
+      "cid": "LR-051",
+      "block": [
+        "戊寅",
+        1
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.574468085106383,
+            "pos": 0.27004909983633385,
+            "neg": 0.15548281505728312
+          },
+          "logloss": 0.5543107357057294,
+          "brier": 0.27817883269358
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.672340425531915,
+            "pos": 0.18101472995090015,
+            "neg": 0.14664484451718493
+          },
+          "logloss": 0.39699048111719204,
+          "brier": 0.1616318396232732
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.672340425531915,
+            "pos": 0.18101472995090015,
+            "neg": 0.14664484451718493
+          },
+          "logloss": 0.39699048111719204,
+          "brier": 0.1616318396232732
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6359338061465721,
+            "pos": 0.2011274777232224,
+            "neg": 0.1629387161302055
+          },
+          "logloss": 0.4526607994444388,
+          "brier": 0.19954548101638675
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6359338061465721,
+            "pos": 0.2011274777232224,
+            "neg": 0.1629387161302055
+          },
+          "logloss": 0.4526607994444388,
+          "brier": 0.19954548101638675
+        }
+      }
+    },
+    {
+      "cid": "LR-054",
+      "block": [
+        "丙子",
+        2
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.574468085106383,
+            "pos": 0.27004909983633385,
+            "neg": 0.15548281505728312
+          },
+          "logloss": 0.5543107357057294,
+          "brier": 0.27817883269358
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.672340425531915,
+            "pos": 0.18101472995090015,
+            "neg": 0.14664484451718493
+          },
+          "logloss": 0.39699048111719204,
+          "brier": 0.1616318396232732
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.672340425531915,
+            "pos": 0.18101472995090015,
+            "neg": 0.14664484451718493
+          },
+          "logloss": 0.39699048111719204,
+          "brier": 0.1616318396232732
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6359338061465721,
+            "pos": 0.2011274777232224,
+            "neg": 0.1629387161302055
+          },
+          "logloss": 0.4526607994444388,
+          "brier": 0.19954548101638675
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6359338061465721,
+            "pos": 0.2011274777232224,
+            "neg": 0.1629387161302055
+          },
+          "logloss": 0.4526607994444388,
+          "brier": 0.19954548101638675
+        }
+      }
+    },
+    {
+      "cid": "LR-055",
+      "block": [
+        "庚辰",
+        0
+      ],
+      "label": "pos",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.14893617021276595,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 1.9042374526547454,
+          "brier": 1.1009506564056133
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6563011456628478,
+            "pos": 0.18821603927986905,
+            "neg": 0.15548281505728312
+          },
+          "logloss": 1.6701648308083454,
+          "brier": 1.1138992984589668
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5063829787234042,
+            "pos": 0.28936170212765955,
+            "neg": 0.20425531914893616
+          },
+          "logloss": 1.2400778089680524,
+          "brier": 0.8031507469443188
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7422258592471358,
+            "pos": 0.14116202945990178,
+            "neg": 0.11661211129296234
+          },
+          "logloss": 1.9578469032601264,
+          "brier": 1.302100270276786
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7422258592471358,
+            "pos": 0.14116202945990178,
+            "neg": 0.11661211129296234
+          },
+          "logloss": 1.9578469032601264,
+          "brier": 1.302100270276786
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7422258592471358,
+            "pos": 0.14116202945990178,
+            "neg": 0.11661211129296234
+          },
+          "logloss": 1.9578469032601264,
+          "brier": 1.302100270276786
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7937806873977087,
+            "pos": 0.11292962356792142,
+            "neg": 0.09328968903436988
+          },
+          "logloss": 2.180990454574336,
+          "brier": 1.425684598509058
+        }
+      }
+    },
+    {
+      "cid": "LR-057",
+      "block": [
+        "壬午",
+        0
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.574468085106383,
+            "pos": 0.27004909983633385,
+            "neg": 0.15548281505728312
+          },
+          "logloss": 0.5543107357057294,
+          "brier": 0.27817883269358
+        },
+        "traditional_on_global": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.2936170212765957,
+            "pos": 0.502127659574468,
+            "neg": 0.20425531914893616
+          },
+          "logloss": 1.2254790095468997,
+          "brier": 0.7928293345405161
+        },
+        "traditional_on_matter": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.4308510638297873,
+            "pos": 0.4525368248772504,
+            "neg": 0.11661211129296234
+          },
+          "logloss": 0.8419928081575103,
+          "brier": 0.5423184739138702
+        },
+        "parity_first_on_matter": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.4308510638297873,
+            "pos": 0.4525368248772504,
+            "neg": 0.11661211129296234
+          },
+          "logloss": 0.8419928081575103,
+          "brier": 0.5423184739138702
+        },
+        "direction_only_on_matter": {
+          "label": "pos",
+          "probabilities": {
+            "mixed": 0.4308510638297873,
+            "pos": 0.4525368248772504,
+            "neg": 0.11661211129296234
+          },
+          "logloss": 0.8419928081575103,
+          "brier": 0.5423184739138702
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6359338061465721,
+            "pos": 0.2011274777232224,
+            "neg": 0.1629387161302055
+          },
+          "logloss": 0.4526607994444388,
+          "brier": 0.19954548101638675
+        }
+      }
+    },
+    {
+      "cid": "LR-103",
+      "block": [
+        "戊申",
+        5
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6563011456628478,
+            "pos": 0.27004909983633385,
+            "neg": 0.07364975450081833
+          },
+          "logloss": 2.6084344694012755,
+          "brier": 1.361782487457175
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.11870100783874579,
+            "neg": 0.34098544232922734
+          },
+          "logloss": 1.0759154937265474,
+          "brier": 0.7403288486160242
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7968903436988544,
+            "pos": 0.18101472995090015,
+            "neg": 0.022094926350245497
+          },
+          "logloss": 3.812407273727212,
+          "brier": 1.6240988854096075
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7968903436988544,
+            "pos": 0.18101472995090015,
+            "neg": 0.022094926350245497
+          },
+          "logloss": 3.812407273727212,
+          "brier": 1.6240988854096075
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7743226041098381,
+            "pos": 0.2011274777232224,
+            "neg": 0.024549918166939442
+          },
+          "logloss": 3.707046758069385,
+          "brier": 1.591530619678871
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.7743226041098381,
+            "pos": 0.2011274777232224,
+            "neg": 0.024549918166939442
+          },
+          "logloss": 3.707046758069385,
+          "brier": 1.591530619678871
+        }
+      }
+    },
+    {
+      "cid": "LR-105",
+      "block": [
+        "戊戌",
+        10
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5063829787234042,
+            "pos": 0.10212765957446808,
+            "neg": 0.39148936170212767
+          },
+          "logloss": 0.9377969370951186,
+          "brier": 0.6371389769126301
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.11870100783874579,
+            "neg": 0.34098544232922734
+          },
+          "logloss": 1.0759154937265474,
+          "brier": 0.7403288486160242
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5038297872340426,
+            "pos": 0.06127659574468085,
+            "neg": 0.4348936170212766
+          },
+          "logloss": 0.8326538363745549,
+          "brier": 0.5769444997736533
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5038297872340426,
+            "pos": 0.06127659574468085,
+            "neg": 0.4348936170212766
+          },
+          "logloss": 0.8326538363745549,
+          "brier": 0.5769444997736533
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6297872340425532,
+            "pos": 0.07659574468085106,
+            "neg": 0.2936170212765957
+          },
+          "logloss": 1.2254790095468997,
+          "brier": 0.9014757808963332
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.37978723404255316,
+            "pos": 0.07659574468085106,
+            "neg": 0.5436170212765957
+          },
+          "logloss": 0.6095102850603452,
+          "brier": 0.3583906745133545
+        }
+      }
+    },
+    {
+      "cid": "LR-108",
+      "block": [
+        "丁亥",
+        3
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6170212765957447,
+            "pos": 0.1276595744680851,
+            "neg": 0.2553191489361702
+          },
+          "logloss": 0.48285177172358457,
+          "brier": 0.22815753734721592
+        },
+        "traditional_on_global": {
+          "label": "neg",
+          "probabilities": {
+            "mixed": 0.41134751773049644,
+            "pos": 0.0851063829787234,
+            "neg": 0.5035460992907801
+          },
+          "logloss": 0.888316879831749,
+          "brier": 0.6073135154167295
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6170212765957447,
+            "pos": 0.1276595744680851,
+            "neg": 0.2553191489361702
+          },
+          "logloss": 0.48285177172358457,
+          "brier": 0.22815753734721592
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6170212765957447,
+            "pos": 0.1276595744680851,
+            "neg": 0.2553191489361702
+          },
+          "logloss": 0.48285177172358457,
+          "brier": 0.22815753734721592
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6170212765957447,
+            "pos": 0.1276595744680851,
+            "neg": 0.2553191489361702
+          },
+          "logloss": 0.48285177172358457,
+          "brier": 0.22815753734721592
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6170212765957447,
+            "pos": 0.1276595744680851,
+            "neg": 0.2553191489361702
+          },
+          "logloss": 0.48285177172358457,
+          "brier": 0.22815753734721592
+        }
+      }
+    },
+    {
+      "cid": "LR-109",
+      "block": [
+        "辛卯",
+        11
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6170212765957447,
+            "pos": 0.1276595744680851,
+            "neg": 0.2553191489361702
+          },
+          "logloss": 0.48285177172358457,
+          "brier": 0.22815753734721592
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6170212765957447,
+            "pos": 0.1276595744680851,
+            "neg": 0.2553191489361702
+          },
+          "logloss": 0.48285177172358457,
+          "brier": 0.22815753734721592
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6170212765957447,
+            "pos": 0.1276595744680851,
+            "neg": 0.2553191489361702
+          },
+          "logloss": 0.48285177172358457,
+          "brier": 0.22815753734721592
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6170212765957447,
+            "pos": 0.1276595744680851,
+            "neg": 0.2553191489361702
+          },
+          "logloss": 0.48285177172358457,
+          "brier": 0.22815753734721592
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6170212765957447,
+            "pos": 0.1276595744680851,
+            "neg": 0.2553191489361702
+          },
+          "logloss": 0.48285177172358457,
+          "brier": 0.22815753734721592
+        }
+      }
+    },
+    {
+      "cid": "LR-111",
+      "block": [
+        "甲申",
+        7
+      ],
+      "label": "neg",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5403135498320268,
+            "pos": 0.11870100783874579,
+            "neg": 0.34098544232922734
+          },
+          "logloss": 1.0759154937265474,
+          "brier": 0.7403288486160242
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5106382978723404,
+            "pos": 0.1702127659574468,
+            "neg": 0.3191489361702128
+          },
+          "logloss": 1.1420974006078484,
+          "brier": 0.7532820280669986
+        }
+      }
+    },
+    {
+      "cid": "LR-213",
+      "block": [
+        "辛丑",
+        5
+      ],
+      "label": "mixed",
+      "models": {
+        "global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.48936170212765956,
+            "pos": 0.1702127659574468,
+            "neg": 0.3404255319148936
+          },
+          "logloss": 0.714653385780909,
+          "brier": 0.40561339972838395
+        },
+        "matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.6936170212765957,
+            "pos": 0.10212765957446808,
+            "neg": 0.20425531914893616
+          },
+          "logloss": 0.3658353133373966,
+          "brier": 0.14602082390221818
+        },
+        "traditional_on_global": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.5123180291153415,
+            "pos": 0.11870100783874579,
+            "neg": 0.36898096304591266
+          },
+          "logloss": 0.6688096961609231,
+          "brier": 0.38807058507816805
+        },
+        "traditional_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.8161702127659574,
+            "pos": 0.06127659574468085,
+            "neg": 0.1225531914893617
+          },
+          "logloss": 0.20313235169482122,
+          "brier": 0.05256749660479858
+        },
+        "parity_first_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.8161702127659574,
+            "pos": 0.06127659574468085,
+            "neg": 0.1225531914893617
+          },
+          "logloss": 0.20313235169482122,
+          "brier": 0.05256749660479858
+        },
+        "direction_only_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.8161702127659574,
+            "pos": 0.06127659574468085,
+            "neg": 0.1225531914893617
+          },
+          "logloss": 0.20313235169482122,
+          "brier": 0.05256749660479858
+        },
+        "next_shift_placebo_on_matter": {
+          "label": "mixed",
+          "probabilities": {
+            "mixed": 0.8161702127659574,
+            "pos": 0.06127659574468085,
+            "neg": 0.1225531914893617
+          },
+          "logloss": 0.20313235169482122,
+          "brier": 0.05256749660479858
+        }
+      }
+    }
+  ]
+}
