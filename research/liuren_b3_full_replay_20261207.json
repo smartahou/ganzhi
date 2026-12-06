@@ -1,0 +1,448 @@
+{
+  "meta": {
+    "date": "2026-12-07",
+    "batch": "20261207_r6",
+    "topic": "六壬B3五课逐课实盘复盘",
+    "source": "《大六壬断案》案例LR-166/173/179/206/208；原预测文件 blind_b3_predictions_20261206_r3.json；原评分文件 blind_b3_scores_20261206_r3.json；排盘更正 20261206_r3_B3排盘核对更正.md",
+    "discipline": [
+      "B3原始盲测成绩不改写：strict 0 exact / 4 partial / 1 wrong。",
+      "本轮只补盘式、天将、类神、空亡、行年、本命、关键条件；不重评分数。",
+      "类神选择按“先定事项与对象，再取主/辅类神”的程序独立给出；不读答案反选。",
+      "天将凡原断语明载者标 confirmed；由已知天将反推者标 derived；仅按现代规则推得者标 provisional。",
+      "LR-208 三传顺序存在标准级联与原文记录的冲突，标 order_disputed，不强行判一方为错。"
+    ],
+    "warning": "n=5；天将/行年/本命仍未全部原典确认；不能据此估计准确率。"
+  },
+  "cases": [
+    {
+      "cid": "LR-166",
+      "matter": "占病",
+      "object": "徐孺人，女，30，己卯命",
+      "header": "徐孺人己卯生三十岁占病，戊申年五月癸巳日申将卯时。（午未空亡，亥子落空），重审，斩关，孤辰。",
+      "chart": {
+        "day": "癸巳",
+        "month_general": "申",
+        "hour": "卯",
+        "offset": 5,
+        "four_lessons": ["癸/午", "午/亥", "巳/戌", "戌/卯"],
+        "three_transmissions": ["午", "亥", "辰"],
+        "liuqin": ["财", "兄", "鬼"],
+        "tianjiang": ["腾蛇", "天空", "天后"],
+        "tianjiang_status": "confirmed_initial_partial",
+        "kongwang": ["午", "未"],
+        "luokong": ["亥", "子"],
+        "piankong": ["午"]
+      },
+      "year_ming": {
+        "benming": "己卯",
+        "age": 30,
+        "sex": "女",
+        "xingnian_rule": "女一岁起壬申逆行",
+        "xingnian": "癸卯",
+        "status": "computed_standard"
+      },
+      "class_spirit_selection": {
+        "object_first": "病人徐孺人，女，己卯命；先定“身/病/血/目”而非泛脾胃。",
+        "main_candidates": [
+          "官鬼辰（末传，天后）：病根/鬼克身",
+          "日干癸：身",
+          "午财（初传，腾蛇，旬空/偏空）：阴人/心/目候选"
+        ],
+        "auxiliary": [
+          "亥兄（中传，天空，落空）：同辈/医助，力弱",
+          "天后：妇女/血海",
+          "腾蛇：心/惊恐/怪异",
+          "孤辰：孤独/少助"
+        ],
+        "uncertainty": "官鬼辰在末不空，按默认程序会偏脾胃；原文却以午/蛇/偏空论心/目，说明天将/偏空/对象可主导。"
+      },
+      "key_conditions": [
+        "初传午旬空但为偏空，不取消。",
+        "中传亥落空，救应力弱。",
+        "末传辰鬼克癸水，病根在后。",
+        "天后+妇女/血海；腾蛇+心/目。",
+        "重审主反复；斩关主开泄/行动；孤辰主孤独。"
+      ],
+      "original_judgment": "心受制不足、眼目昏暗；生子多不实（11胎存3，一子多趾）；中年血海败，50左右成血瘿，不宜破，破则死；54岁因养蚕夜出胃冷，瘿破出血数升而死。",
+      "score_original": "partial",
+      "matched": ["性别/年龄/命", "慢性非暴急", "初起虚象/病因不明", "病程迁延"],
+      "missed": ["病位在心/血/目，不是脾胃/水湿", "实际致死，54岁死", "血瘿/生产/养蚕机制"],
+      "error_layers": {
+        "F1_chart": "无",
+        "F2_conditions_unused": "未用天后/腾蛇/偏空；过度依赖官鬼辰。",
+        "F3_semantic_mismatch": "把官鬼直接映射为脾胃/水湿，忽略天将与对象。",
+        "F4_domain_failure": "否",
+        "F5_posthoc": "原文年龄/胎数/日期数理未纳入预测。"
+      },
+      "what_program_changes": "取用程序保留午/蛇/偏空候选，不强行脾胃；但仍不能保证选中“心/目/血海”，需天将权重与对象条件。"
+    },
+    {
+      "cid": "LR-173",
+      "matter": "占病",
+      "object": "叶解元，男，34，丁丑命",
+      "header": "叶解元丁丑生三十四岁占病，庚戌年六月壬辰日午将巳时。（午未空亡，）元首，进茹。",
+      "chart": {
+        "day": "壬辰",
+        "month_general": "午",
+        "hour": "巳",
+        "offset": 1,
+        "four_lessons": ["壬/子", "子/丑", "辰/巳", "巳/午"],
+        "three_transmissions": ["丑", "寅", "卯"],
+        "liuqin": ["鬼", "子", "子"],
+        "tianjiang": ["太阴", "天后", "贵人"],
+        "tianjiang_status": "provisional",
+        "kongwang": ["午", "未"],
+        "luokong": [],
+        "piankong": []
+      },
+      "year_ming": {
+        "benming": "丁丑",
+        "age": 34,
+        "sex": "男",
+        "xingnian_rule": "男一岁起丙寅顺行",
+        "xingnian": "己亥",
+        "status": "computed_standard_confirmed_by_text",
+        "confirmation": "原文“行年退一步就禄”：壬禄在亥，行年己亥=禄，支持“补元气风自退”。"
+      },
+      "class_spirit_selection": {
+        "object_first": "病人叶解元，男，丁丑命；先定“外感/风邪/元气”而非现代病名。",
+        "main_candidates": [
+          "官鬼丑（初传，太阴）：病",
+          "日干壬：身",
+          "行年己亥：禄/元气"
+        ],
+        "auxiliary": [
+          "寅卯子孙（中末，天后/贵人）：医药/解/泄气",
+          "进茹：病势渐进",
+          "元首：病从上/外起"
+        ],
+        "uncertainty": "天将按昼贵卯推得，未由原断确认；若用夜贵巳，天将会变。"
+      },
+      "key_conditions": [
+        "初传丑土鬼，病在中焦/脾胃。",
+        "中末寅卯木制丑土，有可制之机。",
+        "行年己亥=壬禄，“退一步就禄”直接改变预后。",
+        "进茹主病程延续，不是一日即解。"
+      ],
+      "original_judgment": "饮酒食、喜乐太过，风邪入内；已七八分了；行年退一步就禄，壬水旺，补元气风自退；今冬得子，来年正月节生贵子；目下主服。",
+      "score_original": "partial",
+      "matched": ["性别/年龄/命", "外感/风邪", "饮食/劳倦诱因", "可治有缓解"],
+      "missed": ["已七八分好转，不是持续进展", "治法为补元气，不是疏利/调中", "得子/贵子/目下服未提"],
+      "error_layers": {
+        "F1_chart": "无",
+        "F2_conditions_unused": "未用行年己亥=禄；未用“已七八分”的阶段条件。",
+        "F3_semantic_mismatch": "把“进茹”直接推为持续进展，忽略原文“已七八分”。",
+        "F4_domain_failure": "否",
+        "F5_posthoc": "得子/贵子等附带回推未纳入。"
+      },
+      "what_program_changes": "取用程序保留官鬼丑+日干壬+行年亥；行年作为独立条件，可把“补元气”候选提前。"
+    },
+    {
+      "cid": "LR-179",
+      "matter": "占病",
+      "object": "某，性别/年龄未知",
+      "header": "某占病，丁巳日未将寅时。（子丑空亡，巳午落空），重审，铸印，斩关。",
+      "chart": {
+        "day": "丁巳",
+        "month_general": "未",
+        "hour": "寅",
+        "offset": 5,
+        "four_lessons": ["丁/子", "子/巳", "巳/戌", "戌/卯"],
+        "three_transmissions": ["巳", "戌", "卯"],
+        "liuqin": ["兄", "子", "父"],
+        "tianjiang": ["太常", "腾蛇", "天空"],
+        "tianjiang_status": "confirmed_partial",
+        "kongwang": ["子", "丑"],
+        "luokong": ["巳", "午"],
+        "piankong": ["巳"]
+      },
+      "year_ming": {
+        "benming": null,
+        "age": null,
+        "sex": null,
+        "xingnian": null,
+        "status": "unknown"
+      },
+      "class_spirit_selection": {
+        "object_first": "病人不明；只能按日干/三传/天将取候选，不强行定病名。",
+        "main_candidates": [
+          "日干丁：身",
+          "初传巳火+太常：用神/言语/火",
+          "中传戌土+腾蛇：火墓/惊怪",
+          "末传卯木+天空：医药/文书/空"
+        ],
+        "auxiliary": [
+          "官鬼子水（第一课丁/子）旬空，病根不显",
+          "铸印：文书/医药",
+          "斩关：通利/开泄"
+        ],
+        "uncertainty": "官鬼不现/空；对象未知；天将已由原断“巳作常、中蛇乘戌、卯空”部分确认。"
+      },
+      "key_conditions": [
+        "官鬼子水旬空，不能按常规“官鬼=病”直接取。",
+        "巳火为用，丁日巳用皆火；火旺。",
+        "中传戌为火墓，蛇乘戌加巳；火墓/阴绝。",
+        "末传卯空，不能当取消。",
+        "铸印/斩关提示医药/开泄，但不改火旺阴绝之势。"
+      ],
+      "original_judgment": "病人狂言发喘而死；巳作常为用主言语；丁日巳用皆火，中蛇乘戌加巳，火加旺地故发狂；火墓戌，阴气尽，阴绝阳弱，发喘；果狂言发喘而死。",
+      "score_original": "wrong",
+      "matched": ["对象未知（预测也标未知）"],
+      "missed": ["急性危重、当日死亡", "狂言/发喘/火旺/阴绝", "预测“不判危重”方向相反"],
+      "error_layers": {
+        "F1_chart": "无",
+        "F2_conditions_unused": "未用腾蛇/火墓/阴绝；把巳落空当取消。",
+        "F3_semantic_mismatch": "把火旺阴绝误判为脾胃虚证。",
+        "F4_domain_failure": "否",
+        "F5_posthoc": "未用。"
+      },
+      "what_program_changes": "取用程序至少保留巳火+常、戌+蛇、卯+空三个候选，不强行脾胃；但“危重/死亡”的判断仍需火墓/阴绝规则，程序目前没有权重。"
+    },
+    {
+      "cid": "LR-206",
+      "matter": "占讼",
+      "object": "汪淑仪，壬戌命；对方/官府未明",
+      "header": "汪淑仪壬戌生占讼，辛丑日戌将巳时，（辰巳空亡，酉戌落空），重审，励德，芜淫。戊申年占。",
+      "chart": {
+        "day": "辛丑",
+        "month_general": "戌",
+        "hour": "巳",
+        "offset": 5,
+        "four_lessons": ["辛/卯", "卯/申", "丑/午", "午/亥"],
+        "three_transmissions": ["卯", "申", "丑"],
+        "liuqin": ["财", "兄", "父"],
+        "tianjiang": ["玄武", "朱雀", "白虎"],
+        "tianjiang_status": "confirmed_initial_derived_rest",
+        "kongwang": ["辰", "巳"],
+        "luokong": ["酉", "戌"],
+        "piankong": []
+      },
+      "year_ming": {
+        "benming": "壬戌",
+        "age": null,
+        "sex": "likely_female",
+        "xingnian": null,
+        "status": "unknown_age"
+      },
+      "class_spirit_selection": {
+        "object_first": "先定争什么：争山（地产/山界），不是泛男女阴私。标的=财+父母。",
+        "main_candidates": [
+          "财卯（初传，玄武）：标的/山/财物，玄武主欺诈/盗财",
+          "父丑（末传，白虎）：文书/证据/官府，白虎主凶/狱讼",
+          "兄申（中传，朱雀）：同辈/第三人/口舌证据"
+        ],
+        "auxiliary": [
+          "官鬼不现/空（巳空，午在四课不入三传）：官府不直接现，需父母/文书代之",
+          "重审：反复",
+          "励德：理直但需守正",
+          "芜淫：阴私/牵连（但不是起因）"
+        ],
+        "uncertainty": "天将仅卯玄武由原断确认；申朱雀、丑白虎由贵人午顺布推得。"
+      },
+      "key_conditions": [
+        "财卯乘玄武：财物被欺诈/盗。",
+        "兄申朱雀：同辈/第三人介入，口舌/证据争夺。",
+        "父丑白虎：文书/官府凶，入狱/羁绊。",
+        "重审主反复；励德理直；芜淫牵连。",
+        "争山是标的，不是男女阴私。"
+      ],
+      "original_judgment": "汪与张氏争山起讼；汪初胜，张翻论至州，汪又上司入状送随州，张又翻告送严州司理狱，又入州县狱方了绝；汪被诓银一百两；一旬周遍格，讼要散不要关锁。",
+      "score_original": "partial",
+      "matched": ["争讼", "第三人/对方反复", "文书/上司介入", "破财", "难全胜"],
+      "missed": ["起因为争山（土地），不是男女阴私", "多次翻论/入狱羁绊过程", "“和解”不准确，实际反复诉讼后了绝"],
+      "error_layers": {
+        "F1_chart": "无",
+        "F2_conditions_unused": "未用玄武/朱雀/白虎的具体事类；未用“争山”对象。",
+        "F3_semantic_mismatch": "把“芜淫”当男女阴私起因，实际只是牵连/阴私氛围。",
+        "F4_domain_failure": "否",
+        "F5_posthoc": "未用。"
+      },
+      "what_program_changes": "先定争山→财+父母，避免男女阴私误取；玄武/朱雀/白虎分别给欺诈/口舌/狱讼，方向更接近原文。"
+    },
+    {
+      "cid": "LR-208",
+      "matter": "占讼",
+      "object": "林文，男，53，丙辰命",
+      "header": "林文丙辰生五十三岁占讼，戊申年辛卯日戌将午时。（午未空亡，寅卯落空），比用，曲直，佚女。",
+      "chart": {
+        "day": "辛卯",
+        "month_general": "戌",
+        "hour": "午",
+        "offset": 4,
+        "four_lessons": ["辛/寅", "寅/午", "卯/未", "未/亥"],
+        "three_transmissions": ["未", "卯", "亥"],
+        "liuqin": ["父", "财", "子"],
+        "tianjiang": ["白虎", "天后", "六合"],
+        "tianjiang_status": "confirmed_all",
+        "kongwang": ["午", "未"],
+        "luokong": ["寅", "卯"],
+        "piankong": ["未"],
+        "order_status": "order_disputed",
+        "order_note": "原文记录未→卯→亥；标准九宗门级联（初传未→地盘未上亥→地盘亥上卯）给出未→亥→卯。二者必有一为误录或该课采用非标准传序；待原书图版复核。"
+      },
+      "year_ming": {
+        "benming": "丙辰",
+        "age": 53,
+        "sex": "男",
+        "xingnian_rule": "男一岁起丙寅顺行",
+        "xingnian": "戊午",
+        "status": "computed_standard"
+      },
+      "class_spirit_selection": {
+        "object_first": "先定争什么：分产（家产分配），不是泛女人/财物。标的=财+父母。",
+        "main_candidates": [
+          "财卯（中传，天后，落空）：分产/财物/女人",
+          "父未（初传，白虎，旬空）：文书/长辈/分产依据",
+          "子亥（末传，六合，暗鬼/丁神）：卑幼/幼小/和合"
+        ],
+        "auxiliary": [
+          "曲直木局：纠缠/拖长",
+          "佚女：阴私/女人牵连",
+          "比用：多方牵连/选择",
+          "白虎：争讼/凶；天后：妇女；六合：和合/私门"
+        ],
+        "uncertainty": "三传顺序 disputed；天将由原断确认（未虎/卯后/亥六）。"
+      },
+      "key_conditions": [
+        "初传父未旬空，但入三传，不取消。",
+        "中传财卯落空，财势虚。",
+        "末传子亥六合+暗鬼/丁神：幼小/卑幼，和合了结。",
+        "曲直局主拖长；佚女主阴私/女人；比用主牵连。",
+        "原文“传财太盛反化鬼”“贴幼小财物自止”。"
+      ],
+      "original_judgment": "有服人争讼，挟起卑幼，动众；分产不均，兄死后嫂与小弟论他不当，叔伯兄弟从之；传财太盛反化鬼；须贴幼小财物自止；果贴幼弟物，诸人皆散。",
+      "score_original": "partial",
+      "matched": ["争讼因财物/女人（嫂/分产）", "拖长/动众", "初传空/早期不足", "最终以贴幼小财物了结"],
+      "missed": ["三传顺序错误（原文未、卯、亥；预测未、亥、卯）", "“中传亥水生末传卯木”的机制错误", "有服/动众/贴幼弟物等细节未明确"],
+      "error_layers": {
+        "F1_chart": "三传顺序 disputed；若原文为准，预测中末倒置。",
+        "F2_conditions_unused": "未用白虎/天后/六合的具体事类；未用“分产/卑幼”。",
+        "F3_semantic_mismatch": "把“佚女”当女人起因，实际是分产/卑幼。",
+        "F4_domain_failure": "否",
+        "F5_posthoc": "未用。"
+      },
+      "what_program_changes": "先定分产→财+父母，末传六合+暗鬼指向幼小/卑幼；比预测的“女人/财物”更接近。但三传顺序必须先解决，否则生克叙述仍错。"
+    }
+  ],
+  "class_spirit_rules": {
+    "multiple_liuqin": [
+      "对象优先：先定所问对象/标的，看哪个六亲与对象直接相合。",
+      "盘位优先：初>中>末>四课；末传为病根/结局时可反超。",
+      "天将/神煞优先：蛇/虎/玄/后/朱改变事类。",
+      "空亡分层：旬空/落空/偏空/对象空。",
+      "旺衰/生克最后看，不能压过对象与天将。"
+    ],
+    "kongwang_working_definitions": {
+      "旬空": "按日干支旬首确定的两个空亡支。",
+      "落空": "空亡支实际落在四课/三传/年命等盘位；不等于取消。",
+      "偏空": "原书术语；B3用于非主用神/旁支空亡，仍参与判断；严格定义待原典核定。",
+      "对象空": "空亡落在对象类神上，表示对象不实/不现/归属偏移。"
+    },
+    "rescue_conditions": {
+      "types": ["原典救应神", "五行制化", "空亡解空", "行为介入"],
+      "成立": ["救应神/制化神在盘、不空破、不被克", "救应对象与主类神相应", "专忌不被一般救应解"],
+      "不成立": ["救应神空亡/落空/被克", "救应不入传/不临对象", "只有吉神数量多", "行为介入未发生"]
+    },
+    "benming_xingnian": {
+      "benming": "出生年支；定人的归属与年命类神。",
+      "xingnian": "男女顺逆推得的岁运支；可临禄/墓/空/冲，改变预后。",
+      "status": "LR-173 行年己亥=壬禄，确认独立贡献；但不能单凭行年断吉凶。"
+    }
+  },
+  "aggregate": {
+    "strict_process": {
+      "exact": 0,
+      "partial": 4,
+      "wrong": 1,
+      "reject": 0,
+      "exact_rate": 0.0,
+      "partial_or_better": 0.8,
+      "wrong_rate": 0.2,
+      "note": "保持B3原评分，不改写。"
+    },
+    "outcome_level_ignoring_chart_error": {
+      "exact": 1,
+      "partial": 3,
+      "wrong": 1,
+      "exact_rate": 0.2,
+      "partial_or_better": 0.8,
+      "wrong_rate": 0.2
+    },
+    "chart_accuracy": {
+      "correct": 4,
+      "disputed": 1,
+      "total": 5,
+      "note": "LR-208 三传顺序 disputed；不把“4/5正确”当已定。"
+    },
+    "baselines": {
+      "disease_not_immediate_death": {
+        "applicable": 3,
+        "model_hits": 2,
+        "baseline_hits": 2,
+        "increment": "none"
+      },
+      "lawsuit_not_full_win_or_loss_settlement": {
+        "applicable": 2,
+        "model_hits": 2,
+        "baseline_hits": 2,
+        "increment": "none"
+      }
+    },
+    "warning": "n=5；partial标准较宽；不能据此估计真实准确率，也没有证据显示相对粗基线有增量。"
+  },
+  "new_findings": [
+    {
+      "id": "B3F1",
+      "finding": "空亡不是取消，而是分层：旬空/落空/偏空/对象空。",
+      "evidence": "LR-166 午偏空仍论心/目；LR-179 巳落空仍为用；LR-208 未空仍入三传。",
+      "status": "confirmed_by_cases"
+    },
+    {
+      "id": "B3F2",
+      "finding": "天将与神煞可主导五行类神：官鬼/脾胃不是默认答案。",
+      "evidence": "LR-166 午+蛇+偏空论心/目；LR-179 巳+常+蛇+火墓论狂言发喘。",
+      "status": "confirmed_by_cases"
+    },
+    {
+      "id": "B3F3",
+      "finding": "行年可作为独立条件改变预后。",
+      "evidence": "LR-173 行年己亥=壬禄，原文“退一步就禄，补元气风自退”。",
+      "status": "confirmed_by_text"
+    },
+    {
+      "id": "B3F4",
+      "finding": "类神选择必须对象先行：争山/分产→财+父母；否则“芜淫/佚女”会把起因误读为男女阴私。",
+      "evidence": "LR-206 争山；LR-208 分产。",
+      "status": "confirmed_by_cases"
+    },
+    {
+      "id": "B3F5",
+      "finding": "三传顺序存在标准级联与原文记录的冲突，需把“传序生成”单列。",
+      "evidence": "LR-208 标准未→亥→卯；原文未→卯→亥。",
+      "status": "open"
+    },
+    {
+      "id": "B3F6",
+      "finding": "天将/贵人规则不能直接套现代昼夜贵：同日辛、同戌将，LR-206 似用昼贵午，LR-208 似用夜贵寅；需原书凡例核定。",
+      "evidence": "LR-206 卯玄武→贵人午顺；LR-208 未虎/卯后/亥合→贵人寅逆。",
+      "status": "open"
+    }
+  ],
+  "b4_assessment": {
+    "status": "pilot_only",
+    "n": 4,
+    "completeness": "low；日干支全缺，月将/时辰多为候选，OCR残",
+    "verdict": "不足以作强盲测；只能作格式/拒判/残片鲁棒性试点。",
+    "b5_design": {
+      "preferred_matters": ["赴任/赴官", "行人/归来", "失物复得", "亡盗"],
+      "selection_criteria": [
+        "日/时/将/三传/断语/应验完整",
+        "结果明确（赴任到否、行人归否、失物得否）",
+        "排除已读30条与B3五课",
+        "答案封存在仓库外，预测前不读原文"
+      ],
+      "baseline": "早期亡盗方向表 + 事项粗基线（如失物多能/不能复得）；先证明增量。",
+      "status": "protocol_ready_not_executed"
+    }
+  }
+}
