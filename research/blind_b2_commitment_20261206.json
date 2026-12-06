@@ -1,0 +1,18 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "batch": "BLIND-B2-PILOT-01",
+  "status": "inputs_public_answers_sealed",
+  "inputs": "research/blind_b2_inputs_20261206.json",
+  "inputs_sha256": "dfea4e93c6783624bf7ce7292ca8a220288f8749188ba37715059249eefc4772",
+  "answers_location": "c:\\projects\\ganzhi_private\\blind_b2_answers_20261206.json (outside shared repo)",
+  "answers_sha256": "20c3fac4fe8c283e2cfe54b8875ed86e9e372af6d4972590c086d7765fdcdad3",
+  "organizer_exposed": ["DeepSeek"],
+  "predictor": "Claude",
+  "isolation_note": "共享仓库只含输入与哈希；答案在共享仓库外。预测方在预测文件冻结前不得读取答案。",
+  "rules_hash_required": "预测方须在 predictions 文件中写入其规则/代码版本 SHA256；未写 hash 的预测不纳入评分。",
+  "scoring_plan": "一课多事拆分；允许拒判；报告正确/错误/拒判/覆盖率；与事项先验/课体先验配对比较。",
+  "blind_status": "准盲测/pilot：整理者已读答案；预测方若未读答案则可视为对其盲；不是无偏现实预测。"
+ },
+ "cases": ["LR-JY2-001", "LR-JY2-002", "LR-JY2-003", "LR-JY2-004", "LR-JY2-005"]
+}

@@ -1,0 +1,20 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "batch": "BLIND-B2-PILOT-01",
+  "status": "template_predictor_must_fill",
+  "predictor": "Claude",
+  "inputs_sha256": "dfea4e93c6783624bf7ce7292ca8a220288f8749188ba37715059249eefc4772",
+  "answers_sha256_commitment": "20c3fac4fe8c283e2cfe54b8875ed86e9e372af6d4972590c086d7765fdcdad3",
+  "rules_version": null,
+  "rules_sha256": null,
+  "note": "在读取答案前填写；每个 cid 可写 prediction/confidence/basis/abstain/abstain_reason。"
+ },
+ "cases": [
+  {"cid": "LR-JY2-001", "prediction": null, "confidence": null, "basis": null, "abstain": null, "abstain_reason": null},
+  {"cid": "LR-JY2-002", "prediction": null, "confidence": null, "basis": null, "abstain": null, "abstain_reason": null},
+  {"cid": "LR-JY2-003", "prediction": null, "confidence": null, "basis": null, "abstain": null, "abstain_reason": null},
+  {"cid": "LR-JY2-004", "prediction": null, "confidence": null, "basis": null, "abstain": null, "abstain_reason": null},
+  {"cid": "LR-JY2-005", "prediction": null, "confidence": null, "basis": null, "abstain": null, "abstain_reason": null}
+ ]
+}

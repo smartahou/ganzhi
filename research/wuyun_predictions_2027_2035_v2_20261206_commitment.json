@@ -1,0 +1,8 @@
+{
+ "file": "wuyun_predictions_2027_2035_v2_20261206.json",
+ "sha256": "9fd55a81d248d9a1f69ca607668de7e5938a550aed11031fc627e867b46d61b1",
+ "date": "2026-12-06",
+ "status": "FROZEN_PROSPECTIVE_2027_2035",
+ "v1_sha256": "3557f47109e259d875784d88706ae457a86b2bd5c7d08522fcd4ba535f2a4555",
+ "note": "v2 生成于 2027 之前；未读取 2027+ 观测；不修改 v1。"
+}

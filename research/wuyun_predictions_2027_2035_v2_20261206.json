@@ -1,0 +1,241 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "version": "v2",
+  "status": "FROZEN_PROSPECTIVE_2027_2035",
+  "excludes_2026": "2026 已发生/项目层面暴露，不作严格前瞻",
+  "v1": "research/wuyun_predictions_2026_2035_20261216.json",
+  "v1_sha256": "3557f47109e259d875784d88706ae457a86b2bd5c7d08522fcd4ba535f2a4555",
+  "station": "CHM00054511 BEIJING",
+  "baseline": "1991-2020 station climatology, computed only after freeze",
+  "rules": [
+   "P01-P10 原典命题",
+   "P07 岁半=大暑（主）/立秋（敏感）",
+   "方向性，非数值",
+   "不得看到 2027+ 结果后改方向/指标/站点",
+   "修订另建 v3"
+  ],
+  "note": "v2 只补 2027–2035；不覆盖 v1；2026 不在 v2。"
+ },
+ "predictions": [
+  {
+   "year": 2027,
+   "gz": "丁未",
+   "yun": "木运不及",
+   "sitian": "太阴湿土",
+   "zaiquan": "太阳寒水",
+   "tags": [
+    "木运不及",
+    "司天太阴湿土",
+    "在泉太阳寒水"
+   ],
+   "p07": {
+    "boundary": "大暑（候选；立秋敏感性）",
+    "upper_half": "太阴湿土",
+    "upper_direction": "wetter",
+    "lower_half": "太阳寒水",
+    "lower_direction": "colder",
+    "confidence": "low",
+    "note": "P07 方向性；五行到气候只取粗方向，不作数值。"
+   },
+   "primary": false,
+   "confidence": "low"
+  },
+  {
+   "year": 2028,
+   "gz": "戊申",
+   "yun": "火运太过",
+   "sitian": "少阳相火",
+   "zaiquan": "厥阴风木",
+   "tags": [
+    "火运太过",
+    "P01火太过",
+    "P02/P04候选",
+    "司天少阳相火",
+    "在泉厥阴风木"
+   ],
+   "p07": {
+    "boundary": "大暑（候选；立秋敏感性）",
+    "upper_half": "少阳相火",
+    "upper_direction": "warmer",
+    "lower_half": "厥阴风木",
+    "lower_direction": "windier",
+    "confidence": "low",
+    "note": "P07 方向性；五行到气候只取粗方向，不作数值。"
+   },
+   "primary": true,
+   "confidence": "medium",
+   "p02": {
+    "direction": "summer_heat above baseline",
+    "confidence": "medium",
+    "basis": "P02 天符火年（戊申）"
+   }
+  },
+  {
+   "year": 2029,
+   "gz": "己酉",
+   "yun": "土运不及",
+   "sitian": "阳明燥金",
+   "zaiquan": "少阴君火",
+   "tags": [
+    "土运不及",
+    "司天阳明燥金",
+    "在泉少阴君火"
+   ],
+   "p07": {
+    "boundary": "大暑（候选；立秋敏感性）",
+    "upper_half": "阳明燥金",
+    "upper_direction": "drier",
+    "lower_half": "少阴君火",
+    "lower_direction": "warmer",
+    "confidence": "low",
+    "note": "P07 方向性；五行到气候只取粗方向，不作数值。"
+   },
+   "primary": false,
+   "confidence": "low"
+  },
+  {
+   "year": 2030,
+   "gz": "庚戌",
+   "yun": "金运太过",
+   "sitian": "太阳寒水",
+   "zaiquan": "太阴湿土",
+   "tags": [
+    "金运太过",
+    "司天太阳寒水",
+    "在泉太阴湿土"
+   ],
+   "p07": {
+    "boundary": "大暑（候选；立秋敏感性）",
+    "upper_half": "太阳寒水",
+    "upper_direction": "colder",
+    "lower_half": "太阴湿土",
+    "lower_direction": "wetter",
+    "confidence": "low",
+    "note": "P07 方向性；五行到气候只取粗方向，不作数值。"
+   },
+   "primary": false,
+   "confidence": "low"
+  },
+  {
+   "year": 2031,
+   "gz": "辛亥",
+   "yun": "水运不及",
+   "sitian": "厥阴风木",
+   "zaiquan": "少阳相火",
+   "tags": [
+    "水运不及",
+    "司天厥阴风木",
+    "在泉少阳相火"
+   ],
+   "p07": {
+    "boundary": "大暑（候选；立秋敏感性）",
+    "upper_half": "厥阴风木",
+    "upper_direction": "windier",
+    "lower_half": "少阳相火",
+    "lower_direction": "warmer",
+    "confidence": "low",
+    "note": "P07 方向性；五行到气候只取粗方向，不作数值。"
+   },
+   "primary": false,
+   "confidence": "low",
+   "p03_reverse": {
+    "direction": "winter_cold below baseline",
+    "confidence": "low",
+    "basis": "P03 反向：水运不及"
+   }
+  },
+  {
+   "year": 2032,
+   "gz": "壬子",
+   "yun": "木运太过",
+   "sitian": "少阴君火",
+   "zaiquan": "阳明燥金",
+   "tags": [
+    "木运太过",
+    "司天少阴君火",
+    "在泉阳明燥金"
+   ],
+   "p07": {
+    "boundary": "大暑（候选；立秋敏感性）",
+    "upper_half": "少阴君火",
+    "upper_direction": "warmer",
+    "lower_half": "阳明燥金",
+    "lower_direction": "drier",
+    "confidence": "low",
+    "note": "P07 方向性；五行到气候只取粗方向，不作数值。"
+   },
+   "primary": false,
+   "confidence": "low"
+  },
+  {
+   "year": 2033,
+   "gz": "癸丑",
+   "yun": "火运不及",
+   "sitian": "太阴湿土",
+   "zaiquan": "太阳寒水",
+   "tags": [
+    "火运不及",
+    "司天太阴湿土",
+    "在泉太阳寒水"
+   ],
+   "p07": {
+    "boundary": "大暑（候选；立秋敏感性）",
+    "upper_half": "太阴湿土",
+    "upper_direction": "wetter",
+    "lower_half": "太阳寒水",
+    "lower_direction": "colder",
+    "confidence": "low",
+    "note": "P07 方向性；五行到气候只取粗方向，不作数值。"
+   },
+   "primary": false,
+   "confidence": "low"
+  },
+  {
+   "year": 2034,
+   "gz": "甲寅",
+   "yun": "土运太过",
+   "sitian": "少阳相火",
+   "zaiquan": "厥阴风木",
+   "tags": [
+    "土运太过",
+    "司天少阳相火",
+    "在泉厥阴风木"
+   ],
+   "p07": {
+    "boundary": "大暑（候选；立秋敏感性）",
+    "upper_half": "少阳相火",
+    "upper_direction": "warmer",
+    "lower_half": "厥阴风木",
+    "lower_direction": "windier",
+    "confidence": "low",
+    "note": "P07 方向性；五行到气候只取粗方向，不作数值。"
+   },
+   "primary": false,
+   "confidence": "low"
+  },
+  {
+   "year": 2035,
+   "gz": "乙卯",
+   "yun": "金运不及",
+   "sitian": "阳明燥金",
+   "zaiquan": "少阴君火",
+   "tags": [
+    "金运不及",
+    "司天阳明燥金",
+    "在泉少阴君火"
+   ],
+   "p07": {
+    "boundary": "大暑（候选；立秋敏感性）",
+    "upper_half": "阳明燥金",
+    "upper_direction": "drier",
+    "lower_half": "少阴君火",
+    "lower_direction": "warmer",
+    "confidence": "low",
+    "note": "P07 方向性；五行到气候只取粗方向，不作数值。"
+   },
+   "primary": false,
+   "confidence": "low"
+  }
+ ]
+}

@@ -1,0 +1,2101 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "scope": "P07 开发集 1960–2014；大暑主检/立秋敏感性；温度+降水；12相位旋转。",
+  "warning": "操作化 score 是候选，不是唯一原典读法；不读 2015–2024。"
+ },
+ "boundaries": {
+  "大暑": {
+   "rows": [
+    {
+     "year": 1960,
+     "gz": "庚子",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 13.563586956521743,
+     "temp_lower": 10.49060773480663,
+     "prcp_upper": 1.5244565217391304,
+     "prcp_lower": 1.3027624309392265,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1961,
+     "gz": "辛丑",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 14.808152173913042,
+     "temp_lower": 10.953038674033149,
+     "prcp_upper": 1.353804347826087,
+     "prcp_lower": 1.9497237569060772,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1962,
+     "gz": "壬寅",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 13.405434782608696,
+     "temp_lower": 11.353296703296701,
+     "prcp_upper": 1.065217391304348,
+     "prcp_lower": 0.9269230769230768,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1963,
+     "gz": "癸卯",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 13.771038251366122,
+     "temp_lower": 10.981318681318681,
+     "prcp_upper": 1.2202185792349727,
+     "prcp_lower": 3.0758241758241756,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1964,
+     "gz": "甲辰",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 12.253260869565217,
+     "temp_lower": 10.688950276243094,
+     "prcp_upper": 1.8032608695652175,
+     "prcp_lower": 2.6430939226519334,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1965,
+     "gz": "乙巳",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 12.751630434782607,
+     "temp_lower": 10.87403314917127,
+     "prcp_upper": 0.5103260869565218,
+     "prcp_lower": 0.9276243093922653,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1966,
+     "gz": "丙午",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 12.064673913043478,
+     "temp_lower": 9.905494505494506,
+     "prcp_upper": 1.1114130434782608,
+     "prcp_lower": 1.7769230769230768,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1967,
+     "gz": "丁未",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 12.895628415300546,
+     "temp_lower": 9.582967032967034,
+     "prcp_upper": 1.907103825136612,
+     "prcp_lower": 1.3467032967032968,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1968,
+     "gz": "戊申",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 12.886956521739132,
+     "temp_lower": 10.352486187845304,
+     "prcp_upper": 0.9521739130434783,
+     "prcp_lower": 1.1646408839779006,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1969,
+     "gz": "己酉",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 11.183695652173911,
+     "temp_lower": 10.029281767955801,
+     "prcp_upper": 2.1260869565217395,
+     "prcp_lower": 2.8856353591160224,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1970,
+     "gz": "庚戌",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 11.920108695652175,
+     "temp_lower": 10.193406593406594,
+     "prcp_upper": 1.9000000000000001,
+     "prcp_lower": 1.3576923076923078,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1971,
+     "gz": "辛亥",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 12.020765027322403,
+     "temp_lower": 10.530219780219781,
+     "prcp_upper": 1.696174863387978,
+     "prcp_lower": 1.1197802197802198,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1972,
+     "gz": "壬子",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 12.693478260869565,
+     "temp_lower": 10.271270718232044,
+     "prcp_upper": 0.7429347826086956,
+     "prcp_lower": 1.2955801104972378,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1973,
+     "gz": "癸丑",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 12.52391304347826,
+     "temp_lower": 10.729834254143647,
+     "prcp_upper": 2.0157608695652174,
+     "prcp_lower": 1.8104972375690611,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1974,
+     "gz": "甲寅",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 12.214673913043478,
+     "temp_lower": 9.989010989010989,
+     "prcp_upper": 0.9907608695652173,
+     "prcp_lower": 1.604945054945055,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1975,
+     "gz": "乙卯",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 13.313661202185793,
+     "temp_lower": 11.24945054945055,
+     "prcp_upper": 0.48852459016393446,
+     "prcp_lower": 1.6664835164835163,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1976,
+     "gz": "丙辰",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 11.802173913043477,
+     "temp_lower": 9.505524861878452,
+     "prcp_upper": 1.5603260869565216,
+     "prcp_lower": 2.1955801104972372,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1977,
+     "gz": "丁巳",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 12.49891304347826,
+     "temp_lower": 11.176243093922652,
+     "prcp_upper": 2.0347826086956524,
+     "prcp_lower": 2.232596685082873,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1978,
+     "gz": "戊午",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 12.743478260869564,
+     "temp_lower": 10.508839779005525,
+     "prcp_upper": 1.2255434782608696,
+     "prcp_lower": 2.4281767955801103,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1979,
+     "gz": "己未",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 11.92663043478261,
+     "temp_lower": 10.268681318681319,
+     "prcp_upper": 2.4125,
+     "prcp_lower": 1.5098901098901099,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1980,
+     "gz": "庚申",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 12.043478260869565,
+     "temp_lower": 10.24585635359116,
+     "prcp_upper": 1.1483695652173913,
+     "prcp_lower": 0.9375690607734806,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1981,
+     "gz": "辛酉",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 14.106521739130434,
+     "temp_lower": 10.58839779005525,
+     "prcp_upper": 1.181521739130435,
+     "prcp_lower": 0.9751381215469614,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1982,
+     "gz": "壬戌",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 14.124456521739134,
+     "temp_lower": 11.758011049723756,
+     "prcp_upper": 1.6869565217391302,
+     "prcp_lower": 1.2845303867403313,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1983,
+     "gz": "癸亥",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 14.082065217391303,
+     "temp_lower": 11.967032967032967,
+     "prcp_upper": 1.0820652173913043,
+     "prcp_lower": 1.597802197802198,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1984,
+     "gz": "甲子",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 12.697267759562843,
+     "temp_lower": 11.084065934065935,
+     "prcp_upper": 0.7754098360655738,
+     "prcp_lower": 1.9076923076923076,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1985,
+     "gz": "乙丑",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 12.72391304347826,
+     "temp_lower": 10.514917127071824,
+     "prcp_upper": 1.747282608695652,
+     "prcp_lower": 2.2055248618784526,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1986,
+     "gz": "丙寅",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 13.879347826086958,
+     "temp_lower": 10.396132596685081,
+     "prcp_upper": 1.9570652173913041,
+     "prcp_lower": 1.7099447513812158,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1987,
+     "gz": "丁卯",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 13.084239130434783,
+     "temp_lower": 11.767582417582416,
+     "prcp_upper": 1.869021739130435,
+     "prcp_lower": 1.8494505494505493,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1988,
+     "gz": "戊辰",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 13.22568306010929,
+     "temp_lower": 12.32857142857143,
+     "prcp_upper": 1.9027322404371585,
+     "prcp_lower": 1.824725274725275,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1989,
+     "gz": "己巳",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 14.816304347826089,
+     "temp_lower": 11.524309392265193,
+     "prcp_upper": 1.0880434782608697,
+     "prcp_lower": 1.2933701657458565,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1990,
+     "gz": "庚午",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 13.338043478260872,
+     "temp_lower": 12.212707182320441,
+     "prcp_upper": 2.1891304347826086,
+     "prcp_lower": 1.62707182320442,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1991,
+     "gz": "辛未",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 13.294565217391304,
+     "temp_lower": 11.869780219780218,
+     "prcp_upper": 2.4798913043478263,
+     "prcp_lower": 1.606043956043956,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1992,
+     "gz": "壬申",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 14.409836065573767,
+     "temp_lower": 11.132967032967032,
+     "prcp_upper": 0.8994535519125683,
+     "prcp_lower": 2.087362637362637,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1993,
+     "gz": "癸酉",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 14.574456521739132,
+     "temp_lower": 11.755248618784531,
+     "prcp_upper": 1.2043478260869567,
+     "prcp_lower": 1.5546961325966853,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1994,
+     "gz": "甲戌",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 14.925,
+     "temp_lower": 12.654143646408837,
+     "prcp_upper": 2.6728260869565217,
+     "prcp_lower": 1.7756906077348065,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1995,
+     "gz": "乙亥",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 14.339673913043478,
+     "temp_lower": 12.082967032967032,
+     "prcp_upper": 1.3668478260869565,
+     "prcp_lower": 1.7648351648351648,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1996,
+     "gz": "丙子",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 13.922404371584697,
+     "temp_lower": 11.409340659340659,
+     "prcp_upper": 1.3387978142076502,
+     "prcp_lower": 2.530769230769231,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1997,
+     "gz": "丁丑",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 14.686413043478263,
+     "temp_lower": 11.65414364640884,
+     "prcp_upper": 1.1668478260869568,
+     "prcp_lower": 1.1745856353591162,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1998,
+     "gz": "戊寅",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 14.216847826086957,
+     "temp_lower": 12.230939226519338,
+     "prcp_upper": 2.555978260869565,
+     "prcp_lower": 1.4370165745856351,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1999,
+     "gz": "己卯",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 14.109782608695653,
+     "temp_lower": 11.762637362637363,
+     "prcp_upper": 0.8309782608695653,
+     "prcp_lower": 0.6747252747252748,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2000,
+     "gz": "庚辰",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 14.28415300546448,
+     "temp_lower": 11.496703296703297,
+     "prcp_upper": 0.8109289617486339,
+     "prcp_lower": 1.2384615384615385,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2001,
+     "gz": "辛巳",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 14.53423913043478,
+     "temp_lower": 12.082320441988951,
+     "prcp_upper": 0.7402173913043477,
+     "prcp_lower": 1.056353591160221,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2002,
+     "gz": "壬午",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 15.321739130434782,
+     "temp_lower": 10.718232044198894,
+     "prcp_upper": 0.9233695652173913,
+     "prcp_lower": 1.1077348066298343,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2003,
+     "gz": "癸未",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 14.172282608695651,
+     "temp_lower": 11.900549450549452,
+     "prcp_upper": 1.1027173913043478,
+     "prcp_lower": 1.3335164835164837,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2004,
+     "gz": "甲申",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 14.760109289617484,
+     "temp_lower": 12.242857142857144,
+     "prcp_upper": 1.3672131147540985,
+     "prcp_lower": 1.2862637362637364,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2005,
+     "gz": "乙酉",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 14.048369565217392,
+     "temp_lower": 12.543093922651932,
+     "prcp_upper": 1.121195652173913,
+     "prcp_lower": 1.1248618784530386,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2006,
+     "gz": "丙戌",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 14.195652173913043,
+     "temp_lower": 12.832044198895026,
+     "prcp_upper": 1.0331521739130434,
+     "prcp_lower": 0.7027624309392264,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2007,
+     "gz": "丁亥",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 15.321739130434784,
+     "temp_lower": 12.62857142857143,
+     "prcp_upper": 1.0896739130434783,
+     "prcp_lower": 1.557692307692308,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2008,
+     "gz": "戊子",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 14.376502732240436,
+     "temp_lower": 12.463186813186812,
+     "prcp_upper": 1.848087431693989,
+     "prcp_lower": 1.5824175824175823,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2009,
+     "gz": "己丑",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 15.2,
+     "temp_lower": 11.005524861878454,
+     "prcp_upper": 1.8168478260869565,
+     "prcp_lower": 0.8657458563535911,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2010,
+     "gz": "庚寅",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 13.31358695652174,
+     "temp_lower": 12.237016574585637,
+     "prcp_upper": 1.0570652173913044,
+     "prcp_lower": 1.754696132596685,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2011,
+     "gz": "辛卯",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 14.696195652173914,
+     "temp_lower": 12.337912087912088,
+     "prcp_upper": 1.423913043478261,
+     "prcp_lower": 2.5203296703296707,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2012,
+     "gz": "壬辰",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 14.243169398907105,
+     "temp_lower": 11.221978021978023,
+     "prcp_upper": 1.9125683060109289,
+     "prcp_lower": 2.2535294117647062,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      0.9340659340659341
+     ]
+    },
+    {
+     "year": 2013,
+     "gz": "癸巳",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 13.111475409836066,
+     "temp_lower": 12.353846153846153,
+     "prcp_upper": null,
+     "prcp_lower": null,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      0.39344262295081966,
+      0.29120879120879123
+     ]
+    },
+    {
+     "year": 2014,
+     "gz": "甲午",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 15.39184782608696,
+     "temp_lower": 13.641975308641975,
+     "prcp_upper": null,
+     "prcp_lower": null,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      0.8950276243093923,
+      0.31521739130434784,
+      0.23756906077348067
+     ]
+    }
+   ],
+   "test": {
+    "boundary": "大暑",
+    "n": 55,
+    "temp": {
+     "beta0": -0.0031183008052529933,
+     "beta1": 0.17150654428894907,
+     "se1": 0.09889250124008046,
+     "t": 1.7342724892010177,
+     "p": 0.08868315517835869,
+     "n": 55,
+     "r2": 0.04441397656698565,
+     "p_perm12": 0.3333333333333333,
+     "perm_betas": [
+      0.17150654428894904,
+      0.12530887692531045,
+      -0.07339347292145038,
+      -0.17150654428894904,
+      -0.12530887692531045,
+      0.07339347292145038,
+      0.17150654428894904,
+      0.12530887692531045,
+      -0.07339347292145038,
+      -0.17150654428894904,
+      -0.12530887692531045,
+      0.07339347292145038
+     ]
+    },
+    "prcp": {
+     "beta0": -0.001336742082776595,
+     "beta1": -0.07084733038701488,
+     "se1": 0.13297509660108275,
+     "t": -0.5327864554936371,
+     "p": 0.5964953966240112,
+     "n": 53,
+     "r2": 0.003994426391149664,
+     "p_perm12": 0.6666666666666666,
+     "perm_betas": [
+      -0.07084733038701484,
+      0.06345991319405746,
+      0.13082038617032932,
+      0.07084733038701485,
+      -0.06345991319405746,
+      -0.13082038617032934,
+      -0.07084733038701484,
+      0.06345991319405746,
+      0.13082038617032932,
+      0.07084733038701485,
+      -0.06345991319405746,
+      -0.13082038617032934
+     ]
+    }
+   }
+  },
+  "立秋": {
+   "rows": [
+    {
+     "year": 1960,
+     "gz": "庚子",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 14.4964824120603,
+     "temp_lower": 9.094578313253013,
+     "prcp_upper": 1.8412060301507536,
+     "prcp_lower": 0.9030120481927709,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1961,
+     "gz": "辛丑",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 15.822000000000003,
+     "temp_lower": 9.35030303030303,
+     "prcp_upper": 1.7005000000000001,
+     "prcp_lower": 1.5872727272727272,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1962,
+     "gz": "壬寅",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 14.419499999999998,
+     "temp_lower": 9.933734939759034,
+     "prcp_upper": 1.6955,
+     "prcp_lower": 0.1542168674698795,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1963,
+     "gz": "癸卯",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 14.784924623115577,
+     "temp_lower": 9.49698795180723,
+     "prcp_upper": 2.036180904522613,
+     "prcp_lower": 2.2765060240963853,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1964,
+     "gz": "甲辰",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 13.183417085427134,
+     "temp_lower": 9.432530120481928,
+     "prcp_upper": 2.5939698492462315,
+     "prcp_lower": 1.7710843373493976,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1965,
+     "gz": "乙巳",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 13.828499999999998,
+     "temp_lower": 9.386666666666667,
+     "prcp_upper": 0.56,
+     "prcp_lower": 0.907878787878788,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1966,
+     "gz": "丙午",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 13.200999999999999,
+     "temp_lower": 8.328313253012048,
+     "prcp_upper": 1.33,
+     "prcp_lower": 1.577710843373494,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1967,
+     "gz": "丁未",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 13.999497487437184,
+     "temp_lower": 7.940361445783132,
+     "prcp_upper": 1.9125628140703521,
+     "prcp_lower": 1.286144578313253,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1968,
+     "gz": "戊申",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 13.922613065326635,
+     "temp_lower": 8.881927710843375,
+     "prcp_upper": 1.0155778894472363,
+     "prcp_lower": 1.1078313253012049,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1969,
+     "gz": "己酉",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 12.324499999999999,
+     "temp_lower": 8.534545454545455,
+     "prcp_upper": 2.5639999999999996,
+     "prcp_lower": 2.4284848484848487,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1970,
+     "gz": "庚戌",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 12.955,
+     "temp_lower": 8.780120481927712,
+     "prcp_upper": 2.3115,
+     "prcp_lower": 0.8096385542168675,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1971,
+     "gz": "辛亥",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 13.064824120603015,
+     "temp_lower": 9.134939759036143,
+     "prcp_upper": 1.7045226130653266,
+     "prcp_lower": 1.0542168674698795,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1972,
+     "gz": "壬子",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 13.641206030150755,
+     "temp_lower": 8.916265060240963,
+     "prcp_upper": 1.1331658291457287,
+     "prcp_lower": 0.8777108433734939,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1973,
+     "gz": "癸丑",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 13.6145,
+     "temp_lower": 9.233939393939393,
+     "prcp_upper": 2.2150000000000003,
+     "prcp_lower": 1.549090909090909,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1974,
+     "gz": "甲寅",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 13.267000000000001,
+     "temp_lower": 8.506626506024096,
+     "prcp_upper": 1.636,
+     "prcp_lower": 0.8867469879518073,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1975,
+     "gz": "乙卯",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 14.283417085427132,
+     "temp_lower": 9.887951807228914,
+     "prcp_upper": 1.708040201005025,
+     "prcp_lower": 0.3180722891566265,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1976,
+     "gz": "丙辰",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 12.841206030150754,
+     "temp_lower": 8.052409638554217,
+     "prcp_upper": 1.6793969849246233,
+     "prcp_lower": 2.1102409638554214,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1977,
+     "gz": "丁巳",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 13.457286432160805,
+     "temp_lower": 9.907831325301204,
+     "prcp_upper": 3.062814070351759,
+     "prcp_lower": 1.0180722891566265,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1978,
+     "gz": "戊午",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 13.773499999999999,
+     "temp_lower": 9.043636363636363,
+     "prcp_upper": 1.4694999999999998,
+     "prcp_lower": 2.249090909090909,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1979,
+     "gz": "己未",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 13.005000000000003,
+     "temp_lower": 8.809638554216868,
+     "prcp_upper": 2.5985,
+     "prcp_lower": 1.1987951807228916,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1980,
+     "gz": "庚申",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 13.092462311557785,
+     "temp_lower": 8.82590361445783,
+     "prcp_upper": 1.1035175879396986,
+     "prcp_lower": 0.9722891566265058,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1981,
+     "gz": "辛酉",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 15.101005025125628,
+     "temp_lower": 9.078313253012048,
+     "prcp_upper": 1.5025125628140703,
+     "prcp_lower": 0.5716867469879519,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1982,
+     "gz": "壬戌",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 15.022000000000002,
+     "temp_lower": 10.44060606060606,
+     "prcp_upper": 2.2264999999999997,
+     "prcp_lower": 0.5915151515151515,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1983,
+     "gz": "癸亥",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 15.123,
+     "temp_lower": 10.509036144578314,
+     "prcp_upper": 1.8125000000000002,
+     "prcp_lower": 0.7674698795180723,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1984,
+     "gz": "甲子",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 13.917085427135678,
+     "temp_lower": 9.466265060240964,
+     "prcp_upper": 0.8115577889447236,
+     "prcp_lower": 1.9734939759036145,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1985,
+     "gz": "乙丑",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 13.715577889447232,
+     "temp_lower": 9.126506024096386,
+     "prcp_upper": 1.993969849246231,
+     "prcp_lower": 1.9512048192771083,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1986,
+     "gz": "丙寅",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 14.7925,
+     "temp_lower": 8.95151515151515,
+     "prcp_upper": 2.0545,
+     "prcp_lower": 1.567878787878788,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1987,
+     "gz": "丁卯",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 14.218000000000002,
+     "temp_lower": 10.274698795180724,
+     "prcp_upper": 1.947,
+     "prcp_lower": 1.7536144578313255,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1988,
+     "gz": "戊辰",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 14.228140703517589,
+     "temp_lower": 11.040361445783132,
+     "prcp_upper": 2.590954773869347,
+     "prcp_lower": 0.9921686746987953,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1989,
+     "gz": "己巳",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 15.727638190954773,
+     "temp_lower": 10.13433734939759,
+     "prcp_upper": 1.1793969849246233,
+     "prcp_lower": 1.202409638554217,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1990,
+     "gz": "庚午",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 14.362500000000002,
+     "temp_lower": 10.861818181818181,
+     "prcp_upper": 2.8175,
+     "prcp_lower": 0.810909090909091,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1991,
+     "gz": "辛未",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 14.389,
+     "temp_lower": 10.413855421686746,
+     "prcp_upper": 2.6664999999999996,
+     "prcp_lower": 1.296987951807229,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1992,
+     "gz": "壬申",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 15.344221105527637,
+     "temp_lower": 9.696987951807229,
+     "prcp_upper": 1.8829145728643215,
+     "prcp_lower": 1.0228915662650604,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1993,
+     "gz": "癸酉",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 15.336180904522614,
+     "temp_lower": 10.587349397590362,
+     "prcp_upper": 1.9366834170854272,
+     "prcp_lower": 0.708433734939759,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1994,
+     "gz": "甲戌",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 15.978499999999999,
+     "temp_lower": 11.156969696969696,
+     "prcp_upper": 3.0869999999999997,
+     "prcp_lower": 1.1866666666666668,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1995,
+     "gz": "乙亥",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 15.2065,
+     "temp_lower": 10.821084337349399,
+     "prcp_upper": 1.7890000000000004,
+     "prcp_lower": 1.294578313253012,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1996,
+     "gz": "丙子",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 14.869849246231153,
+     "temp_lower": 10.03132530120482,
+     "prcp_upper": 2.565829145728643,
+     "prcp_lower": 1.174698795180723,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1997,
+     "gz": "丁丑",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 15.660804020100503,
+     "temp_lower": 10.212048192771084,
+     "prcp_upper": 1.4879396984924627,
+     "prcp_lower": 0.7903614457831325,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1998,
+     "gz": "戊寅",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 15.173,
+     "temp_lower": 10.879393939393939,
+     "prcp_upper": 2.8495,
+     "prcp_lower": 0.9727272727272728,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 1999,
+     "gz": "己卯",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 15.338999999999999,
+     "temp_lower": 10.055421686746987,
+     "prcp_upper": 0.7905,
+     "prcp_lower": 0.708433734939759,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2000,
+     "gz": "庚辰",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 15.452763819095479,
+     "temp_lower": 9.82710843373494,
+     "prcp_upper": 0.9185929648241207,
+     "prcp_lower": 1.1506024096385543,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2001,
+     "gz": "辛巳",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 15.42613065326633,
+     "temp_lower": 10.791566265060242,
+     "prcp_upper": 1.0135678391959797,
+     "prcp_lower": 0.7572289156626506,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2002,
+     "gz": "壬午",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 16.305999999999997,
+     "temp_lower": 9.078787878787878,
+     "prcp_upper": 1.301,
+     "prcp_lower": 0.6678787878787878,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2003,
+     "gz": "癸未",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 15.225999999999999,
+     "temp_lower": 10.412048192771085,
+     "prcp_upper": 1.1015000000000001,
+     "prcp_lower": 1.3572289156626507,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2004,
+     "gz": "甲申",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 15.676884422110552,
+     "temp_lower": 10.901204819277108,
+     "prcp_upper": 1.7180904522613067,
+     "prcp_lower": 0.8578313253012049,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2005,
+     "gz": "乙酉",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 14.996984924623113,
+     "temp_lower": 11.26987951807229,
+     "prcp_upper": 1.6050251256281405,
+     "prcp_lower": 0.5451807228915664,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2006,
+     "gz": "丙戌",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 15.006030150753766,
+     "temp_lower": 11.73734939759036,
+     "prcp_upper": 1.25678391959799,
+     "prcp_lower": 0.40481927710843374,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2007,
+     "gz": "丁亥",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 16.215000000000003,
+     "temp_lower": 11.29277108433735,
+     "prcp_upper": 1.5404999999999998,
+     "prcp_lower": 1.0596385542168676,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2008,
+     "gz": "戊子",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 15.489447236180908,
+     "temp_lower": 10.944578313253011,
+     "prcp_upper": 1.7286432160804024,
+     "prcp_lower": 1.7000000000000002,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2009,
+     "gz": "己丑",
+     "sitian": "太阴湿土",
+     "zaiquan": "太阳寒水",
+     "temp_upper": 16.00150753768844,
+     "temp_lower": 9.66566265060241,
+     "prcp_upper": 1.9326633165829148,
+     "prcp_lower": 0.6409638554216867,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2010,
+     "gz": "庚寅",
+     "sitian": "少阳相火",
+     "zaiquan": "厥阴风木",
+     "temp_upper": 14.528140703517591,
+     "temp_lower": 10.683734939759034,
+     "prcp_upper": 1.1080402010050252,
+     "prcp_lower": 1.7566265060240964,
+     "temp_score": 1,
+     "prcp_score": -1,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2011,
+     "gz": "辛卯",
+     "sitian": "阳明燥金",
+     "zaiquan": "少阴君火",
+     "temp_upper": 15.735500000000002,
+     "temp_lower": 10.858433734939759,
+     "prcp_upper": 2.1715000000000004,
+     "prcp_lower": 1.7253012048192773,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "year": 2012,
+     "gz": "壬辰",
+     "sitian": "太阳寒水",
+     "zaiquan": "太阴湿土",
+     "temp_upper": 15.262311557788944,
+     "temp_lower": 9.709036144578315,
+     "prcp_upper": 2.530653266331658,
+     "prcp_lower": 1.4902597402597402,
+     "temp_score": -1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      1.0,
+      1.0,
+      0.927710843373494
+     ]
+    },
+    {
+     "year": 2013,
+     "gz": "癸巳",
+     "sitian": "厥阴风木",
+     "zaiquan": "少阳相火",
+     "temp_upper": 14.248241206030153,
+     "temp_lower": 10.918072289156626,
+     "prcp_upper": null,
+     "prcp_lower": null,
+     "temp_score": -1,
+     "prcp_score": 1,
+     "coverage": [
+      1.0,
+      1.0,
+      0.4120603015075377,
+      0.25903614457831325
+     ]
+    },
+    {
+     "year": 2014,
+     "gz": "甲午",
+     "sitian": "少阴君火",
+     "zaiquan": "阳明燥金",
+     "temp_upper": 16.308040201005024,
+     "temp_lower": 12.22312925170068,
+     "prcp_upper": null,
+     "prcp_lower": null,
+     "temp_score": 1,
+     "prcp_score": 0,
+     "coverage": [
+      1.0,
+      0.8855421686746988,
+      0.33668341708542715,
+      0.20481927710843373
+     ]
+    }
+   ],
+   "test": {
+    "boundary": "立秋",
+    "n": 55,
+    "temp": {
+     "beta0": -0.0038292019544238394,
+     "beta1": 0.21060610749352823,
+     "se1": 0.10262177184851767,
+     "t": 2.0522556149625704,
+     "p": 0.04509813078763209,
+     "n": 55,
+     "r2": 0.06376977948769091,
+     "p_perm12": 0.3333333333333333,
+     "perm_betas": [
+      0.2106061074935281,
+      0.15260631268912597,
+      -0.08287533380789652,
+      -0.2106061074935281,
+      -0.15260631268912597,
+      0.08287533380789652,
+      0.2106061074935281,
+      0.15260631268912597,
+      -0.08287533380789652,
+      -0.2106061074935281,
+      -0.15260631268912597,
+      0.08287533380789652
+     ]
+    },
+    "prcp": {
+     "beta0": -0.0005951055478889548,
+     "beta1": -0.031540594038069344,
+     "se1": 0.18225166897552111,
+     "t": -0.17306065955591154,
+     "p": 0.863288773116312,
+     "n": 53,
+     "r2": 0.0005681348251125318,
+     "p_perm12": 1.0,
+     "perm_betas": [
+      -0.03154059403806929,
+      -0.11513915410180994,
+      -0.14710798508426332,
+      0.03154059403806929,
+      0.11513915410180994,
+      0.14710798508426334,
+      -0.03154059403806929,
+      -0.11513915410180994,
+      -0.14710798508426332,
+      0.03154059403806929,
+      0.11513915410180994,
+      0.14710798508426334
+     ]
+    }
+   }
+  }
+ }
+}

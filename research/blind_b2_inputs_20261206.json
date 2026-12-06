@@ -1,0 +1,70 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "batch": "BLIND-B2-PILOT-01",
+  "source": "知命书院《六壬集应钤》卷九（2）：https://shuyuan.zhiming.life/read/六壬集应钤/48",
+  "status": "inputs_only_pilot",
+  "organizer_exposed": "DeepSeek（整理者）已读原文；对整理者非严格盲测。",
+  "isolation": "答案文件在共享仓库外：c:\\projects\\ganzhi_private\\blind_b2_answers_20261206.json；共享仓库只放输入与 SHA256 承诺。",
+  "duplicate_check": "按标题/日/时/将/三传与 liuren_duanan_index_20261206.json 比对，未发现精确重复；新文献来源。",
+  "rules": [
+   "预测方在预测文件冻结前不得读取答案文件。",
+   "允许拒判；拒判不计入主分母但单独报告。",
+   "一课多事须拆分评分；输入不足可标 ambiguous。",
+   "不得因结果改规则/换指标/删案例。"
+  ],
+  "case_n": 5
+ },
+ "cases": [
+  {
+   "cid": "LR-JY2-001",
+   "source": "六壬集应钤卷九（2）",
+   "title": "庚讼",
+   "time_text": "庚日巳时（原文：金日得巳时课）",
+   "matter": "讼",
+   "course_text": "元首；天网（原文）",
+   "question_text": "庚日占讼；原文题名‘庚讼’。",
+   "ambiguity": "日支/年命不全；OCR‘已时’应为巳时。"
+  },
+  {
+   "cid": "LR-JY2-002",
+   "source": "六壬集应钤卷九（2）",
+   "title": "二八门课",
+   "time_text": "卯亥将辰占（原文）",
+   "matter": "行止/家宅",
+   "course_text": "二八之门，用占俱起（原文）",
+   "question_text": "占人行止与家室；原文以‘二八之门与用俱起’论。",
+   "ambiguity": "日干支/年命不清；‘卯亥将辰占’可能为卯日亥将辰时，需回原刻。"
+  },
+  {
+   "cid": "LR-JY2-003",
+   "source": "六壬集应钤卷九（2）",
+   "title": "午未申占来意",
+   "time_text": "午未申占来意（原文）",
+   "matter": "来意/官事",
+   "course_text": "元首；一上克下（原文）",
+   "question_text": "占来意；原文背景涉及官事。",
+   "ambiguity": "时间只存‘午未申’，未明确日/时/将；三传 OCR 不全。"
+  },
+  {
+   "cid": "LR-JY2-004",
+   "source": "六壬集应钤卷九（2）",
+   "title": "又一课将未时占来意",
+   "time_text": "又一课将未时占来意（原文）",
+   "matter": "来意/运司房钱",
+   "course_text": "原文未标课体",
+   "question_text": "占来意；原文背景涉及往运司理会房钱。",
+   "ambiguity": "将/日/时不全；‘将未时’可能指未时；OCR 残。"
+  },
+  {
+   "cid": "LR-JY2-005",
+   "source": "六壬集应钤卷九（2）",
+   "title": "讨子课",
+   "time_text": "原文未全（‘课上未、辰上午’）",
+   "matter": "子息/讨子",
+   "course_text": "天网（原文）",
+   "question_text": "占讨子/子息；原文背景为季子讨子、买妾。",
+   "ambiguity": "时间/日辰缺失；仅存课体与背景。"
+  }
+ ]
+}

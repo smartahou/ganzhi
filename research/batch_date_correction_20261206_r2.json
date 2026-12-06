@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "date": "2026-12-06",
+    "batch": "20261206_r2",
+    "issue": "Files named with 20261216 were mislabeled; actual research date is 2026-12-06.",
+    "policy": "Keep originals as historical traces; cite as 2026-12-06 (filename mislabeled 20261216). Do not use 20261216 as a real future date.",
+    "affected_count": 45,
+    "affected_scope": "All files under research/ and tools/ whose filename contains 20261216."
+  },
+  "canonical_new_batch": "20261206_r2",
+  "old_real_batch": "20261206",
+  "notes": [
+    "Date correction does not change evidence level.",
+    "Post-hoc cases remain post-hoc; they do not become blind because of date correction.",
+    "No sealed climate data was read in this batch."
+  ]
+}
