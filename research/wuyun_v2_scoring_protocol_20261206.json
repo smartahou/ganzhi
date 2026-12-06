@@ -1,0 +1,100 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "batch": "20261206_r3",
+  "status": "FROZEN_BEFORE_2027_OBSERVATIONS",
+  "purpose": "为 wuyun_predictions_2027_2035_v2 建立可实际执行的评分协议；保留旧承诺，不修改预测。",
+  "predictions": "research/wuyun_predictions_2027_2035_v2_20261206.json",
+  "predictions_sha256": "9fd55a81d248d9a1f69ca607668de7e5938a550aed11031fc627e867b46d61b1",
+  "v1": "research/wuyun_predictions_2026_2035_20261216.json",
+  "v1_sha256": "3557f47109e259d875784d88706ae457a86b2bd5c7d08522fcd4ba535f2a4555",
+  "station": "CHM00054511 BEIJING",
+  "scoring_script": "tools/wuyun_v2_score_20261206.py",
+  "no_change_after_scoring": "预测、窗口、基准、指标、阈值、检验族在首次评分后不得修改；修订另建 v3。",
+  "2026_note": "2026 已发生/项目层面暴露，不在 v2；本协议只评 2027–2035。"
+ },
+ "calendar": {
+  "yungi_year": "运气年 y = 大寒(y-1 表) 至 大寒(y 表)，即公历 1 月下旬至次年 1 月下旬。",
+  "upper": "大寒(y-1) 至 大暑(y)",
+  "lower": "大暑(y) 至 大寒(y)",
+  "summer": "公历 6 月 1 日至 8 月 31 日",
+  "winter_zhongqi": "小雪(y) 至 大寒(y+1)",
+  "term_source": "sxtwl 节气表；与开发集 P07 相同实现。",
+  "no_calendar_half": "不用公历 1–6/7–12 月作上下半年。"
+ },
+ "variables": {
+  "temperature": {
+   "primary": "GHCN-Daily TAVG 日值窗口均值",
+   "unit": "°C",
+   "valid": "非空且 qflag 为空",
+   "coverage_min": 0.8,
+   "tie_threshold": 0.05
+  },
+  "precipitation": {
+   "primary": "GHCN-Daily PRCP 日值窗口日均（mm/day）",
+   "unit": "mm/day",
+   "valid": "非空且 qflag 为空；0 是有效值",
+   "coverage_min": 0.8,
+   "tie_threshold": 0.01
+  },
+  "wind": {
+   "primary": "ERA5 10m 日平均风速（u10/v10 合成），北京最近格点",
+   "unit": "m/s",
+   "status": "GHCN CHM00054511 不报告风速；若 2027 前未取得并冻结 ERA5 提取脚本，则 windier 预测记为 unscorable_missing_variable，不用替代变量。",
+   "coverage_min": 0.8,
+   "tie_threshold": 0.05
+  }
+ },
+ "baseline": {
+  "period": [1991, 2020],
+  "temperature_primary": "站点窗口均值对年份的 OLS 线性趋势（1991–2020）外推到目标年；距平 = 目标年窗口均值 − 趋势预测值。",
+  "temperature_secondary": "1991–2020 固定气候态均值；距平 = 目标年窗口均值 − 固定均值。",
+  "precipitation_primary": "1991–2020 固定日均值；距平 = 目标年窗口日均 − 固定日均。",
+  "precipitation_secondary": "1991–2020 线性趋势外推；只作敏感性。",
+  "wind_primary": "ERA5 1991–2020 固定均值；距平 = 目标年窗口均值 − 固定均值。",
+  "why_trend": "2027–2035 处于增暖背景；不做趋势校正，‘warmer’ 会变成近乎必中的平凡预测。",
+  "baseline_data": "只用目标年之前的 1991–2020 数据；不使用目标年及以后数据估计基准。"
+ },
+ "predictions_to_score": {
+  "counts": {"upper": 9, "lower": 9, "temperature": 9, "precipitation": 6, "wind": 3, "p02_event": 1, "p03_event": 1},
+  "mapping": {
+   "warmer": "TAVG 距平 > +tie",
+   "colder": "TAVG 距平 < −tie",
+   "wetter": "PRCP 日均距平 > +tie",
+   "drier": "PRCP 日均距平 < −tie",
+   "windier": "ERA5 风速距平 > +tie",
+   "p02_2028": "2028 夏季（6–8 月）TAVG 距平 > 0；次指标 TMAX≥35°C 日数高于 1991–2020 均值",
+   "p03_2031": "2031 终之气 TAVG 距平 > 0（水运不及 → 冬冷低于基线；即冬季偏暖）"
+  }
+ },
+ "scoring": {
+  "direction_hit": "预测方向与距平符号一致=1；相反=0；|距平|≤tie=0.5。",
+  "confidence_mapping": {"low": 0.5, "medium": 0.6, "high": 0.7},
+  "brier": "mean((p − o)^2)，o=1/0/0.5；p 按 confidence_mapping。",
+  "primary_endpoint": "9 个温度方向预测的合并命中率（按年聚类）。",
+  "secondary_endpoints": [
+   "6 个降水方向合并命中率",
+   "3 个 windier 方向合并命中率（若 ERA5 可用）",
+   "P02 2028 夏季热事件",
+   "P03 2031 冬季偏暖事件"
+  ],
+  "aggregation": "每个预测等权；同一年多个窗口不视为独立；按年做 block bootstrap（block=3）给 CI。",
+  "binomial": "对 9 个温度预测做 exact binomial vs p=0.5；同时报 18 个窗口合并（探索）。",
+  "holm_family": ["temperature_aggregate", "P02_2028", "P03_2031"],
+  "no_individual_significance": "单个窗口的命中/不中不作显著性或理论成立的证据，只作描述。",
+  "unscorable": "缺测、覆盖不足、变量不可得均记 unscorable；不计入分母，但必须报告数量与原因。"
+ },
+ "reveal": {
+  "annual": "每年 2 月 1 日后（运气年结束后）用冻结脚本评一次；归档该年结果，不改预测。",
+  "final": "2036-02-01 后做最终合并；在此之前不得因中间结果改规则或停止评分。",
+  "data_version": "记录 GHCN 文件下载日期、文件 SHA256、站点 ID；若数据修订，保留旧评分并另记修订版。",
+  "script_freeze": "首次评分前写入脚本 SHA256；技术错误只修实现并记录，不改统计规则。"
+ },
+ "interpretation_rules": {
+  "positive": "温度合并命中率显著高于 0.5（Holm 后）且方向不是由单一年份驱动；仍需 2035 后独立复现。",
+  "null": "命中率与 0.5 不可区分；保留负结果，不换窗口/指标重试。",
+  "negative": "命中率显著低于 0.5；记录为反向证据，但不把它当作新理论。",
+  "p07_caveat": "18 个窗口预测来自 6 个独立司天/在泉配置；2027–2035 只有 9 年，不能把窗口数当独立样本。",
+  "single_event_caveat": "P02 2028 与 P03 2031 各只有 1 次事件；单独命中/不中都不足以支持/推翻命题。"
+ }
+}

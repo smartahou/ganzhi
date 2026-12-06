@@ -1,0 +1,17 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "batch": "20261206_r3",
+  "status": "FROZEN_BEFORE_2027_OBSERVATIONS",
+  "predictions": "research/wuyun_predictions_2027_2035_v2_20261206.json",
+  "predictions_sha256": "9fd55a81d248d9a1f69ca607668de7e5938a550aed11031fc627e867b46d61b1",
+  "protocol": "research/wuyun_v2_scoring_protocol_20261206.json",
+  "protocol_sha256": "39dc320f20209447eed85c686f923627bc92b6f3786a1f411f5ae286e631dc8a",
+  "script": "tools/wuyun_v2_score_20261206.py",
+  "script_sha256": "2b92d86164545b1ca5680f38cbedb9fd96f2179e5180e61ec9195c0483fe51eb",
+  "v1_sha256": "3557f47109e259d875784d88706ae457a86b2bd5c7d08522fcd4ba535f2a4555",
+  "no_change_after_first_score": true,
+  "wind_unscorable": "GHCN CHM00054511 无风速；3 个 windier 预测需 ERA5，否则 unscorable_missing_variable。",
+  "note": "保留旧承诺；本协议只补评分层；demo 不是正式结果。"
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "batch": "20261206_r3",
+  "test": "B3 五案例准盲测揭晓与评分",
+  "predictor": "Claude",
+  "organizer": "DeepSeek",
+  "predictions": "research/blind_b3_predictions_20261206_r3.json",
+  "predictions_sha256_after_reveal": "83e998526f9940eeca3aa5081f4fbefa0142260e7f5d03671bf6ba89007715a4",
+  "predictions_mtime": "2026-12-06 08:48:55",
+  "commitment": "research/blind_b3_commitment_20261206_r3.md",
+  "commitment_mtime": "2026-12-06 08:49:05",
+  "isolation_status": "准盲测：预测方声明只读 header、未读 judgment；整理方已读答案；共享仓库含答案，无法技术隔离。不是严格双盲。",
+  "prediction_hash_note": "冻结时未写哈希（环境限制）；现于揭晓后补算。顺序证据为文件时间戳：预测 08:48:55，承诺 08:49:05。",
+  "cases": ["LR-166", "LR-173", "LR-179", "LR-206", "LR-208"]
+ },
+ "chart_audit": [
+  {
+   "cid": "LR-166",
+   "original_sanc": ["午", "亥", "辰"],
+   "predicted_sanc": ["午", "亥", "辰"],
+   "match": true,
+   "note": "四课/三传与原文盘一致；初传午空、中传亥落空。"
+  },
+  {
+   "cid": "LR-173",
+   "original_sanc": ["丑", "寅", "卯"],
+   "predicted_sanc": ["丑", "寅", "卯"],
+   "match": true,
+   "note": "元首、进茹；三传一致。"
+  },
+  {
+   "cid": "LR-179",
+   "original_sanc": ["巳", "戌", "卯"],
+   "predicted_sanc": ["巳", "戌", "卯"],
+   "match": true,
+   "note": "重审、铸印、斩关；初传巳落空。"
+  },
+  {
+   "cid": "LR-206",
+   "original_sanc": ["卯", "申", "丑"],
+   "predicted_sanc": ["卯", "申", "丑"],
+   "match": true,
+   "note": "重审、励德、芜淫；三传一致。"
+  },
+  {
+   "cid": "LR-208",
+   "original_sanc": ["未", "卯", "亥"],
+   "predicted_sanc": ["未", "亥", "卯"],
+   "match": false,
+   "note": "中传与末传倒置：原文初未（父/空）、中卯（财/落空）、末亥（子/暗鬼）；预测写成未、亥、卯，并据此说“中传亥水生末传卯木”。四课正确，三传顺序错误。"
+  }
+ ],
+ "cases": [
+  {
+   "cid": "LR-166",
+   "matter": "占病",
+   "object": "徐孺人，女，30，己卯命",
+   "prediction_summary": "非暴急；初起虚象/病因不明；病位脾胃/水湿；迁延反复；不判即死但需防后段脾胃/水湿。",
+   "actual_summary": "心受制不足、眼目昏暗；生子多不实（11胎存3，一子多趾）；中年血海败，50左右成血瘿，不宜破，破则死；54岁因养蚕夜出胃冷，瘿破出血数升而死。",
+   "score": "partial",
+   "matched": ["对象性别/年龄/命", "慢性、非暴急", "初起虚象/病因不明", "病程迁延"],
+   "missed": ["病位在心/血/目，不是脾胃/水湿", "实际为致死性疾病，54岁死亡", "血瘿/生产/养蚕等具体机制"],
+   "rationale": "方向和病程部分正确，但病位与最终死亡均错；不能算 exact。"
+  },
+  {
+   "cid": "LR-173",
+   "matter": "占病",
+   "object": "叶解元，男，34，丁丑命",
+   "prediction_summary": "外感起，渐入脾胃/中焦；进茹病程延续；中末木制土，可治有缓解；不宜急下，宜疏利/调中。",
+   "actual_summary": "饮酒食、喜乐太过，风邪入内；已七八分了；行年退一步就禄，壬水旺，补元气风自退；今冬得子，来年正月节生贵子；目下主服。",
+   "score": "partial",
+   "matched": ["对象性别/年龄/命", "外感/风邪", "饮食/劳倦诱因", "可治、有缓解"],
+   "missed": ["实际已七八分好转，不是持续进展", "治疗为补元气，不是疏利/调中", "得子/贵子/目下服等附带结果未提"],
+   "rationale": "病因与可治方向对，但病程阶段与治法不符；partial。"
+  },
+  {
+   "cid": "LR-179",
+   "matter": "占病",
+   "object": "某，性别/年龄未知",
+   "prediction_summary": "病在脾胃/消化；初起胀满/虚实夹杂；治疗有效但可能先有不适；总体不判危重，宜调脾胃、忌峻补。",
+   "actual_summary": "病人狂言发喘而死；巳作常为用主言语；丁日巳用皆火，中蛇乘戌加巳，火加旺地故发狂；火墓戌，阴气尽，阴绝阳弱，发喘；果狂言发喘而死。",
+   "score": "wrong",
+   "matched": ["对象未知（预测也标未知）"],
+   "missed": ["实际为急性危重、当日死亡", "狂言/发喘/火旺/阴绝等关键病机", "预测说“不判危重”，方向相反"],
+   "rationale": "严重程度与结局相反；这是本批最明确的失败。"
+  },
+  {
+   "cid": "LR-206",
+   "matter": "占讼",
+   "object": "汪淑仪，壬戌命",
+   "prediction_summary": "因财或男女阴私起；初传财被中传比劫夺，第三人/证据争夺；末传父母主文书/长辈调停；先急后缓，难全胜；可能破财/和解。",
+   "actual_summary": "汪与张氏争山起讼；汪初胜，张翻论至州，汪又上司入状送随州，张又翻告送严州司理狱，又入州县狱方了绝；汪被诓银一百两；一旬周遍格，讼要散不要关锁。",
+   "score": "partial",
+   "matched": ["争讼", "第三人/对方反复", "文书/上司介入", "破财", "难全胜"],
+   "missed": ["起因为争山（土地），不是男女阴私", "多次翻论、入狱/羁绊的具体过程", "“和解”不准确；实际是反复诉讼后了绝"],
+   "rationale": "大体方向与财物/文书/破财相符，但起因和过程细节错；partial。"
+  },
+  {
+   "cid": "LR-208",
+   "matter": "占讼",
+   "object": "林文，男，53，丙辰命",
+   "prediction_summary": "因女人或财物起；曲直局拖长反复；初传空，早期证据不足；中后段财势增强，最终落在财物/女人；可能破财/和解；防因女人/财物授人以柄。",
+   "actual_summary": "有服人争讼，挟起卑幼，动众；分产不均，兄死后嫂与小弟论他不当，叔伯兄弟从之；传财太盛反化鬼；须贴幼小财物自止；果贴幼弟物，诸人皆散。",
+   "score": "partial",
+   "matched": ["争讼因财物/女人（嫂/分产）", "拖长/动众", "初传空/早期不足", "最终以贴幼小财物了结"],
+   "missed": ["三传顺序错误（原文未、卯、亥；预测未、亥、卯）", "“中传亥水生末传卯木”的机制错误", "有服/动众/贴幼弟物等关键细节未明确"],
+   "rationale": " outcome 层面接近 exact，但三传中末倒置，过程无效；按严格评分记 partial，另记 outcome-level exact。"
+  }
+ ],
+ "aggregate": {
+  "strict_process_valid": {
+   "exact": 0, "partial": 4, "wrong": 1, "reject": 0,
+   "exact_rate": 0.0, "partial_or_better": 0.8, "wrong_rate": 0.2,
+   "note": "LR-208 三传顺序错误，不能算 process-valid exact。"
+  },
+  "outcome_level_ignoring_chart_error": {
+   "exact": 1, "partial": 3, "wrong": 1, "reject": 0,
+   "exact_rate": 0.2, "partial_or_better": 0.8, "wrong_rate": 0.2
+  },
+  "chart_accuracy": {"correct": 4, "total": 5, "rate": 0.8},
+  "n": 5,
+  "warning": "n=5；partial 标准较宽；不能据此估计真实准确率。"
+ },
+ "baselines": {
+  "disease_not_immediate_death": {
+   "applicable": 3,
+   "hits": 2,
+   "rate": 0.667,
+   "note": "LR-166 非即时死亡（后死）、LR-173 可治、LR-179 即时死亡。模型粗判“不危重”同样 2/3；无增量。"
+  },
+  "lawsuit_not_full_win_or_loss_settlement": {
+   "applicable": 2,
+   "hits": 2,
+   "rate": 1.0,
+   "note": "LR-206 破财/未全胜、LR-208 贴财了结。模型同样 2/2；无增量。"
+  },
+  "majority_matter_prior": "占病→不即时死亡；占讼→难全胜/破财了结；本批 5/5 可被粗基线覆盖，模型没有显示超越粗基线。",
+  "note": "基线是粗粒度；不等于 exact 基线。"
+ },
+ "conclusions": [
+  "本批为准盲测，不是严格双盲；预测方声明只读 header，但共享仓库含答案，无法技术验证。",
+  "严格过程评分：0 exact、4 partial、1 wrong；outcome 层面：1 exact、3 partial、1 wrong。",
+  "最明确失败是 LR-179：预测“不判危重”，原文为狂言发喘而死。",
+  "LR-208 三传中末倒置，说明盘式构造仍是误差来源；不能把错误全归因于语义标签。",
+  "粗基线（病不即时死/讼不全胜）与本批模型表现相当；没有证据显示传统规则相对事项先验有增量。",
+  "n=5 不足以估计准确率；需 30+ 案例、真正隔离、并先校正盘式。"
+ ]
+}

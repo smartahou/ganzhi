@@ -1,0 +1,20 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "batch": "BLIND-B4-PILOT-01",
+  "status": "inputs_public_answers_sealed",
+  "source": "知命书院《六壬集应钤》卷九（3）：https://shuyuan.zhiming.life/read/六壬集应钤/49",
+  "inputs": "research/blind_b4_inputs_20261206.json",
+  "inputs_sha256": "da290378ad03835c9b3e2dbaabdfa7000cebe41146c5896e2a2149ebeaa903dc",
+  "answers_location": "c:\\projects\\ganzhi_private\\blind_b4_answers_20261206.json (outside shared repo)",
+  "answers_sha256": "43714ee87aa84d76299dccd370e75d20098475c6cddc2945e60ec7fe600157a3",
+  "organizer_exposed": ["DeepSeek"],
+  "predictor": "Claude",
+  "isolation_note": "共享仓库只含输入与哈希；答案在共享仓库外。预测方在预测文件冻结前不得读取答案或搜索原网页。",
+  "blind_status": "准盲测/pilot：整理者已读答案；来源为公开网页，无法技术阻止预测方搜索原文；不是严格双盲。",
+  "case_n": 4,
+  "completeness": "全部 low/ambiguous；允许拒判。可靠的小批次优先，不追求数量。",
+  "scoring_plan": "每例先判 scorable/reject；scorable 按对象/方向/时间/条件四项 exact/partial/wrong；与事项粗先验配对比较。",
+  "source_quality": "卷九（3）OCR 质量差，缺字/错字多；不得为提高样本量而补写缺失字段。"
+ }
+}

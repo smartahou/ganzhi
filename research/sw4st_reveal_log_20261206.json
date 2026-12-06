@@ -1,0 +1,9 @@
+{
+ "date": "2026-12-06",
+ "experiment": "H-SW-4ST-1960-2014",
+ "protocol_sha256": "44eed067790df5517a203c32a6997a7a7729946225de39a31889c9f6857ccdca",
+ "script_sha256": "70744f6edb102a607bb71e342889101b524b2d403ba19639f29cfd8dc2316538",
+ "runs": 1,
+ "output": "c:\\projects\\ganzhi\\research\\sw4st_holdout_results_20261206.json",
+ "note": "首次也是唯一一次揭晓；技术错误只修实现不改方案。"
+}

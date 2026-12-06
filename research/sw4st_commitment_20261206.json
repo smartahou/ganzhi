@@ -1,0 +1,16 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "batch": "20261206_r3",
+  "experiment_id": "H-SW-4ST-1960-2014",
+  "status": "FROZEN_BEFORE_OUTCOME_READ",
+  "protocol": "research/sw4st_protocol_FROZEN_20261206.json",
+  "protocol_sha256": "44eed067790df5517a203c32a6997a7a7729946225de39a31889c9f6857ccdca",
+  "protocol_md": "research/20261206_r3_西南四站空间留出_最终协议.md",
+  "script": "tools/sw4st_holdout_20261206.py",
+  "output": "research/sw4st_holdout_results_20261206.json",
+  "single_run": true,
+  "no_adjustment_after_reveal": true,
+  "note": "揭晓前冻结；只运行一次；不得因结果更改站点、窗口、变量、方向、模型或比较族。"
+ }
+}

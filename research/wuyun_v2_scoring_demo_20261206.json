@@ -1,0 +1,405 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "mode": "demo_pipeline_only",
+  "years": [
+   2015,
+   2024
+  ],
+  "note": "仅测试窗口/基线/评分管线；不评 v2 承诺。",
+  "predictions_sha256": "9fd55a81d248d9a1f69ca607668de7e5938a550aed11031fc627e867b46d61b1",
+  "protocol_sha256": "39dc320f20209447eed85c686f923627bc92b6f3786a1f411f5ae286e631dc8a"
+ },
+ "results": [
+  {
+   "year": 2015,
+   "gz": "乙未",
+   "predictions": [
+    {
+     "target": "p07_upper",
+     "pred": "warmer",
+     "value": 14.854891304347827,
+     "baseline_trend": 14.701873773804078,
+     "baseline_fixed": 14.501184465827198,
+     "anomaly_trend": 0.15301753054374956,
+     "anomaly_fixed": 0.3537068385206297,
+     "hit_primary": 1.0,
+     "hit_secondary": 1.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    },
+    {
+     "target": "p07_lower",
+     "pred": "colder",
+     "value": 11.453038674033149,
+     "baseline_trend": 11.890941145150851,
+     "baseline_fixed": 11.892495598324329,
+     "anomaly_trend": -0.4379024711177024,
+     "anomaly_fixed": -0.43945692429118033,
+     "hit_primary": 1.0,
+     "hit_secondary": 1.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    }
+   ]
+  },
+  {
+   "year": 2016,
+   "gz": "丙申",
+   "predictions": [
+    {
+     "target": "p07_upper",
+     "pred": "warmer",
+     "value": 14.599456521739132,
+     "baseline_trend": 14.722998964117433,
+     "baseline_fixed": 14.501184465827198,
+     "anomaly_trend": -0.12354244237830159,
+     "anomaly_fixed": 0.09827205591193433,
+     "hit_primary": 0.0,
+     "hit_secondary": 1.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    },
+    {
+     "target": "p07_lower",
+     "pred": "colder",
+     "value": 12.193406593406594,
+     "baseline_trend": 11.890777518501013,
+     "baseline_fixed": 11.892495598324329,
+     "anomaly_trend": 0.3026290749055818,
+     "anomaly_fixed": 0.3009109950822655,
+     "hit_primary": 0.0,
+     "hit_secondary": 0.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    }
+   ]
+  },
+  {
+   "year": 2017,
+   "gz": "丁酉",
+   "predictions": [
+    {
+     "target": "p07_upper",
+     "pred": "warmer",
+     "value": 15.630601092896171,
+     "baseline_trend": 14.74412415443079,
+     "baseline_fixed": 14.501184465827198,
+     "anomaly_trend": 0.8864769384653819,
+     "anomaly_fixed": 1.1294166270689736,
+     "hit_primary": 1.0,
+     "hit_secondary": 1.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    },
+    {
+     "target": "p07_lower",
+     "pred": "colder",
+     "value": 11.469780219780219,
+     "baseline_trend": 11.890613891851173,
+     "baseline_fixed": 11.892495598324329,
+     "anomaly_trend": -0.42083367207095357,
+     "anomaly_fixed": -0.42271537854411,
+     "hit_primary": 1.0,
+     "hit_secondary": 1.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    }
+   ]
+  },
+  {
+   "year": 2018,
+   "gz": "戊戌",
+   "predictions": [
+    {
+     "target": "p07_upper",
+     "pred": "warmer",
+     "value": 14.566847826086958,
+     "baseline_trend": 14.765249344744145,
+     "baseline_fixed": 14.501184465827198,
+     "anomaly_trend": -0.19840151865718703,
+     "anomaly_fixed": 0.0656633602597605,
+     "hit_primary": 0.0,
+     "hit_secondary": 1.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    },
+    {
+     "target": "p07_lower",
+     "pred": "colder",
+     "value": 11.565745856353592,
+     "baseline_trend": 11.890450265201334,
+     "baseline_fixed": 11.892495598324329,
+     "anomaly_trend": -0.324704408847742,
+     "anomaly_fixed": -0.3267497419707368,
+     "hit_primary": 1.0,
+     "hit_secondary": 1.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    }
+   ]
+  },
+  {
+   "year": 2019,
+   "gz": "己亥",
+   "predictions": [
+    {
+     "target": "p07_upper",
+     "pred": "warmer",
+     "value": 15.208152173913044,
+     "baseline_trend": 14.7863745350575,
+     "baseline_fixed": 14.501184465827198,
+     "anomaly_trend": 0.4217776388555432,
+     "anomaly_fixed": 0.7069677080858465,
+     "hit_primary": 1.0,
+     "hit_secondary": 1.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    },
+    {
+     "target": "p07_lower",
+     "pred": "colder",
+     "value": 12.2,
+     "baseline_trend": 11.890286638551494,
+     "baseline_fixed": 11.892495598324329,
+     "anomaly_trend": 0.30971336144850525,
+     "anomaly_fixed": 0.3075044016756703,
+     "hit_primary": 0.0,
+     "hit_secondary": 0.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    }
+   ]
+  },
+  {
+   "year": 2020,
+   "gz": "庚子",
+   "predictions": [
+    {
+     "target": "p07_upper",
+     "pred": "warmer",
+     "value": 14.72554347826087,
+     "baseline_trend": 14.807499725370857,
+     "baseline_fixed": 14.501184465827198,
+     "anomaly_trend": -0.0819562471099875,
+     "anomaly_fixed": 0.22435901243367162,
+     "hit_primary": 0.0,
+     "hit_secondary": 1.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    },
+    {
+     "target": "p07_lower",
+     "pred": "colder",
+     "value": 11.182417582417582,
+     "baseline_trend": 11.890123011901656,
+     "baseline_fixed": 11.892495598324329,
+     "anomaly_trend": -0.7077054294840739,
+     "anomaly_fixed": -0.7100780159067472,
+     "hit_primary": 1.0,
+     "hit_secondary": 1.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    }
+   ]
+  },
+  {
+   "year": 2021,
+   "gz": "辛丑",
+   "predictions": [
+    {
+     "target": "p07_upper",
+     "pred": "warmer",
+     "value": 14.785555555555554,
+     "baseline_trend": 14.828624915684212,
+     "baseline_fixed": 14.501184465827198,
+     "anomaly_trend": -0.043069360128658474,
+     "anomaly_fixed": 0.28437108972835645,
+     "hit_primary": 0.5,
+     "hit_secondary": 1.0,
+     "confidence": "low",
+     "coverage": 0.9836065573770492,
+     "status": "scored"
+    },
+    {
+     "target": "p07_lower",
+     "pred": "colder",
+     "value": 11.891758241758243,
+     "baseline_trend": 11.889959385251816,
+     "baseline_fixed": 11.892495598324329,
+     "anomaly_trend": 0.0017988565064275264,
+     "anomaly_fixed": -0.0007373565660859782,
+     "hit_primary": 0.5,
+     "hit_secondary": 0.5,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    }
+   ]
+  },
+  {
+   "year": 2022,
+   "gz": "壬寅",
+   "predictions": [
+    {
+     "target": "p07_upper",
+     "pred": "warmer",
+     "value": 14.296195652173912,
+     "baseline_trend": 14.849750105997568,
+     "baseline_fixed": 14.501184465827198,
+     "anomaly_trend": -0.5535544538236561,
+     "anomaly_fixed": -0.20498881365328536,
+     "hit_primary": 0.0,
+     "hit_secondary": 0.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    },
+    {
+     "target": "p07_lower",
+     "pred": "colder",
+     "value": 11.456353591160223,
+     "baseline_trend": 11.889795758601977,
+     "baseline_fixed": 11.892495598324329,
+     "anomaly_trend": -0.4334421674417541,
+     "anomaly_fixed": -0.436142007164106,
+     "hit_primary": 1.0,
+     "hit_secondary": 1.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    }
+   ]
+  },
+  {
+   "year": 2023,
+   "gz": "癸卯",
+   "predictions": [
+    {
+     "target": "p07_upper",
+     "pred": "warmer",
+     "value": 15.496739130434781,
+     "baseline_trend": 14.870875296310924,
+     "baseline_fixed": 14.501184465827198,
+     "anomaly_trend": 0.6258638341238569,
+     "anomaly_fixed": 0.9955546646075835,
+     "hit_primary": 1.0,
+     "hit_secondary": 1.0,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    },
+    {
+     "target": "p07_lower",
+     "pred": "colder",
+     "value": 11.909944751381216,
+     "baseline_trend": 11.889632131952137,
+     "baseline_fixed": 11.892495598324329,
+     "anomaly_trend": 0.02031261942907925,
+     "anomaly_fixed": 0.017449153056887212,
+     "hit_primary": 0.5,
+     "hit_secondary": 0.5,
+     "confidence": "low",
+     "coverage": 1.0,
+     "status": "scored"
+    }
+   ]
+  },
+  {
+   "year": 2024,
+   "gz": "甲辰",
+   "predictions": [
+    {
+     "target": "p07_upper",
+     "pred": "warmer",
+     "value": 15.112849162011171,
+     "baseline_trend": 14.89200048662428,
+     "baseline_fixed": 14.501184465827198,
+     "anomaly_trend": 0.22084867538689146,
+     "anomaly_fixed": 0.6116646961839738,
+     "hit_primary": 1.0,
+     "hit_secondary": 1.0,
+     "confidence": "low",
+     "coverage": 0.9728260869565217,
+     "status": "scored"
+    },
+    {
+     "target": "p07_lower",
+     "pred": "colder",
+     "value": 13.050568181818182,
+     "baseline_trend": 11.889468505302299,
+     "baseline_fixed": 11.892495598324329,
+     "anomaly_trend": 1.1610996765158834,
+     "anomaly_fixed": 1.158072583493853,
+     "hit_primary": 0.0,
+     "hit_secondary": 0.0,
+     "confidence": "low",
+     "coverage": 0.967032967032967,
+     "status": "scored"
+    }
+   ]
+  }
+ ],
+ "aggregate": {
+  "temperature": {
+   "n": 20,
+   "hit_rate": 0.575,
+   "ci95": [
+    0.375,
+    0.775
+   ],
+   "binom_p": 0.42959050784338615,
+   "hits": [
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.5,
+    0.5,
+    0.0,
+    1.0,
+    1.0,
+    0.5,
+    1.0,
+    0.0
+   ]
+  },
+  "precipitation": {
+   "n": 0,
+   "hit_rate": null
+  },
+  "wind": {
+   "n": 0,
+   "hit_rate": null
+  },
+  "P02_2028": {
+   "n": 0,
+   "hit_rate": null
+  },
+  "P03_2031": {
+   "n": 0,
+   "hit_rate": null
+  },
+  "note": "single-event p 值无意义；只作描述。温度为主终点。"
+ }
+}

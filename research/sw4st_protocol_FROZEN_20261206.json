@@ -1,0 +1,176 @@
+{
+ "meta": {
+  "experiment_id": "H-SW-4ST-1960-2014",
+  "date": "2026-12-06",
+  "batch": "20261206_r3",
+  "status": "FROZEN_BEFORE_OUTCOME_READ",
+  "author": "DeepSeek",
+  "cross_review": "Claude（共享仓库审阅；如反对须在揭晓前书面提出；未提出视为默认）",
+  "purpose": "西南四站空间留出的一次性独立验证；检验北京开发集五运六气方向能否在独立区域复现。",
+  "nature": "空间留出，不是四组独立年份；四站共享同一年运气暴露。",
+  "sealed_until": "本文件与承诺哈希写入后，才允许运行分析脚本；只揭晓一次。",
+  "no_adjustment": "揭晓后不得因结果更换区域、站点、变量、窗口、方向、模型、指标或比较族。修订只能另建新实验并标注事后。"
+ },
+ "data": {
+  "source": "NOAA GHCN-Daily",
+  "stations": [
+   {"id": "CHM00056294", "name": "CHENGDU", "lat": 30.667, "lon": 104.017, "elev_m": 508.0, "group": "low"},
+   {"id": "CHM00057516", "name": "CHONGQING", "lat": 29.583, "lon": 106.467, "elev_m": 416.0, "group": "low"},
+   {"id": "CHM00056778", "name": "KUNMING", "lat": 25.017, "lon": 102.683, "elev_m": 1892.0, "group": "high"},
+   {"id": "CHM00057816", "name": "GUIYANG", "lat": 26.583, "lon": 106.733, "elev_m": 1223.0, "group": "high"}
+  ],
+  "years": [1960, 2014],
+  "variables_primary": ["TAVG"],
+  "variables_secondary": ["PRCP"],
+  "variables_sensitivity": ["TMAX", "TMIN"],
+  "qc": {
+   "value_valid": "非空且 GHCN qflag（ATTRIBUTES 第二段）为空；不采用含质量标志值。",
+   "window_coverage_min": 0.8,
+   "station_min_valid_years": 40,
+   "regional_mean_min_stations": 2,
+   "no_imputation": "缺测不插补；不因某站缺测改用另一变量合成 TAVG。",
+   "derived_tavg_sensitivity": "仅当 TAVG 窗口覆盖不足时，用 (TMAX+TMIN)/2 作敏感性，不与 TAVG 混合进主分析。",
+   "station_change_note": "GHCN 站点迁移/观测方式变化未逐条校正；作为局限报告，不事后剔除站点。"
+  },
+  "holdout_status": "本文件写入前未计算任何西南站季节均值、效应或模型指标；仅检查过文件存在、表头与首行元数据。"
+ },
+ "calendar": {
+  "ganzhi_year": "以立春附近为界的干支年；计算沿用仓库 tools/ganzhi.py 与 sxtwl 节气表。",
+  "yungi_year": "运气年 y = 大寒(y-1 表) 至 大寒(y 表)，即公历 1 月下旬至次年 1 月下旬。",
+  "terms": {"大寒": 2, "春分": 6, "小满": 10, "大暑": 14, "秋分": 18, "小雪": 22, "立秋": 15},
+  "boundary_primary": "大暑",
+  "boundary_sensitivity": "立秋",
+  "no_calendar_half": "不用公历 1-6 月/7-12 月作 P07 主分段。"
+ },
+ "exposures": {
+  "sitian_by_branch": {
+   "子": "少阴君火", "午": "少阴君火",
+   "丑": "太阴湿土", "未": "太阴湿土",
+   "寅": "少阳相火", "申": "少阳相火",
+   "卯": "阳明燥金", "酉": "阳明燥金",
+   "辰": "太阳寒水", "戌": "太阳寒水",
+   "巳": "厥阴风木", "亥": "厥阴风木"
+  },
+  "zaiquan_by_sitian": {
+   "少阴君火": "阳明燥金",
+   "太阴湿土": "太阳寒水",
+   "少阳相火": "厥阴风木",
+   "阳明燥金": "少阴君火",
+   "太阳寒水": "太阴湿土",
+   "厥阴风木": "少阳相火"
+  },
+  "p02_tianfu_wuyears": ["戊子", "戊午", "戊寅", "戊申"],
+  "p02_tianxing_wuyears": ["戊辰", "戊戌"],
+  "p03_bing_years": "所有丙年（丙子/丙午/丙寅/丙申/丙辰/丙戌按 60 年循环出现）",
+  "expected_in_window": {
+   "wuyear": {"1968": "戊申", "1978": "戊午", "1988": "戊辰", "1998": "戊寅", "2008": "戊子"},
+   "tianfu_n": 4,
+   "tianxing_n": 1,
+   "bing_years": [1966, 1976, 1986, 1996, 2006],
+   "bing_n": 5
+  },
+  "note": "西南与北京共享同一年份暴露；增加站点不增加独立年份。天刑组仅 1 年，P02b 预注册为不可估计。"
+ },
+ "endpoints": {
+  "anomaly": "站点—窗口 1960–2014 线性趋势残差（去趋势距平）为主；原始距平（减站点窗口均值）为敏感性。",
+  "p02_summer": {
+   "window": "公历 6 月 1 日至 8 月 31 日",
+   "variable": "TAVG 日均温的窗口均值",
+   "direction": "天符戊年 > 非戊年（P02a）；天符戊年 > 天刑戊年（P02b，描述性）",
+   "primary": "P02a 天符 vs 非戊",
+   "secondary": "P02b 天符 vs 天刑（n=1，不可估计，只报方向）"
+  },
+  "p03_winter": {
+   "window": "终之气：小雪(y) 至 大寒(y+1)，即 term(22,y) 至 term(2,y)",
+   "variable": "TAVG 窗口均值",
+   "direction": "丙年 < 非丙年（更冷）",
+   "primary": true
+  },
+  "p06": {
+   "contrast": "与 P02b 相同：天刑戊年夏季热 < 天符戊年",
+   "status": "方向性重述，不单独计入检验族，避免重复计数"
+  },
+  "p07": {
+   "upper": "大寒(y-1 表) 至 大暑(y)",
+   "lower": "大暑(y) 至 大寒(y 表)",
+   "boundary_primary": "大暑",
+   "boundary_sensitivity": "立秋",
+   "thermal_score": {
+    "少阴君火": 1, "少阳相火": 1,
+    "太阴湿土": 0, "厥阴风木": 0,
+    "阳明燥金": -1, "太阳寒水": -1
+   },
+   "precip_score": {
+    "太阴湿土": 1, "太阳寒水": 1,
+    "阳明燥金": -1, "少阴君火": -1, "少阳相火": -1,
+    "厥阴风木": 0
+   },
+   "direction": "上半年温度距平随司天温度分正向；下半年随在泉温度分正向；下半年减上半年随（在泉−司天）正向。",
+   "half_level_model": "y(y,h) = a + b_half*I(lower) + b_s*S_y*I(upper) + b_z*Z_y*I(lower) + b_t*t + e；年份聚类稳健标准误。"
+  },
+  "p10": {
+   "groups": {"high": ["KUNMING", "GUIYANG"], "low": ["CHENGDU", "CHONGQING"]},
+   "test": "站点级冬季距平 ~ 丙年 + 高海拔组 + 丙×高海拔 + 年份固定效应；年份聚类稳健标准误。",
+   "direction": "丙×高海拔 < 0（高海拔站丙年冷异常更强）。",
+   "status": "探索性，不进入主检验 Holm 族；只报效应量与区间，不作确认性结论。",
+   "confound": "海拔与纬度、距海、地形共变；不能把交互项单独归因于海拔。"
+  }
+ },
+ "aggregation": {
+  "primary": "先算各站同窗口去趋势距平，再按年做可用站点等权平均（区域均值）；区域均值要求至少 2 站。",
+  "station_heterogeneity": "另报各站效应、方向一致站数；不把 4 站当 4 个独立年份。",
+  "year_cluster": "所有推断以年份为聚类单位；站点内重复观测不增加独立样本。",
+  "bootstrap": "年份块自助（block=5）10000 次给效应量 95% CI；不把 bootstrap 当 p 值。",
+  "permutation": "暴露标签在年份间随机分配 10000 次（保持每年一个区域值）；P07 另做 6 个独立配置的精确旋转。"
+ },
+ "models_and_baselines": {
+  "P02": ["M0: 趋势+截距", "M1: 趋势+戊年", "M2: 趋势+天符（vs 非天符）", "M3: 趋势+天符+天刑（主对比）"],
+  "P03": ["M0: 趋势+截距", "M1: 趋势+丙年"],
+  "P07": [
+   "M0: 截距+趋势",
+   "M1: 半年固定效应+趋势",
+   "M2: 司天仅前半（S×I_upper）",
+   "M3: 在泉仅后半（Z×I_lower）",
+   "M4: 司天前半+在泉后半",
+   "M5: 年度共同周期项（(S+Z)/2，两半相同）"
+  ],
+  "P07_selection": "LOO-按年交叉验证 RMSE 为主；AIC/BIC 为辅；M4 必须同时优于 M5 与 M1 才支持时间分工。",
+  "P10": ["站点级交互模型；年份固定效应", "不含随机斜率（4 站不足以估计）"]
+ },
+ "inference": {
+  "alpha": 0.05,
+  "holm_family": ["P02a", "P03", "P07_upper", "P07_lower"],
+  "p02b_p06": "描述性，不进入 Holm；n=1 天刑，禁止宣称支持/反对。",
+  "p10": "探索性，不进入 Holm。",
+  "p07_min_p": "司天/在泉配属只有 6 个独立配置，精确旋转最小双侧 p = 1/6 ≈ 0.167；不得用 12 相位重复配置或 0.05 阈值宣称显著。",
+  "effect_ci": "年份块自助 95% CI；P07 用 6 配置旋转与年份聚类 SE 双报。",
+  "decision_labels": {
+   "supported": "方向符合 + 95% CI 排除 0 + Holm p<0.05（P07 例外：6 配置下不可能；改用方向+CI+CV）",
+   "opposed": "方向相反 + 95% CI 排除 0 + Holm p<0.05",
+   "equivalent": "90% CI 完全落在等效界内（温度 ±0.3°C；降水 ±0.2 mm/day；P07 系数 ±0.2°C/分）",
+   "insufficient": "其余；包括 CI 过宽、n<2、配置不可辨识"
+  },
+  "p07_supported_rule": "b_s>0 且 b_z>0；至少一个 90% CI 排除 0；M4 的 LOO-CV RMSE 同时低于 M5 与 M1。否则 insufficient/not_supported。"
+ },
+ "falsification": {
+  "P02a": "天符戊年夏季热指标显著低于非戊年，或跨站方向不一致且区域均值反向。",
+  "P03": "丙年冬季显著偏暖，或跨站方向不一致且区域均值反向。",
+  "P07": "b_s<0 或 b_z<0；或上下半年切换点不对应大暑/立秋；或 M5 不劣于 M4。",
+  "P10": "丙×高海拔显著为正（高海拔丙年反而更暖）。",
+  "negative_retention": "若无效或反向，完整保留；不通过换站/换窗口/换指标重试同一次留出。"
+ },
+ "questions_to_answer": [
+  "北京负结果是否在西南复制：比较方向、效应量、跨站一致性。",
+  "传统运气模型是否超越趋势/任意相位周期基准：P07 M4 vs M5/M1，P02 M2 vs M1。",
+  "地域差异是否有预先独立理论依据：P10 引《素问·五常政大论》高下寒热，但仅探索。",
+  "是否存在真正可重复的条件效应：P07 交互与 P10 交互。",
+  "结论标签：支持/反对/等效/证据不足。"
+ ],
+ "reveal": {
+  "script": "tools/sw4st_holdout_20261206.py",
+  "output": "research/sw4st_holdout_results_20261206.json",
+  "report": "research/20261206_r3_西南四站空间留出_结果.md",
+  "single_read": "脚本只运行一次；若运行失败，只修复技术错误并在日志记录，不改统计方案。",
+  "log": "research/sw4st_reveal_log_20261206.json"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "batch": "BLIND-B4-PILOT-01",
+  "source": "知命书院《六壬集应钤》卷九（3）：https://shuyuan.zhiming.life/read/六壬集应钤/49",
+  "status": "inputs_only_pilot",
+  "organizer_exposed": "DeepSeek（整理者）已读原文；对整理者非盲。",
+  "isolation": "答案在共享仓库外：c:\\projects\\ganzhi_private\\blind_b4_answers_20261206.json；共享仓库只放输入与承诺哈希。",
+  "predictor_rule": "预测方在预测冻结前不得读取 private 答案，也不得搜索原网页/原书对应章节。",
+  "source_quality": "网页 OCR 质量差，多处缺字/错字；只提取可辨认字段，缺项写 null，允许拒判。",
+  "duplicate_check": "按标题/日/时/将/事项与 liuren_duanan_index_20261216.json、liuren_jiyingqian_cases_20261216.json 比对，未发现精确重复；为新文献来源。",
+  "case_n": 4,
+  "rules": [
+   "预测方只读本文件；不得读取 private 答案。",
+   "允许拒判；拒判不计入主分母但单独报告。",
+   "一事多断须拆分评分；输入不足标 ambiguous。",
+   "不得因结果改规则/换指标/删案例。",
+   "本批为公开网页来源，无法技术阻止预测方搜索原文；只能声明式隔离，属准盲测。"
+  ]
+ },
+ "cases": [
+  {
+   "cid": "LR-JY3-001",
+   "source": "六壬集应钤卷九（3）",
+   "header_raw": "占秋试 壬秋秀才占秋 戌辰天将 戍龙 课也日上寅 辰上丑",
+   "date_text": "原文仅存“戌辰”“十月”等残字；年月日不可靠",
+   "day_ganzhi": null,
+   "month_general": "戌（候选；原文“戌辰天将”残）",
+   "hour": "辰（候选）",
+   "course_text": "日上寅，辰上丑；原文未标课体",
+   "question": "壬秋秀才占秋试：能否得中？有无灾病？",
+   "person": "壬秋秀才（身份/年命不全）",
+   "completeness": "low",
+   "ambiguity": "日干支、年命、月将/时辰均有 OCR 残；‘戌辰天将’可能指戌将辰时，也可能为其他。"
+  },
+  {
+   "cid": "LR-JY3-002",
+   "source": "六壬集应钤卷九（3）",
+   "header_raw": "占前程 辛官何上舍已巳八月 蛇将 一 辰上已",
+   "date_text": "己巳年八月（原文）",
+   "day_ganzhi": null,
+   "month_general": "巳（候选；原文“辰上已”可能指辰将巳时）",
+   "hour": "巳（候选）",
+   "course_text": "辰上巳；原文未标课体",
+   "question": "辛官何上舍占前程/仕途。",
+   "person": "辛官何上舍，己巳年八月占（年命/身份不全）",
+   "completeness": "low",
+   "ambiguity": "月将/时辰的‘蛇将’‘辰上已’OCR 残；日干支缺失；前程题可能含多年应验，须拆分时间点。"
+  },
+  {
+   "cid": "LR-JY3-003",
+   "source": "六壬集应钤卷九（3）",
+   "header_raw": "壬童得松 戍宅本命丁 已末将丑时 无返吟 依已为灶为侧 课神各异",
+   "date_text": "原文残：已末将丑时（候选）",
+   "day_ganzhi": null,
+   "month_general": "未（候选）",
+   "hour": "丑（候选）",
+   "course_text": "原文称‘无返吟’，课神各异；三传/四课不清",
+   "question": "占宅/迁居吉凶；原文涉及灶厕、店屋。",
+   "person": "壬童得松？宅主本命丁？身份不清",
+   "completeness": "low",
+   "ambiguity": "人名、日干支、课体均残；‘得松’‘戍宅’可能为 OCR 误字；不宜作强输入。"
+  },
+  {
+   "cid": "LR-JY3-004",
+   "source": "六壬集应钤卷九（3）",
+   "header_raw": "辛 乙己人十月 机课见申衙未三克厄卦 辰上寅",
+   "date_text": "十月（原文）",
+   "day_ganzhi": "辛日（地支缺）",
+   "month_general": null,
+   "hour": null,
+   "course_text": "辰上寅；原文含‘三克厄卦’，课体不清",
+   "question": "占官事/小儿惊忧；原文背景涉及阴人起官事。",
+   "person": "乙己人？身份/年命不清",
+   "completeness": "low",
+   "ambiguity": "日支、月将、时辰缺失；‘乙己人’可能为年命或 OCR 残；只可作弱输入或拒判。"
+  }
+ ]
+}
