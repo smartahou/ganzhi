@@ -1,0 +1,165 @@
+{
+  "cases": [
+    {
+      "id": "90435705357c",
+      "day": "丁亥",
+      "general": "寅",
+      "hour": "子",
+      "month": null
+    },
+    {
+      "id": "a19ad33303c8",
+      "day": "丁亥",
+      "general": "巳",
+      "hour": "辰",
+      "month": "申"
+    },
+    {
+      "id": "2651e65ced74",
+      "day": "辛亥",
+      "general": "卯",
+      "hour": "午",
+      "month": "亥"
+    },
+    {
+      "id": "6fac529fe2b7",
+      "day": "乙未",
+      "general": "未",
+      "hour": "亥",
+      "month": "未"
+    },
+    {
+      "id": "a6100747b6d6",
+      "day": "丁丑",
+      "general": "亥",
+      "hour": "卯",
+      "month": "寅"
+    },
+    {
+      "id": "6fcb803289ae",
+      "day": "乙酉",
+      "general": "酉",
+      "hour": "酉",
+      "month": "巳"
+    },
+    {
+      "id": "27d7bb8023e7",
+      "day": "乙酉",
+      "general": "酉",
+      "hour": "巳",
+      "month": "巳"
+    },
+    {
+      "id": "fab672d5bb24",
+      "day": "乙未",
+      "general": "戌",
+      "hour": "卯",
+      "month": "卯"
+    },
+    {
+      "id": "9e907c763cdc",
+      "day": "乙未",
+      "general": "戌",
+      "hour": "卯",
+      "month": "辰"
+    },
+    {
+      "id": "1eba1c7f4e7b",
+      "day": "甲申",
+      "general": "巳",
+      "hour": "寅",
+      "month": "申"
+    },
+    {
+      "id": "93c37fdb32e6",
+      "day": "己亥",
+      "general": "子",
+      "hour": "巳",
+      "month": "寅"
+    },
+    {
+      "id": "a786b5c44f60",
+      "day": "己丑",
+      "general": "申",
+      "hour": "午",
+      "month": "午"
+    },
+    {
+      "id": "34c1eb73845d",
+      "day": "戊申",
+      "general": "亥",
+      "hour": "未",
+      "month": "寅"
+    },
+    {
+      "id": "9f927b92607a",
+      "day": "甲寅",
+      "general": "午",
+      "hour": "申",
+      "month": "申"
+    },
+    {
+      "id": "615f63513b71",
+      "day": "丁丑",
+      "general": "酉",
+      "hour": "辰",
+      "month": "巳"
+    },
+    {
+      "id": "11498e8d0eaa",
+      "day": "辛巳",
+      "general": "亥",
+      "hour": "卯",
+      "month": "寅"
+    },
+    {
+      "id": "8f7b7ec692a0",
+      "day": "乙丑",
+      "general": "戌",
+      "hour": "亥",
+      "month": "辰"
+    },
+    {
+      "id": "fce9a42ab262",
+      "day": "丁亥",
+      "general": "辰",
+      "hour": "未",
+      "month": "戌"
+    },
+    {
+      "id": "4e3604e90cde",
+      "day": "癸亥",
+      "general": "酉",
+      "hour": "辰",
+      "month": "巳"
+    },
+    {
+      "id": "1c71c6eb5e63",
+      "day": "乙亥",
+      "general": "亥",
+      "hour": "未",
+      "month": "卯"
+    },
+    {
+      "id": "1bb14ecb15b9",
+      "day": "辛巳",
+      "general": "亥",
+      "hour": "卯",
+      "month": null
+    },
+    {
+      "id": "0dc7186bb245",
+      "day": "丁亥",
+      "general": "辰",
+      "hour": "丑",
+      "month": "戌"
+    },
+    {
+      "id": "ae7a07e76fd2",
+      "day": "壬寅",
+      "general": "巳",
+      "hour": "卯",
+      "month": "酉"
+    }
+  ]
+}

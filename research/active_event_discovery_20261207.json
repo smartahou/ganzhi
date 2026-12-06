@@ -1,0 +1,243 @@
+{
+ "meta": {
+  "date": "2026-12-07",
+  "batch": "20261207_r14",
+  "source": "codex-research/68-子平运限结果.json",
+  "scope": "开放式候选发现的 precision/recall 演示；已知历史端点，不是独立验证。",
+  "warning": "n 极小；规则先固定；不按结果挑规则。"
+ },
+ "cases": {
+  "zhang": {
+   "rows": [
+    {
+     "year": 1540,
+     "event": "乡试中举",
+     "known_type": "career",
+     "annual": "庚子",
+     "luck": [
+      "庚辰"
+     ],
+     "candidates": []
+    },
+    {
+     "year": 1541,
+     "event": "已见会试落第",
+     "known_type": "career",
+     "annual": "辛丑",
+     "luck": [
+      "庚辰"
+     ],
+     "candidates": []
+    },
+    {
+     "year": 1547,
+     "event": "首次中进士",
+     "known_type": "career",
+     "annual": "丁未",
+     "luck": [
+      "己卯"
+     ],
+     "candidates": [
+      [
+       "身份/环境变化",
+       "R_luck_change"
+      ],
+      [
+       "身份/环境变化",
+       "R_luck_change"
+      ]
+     ]
+    },
+    {
+     "year": 1567,
+     "event": "入阁",
+     "known_type": "career",
+     "annual": "丁卯",
+     "luck": [
+      "丁丑"
+     ],
+     "candidates": [
+      [
+       "变动/健康",
+       "R_chong_day"
+      ],
+      [
+       "身份/环境变化",
+       "R_luck_change"
+      ],
+      [
+       "身份/环境变化",
+       "R_luck_change"
+      ]
+     ]
+    },
+    {
+     "year": 1572,
+     "event": "主政",
+     "known_type": "career",
+     "annual": "壬申",
+     "luck": [
+      "丁丑"
+     ],
+     "candidates": []
+    },
+    {
+     "year": 1577,
+     "event": "父丧与夺情",
+     "known_type": "family",
+     "annual": "丁丑",
+     "luck": [
+      "丙子"
+     ],
+     "candidates": [
+      [
+       "身份/环境变化",
+       "R_luck_change"
+      ],
+      [
+       "身份/环境变化",
+       "R_luck_change"
+      ]
+     ]
+    },
+    {
+     "year": 1582,
+     "event": "卒于任内",
+     "known_type": "death",
+     "annual": "壬午",
+     "luck": [
+      "丙子"
+     ],
+     "candidates": []
+    }
+   ],
+   "evals": {
+    "all": {
+     "candidate_years": 3,
+     "tp": 3,
+     "fp": 0,
+     "fn": 4,
+     "precision": 1.0,
+     "recall": 0.42857142857142855
+    },
+    "R_guan": {
+     "candidate_years": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 7,
+     "precision": null,
+     "recall": 0.0
+    },
+    "R_chong_day": {
+     "candidate_years": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 6,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "R_chong_month": {
+     "candidate_years": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 7,
+     "precision": null,
+     "recall": 0.0
+    },
+    "R_luck_change": {
+     "candidate_years": 3,
+     "tp": 3,
+     "fp": 0,
+     "fn": 4,
+     "precision": 1.0,
+     "recall": 0.42857142857142855
+    }
+   }
+  },
+  "zeng": {
+   "rows": [
+    {
+     "year": 1835,
+     "event": "会试未中",
+     "known_type": "career",
+     "annual": "乙未",
+     "luck": [
+      "丁酉"
+     ],
+     "candidates": []
+    },
+    {
+     "year": 1836,
+     "event": "会试再未中",
+     "known_type": "career",
+     "annual": "丙申",
+     "luck": [
+      "丁酉"
+     ],
+     "candidates": []
+    },
+    {
+     "year": 1838,
+     "event": "首次中进士",
+     "known_type": "career",
+     "annual": "戊戌",
+     "luck": [
+      "丙申"
+     ],
+     "candidates": [
+      [
+       "变动/健康",
+       "R_chong_day"
+      ],
+      [
+       "身份/环境变化",
+       "R_luck_change"
+      ]
+     ]
+    }
+   ],
+   "evals": {
+    "all": {
+     "candidate_years": 1,
+     "tp": 1,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1.0,
+     "recall": 0.3333333333333333
+    },
+    "R_guan": {
+     "candidate_years": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "precision": null,
+     "recall": 0.0
+    },
+    "R_chong_day": {
+     "candidate_years": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 2,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "R_chong_month": {
+     "candidate_years": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "precision": null,
+     "recall": 0.0
+    },
+    "R_luck_change": {
+     "candidate_years": 1,
+     "tp": 1,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1.0,
+     "recall": 0.3333333333333333
+    }
+   }
+  }
+ }
+}
