@@ -1,0 +1,665 @@
+{
+ "meta": {
+  "date": "2026-12-07",
+  "batch": "20261207_r8",
+  "source": "cross_system_20261203.json 真值 + 《协纪辨方书》纳音起数 + 《淮南子》五子日配律",
+  "scope": "大衍公式/增量公式核验；律音锚点；可区分性。不宣称历史唯一。"
+ },
+ "dayaku_formula": {
+  "numbers": "甲己9乙庚8丙辛7丁壬6戊癸5；子午9丑未8寅申7卯酉6辰戌5巳亥4",
+  "rule": "两干两支合数，49减之，满十去之；1/6水,2/7火,3/8木,4/9金,5/10土；各取所生为纳音。",
+  "hits": 30,
+  "n": 30
+ },
+ "increment_formula": {
+  "order": [
+   "金",
+   "火",
+   "木",
+   "水",
+   "土"
+  ],
+  "steps": [
+   1,
+   1,
+   2
+  ],
+  "rule": "第 k 对（甲子=0）累加 [1,1,2] 循环，取 order[cum mod5]。",
+  "hits": 30,
+  "n": 30,
+  "period": 15
+ },
+ "affine_column_reference": {
+  "best_hits": 24,
+  "n": 60,
+  "source": "cross_system_20261203.json nayin.affine_fit"
+ },
+ "wuzi_anchors": [
+  {
+   "gz": "甲子",
+   "lu": "仲吕",
+   "yin": "徵",
+   "yin_el": "火",
+   "nayin": "金",
+   "relation": "克/其他"
+  },
+  {
+   "gz": "丙子",
+   "lu": "夹钟",
+   "yin": "羽",
+   "yin_el": "水",
+   "nayin": "水",
+   "relation": "same"
+  },
+  {
+   "gz": "戊子",
+   "lu": "黄钟",
+   "yin": "宫",
+   "yin_el": "土",
+   "nayin": "火",
+   "relation": "纳生音"
+  },
+  {
+   "gz": "庚子",
+   "lu": "无射",
+   "yin": "商",
+   "yin_el": "金",
+   "nayin": "土",
+   "relation": "纳生音"
+  },
+  {
+   "gz": "壬子",
+   "lu": "夷则",
+   "yin": "角",
+   "yin_el": "木",
+   "nayin": "木",
+   "relation": "same"
+  }
+ ],
+ "anchor_relation_counts": {
+  "克/其他": 1,
+  "same": 2,
+  "纳生音": 2
+ },
+ "rows": [
+  {
+   "k": 0,
+   "pair": [
+    "甲子",
+    "乙丑"
+   ],
+   "name": "海中金",
+   "element": "金",
+   "dayaku": "金",
+   "dayaku_ok": true,
+   "increment": "金",
+   "increment_ok": true,
+   "detail": {
+    "sum": 34,
+    "r": 5,
+    "base": "土",
+    "nayin": "金"
+   }
+  },
+  {
+   "k": 1,
+   "pair": [
+    "丙寅",
+    "丁卯"
+   ],
+   "name": "爐中火",
+   "element": "火",
+   "dayaku": "火",
+   "dayaku_ok": true,
+   "increment": "火",
+   "increment_ok": true,
+   "detail": {
+    "sum": 26,
+    "r": 3,
+    "base": "木",
+    "nayin": "火"
+   }
+  },
+  {
+   "k": 2,
+   "pair": [
+    "戊辰",
+    "己巳"
+   ],
+   "name": "大林木",
+   "element": "木",
+   "dayaku": "木",
+   "dayaku_ok": true,
+   "increment": "木",
+   "increment_ok": true,
+   "detail": {
+    "sum": 23,
+    "r": 6,
+    "base": "水",
+    "nayin": "木"
+   }
+  },
+  {
+   "k": 3,
+   "pair": [
+    "庚午",
+    "辛未"
+   ],
+   "name": "路旁土",
+   "element": "土",
+   "dayaku": "土",
+   "dayaku_ok": true,
+   "increment": "土",
+   "increment_ok": true,
+   "detail": {
+    "sum": 32,
+    "r": 7,
+    "base": "火",
+    "nayin": "土"
+   }
+  },
+  {
+   "k": 4,
+   "pair": [
+    "壬申",
+    "癸酉"
+   ],
+   "name": "劍鋒金",
+   "element": "金",
+   "dayaku": "金",
+   "dayaku_ok": true,
+   "increment": "金",
+   "increment_ok": true,
+   "detail": {
+    "sum": 24,
+    "r": 5,
+    "base": "土",
+    "nayin": "金"
+   }
+  },
+  {
+   "k": 5,
+   "pair": [
+    "甲戌",
+    "乙亥"
+   ],
+   "name": "山頭火",
+   "element": "火",
+   "dayaku": "火",
+   "dayaku_ok": true,
+   "increment": "火",
+   "increment_ok": true,
+   "detail": {
+    "sum": 26,
+    "r": 3,
+    "base": "木",
+    "nayin": "火"
+   }
+  },
+  {
+   "k": 6,
+   "pair": [
+    "丙子",
+    "丁丑"
+   ],
+   "name": "澗下水",
+   "element": "水",
+   "dayaku": "水",
+   "dayaku_ok": true,
+   "increment": "水",
+   "increment_ok": true,
+   "detail": {
+    "sum": 30,
+    "r": 9,
+    "base": "金",
+    "nayin": "水"
+   }
+  },
+  {
+   "k": 7,
+   "pair": [
+    "戊寅",
+    "己卯"
+   ],
+   "name": "城頭土",
+   "element": "土",
+   "dayaku": "土",
+   "dayaku_ok": true,
+   "increment": "土",
+   "increment_ok": true,
+   "detail": {
+    "sum": 27,
+    "r": 2,
+    "base": "火",
+    "nayin": "土"
+   }
+  },
+  {
+   "k": 8,
+   "pair": [
+    "庚辰",
+    "辛巳"
+   ],
+   "name": "白蠟金",
+   "element": "金",
+   "dayaku": "金",
+   "dayaku_ok": true,
+   "increment": "金",
+   "increment_ok": true,
+   "detail": {
+    "sum": 24,
+    "r": 5,
+    "base": "土",
+    "nayin": "金"
+   }
+  },
+  {
+   "k": 9,
+   "pair": [
+    "壬午",
+    "癸未"
+   ],
+   "name": "楊柳木",
+   "element": "木",
+   "dayaku": "木",
+   "dayaku_ok": true,
+   "increment": "木",
+   "increment_ok": true,
+   "detail": {
+    "sum": 28,
+    "r": 1,
+    "base": "水",
+    "nayin": "木"
+   }
+  },
+  {
+   "k": 10,
+   "pair": [
+    "甲申",
+    "乙酉"
+   ],
+   "name": "泉中水",
+   "element": "水",
+   "dayaku": "水",
+   "dayaku_ok": true,
+   "increment": "水",
+   "increment_ok": true,
+   "detail": {
+    "sum": 30,
+    "r": 9,
+    "base": "金",
+    "nayin": "水"
+   }
+  },
+  {
+   "k": 11,
+   "pair": [
+    "丙戌",
+    "丁亥"
+   ],
+   "name": "屋上土",
+   "element": "土",
+   "dayaku": "土",
+   "dayaku_ok": true,
+   "increment": "土",
+   "increment_ok": true,
+   "detail": {
+    "sum": 22,
+    "r": 7,
+    "base": "火",
+    "nayin": "土"
+   }
+  },
+  {
+   "k": 12,
+   "pair": [
+    "戊子",
+    "己丑"
+   ],
+   "name": "霹靂火",
+   "element": "火",
+   "dayaku": "火",
+   "dayaku_ok": true,
+   "increment": "火",
+   "increment_ok": true,
+   "detail": {
+    "sum": 31,
+    "r": 8,
+    "base": "木",
+    "nayin": "火"
+   }
+  },
+  {
+   "k": 13,
+   "pair": [
+    "庚寅",
+    "辛卯"
+   ],
+   "name": "松柏木",
+   "element": "木",
+   "dayaku": "木",
+   "dayaku_ok": true,
+   "increment": "木",
+   "increment_ok": true,
+   "detail": {
+    "sum": 28,
+    "r": 1,
+    "base": "水",
+    "nayin": "木"
+   }
+  },
+  {
+   "k": 14,
+   "pair": [
+    "壬辰",
+    "癸巳"
+   ],
+   "name": "長流水",
+   "element": "水",
+   "dayaku": "水",
+   "dayaku_ok": true,
+   "increment": "水",
+   "increment_ok": true,
+   "detail": {
+    "sum": 20,
+    "r": 9,
+    "base": "金",
+    "nayin": "水"
+   }
+  },
+  {
+   "k": 15,
+   "pair": [
+    "甲午",
+    "乙未"
+   ],
+   "name": "沙中金",
+   "element": "金",
+   "dayaku": "金",
+   "dayaku_ok": true,
+   "increment": "金",
+   "increment_ok": true,
+   "detail": {
+    "sum": 34,
+    "r": 5,
+    "base": "土",
+    "nayin": "金"
+   }
+  },
+  {
+   "k": 16,
+   "pair": [
+    "丙申",
+    "丁酉"
+   ],
+   "name": "山下火",
+   "element": "火",
+   "dayaku": "火",
+   "dayaku_ok": true,
+   "increment": "火",
+   "increment_ok": true,
+   "detail": {
+    "sum": 26,
+    "r": 3,
+    "base": "木",
+    "nayin": "火"
+   }
+  },
+  {
+   "k": 17,
+   "pair": [
+    "戊戌",
+    "己亥"
+   ],
+   "name": "平地木",
+   "element": "木",
+   "dayaku": "木",
+   "dayaku_ok": true,
+   "increment": "木",
+   "increment_ok": true,
+   "detail": {
+    "sum": 23,
+    "r": 6,
+    "base": "水",
+    "nayin": "木"
+   }
+  },
+  {
+   "k": 18,
+   "pair": [
+    "庚子",
+    "辛丑"
+   ],
+   "name": "壁上土",
+   "element": "土",
+   "dayaku": "土",
+   "dayaku_ok": true,
+   "increment": "土",
+   "increment_ok": true,
+   "detail": {
+    "sum": 32,
+    "r": 7,
+    "base": "火",
+    "nayin": "土"
+   }
+  },
+  {
+   "k": 19,
+   "pair": [
+    "壬寅",
+    "癸卯"
+   ],
+   "name": "金箔金",
+   "element": "金",
+   "dayaku": "金",
+   "dayaku_ok": true,
+   "increment": "金",
+   "increment_ok": true,
+   "detail": {
+    "sum": 24,
+    "r": 5,
+    "base": "土",
+    "nayin": "金"
+   }
+  },
+  {
+   "k": 20,
+   "pair": [
+    "甲辰",
+    "乙巳"
+   ],
+   "name": "覆燈火",
+   "element": "火",
+   "dayaku": "火",
+   "dayaku_ok": true,
+   "increment": "火",
+   "increment_ok": true,
+   "detail": {
+    "sum": 26,
+    "r": 3,
+    "base": "木",
+    "nayin": "火"
+   }
+  },
+  {
+   "k": 21,
+   "pair": [
+    "丙午",
+    "丁未"
+   ],
+   "name": "天河水",
+   "element": "水",
+   "dayaku": "水",
+   "dayaku_ok": true,
+   "increment": "水",
+   "increment_ok": true,
+   "detail": {
+    "sum": 30,
+    "r": 9,
+    "base": "金",
+    "nayin": "水"
+   }
+  },
+  {
+   "k": 22,
+   "pair": [
+    "戊申",
+    "己酉"
+   ],
+   "name": "大驛土",
+   "element": "土",
+   "dayaku": "土",
+   "dayaku_ok": true,
+   "increment": "土",
+   "increment_ok": true,
+   "detail": {
+    "sum": 27,
+    "r": 2,
+    "base": "火",
+    "nayin": "土"
+   }
+  },
+  {
+   "k": 23,
+   "pair": [
+    "庚戌",
+    "辛亥"
+   ],
+   "name": "釵釧金",
+   "element": "金",
+   "dayaku": "金",
+   "dayaku_ok": true,
+   "increment": "金",
+   "increment_ok": true,
+   "detail": {
+    "sum": 24,
+    "r": 5,
+    "base": "土",
+    "nayin": "金"
+   }
+  },
+  {
+   "k": 24,
+   "pair": [
+    "壬子",
+    "癸丑"
+   ],
+   "name": "桑柘木",
+   "element": "木",
+   "dayaku": "木",
+   "dayaku_ok": true,
+   "increment": "木",
+   "increment_ok": true,
+   "detail": {
+    "sum": 28,
+    "r": 1,
+    "base": "水",
+    "nayin": "木"
+   }
+  },
+  {
+   "k": 25,
+   "pair": [
+    "甲寅",
+    "乙卯"
+   ],
+   "name": "大溪水",
+   "element": "水",
+   "dayaku": "水",
+   "dayaku_ok": true,
+   "increment": "水",
+   "increment_ok": true,
+   "detail": {
+    "sum": 30,
+    "r": 9,
+    "base": "金",
+    "nayin": "水"
+   }
+  },
+  {
+   "k": 26,
+   "pair": [
+    "丙辰",
+    "丁巳"
+   ],
+   "name": "沙中土",
+   "element": "土",
+   "dayaku": "土",
+   "dayaku_ok": true,
+   "increment": "土",
+   "increment_ok": true,
+   "detail": {
+    "sum": 22,
+    "r": 7,
+    "base": "火",
+    "nayin": "土"
+   }
+  },
+  {
+   "k": 27,
+   "pair": [
+    "戊午",
+    "己未"
+   ],
+   "name": "天上火",
+   "element": "火",
+   "dayaku": "火",
+   "dayaku_ok": true,
+   "increment": "火",
+   "increment_ok": true,
+   "detail": {
+    "sum": 31,
+    "r": 8,
+    "base": "木",
+    "nayin": "火"
+   }
+  },
+  {
+   "k": 28,
+   "pair": [
+    "庚申",
+    "辛酉"
+   ],
+   "name": "石榴木",
+   "element": "木",
+   "dayaku": "木",
+   "dayaku_ok": true,
+   "increment": "木",
+   "increment_ok": true,
+   "detail": {
+    "sum": 28,
+    "r": 1,
+    "base": "水",
+    "nayin": "木"
+   }
+  },
+  {
+   "k": 29,
+   "pair": [
+    "壬戌",
+    "癸亥"
+   ],
+   "name": "大海水",
+   "element": "水",
+   "dayaku": "水",
+   "dayaku_ok": true,
+   "increment": "水",
+   "increment_ok": true,
+   "detail": {
+    "sum": 20,
+    "r": 9,
+    "base": "金",
+    "nayin": "水"
+   }
+  }
+ ],
+ "findings": [
+  "大衍公式 30/30 对（60/60 柱）精确；纳音是‘余数五行所生’，不是干支本五行相加。",
+  "增量公式 [1,1,2] mod5 也 30/30；五行序列周期 15，30 对为两轮。",
+  "大衍公式与增量公式在 60 柱上观察等价，但算术结构不同：前者用干支数+49，后者用对序+步长。",
+  "列级仿射 mod5 最好仅 24/60；说明纳音不是单干/单支的线性函数，而是对级/60 环属性。",
+  "五子日配律与纳音五行无统一关系：same 2、音生纳 0、纳生音 2、克/其他1；不能用五音五行直接推纳音。",
+  "律音锚点只给 5 个子日；60 音↔60 甲子的完整对应未在已取原文中，不能补全后称推导。",
+  "纳音不同于干/支本五行，是因为它由‘两干两支合数→49余→所生’的对级算术决定；这是第三坐标。"
+ ]
+}

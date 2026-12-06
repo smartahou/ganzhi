@@ -1,0 +1,193 @@
+{
+ "meta": {
+  "date": "2026-12-07",
+  "batch": "20261207_r9",
+  "theory": "地支/天干关系的模算术核 H",
+  "legend": "N=数学必然 C=约定 E=经验附加"
+ },
+ "checks": {
+  "六冲": true,
+  "六合": true,
+  "六害": true,
+  "三合": true,
+  "三会": true
+ },
+ "sanhe_detail": [
+  {
+   "grp": "申子辰",
+   "step4_coset": "{8, 0, 4}",
+   "actual": "{0, 8, 4}",
+   "match": true
+  },
+  {
+   "grp": "亥卯未",
+   "step4_coset": "{3, 11, 7}",
+   "actual": "{11, 3, 7}",
+   "match": true
+  },
+  {
+   "grp": "寅午戌",
+   "step4_coset": "{2, 10, 6}",
+   "actual": "{2, 10, 6}",
+   "match": true
+  },
+  {
+   "grp": "巳酉丑",
+   "step4_coset": "{9, 5, 1}",
+   "actual": "{1, 5, 9}",
+   "match": true
+  }
+ ],
+ "xing_detail": [
+  {
+   "grp": [
+    "寅",
+    "巳",
+    "申"
+   ],
+   "diffs": [
+    3,
+    3
+   ],
+   "step3_triple": true,
+   "len": 3
+  },
+  {
+   "grp": [
+    "丑",
+    "戌",
+    "未"
+   ],
+   "diffs": [
+    9,
+    9
+   ],
+   "step3_triple": true,
+   "len": 3
+  },
+  {
+   "grp": [
+    "子",
+    "卯"
+   ],
+   "diffs": [
+    3
+   ],
+   "step3_triple": false,
+   "len": 2
+  },
+  {
+   "grp": [
+    "辰",
+    "午",
+    "酉",
+    "亥"
+   ],
+   "diffs": [
+    2,
+    3,
+    2
+   ],
+   "step3_triple": false,
+   "len": 4
+  }
+ ],
+ "changsheng": {
+  "starts": {
+   "木": "亥",
+   "火": "寅",
+   "金": "巳",
+   "水": "申",
+   "土(变)": "午/申"
+  },
+  "four_indices": [
+   2,
+   5,
+   8,
+   11
+  ],
+  "step3_lattice": true,
+  "note": "木火金水长生=亥寅巳申(步3); 土长生午/申为变体→约定"
+ },
+ "prediction_P1_liuhai=he∘chong": true,
+ "gan": {
+  "wuhe_step5": true,
+  "chong_step6": true,
+  "note": "戊己居中无冲→例外(约定); 五合化五行(甲己土…)为约定赋值"
+ },
+ "classification": [
+  {
+   "rel": "六冲",
+   "formula": "j−i≡6 mod12",
+   "holds": true,
+   "class": "N"
+  },
+  {
+   "rel": "六合",
+   "formula": "i+j≡1 mod12 (关于0.5反射)",
+   "holds": true,
+   "class": "N+C(reflection1偏移为约定)"
+  },
+  {
+   "rel": "六害",
+   "formula": "i+j≡7 mod12",
+   "holds": true,
+   "class": "N+C(7=1+6)"
+  },
+  {
+   "rel": "三合",
+   "formula": "step4 coset",
+   "holds": true,
+   "class": "N(唯一循环三元分解)"
+  },
+  {
+   "rel": "三会",
+   "formula": "step1 连续块",
+   "holds": true,
+   "class": "N(块分解)+C(五行赋值)"
+  },
+  {
+   "rel": "三刑(寅巳申/丑戌未)",
+   "formula": "step3 三元",
+   "holds": true,
+   "class": "部分N"
+  },
+  {
+   "rel": "三刑(子卯/自刑)",
+   "formula": "不能表为 i±j≡c",
+   "holds": false,
+   "class": "E(经验附加)"
+  },
+  {
+   "rel": "长生(木火金水)",
+   "formula": "step3 lattice 亥寅巳申",
+   "holds": true,
+   "class": "N"
+  },
+  {
+   "rel": "长生(土)",
+   "formula": "午/申 变体",
+   "holds": false,
+   "class": "C(约定)"
+  },
+  {
+   "rel": "天干五合",
+   "formula": "j−i≡5 mod10",
+   "holds": true,
+   "class": "N+C(化五行)"
+  },
+  {
+   "rel": "天干冲",
+   "formula": "j−i≡6 mod10",
+   "holds": true,
+   "class": "N+E(戊己无冲例外)"
+  }
+ ],
+ "core_claim": "地支关系的骨是 Z12 模算术：冲+6、合(反射1)、害(反射7)、三合=step4、三会=step1块、长生=step3；凡不符合模式的(子卯刑/自刑/土长生/土无冲)必为约定或经验附加。天干同理于 Z10(五合step5、冲step6)。",
+ "falsifiable": [
+  "P1: 六害 必等于 六合∘六冲(offset+6) — 已验 true。",
+  "P2: Z12 三元循环分解唯 step∈{4,8}⇒'三合'唯一; 若另有等价的循环三元'合'则 H 失败。",
+  "P3: 任何'合/害/冲'关系必须是 i+j≡c 或 i−j≡c; 若发现某传统'合'无法表为此式, 则其为约定层, H 限用于必然层。"
+ ],
+ "anti_evidence_condition": "若'三合'局可被证明非 step4 陪集、或六冲非 +6，则 H 的 N 层被推翻。"
+}
