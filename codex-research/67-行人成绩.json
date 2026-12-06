@@ -1,0 +1,862 @@
+{
+  "prediction_sha256": "be10a5063ece71411ece6a5b72f85c5087c732aa2df29d3b4b69a3e67370a226",
+  "rows": [
+    {
+      "id": "HX01",
+      "group": "R01",
+      "source_context": null,
+      "status": "not_near",
+      "time_scores": {},
+      "reported_hour": null,
+      "forecast_hour": null,
+      "author_event": "not_reported_to_return",
+      "observed_event": "not_reported_to_return"
+    },
+    {
+      "id": "HX02",
+      "group": "R02",
+      "source_context": null,
+      "status": "occurred",
+      "time_scores": {
+        "author": {
+          "nearest": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.6366666666666672
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666664
+          },
+          "direct": {
+            "hit": false,
+            "width": 0,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666664
+          },
+          "text": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.036666666666666646
+          },
+          "bounded": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.036666666666666646
+          }
+        },
+        "observed": {
+          "nearest": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.6366666666666672
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666664
+          },
+          "direct": {
+            "hit": false,
+            "width": 0,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666664
+          },
+          "text": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.036666666666666646
+          },
+          "bounded": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.036666666666666646
+          }
+        }
+      },
+      "reported_hour": null,
+      "forecast_hour": null,
+      "author_event": "occurred",
+      "observed_event": "occurred"
+    },
+    {
+      "id": "HX03",
+      "group": "R03",
+      "source_context": null,
+      "status": "possible",
+      "time_scores": {},
+      "reported_hour": null,
+      "forecast_hour": null,
+      "author_event": "occurred",
+      "observed_event": "occurred"
+    },
+    {
+      "id": "HX04",
+      "group": "R04",
+      "source_context": null,
+      "status": "occurred",
+      "time_scores": {
+        "author": {
+          "nearest": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666664
+          },
+          "direct": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.636666666666667
+          },
+          "text": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          },
+          "bounded": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          }
+        },
+        "observed": {
+          "nearest": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666664
+          },
+          "direct": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.636666666666667
+          },
+          "text": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          },
+          "bounded": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          }
+        }
+      },
+      "reported_hour": "申",
+      "forecast_hour": null,
+      "author_event": "occurred",
+      "observed_event": "occurred"
+    },
+    {
+      "id": "HX05",
+      "group": "R05",
+      "source_context": null,
+      "status": "occurred",
+      "time_scores": {
+        "author": {
+          "nearest": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.636666666666667
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666664
+          },
+          "direct": {
+            "hit": false,
+            "width": 0,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666664
+          },
+          "text": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.036666666666666646
+          },
+          "bounded": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.036666666666666646
+          }
+        },
+        "observed": {
+          "nearest": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.636666666666667
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666664
+          },
+          "direct": {
+            "hit": false,
+            "width": 0,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666664
+          },
+          "text": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.036666666666666646
+          },
+          "bounded": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.036666666666666646
+          }
+        }
+      },
+      "reported_hour": null,
+      "forecast_hour": null,
+      "author_event": "occurred",
+      "observed_event": "occurred"
+    },
+    {
+      "id": "HX06A",
+      "group": "R06",
+      "source_context": null,
+      "status": "not_near",
+      "time_scores": {},
+      "reported_hour": null,
+      "forecast_hour": null,
+      "author_event": "not_near",
+      "observed_event": "occurred"
+    },
+    {
+      "id": "HX06B",
+      "group": "R06",
+      "source_context": null,
+      "status": "not_near",
+      "time_scores": {
+        "author": {
+          "nearest": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.636666666666667
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666664
+          },
+          "direct": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.636666666666667
+          },
+          "text": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          },
+          "bounded": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          }
+        },
+        "observed": {
+          "nearest": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.636666666666667
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666664
+          },
+          "direct": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.636666666666667
+          },
+          "text": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          },
+          "bounded": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          }
+        }
+      },
+      "reported_hour": null,
+      "forecast_hour": null,
+      "author_event": "occurred",
+      "observed_event": "occurred"
+    },
+    {
+      "id": "HX07A",
+      "group": "R07",
+      "source_context": null,
+      "status": "abstain_no_chart",
+      "time_scores": {},
+      "reported_hour": null,
+      "forecast_hour": null,
+      "author_event": "abstain",
+      "observed_event": "unknown"
+    },
+    {
+      "id": "HX07B",
+      "group": "R07",
+      "source_context": null,
+      "status": "abstain_endpoint",
+      "time_scores": {},
+      "reported_hour": null,
+      "forecast_hour": null,
+      "author_event": "abstain",
+      "observed_event": "unknown"
+    },
+    {
+      "id": "HX07C",
+      "group": "R07",
+      "source_context": null,
+      "status": "abstain_endpoint",
+      "time_scores": {},
+      "reported_hour": null,
+      "forecast_hour": null,
+      "author_event": "occurred",
+      "observed_event": "unknown"
+    },
+    {
+      "id": "HX08",
+      "group": "R08",
+      "source_context": null,
+      "status": "possible",
+      "time_scores": {
+        "author": {
+          "nearest": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.6366666666666672
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666664
+          },
+          "direct": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.6366666666666672
+          },
+          "text": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.036666666666666646
+          },
+          "bounded": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.036666666666666646
+          }
+        },
+        "observed": {
+          "nearest": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.6366666666666672
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666664
+          },
+          "direct": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.6366666666666672
+          },
+          "text": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.036666666666666646
+          },
+          "bounded": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.036666666666666646
+          }
+        }
+      },
+      "reported_hour": null,
+      "forecast_hour": null,
+      "author_event": "occurred",
+      "observed_event": "occurred"
+    },
+    {
+      "id": "HX09A",
+      "group": "R09",
+      "source_context": null,
+      "status": "occurred",
+      "time_scores": {
+        "author": {
+          "nearest": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666665
+          },
+          "direct": {
+            "hit": false,
+            "width": 0,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666665
+          },
+          "text": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          },
+          "bounded": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          }
+        },
+        "observed": {
+          "nearest": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666665
+          },
+          "direct": {
+            "hit": false,
+            "width": 0,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666665
+          },
+          "text": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          },
+          "bounded": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666664
+          }
+        }
+      },
+      "reported_hour": "酉",
+      "forecast_hour": "酉",
+      "author_event": "occurred",
+      "observed_event": "occurred"
+    },
+    {
+      "id": "HX09B",
+      "group": "R09",
+      "source_context": null,
+      "status": "not_obtained",
+      "time_scores": {},
+      "reported_hour": null,
+      "forecast_hour": null,
+      "author_event": "not_obtained",
+      "observed_event": "not_obtained"
+    },
+    {
+      "id": "HX10",
+      "group": "R10",
+      "source_context": null,
+      "status": "possible",
+      "time_scores": {
+        "author": {
+          "nearest": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.6366666666666667
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666666
+          },
+          "direct": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666663
+          },
+          "text": {
+            "hit": true,
+            "width": 2,
+            "loss": 0.8754687373538999,
+            "brier": 0.5166666666666665
+          },
+          "bounded": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666663
+          }
+        },
+        "observed": {
+          "nearest": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.6366666666666667
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666666
+          },
+          "direct": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666663
+          },
+          "text": {
+            "hit": true,
+            "width": 2,
+            "loss": 0.8754687373538999,
+            "brier": 0.5166666666666665
+          },
+          "bounded": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666663
+          }
+        }
+      },
+      "reported_hour": null,
+      "forecast_hour": null,
+      "author_event": "occurred",
+      "observed_event": "occurred"
+    },
+    {
+      "id": "HX11",
+      "group": "R11",
+      "source_context": "进退神章外部文本对照",
+      "status": "possible",
+      "time_scores": {
+        "author": {
+          "nearest": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.636666666666667
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666665
+          },
+          "direct": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.6366666666666667
+          },
+          "text": {
+            "hit": true,
+            "width": 4,
+            "loss": 1.529395204760564,
+            "brier": 0.7566666666666668
+          },
+          "bounded": {
+            "hit": true,
+            "width": 4,
+            "loss": 1.529395204760564,
+            "brier": 0.7566666666666668
+          }
+        },
+        "observed": {
+          "nearest": {
+            "hit": false,
+            "width": 1,
+            "loss": 4.0943445622221,
+            "brier": 1.636666666666667
+          },
+          "uniform": {
+            "hit": true,
+            "width": 12,
+            "loss": 2.4849066497880004,
+            "brier": 0.9166666666666665
+          },
+          "direct": {
+            "hit": true,
+            "width": 1,
+            "loss": 0.20252426411147395,
+            "brier": 0.03666666666666663
+          },
+          "text": {
+            "hit": true,
+            "width": 4,
+            "loss": 1.529395204760564,
+            "brier": 0.7566666666666667
+          },
+          "bounded": {
+            "hit": true,
+            "width": 4,
+            "loss": 1.529395204760564,
+            "brier": 0.7566666666666667
+          }
+        }
+      },
+      "reported_hour": null,
+      "forecast_hour": null,
+      "author_event": "occurred",
+      "observed_event": "occurred"
+    }
+  ],
+  "score_by_source": {
+    "author": {
+      "nearest": {
+        "n": 8,
+        "covered": 8,
+        "hist_scope_hit": 2,
+        "mean_width": 1.0,
+        "loss": 3.121389487694444,
+        "brier": 1.2366666666666668
+      },
+      "uniform": {
+        "n": 8,
+        "covered": 8,
+        "hist_scope_hit": 8,
+        "mean_width": 12.0,
+        "loss": 2.4849066497880004,
+        "brier": 0.9166666666666665
+      },
+      "direct": {
+        "n": 8,
+        "covered": 5,
+        "hist_scope_hit": 1,
+        "mean_width": 0.625,
+        "loss": 3.004327807795485,
+        "brier": 1.1666666666666667
+      },
+      "text": {
+        "n": 8,
+        "covered": 8,
+        "hist_scope_hit": 8,
+        "mean_width": 1.5,
+        "loss": 0.4525011908479134,
+        "brier": 0.18666666666666665
+      },
+      "bounded": {
+        "n": 8,
+        "covered": 8,
+        "hist_scope_hit": 8,
+        "mean_width": 1.375,
+        "loss": 0.36838313169261017,
+        "brier": 0.12666666666666665
+      }
+    },
+    "observed": {
+      "nearest": {
+        "n": 8,
+        "covered": 8,
+        "hist_scope_hit": 2,
+        "mean_width": 1.0,
+        "loss": 3.121389487694444,
+        "brier": 1.2366666666666668
+      },
+      "uniform": {
+        "n": 8,
+        "covered": 8,
+        "hist_scope_hit": 8,
+        "mean_width": 12.0,
+        "loss": 2.4849066497880004,
+        "brier": 0.9166666666666665
+      },
+      "direct": {
+        "n": 8,
+        "covered": 5,
+        "hist_scope_hit": 2,
+        "mean_width": 0.625,
+        "loss": 2.5178502705316568,
+        "brier": 0.9666666666666668
+      },
+      "text": {
+        "n": 8,
+        "covered": 8,
+        "hist_scope_hit": 8,
+        "mean_width": 1.5,
+        "loss": 0.4525011908479134,
+        "brier": 0.18666666666666665
+      },
+      "bounded": {
+        "n": 8,
+        "covered": 8,
+        "hist_scope_hit": 8,
+        "mean_width": 1.375,
+        "loss": 0.36838313169261017,
+        "brier": 0.12666666666666665
+      }
+    }
+  },
+  "score_within_chapter": {
+    "author": {
+      "nearest": {
+        "n": 7,
+        "covered": 7,
+        "hist_scope_hit": 2,
+        "mean_width": 1.0,
+        "loss": 2.9823959056190645,
+        "brier": 1.1795238095238096
+      },
+      "uniform": {
+        "n": 7,
+        "covered": 7,
+        "hist_scope_hit": 7,
+        "mean_width": 12.0,
+        "loss": 2.4849066497880004,
+        "brier": 0.9166666666666664
+      },
+      "direct": {
+        "n": 7,
+        "covered": 4,
+        "hist_scope_hit": 1,
+        "mean_width": 0.5714285714285714,
+        "loss": 2.8486111285916826,
+        "brier": 1.0995238095238096
+      },
+      "text": {
+        "n": 7,
+        "covered": 7,
+        "hist_scope_hit": 7,
+        "mean_width": 1.1428571428571428,
+        "loss": 0.29865918886039194,
+        "brier": 0.1052380952380952
+      },
+      "bounded": {
+        "n": 7,
+        "covered": 7,
+        "hist_scope_hit": 7,
+        "mean_width": 1.0,
+        "loss": 0.20252426411147395,
+        "brier": 0.03666666666666664
+      }
+    },
+    "observed": {
+      "nearest": {
+        "n": 7,
+        "covered": 7,
+        "hist_scope_hit": 2,
+        "mean_width": 1.0,
+        "loss": 2.9823959056190645,
+        "brier": 1.1795238095238096
+      },
+      "uniform": {
+        "n": 7,
+        "covered": 7,
+        "hist_scope_hit": 7,
+        "mean_width": 12.0,
+        "loss": 2.4849066497880004,
+        "brier": 0.9166666666666664
+      },
+      "direct": {
+        "n": 7,
+        "covered": 4,
+        "hist_scope_hit": 1,
+        "mean_width": 0.5714285714285714,
+        "loss": 2.8486111285916826,
+        "brier": 1.0995238095238096
+      },
+      "text": {
+        "n": 7,
+        "covered": 7,
+        "hist_scope_hit": 7,
+        "mean_width": 1.1428571428571428,
+        "loss": 0.29865918886039194,
+        "brier": 0.1052380952380952
+      },
+      "bounded": {
+        "n": 7,
+        "covered": 7,
+        "hist_scope_hit": 7,
+        "mean_width": 1.0,
+        "loss": 0.20252426411147395,
+        "brier": 0.03666666666666664
+      }
+    }
+  }
+}

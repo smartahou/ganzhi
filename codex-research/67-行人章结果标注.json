@@ -1,0 +1,28 @@
+{
+  "来源":"识典古籍《增删卜易》行人章第九十四；HX11 取国家图书馆扫描本进退神章。作者编入书中的自述，预判时序未经独立文书验明。",
+  "narrative": [
+    {"id":"HX01","author":{"event":"not_reported_to_return"},"observed":{"event":"not_reported_to_return"},"note":"识典后果不来、在外平安；另一电子本只记平安。未给观察截止；安全是第二端点，不能替代返家。"},
+    {"id":"HX02","author":{"event":"occurred","grain":"day","branch":"巳","exact_pillar":"己巳"},"observed":{"event":"occurred","grain":"day","branch":"巳"},"note":"原断取世空冲起，另 H08 同日同支却另有救应机制。"},
+    {"id":"HX03","author":{"event":"occurred","grain":"month","branch":"申"},"observed":{"event":"occurred","grain":"month","branch":"亥"},"note":"原问何日，原断七月，实亥月。作者后释用父母爻变化；不回填原断，不参加自动模型的日粒度主评分。"},
+    {"id":"HX04","author":{"event":"occurred","grain":"day","branch":"午"},"observed":{"event":"occurred","grain":"day","branch":"午","hour":"申"},"note":"当日内发生，申时是结果的额外精度，原预测未写申时。"},
+    {"id":"HX05","author":{"event":"occurred","grain":"day","branch":"巳"},"observed":{"event":"occurred","grain":"day","branch":"巳"},"note":"取变爻巳父。原文记癸亥，另一电子本只录亥日。"},
+    {"id":"HX06A","author":{"event":"not_near"},"observed":{"event":"occurred","grain":"year","branch":"午","month":"戌"},"note":"首问何月，原先说两路不来；改问终须来后另报午年。不可作为第二个已观察到的独立到达。进退神章同月日卦另写问母而记妹来，需保留版本或重例歧义。"},
+    {"id":"HX06B","author":{"event":"occurred","grain":"year","branch":"午"},"observed":{"event":"occurred","grain":"year","branch":"午","month":"戌"},"note":"同一占在重复追问后才改长时标。原文午合未、午冲子所合。只可记年精度。"},
+    {"id":"HX07A","author":{"event":"abstain"},"observed":{"event":"unknown"},"note":"首次拒断。行程安全与远年死亡是不同目标。"},
+    {"id":"HX07B","author":{"event":"abstain"},"observed":{"event":"unknown"},"note":"同日亲弟再卜，仍要求复占。后援引未年之死，原问之外的目标，不计精确命中。"},
+    {"id":"HX07C","author":{"event":"occurred","grain":"month","branch":"巳"},"observed":{"event":"unknown"},"note":"次日第三卦，原文明确四月归及远年之说，末尾仅明确未年死，未给四月实返。日月时标不可互兑。"},
+    {"id":"HX08","author":{"event":"occurred","grain":"day","branch":"巳"},"observed":{"event":"occurred","grain":"day","branch":"巳"},"note":"先断不往他处、再应妻问何日。子孙申克寅，巳合住申。并无独立记录证明夫没有再出省。"},
+    {"id":"HX09A","author":{"event":"occurred","grain":"day","branch":"申","hour":"酉"},"observed":{"event":"occurred","grain":"day","branch":"申","hour":"酉"},"note":"同日人归，原句据后解和通行校本读酉时。与 HX09B 同事件组的另一端点。"},
+    {"id":"HX09B","author":{"event":"not_obtained"},"observed":{"event":"not_obtained"},"note":"书与人的两项结果相反。书为巳父，化子回头克。"},
+    {"id":"HX10","author":{"event":"occurred","grain":"day","branch":"亥"},"observed":{"event":"occurred","grain":"day","branch":"亥"},"note":"原书先断亥日，问者才提已经接到来信，约当日起身、路两千余里。断者保持亥日并加引寅子孙之合。到达称得顺风，暂无航路或独立记录。"},
+    {"id":"HX11","author":{"event":"occurred","grain":"month","branch":"未"},"observed":{"event":"occurred","grain":"month","branch":"戌"},"note":"进退神章外部对照。原断六月可望，作者后释实破月。"}
+  ],
+  "同章其余事件组": [
+    {"id":"WX01","input":"戌月丙戌，蛊之巽，舟行平安","versions":["登舟只虑忧疑，未明断风阻","戊子日遇风雨泊南康后加断巳日转顺风"],"observed":"自述巳日天晴得顺风","status":"更新后预测；戊子风雨的解释为事后"},
+    {"id":"WX02","input":"辰月甲戌，升之恒，占顺风","versions":["当日午时顺风，因入墓不久"],"observed":"午时顺风，未时风止","status":"作者自述，原断午时具体；无预定风止时刻"},
+    {"id":"WX03","input":"乙亥，丰之大壮，船家占风","versions":["寅日顺风，未写小时"],"observed":"戊寅寅时开舟","status":"日粒度可比较；原始月锚未见"},
+    {"id":"WX04","input":"亥月癸亥，未济之艮，扬州行舟","versions":["次日辰时得顺风，戌时到"],"observed":"附舟作者自称辰时起风，约三百里，戌时抵","status":"两个具体端点；原件与外部航行记录未得"},
+    {"id":"WX05","input":"戌月戊子，坤之震；己丑复占夬","versions":["首占静酉冲日卯顺风","次日复占同取酉子孙，与首断同"],"observed":"称卯日顺风","status":"同一个风窗，复占合并"},
+    {"id":"WX06","input":"壬辰，大畜之泰；癸巳，姤之小畜","versions":["先断次日酉时有风","次日改说酉时风不大，翌日午中有顺风"],"observed":"只明确末次翌日舟行三百里；首断酉时实测无载","status":"版本分开；首断未知，不能用末断兑现替换"}
+  ]
+}

@@ -1,0 +1,861 @@
+{
+  "liuren": {
+    "charts": [
+      {
+        "id": "大全卷八乙卯例",
+        "day": "乙卯",
+        "month_general": "亥",
+        "hour": "午",
+        "shift": 5,
+        "noble": "子",
+        "noble_ground": "未",
+        "order": -1,
+        "xuanwu_ground": "戌",
+        "xuanwu_chain": [
+          "卯",
+          "申",
+          "丑"
+        ],
+        "gouchen": "申",
+        "zhuque": "戌",
+        "competing_capture_day_windows": {
+          "capture_if_control_of_shadow": [
+            {
+              "offset": 1,
+              "date": "丙辰"
+            },
+            {
+              "offset": 2,
+              "date": "丁巳"
+            }
+          ],
+          "capture_if_control_of_token": [
+            {
+              "offset": 5,
+              "date": "庚申"
+            },
+            {
+              "offset": 6,
+              "date": "辛酉"
+            }
+          ]
+        },
+        "recorded_token": "卯",
+        "recorded_ground": "戌",
+        "agrees": true
+      },
+      {
+        "id": "断案金耳环",
+        "day": "己丑",
+        "month_general": "寅",
+        "hour": "戌",
+        "shift": 4,
+        "noble": "申",
+        "noble_ground": "辰",
+        "order": 1,
+        "xuanwu_ground": "丑",
+        "xuanwu_chain": [
+          "巳",
+          "酉",
+          "丑"
+        ],
+        "gouchen": "子",
+        "zhuque": "戌",
+        "competing_capture_day_windows": {
+          "capture_if_control_of_shadow": [
+            {
+              "offset": 7,
+              "date": "丙申"
+            }
+          ],
+          "capture_if_control_of_token": [
+            {
+              "offset": 3,
+              "date": "壬辰"
+            },
+            {
+              "offset": 4,
+              "date": "癸巳"
+            }
+          ]
+        },
+        "recorded_token": "巳",
+        "recorded_ground": "丑",
+        "agrees": true
+      },
+      {
+        "id": "断案度牒",
+        "day": "辛卯",
+        "month_general": "酉",
+        "hour": "辰",
+        "shift": 5,
+        "noble": "午",
+        "noble_ground": "丑",
+        "order": 1,
+        "xuanwu_ground": "戌",
+        "xuanwu_chain": [
+          "卯",
+          "申",
+          "丑"
+        ],
+        "gouchen": "戌",
+        "zhuque": "申",
+        "competing_capture_day_windows": {
+          "capture_if_control_of_shadow": [
+            {
+              "offset": 5,
+              "date": "丙申"
+            },
+            {
+              "offset": 6,
+              "date": "丁酉"
+            }
+          ],
+          "capture_if_control_of_token": []
+        },
+        "recorded_token": "卯",
+        "recorded_ground": "戌",
+        "agrees": true
+      }
+    ],
+    "same_day_and_shift_changes_if_lighting_changes": [
+      [
+        "子",
+        "巳",
+        "巳"
+      ],
+      [
+        "丑",
+        "午",
+        "巳"
+      ],
+      [
+        "寅",
+        "未",
+        "巳"
+      ],
+      [
+        "酉",
+        "寅",
+        "巳"
+      ],
+      [
+        "戌",
+        "卯",
+        "巳"
+      ],
+      [
+        "亥",
+        "辰",
+        "巳"
+      ]
+    ]
+  },
+  "liuren_shared_chart": {
+    "case": "徐承局及同日时行者",
+    "anchor": [
+      "己卯",
+      "戌",
+      "寅"
+    ],
+    "rotation": 8,
+    "four_lessons_upper_lower": [
+      "卯己",
+      "亥卯",
+      "亥卯",
+      "未亥"
+    ],
+    "competing_courses": [
+      [
+        "未",
+        "卯",
+        "亥"
+      ],
+      [
+        "卯",
+        "亥",
+        "未"
+      ]
+    ],
+    "recorded_transmission": [
+      "未",
+      "卯",
+      "亥"
+    ],
+    "reconstructed": {
+      "rule": "涉害",
+      "initial": "未",
+      "sanc": [
+        "未",
+        "卯",
+        "亥"
+      ],
+      "detail": {
+        "rows": [
+          {
+            "upper": "卯",
+            "depth": 0,
+            "p": "未",
+            "rank": 2
+          },
+          {
+            "upper": "未",
+            "depth": 0,
+            "p": "亥",
+            "rank": 0
+          }
+        ],
+        "tie": "depth_only"
+      }
+    }
+  },
+  "qimen": [
+    {
+      "chart": "QZG-22书载盘口",
+      "ju": 1,
+      "geng_palace": 2,
+      "gate_palace": 7,
+      "geng_over": "乙",
+      "gate_above": "壬",
+      "gate_below": "辛",
+      "candidate_windows": [
+        {
+          "days_after_question": 1,
+          "day": "乙未",
+          "hour": "辛巳"
+        }
+      ]
+    },
+    {
+      "chart": "同干读法外推至转盘",
+      "ju": 1,
+      "geng_palace": 9,
+      "gate_palace": 7,
+      "geng_over": "己",
+      "gate_above": "丁",
+      "gate_below": "辛",
+      "candidate_windows": [
+        {
+          "days_after_question": 5,
+          "day": "己亥",
+          "hour": "辛未"
+        }
+      ]
+    },
+    {
+      "chart": "同干读法外推至转盘",
+      "ju": 9,
+      "geng_palace": 9,
+      "gate_palace": 6,
+      "geng_over": "戊",
+      "gate_above": "己",
+      "gate_below": "辛",
+      "candidate_windows": [
+        {
+          "days_after_question": 4,
+          "day": "戊戌",
+          "hour": "辛酉"
+        }
+      ]
+    }
+  ],
+  "personal_boundary": {
+    "clock_grid": {
+      "cells": 1434,
+      "civil_same": 1362,
+      "civil_different": 72,
+      "perturbed_same": 1362,
+      "perturbed_different": 72,
+      "crossing_start_minutes": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        534,
+        535,
+        536,
+        537,
+        538,
+        539,
+        654,
+        655,
+        656,
+        657,
+        658,
+        659,
+        774,
+        775,
+        776,
+        777,
+        778,
+        779,
+        894,
+        895,
+        896,
+        897,
+        898,
+        899,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1134,
+        1135,
+        1136,
+        1137,
+        1138,
+        1139,
+        1254,
+        1255,
+        1256,
+        1257,
+        1258,
+        1259,
+        1374,
+        1375,
+        1376,
+        1377,
+        1378,
+        1379
+      ],
+      "secondary_gap_minutes": 6
+    },
+    "ziping": {
+      "birth_date": "1964-02-21",
+      "year_month_day": [
+        "甲辰",
+        "丙寅",
+        "庚子"
+      ],
+      "next_jie_EST": "1964-03-05T08:15:59",
+      "possible_start_age_years": [
+        4.115042438271605,
+        4.448144290123457
+      ],
+      "exact_age_start_shift_days_for_six_minutes": 0.50728125,
+      "event_day_gap": 717,
+      "event_anchors": {
+        "Scott_STS103": {
+          "date": "1999-12-19",
+          "age_years_approx": 35.825513186444624,
+          "dayun_choices": [
+            "庚午"
+          ]
+        },
+        "Mark_STS108": {
+          "date": "2001-12-05",
+          "age_years_approx": 37.78859251045538,
+          "dayun_choices": [
+            "庚午"
+          ]
+        }
+      }
+    },
+    "ziwei_local_birth_date": [
+      {
+        "hour": "子",
+        "ming": "寅",
+        "shen": "寅",
+        "palace_pillar": "丙寅",
+        "natal_career_palace": "午",
+        "lunar_day": 9,
+        "nayin": "火",
+        "cycle_number": 6,
+        "ziwei_tianfu": [
+          {
+            "紫微": "子",
+            "天府": "辰"
+          }
+        ],
+        "wenchang": "戌",
+        "wenqu": "辰",
+        "zuofu": "辰",
+        "youbi": "戌",
+        "jia_birth_transforms": "廉禄破权武科阳忌",
+        "time_layers_at_event_anchors": [
+          {
+            "event_anchor": "Scott_STS103",
+            "virtual_age": 36,
+            "major_ming_start": "巳",
+            "major_adjacent_start": "午",
+            "small": "酉",
+            "tai_sui": "卯"
+          },
+          {
+            "event_anchor": "Mark_STS108",
+            "virtual_age": 38,
+            "major_ming_start": "巳",
+            "major_adjacent_start": "午",
+            "small": "亥",
+            "tai_sui": "巳"
+          }
+        ]
+      },
+      {
+        "hour": "丑",
+        "ming": "丑",
+        "shen": "卯",
+        "palace_pillar": "丁丑",
+        "natal_career_palace": "巳",
+        "lunar_day": 9,
+        "nayin": "水",
+        "cycle_number": 2,
+        "ziwei_tianfu": [
+          {
+            "紫微": "巳",
+            "天府": "亥"
+          }
+        ],
+        "wenchang": "酉",
+        "wenqu": "巳",
+        "zuofu": "辰",
+        "youbi": "戌",
+        "jia_birth_transforms": "廉禄破权武科阳忌",
+        "time_layers_at_event_anchors": [
+          {
+            "event_anchor": "Scott_STS103",
+            "virtual_age": 36,
+            "major_ming_start": "辰",
+            "major_adjacent_start": "巳",
+            "small": "酉",
+            "tai_sui": "卯"
+          },
+          {
+            "event_anchor": "Mark_STS108",
+            "virtual_age": 38,
+            "major_ming_start": "辰",
+            "major_adjacent_start": "巳",
+            "small": "亥",
+            "tai_sui": "巳"
+          }
+        ]
+      },
+      {
+        "hour": "寅",
+        "ming": "子",
+        "shen": "辰",
+        "palace_pillar": "丙子",
+        "natal_career_palace": "辰",
+        "lunar_day": 9,
+        "nayin": "水",
+        "cycle_number": 2,
+        "ziwei_tianfu": [
+          {
+            "紫微": "巳",
+            "天府": "亥"
+          }
+        ],
+        "wenchang": "申",
+        "wenqu": "午",
+        "zuofu": "辰",
+        "youbi": "戌",
+        "jia_birth_transforms": "廉禄破权武科阳忌",
+        "time_layers_at_event_anchors": [
+          {
+            "event_anchor": "Scott_STS103",
+            "virtual_age": 36,
+            "major_ming_start": "卯",
+            "major_adjacent_start": "辰",
+            "small": "酉",
+            "tai_sui": "卯"
+          },
+          {
+            "event_anchor": "Mark_STS108",
+            "virtual_age": 38,
+            "major_ming_start": "卯",
+            "major_adjacent_start": "辰",
+            "small": "亥",
+            "tai_sui": "巳"
+          }
+        ]
+      },
+      {
+        "hour": "卯",
+        "ming": "亥",
+        "shen": "巳",
+        "palace_pillar": "乙亥",
+        "natal_career_palace": "卯",
+        "lunar_day": 9,
+        "nayin": "火",
+        "cycle_number": 6,
+        "ziwei_tianfu": [
+          {
+            "紫微": "子",
+            "天府": "辰"
+          }
+        ],
+        "wenchang": "未",
+        "wenqu": "未",
+        "zuofu": "辰",
+        "youbi": "戌",
+        "jia_birth_transforms": "廉禄破权武科阳忌",
+        "time_layers_at_event_anchors": [
+          {
+            "event_anchor": "Scott_STS103",
+            "virtual_age": 36,
+            "major_ming_start": "寅",
+            "major_adjacent_start": "卯",
+            "small": "酉",
+            "tai_sui": "卯"
+          },
+          {
+            "event_anchor": "Mark_STS108",
+            "virtual_age": 38,
+            "major_ming_start": "寅",
+            "major_adjacent_start": "卯",
+            "small": "亥",
+            "tai_sui": "巳"
+          }
+        ]
+      },
+      {
+        "hour": "辰",
+        "ming": "戌",
+        "shen": "午",
+        "palace_pillar": "甲戌",
+        "natal_career_palace": "寅",
+        "lunar_day": 9,
+        "nayin": "火",
+        "cycle_number": 6,
+        "ziwei_tianfu": [
+          {
+            "紫微": "子",
+            "天府": "辰"
+          }
+        ],
+        "wenchang": "午",
+        "wenqu": "申",
+        "zuofu": "辰",
+        "youbi": "戌",
+        "jia_birth_transforms": "廉禄破权武科阳忌",
+        "time_layers_at_event_anchors": [
+          {
+            "event_anchor": "Scott_STS103",
+            "virtual_age": 36,
+            "major_ming_start": "丑",
+            "major_adjacent_start": "寅",
+            "small": "酉",
+            "tai_sui": "卯"
+          },
+          {
+            "event_anchor": "Mark_STS108",
+            "virtual_age": 38,
+            "major_ming_start": "丑",
+            "major_adjacent_start": "寅",
+            "small": "亥",
+            "tai_sui": "巳"
+          }
+        ]
+      },
+      {
+        "hour": "巳",
+        "ming": "酉",
+        "shen": "未",
+        "palace_pillar": "癸酉",
+        "natal_career_palace": "丑",
+        "lunar_day": 9,
+        "nayin": "金",
+        "cycle_number": 4,
+        "ziwei_tianfu": [
+          {
+            "紫微": "丑",
+            "天府": "卯"
+          }
+        ],
+        "wenchang": "巳",
+        "wenqu": "酉",
+        "zuofu": "辰",
+        "youbi": "戌",
+        "jia_birth_transforms": "廉禄破权武科阳忌",
+        "time_layers_at_event_anchors": [
+          {
+            "event_anchor": "Scott_STS103",
+            "virtual_age": 36,
+            "major_ming_start": "子",
+            "major_adjacent_start": "丑",
+            "small": "酉",
+            "tai_sui": "卯"
+          },
+          {
+            "event_anchor": "Mark_STS108",
+            "virtual_age": 38,
+            "major_ming_start": "子",
+            "major_adjacent_start": "丑",
+            "small": "亥",
+            "tai_sui": "巳"
+          }
+        ]
+      },
+      {
+        "hour": "午",
+        "ming": "申",
+        "shen": "申",
+        "palace_pillar": "壬申",
+        "natal_career_palace": "子",
+        "lunar_day": 9,
+        "nayin": "金",
+        "cycle_number": 4,
+        "ziwei_tianfu": [
+          {
+            "紫微": "丑",
+            "天府": "卯"
+          }
+        ],
+        "wenchang": "辰",
+        "wenqu": "戌",
+        "zuofu": "辰",
+        "youbi": "戌",
+        "jia_birth_transforms": "廉禄破权武科阳忌",
+        "time_layers_at_event_anchors": [
+          {
+            "event_anchor": "Scott_STS103",
+            "virtual_age": 36,
+            "major_ming_start": "亥",
+            "major_adjacent_start": "子",
+            "small": "酉",
+            "tai_sui": "卯"
+          },
+          {
+            "event_anchor": "Mark_STS108",
+            "virtual_age": 38,
+            "major_ming_start": "亥",
+            "major_adjacent_start": "子",
+            "small": "亥",
+            "tai_sui": "巳"
+          }
+        ]
+      },
+      {
+        "hour": "未",
+        "ming": "未",
+        "shen": "酉",
+        "palace_pillar": "辛未",
+        "natal_career_palace": "亥",
+        "lunar_day": 9,
+        "nayin": "土",
+        "cycle_number": 5,
+        "ziwei_tianfu": [
+          {
+            "紫微": "寅",
+            "天府": "寅"
+          }
+        ],
+        "wenchang": "卯",
+        "wenqu": "亥",
+        "zuofu": "辰",
+        "youbi": "戌",
+        "jia_birth_transforms": "廉禄破权武科阳忌",
+        "time_layers_at_event_anchors": [
+          {
+            "event_anchor": "Scott_STS103",
+            "virtual_age": 36,
+            "major_ming_start": "戌",
+            "major_adjacent_start": "亥",
+            "small": "酉",
+            "tai_sui": "卯"
+          },
+          {
+            "event_anchor": "Mark_STS108",
+            "virtual_age": 38,
+            "major_ming_start": "戌",
+            "major_adjacent_start": "亥",
+            "small": "亥",
+            "tai_sui": "巳"
+          }
+        ]
+      },
+      {
+        "hour": "申",
+        "ming": "午",
+        "shen": "戌",
+        "palace_pillar": "庚午",
+        "natal_career_palace": "戌",
+        "lunar_day": 9,
+        "nayin": "土",
+        "cycle_number": 5,
+        "ziwei_tianfu": [
+          {
+            "紫微": "寅",
+            "天府": "寅"
+          }
+        ],
+        "wenchang": "寅",
+        "wenqu": "子",
+        "zuofu": "辰",
+        "youbi": "戌",
+        "jia_birth_transforms": "廉禄破权武科阳忌",
+        "time_layers_at_event_anchors": [
+          {
+            "event_anchor": "Scott_STS103",
+            "virtual_age": 36,
+            "major_ming_start": "酉",
+            "major_adjacent_start": "戌",
+            "small": "酉",
+            "tai_sui": "卯"
+          },
+          {
+            "event_anchor": "Mark_STS108",
+            "virtual_age": 38,
+            "major_ming_start": "酉",
+            "major_adjacent_start": "戌",
+            "small": "亥",
+            "tai_sui": "巳"
+          }
+        ]
+      },
+      {
+        "hour": "酉",
+        "ming": "巳",
+        "shen": "亥",
+        "palace_pillar": "己巳",
+        "natal_career_palace": "酉",
+        "lunar_day": 9,
+        "nayin": "木",
+        "cycle_number": 3,
+        "ziwei_tianfu": [
+          {
+            "紫微": "辰",
+            "天府": "子"
+          },
+          {
+            "紫微": "寅",
+            "天府": "寅"
+          }
+        ],
+        "wenchang": "丑",
+        "wenqu": "丑",
+        "zuofu": "辰",
+        "youbi": "戌",
+        "jia_birth_transforms": "廉禄破权武科阳忌",
+        "time_layers_at_event_anchors": [
+          {
+            "event_anchor": "Scott_STS103",
+            "virtual_age": 36,
+            "major_ming_start": "申",
+            "major_adjacent_start": "酉",
+            "small": "酉",
+            "tai_sui": "卯"
+          },
+          {
+            "event_anchor": "Mark_STS108",
+            "virtual_age": 38,
+            "major_ming_start": "申",
+            "major_adjacent_start": "酉",
+            "small": "亥",
+            "tai_sui": "巳"
+          }
+        ]
+      },
+      {
+        "hour": "戌",
+        "ming": "辰",
+        "shen": "子",
+        "palace_pillar": "戊辰",
+        "natal_career_palace": "申",
+        "lunar_day": 9,
+        "nayin": "木",
+        "cycle_number": 3,
+        "ziwei_tianfu": [
+          {
+            "紫微": "辰",
+            "天府": "子"
+          },
+          {
+            "紫微": "寅",
+            "天府": "寅"
+          }
+        ],
+        "wenchang": "子",
+        "wenqu": "寅",
+        "zuofu": "辰",
+        "youbi": "戌",
+        "jia_birth_transforms": "廉禄破权武科阳忌",
+        "time_layers_at_event_anchors": [
+          {
+            "event_anchor": "Scott_STS103",
+            "virtual_age": 36,
+            "major_ming_start": "未",
+            "major_adjacent_start": "申",
+            "small": "酉",
+            "tai_sui": "卯"
+          },
+          {
+            "event_anchor": "Mark_STS108",
+            "virtual_age": 38,
+            "major_ming_start": "未",
+            "major_adjacent_start": "申",
+            "small": "亥",
+            "tai_sui": "巳"
+          }
+        ]
+      },
+      {
+        "hour": "亥",
+        "ming": "卯",
+        "shen": "丑",
+        "palace_pillar": "丁卯",
+        "natal_career_palace": "未",
+        "lunar_day": 9,
+        "nayin": "火",
+        "cycle_number": 6,
+        "ziwei_tianfu": [
+          {
+            "紫微": "子",
+            "天府": "辰"
+          }
+        ],
+        "wenchang": "亥",
+        "wenqu": "卯",
+        "zuofu": "辰",
+        "youbi": "戌",
+        "jia_birth_transforms": "廉禄破权武科阳忌",
+        "time_layers_at_event_anchors": [
+          {
+            "event_anchor": "Scott_STS103",
+            "virtual_age": 36,
+            "major_ming_start": "午",
+            "major_adjacent_start": "未",
+            "small": "酉",
+            "tai_sui": "卯"
+          },
+          {
+            "event_anchor": "Mark_STS108",
+            "virtual_age": 38,
+            "major_ming_start": "午",
+            "major_adjacent_start": "未",
+            "small": "亥",
+            "tai_sui": "巳"
+          }
+        ]
+      }
+    ]
+  },
+  "predictive_constraints": {
+    "narrowing_gain_if_retained": 0.6729444732424258,
+    "narrowing_loss_if_removed": 3.2188758248682006,
+    "narrowing_conditional_threshold": 0.8270874753469162,
+    "shared_probability_discordant_pair_logloss_floor": 1.3862943611198906
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "更新日": "2026-12-07",
+  "口径": "每组下逐项保存结果披露前后可证的文书或叙述节点。position是同一叙述内次序。若原件无独立时戳，position不是实历确认。before仅记录可证的结局前材料，uncertain保留时序以外的不确定处。",
+  "案例": [
+    {
+      "id": "KPL-1634",
+      "对象": "华伦斯坦",
+      "原先问题": "个人功名、风险与相关时间",
+      "timeline": [
+        {"anchor": "1608", "kind": "命图原件", "evidence": "可见图稿", "source": "https://commons.wikimedia.org/wiki/File:Wallensteins_erstes_Horoskop_1608.JPG"},
+        {"anchor": "1624-12", "kind": "修改请求", "content": "交付既往事项及旧断时点不确，要求用已知事实校时", "source": "https://www.cultureandcosmos.org/pdfs/14/Vol-14_wallenstein.pdf#page=2"},
+        {"anchor": "1625-01-21", "kind": "修订判断", "content": "回顾提到1605年病事用于校准，未来提及1634年尤以三月为重的政局紊乱以及可能牵连自身的好运变化", "before": true, "source": "https://www.cultureandcosmos.org/pdfs/14/Vol-14_wallenstein.pdf#page=2"},
+        {"anchor": "1634-02-25", "kind": "外部结果", "content": "在海布遭刺杀", "source": "https://web30.hradceskysternberk.cz/medirytiny.html?lang=en"}
+      ],
+      "核验": {"事件": "原信未明确预测刺杀", "时间": "被杀在三月之外，与原文泛指同年可并存", "uncertain": "政策紊乱未定义比对范围。此案展示日期原件和事后校时的审核，不能作刺杀精确预告。"}
+    },
+    {
+      "id": "SHUNZHI-1644",
+      "对象": "顺治元年八月朔日食",
+      "原先问题": "在京师及各省有无日食、食限、起复方位",
+      "timeline": [
+        {"anchor": "顺治元年六月", "kind": "据后编史志的呈报", "content": "汤若望进呈未来八月朔日食图和分地点推算，请遣官复测", "source": "https://www.shidianguji.com/zh/book/LS0025/chapter/1kt95ee0iuzah"},
+        {"anchor": "顺治元年八月丙辰朔", "kind": "据史志的实测与覆奏", "content": "北京报食二分四十八秒，覆奏新法合而旧法时刻有差", "source": "https://www.shidianguji.com/zh/book/LS0025/chapter/1kt95ee0iuzah"},
+        {"anchor": "顺治元年八月丙辰朔", "kind": "官修汇编的观测条目", "content": "另存初亏、食甚、复圆，编书时间晚于实测", "source": "https://zh.wikisource.org/zh-hant/皇朝文獻通考_(四庫全書本)/卷263"}
+      ],
+      "核验": {"事件": "史志明记预测与实测", "uncertain": "预测原表未获。官修来源可能同源，未得到各省残差及缺报，不能量化全域精度。"}
+    },
+    {
+      "id": "HX10",
+      "对象": "行人归",
+      "原先问题": "兄何日回",
+      "timeline": [
+        {"position": 1, "anchor": "酉月癸酉", "kind": "原书所记初断", "content": "亥日旺兄填空"},
+        {"position": 2, "anchor": "起占问答", "kind": "披露原先已收到的信", "content": "约此日起身、离家路二千余里。断者维持亥日并加引子孙寅遇亥合"},
+        {"position": 3, "anchor": "乙亥，相对问日后二日", "kind": "作者所记结果", "content": "说亥日到，经水路并得顺风"}
+      ],
+      "核验": {"事件": "作者记来", "时间": "两个版本都断亥日，记录结果只给地支", "uncertain": "依同一原书，初断时未获路程的说法、具体航路和日期都无外证"},
+      "source": "https://www.shidianguji.com/zh/book/XYXZSBY/chapter/1lzxsp71czajq"
+    },
+    {
+      "id": "HX03",
+      "对象": "伯父归期",
+      "原先问题": "何日来",
+      "timeline": [
+        {"position": 1, "anchor": "未月戊戌", "kind": "书载判断", "content": "父母克世，七月到"},
+        {"position": 2, "anchor": "亥月", "kind": "作者所记结果", "content": "原书称亥月才到"},
+        {"position": 3, "kind": "回看归因", "content": "以父母变化爻解释亥月"}
+      ],
+      "核验": {"时间": "七月失期，问的日尺度也没有满足", "uncertain": "无原件可独立验明，仍可作为书载规则解释阶段的反例"},
+      "source": "https://www.shidianguji.com/zh/book/XYXZSBY/chapter/1lzxsp71czajq"
+    },
+    {
+      "id": "QZG-22",
+      "对象": "醒目的过客到时例",
+      "timeline": [
+        {"position": 1, "anchor": "光绪壬辰七月初九甲午丁卯", "kind": "书载原断", "content": "阴一局，庚格临乙，值使在辛，初十乙未辛巳必过"},
+        {"position": 2, "anchor": "初十巳正", "kind": "同书所记结果", "content": "称果到"},
+        {"position": 3, "kind": "作者用结果争局法", "content": "批罗氏通书阴九局"}
+      ],
+      "核验": {"事件与时间": "所记时支相合", "uncertain": "书只给实际巳正，没有天干的独立登记。本人行动和预测是否互相影响未知。竞争的排盘在开发样本上有不同日期。"},
+      "source": "../research/原典库/奇门旨归_卷38_占验课_20261205.txt"
+    }
+  ]
+}

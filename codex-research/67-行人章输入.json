@@ -1,0 +1,17 @@
+[
+  {"id":"HX01","group":"R01","month":"酉","day":"戊申","base":"旅","changed":"艮","event":"return","subject":"父母","grain":null},
+  {"id":"HX02","group":"R02","month":"亥","day":"甲子","base":"革","changed":"夬","event":"return","subject":"妻财","grain":"day"},
+  {"id":"HX03","group":"R03","month":"未","day":"戊戌","base":"屯","changed":"随","event":"return","subject":"父母","grain":"day"},
+  {"id":"HX04","group":"R04","month":"丑","day":"庚午","base":"履","changed":null,"event":"return","subject":"父母","grain":"day"},
+  {"id":"HX05","group":"R05","month":"寅","day":"癸亥","base":"大畜","changed":"益","event":"return","subject":"父母","grain":"day"},
+  {"id":"HX06A","group":"R06","month":"未","day":"丁丑","base":"大有","changed":"井","event":"return","subject":"父母","grain":"month"},
+  {"id":"HX06B","group":"R06","month":"未","day":"丁丑","year_branch":"辰","base":"大有","changed":"井","event":"return","subject":"父母","grain":"year"},
+  {"id":"HX07A","group":"R07","month":"寅","day":"庚寅","base":null,"changed":null,"event":"travel_safety_route","subject":"父母","grain":null},
+  {"id":"HX07B","group":"R07","month":"寅","day":"庚寅","base":"中孚","changed":"临","event":"travel_followup","subject":"兄弟","grain":null},
+  {"id":"HX07C","group":"R07","month":"寅","day":"辛卯","base":"坎","changed":"困","event":"travel_followup","subject":"父母","grain":null},
+  {"id":"HX08","group":"R08","month":"亥","day":"甲子","base":"大壮","changed":"大过","event":"return","subject":"官鬼","grain":"day"},
+  {"id":"HX09A","group":"R09","month":"辰","day":"丙申","base":"渐","changed":"剥","event":"return","subject":"妻财","grain":"day","purpose":"courier"},
+  {"id":"HX09B","group":"R09","month":"辰","day":"丙申","base":"渐","changed":"剥","event":"letter","subject":"父母","grain":null},
+  {"id":"HX10","group":"R10","month":"酉","day":"癸酉","base":"师","changed":"临","event":"return","subject":"兄弟","grain":"day"},
+  {"id":"HX11","group":"R11","month":"辰","day":"己未","base":"履","changed":"兑","event":"return","subject":"兄弟","grain":"month","source":"进退神章外部文本对照"}
+]

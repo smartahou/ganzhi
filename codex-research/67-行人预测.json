@@ -1,0 +1,1949 @@
+[
+  {
+    "id": "HX01",
+    "group": "R01",
+    "event": "return",
+    "grain": null,
+    "source_context": null,
+    "plate": {
+      "name": "旅",
+      "full": "火山旅",
+      "bits": "001101",
+      "palace": "离",
+      "palace_element": "火",
+      "generation": "一世",
+      "shi": 1,
+      "ying": 4,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "辰",
+          "element": "土",
+          "relative": "子孙",
+          "shi": true,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 2,
+          "branch": "午",
+          "element": "火",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 3,
+          "branch": "申",
+          "element": "金",
+          "relative": "妻财",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 4,
+          "branch": "酉",
+          "element": "金",
+          "relative": "妻财",
+          "shi": false,
+          "ying": true,
+          "moving": true,
+          "changed": {
+            "branch": "戌",
+            "element": "土",
+            "relative": "子孙"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 5,
+          "branch": "未",
+          "element": "土",
+          "relative": "子孙",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 6,
+          "branch": "巳",
+          "element": "火",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        }
+      ],
+      "hidden_candidates": [
+        {
+          "pos": 1,
+          "branch": "卯",
+          "relative": "父母"
+        },
+        {
+          "pos": 3,
+          "branch": "亥",
+          "relative": "官鬼"
+        }
+      ]
+    },
+    "status": "not_near",
+    "trace": [
+      {
+        "rule": "伏用受日月克",
+        "branch": "卯",
+        "object": "伏"
+      }
+    ],
+    "candidates": [],
+    "hour": null,
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [],
+      "direct": [],
+      "text": [],
+      "bounded": []
+    }
+  },
+  {
+    "id": "HX02",
+    "group": "R02",
+    "event": "return",
+    "grain": "day",
+    "source_context": null,
+    "plate": {
+      "name": "革",
+      "full": "泽火革",
+      "bits": "101110",
+      "palace": "坎",
+      "palace_element": "水",
+      "generation": "四世",
+      "shi": 4,
+      "ying": 1,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "卯",
+          "element": "木",
+          "relative": "子孙",
+          "shi": false,
+          "ying": true,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 2,
+          "branch": "丑",
+          "element": "土",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "寅",
+            "element": "木",
+            "relative": "子孙"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 3,
+          "branch": "亥",
+          "element": "水",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 4,
+          "branch": "亥",
+          "element": "水",
+          "relative": "兄弟",
+          "shi": true,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 5,
+          "branch": "酉",
+          "element": "金",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 6,
+          "branch": "未",
+          "element": "土",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        }
+      ],
+      "hidden_candidates": [
+        {
+          "pos": 3,
+          "branch": "午",
+          "relative": "妻财"
+        }
+      ]
+    },
+    "status": "occurred",
+    "trace": [
+      {
+        "rule": "世空速至待冲",
+        "branch": "巳",
+        "object": "世"
+      }
+    ],
+    "candidates": [
+      "巳"
+    ],
+    "hour": null,
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [
+        "子"
+      ],
+      "direct": [],
+      "text": [
+        "巳"
+      ],
+      "bounded": [
+        "巳"
+      ]
+    }
+  },
+  {
+    "id": "HX03",
+    "group": "R03",
+    "event": "return",
+    "grain": "day",
+    "source_context": null,
+    "plate": {
+      "name": "屯",
+      "full": "水雷屯",
+      "bits": "100010",
+      "palace": "坎",
+      "palace_element": "水",
+      "generation": "二世",
+      "shi": 2,
+      "ying": 5,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "子",
+          "element": "水",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 2,
+          "branch": "寅",
+          "element": "木",
+          "relative": "子孙",
+          "shi": true,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 3,
+          "branch": "辰",
+          "element": "土",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 4,
+          "branch": "申",
+          "element": "金",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "亥",
+            "element": "水",
+            "relative": "兄弟"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 5,
+          "branch": "戌",
+          "element": "土",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": true,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 6,
+          "branch": "子",
+          "element": "水",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        }
+      ],
+      "hidden_candidates": [
+        {
+          "pos": 3,
+          "branch": "午",
+          "relative": "妻财"
+        }
+      ]
+    },
+    "status": "possible",
+    "trace": [
+      {
+        "rule": "动用克世，先取本支",
+        "branch": "申",
+        "object": "用4"
+      }
+    ],
+    "candidates": [
+      "申"
+    ],
+    "hour": null,
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [
+        "戌"
+      ],
+      "direct": [
+        "申"
+      ],
+      "text": [
+        "申"
+      ],
+      "bounded": [
+        "申"
+      ]
+    }
+  },
+  {
+    "id": "HX04",
+    "group": "R04",
+    "event": "return",
+    "grain": "day",
+    "source_context": null,
+    "plate": {
+      "name": "履",
+      "full": "天泽履",
+      "bits": "110111",
+      "palace": "艮",
+      "palace_element": "土",
+      "generation": "五世",
+      "shi": 5,
+      "ying": 2,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "巳",
+          "element": "火",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 2,
+          "branch": "卯",
+          "element": "木",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": true,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 3,
+          "branch": "丑",
+          "element": "土",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 4,
+          "branch": "午",
+          "element": "火",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 5,
+          "branch": "申",
+          "element": "金",
+          "relative": "子孙",
+          "shi": true,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 6,
+          "branch": "戌",
+          "element": "土",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        }
+      ],
+      "hidden_candidates": [
+        {
+          "pos": 5,
+          "branch": "子",
+          "relative": "妻财"
+        }
+      ]
+    },
+    "status": "occurred",
+    "trace": [
+      {
+        "rule": "静用候冲",
+        "branch": "亥",
+        "object": "用1"
+      },
+      {
+        "rule": "用值且克世",
+        "branch": "午",
+        "object": "用4"
+      }
+    ],
+    "candidates": [
+      "午"
+    ],
+    "hour": null,
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [
+        "午"
+      ],
+      "direct": [
+        "巳"
+      ],
+      "text": [
+        "午"
+      ],
+      "bounded": [
+        "午"
+      ]
+    }
+  },
+  {
+    "id": "HX05",
+    "group": "R05",
+    "event": "return",
+    "grain": "day",
+    "source_context": null,
+    "plate": {
+      "name": "大畜",
+      "full": "山天大畜",
+      "bits": "111001",
+      "palace": "艮",
+      "palace_element": "土",
+      "generation": "二世",
+      "shi": 2,
+      "ying": 5,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "子",
+          "element": "水",
+          "relative": "妻财",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 2,
+          "branch": "寅",
+          "element": "木",
+          "relative": "官鬼",
+          "shi": true,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "寅",
+            "element": "木",
+            "relative": "官鬼"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 3,
+          "branch": "辰",
+          "element": "土",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "辰",
+            "element": "土",
+            "relative": "兄弟"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 4,
+          "branch": "戌",
+          "element": "土",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 5,
+          "branch": "子",
+          "element": "水",
+          "relative": "妻财",
+          "shi": false,
+          "ying": true,
+          "moving": true,
+          "changed": {
+            "branch": "巳",
+            "element": "火",
+            "relative": "父母"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 6,
+          "branch": "寅",
+          "element": "木",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        }
+      ],
+      "hidden_candidates": [
+        {
+          "pos": 2,
+          "branch": "午",
+          "relative": "父母"
+        },
+        {
+          "pos": 3,
+          "branch": "申",
+          "relative": "子孙"
+        }
+      ]
+    },
+    "status": "occurred",
+    "trace": [
+      {
+        "rule": "变爻出用",
+        "branch": "巳",
+        "object": "变5"
+      }
+    ],
+    "candidates": [
+      "巳"
+    ],
+    "hour": null,
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [
+        "亥"
+      ],
+      "direct": [],
+      "text": [
+        "巳"
+      ],
+      "bounded": [
+        "巳"
+      ]
+    }
+  },
+  {
+    "id": "HX06A",
+    "group": "R06",
+    "event": "return",
+    "grain": "month",
+    "source_context": null,
+    "plate": {
+      "name": "大有",
+      "full": "火天大有",
+      "bits": "111101",
+      "palace": "乾",
+      "palace_element": "金",
+      "generation": "归魂",
+      "shi": 3,
+      "ying": 6,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "子",
+          "element": "水",
+          "relative": "子孙",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "丑",
+            "element": "土",
+            "relative": "父母"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 2,
+          "branch": "寅",
+          "element": "木",
+          "relative": "妻财",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 3,
+          "branch": "辰",
+          "element": "土",
+          "relative": "父母",
+          "shi": true,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 4,
+          "branch": "酉",
+          "element": "金",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "申",
+            "element": "金",
+            "relative": "兄弟"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 5,
+          "branch": "未",
+          "element": "土",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "戌",
+            "element": "土",
+            "relative": "父母"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 6,
+          "branch": "巳",
+          "element": "火",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": true,
+          "moving": true,
+          "changed": {
+            "branch": "子",
+            "element": "水",
+            "relative": "子孙"
+          },
+          "relative_active_at_input": true
+        }
+      ],
+      "hidden_candidates": []
+    },
+    "status": "not_near",
+    "trace": [],
+    "candidates": [],
+    "hour": null,
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [
+        "未"
+      ],
+      "direct": [
+        "未"
+      ],
+      "text": [],
+      "bounded": []
+    }
+  },
+  {
+    "id": "HX06B",
+    "group": "R06",
+    "event": "return",
+    "grain": "year",
+    "source_context": null,
+    "plate": {
+      "name": "大有",
+      "full": "火天大有",
+      "bits": "111101",
+      "palace": "乾",
+      "palace_element": "金",
+      "generation": "归魂",
+      "shi": 3,
+      "ying": 6,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "子",
+          "element": "水",
+          "relative": "子孙",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "丑",
+            "element": "土",
+            "relative": "父母"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 2,
+          "branch": "寅",
+          "element": "木",
+          "relative": "妻财",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 3,
+          "branch": "辰",
+          "element": "土",
+          "relative": "父母",
+          "shi": true,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 4,
+          "branch": "酉",
+          "element": "金",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "申",
+            "element": "金",
+            "relative": "兄弟"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 5,
+          "branch": "未",
+          "element": "土",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "戌",
+            "element": "土",
+            "relative": "父母"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 6,
+          "branch": "巳",
+          "element": "火",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": true,
+          "moving": true,
+          "changed": {
+            "branch": "子",
+            "element": "水",
+            "relative": "子孙"
+          },
+          "relative_active_at_input": true
+        }
+      ],
+      "hidden_candidates": []
+    },
+    "status": "not_near",
+    "trace": [
+      {
+        "rule": "远期动而逢合",
+        "branch": "午",
+        "object": "用5"
+      },
+      {
+        "rule": "冲解另一动变合",
+        "branch": "午",
+        "object": "变合1"
+      }
+    ],
+    "candidates": [
+      "午"
+    ],
+    "hour": null,
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [
+        "辰"
+      ],
+      "direct": [
+        "未"
+      ],
+      "text": [
+        "午"
+      ],
+      "bounded": [
+        "午"
+      ]
+    }
+  },
+  {
+    "id": "HX07A",
+    "group": "R07",
+    "event": "travel_safety_route",
+    "grain": null,
+    "source_context": null,
+    "plate": null,
+    "status": "abstain_no_chart",
+    "trace": [],
+    "candidates": [],
+    "hour": null,
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [],
+      "direct": [],
+      "text": [],
+      "bounded": []
+    }
+  },
+  {
+    "id": "HX07B",
+    "group": "R07",
+    "event": "travel_followup",
+    "grain": null,
+    "source_context": null,
+    "plate": {
+      "name": "中孚",
+      "full": "风泽中孚",
+      "bits": "110011",
+      "palace": "艮",
+      "palace_element": "土",
+      "generation": "游魂",
+      "shi": 4,
+      "ying": 1,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "巳",
+          "element": "火",
+          "relative": "父母",
+          "shi": false,
+          "ying": true,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 2,
+          "branch": "卯",
+          "element": "木",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 3,
+          "branch": "丑",
+          "element": "土",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 4,
+          "branch": "未",
+          "element": "土",
+          "relative": "兄弟",
+          "shi": true,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 5,
+          "branch": "巳",
+          "element": "火",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "亥",
+            "element": "水",
+            "relative": "妻财"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 6,
+          "branch": "卯",
+          "element": "木",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "酉",
+            "element": "金",
+            "relative": "子孙"
+          },
+          "relative_active_at_input": true
+        }
+      ],
+      "hidden_candidates": [
+        {
+          "pos": 3,
+          "branch": "申",
+          "relative": "子孙"
+        },
+        {
+          "pos": 5,
+          "branch": "子",
+          "relative": "妻财"
+        }
+      ]
+    },
+    "status": "abstain_endpoint",
+    "trace": [],
+    "candidates": [],
+    "hour": null,
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [],
+      "direct": [
+        "丑"
+      ],
+      "text": [],
+      "bounded": []
+    }
+  },
+  {
+    "id": "HX07C",
+    "group": "R07",
+    "event": "travel_followup",
+    "grain": null,
+    "source_context": null,
+    "plate": {
+      "name": "坎",
+      "full": "坎为水",
+      "bits": "010010",
+      "palace": "坎",
+      "palace_element": "水",
+      "generation": "本宫",
+      "shi": 6,
+      "ying": 3,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "寅",
+          "element": "木",
+          "relative": "子孙",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 2,
+          "branch": "辰",
+          "element": "土",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 3,
+          "branch": "午",
+          "element": "火",
+          "relative": "妻财",
+          "shi": false,
+          "ying": true,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 4,
+          "branch": "申",
+          "element": "金",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "亥",
+            "element": "水",
+            "relative": "兄弟"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 5,
+          "branch": "戌",
+          "element": "土",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 6,
+          "branch": "子",
+          "element": "水",
+          "relative": "兄弟",
+          "shi": true,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        }
+      ],
+      "hidden_candidates": []
+    },
+    "status": "abstain_endpoint",
+    "trace": [],
+    "candidates": [],
+    "hour": null,
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [],
+      "direct": [
+        "申"
+      ],
+      "text": [],
+      "bounded": []
+    }
+  },
+  {
+    "id": "HX08",
+    "group": "R08",
+    "event": "return",
+    "grain": "day",
+    "source_context": null,
+    "plate": {
+      "name": "大壮",
+      "full": "雷天大壮",
+      "bits": "111100",
+      "palace": "坤",
+      "palace_element": "土",
+      "generation": "四世",
+      "shi": 4,
+      "ying": 1,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "子",
+          "element": "水",
+          "relative": "妻财",
+          "shi": false,
+          "ying": true,
+          "moving": true,
+          "changed": {
+            "branch": "丑",
+            "element": "土",
+            "relative": "兄弟"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 2,
+          "branch": "寅",
+          "element": "木",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 3,
+          "branch": "辰",
+          "element": "土",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 4,
+          "branch": "午",
+          "element": "火",
+          "relative": "父母",
+          "shi": true,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 5,
+          "branch": "申",
+          "element": "金",
+          "relative": "子孙",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "酉",
+            "element": "金",
+            "relative": "子孙"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 6,
+          "branch": "戌",
+          "element": "土",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        }
+      ],
+      "hidden_candidates": []
+    },
+    "status": "possible",
+    "trace": [
+      {
+        "rule": "用得双扶而制动忌",
+        "branch": "巳",
+        "object": "忌5"
+      }
+    ],
+    "candidates": [
+      "巳"
+    ],
+    "hour": null,
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [
+        "子"
+      ],
+      "direct": [
+        "寅"
+      ],
+      "text": [
+        "巳"
+      ],
+      "bounded": [
+        "巳"
+      ]
+    }
+  },
+  {
+    "id": "HX09A",
+    "group": "R09",
+    "event": "return",
+    "grain": "day",
+    "source_context": null,
+    "plate": {
+      "name": "渐",
+      "full": "风山渐",
+      "bits": "001011",
+      "palace": "艮",
+      "palace_element": "土",
+      "generation": "归魂",
+      "shi": 3,
+      "ying": 6,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "辰",
+          "element": "土",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 2,
+          "branch": "午",
+          "element": "火",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 3,
+          "branch": "申",
+          "element": "金",
+          "relative": "子孙",
+          "shi": true,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "卯",
+            "element": "木",
+            "relative": "官鬼"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 4,
+          "branch": "未",
+          "element": "土",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 5,
+          "branch": "巳",
+          "element": "火",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "子",
+            "element": "水",
+            "relative": "妻财"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 6,
+          "branch": "卯",
+          "element": "木",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": true,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        }
+      ],
+      "hidden_candidates": [
+        {
+          "pos": 5,
+          "branch": "子",
+          "relative": "妻财"
+        }
+      ]
+    },
+    "status": "occurred",
+    "trace": [
+      {
+        "rule": "人至去忧",
+        "branch": "申",
+        "object": "世动化鬼"
+      }
+    ],
+    "candidates": [
+      "申"
+    ],
+    "hour": "酉",
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [
+        "申"
+      ],
+      "direct": [],
+      "text": [
+        "申"
+      ],
+      "bounded": [
+        "申"
+      ]
+    }
+  },
+  {
+    "id": "HX09B",
+    "group": "R09",
+    "event": "letter",
+    "grain": null,
+    "source_context": null,
+    "plate": {
+      "name": "渐",
+      "full": "风山渐",
+      "bits": "001011",
+      "palace": "艮",
+      "palace_element": "土",
+      "generation": "归魂",
+      "shi": 3,
+      "ying": 6,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "辰",
+          "element": "土",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 2,
+          "branch": "午",
+          "element": "火",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 3,
+          "branch": "申",
+          "element": "金",
+          "relative": "子孙",
+          "shi": true,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "卯",
+            "element": "木",
+            "relative": "官鬼"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 4,
+          "branch": "未",
+          "element": "土",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 5,
+          "branch": "巳",
+          "element": "火",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "子",
+            "element": "水",
+            "relative": "妻财"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 6,
+          "branch": "卯",
+          "element": "木",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": true,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        }
+      ],
+      "hidden_candidates": [
+        {
+          "pos": 5,
+          "branch": "子",
+          "relative": "妻财"
+        }
+      ]
+    },
+    "status": "not_obtained",
+    "trace": [
+      {
+        "rule": "文书爻回头克",
+        "branch": "巳",
+        "object": "文书爻5"
+      }
+    ],
+    "candidates": [],
+    "hour": null,
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [],
+      "direct": [
+        "巳"
+      ],
+      "text": [],
+      "bounded": []
+    }
+  },
+  {
+    "id": "HX10",
+    "group": "R10",
+    "event": "return",
+    "grain": "day",
+    "source_context": null,
+    "plate": {
+      "name": "师",
+      "full": "地水师",
+      "bits": "010000",
+      "palace": "坎",
+      "palace_element": "水",
+      "generation": "归魂",
+      "shi": 3,
+      "ying": 6,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "寅",
+          "element": "木",
+          "relative": "子孙",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "巳",
+            "element": "火",
+            "relative": "妻财"
+          },
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 2,
+          "branch": "辰",
+          "element": "土",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 3,
+          "branch": "午",
+          "element": "火",
+          "relative": "妻财",
+          "shi": true,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 4,
+          "branch": "丑",
+          "element": "土",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 5,
+          "branch": "亥",
+          "element": "水",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 6,
+          "branch": "酉",
+          "element": "金",
+          "relative": "父母",
+          "shi": false,
+          "ying": true,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        }
+      ],
+      "hidden_candidates": []
+    },
+    "status": "possible",
+    "trace": [
+      {
+        "rule": "旺动空填实",
+        "branch": "亥",
+        "object": "用5"
+      },
+      {
+        "rule": "旺动空逢冲",
+        "branch": "巳",
+        "object": "用5"
+      },
+      {
+        "rule": "动喜神合起",
+        "branch": "亥",
+        "object": "子孙1"
+      }
+    ],
+    "candidates": [
+      "亥",
+      "巳"
+    ],
+    "hour": null,
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [
+        "酉"
+      ],
+      "direct": [
+        "亥"
+      ],
+      "text": [
+        "亥",
+        "巳"
+      ],
+      "bounded": [
+        "亥"
+      ]
+    }
+  },
+  {
+    "id": "HX11",
+    "group": "R11",
+    "event": "return",
+    "grain": "month",
+    "source_context": "进退神章外部文本对照",
+    "plate": {
+      "name": "履",
+      "full": "天泽履",
+      "bits": "110111",
+      "palace": "艮",
+      "palace_element": "土",
+      "generation": "五世",
+      "shi": 5,
+      "ying": 2,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "巳",
+          "element": "火",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 2,
+          "branch": "卯",
+          "element": "木",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": true,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 3,
+          "branch": "丑",
+          "element": "土",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": true
+        },
+        {
+          "pos": 4,
+          "branch": "午",
+          "element": "火",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 5,
+          "branch": "申",
+          "element": "金",
+          "relative": "子孙",
+          "shi": true,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "relative_active_at_input": false
+        },
+        {
+          "pos": 6,
+          "branch": "戌",
+          "element": "土",
+          "relative": "兄弟",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "未",
+            "element": "土",
+            "relative": "兄弟"
+          },
+          "relative_active_at_input": true
+        }
+      ],
+      "hidden_candidates": [
+        {
+          "pos": 5,
+          "branch": "子",
+          "relative": "妻财"
+        }
+      ]
+    },
+    "status": "possible",
+    "trace": [
+      {
+        "rule": "旺动空填实",
+        "branch": "丑",
+        "object": "用3"
+      },
+      {
+        "rule": "旺动空逢冲",
+        "branch": "未",
+        "object": "用3"
+      },
+      {
+        "rule": "月破填实",
+        "branch": "戌",
+        "object": "用6"
+      },
+      {
+        "rule": "月破逢合",
+        "branch": "卯",
+        "object": "用6"
+      }
+    ],
+    "candidates": [
+      "丑",
+      "卯",
+      "戌",
+      "未"
+    ],
+    "hour": null,
+    "models": {
+      "uniform": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "nearest": [
+        "辰"
+      ],
+      "direct": [
+        "戌"
+      ],
+      "text": [
+        "丑",
+        "卯",
+        "戌",
+        "未"
+      ],
+      "bounded": [
+        "丑",
+        "卯",
+        "戌",
+        "未"
+      ]
+    }
+  }
+]
