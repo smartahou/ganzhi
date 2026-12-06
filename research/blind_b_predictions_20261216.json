@@ -1,0 +1,43 @@
+{
+ "meta": {
+  "date": "2026-12-16",
+  "status": "empty-template"
+ },
+ "items": [
+  {
+   "cid": "LR-217",
+   "prediction": null,
+   "confidence": null,
+   "basis": null,
+   "abstain": null
+  },
+  {
+   "cid": "LR-219",
+   "prediction": null,
+   "confidence": null,
+   "basis": null,
+   "abstain": null
+  },
+  {
+   "cid": "LR-220",
+   "prediction": null,
+   "confidence": null,
+   "basis": null,
+   "abstain": null
+  },
+  {
+   "cid": "LR-221",
+   "prediction": null,
+   "confidence": null,
+   "basis": null,
+   "abstain": null
+  },
+  {
+   "cid": "LR-222",
+   "prediction": null,
+   "confidence": null,
+   "basis": null,
+   "abstain": null
+  }
+ ]
+}

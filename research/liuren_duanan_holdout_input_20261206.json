@@ -1,0 +1,1744 @@
+{
+ "meta": {
+  "status": "retrospective_version_holdout_not_independent",
+  "n": 37
+ },
+ "cases": [
+  {
+   "id": "DUAN-177",
+   "category": null,
+   "title": "某占兒病",
+   "day_gz": "己丑",
+   "jiang": null,
+   "hour": "辰",
+   "kongwang": "午未空亡，卯辰落空",
+   "ke_types": [
+    "昂星",
+    "掩目",
+    "天煩"
+   ],
+   "question": "占兒病",
+   "date_raw": "己丑日醜將辰時。（午未空亡",
+   "raw_head": "181）某占兒病，己丑日醜將辰時。（午未空亡，卯辰落空），昂星，掩目，天煩。",
+   "plate_lines": [
+    "虎常",
+    "空寅卯辰巳玄",
+    "龍丑    午陰  後 朱 龍 常  財 戊子 陳 初",
+    "陳子    未後  未 戌 丑 辰  兄 壬辰 常 中（落空）",
+    "六亥戌酉申貴  戌 丑 辰 己  兄 丙戌 朱 末",
+    "朱蛇"
+   ],
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "戊子",
+     "jiang": "陳",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "壬辰",
+     "jiang": "常",
+     "pos": "中"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "丙戌",
+     "jiang": "朱",
+     "pos": "末"
+    }
+   ],
+   "complete": false,
+   "judgment_len": 102,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-178",
+   "category": null,
+   "title": "吳四公六十四歲占進畜",
+   "day_gz": "癸亥",
+   "jiang": "卯",
+   "hour": "辰",
+   "kongwang": "子丑空亡，亥子落空",
+   "ke_types": [
+    "元首",
+    "退茹",
+    "斬關"
+   ],
+   "question": "占進畜",
+   "date_raw": "己酉年九月癸亥日卯將辰時。（子丑空亡",
+   "raw_head": "182）吳四公六十四歲占進畜，己酉年九月癸亥日卯將辰時。（子丑空亡，亥子落空），元首，退茹，斬關。",
+   "plate_lines": [
+    "貴後",
+    "蛇辰巳午未陰",
+    "朱卯    申玄  常 虎 空 龍  鬼 壬戌 虎 初",
+    "六寅    酉常  酉 戌 亥 子  父 辛酉 常 中",
+    "陳醜子亥戌虎  戌 亥 子 癸  父 庚申 玄 末",
+    "龍空"
+   ],
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "壬戌",
+     "jiang": "虎",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "辛酉",
+     "jiang": "常",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "庚申",
+     "jiang": "玄",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 268,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-179",
+   "category": null,
+   "title": "王寺丞占出兵往饒州取馬何故未回",
+   "day_gz": "丁亥",
+   "jiang": "戌",
+   "hour": "卯",
+   "kongwang": "午未空亡，辰巳落空",
+   "ke_types": [
+    "重審",
+    "四絕"
+   ],
+   "question": "占出兵往饒州取馬何故未回",
+   "date_raw": "丁亥日戌將卯時。（午未空亡",
+   "raw_head": "183）王寺丞占出兵往饒州取馬何故未回，丁亥日戌將卯時。（午未空亡，辰巳落空），重審，四絕。",
+   "plate_lines": [
+    "朱六",
+    "蛇子丑寅卯陳",
+    "貴亥    辰龍  朱 虎 陰 六  兄 空午 虎 初（空亡）",
+    "後戌    巳空  丑 午 酉 寅  子 己丑 朱 中",
+    "陰酉申未午虎  午 亥 寅 丁  財 甲申 玄 末",
+    "玄常"
+   ],
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "己丑",
+     "jiang": "朱",
+     "pos": "中"
+    },
+    {
+     "liuqin": "財",
+     "gz": "甲申",
+     "jiang": "玄",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 56,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-180",
+   "category": null,
+   "title": "遂安官人占失馬",
+   "day_gz": "壬午",
+   "jiang": null,
+   "hour": "卯",
+   "kongwang": "申酉空亡。午未落空",
+   "ke_types": [
+    "元首",
+    "間傳"
+   ],
+   "question": "占失馬",
+   "date_raw": "十一月壬午日醜將卯時。（申酉空亡。午未落空）",
+   "raw_head": "184）遂安官人占失馬，十一月壬午日醜將卯時。（申酉空亡。午未落空），元首，間傳。",
+   "plate_lines": [
+    "蛇貴",
+    "朱卯辰巳午後",
+    "六寅    未陰  六 蛇 陰 常  子 戊寅 六 初（暗鬼）",
+    "陳丑    申玄  寅 辰 未 酉  兄 丙子 龍 中",
+    "龍子亥戌酉常  辰 午 酉 壬  官 甲戌 虎 末",
+    "空虎"
+   ],
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "戊寅",
+     "jiang": "六",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "丙子",
+     "jiang": "龍",
+     "pos": "中"
+    },
+    {
+     "liuqin": null,
+     "gz": "甲戌",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "complete": false,
+   "judgment_len": 29,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-181",
+   "category": null,
+   "title": "某占失馬丁丑日亥將申時。（申酉空亡",
+   "day_gz": "丁丑",
+   "jiang": "亥",
+   "hour": "申",
+   "kongwang": "申酉空亡，亥子落空",
+   "ke_types": [
+    "昂星",
+    "掩目",
+    "虎視"
+   ],
+   "question": "占失馬丁丑日亥將申時。（申酉空亡",
+   "date_raw": "亥子落空）",
+   "raw_head": "185）某占失馬丁丑日亥將申時。（申酉空亡，亥子落空），昂星，掩目，虎視。",
+   "plate_lines": [
+    "朱蛇",
+    "六申酉戌亥貴",
+    "陳未    子後  陳 虎 陰 蛇  兄 壬午 龍 初（暗鬼）",
+    "龍午    丑陰  未 辰 丑 戌  子 甲戌 蛇 中",
+    "空巳辰卯寅玄  辰 丑 戌 丁  子 庚辰 虎 末",
+    "虎常"
+   ],
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "壬午",
+     "jiang": "龍",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "甲戌",
+     "jiang": "蛇",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "庚辰",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 92,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-182",
+   "category": null,
+   "title": "某占失羊",
+   "day_gz": "戊子",
+   "jiang": "酉",
+   "hour": "寅",
+   "kongwang": "午未空亡，醜寅落空",
+   "ke_types": [
+    "重審",
+    "循環",
+    "贅婿",
+    "不備"
+   ],
+   "question": "占失羊",
+   "date_raw": "戊子日酉將寅時。（午未空亡",
+   "raw_head": "186）某占失羊，戊子日酉將寅時。（午未空亡，醜寅落空），重審，循環，贅婿，不備。",
+   "plate_lines": [
+    "貴後",
+    "蛇子丑寅卯陰",
+    "朱亥    辰玄  後 空 空 蛇  財 戊子 蛇 初",
+    "六戌    巳常  寅 未 未 子  兄 空未 空 中",
+    "陳酉申未午虎  未 子 子 戊  鬼 庚寅 後 末",
+    "龍空"
+   ],
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "戊子",
+     "jiang": "蛇",
+     "pos": "初"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "庚寅",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 551,
+   "analysis_len": 20,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-183",
+   "category": null,
+   "title": "某占失狗",
+   "day_gz": "甲辰",
+   "jiang": "戌",
+   "hour": "寅",
+   "kongwang": "寅卯空亡，戌亥落空",
+   "ke_types": [
+    "渉害",
+    "炎上",
+    "狡童",
+    "斬關"
+   ],
+   "question": "占失狗",
+   "date_raw": "甲辰日戌將寅時。（寅卯空亡",
+   "raw_head": "189）某占失狗，甲辰日戌將寅時。（寅卯空亡，戌亥落空），渉害，炎上，狡童，斬關。",
+   "plate_lines": [
+    "虎常",
+    "空丑寅卯辰玄",
+    "龍子    巳陰  蛇 龍 後 六  財 庚戌 六 初（落空）（暗鬼）",
+    "陳亥    午後  申 子 午 戌  子 丙午 後 中",
+    "六戌酉申未貴  子 辰 戌 甲  兄 空寅 虎 末（空亡）",
+    "朱蛇"
+   ],
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "庚戌",
+     "jiang": "六",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "丙午",
+     "jiang": "後",
+     "pos": "中"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 100,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-184",
+   "category": null,
+   "title": "某占失雞",
+   "day_gz": "辛亥",
+   "jiang": "子",
+   "hour": null,
+   "kongwang": "寅卯空亡，醜寅落空",
+   "ke_types": [
+    "元首",
+    "退茹",
+    "不備",
+    "斬關"
+   ],
+   "question": "占失雞",
+   "date_raw": "辛亥日子將醜時。（寅卯空亡",
+   "raw_head": "190）某占失雞，辛亥日子將醜時。（寅卯空亡，醜寅落空），元首，退茹，不備，斬關。",
+   "plate_lines": [
+    "六陳",
+    "朱辰巳午未龍",
+    "蛇卯    申空  虎 常 空 虎  父 庚戌 常 初",
+    "貴寅    酉虎  酉 戌 申 酉  兄 己酉 虎 中",
+    "後丑子亥戌常  戌 亥 酉 辛  兄 戊申 空 末",
+    "陰玄"
+   ],
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "庚戌",
+     "jiang": "常",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "己酉",
+     "jiang": "虎",
+     "pos": "中"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "戊申",
+     "jiang": "空",
+     "pos": "末"
+    }
+   ],
+   "complete": false,
+   "judgment_len": 25,
+   "analysis_len": 72,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-185",
+   "category": "亡盜",
+   "title": "某占捕逃有罪人",
+   "day_gz": "癸卯",
+   "jiang": "寅",
+   "hour": "辰",
+   "kongwang": "辰巳空亡，寅卯落空",
+   "ke_types": [
+    "渉害",
+    "極陰"
+   ],
+   "question": "占捕逃有罪人",
+   "date_raw": "己酉年十月癸卯日寅將辰時。（辰巳空亡",
+   "raw_head": "191）某占捕逃有罪人，己酉年十月癸卯日寅將辰時。（辰巳空亡，寅卯落空），渉害，極陰。",
+   "plate_lines": [
+    "蛇貴",
+    "朱卯辰巳午後",
+    "六寅    未陰  空 陳 常 空  鬼 辛丑 陳 初",
+    "陳丑    申玄  亥 丑 酉 亥  兄 己亥 空 中（暗鬼）",
+    "龍子亥戌酉常  丑 卯 亥 癸  父 丁酉 常 末（丁神）",
+    "空虎"
+   ],
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "辛丑",
+     "jiang": "陳",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "己亥",
+     "jiang": "空",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "丁酉",
+     "jiang": "常",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 116,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-186",
+   "category": "亡盜",
+   "title": "李四官占失盜",
+   "day_gz": "辛卯",
+   "jiang": "寅",
+   "hour": "巳",
+   "kongwang": "午未空亡，卯辰落空",
+   "ke_types": [
+    "昂星",
+    "勵德",
+    "龍戰"
+   ],
+   "question": "占失盜",
+   "date_raw": "十月辛卯日寅將巳時。（午未空亡",
+   "raw_head": "192）李四官占失盜，十月辛卯日寅將巳時。（午未空亡，卯辰落空）,昂星，勵德，龍戰。",
+   "plate_lines": [
+    "六朱",
+    "陳寅卯辰巳蛇",
+    "龍丑    午貴  玄 空 朱 後  子 戊子 空 初",
+    "空子    未後  酉 子 辰 未  父 空未 後 中（空亡）",
+    "虎亥戌酉申陰  子 卯 未 辛  子 戊子 空 末",
+    "常玄"
+   ],
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "戊子",
+     "jiang": "空",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "戊子",
+     "jiang": "空",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 173,
+   "analysis_len": 70,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-187",
+   "category": "亡盜",
+   "title": "官人寓寺中失婢而占",
+   "day_gz": "甲寅",
+   "jiang": "卯",
+   "hour": null,
+   "kongwang": "子丑空亡，寅卯落空",
+   "ke_types": [
+    "重審",
+    "間傳",
+    "斬關",
+    "登三天"
+   ],
+   "question": "占",
+   "date_raw": "甲寅日卯將醜時。（子丑空亡",
+   "raw_head": "193）官人寓寺中失婢而占，甲寅日卯將醜時。（子丑空亡，寅卯落空），重審，間傳，斬關，登三天。",
+   "plate_lines": [
+    "後陰",
+    "貴未申酉戌玄",
+    "蛇午    亥常  蛇 六 蛇 六  財 丙辰 六 初",
+    "朱巳    子虎  午 辰 午 辰  子 戊午 蛇 中",
+    "六辰卯寅丑空  辰 寅 辰 甲  鬼 庚申 後 末（暗鬼）",
+    "陳龍"
+   ],
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "丙辰",
+     "jiang": "六",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "戊午",
+     "jiang": "蛇",
+     "pos": "中"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "庚申",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "complete": false,
+   "judgment_len": 170,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-188",
+   "category": "亡盜",
+   "title": "某占失婢",
+   "day_gz": "己酉",
+   "jiang": "酉",
+   "hour": "未",
+   "kongwang": "寅卯空亡，辰巳落空",
+   "ke_types": [
+    "元首",
+    "不備",
+    "閉口",
+    "出戶"
+   ],
+   "question": "占失婢",
+   "date_raw": "己酉日酉將未時。（寅卯空亡",
+   "raw_head": "194）某占失婢，己酉日酉將未時。（寅卯空亡，辰巳落空），元首，不備，閉口，出戶。",
+   "plate_lines": [
+    "陳六",
+    "龍未申酉戌朱",
+    "空午    亥蛇  後 蛇 蛇 六  兄 癸丑 後 初",
+    "虎巳    子貴  丑 亥 亥 酉  鬼 空卯 玄 中（空亡）",
+    "常辰卯寅醜後  亥 酉 酉 己  父 乙巳 虎 末（落空）（暗鬼）",
+    "玄陰"
+   ],
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "癸丑",
+     "jiang": "後",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "乙巳",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 110,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-189",
+   "category": "亡盜",
+   "title": "某占婢走失",
+   "day_gz": "己未",
+   "jiang": "子",
+   "hour": "戌",
+   "kongwang": "子丑空亡，巳午落空",
+   "ke_types": [
+    "八專",
+    "獨足"
+   ],
+   "question": "占婢走失",
+   "date_raw": "己未日子將戌時。（子丑空亡",
+   "raw_head": "195）某占婢走失，己未日子將戌時。（子丑空亡，巳午落空），八專，獨足。",
+   "plate_lines": [
+    "貴後",
+    "蛇未申酉戌陰",
+    "朱午    亥玄  玄 後 玄 後  子 辛酉 後 初",
+    "六巳    子常  亥 酉 亥 酉  子 辛酉 後 中",
+    "陳辰卯寅丑虎  酉 未 酉 己  子 辛酉 後 末",
+    "龍空"
+   ],
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "後",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "後",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 37,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-190",
+   "category": "亡盜",
+   "title": "某因親事筵會失銀而求占",
+   "day_gz": "庚辰",
+   "jiang": "酉",
+   "hour": "辰",
+   "kongwang": "申酉空亡，醜寅落空",
+   "ke_types": [
+    "重審",
+    "驀越",
+    "引從"
+   ],
+   "question": "占",
+   "date_raw": "庚辰日酉將辰時。（申酉空亡",
+   "raw_head": "196）某因親事筵會失銀而求占，庚辰日酉將辰時。（申酉空亡，醜寅落空），重審，驀越，引從。",
+   "plate_lines": [
+    "朱蛇",
+    "六戌亥子丑貴",
+    "陳酉    寅後  後 陳 虎 貴  財 戊寅 後 初",
+    "龍申    卯陰  寅 酉 午 丑  父 癸未 空 中",
+    "空未午巳辰玄  酉 辰 丑 庚  子 丙子 蛇 末（暗鬼）",
+    "虎常"
+   ],
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "戊寅",
+     "jiang": "後",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "癸未",
+     "jiang": "空",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "丙子",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 107,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-191",
+   "category": "亡盜",
+   "title": "同日酉將午時尋之未見",
+   "day_gz": null,
+   "jiang": "酉",
+   "hour": "午",
+   "kongwang": "申酉空亡，亥子落空",
+   "ke_types": [],
+   "question": null,
+   "date_raw": "其子再占。（申酉空亡",
+   "raw_head": "197）同日酉將午時尋之未見，其子再占。（申酉空亡，亥子落空），",
+   "plate_lines": [
+    "陳六",
+    "龍申酉戌亥朱",
+    "空未    子蛇  六 空 後 朱  財 戊寅 後 初",
+    "虎午    丑貴  戌 未 寅 亥  鬼 辛巳 常 中",
+    "常巳辰卯寅後  未 辰 亥 庚  兄 空申 龍 末（空亡）",
+    "玄陰"
+   ],
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "戊寅",
+     "jiang": "後",
+     "pos": "初"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "辛巳",
+     "jiang": "常",
+     "pos": "中"
+    }
+   ],
+   "complete": false,
+   "judgment_len": 67,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-192",
+   "category": "亡盜",
+   "title": "某婦占失金耳環",
+   "day_gz": "己丑",
+   "jiang": "寅",
+   "hour": "戌",
+   "kongwang": "午未空亡，戌亥落空",
+   "ke_types": [
+    "渉害",
+    "從革"
+   ],
+   "question": "占失金耳環",
+   "date_raw": "十一月己丑日寅將戌時。（午未空亡",
+   "raw_head": "198）某婦占失金耳環，十一月己丑日寅將戌時。（午未空亡，戌亥落空），渉害，從革。",
+   "plate_lines": [
+    "朱六",
+    "蛇酉戌亥子陳",
+    "貴申    丑龍  蛇 玄 虎 六  子 乙酉 蛇 初（暗鬼）",
+    "後未    寅空  酉 巳 卯 亥  兄 己丑 龍 中",
+    "陰午巳辰卯虎  巳 丑 亥 己  父 癸巳 玄 末",
+    "玄常"
+   ],
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "乙酉",
+     "jiang": "蛇",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "己丑",
+     "jiang": "龍",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "癸巳",
+     "jiang": "玄",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 88,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-193",
+   "category": "亡盜",
+   "title": "僧占失度牒",
+   "day_gz": "辛卯",
+   "jiang": "酉",
+   "hour": "辰",
+   "kongwang": "午未空亡，亥子落空",
+   "ke_types": [
+    "重審",
+    "勵德",
+    "贅婿",
+    "不備"
+   ],
+   "question": "占失度牒",
+   "date_raw": "辛卯日酉將辰時。（午未空亡",
+   "raw_head": "199）僧占失度牒，辛卯日酉將辰時。（午未空亡，亥子落空），重審，勵德，贅婿，不備。",
+   "plate_lines": [
+    "龍空",
+    "陳戌亥子丑虎",
+    "六酉    寅常  虎 朱 朱 玄  財 辛卯 玄 初",
+    "朱申    卯玄  丑 申 申 卯  兄 甲申 朱 中",
+    "蛇未午巳辰陰  申 卯 卯 辛  父 己丑 虎 末",
+    "貴後"
+   ],
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "辛卯",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "甲申",
+     "jiang": "朱",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "己丑",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 71,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-194",
+   "category": "亡盜",
+   "title": "知縣宴同僚反失去銀物衣物而占",
+   "day_gz": "癸丑",
+   "jiang": "卯",
+   "hour": "卯",
+   "kongwang": "寅卯空亡，寅卯落空",
+   "ke_types": [
+    "伏吟",
+    "亂首",
+    "勵德",
+    "游子",
+    "稼穡"
+   ],
+   "question": "占",
+   "date_raw": "九月癸丑日卯將卯時。（寅卯空亡",
+   "raw_head": "200）知縣宴同僚反失去銀物衣物而占，九月癸丑日卯將卯時。（寅卯空亡，寅卯落空），伏吟，亂首，勵德，游子，稼穡。",
+   "plate_lines": [
+    "後陰",
+    "貴巳午未申玄",
+    "蛇辰    酉常  陳 陳 陳 陳  鬼 癸丑 陳 初",
+    "朱卯    戌虎  丑 丑 丑 丑  官 庚戌 虎 中",
+    "六寅丑子亥空  丑 丑 丑 癸  鬼 丁未 陰 末（丁神）",
+    "勾龍"
+   ],
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "癸丑",
+     "jiang": "陳",
+     "pos": "初"
+    },
+    {
+     "liuqin": null,
+     "gz": "庚戌",
+     "jiang": "虎",
+     "pos": "中"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "丁未",
+     "jiang": "陰",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 156,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-195",
+   "category": "亡盜",
+   "title": "某占失銀子",
+   "day_gz": "庚午",
+   "jiang": "子",
+   "hour": null,
+   "kongwang": "子丑空亡，亥子落空",
+   "ke_types": [
+    "遙克",
+    "逆茹",
+    "蒿矢"
+   ],
+   "question": "占失銀子",
+   "date_raw": "庚午日子將醜時。（子丑空亡",
+   "raw_head": "201）某占失銀子，庚午日子將醜時。（子丑空亡，亥子落空），遙克，逆茹，蒿矢。",
+   "plate_lines": [
+    "朱蛇",
+    "六辰巳午未貴",
+    "陳卯    申后  六 朱 蛇 貴  鬼 庚午 蛇 初",
+    "龍寅    酉陰  辰 巳 午 未  鬼 己巳 朱 中",
+    "空醜子亥戌玄  巳 午 未 庚  父 戊辰 六 末",
+    "虎常"
+   ],
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "庚午",
+     "jiang": "蛇",
+     "pos": "初"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "己巳",
+     "jiang": "朱",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "戊辰",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "complete": false,
+   "judgment_len": 94,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-196",
+   "category": "亡盜",
+   "title": "尋物未見",
+   "day_gz": "庚午",
+   "jiang": "子",
+   "hour": "酉",
+   "kongwang": "子丑空亡，卯辰落空",
+   "ke_types": [
+    "重審",
+    "高蓋",
+    "三交",
+    "伏殃",
+    "二煩"
+   ],
+   "question": null,
+   "date_raw": "再占。庚午日子將酉時。（子丑空亡",
+   "raw_head": "202）尋物未見，再占。庚午日子將酉時。（子丑空亡，卯辰落空），重審，高蓋，三交，伏殃，二煩。",
+   "plate_lines": [
+    "陳六",
+    "龍申酉戌亥朱",
+    "空未    子蛇  蛇 陳 後 朱  兄 癸酉 陳 初",
+    "虎午    丑貴  子 酉 寅 亥  子 空子 蛇 中（空亡）",
+    "常巳辰卯寅後  酉 午 亥 庚  財 丁卯 陰 末（暗鬼）（丁神）",
+    "玄陰"
+   ],
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "癸酉",
+     "jiang": "陳",
+     "pos": "初"
+    },
+    {
+     "liuqin": "財",
+     "gz": "丁卯",
+     "jiang": "陰",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 21,
+   "analysis_len": 68,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-197",
+   "category": "亡盜",
+   "title": "某占失麥面",
+   "day_gz": "丁卯",
+   "jiang": "卯",
+   "hour": "戌",
+   "kongwang": "戌亥空亡，卯辰落空",
+   "ke_types": [
+    "重審",
+    "鑄印",
+    "乘軒"
+   ],
+   "question": "占失麥面",
+   "date_raw": "丁卯日卯將戌時。（戌亥空亡",
+   "raw_head": "204）某占失麥面，丁卯日卯將戌時。（戌亥空亡，卯辰落空），重審，鑄印，乘軒。",
+   "plate_lines": [
+    "朱六",
+    "蛇戌亥子醜勾",
+    "貴酉    寅龍  勾 後 常 六  兄 己巳 常 初",
+    "後申    卯空  丑 申 巳 子  子 空戌 蛇 中",
+    "陰未午巳辰虎  申 卯 子 丁  父 丁卯 空 末",
+    "玄常"
+   ],
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "己巳",
+     "jiang": "常",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "丁卯",
+     "jiang": "空",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 29,
+   "analysis_len": 50,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-198",
+   "category": "官訟",
+   "title": "汪淑儀壬戌生占訟",
+   "day_gz": "辛丑",
+   "jiang": "戌",
+   "hour": "巳",
+   "kongwang": "辰巳空亡，酉戌落空",
+   "ke_types": [
+    "重審",
+    "勵德",
+    "蕪淫"
+   ],
+   "question": "占訟",
+   "date_raw": "辛丑日戌將巳時",
+   "raw_head": "206）汪淑儀壬戌生占訟，辛丑日戌將巳時，（辰巳空亡，酉戌落空），重審，勵德，蕪淫。戊申年占。",
+   "plate_lines": [
+    "龍空",
+    "陳戌亥子丑虎",
+    "六酉    寅常  龍 貴 朱 玄  財 癸卯 玄 初",
+    "朱申    卯玄  亥 午 申 卯  兄 丙申 朱 中（暗鬼）",
+    "蛇未午巳辰陰  午 丑 卯 辛  父 辛丑 虎 末",
+    "貴後"
+   ],
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "癸卯",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "丙申",
+     "jiang": "朱",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "辛丑",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 212,
+   "analysis_len": 112,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-199",
+   "category": "官訟",
+   "title": "陸孔目癸亥生四十七歲占訟",
+   "day_gz": "庚申",
+   "jiang": "卯",
+   "hour": "巳",
+   "kongwang": "子丑空亡，戌亥落空",
+   "ke_types": [
+    "元首",
+    "勵德",
+    "顧祖",
+    "間傳"
+   ],
+   "question": "占訟",
+   "date_raw": "己酉年九月庚申日卯將巳時。（子丑空亡",
+   "raw_head": "207）陸孔目癸亥生四十七歲占訟，己酉年九月庚申日卯將巳時。（子丑空亡，戌亥落空），元首，勵德，顧祖，間傳。",
+   "plate_lines": [
+    "六陳",
+    "朱卯辰巳午龍",
+    "蛇寅    未空  六 龍 六 龍  鬼 戊午 龍 初",
+    "貴丑    申虎  辰 午 辰 午  父 丙辰 六 中（暗鬼）",
+    "後子亥戌酉常  午 申 午 庚  財 甲寅 蛇 末",
+    "陰玄"
+   ],
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "戊午",
+     "jiang": "龍",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "丙辰",
+     "jiang": "六",
+     "pos": "中"
+    },
+    {
+     "liuqin": "財",
+     "gz": "甲寅",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 340,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-200",
+   "category": "官訟",
+   "title": "林文丙辰生五十三歲占訟",
+   "day_gz": "辛卯",
+   "jiang": "戌",
+   "hour": "午",
+   "kongwang": "午未空亡，寅卯落空",
+   "ke_types": [
+    "比用",
+    "曲直",
+    "佚女",
+    "寡宿",
+    "知一"
+   ],
+   "question": "占訟",
+   "date_raw": "戊申年辛卯日戌將午時。（午未空亡",
+   "raw_head": "208）林文丙辰生五十三歲占訟，戊申年辛卯日戌將午時。（午未空亡，寅卯落空），比用，曲直，佚女，寡宿，知一。",
+   "plate_lines": [
+    "貴後",
+    "蛇丑寅卯辰陰",
+    "朱子    巳玄  陳 六 貴 常  父 空未 虎 初（空亡）",
+    "六亥    午常  未 亥 寅 午  財 辛卯 後 中（落空）",
+    "陳戌酉申未虎  亥 卯 午 辛  子 丁亥 六 末（暗鬼）（丁神）",
+    "龍空"
+   ],
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "辛卯",
+     "jiang": "後",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "丁亥",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 116,
+   "analysis_len": 200,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-201",
+   "category": "官訟",
+   "title": "祝秀才壬申生三十八歲占訟",
+   "day_gz": "乙酉",
+   "jiang": "辰",
+   "hour": "卯",
+   "kongwang": null,
+   "ke_types": [
+    "祝秀才壬申生三十八歲占訟",
+    "己酉年乙酉日辰將卯時",
+    "重審",
+    "進茹",
+    "龍潛"
+   ],
+   "question": "占訟",
+   "date_raw": "己酉年乙酉日辰將卯時",
+   "raw_head": "209）祝秀才壬申生三十八歲占訟，己酉年乙酉日辰將卯時，重審，進茹，龍潛。",
+   "plate_lines": [
+    "虎常",
+    "空午未申酉玄",
+    "龍巳    戌陰  後 陰 空 龍  父 丁亥 後 初（丁神）",
+    "陳辰    亥後  亥 戌 午 巳  父 戊子 貴 中",
+    "六卯寅丑子貴  戌 酉 巳 乙  財 己丑 蛇 末",
+    "朱蛇"
+   ],
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "丁亥",
+     "jiang": "後",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "戊子",
+     "jiang": "貴",
+     "pos": "中"
+    },
+    {
+     "liuqin": "財",
+     "gz": "己丑",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 136,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-202",
+   "category": "官訟",
+   "title": "陸孔目己巳生四十一歲占官事",
+   "day_gz": "己未",
+   "jiang": "卯",
+   "hour": null,
+   "kongwang": "子丑空亡，寅卯落空",
+   "ke_types": [
+    "八專",
+    "獨足"
+   ],
+   "question": "占官事",
+   "date_raw": "己酉年己未日卯將醜時。（子丑空亡",
+   "raw_head": "210）陸孔目己巳生四十一歲占官事，己酉年己未日卯將醜時。（子丑空亡，寅卯落空），八專，獨足。",
+   "plate_lines": [
+    "貴後",
+    "蛇未申酉戌陰",
+    "朱午    亥玄  玄 後 玄 後  子 辛酉 後 初",
+    "六巳    子常  亥 酉 亥 酉  子 辛酉 後 中",
+    "陳辰卯寅丑虎  酉 未 酉 己  子 辛酉 後 末",
+    "龍空"
+   ],
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "後",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "後",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "complete": false,
+   "judgment_len": 200,
+   "analysis_len": 133,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-203",
+   "category": "官訟",
+   "title": "某占訟",
+   "day_gz": "庚午",
+   "jiang": "午",
+   "hour": "未",
+   "kongwang": "戌亥空亡，酉戌落空",
+   "ke_types": [
+    "遙克",
+    "逆茹",
+    "蒿矢"
+   ],
+   "question": "占訟",
+   "date_raw": "七月庚午日午將未時。（戌亥空亡",
+   "raw_head": "211）某占訟，七月庚午日午將未時。（戌亥空亡，酉戌落空），遙克，逆茹，蒿矢。",
+   "plate_lines": [
+    "陳龍",
+    "六辰巳午未空",
+    "朱卯    申虎  六 陳 龍 空  鬼 庚午 龍 初",
+    "蛇寅    酉常  辰 巳 午 未  鬼 己巳 陳 中",
+    "貴醜子亥戌玄  巳 午 未 庚  父 戊辰 六 末",
+    "後陰"
+   ],
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "庚午",
+     "jiang": "龍",
+     "pos": "初"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "己巳",
+     "jiang": "陳",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "戊辰",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 69,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-204",
+   "category": "官訟",
+   "title": "某占訟",
+   "day_gz": "乙未",
+   "jiang": "未",
+   "hour": "卯",
+   "kongwang": "辰巳空亡，申酉落空",
+   "ke_types": [
+    "重審",
+    "曲直",
+    "狡童"
+   ],
+   "question": "占訟",
+   "date_raw": "五月乙未日未將卯時。（辰巳空亡",
+   "raw_head": "212）某占訟，五月乙未日未將卯時。（辰巳空亡，申酉落空），重審，曲直，狡童。",
+   "plate_lines": [
+    "朱蛇",
+    "六酉戌亥子貴",
+    "陳申    醜後  玄 蛇 貴 陳  父 己亥 蛇 初",
+    "龍未    寅陰  卯 亥 子 申  兄 癸卯 玄 中",
+    "空午巳辰卯玄  亥 未 申 乙  財 乙未 龍 末",
+    "虎常"
+   ],
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "己亥",
+     "jiang": "蛇",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "癸卯",
+     "jiang": "玄",
+     "pos": "中"
+    },
+    {
+     "liuqin": "財",
+     "gz": "乙未",
+     "jiang": "龍",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 66,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-205",
+   "category": "官訟",
+   "title": "某占因人力打死欠米錢人解官",
+   "day_gz": "辛丑",
+   "jiang": "子",
+   "hour": "未",
+   "kongwang": "辰巳空亡，酉戌落空",
+   "ke_types": [
+    "重審",
+    "勵德",
+    "蕪淫"
+   ],
+   "question": "占因人力打死欠米錢人解官",
+   "date_raw": "辛丑日子將未時。（辰巳空亡",
+   "raw_head": "213）某占因人力打死欠米錢人解官，辛丑日子將未時。（辰巳空亡，酉戌落空），重審，勵德，蕪淫。",
+   "plate_lines": [
+    "龍空",
+    "陳戌亥子丑虎",
+    "六酉    寅常  龍 貴 朱 玄  財 癸卯 玄 初",
+    "朱申    卯玄  亥 午 申 卯  兄 丙申 朱 中（暗鬼）",
+    "蛇未午巳辰陰  午 丑 卯 辛  父 辛丑 虎 末",
+    "貴後"
+   ],
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "癸卯",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "丙申",
+     "jiang": "朱",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "辛丑",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 98,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-206",
+   "category": "官訟",
+   "title": "或占殺死二人如何決斷",
+   "day_gz": "壬辰",
+   "jiang": "酉",
+   "hour": "寅",
+   "kongwang": "午未空亡，醜寅落空",
+   "ke_types": [
+    "知一",
+    "不備"
+   ],
+   "question": "占殺死二人如何決斷",
+   "date_raw": "壬辰日酉將寅時。（午未空亡",
+   "raw_head": "214）或占殺死二人如何決斷，壬辰日酉將寅時。（午未空亡，醜寅落空），知一，不備。",
+   "plate_lines": [
+    "朱蛇",
+    "六子丑寅卯貴",
+    "陳亥    辰後  玄 陳 朱 玄  財 空午 玄 初（空亡）",
+    "龍戌    巳陰  午 亥 丑 午  鬼 己丑 朱 中（落空）（暗鬼）",
+    "空酉申未午玄  亥 辰 午 壬  父 甲申 虎 末",
+    "虎常"
+   ],
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "己丑",
+     "jiang": "朱",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "甲申",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 87,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-207",
+   "category": "官訟",
+   "title": "張大郎占官事",
+   "day_gz": "辛酉",
+   "jiang": null,
+   "hour": null,
+   "kongwang": "子丑空亡，子丑落空",
+   "ke_types": [],
+   "question": "占官事",
+   "date_raw": "丙戌年十二月辛酉日醜將醜時。（子丑空亡",
+   "raw_head": "215）張大郎占官事，丙戌年十二月辛酉日醜將醜時。（子丑空亡，子丑落空），",
+   "plate_lines": [
+    "陳龍",
+    "六巳午未申空",
+    "朱辰    酉虎  虎 虎 常 常  兄 辛酉 虎 初",
+    "蛇卯    戌常  酉 酉 戌 戌  父 壬戌 常 中",
+    "貴寅丑子亥玄  酉 酉 戌 辛  父 己未 龍 末",
+    "後陰"
+   ],
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "辛酉",
+     "jiang": "虎",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "壬戌",
+     "jiang": "常",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "己未",
+     "jiang": "龍",
+     "pos": "末"
+    }
+   ],
+   "complete": false,
+   "judgment_len": 55,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-208",
+   "category": "雜占",
+   "title": "沈保正壬戌生四十八歲占役事",
+   "day_gz": "乙丑",
+   "jiang": "卯",
+   "hour": "戌",
+   "kongwang": "戌亥空亡，卯辰落空",
+   "ke_types": [
+    "重審",
+    "勵德",
+    "天獄"
+   ],
+   "question": "占役事",
+   "date_raw": "己酉年九月乙丑日卯將戌時。（戌亥空亡",
+   "raw_head": "216）沈保正壬戌生四十八歲占役事，己酉年九月乙丑日卯將戌時。（戌亥空亡，卯辰落空），重審，勵德，天獄。",
+   "plate_lines": [
+    "六陳",
+    "朱戌亥子丑龍",
+    "蛇酉    寅空  六 陰 空 蛇  兄 丙寅 空 初",
+    "貴申    卯虎  亥 午 寅 酉  財 辛未 後 中（暗鬼）",
+    "後未午巳辰常  午 丑 酉 乙  父 甲子 陳 末",
+    "陰玄"
+   ],
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "丙寅",
+     "jiang": "空",
+     "pos": "初"
+    },
+    {
+     "liuqin": "財",
+     "gz": "辛未",
+     "jiang": "後",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "甲子",
+     "jiang": "陳",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 117,
+   "analysis_len": 77,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-209",
+   "category": "雜占",
+   "title": "沈四公庚戌四月十八日辰時生",
+   "day_gz": "乙巳",
+   "jiang": "午",
+   "hour": "辰",
+   "kongwang": "寅卯空亡，酉戌落空",
+   "ke_types": [
+    "重審",
+    "四絕"
+   ],
+   "question": null,
+   "date_raw": "五十九歲",
+   "raw_head": "217）沈四公庚戌四月十八日辰時生，五十九歲，於戊申年七月二十三日乙巳日午將亥時，（寅卯空亡，酉戌落空），重審，四絕。因爭保正而占。",
+   "plate_lines": [
+    "龍空",
+    "陳子丑寅卯虎",
+    "六亥    辰常  後 陳 陰 六  子 丙午 陰 初",
+    "朱戌    巳玄  未 子 午 亥  財 癸丑 龍 中",
+    "蛇酉申未午陰  子 巳 亥 乙  鬼 戊申 貴 末",
+    "貴後"
+   ],
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "丙午",
+     "jiang": "陰",
+     "pos": "初"
+    },
+    {
+     "liuqin": "財",
+     "gz": "癸丑",
+     "jiang": "龍",
+     "pos": "中"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "戊申",
+     "jiang": "貴",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 166,
+   "analysis_len": 74,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-210",
+   "category": "雜占",
+   "title": "潘道士乙亥生",
+   "day_gz": "戊戌",
+   "jiang": "戌",
+   "hour": "寅",
+   "kongwang": "辰巳空亡，子丑落空",
+   "ke_types": [
+    "遙克",
+    "炎上"
+   ],
+   "question": null,
+   "date_raw": "占住持。戊戌日戌將寅時。（辰巳空亡",
+   "raw_head": "219）潘道士乙亥生，占住持。戊戌日戌將寅時。（辰巳空亡，子丑落空），遙克，炎上。",
+   "plate_lines": [
+    "虎常",
+    "空丑寅卯辰玄",
+    "龍子    巳陰  虎 後 蛇 空  鬼 壬寅 虎 初",
+    "陳亥    午後  寅 午 申 丑  兄 戊戌 六 中",
+    "六戌酉申未貴  午 戌 丑 戊  父 甲午 後 末",
+    "朱蛇"
+   ],
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "壬寅",
+     "jiang": "虎",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "戊戌",
+     "jiang": "六",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "甲午",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 217,
+   "analysis_len": 152,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-211",
+   "category": "雜占",
+   "title": "長老常占",
+   "day_gz": "癸丑",
+   "jiang": "酉",
+   "hour": "戌",
+   "kongwang": "寅卯空亡，醜寅落空",
+   "ke_types": [
+    "重審",
+    "退茹"
+   ],
+   "question": "占",
+   "date_raw": "己丑年二月癸丑日酉將戌時。（寅卯空亡",
+   "raw_head": "220）長老常占，己丑年二月癸丑日酉將戌時。（寅卯空亡，醜寅落空），重審，退茹。",
+   "plate_lines": [
+    "朱六",
+    "蛇辰巳午未陳",
+    "貴卯    申龍  常 玄 常 玄  兄 壬子 玄 初",
+    "後寅    酉空  亥 子 亥 子  兄 辛亥 常 中",
+    "陰醜子亥戌虎  子 丑 子 癸  鬼 庚戌 虎 末",
+    "玄常"
+   ],
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "壬子",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "辛亥",
+     "jiang": "常",
+     "pos": "中"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "庚戌",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 185,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-212",
+   "category": "雜占",
+   "title": "或占求酒",
+   "day_gz": "壬子",
+   "jiang": "申",
+   "hour": "亥",
+   "kongwang": "寅卯空亡，亥子落空",
+   "ke_types": [
+    "比用",
+    "三交",
+    "高蓋"
+   ],
+   "question": "占求酒",
+   "date_raw": "壬子日申將亥時。（寅卯空亡",
+   "raw_head": "221）或占求酒，壬子日申將亥時。（寅卯空亡，亥子落空），比用，三交，高蓋。",
+   "plate_lines": [
+    "貴後",
+    "蛇寅卯辰巳陰",
+    "朱丑    午玄  玄 空 陰 虎  財 戊午 玄 初（暗鬼）",
+    "六子    未常  午 酉 巳 申  子 空卯 貴 中（空亡）",
+    "陳亥戌酉申虎  酉 子 申 壬  兄 壬子 六 末（落空）",
+    "龍空"
+   ],
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "戊午",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "壬子",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 69,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-213",
+   "category": "雜占",
+   "title": "長星見於西方",
+   "day_gz": "辛未",
+   "jiang": "酉",
+   "hour": "寅",
+   "kongwang": "戌亥空亡",
+   "ke_types": [
+    "（巳午落空）"
+   ],
+   "question": null,
+   "date_raw": "蔡相公京占應於本身有何吉凶",
+   "raw_head": "222）長星見於西方，蔡相公京占應於本身有何吉凶，四月辛未日酉將寅時。（戌亥空亡）（巳午落空）",
+   "plate_lines": [
+    "蛇貴",
+    "朱子丑寅卯後",
+    "六亥    辰陰  龍 貴 朱 玄  兄 癸酉 龍 初",
+    "陳戌    巳玄  酉 寅 子 巳  父 戊辰 陰 中",
+    "龍酉申未午常  寅 未 巳 辛  子 空亥 六 末（空亡）",
+    "空虎"
+   ],
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "癸酉",
+     "jiang": "龍",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "戊辰",
+     "jiang": "陰",
+     "pos": "中"
+    }
+   ],
+   "complete": true,
+   "judgment_len": 446,
+   "analysis_len": 0,
+   "source_file": "liuren_duanan_435398.html"
+  }
+ ]
+}

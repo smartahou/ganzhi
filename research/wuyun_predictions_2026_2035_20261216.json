@@ -1,0 +1,80 @@
+{
+ "meta": {
+  "date": "2026-12-16",
+  "status": "FROZEN_PROSPECTIVE",
+  "station": "CHM00054511 BEIJING, CH (39.933N,116.283E,55m)",
+  "baseline": "1991-2020 station climatology, to be computed only after freeze; predictions are directional, not numeric.",
+  "metrics": {
+   "summer_heat": "JJA mean Tavg and count Tmax>=35C",
+   "winter_cold": "DJF mean Tavg and count Tmin<=-10C",
+   "summer_precip": "JJA total PRCP"
+  },
+  "rules": [
+   "不得在看到2026-2035结果后修改本文件的方向、指标或站点。",
+   "如必须修订，另建 v2 文件并保留本文件哈希。",
+   "2015-2024 为准留出/已污染，不得冒充确认集。"
+  ]
+ },
+ "predictions": [
+  {
+   "year": 2026,
+   "gz": "丙午",
+   "yun": "水运太过",
+   "sitian": "少阴君火",
+   "zaiquan": "阳明燥金",
+   "tags": ["P03", "P04", "非岁会", "司天火克水运"],
+   "prediction": "冬季冷指标略高于基线，但受少阴司天火气制约，不预期极端寒冷；夏季热指标不作强预测。",
+   "direction": "winter_cold: weak above baseline",
+   "confidence": "low",
+   "primary": false
+  },
+  {
+   "year": 2028,
+   "gz": "戊申",
+   "yun": "火运太过",
+   "sitian": "少阳相火",
+   "zaiquan": "厥阴风木",
+   "tags": ["P02", "天符"],
+   "prediction": "夏季热指标显著高于基线（天符火年，P02方向）。",
+   "direction": "summer_heat: above baseline",
+   "confidence": "medium",
+   "primary": true
+  },
+  {
+   "year": 2031,
+   "gz": "辛亥",
+   "yun": "水运不及",
+   "sitian": "厥阴风木",
+   "zaiquan": "少阳相火",
+   "tags": ["P03反向", "水不及"],
+   "prediction": "冬季冷指标低于基线（水运不及，寒化弱）；夏季热不作强预测。",
+   "direction": "winter_cold: below baseline",
+   "confidence": "low",
+   "primary": false
+  },
+  {
+   "year": 2033,
+   "gz": "癸丑",
+   "yun": "火运不及",
+   "sitian": "太阴湿土",
+   "zaiquan": "太阳寒水",
+   "tags": ["P01反向", "火不及"],
+   "prediction": "夏季热指标低于基线（火运不及，炎暑弱）；冬季冷指标不作强预测。",
+   "direction": "summer_heat: below baseline",
+   "confidence": "low",
+   "primary": false
+  },
+  {
+   "year": 2034,
+   "gz": "甲寅",
+   "yun": "土运太过",
+   "sitian": "少阳相火",
+   "zaiquan": "厥阴风木",
+   "tags": ["土太过", "雨湿"],
+   "prediction": "夏季降水高于基线（土运太过，雨湿流行）；温度方向不作强预测。",
+   "direction": "summer_precip: above baseline",
+   "confidence": "low",
+   "primary": false
+  }
+ ]
+}

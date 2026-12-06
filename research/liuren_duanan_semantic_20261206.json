@@ -1,0 +1,1990 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "scope": "从 DeepSeek 213 抽取 60 条结构化语义校核；不是只挑对齐成功案例。",
+  "warning": "机器检查字段完整性/合法性；仍需人工逐字复核，本文件不声称 60 条全部人工校核。"
+ },
+ "n": 60,
+ "status_counts": {
+  "pass": 24,
+  "partial": 36
+ },
+ "issue_counts": {
+  "no_question": 14,
+  "no_outcome_marker": 19,
+  "bad_jiang": 5,
+  "bad_hour": 5,
+  "no_judgment": 1,
+  "no_day": 2,
+  "sanc_lt2": 1
+ },
+ "cases": [
+  {
+   "semantic_id": "DUAN-001",
+   "source_file": "liuren_duanan.html",
+   "category": null,
+   "day_gz": "己卯",
+   "hour": "酉",
+   "jiang": "寅",
+   "question": "占祈雪",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "辛巳",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "甲戌",
+     "jiang": "朱",
+     "pos": "中"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "己卯",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-004",
+   "source_file": "liuren_duanan.html",
+   "category": "宅墓",
+   "day_gz": "庚寅",
+   "hour": "未",
+   "jiang": "辰",
+   "question": null,
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "癸巳",
+     "jiang": "陳",
+     "pos": "初"
+    },
+    {
+     "liuqin": "財",
+     "gz": "庚寅",
+     "jiang": "蛇",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "丁亥",
+     "jiang": "陰",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "no_question"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-044",
+   "source_file": "liuren_duanan.html",
+   "category": "前程仕進",
+   "day_gz": "丁丑",
+   "hour": "未",
+   "jiang": "午",
+   "question": "占前程",
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "丙子",
+     "jiang": "蛇",
+     "pos": "初"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "乙亥",
+     "jiang": "貴",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "甲戌",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-103",
+   "source_file": "liuren_duanan_991217.html",
+   "category": "終身",
+   "day_gz": "丙寅",
+   "hour": "寅",
+   "jiang": "未",
+   "question": "占終身",
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "甲子",
+     "jiang": "六",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "己巳",
+     "jiang": "常",
+     "pos": "中"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-118",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "流年",
+   "day_gz": "庚辰",
+   "hour": "寅",
+   "jiang": "子",
+   "question": "占年內事",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "壬寅",
+     "jiang": "龍",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "庚辰",
+     "jiang": "六",
+     "pos": "中"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "戊午",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-120",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "婚姻",
+   "day_gz": "己卯",
+   "hour": "辰",
+   "jiang": "戌",
+   "question": "占婚",
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "己卯",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "己卯",
+     "jiang": "玄",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-123",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "胎產子息",
+   "day_gz": "庚申",
+   "hour": "寅",
+   "jiang": "卯",
+   "question": "占產婦",
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "癸亥",
+     "jiang": "常",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "辛酉",
+     "jiang": "陰",
+     "pos": "中"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "辛酉",
+     "jiang": "陰",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-130",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "財產",
+   "day_gz": "乙未",
+   "hour": "戌",
+   "jiang": null,
+   "question": "占財產",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "辛丑",
+     "jiang": "龍",
+     "pos": "初"
+    },
+    {
+     "liuqin": "財",
+     "gz": "戊戌",
+     "jiang": "朱",
+     "pos": "中"
+    },
+    {
+     "liuqin": "財",
+     "gz": "乙未",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "bad_jiang"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-149",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "出行訪謁",
+   "day_gz": "庚辰",
+   "hour": "午",
+   "jiang": "寅",
+   "question": "占往元真觀訪紫衣張道士",
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "丙子",
+     "jiang": "蛇",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "庚辰",
+     "jiang": "玄",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-185",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "亡盜",
+   "day_gz": "癸卯",
+   "hour": "辰",
+   "jiang": "寅",
+   "question": "占捕逃有罪人",
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "辛丑",
+     "jiang": "陳",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "己亥",
+     "jiang": "空",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "丁酉",
+     "jiang": "常",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-198",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "官訟",
+   "day_gz": "辛丑",
+   "hour": "巳",
+   "jiang": "戌",
+   "question": "占訟",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "癸卯",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "丙申",
+     "jiang": "朱",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "辛丑",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-208",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "雜占",
+   "day_gz": "乙丑",
+   "hour": "戌",
+   "jiang": "卯",
+   "question": "占役事",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "丙寅",
+     "jiang": "空",
+     "pos": "初"
+    },
+    {
+     "liuqin": "財",
+     "gz": "辛未",
+     "jiang": "後",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "甲子",
+     "jiang": "陳",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-002",
+   "source_file": "liuren_duanan.html",
+   "category": null,
+   "day_gz": "戊申",
+   "hour": "申",
+   "jiang": "子",
+   "question": "占晴雨",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "甲辰",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "戊申",
+     "jiang": "龍",
+     "pos": "中"
+    },
+    {
+     "liuqin": "財",
+     "gz": "壬子",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-005",
+   "source_file": "liuren_duanan.html",
+   "category": "宅墓",
+   "day_gz": "辛卯",
+   "hour": "未",
+   "jiang": "子",
+   "question": "占宅",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "辛卯",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "甲申",
+     "jiang": "朱",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "己丑",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-045",
+   "source_file": "liuren_duanan.html",
+   "category": "前程仕進",
+   "day_gz": "庚辰",
+   "hour": "酉",
+   "jiang": "子",
+   "question": "占應試",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "戊寅",
+     "jiang": "虎",
+     "pos": "初"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "辛巳",
+     "jiang": "陰",
+     "pos": "中"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-104",
+   "source_file": "liuren_duanan_991217.html",
+   "category": "終身",
+   "day_gz": "戊戌",
+   "hour": "卯",
+   "jiang": null,
+   "question": "占終身",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "辛丑",
+     "jiang": "貴",
+     "pos": "初"
+    },
+    {
+     "liuqin": "財",
+     "gz": "己亥",
+     "jiang": "陰",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "丁酉",
+     "jiang": "常",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "bad_jiang",
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-119",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "流年",
+   "day_gz": "庚辰",
+   "hour": "子",
+   "jiang": "子",
+   "question": "占一年事",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "戊寅",
+     "jiang": "龍",
+     "pos": "中"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "辛巳",
+     "jiang": "朱",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-121",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "婚姻",
+   "day_gz": "癸巳",
+   "hour": "亥",
+   "jiang": "寅",
+   "question": "占婚",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "甲申",
+     "jiang": "龍",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "丁亥",
+     "jiang": "常",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "庚寅",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-124",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "胎產子息",
+   "day_gz": "丙申",
+   "hour": "亥",
+   "jiang": "戌",
+   "question": "占子息",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "癸卯",
+     "jiang": "空",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "壬寅",
+     "jiang": "虎",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "辛丑",
+     "jiang": "常",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-131",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "財產",
+   "day_gz": "癸巳",
+   "hour": null,
+   "jiang": "寅",
+   "question": "占求財",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "甲申",
+     "jiang": "龍",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "乙酉",
+     "jiang": "空",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "bad_hour"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-150",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "出行訪謁",
+   "day_gz": "甲午",
+   "hour": "戌",
+   "jiang": "寅",
+   "question": "占往宜興謁縣尹楊公",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "壬寅",
+     "jiang": "虎",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "甲午",
+     "jiang": "後",
+     "pos": "中"
+    },
+    {
+     "liuqin": "財",
+     "gz": "戊戌",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-186",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "亡盜",
+   "day_gz": "辛卯",
+   "hour": "巳",
+   "jiang": "寅",
+   "question": "占失盜",
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "戊子",
+     "jiang": "空",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "戊子",
+     "jiang": "空",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-199",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "官訟",
+   "day_gz": "庚申",
+   "hour": "巳",
+   "jiang": "卯",
+   "question": "占訟",
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "戊午",
+     "jiang": "龍",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "丙辰",
+     "jiang": "六",
+     "pos": "中"
+    },
+    {
+     "liuqin": "財",
+     "gz": "甲寅",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-209",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "雜占",
+   "day_gz": "乙巳",
+   "hour": "辰",
+   "jiang": "午",
+   "question": null,
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "丙午",
+     "jiang": "陰",
+     "pos": "初"
+    },
+    {
+     "liuqin": "財",
+     "gz": "癸丑",
+     "jiang": "龍",
+     "pos": "中"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "戊申",
+     "jiang": "貴",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "no_question"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-003",
+   "source_file": "liuren_duanan.html",
+   "category": null,
+   "day_gz": "癸丑",
+   "hour": "辰",
+   "jiang": "辰",
+   "question": null,
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "癸丑",
+     "jiang": "陳",
+     "pos": "初"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "庚戌",
+     "jiang": "虎",
+     "pos": "中"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "丁未",
+     "jiang": "陰",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": false,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_question",
+    "no_judgment",
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-006",
+   "source_file": "liuren_duanan.html",
+   "category": "宅墓",
+   "day_gz": "辛巳",
+   "hour": "亥",
+   "jiang": "辰",
+   "question": null,
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "己卯",
+     "jiang": "後",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "丁丑",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "no_question"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-046",
+   "source_file": "liuren_duanan.html",
+   "category": "前程仕進",
+   "day_gz": null,
+   "hour": null,
+   "jiang": null,
+   "question": "占前程",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "戊寅",
+     "jiang": "虎",
+     "pos": "初"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "辛巳",
+     "jiang": "陰",
+     "pos": "中"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "no_day",
+    "bad_hour",
+    "bad_jiang"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-105",
+   "source_file": "liuren_duanan_991217.html",
+   "category": "終身",
+   "day_gz": "丁亥",
+   "hour": "辰",
+   "jiang": "子",
+   "question": "占終身",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "乙酉",
+     "jiang": "貴",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "癸巳",
+     "jiang": "常",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-122",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "婚姻",
+   "day_gz": "庚子",
+   "hour": "未",
+   "jiang": "寅",
+   "question": "占成親",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "戊戌",
+     "jiang": "六",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "庚子",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-125",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "胎產子息",
+   "day_gz": "己未",
+   "hour": "卯",
+   "jiang": "巳",
+   "question": "占子嗣",
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "六",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "六",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-132",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "財產",
+   "day_gz": "乙亥",
+   "hour": "午",
+   "jiang": "戌",
+   "question": "占平生養息",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "癸未",
+     "jiang": "龍",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "乙亥",
+     "jiang": "蛇",
+     "pos": "中"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "己卯",
+     "jiang": "玄",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-151",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "出行訪謁",
+   "day_gz": "乙酉",
+   "hour": "辰",
+   "jiang": "酉",
+   "question": "占訪僧見否",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "戊子",
+     "jiang": "貴",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "癸巳",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-187",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "亡盜",
+   "day_gz": "甲寅",
+   "hour": null,
+   "jiang": "卯",
+   "question": "占",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "丙辰",
+     "jiang": "六",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "戊午",
+     "jiang": "蛇",
+     "pos": "中"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "庚申",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "bad_hour"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-200",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "官訟",
+   "day_gz": "辛卯",
+   "hour": "午",
+   "jiang": "戌",
+   "question": "占訟",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "辛卯",
+     "jiang": "後",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "丁亥",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-210",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "雜占",
+   "day_gz": "戊戌",
+   "hour": "寅",
+   "jiang": "戌",
+   "question": null,
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "壬寅",
+     "jiang": "虎",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "戊戌",
+     "jiang": "六",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "甲午",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "no_question"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-056",
+   "source_file": "liuren_duanan_991217.html",
+   "category": null,
+   "day_gz": "戊申",
+   "hour": "申",
+   "jiang": "酉",
+   "question": "占比試弓馬取功名",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "庚戌",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "己酉",
+     "jiang": "常",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "丙午",
+     "jiang": "龍",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-007",
+   "source_file": "liuren_duanan.html",
+   "category": "宅墓",
+   "day_gz": "乙巳",
+   "hour": "亥",
+   "jiang": "戌",
+   "question": "占宅及父母",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "甲辰",
+     "jiang": "陳",
+     "pos": "初"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "sanc_lt2",
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-047",
+   "source_file": "liuren_duanan.html",
+   "category": "前程仕進",
+   "day_gz": null,
+   "hour": "巳",
+   "jiang": "未",
+   "question": "占前程",
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "壬申",
+     "jiang": "虎",
+     "pos": "初"
+    },
+    {
+     "liuqin": "財",
+     "gz": "甲子",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "no_day"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-106",
+   "source_file": "liuren_duanan_991217.html",
+   "category": "終身",
+   "day_gz": "壬子",
+   "hour": "未",
+   "jiang": "卯",
+   "question": null,
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "甲辰",
+     "jiang": "蛇",
+     "pos": "初"
+    },
+    {
+     "liuqin": "財",
+     "gz": "丙午",
+     "jiang": "六",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "戊申",
+     "jiang": "龍",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "no_question"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-126",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "胎產子息",
+   "day_gz": "辛酉",
+   "hour": "午",
+   "jiang": "卯",
+   "question": null,
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "戊午",
+     "jiang": "貴",
+     "pos": "初"
+    },
+    {
+     "liuqin": "財",
+     "gz": "乙卯",
+     "jiang": "六",
+     "pos": "中"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_question",
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-133",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "財產",
+   "day_gz": "庚寅",
+   "hour": "亥",
+   "jiang": "辰",
+   "question": null,
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "甲申",
+     "jiang": "蛇",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "丁亥",
+     "jiang": "六",
+     "pos": "中"
+    },
+    {
+     "liuqin": "財",
+     "gz": "庚寅",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_question",
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-152",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "出行訪謁",
+   "day_gz": "丙辰",
+   "hour": "子",
+   "jiang": "卯",
+   "question": null,
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "庚申",
+     "jiang": "六",
+     "pos": "初"
+    },
+    {
+     "liuqin": null,
+     "gz": "癸亥",
+     "jiang": "貴",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "甲寅",
+     "jiang": "玄",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "no_question"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-188",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "亡盜",
+   "day_gz": "己酉",
+   "hour": "未",
+   "jiang": "酉",
+   "question": "占失婢",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "癸丑",
+     "jiang": "後",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "乙巳",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-201",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "官訟",
+   "day_gz": "乙酉",
+   "hour": "卯",
+   "jiang": "辰",
+   "question": "占訟",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "丁亥",
+     "jiang": "後",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "戊子",
+     "jiang": "貴",
+     "pos": "中"
+    },
+    {
+     "liuqin": "財",
+     "gz": "己丑",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-211",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "雜占",
+   "day_gz": "癸丑",
+   "hour": "戌",
+   "jiang": "酉",
+   "question": "占",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "壬子",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "辛亥",
+     "jiang": "常",
+     "pos": "中"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "庚戌",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-057",
+   "source_file": "liuren_duanan_991217.html",
+   "category": null,
+   "day_gz": "壬午",
+   "hour": "寅",
+   "jiang": "寅",
+   "question": null,
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "乙亥",
+     "jiang": "常",
+     "pos": "初"
+    },
+    {
+     "liuqin": "財",
+     "gz": "壬午",
+     "jiang": "六",
+     "pos": "中"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "丙子",
+     "jiang": "玄",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "no_question"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-008",
+   "source_file": "liuren_duanan.html",
+   "category": "宅墓",
+   "day_gz": "庚辰",
+   "hour": "寅",
+   "jiang": "午",
+   "question": null,
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "庚辰",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "丙子",
+     "jiang": "龍",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "no_question"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-048",
+   "source_file": "liuren_duanan.html",
+   "category": "前程仕進",
+   "day_gz": "丙寅",
+   "hour": "申",
+   "jiang": "亥",
+   "question": "占前程戊申年甲寅月丙寅日亥將申時。（戌亥空亡",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "壬申",
+     "jiang": "六",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "丙寅",
+     "jiang": "玄",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-107",
+   "source_file": "liuren_duanan_991217.html",
+   "category": "終身",
+   "day_gz": "丁亥",
+   "hour": null,
+   "jiang": "辰",
+   "question": "占平生",
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "丙戌",
+     "jiang": "後",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "庚寅",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "bad_hour",
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-127",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "胎產子息",
+   "day_gz": "丁酉",
+   "hour": "子",
+   "jiang": "寅",
+   "question": "占討一歲子過房",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "丁酉",
+     "jiang": "貴",
+     "pos": "初"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "己亥",
+     "jiang": "陰",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "辛丑",
+     "jiang": "常",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-134",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "財產",
+   "day_gz": "己亥",
+   "hour": "酉",
+   "jiang": "寅",
+   "question": null,
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "戊戌",
+     "jiang": "朱",
+     "pos": "中"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "癸卯",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "no_question"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-153",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "出行訪謁",
+   "day_gz": "甲午",
+   "hour": "午",
+   "jiang": "子",
+   "question": "占出行",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "壬寅",
+     "jiang": "後",
+     "pos": "初"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "丙申",
+     "jiang": "龍",
+     "pos": "中"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "壬寅",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-189",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "亡盜",
+   "day_gz": "己未",
+   "hour": "戌",
+   "jiang": "子",
+   "question": "占婢走失",
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "後",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "後",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-202",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "官訟",
+   "day_gz": "己未",
+   "hour": null,
+   "jiang": "卯",
+   "question": "占官事",
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "後",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "後",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "辛酉",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "bad_hour"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-212",
+   "source_file": "liuren_duanan_435398.html",
+   "category": "雜占",
+   "day_gz": "壬子",
+   "hour": "亥",
+   "jiang": "申",
+   "question": "占求酒",
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "戊午",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "壬子",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-058",
+   "source_file": "liuren_duanan_991217.html",
+   "category": null,
+   "day_gz": "戊申",
+   "hour": "子",
+   "jiang": "酉",
+   "question": null,
+   "sanc": [
+    {
+     "liuqin": "財",
+     "gz": "辛亥",
+     "jiang": "常",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "戊申",
+     "jiang": "後",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "no_question"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-009",
+   "source_file": "liuren_duanan.html",
+   "category": "宅墓",
+   "day_gz": "壬寅",
+   "hour": "申",
+   "jiang": null,
+   "question": "占宅",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "庚子",
+     "jiang": "虎",
+     "pos": "初"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "戊戌",
+     "jiang": "龍",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "partial",
+   "issues": [
+    "bad_jiang"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-049",
+   "source_file": "liuren_duanan.html",
+   "category": "前程仕進",
+   "day_gz": "庚戌",
+   "hour": "辰",
+   "jiang": "亥",
+   "question": "占前程",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "庚戌",
+     "jiang": "六",
+     "pos": "初"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "乙巳",
+     "jiang": "常",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "壬子",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": true,
+   "semantic_status": "pass",
+   "issues": [],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-108",
+   "source_file": "liuren_duanan_991217.html",
+   "category": "終身",
+   "day_gz": "辛卯",
+   "hour": "寅",
+   "jiang": null,
+   "question": "占平生",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "己丑",
+     "jiang": "後",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "戊子",
+     "jiang": "陰",
+     "pos": "中"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "bad_jiang",
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  },
+  {
+   "semantic_id": "DUAN-128",
+   "source_file": "liuren_duanan_484620.html",
+   "category": "胎產子息",
+   "day_gz": "丙辰",
+   "hour": "午",
+   "jiang": "午",
+   "question": null,
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "丁巳",
+     "jiang": "空",
+     "pos": "初"
+    },
+    {
+     "liuqin": "財",
+     "gz": "庚申",
+     "jiang": "玄",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "甲寅",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "judgment_present": true,
+   "outcome_marker": false,
+   "semantic_status": "partial",
+   "issues": [
+    "no_question",
+    "no_outcome_marker"
+   ],
+   "features_available": true
+  }
+ ]
+}

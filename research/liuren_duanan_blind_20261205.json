@@ -118,5 +118,7 @@
   193,
   2
  ],
- "protocol": "先在 dev（已知判断与应验）上完成规则冻结；holdout 结果不得在冻结前读取，揭晓后只用于一次性盲测评分。"
+ "protocol": "先在 dev（已知判断与应验）上完成规则冻结；holdout 结果不得在冻结前读取，揭晓后只用于一次性盲测评分。",
+ "deprecated": true,
+ "deprecation_reason": "答案与输入未隔离；DeepSeek已使用大部分案例；dev15/holdout95 不能作为严格盲测。"
 }

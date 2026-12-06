@@ -1,0 +1,6058 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "scope": "Claude 218 与 DeepSeek 213 统一索引；保留异文/不确定字段。",
+  "warning": "不覆盖原始解析；索引仅用于对齐与后续盲测切分。"
+ },
+ "summary": {
+  "claude_n": 218,
+  "deepseek_n": 213,
+  "matched": 35,
+  "claude_only": 183,
+  "deepseek_only": 178,
+  "match_types": {
+   "day_hour_jiang_sanc": 13,
+   "null": 183,
+   "day_hour_jiang_question": 22
+  },
+  "source_note": "Claude 218 来自知命书院 28 章文本；DeepSeek 213 来自 ctext 4 版本 HTML。两者是不同来源/OCR，35 条精确对齐，其余保留为各自异文，不强并。"
+ },
+ "index": [
+  {
+   "index_id": "IDX-0001",
+   "claude_num": 1,
+   "deepseek_id": "DUAN-001",
+   "match_type": "day_hour_jiang_sanc",
+   "raw_head": "韩太守占祈雪，建炎三年己酉岁十一月初四己卯日寅将酉时，（申酉空亡,丑寅落空），铸印，乘轩，知一，励德。六陈",
+   "day_gz": "己卯",
+   "jiang": "寅",
+   "hour": "酉",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "辛巳",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "甲戌",
+     "jiang": "朱",
+     "pos": "中"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "己卯",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "question": "祈雨/占雨",
+   "section": "天時",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan.html",
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0002",
+   "claude_num": 2,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "十二月戊申日子将申时，（寅卯空亡，午未落空），元首，润下，励德，六仪，占晴雨。六朱",
+   "day_gz": "戊申",
+   "jiang": "子",
+   "hour": "申",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "甲辰",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": null,
+     "gz": "壬子",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "question": "祈雨/占雨",
+   "section": "天時",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0003",
+   "claude_num": 3,
+   "deepseek_id": "DUAN-003",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "庚辰日浙江大旱，九月十五日癸丑日辰将辰时，（寅卯空亡，寅卯落空），伏吟，乱首，励德，游子，稼穑，州官占雨。断语遗失。后阴",
+   "day_gz": "癸丑",
+   "jiang": "辰",
+   "hour": "辰",
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "庚戌",
+     "jiang": "虎",
+     "pos": "中"
+    }
+   ],
+   "question": "",
+   "section": "",
+   "judgment_present": false,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan.html",
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0004",
+   "claude_num": 4,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "张九翁戊午生五十一岁，占宅。戊申年九月庚寅日辰将未时。（午未空亡，卯辰落空），元首，元胎。朱六",
+   "day_gz": "庚寅",
+   "jiang": "辰",
+   "hour": "未",
+   "sanc": [
+    {
+     "liuqin": null,
+     "gz": "庚寅",
+     "jiang": "蛇",
+     "pos": "中"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0005",
+   "claude_num": 5,
+   "deepseek_id": "DUAN-005",
+   "match_type": "day_hour_jiang_sanc",
+   "raw_head": "叶助教戊午生五十一岁占宅，戊申年正月辛卯日子将未时。（午未空亡，亥子落空），重审，励德，不备，斫轮，赘婿。龙空",
+   "day_gz": "辛卯",
+   "jiang": "子",
+   "hour": "未",
+   "sanc": [
+    {
+     "liuqin": null,
+     "gz": "辛卯",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "甲申",
+     "jiang": "朱",
+     "pos": "中"
+    },
+    {
+     "liuqin": "父",
+     "gz": "己丑",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan.html",
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0006",
+   "claude_num": 6,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "邵三翁癸亥生，四十六岁，占宅。戊申年八月辛巳日辰将亥时。（申酉空亡，丑寅落空），重审，斩关，励德，不备，斫轮，乱首。六朱",
+   "day_gz": "辛巳",
+   "jiang": "辰",
+   "hour": "亥",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "丁丑",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0007",
+   "claude_num": 7,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "邵秀才癸丑年生五十七岁占宅及父母，己酉年二月乙巳日戌将亥时。（寅卯空亡，丑寅落空），邵秀才名百一，闰月十二日辰时生。六朱",
+   "day_gz": "乙巳",
+   "jiang": "戌",
+   "hour": "亥",
+   "sanc": [],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0008",
+   "claude_num": 8,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "邵巡检癸亥生，四十六岁，占宅。戊申年六月二十七庚辰日午将寅时，（申酉空亡，子丑落空）。元首，润下，不备，励德，闭口。六陈",
+   "day_gz": "庚辰",
+   "jiang": "午",
+   "hour": "寅",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "庚辰",
+     "jiang": "玄",
+     "pos": "初"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0009",
+   "claude_num": 9,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "任三翁庚午生三十九岁占宅，戊申年十一月壬寅日丑将申时，（辰巳空亡，酉戌落空），知一，退茹，斩关。空虎",
+   "day_gz": "壬寅",
+   "jiang": "丑",
+   "hour": "申",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "庚子",
+     "jiang": "虎",
+     "pos": "初"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0010",
+   "claude_num": 10,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "邵伯达占宅基，己酉年十月十五庚寅日寅将酉时，（午未空亡，亥子落空），铸印，知一，蓦越。陈龙",
+   "day_gz": "庚寅",
+   "jiang": "寅",
+   "hour": "酉",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "丙戌",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0011",
+   "claude_num": 11,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "童保仪丁巳生五十二岁占宅，戊申年六月初七丁巳日未将酉时（子丑空亡，戌亥落空），重审，不备，间传，极阴，寡宿，赘婿。虎常",
+   "day_gz": "丁巳",
+   "jiang": "未",
+   "hour": "酉",
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "癸亥",
+     "jiang": "朱",
+     "pos": "中"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0012",
+   "claude_num": 12,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "郑宣义占宅，八月癸丑日巳将丑时，（寅卯空亡，午未落空）渉害，从革。虎常",
+   "day_gz": "癸丑",
+   "jiang": "巳",
+   "hour": "丑",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "己酉",
+     "jiang": "空",
+     "pos": "初"
+    },
+    {
+     "liuqin": null,
+     "gz": "乙巳",
+     "jiang": "朱",
+     "pos": "末"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0013",
+   "claude_num": 13,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "王德卿辛酉生四十八岁占宅，戊申年十月壬子日卯时卯将，（寅卯空亡，寅卯落空），伏吟，励德，三奇，杜传。后阴",
+   "day_gz": "壬子",
+   "jiang": "卯",
+   "hour": "卯",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "辛亥",
+     "jiang": "空",
+     "pos": "初"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0014",
+   "claude_num": 14,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "童得松丁巳生五十三岁占宅，己酉年六月壬戌日未将丑时。（子丑空亡，午未落空），反吟，元胎，励德，斩关。六朱",
+   "day_gz": "壬戌",
+   "jiang": "未",
+   "hour": "丑",
+   "sanc": [],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0015",
+   "claude_num": 15,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "徐八公甲寅生五十五岁占宅，戊申年六月初十癸亥日未将酉时。（子丑空亡，戌亥落空），遥克，蒿矢，间传，不备。蛇贵",
+   "day_gz": "癸亥",
+   "jiang": "未",
+   "hour": "酉",
+   "sanc": [],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0016",
+   "claude_num": 16,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "刘将仕庚午生四十岁占宅，己酉年五月戊申日未将卯时。（寅卯空亡，午未落空），元首，润下，励德，六仪，戊申乃六月朔，因未交小暑，故言五月也。六朱",
+   "day_gz": null,
+   "jiang": "未",
+   "hour": "卯",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "甲辰",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": null,
+     "gz": "壬子",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "day"
+   ]
+  },
+  {
+   "index_id": "IDX-0017",
+   "claude_num": 17,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "何丞务丁巳生五十三岁占宅，己酉年二月戊子日戌将巳时。（午未空亡，亥子落空），重审，铸印，斩关，爱圅得古本作丁未生六十二岁，盖未交生日故也。朱蛇",
+   "day_gz": "戊子",
+   "jiang": "戌",
+   "hour": "巳",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "癸巳",
+     "jiang": "常",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "丙戌",
+     "jiang": "六",
+     "pos": "中"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0018",
+   "claude_num": 18,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "任太公甲午生七十五岁占宅，戊申年正月丙戌日子将辰时。（午未空亡，寅卯落空），弹射，从革。六陈",
+   "day_gz": "丙戌",
+   "jiang": "子",
+   "hour": "辰",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "癸巳",
+     "jiang": "空",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "己丑",
+     "jiang": "朱",
+     "pos": "末"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0019",
+   "claude_num": 19,
+   "deepseek_id": "DUAN-019",
+   "match_type": "day_hour_jiang_sanc",
+   "raw_head": "王解元辛未生三十九岁占宅，己酉年三月癸巳日戌将未时。（午未空亡，酉戌落空），重审，元胎，六仪，斩关。陈龙",
+   "day_gz": "癸巳",
+   "jiang": "戌",
+   "hour": "未",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "甲申",
+     "jiang": "六",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "丁亥",
+     "jiang": "空",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "庚寅",
+     "jiang": "玄",
+     "pos": "末"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan.html",
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0020",
+   "claude_num": 20,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "何宣义丁丑年三十三岁，占宅己酉年三月癸巳日戌将酉时。（午未空亡，未申落空），遥克，蒿矢，连茹，一作辛丑生，爱圅曰：古本作辛丑生，六十九岁二月二十四日卯时生。陈龙",
+   "day_gz": "癸巳",
+   "jiang": "戌",
+   "hour": "酉",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "乙酉",
+     "jiang": "空",
+     "pos": "末"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0021",
+   "claude_num": 21,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "林丞务丙辰生五十四岁占宅，己酉年六月辛卯日午将辰时。（午未空亡，申酉落空），蒿矢，龙战，间传，变盈，佚女。朱六",
+   "day_gz": "辛卯",
+   "jiang": "午",
+   "hour": "辰",
+   "sanc": [],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0022",
+   "claude_num": 22,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "冯修职己卯生三十岁占宅，戊申年五月乙酉日申将卯时。（午未空亡，亥子落空），知一，不备，乱首，蓦越。蛇贵",
+   "day_gz": "乙酉",
+   "jiang": "申",
+   "hour": "卯",
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "癸巳",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0023",
+   "claude_num": 23,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "叶油饼店店主庚戌生五十九岁占宅，戊申年六月戊辰日未将酉时。（戌亥空亡，申酉落空），重审，间传，极阴，龙德。六朱",
+   "day_gz": "戊辰",
+   "jiang": "未",
+   "hour": "酉",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "乙丑",
+     "jiang": "空",
+     "pos": "初"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0024",
+   "claude_num": 24,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "童秀才庚辰生二十九岁占宅，戊申年三月十一日乙未日戌将丑时。（辰巳空亡，丑寅落空），重审，稼穑，励德，游子。虎常",
+   "day_gz": "乙未",
+   "jiang": "戌",
+   "hour": "丑",
+   "sanc": [
+    {
+     "liuqin": null,
+     "gz": "戊戌",
+     "jiang": "朱",
+     "pos": "中"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0025",
+   "claude_num": 25,
+   "deepseek_id": "DUAN-025",
+   "match_type": "day_hour_jiang_sanc",
+   "raw_head": "何七秀才壬申生三十七岁占宅，戊申年二月甲子日亥将午时。（戌亥空亡，卯辰落空）朱蛇",
+   "day_gz": "甲子",
+   "jiang": "亥",
+   "hour": "午",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "甲子",
+     "jiang": "蛇",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "己巳",
+     "jiang": "常",
+     "pos": "中"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan.html",
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0026",
+   "claude_num": 26,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占家宅，戊申年九月甲申日辰将亥时。（午未空亡，亥子落空），比用，铸印。陈龙",
+   "day_gz": "甲申",
+   "jiang": "辰",
+   "hour": "亥",
+   "sanc": [
+    {
+     "liuqin": null,
+     "gz": "丙戌",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0027",
+   "claude_num": 27,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "郁氏女乙酉生五十一岁占宅，丙辰年五月初八日丁亥日申将戌时。（午未空亡，辰巳落空），弹射，间传。虎常",
+   "day_gz": "丁亥",
+   "jiang": "申",
+   "hour": "戌",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "癸巳",
+     "jiang": "常",
+     "pos": "末"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0028",
+   "claude_num": 28,
+   "deepseek_id": "DUAN-028",
+   "match_type": "day_hour_jiang_sanc",
+   "raw_head": "邵三公壬申生三十八岁占宅，己酉年正月壬午日子将子时。（申酉空亡，申酉落空），伏吟，自任，杜传。六陈",
+   "day_gz": "壬午",
+   "jiang": "子",
+   "hour": "子",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "乙亥",
+     "jiang": "常",
+     "pos": "初"
+    },
+    {
+     "liuqin": null,
+     "gz": "壬午",
+     "jiang": "六",
+     "pos": "中"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "丙子",
+     "jiang": "玄",
+     "pos": "末"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan.html",
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0029",
+   "claude_num": 29,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "江文老占家宅七月十五丁酉日午将辰时。（辰巳空亡，午未落空），重审，间传，不备。六朱",
+   "day_gz": "丁酉",
+   "jiang": "午",
+   "hour": "辰",
+   "sanc": [
+    {
+     "liuqin": null,
+     "gz": "丁酉",
+     "jiang": "朱",
+     "pos": "初"
+    }
+   ],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0030",
+   "claude_num": 30,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "徐大夫乙丑生占家宅，戊申年正月丙戌日子将未时。（午未空亡，亥子落空），不备。贵后",
+   "day_gz": "丙戌",
+   "jiang": "子",
+   "hour": "未",
+   "sanc": [
+    {
+     "liuqin": null,
+     "gz": "甲申",
+     "jiang": "六",
+     "pos": "初"
+    }
+   ],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0031",
+   "claude_num": 31,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "郭德占家宅，壬申生三十八岁，己酉年六月甲寅日未将午时。（子丑空亡，丑寅落空），重审，进茹，升阶。空虎",
+   "day_gz": "甲寅",
+   "jiang": "未",
+   "hour": "午",
+   "sanc": [
+    {
+     "liuqin": null,
+     "gz": "丙辰",
+     "jiang": "六",
+     "pos": "初"
+    }
+   ],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0032",
+   "claude_num": 32,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "叶助教丙辰年四月初九日寅时生，五十四岁占家宅，己酉年二月初四癸丑日亥将午时。（寅卯空亡，未申落空），重审。爱圅以历法推之尚是正月节，此与姜伯达占前程之数同，然彼是未将寅时，说见姜伯达课内。空虎",
+   "day_gz": "癸丑",
+   "jiang": "亥",
+   "hour": "寅",
+   "sanc": [
+    {
+     "liuqin": null,
+     "gz": "丙午",
+     "jiang": "蛇",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "辛亥",
+     "jiang": "空",
+     "pos": "中"
+    }
+   ],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0033",
+   "claude_num": 33,
+   "deepseek_id": "DUAN-033",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "童三十四公丙申生七十四岁，占家宅。己酉年戊申日巳将卯时。（寅卯空亡，辰巳落空），重审，间传，向三阳，佚女。虎常",
+   "day_gz": "戊申",
+   "jiang": "巳",
+   "hour": "卯",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "甲辰",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan.html",
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0034",
+   "claude_num": 34,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "汪四六公癸丑生五十七岁占家宅，己酉年壬午日辰将申时。（申酉空亡，辰巳落空），重审，六仪，炎上，励德。六朱",
+   "day_gz": "壬午",
+   "jiang": "辰",
+   "hour": "申",
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "甲戌",
+     "jiang": "虎",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "戊寅",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0035",
+   "claude_num": 35,
+   "deepseek_id": "DUAN-035",
+   "match_type": "day_hour_jiang_sanc",
+   "raw_head": "伊伯廷甲戌生三十六岁占宅，己酉年丙午日卯将申时。（寅卯空亡，酉戌落空），四绝。朱六",
+   "day_gz": "丙午",
+   "jiang": "卯",
+   "hour": "申",
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "壬子",
+     "jiang": "蛇",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "丁未",
+     "jiang": "常",
+     "pos": "中"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan.html",
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0036",
+   "claude_num": 36,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占家宅，正月丁卯日子将卯时。（戌亥空亡，未申落空），遥克，二烦，天网，三交。陈龙",
+   "day_gz": "丁卯",
+   "jiang": "子",
+   "hour": "卯",
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "甲子",
+     "jiang": "蛇",
+     "pos": "初"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "庚午",
+     "jiang": "虎",
+     "pos": "末"
+    }
+   ],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0037",
+   "claude_num": 37,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "时生己酉年四十三岁二月朔占。（寅卯空亡）（辰巳落空）虎常",
+   "day_gz": null,
+   "jiang": null,
+   "hour": null,
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "甲辰",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "day",
+    "hour",
+    "jiang"
+   ]
+  },
+  {
+   "index_id": "IDX-0038",
+   "claude_num": 38,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占宅癸酉日巳将申时。（戌亥空亡，未申落空），渉害，轩盖，三交，二烦，明夷卦像，高盖乘轩之格。朱蛇",
+   "day_gz": "癸酉",
+   "jiang": "巳",
+   "hour": "申",
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "丁卯",
+     "jiang": "朱",
+     "pos": "中"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0039",
+   "claude_num": 39,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占家宅，正月己巳日子将酉时。（戌亥空亡，丑寅落空），重审，元胎，斩关，励德。六朱",
+   "day_gz": "己巳",
+   "jiang": "子",
+   "hour": "酉",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0040",
+   "claude_num": 40,
+   "deepseek_id": "DUAN-040",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "郑三公辛亥年四月一日未时生，五十九岁占坟地，己酉年正月二十三壬寅日子将寅时。（辰巳空亡，寅卯落空），元首，间传，蓦越。以此篇，起一卦问你的事 →本章术语申金太岁丙火",
+   "day_gz": "壬寅",
+   "jiang": "子",
+   "hour": "未",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": false,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0041",
+   "claude_num": 41,
+   "deepseek_id": "DUAN-041",
+   "match_type": "day_hour_jiang_sanc",
+   "raw_head": "徐承务丁未生六十三岁占坟地，己酉年九月癸卯日辰将卯时。（辰巳空亡，巳午落空），重审，进茹，龙战，斩关，寡宿。陈龙",
+   "day_gz": "癸卯",
+   "jiang": "辰",
+   "hour": "卯",
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "甲午",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan.html",
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0042",
+   "claude_num": 42,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "刘秘教占宅，四十一岁己巳命己酉年六月初一戊申日未将酉时。（寅卯空亡，子丑落空），重审，极阴，励德。六朱",
+   "day_gz": "戊申",
+   "jiang": "未",
+   "hour": "酉",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "癸丑",
+     "jiang": "空",
+     "pos": "初"
+    },
+    {
+     "liuqin": null,
+     "gz": "辛亥",
+     "jiang": "常",
+     "pos": "中"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0043",
+   "claude_num": 43,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "郭仲起辛未生三十九岁占宅，己酉年六月甲寅日未将寅时。（子丑空亡，巳午落空），知一，度厄，铸印，孤辰。陈龙",
+   "day_gz": "甲寅",
+   "jiang": "未",
+   "hour": "寅",
+   "sanc": [
+    {
+     "liuqin": null,
+     "gz": "壬戌",
+     "jiang": "六",
+     "pos": "末"
+    }
+   ],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0044",
+   "claude_num": 44,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "应贡元丁卯生四十二岁占前程，戊申年六月丁丑日午将未时。（申酉空亡，未申落空），退茹，重审。空虎",
+   "day_gz": "丁丑",
+   "jiang": "午",
+   "hour": "未",
+   "sanc": [
+    {
+     "liuqin": "鬼",
+     "gz": "丙子",
+     "jiang": "蛇",
+     "pos": "初"
+    }
+   ],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0045",
+   "claude_num": 45,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "何秀才己未生五十一岁占应试，己酉年正月庚辰日子将酉时。（申酉空亡，亥子落空），弹射，元胎。爱圅曰：古本作何省干，己未闰月十三日丑时生。朱六",
+   "day_gz": "庚辰",
+   "jiang": "子",
+   "hour": "酉",
+   "sanc": [
+    {
+     "liuqin": null,
+     "gz": "戊寅",
+     "jiang": "虎",
+     "pos": "初"
+    }
+   ],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0046",
+   "claude_num": 46,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "应秀才占前程，亦得此课。爱圅曰：应秀才虽同得此课，而月将必不同，故所断亦异。古本己酉正月并无应秀才课也。朱六",
+   "day_gz": null,
+   "jiang": null,
+   "hour": null,
+   "sanc": [
+    {
+     "liuqin": null,
+     "gz": "戊寅",
+     "jiang": "虎",
+     "pos": "初"
+    }
+   ],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "day",
+    "hour",
+    "jiang"
+   ]
+  },
+  {
+   "index_id": "IDX-0047",
+   "claude_num": 47,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "徐将仕辛卯生十八岁占前程，戊申年六月戊辰日未将巳时。（戌亥空亡，子丑落空），重审，间传，失女，渉三渊，徐将仕生于辛卯年三月三十日巳时。虎常",
+   "day_gz": null,
+   "jiang": "未",
+   "hour": "巳",
+   "sanc": [
+    {
+     "liuqin": "子",
+     "gz": "壬申",
+     "jiang": "虎",
+     "pos": "初"
+    }
+   ],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "day"
+   ]
+  },
+  {
+   "index_id": "IDX-0048",
+   "claude_num": 48,
+   "deepseek_id": "DUAN-048",
+   "match_type": "day_hour_jiang_sanc",
+   "raw_head": "徐教授戊子生二十一岁占前程戊申年甲寅月丙寅日亥将申时。（戌亥空亡，丑寅落空），重审，进退，不备。朱蛇",
+   "day_gz": "丙寅",
+   "jiang": "亥",
+   "hour": "申",
+   "sanc": [
+    {
+     "liuqin": null,
+     "gz": "壬申",
+     "jiang": "六",
+     "pos": "初"
+    },
+    {
+     "liuqin": "父",
+     "gz": "丙寅",
+     "jiang": "玄",
+     "pos": "末"
+    }
+   ],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan.html",
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0049",
+   "claude_num": 49,
+   "deepseek_id": "DUAN-049",
+   "match_type": "day_hour_jiang_sanc",
+   "raw_head": "杨秀才辛未生三十九岁占前程，己酉年二月庚戌日亥将辰时。（寅卯空亡，酉戌落空），比用，芜淫。贵后",
+   "day_gz": "庚戌",
+   "jiang": "亥",
+   "hour": "辰",
+   "sanc": [
+    {
+     "liuqin": "父",
+     "gz": "庚戌",
+     "jiang": "六",
+     "pos": "初"
+    },
+    {
+     "liuqin": "鬼",
+     "gz": "乙巳",
+     "jiang": "常",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "壬子",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan.html",
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0050",
+   "claude_num": 50,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "应秀才本命酉占前程己卯日午将丑时。以此篇，起一卦问你的事 →本章术语空亡禄神白虎",
+   "day_gz": "己卯",
+   "jiang": "午",
+   "hour": "丑",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": false,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0051",
+   "claude_num": 51,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "叶助教四十五岁占前程，戊寅日申将未时。（申酉空亡，酉戌落空），重审，进茹。空虎",
+   "day_gz": "戊寅",
+   "jiang": "申",
+   "hour": "未",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "庚辰",
+     "jiang": "六",
+     "pos": "初"
+    }
+   ],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0052",
+   "claude_num": 52,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "伊秀才戊辰生四十一岁占科试，戊申年癸亥日未将巳时。（子丑空亡，寅卯落空），渉害，不备，间传，励德，出户。六陈",
+   "day_gz": "癸亥",
+   "jiang": "未",
+   "hour": "巳",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0053",
+   "claude_num": 53,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "应寺簿甲戌生三十六岁占前程，己酉年七月丁丑日午将辰时。（申酉空亡，戌亥落空），重审，间传，凝阴，孤寡。六朱",
+   "day_gz": "丁丑",
+   "jiang": "午",
+   "hour": "辰",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0054",
+   "claude_num": 54,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "马知丞一作宋冯丞戊辰生四十二岁，占升迁。己酉年十月丙子日卯将丑时。（，申酉空亡，戌亥落空），重审，间传，励德，登三天。蛇贵",
+   "day_gz": "丙子",
+   "jiang": "卯",
+   "hour": "丑",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "壬午",
+     "jiang": "六",
+     "pos": "中"
+    }
+   ],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0055",
+   "claude_num": 55,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "赵将仕丁巳生一十二岁占武试，戊申年十二月庚辰日子将子时。（申酉空亡，申酉落空），伏吟，自任，元胎，赵生于丁巳年六月七日亥时。蛇贵",
+   "day_gz": null,
+   "jiang": "子",
+   "hour": "子",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "day",
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0056",
+   "claude_num": 56,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "邹大官人庚辰生三十岁占比试弓马取功名，己酉年四月初一戊申日酉将申时。（寅卯空亡，卯辰落空），昂星，转蓬。空虎",
+   "day_gz": "戊申",
+   "jiang": "酉",
+   "hour": "申",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "庚戌",
+     "jiang": "玄",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "己酉",
+     "jiang": "常",
+     "pos": "中"
+    }
+   ],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0057",
+   "claude_num": 57,
+   "deepseek_id": "DUAN-057",
+   "match_type": "day_hour_jiang_sanc",
+   "raw_head": "龚县尉辛巳生十二九岁，占前程。己酉年十月壬午日寅将寅时，（申酉空亡，申酉落空），伏吟，自任，杜传。六陈",
+   "day_gz": "壬午",
+   "jiang": "寅",
+   "hour": "寅",
+   "sanc": [
+    {
+     "liuqin": "兄",
+     "gz": "乙亥",
+     "jiang": "常",
+     "pos": "初"
+    },
+    {
+     "liuqin": null,
+     "gz": "壬午",
+     "jiang": "六",
+     "pos": "中"
+    },
+    {
+     "liuqin": "兄",
+     "gz": "丙子",
+     "jiang": "玄",
+     "pos": "末"
+    }
+   ],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan_991217.html",
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0058",
+   "claude_num": 58,
+   "deepseek_id": "DUAN-058",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "郭巡辖本命寅，行年酉，占赴任，己酉年戊申日酉将子时。（寅卯空亡，亥子落空），元胎，比用，不备。郭生戊寅年六月十三日子时，三十二岁四月初一占。以此篇，起一卦问你的事 →本章术语空亡七杀驿马",
+   "day_gz": "戊申",
+   "jiang": "酉",
+   "hour": "子",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": false,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan_991217.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0059",
+   "claude_num": 59,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "徐学士戊辰年正月初四日寅时生，行年四十一岁，占前程。戊申年二月甲子日亥将巳时。（戌亥空亡，寅卯落空），反吟，元胎，渉害。蛇贵",
+   "day_gz": "甲子",
+   "jiang": "亥",
+   "hour": "寅",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0060",
+   "claude_num": 60,
+   "deepseek_id": "DUAN-060",
+   "match_type": "day_hour_jiang_sanc",
+   "raw_head": "谢省元乙丑生四十五岁岁占赴省试，己酉年九月甲子日卯将寅时。（戌亥空亡，亥子落空），重审，进茹。贵后",
+   "day_gz": "甲子",
+   "jiang": "卯",
+   "hour": "寅",
+   "sanc": [
+    {
+     "liuqin": null,
+     "gz": "戊辰",
+     "jiang": "六",
+     "pos": "初"
+    },
+    {
+     "liuqin": "子",
+     "gz": "己巳",
+     "jiang": "朱",
+     "pos": "中"
+    },
+    {
+     "liuqin": "子",
+     "gz": "庚午",
+     "jiang": "蛇",
+     "pos": "末"
+    }
+   ],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan_991217.html",
+   "uncertain": []
+  },
+  {
+   "index_id": "IDX-0061",
+   "claude_num": 61,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "赵公占子国子监试，其子戊子年正月十三日酉时生二十二岁，己酉年辛巳日子将亥时。（申酉空亡，酉戌落空），遥克，蒿矢，进茹。龙空",
+   "day_gz": "辛巳",
+   "jiang": "子",
+   "hour": "酉",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0062",
+   "claude_num": 62,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "邵二十一公占孙前程，同此数。邵公系癸巳年四月十二日丑时生，七十六岁，其孙二十二岁爱圅按邵公之年岁当是戊申年占，其孙乃丁亥命也龙空",
+   "day_gz": null,
+   "jiang": null,
+   "hour": "丑",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "day",
+    "jiang",
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0063",
+   "claude_num": 63,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "何知丞丙寅二月三日酉时生，四十三岁，占赴任，戊申年十二月癸丑日丑将未时。（寅卯空亡，申酉落空），反吟，稼穑，励德，游子。虎常",
+   "day_gz": "癸丑",
+   "jiang": "丑",
+   "hour": "酉",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0064",
+   "claude_num": 64,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "",
+   "day_gz": null,
+   "jiang": null,
+   "hour": null,
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "day",
+    "hour",
+    "jiang",
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0065",
+   "claude_num": 65,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "施主簿乙亥年七月初二日亥时生，三十四岁，占前程。戊申年九月十五丙申日辰将丑时。（辰巳空亡，未申落空），重审，元胎，不备，赘婿。贵后",
+   "day_gz": "丙申",
+   "jiang": "辰",
+   "hour": "亥",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0066",
+   "claude_num": 66,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "邵梓材戊寅三月初一辰时生，三十一岁，占前程。戊申年九月二十一壬寅日辰将酉时。（辰巳空亡，亥子落空），重审，六仪，四绝。朱蛇",
+   "day_gz": "壬寅",
+   "jiang": "辰",
+   "hour": "辰",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0067",
+   "claude_num": 67,
+   "deepseek_id": "DUAN-066",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "邓省干癸未年十月初七申时生二十六岁，戊申年九月二十一壬寅日辰将未时（辰巳空亡，丑寅落空），元首，元胎，不备，寡宿。占前程。朱蛇",
+   "day_gz": "壬寅",
+   "jiang": "辰",
+   "hour": "申",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan_991217.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0068",
+   "claude_num": 68,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "江司户辛未年十二月廿一日午时生，三十八岁，戊申年十月戊午日卯将寅时，（子丑空亡，寅丑落空）,别责，不备，六仪，占官职。空虎",
+   "day_gz": "戊午",
+   "jiang": "卯",
+   "hour": "午",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0069",
+   "claude_num": 69,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "冯机宜丁亥生二十三岁占前程，己酉年十一月丙子日卯将戌时，（申酉空亡，丑寅落空），重审，铸印，不备。爱圅曰：当是寅将酉时，不然即非十一月也。朱六",
+   "day_gz": "丙子",
+   "jiang": "卯",
+   "hour": "戌",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0070",
+   "claude_num": 70,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "刘运干丁卯生四十二岁占前程，戊申年十月乙卯日卯将未时。（子丑空亡，申酉落空），元首，曲直，佚女。朱六",
+   "day_gz": "乙卯",
+   "jiang": "卯",
+   "hour": "未",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0071",
+   "claude_num": 71,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "郑子云乙亥生三十四岁，占前程。戊申年十月乙卯日卯将辰时。（子丑空亡，亥子落空），重审，退茹，三奇。龙空",
+   "day_gz": "乙卯",
+   "jiang": "卯",
+   "hour": "辰",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0072",
+   "claude_num": 72,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "何上舍乙巳年八月二十日午时生，四十岁，占前程，戊申年十月辛酉日卯将未时。（子丑空亡，申酉落空），知一，从革。陈六",
+   "day_gz": "辛酉",
+   "jiang": "卯",
+   "hour": "午",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0073",
+   "claude_num": 73,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "童七秀才壬申生三十七岁，占前程，戊申年六月丁巳日未将未时。（子丑空亡，子丑落空），伏吟，元胎，励德。虎常",
+   "day_gz": "丁巳",
+   "jiang": "未",
+   "hour": "未",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0074",
+   "claude_num": 74,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "",
+   "day_gz": null,
+   "jiang": null,
+   "hour": null,
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "day",
+    "hour",
+    "jiang",
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0075",
+   "claude_num": 75,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "徐通判戊午生五十一岁占赴任及前程，戊申年十二月壬辰日丑将午时。（午未空亡，丑寅落空），知一，不备，孤辰。陈六",
+   "day_gz": "壬辰",
+   "jiang": "丑",
+   "hour": "午",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0076",
+   "claude_num": 76,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "钱通判丁巳生五十三岁占前程，己酉年正月庚辰日子将巳时，（申酉空亡，卯辰落空），渉害，绝嗣，蓦越。古本作十一月二十一日丑时生贵后",
+   "day_gz": "庚辰",
+   "jiang": "子",
+   "hour": "巳",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0077",
+   "claude_num": 77,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "时监院庚午生四十岁占谋动迁转，己酉年正月辛巳日子将酉时。（申酉空亡，亥子落空），虎常",
+   "day_gz": "辛巳",
+   "jiang": "子",
+   "hour": "酉",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0078",
+   "claude_num": 78,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "",
+   "day_gz": null,
+   "jiang": null,
+   "hour": null,
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "day",
+    "hour",
+    "jiang",
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0079",
+   "claude_num": 79,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "欧阳秘教戊寅生三十三岁占秋试，己酉年六月己卯日午将戌时。（申酉空亡，辰巳落空），渉害，曲直，佚女，不备，魄化，飞魂。空虎",
+   "day_gz": "己卯",
+   "jiang": "午",
+   "hour": "戌",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0080",
+   "claude_num": 80,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "徐秀才丙子生三十四岁占秋试，己酉年壬戌日亥将申时。（子丑空亡，辰卯落空），遥克，蒿矢，稼穑，励德，芜淫。古本作十一月十六日寅时生。陈龙",
+   "day_gz": "壬戌",
+   "jiang": "亥",
+   "hour": "申",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0081",
+   "claude_num": 81,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "何知录丁丑生三十一岁占前程，戊申年五月丙戌日申将未时。（午未空亡，未申落空），进茹，重审，三奇。陈六",
+   "day_gz": "丙戌",
+   "jiang": "申",
+   "hour": "未",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0082",
+   "claude_num": 82,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "童七占前程乙未日戌将巳时，（辰巳空亡，酉戌落空），知一，铸印，度厄，励德。以此篇，起一卦问你的事 →本章术语空亡孤辰自刑",
+   "day_gz": "乙未",
+   "jiang": "戌",
+   "hour": "巳",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": false,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0083",
+   "claude_num": 83,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "盖判院辛未生三十九岁，占前程。己酉年五月壬子日未将子时。（寅卯空亡，酉戌落空），重审，四绝，佚女。朱蛇",
+   "day_gz": "壬子",
+   "jiang": "未",
+   "hour": "子",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0084",
+   "claude_num": 84,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "应解元辛未生三十八岁占前程，戊申年戊寅日子将午时。（申酉空亡，寅卯落空），反吟，无依，元胎，度厄。龙空",
+   "day_gz": "戊寅",
+   "jiang": "子",
+   "hour": "午",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0085",
+   "claude_num": 85,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "方县尉己卯生占前程，庚戌年戊寅日申将辰时。（申酉空亡，子丑落空），昂星，虎视，三光，转蓬，励德。爱圅见古本作己酉年五月初一日辰时占。六朱",
+   "day_gz": "戊寅",
+   "jiang": "申",
+   "hour": "辰",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0086",
+   "claude_num": 86,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "仪上舍占前程，辛巳日申将寅时。（申酉空亡，寅卯落空），反吟，无依。朱蛇",
+   "day_gz": "辛巳",
+   "jiang": "申",
+   "hour": "寅",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0087",
+   "claude_num": 87,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "毛主薄乙亥生三十四岁占前程，戊申年五月初四丁亥日申将午时。（午未空亡，申酉落空），重审，间传，极阴。六朱",
+   "day_gz": "丁亥",
+   "jiang": "申",
+   "hour": "午",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0088",
+   "claude_num": 88,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "王法司乙亥生三十四岁占前程，戊申年六月甲寅日未将戌时。（子丑空亡，酉戌落空），八专，寡宿，闭口。陈六",
+   "day_gz": "甲寅",
+   "jiang": "未",
+   "hour": "戌",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0089",
+   "claude_num": 89,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "赵监务丁丑生三十二岁占赴任，戊申年辛巳日子将辰时。（申酉空亡，辰巳落空），元首，炎上，爱圅曰：己酉正月初二日占，未交春，仍作戊申年。赵生于丁丑年九月十日丑时。陈六",
+   "day_gz": "辛巳",
+   "jiang": "子",
+   "hour": "辰",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0090",
+   "claude_num": 90,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "赵知县丁巳生五十二岁在任占前程，戊申年十一月乙未日寅将未时。（辰巳空亡）后阴",
+   "day_gz": "乙未",
+   "jiang": "寅",
+   "hour": "未",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0091",
+   "claude_num": 91,
+   "deepseek_id": "DUAN-090",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "韩省干乙亥生，三十四岁，占赴任及岁中事。己酉元旦庚辰日子将亥时。（申酉空亡，酉戌落空），蒿矢，进茹，丽明。己酉元旦尚未交春，仍作戊申年占。贵后",
+   "day_gz": "庚辰",
+   "jiang": "子",
+   "hour": "亥",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan_991217.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0092",
+   "claude_num": 92,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "伊知县丙寅生四十四岁占赴任及前程，己酉年六月癸亥日未将亥时。（子丑空亡，申酉落空），渉害，曲直，励德。六月十六日占。蛇贵",
+   "day_gz": "癸亥",
+   "jiang": "未",
+   "hour": "亥",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0093",
+   "claude_num": 93,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "童巡检丁卯生四十三岁占前程，己酉年八月丁未日午将子时。（寅卯空亡，申酉落空），反吟，八专，井栏射，励德。六陈",
+   "day_gz": "丁未",
+   "jiang": "午",
+   "hour": "子",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0094",
+   "claude_num": 94,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "应汝言癸巳生二十九岁占前程，己酉年丁未日卯将寅时。（寅卯空亡，卯辰落空），重审，进茹。朱蛇",
+   "day_gz": "丁未",
+   "jiang": "卯",
+   "hour": "寅",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0095",
+   "claude_num": 95,
+   "deepseek_id": "DUAN-094",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "姜子安壬申年三十八岁己酉年己酉日卯将子时。（寅卯空亡，巳午落空），蒿矢，斩关。后阴",
+   "day_gz": "己酉",
+   "jiang": "卯",
+   "hour": "子",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan_991217.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0096",
+   "claude_num": 96,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "童知丞乙亥生三十五岁占在任吉凶，己酉年十一月己卯日寅将丑时。（申酉空亡，酉戌落空），重审，进茹，斩关。蛇贵",
+   "day_gz": "己卯",
+   "jiang": "寅",
+   "hour": "丑",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0097",
+   "claude_num": 97,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "赵主簿丙子生三十四岁占前程，己酉年辛亥日卯将巳时。（寅卯空亡，子丑落空），元首，间传，顾祖。以此篇，起一卦问你的事 →本章术语空亡六害干支",
+   "day_gz": "辛亥",
+   "jiang": "卯",
+   "hour": "巳",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": false,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0098",
+   "claude_num": 98,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "",
+   "day_gz": null,
+   "jiang": null,
+   "hour": null,
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "day",
+    "hour",
+    "jiang",
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0099",
+   "claude_num": 99,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "李大夫占忧银网事，巩罢官，己丑年十二月甲子日子将戌时。（戌亥空亡，子丑落空），重审，不备，斩关，狡童，登三天。后阴",
+   "day_gz": "甲子",
+   "jiang": "子",
+   "hour": "戌",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0100",
+   "claude_num": 100,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "姜伯达丁卯生四十三岁占前程，己酉年六月初六日癸丑日未将寅时。（寅卯空亡，未申落空），重审课，此课与叶助教占宅课相同，然彼是亥将午时，故邵公之断语不同。今将宋本改正，程氏爱圅识。陈六",
+   "day_gz": "癸丑",
+   "jiang": "未",
+   "hour": "寅",
+   "sanc": [],
+   "question": "宅/墓地",
+   "section": "宅墓",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0101",
+   "claude_num": 101,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "冯干办丁卯年八月十七日辰时生，占前程，民政局酉年正月甲午日子将午时。（辰巳空亡，戌亥落空），反吟，无依，渉害，元胎。蛇贵",
+   "day_gz": "甲午",
+   "jiang": "子",
+   "hour": "辰",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0102",
+   "claude_num": 102,
+   "deepseek_id": "DUAN-101",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "邓十八官人乙酉年二月十二日亥时生，占漕试，己酉年四月初一戊申日酉将丑时。（寅卯空亡，戌亥落空），润下，斩关。虎常",
+   "day_gz": "戊申",
+   "jiang": "酉",
+   "hour": "亥",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan_991217.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0103",
+   "claude_num": 103,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "刘干运丙寅生四十四岁占前程，己酉年六月戊申日未将寅时。（寅卯空亡，未申落空），元首，斩关。陈龙",
+   "day_gz": "戊申",
+   "jiang": "未",
+   "hour": "寅",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0104",
+   "claude_num": 104,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "何三公丙午生六十三岁占终身，戊申年六月丙寅日未将寅时。（戌亥空亡，卯辰落空），比用，乘轩，铸印，察微。朱六",
+   "day_gz": "丙寅",
+   "jiang": "未",
+   "hour": "寅",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0105",
+   "claude_num": 105,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "袁知镇癸酉命三十六岁占终身，戊申年十一月戊戌日丑将卯时。（辰巳空亡，寅卯落空），重审，励德，极阴。六陈",
+   "day_gz": "戊戌",
+   "jiang": "丑",
+   "hour": "卯",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0106",
+   "claude_num": 106,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "王解元辛丑年九月二十八日辰时生，六十八岁戊申年正月丁亥日子将寅时，（午未空亡，辰巳落空），弹射，间传，占终身。虎常",
+   "day_gz": "丁亥",
+   "jiang": "子",
+   "hour": "辰",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0107",
+   "claude_num": 107,
+   "deepseek_id": "DUAN-106",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "邵木匠乙丑年六月六日未时生，四十四岁占本身。戊申十一月一日壬子日卯将丑时。（寅卯空亡，辰巳落空），重审，励德，间传，六仪，佚女，登三天。龙空",
+   "day_gz": "壬子",
+   "jiang": "卯",
+   "hour": "未",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan_991217.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0108",
+   "claude_num": 108,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "傅清卿壬申年三十八岁占平生，己酉年丁亥日辰将丑时。（午未空亡，酉戌落空），昂星，斩关，炎上。贵后",
+   "day_gz": "丁亥",
+   "jiang": "辰",
+   "hour": "丑",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0109",
+   "claude_num": 109,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "叶七秀才丁卯生四十二岁占平生，戊申年十二月辛卯日丑将寅时。（午未空亡，巳午落空），重审，天狱，励德。六陈",
+   "day_gz": "辛卯",
+   "jiang": "丑",
+   "hour": "寅",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0110",
+   "claude_num": 110,
+   "deepseek_id": "DUAN-109",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "傅大禄己巳生四十岁，占平生。己酉年正月十五甲午日子将卯时。（辰巳空亡，丑寅落空），遥克，蒿矢，元胎，傅生于十一月初三日午时。朱六",
+   "day_gz": "甲午",
+   "jiang": "子",
+   "hour": "卯",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan_991217.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0111",
+   "claude_num": 111,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "王知县己未生五十岁占身位，戊申年四月甲申日申将丑时。（午未空亡，丑寅落空），知一，罗网，铸印。空虎",
+   "day_gz": "甲申",
+   "jiang": "申",
+   "hour": "丑",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0112",
+   "claude_num": 112,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "何子重辛酉生四十八岁占平生，己酉年正月十五日甲午子将卯时。（辰巳空亡，丑寅落空），遥克，蒿矢，元胎。以此篇，起一卦问你的事 →本章术语空亡干支戊土",
+   "day_gz": null,
+   "jiang": "子",
+   "hour": "卯",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": false,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "day",
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0113",
+   "claude_num": 113,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "姜子庚午生四十岁占向后如何，己酉年己酉日卯将丑时。（寅卯空亡，辰巳落空），元首，不备，间传，闭口，出户。贵后",
+   "day_gz": "己酉",
+   "jiang": "卯",
+   "hour": "丑",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0114",
+   "claude_num": 114,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "颜孔目甲子生四十六岁占平生，己酉年己未日卯将寅时。（子丑空亡，丑寅落空），八专，帷簿。蛇贵",
+   "day_gz": "己未",
+   "jiang": "卯",
+   "hour": "寅",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0115",
+   "claude_num": 115,
+   "deepseek_id": "DUAN-114",
+   "match_type": "day_hour_jiang_sanc",
+   "raw_head": "宣和三年十二月二十七丁巳日子将申时，（子丑空亡，辰巳落空），重审，从革。丁丑人二十五岁占终身。蛇贵",
+   "day_gz": "丁巳",
+   "jiang": "子",
+   "hour": "申",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan_991217.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0116",
+   "claude_num": 116,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占终身戊申年正月初一丙戌日子将未时，知一，斩关，不备。乙亥生三十四岁。贵后",
+   "day_gz": "丙戌",
+   "jiang": "子",
+   "hour": "未",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0117",
+   "claude_num": 117,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "或占平生，二月壬午日亥将酉时。（申酉空亡，戌亥落空），重审，间传，励德，九丑。六陈",
+   "day_gz": "壬午",
+   "jiang": "亥",
+   "hour": "酉",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0118",
+   "claude_num": 118,
+   "deepseek_id": "DUAN-116",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "徐成局辛亥正月初一日子时生，占向后如何。己酉初一己卯日戌将寅时，（申酉空亡，辰巳落空），渉害，曲直，佚女，不备，魄化，飞魂。三十九岁。空虎",
+   "day_gz": "己卯",
+   "jiang": "戌",
+   "hour": "子",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan_484620.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0119",
+   "claude_num": 119,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "韩监仓修职癸酉生三十七岁占平生，己酉年六月十五壬戌日未将巳时。（子丑空亡，寅卯落空），重审，间传，励德，向三阳。六陈",
+   "day_gz": "壬戌",
+   "jiang": "未",
+   "hour": "巳",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0120",
+   "claude_num": 120,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "刘监仓庚午生四十岁占年内事，己酉年正月庚辰日子将寅时。以此篇，起一卦问你的事 →本章术语空亡酉金亥水",
+   "day_gz": "庚辰",
+   "jiang": "子",
+   "hour": "寅",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": false,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0121",
+   "claude_num": 121,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "唐丞务占一年事，戊申年庚辰日子将子时。（申酉空亡，申酉落空），伏吟，自任。蛇贵",
+   "day_gz": "庚辰",
+   "jiang": "子",
+   "hour": "子",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0122",
+   "claude_num": 122,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "祝省元占婚，男戊辰生四十二岁，女己丑生二十一岁，己酉年二月己卯日戌将辰时。（申酉空亡，寅卯落空），反吟，无依，三交，九丑。爱圅按：断语中有血支在卯一言，则当是三月占，盖血支正月在丑，顺行十二支也。贵后",
+   "day_gz": "己卯",
+   "jiang": "戌",
+   "hour": "辰",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0123",
+   "claude_num": 123,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "孔七公戊午生五十二岁占婚，己酉年十月癸巳日寅将亥时。（午未空亡，酉戌落空），重审，元胎，六仪，斩关。空虎",
+   "day_gz": "癸巳",
+   "jiang": "寅",
+   "hour": "亥",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0124",
+   "claude_num": 124,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "李二伯乙酉生二十五岁占成亲，己酉年十月庚子日寅将未时。（辰巳空亡，亥子落空），知一，比用。贵后",
+   "day_gz": "庚子",
+   "jiang": "寅",
+   "hour": "未",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0125",
+   "claude_num": 125,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "白生占产妇，四十三岁，妻二十三岁，己酉年九月庚申日卯将寅时。（子丑空亡，丑寅落空），八专，帷簿，三奇。贵后",
+   "day_gz": "庚申",
+   "jiang": "卯",
+   "hour": "寅",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0126",
+   "claude_num": 126,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "翁秀才占子息，二月丙申日戌将亥时。（辰巳空亡，卯辰落空），元首，退茹，斩关。陈六",
+   "day_gz": "丙申",
+   "jiang": "戌",
+   "hour": "亥",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0127",
+   "claude_num": 127,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "何解元癸酉生三十六岁占子嗣，戊申年己未日巳将卯时。（子丑空亡，寅卯落空），陈六",
+   "day_gz": "己未",
+   "jiang": "巳",
+   "hour": "卯",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0128",
+   "claude_num": 128,
+   "deepseek_id": "DUAN-071",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "季官人己卯生三十一岁，占过房子息。己酉年九月十六辛酉日卯将午时。（子丑空亡，酉戌落空），元首，高盖，励德，三交。六朱",
+   "day_gz": "辛酉",
+   "jiang": "卯",
+   "hour": "午",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan_991217.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0129",
+   "claude_num": 129,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "郭彦和壬午生二十八岁占讨一岁子过房，己酉年十月二十二丁酉日寅将子时。（辰巳空亡，午未落空），重审，间传，不备，赘婿。以此篇，起一卦问你的事 →本章术语空亡伏吟反吟",
+   "day_gz": "丁酉",
+   "jiang": "寅",
+   "hour": "子",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": false,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0130",
+   "claude_num": 130,
+   "deepseek_id": "DUAN-128",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "某丁亥生，占产。七月丙辰日午将午时。（子丑空亡，子丑落空），伏吟，斩关，励德。虎常",
+   "day_gz": "丙辰",
+   "jiang": "午",
+   "hour": "午",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan_484620.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0131",
+   "claude_num": 131,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占产七月乙丑日午将申时。（戌亥空亡，申酉落空），重审，间传，时遁。勾龙",
+   "day_gz": "乙丑",
+   "jiang": "午",
+   "hour": "申",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0132",
+   "claude_num": 132,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "章监税庚午生三十九岁占财产，戊申年三月十一乙未日戌时丑将。（辰巳空亡，丑寅落空），重审，稼穑，励德，游子。虎常",
+   "day_gz": "乙未",
+   "jiang": "丑",
+   "hour": "戌",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0133",
+   "claude_num": 133,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "邹七丞务戊寅生三十二岁占求财，己酉年癸巳日寅将丑时。（午未空亡），遥克，连茹。陈龙",
+   "day_gz": "癸巳",
+   "jiang": "寅",
+   "hour": "丑",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0134",
+   "claude_num": 134,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "林子成占平生养息，三月乙亥日戌将午时。（申酉空亡，子丑落空），重审，曲直。朱蛇",
+   "day_gz": "乙亥",
+   "jiang": "戌",
+   "hour": "午",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0135",
+   "claude_num": 135,
+   "deepseek_id": "DUAN-133",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "张公癸卯十月初四亥时生，六十六岁，占店业。戊申年九月初九日庚寅日辰将丑时。（午未空亡，酉戌落空），重审，元胎，六仪。朱六",
+   "day_gz": "庚寅",
+   "jiang": "辰",
+   "hour": "亥",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan_484620.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0136",
+   "claude_num": 136,
+   "deepseek_id": "DUAN-134",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "曹八秀才戊辰生四十二岁，占开店。己酉年十月己亥日寅将酉时。（辰巳空亡，酉戌落空），知一，铸印，斩关，励德。六陈",
+   "day_gz": "己亥",
+   "jiang": "寅",
+   "hour": "酉",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan_484620.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0137",
+   "claude_num": 137,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "张克用商人占远方买卖，己未日酉将亥时。（子丑空亡，寅卯落空），八专，独足。陈六",
+   "day_gz": "己未",
+   "jiang": "酉",
+   "hour": "亥",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0138",
+   "claude_num": 138,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "曹八秀才癸酉生三十七岁占进屋，己酉年十月二十五庚子日寅将未时。（辰巳空亡，亥子落空），知一，比用。贵后",
+   "day_gz": "庚子",
+   "jiang": "寅",
+   "hour": "未",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0139",
+   "claude_num": 139,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "水四哥占求财，己酉年十月壬寅日寅将申时。（辰巳空亡，戌亥落空），反吟，元胎。虎常",
+   "day_gz": "壬寅",
+   "jiang": "寅",
+   "hour": "申",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0140",
+   "claude_num": 140,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "刘五官己巳生四十七岁占店，乙卯年十月戊寅日寅将丑时。（申酉空亡，酉戌落空），重审，进茹。贵后",
+   "day_gz": "戊寅",
+   "jiang": "寅",
+   "hour": "丑",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0141",
+   "claude_num": 141,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "甲申生人三十三岁占求财，丙辰年五月十八日丁酉日申将未时。（辰巳空亡，巳午落空），知一，进茹，斩关。常玄",
+   "day_gz": "丁酉",
+   "jiang": "申",
+   "hour": "未",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0142",
+   "claude_num": 141,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "己巳生人四十八岁占求财，丙辰年六月甲寅日巳将亥时。（子丑空亡，午未落空），反吟，元胎，六仪。龙空",
+   "day_gz": "甲寅",
+   "jiang": "巳",
+   "hour": "亥",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0143",
+   "claude_num": 142,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "钱三郎甲戌生三十六岁占开店，己酉年丙戌日辰将寅时。（午未空亡，申酉落空），重审，间传。六朱",
+   "day_gz": "丙戌",
+   "jiang": "辰",
+   "hour": "寅",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0144",
+   "claude_num": 143,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "王县丞丙寅生四十三岁占官职，戊申年五月初一甲申日申将巳时。（午未空亡，酉戌落空），重审，元胎。空虎",
+   "day_gz": "甲申",
+   "jiang": "申",
+   "hour": "巳",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0145",
+   "claude_num": 144,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "汪五公丁未生六十一岁占买卖同得此课。（午未空亡，酉戌落空），重审，元胎。空虎",
+   "day_gz": null,
+   "jiang": null,
+   "hour": null,
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "day",
+    "hour",
+    "jiang",
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0146",
+   "claude_num": 145,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "刘判官己未生五十岁占前程，戊申年七月初一癸未日午将卯时。（申酉空亡，亥子落空），元首，斩关，稼穑。陈龙",
+   "day_gz": "癸未",
+   "jiang": "午",
+   "hour": "卯",
+   "sanc": [],
+   "question": "前程/升遷/科試",
+   "section": "前程仕進",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0147",
+   "claude_num": 146,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "刘一翁代一人占身位亦同此课，其人丙辰生五十三岁。（申酉空亡，亥子落空），元首，斩关，稼穑。陈龙",
+   "day_gz": null,
+   "jiang": null,
+   "hour": null,
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "day",
+    "hour",
+    "jiang",
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0148",
+   "claude_num": 147,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "何秀才丁亥生二十二岁占胶程，戊申年五月丁酉日申将辰时。（辰巳空亡，申酉落空），元首，曲直。蛇贵",
+   "day_gz": "丁酉",
+   "jiang": "申",
+   "hour": "辰",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0149",
+   "claude_num": 148,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "何学录庚申生四十九岁占身位及家宅同得此课。（辰巳空亡，申酉落空），元首，曲直。蛇贵",
+   "day_gz": null,
+   "jiang": null,
+   "hour": null,
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "day",
+    "hour",
+    "jiang",
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0150",
+   "claude_num": 149,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "周氏占与罗氏交易，建火五年正月乙巳日亥将巳时。（寅卯空亡，申酉落空），反吟，无依，元胎。贵后",
+   "day_gz": "乙巳",
+   "jiang": "亥",
+   "hour": "巳",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0151",
+   "claude_num": 150,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "曹将仕丙午生六十四岁占谋干，己酉年癸卯日寅将辰时。（辰巳空亡，寅卯落空）。渉害，极阴，间传，循环。蛇贵",
+   "day_gz": null,
+   "jiang": "寅",
+   "hour": "辰",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "day",
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0152",
+   "claude_num": 152,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "李秀才占往元真观访紫衣张道士，十月庚辰日寅将午时。（申酉空亡，辰巳落空），重审，润下，斩关，不备。后阴",
+   "day_gz": "庚辰",
+   "jiang": "寅",
+   "hour": "午",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0153",
+   "claude_num": 153,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "管学正辛酉占往宜兴谒县尹杨公，己酉年十月甲午日寅将戌时。（辰巳空亡，申酉落空），元首，炎上，佚女，励德。六陈",
+   "day_gz": "甲午",
+   "jiang": "寅",
+   "hour": "戌",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0154",
+   "claude_num": 154,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "史某占访僧见否，乙酉日酉将辰时。（午未空亡，亥子落空），知一，不备，乱首，蓦越。蛇贵",
+   "day_gz": "乙酉",
+   "jiang": "酉",
+   "hour": "辰",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0155",
+   "claude_num": 155,
+   "deepseek_id": "DUAN-152",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "十月丙辰日卯将子时。（子丑空亡，卯辰落空），重审，元胎。用旦贵何也？以此篇，起一卦问你的事 →本章术语空亡亥水申金",
+   "day_gz": "丙辰",
+   "jiang": "卯",
+   "hour": "子",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": false,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan_484620.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0156",
+   "claude_num": 156,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某人丁巳生五十岁占出行，己酉年正月十五甲午日子将午时。（辰巳空亡，戌亥落空），反吟，渉害，无依，元胎。蛇贵",
+   "day_gz": "甲午",
+   "jiang": "子",
+   "hour": "午",
+   "sanc": [],
+   "question": "出行",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0157",
+   "claude_num": 157,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "邵先生自占一人相访去吉凶，戊辰日子将酉时。（戌亥空亡，丑寅落空），弹射，孤寡。朱六",
+   "day_gz": "戊辰",
+   "jiang": "子",
+   "hour": "酉",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0158",
+   "claude_num": 158,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "黄秀才占行人，庚午生三十九岁，戊申年正月丁巳日亥将未时。（子丑空亡，辰巳落空），重审，从革。蛇贵",
+   "day_gz": "丁巳",
+   "jiang": "亥",
+   "hour": "未",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0159",
+   "claude_num": 159,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "王知县占新宰几时至，己丑年十一月甲申日子将申时。（午未空亡，戌亥落空），元首，润下，励德，闭口，蓦越。六朱",
+   "day_gz": "甲申",
+   "jiang": "子",
+   "hour": "申",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0160",
+   "claude_num": 160,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "汀州府戴公讳仪占风闻朝廷有文字的否，戊戌年六月乙亥日未将巳时。（申酉空亡，戌亥落空），重审，间传，寡宿，渉三渊。陈六",
+   "day_gz": "乙亥",
+   "jiang": "未",
+   "hour": "巳",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0161",
+   "claude_num": 161,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某秀才占赴省试，望得失之信，甲戌日酉将卯时。（申酉空亡，寅卯落空），反吟，斩关，元胎。蛇贵",
+   "day_gz": "甲戌",
+   "jiang": "酉",
+   "hour": "卯",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0162",
+   "claude_num": 162,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "寺僧某占举请长老，望州中文字到否，辛亥日申将巳时。（寅卯空亡，巳午落空），蒿矢，元胎，励德。六陈",
+   "day_gz": "辛亥",
+   "jiang": "申",
+   "hour": "巳",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0163",
+   "claude_num": 163,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "张一公占州中相论文字，二月辛卯日亥将寅时。（午未空亡，卯辰落空），昂星，龙战，励德。后阴",
+   "day_gz": "辛卯",
+   "jiang": "亥",
+   "hour": "寅",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0164",
+   "claude_num": 164,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "孟承务占幼童，己酉年二月壬午日戌将丑时。（申酉空亡，巳午落空），元首，元胎。贵后",
+   "day_gz": "壬午",
+   "jiang": "戌",
+   "hour": "丑",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0165",
+   "claude_num": 165,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "王县丞甲戌生三十五岁占病，戊申年六月甲寅日未将卯时。（子丑空亡，辰巳落空），八专，帷簿，励德。六朱",
+   "day_gz": "甲寅",
+   "jiang": "未",
+   "hour": "卯",
+   "sanc": [],
+   "question": "病症",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0166",
+   "claude_num": 166,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "徐孺人己卯生三十岁占病，戊申年五月癸巳日申将卯时。（午未空亡，亥子落空），重审，斩关，孤辰。空虎",
+   "day_gz": "癸巳",
+   "jiang": "申",
+   "hour": "卯",
+   "sanc": [],
+   "question": "病症",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0167",
+   "claude_num": 167,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "伊秀才占父病，父丙辰生六十四岁，己酉年十月丙申日寅将寅时。（辰巳空亡，辰巳落空），伏吟，元胎，励德，寡宿",
+   "day_gz": "丙申",
+   "jiang": "寅",
+   "hour": "寅",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0168",
+   "claude_num": 168,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "张逸士庚戌生五十九岁占病，戊申年九月庚寅日辰将丑时。（午未空亡，酉戌落空），朱六",
+   "day_gz": "庚寅",
+   "jiang": "辰",
+   "hour": "丑",
+   "sanc": [],
+   "question": "病症",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0169",
+   "claude_num": 169,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "叶八即行医求占生意，戊申年十二月辛卯日丑将巳时。（午未空亡，寅卯落空），比用，曲直，佚女，寡宿，知一。陈六",
+   "day_gz": "辛卯",
+   "jiang": "丑",
+   "hour": "巳",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0170",
+   "claude_num": 170,
+   "deepseek_id": "DUAN-167",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "樊郎中往治项秀才病，来占。项丁丑生三十三岁，己酉年九月甲子日卯将申时。（戌亥空亡。巳午落空），知一，长幼，度厄。贵后",
+   "day_gz": "甲子",
+   "jiang": "卯",
+   "hour": "申",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan_484620.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0171",
+   "claude_num": 171,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占病戊申年二月初四戊午日亥将戌时。（子丑空亡，丑寅落空），别责，不备，六仪。天鬼；正月在酉，二月在午，三月在卯，巳月在子，五月在酉，依此反复。贵后",
+   "day_gz": "戊午",
+   "jiang": "亥",
+   "hour": "戌",
+   "sanc": [],
+   "question": "病症",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0172",
+   "claude_num": 172,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "尹邦达庚申生五十岁占妻病，妻同庚。己酉年丁亥日辰将亥时。（午未空亡，亥子落空），重审，铸印，斩关。朱六",
+   "day_gz": "丁亥",
+   "jiang": "辰",
+   "hour": "亥",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0173",
+   "claude_num": 173,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "叶解元丁丑生三十四岁占病，庚戌年六月壬辰日午将巳时。（午未空亡，）元首，进茹。朱六",
+   "day_gz": "壬辰",
+   "jiang": "午",
+   "hour": "巳",
+   "sanc": [],
+   "question": "病症",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0174",
+   "claude_num": 174,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "韩省干戊寅生三十三岁占子病，子五岁，丙午生，庚戌年七月己亥日午将未时。（辰巳空亡，卯辰落空），元首，退茹，斩关，励德。龙空",
+   "day_gz": "己亥",
+   "jiang": "午",
+   "hour": "未",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0175",
+   "claude_num": 175,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "蒋六公乙巳生六十五岁占自身不安，己酉年辛酉日巳将寅时。（子丑空亡，卯辰落空），遥克，弹射，励德，三交，寡宿。虎常",
+   "day_gz": "辛酉",
+   "jiang": "巳",
+   "hour": "寅",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0176",
+   "claude_num": 176,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "蒋七婆戊申生六十二岁占子病，子辛未生三十九岁，己酉年辛酉日巳将申时。六朱",
+   "day_gz": "辛酉",
+   "jiang": "巳",
+   "hour": "申",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0177",
+   "claude_num": 178,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占病，二月庚辰日亥将辰时。（申酉空亡，卯辰落空），渉害，绝嗣，蓦越。贵后",
+   "day_gz": "庚辰",
+   "jiang": "亥",
+   "hour": "辰",
+   "sanc": [],
+   "question": "病症",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0178",
+   "claude_num": 179,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占病，丁巳日未将寅时。（子丑空亡，巳午落空），重审，铸印，斩关。朱六",
+   "day_gz": "丁巳",
+   "jiang": "未",
+   "hour": "寅",
+   "sanc": [],
+   "question": "病症",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0179",
+   "claude_num": 180,
+   "deepseek_id": "DUAN-176",
+   "match_type": "day_hour_jiang_sanc",
+   "raw_head": "某占病十二月丙午日子将亥时。（寅卯空亡，卯辰落空），弹射，进茹，不备。朱蛇",
+   "day_gz": "丙午",
+   "jiang": "子",
+   "hour": "亥",
+   "sanc": [],
+   "question": "病症",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan_484620.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0180",
+   "claude_num": 181,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占儿病，己丑日丑将辰时。（午未空亡，卯辰落空），昂星，掩目，天烦。虎常",
+   "day_gz": "己丑",
+   "jiang": "丑",
+   "hour": "辰",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0181",
+   "claude_num": 182,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "吴四公六十四岁占进畜，己酉年九月癸亥日卯将辰时。（子丑空亡，亥子落空），元首，退茹，斩关。贵后",
+   "day_gz": "癸亥",
+   "jiang": "卯",
+   "hour": "辰",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0182",
+   "claude_num": 183,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "王寺丞占出兵往饶州取马何故未回，丁亥日戌将卯时。（午未空亡，辰巳落空），重审，四绝。朱六",
+   "day_gz": "丁亥",
+   "jiang": "戌",
+   "hour": "卯",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0183",
+   "claude_num": 184,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "遂安官人占失马，十一月壬午日丑将卯时。（申酉空亡。午未落空），元首，间传。蛇贵",
+   "day_gz": "壬午",
+   "jiang": "丑",
+   "hour": "卯",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0184",
+   "claude_num": 185,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占失马丁丑日亥将申时。（申酉空亡，亥子落空），昂星，掩目，虎视。朱蛇",
+   "day_gz": "丁丑",
+   "jiang": "亥",
+   "hour": "申",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0185",
+   "claude_num": 186,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占失羊，戊子日酉将寅时。（午未空亡，丑寅落空），重审，循环，赘婿，不备。以此篇，起一卦问你的事 →本章术语空亡亥水寡宿",
+   "day_gz": "戊子",
+   "jiang": "酉",
+   "hour": "寅",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": false,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0186",
+   "claude_num": 189,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占失狗，甲辰日戌将寅时。（寅卯空亡，戌亥落空），渉害，炎上，狡童，斩关。虎常",
+   "day_gz": "甲辰",
+   "jiang": "戌",
+   "hour": "寅",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0187",
+   "claude_num": 190,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占失鸡，辛亥日子将丑时。（寅卯空亡，丑寅落空），元首，退茹，不备，斩关。六陈",
+   "day_gz": "辛亥",
+   "jiang": "子",
+   "hour": "丑",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0188",
+   "claude_num": 191,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占捕逃有罪人，己酉年十月癸卯日寅将辰时。（辰巳空亡，寅卯落空），渉害，极阴。蛇贵",
+   "day_gz": "癸卯",
+   "jiang": "寅",
+   "hour": "辰",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0189",
+   "claude_num": 192,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "李四官占失盗，十月辛卯日寅将巳时。（午未空亡，卯辰落空）,昂星，励德，龙战。六朱",
+   "day_gz": "辛卯",
+   "jiang": "寅",
+   "hour": "巳",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0190",
+   "claude_num": 193,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "官人寓寺中失婢而占，甲寅日卯将丑时。（子丑空亡，寅卯落空），重审，间传，斩关，登三天。后阴",
+   "day_gz": "甲寅",
+   "jiang": "卯",
+   "hour": "丑",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0191",
+   "claude_num": 194,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占失婢，己酉日酉将未时。（寅卯空亡，辰巳落空），元首，不备，闭口，出户。陈六",
+   "day_gz": "己酉",
+   "jiang": "酉",
+   "hour": "未",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0192",
+   "claude_num": 195,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占婢走失，己未日子将戌时。（子丑空亡，巳午落空），八专，独足。贵后",
+   "day_gz": "己未",
+   "jiang": "子",
+   "hour": "戌",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0193",
+   "claude_num": 196,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某因亲事筵会失银而求占，庚辰日酉将辰时。（申酉空亡，丑寅落空），重审，蓦越，引从。朱蛇",
+   "day_gz": "庚辰",
+   "jiang": "酉",
+   "hour": "辰",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0194",
+   "claude_num": 197,
+   "deepseek_id": "DUAN-191",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "同日酉将午时寻之未见，其子再占。（申酉空亡，亥子落空），陈六",
+   "day_gz": null,
+   "jiang": "酉",
+   "hour": "午",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan_435398.html",
+   "uncertain": [
+    "day",
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0195",
+   "claude_num": 198,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某妇占失金耳环，十一月己丑日寅将戌时。（午未空亡，戌亥落空），渉害，从革。朱六",
+   "day_gz": "己丑",
+   "jiang": "寅",
+   "hour": "戌",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0196",
+   "claude_num": 199,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "僧占失度牒，辛卯日酉将辰时。（午未空亡，亥子落空），重审，励德，赘婿，不备。龙空",
+   "day_gz": "辛卯",
+   "jiang": "酉",
+   "hour": "辰",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0197",
+   "claude_num": 200,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "知县宴同僚反失去银物衣物而占，九月癸丑日卯将卯时。以此篇，起一卦问你的事 →本章术语六害戌土子水",
+   "day_gz": "癸丑",
+   "jiang": "卯",
+   "hour": "卯",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": false,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0198",
+   "claude_num": 201,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占失银子，庚午日子将丑时。（子丑空亡，亥子落空），遥克，逆茹，蒿矢。朱蛇",
+   "day_gz": "庚午",
+   "jiang": "子",
+   "hour": "丑",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0199",
+   "claude_num": 202,
+   "deepseek_id": "DUAN-196",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "寻物未见，再占。庚午日子将酉时。（子丑空亡，卯辰落空），重审，高盖，三交，伏殃，二烦。陈六",
+   "day_gz": "庚午",
+   "jiang": "子",
+   "hour": "酉",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan_435398.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0200",
+   "claude_num": 203,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占失舡，十一月朔壬午日丑将卯时。（申酉空亡，午未落空），元首，斩关，间传。此与遂安官人占失马同式，见六畜内。蛇贵",
+   "day_gz": "壬午",
+   "jiang": "丑",
+   "hour": "卯",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0201",
+   "claude_num": 204,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占失麦面，丁卯日卯将戌时。（戌亥空亡，卯辰落空），重审，铸印，乘轩。朱六",
+   "day_gz": "丁卯",
+   "jiang": "卯",
+   "hour": "戌",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0202",
+   "claude_num": 205,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "童秀才壬戌生四十七岁占讼，戊申年丁酉日午将辰时。（辰巳空亡，午未落空），重审，不备，间传，赘婿。六朱",
+   "day_gz": "丁酉",
+   "jiang": "午",
+   "hour": "辰",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0203",
+   "claude_num": 206,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "汪淑仪壬戌生占讼，辛丑日戌将巳时，（辰巳空亡，酉戌落空），重审，励德，芜淫。戊申年占。龙空",
+   "day_gz": "辛丑",
+   "jiang": "戌",
+   "hour": "巳",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0204",
+   "claude_num": 207,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "陆孔目癸亥生四十七岁占讼，己酉年九月庚申日卯将巳时。（子丑空亡，戌亥落空），元首，励德，顾祖，间传。六陈",
+   "day_gz": "庚申",
+   "jiang": "卯",
+   "hour": "巳",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0205",
+   "claude_num": 208,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "林文丙辰生五十三岁占讼，戊申年辛卯日戌将午时。（午未空亡，寅卯落空），比用，曲直，佚女，寡宿，知一。贵后",
+   "day_gz": "辛卯",
+   "jiang": "戌",
+   "hour": "午",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0206",
+   "claude_num": 209,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "祝秀才壬申生三十八岁占讼，己酉年乙酉日辰将卯时，重审，进茹，龙潜。虎常",
+   "day_gz": "乙酉",
+   "jiang": "辰",
+   "hour": "卯",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0207",
+   "claude_num": 210,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "陆孔目己巳生四十一岁占官事，己酉年己未日卯将丑时。（子丑空亡，寅卯落空），八专，独足。贵后",
+   "day_gz": "己未",
+   "jiang": "卯",
+   "hour": "丑",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0208",
+   "claude_num": 211,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占讼，七月庚午日午将未时。（戌亥空亡，酉戌落空），遥克，逆茹，蒿矢。陈龙",
+   "day_gz": "庚午",
+   "jiang": "午",
+   "hour": "未",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0209",
+   "claude_num": 212,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占讼，五月乙未日未将卯时。（辰巳空亡，申酉落空），重审，曲直，狡童。朱蛇",
+   "day_gz": "乙未",
+   "jiang": "未",
+   "hour": "卯",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0210",
+   "claude_num": 213,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "某占因人力打死欠米钱人解官，辛丑日子将未时。（辰巳空亡，酉戌落空），重审，励德，芜淫。龙空",
+   "day_gz": "辛丑",
+   "jiang": "子",
+   "hour": "未",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0211",
+   "claude_num": 214,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "或占杀死二人如何决断，壬辰日酉将寅时。（午未空亡，丑寅落空），知一，不备。朱蛇",
+   "day_gz": "壬辰",
+   "jiang": "酉",
+   "hour": "寅",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0212",
+   "claude_num": 215,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "张大郎占官事，丙戌年十二月辛酉日丑将丑时。（子丑空亡，子丑落空），陈龙",
+   "day_gz": "辛酉",
+   "jiang": "丑",
+   "hour": "丑",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0213",
+   "claude_num": 216,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "沈保正壬戌生四十八岁占役事，己酉年九月乙丑日卯将戌时。（戌亥空亡，卯辰落空），重审，励德，天狱。六陈",
+   "day_gz": "乙丑",
+   "jiang": "卯",
+   "hour": "戌",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0214",
+   "claude_num": 217,
+   "deepseek_id": "DUAN-209",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "沈四公庚戌四月十八日辰时生，五十九岁，于戊申年七月二十三日乙巳日午将亥时，（寅卯空亡，酉戌落空），重审，四绝。因争保正而占。龙空",
+   "day_gz": "乙巳",
+   "jiang": "午",
+   "hour": "辰",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": "liuren_duanan_435398.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0215",
+   "claude_num": 219,
+   "deepseek_id": "DUAN-210",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "潘道士乙亥生，占住持。戊戌日戌将寅时。（辰巳空亡，子丑落空），遥克，炎上。虎常",
+   "day_gz": "戊戌",
+   "jiang": "戌",
+   "hour": "寅",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan_435398.html",
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0216",
+   "claude_num": 220,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "长老常占，己丑年二月癸丑日酉将戌时。（寅卯空亡，丑寅落空），重审，退茹。朱六",
+   "day_gz": "癸丑",
+   "jiang": "酉",
+   "hour": "戌",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": false,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0217",
+   "claude_num": 221,
+   "deepseek_id": null,
+   "match_type": null,
+   "raw_head": "或占求酒，壬子日申将亥时。（寅卯空亡，亥子落空），比用，三交，高盖。贵后",
+   "day_gz": "壬子",
+   "jiang": "申",
+   "hour": "亥",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": false,
+   "source_file": null,
+   "uncertain": [
+    "sanc"
+   ]
+  },
+  {
+   "index_id": "IDX-0218",
+   "claude_num": 222,
+   "deepseek_id": "DUAN-213",
+   "match_type": "day_hour_jiang_question",
+   "raw_head": "长星见于西方，蔡相公京占应于本身有何吉凶，四月辛未日酉将寅时。（戌亥空亡）（巳午落空）蛇贵",
+   "day_gz": "辛未",
+   "jiang": "酉",
+   "hour": "寅",
+   "sanc": [],
+   "question": "",
+   "section": "",
+   "judgment_present": true,
+   "outcome_marker": true,
+   "source_file": "liuren_duanan_435398.html",
+   "uncertain": [
+    "sanc"
+   ]
+  }
+ ],
+ "deepseek_only": [
+  {
+   "id": "DUAN-002",
+   "title": "十二月戊申日子將申時",
+   "day": "戊申",
+   "hour": "申",
+   "jiang": "子",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-004",
+   "title": "張九翁戊午生五十一歲",
+   "day": "庚寅",
+   "hour": "未",
+   "jiang": "辰",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-006",
+   "title": "邵三翁癸亥生",
+   "day": "辛巳",
+   "hour": "亥",
+   "jiang": "辰",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-007",
+   "title": "邵秀才癸丑年生五十七歲占宅及父母",
+   "day": "乙巳",
+   "hour": "亥",
+   "jiang": "戌",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-008",
+   "title": "邵巡檢癸亥生",
+   "day": "庚辰",
+   "hour": "寅",
+   "jiang": "午",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-009",
+   "title": "任三翁庚午生三十九歲占宅",
+   "day": "壬寅",
+   "hour": "申",
+   "jiang": null,
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-010",
+   "title": "邵伯達占宅基",
+   "day": "庚寅",
+   "hour": "酉",
+   "jiang": "寅",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-011",
+   "title": "童保儀丁巳生五十二歲占宅",
+   "day": "丁巳",
+   "hour": "酉",
+   "jiang": "未",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-012",
+   "title": "鄭宣義占宅",
+   "day": "癸丑",
+   "hour": null,
+   "jiang": "巳",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-013",
+   "title": "王德卿辛酉生四十八歲占宅",
+   "day": "壬子",
+   "hour": "卯",
+   "jiang": "卯",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-014",
+   "title": "童得松丁巳生五十三歲占宅",
+   "day": "壬戌",
+   "hour": null,
+   "jiang": "未",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-015",
+   "title": "徐八公甲寅生五十五歲占宅",
+   "day": "癸亥",
+   "hour": "酉",
+   "jiang": "未",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-016",
+   "title": "劉將仕庚午生四十歲占宅",
+   "day": null,
+   "hour": "卯",
+   "jiang": "未",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-017",
+   "title": "何丞務丁巳生五十三歲占宅",
+   "day": "戊子",
+   "hour": "巳",
+   "jiang": "戌",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-018",
+   "title": "任太公甲午生七十五歲占宅",
+   "day": "丙戌",
+   "hour": "辰",
+   "jiang": "子",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-020",
+   "title": "何宣義丁丑年三十三歲",
+   "day": "癸巳",
+   "hour": "酉",
+   "jiang": "戌",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-021",
+   "title": "林丞務丙辰生五十四歲占宅",
+   "day": "辛卯",
+   "hour": "辰",
+   "jiang": "午",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-022",
+   "title": "馮修職己卯生三十歲占宅",
+   "day": "乙酉",
+   "hour": "卯",
+   "jiang": "申",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-023",
+   "title": "葉油餅店店主庚戌生五十九歲占宅",
+   "day": "戊辰",
+   "hour": "酉",
+   "jiang": "未",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-024",
+   "title": "童秀才庚辰生二十九歲占宅",
+   "day": "乙未",
+   "hour": null,
+   "jiang": "戌",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-026",
+   "title": "某占家宅",
+   "day": "甲申",
+   "hour": "亥",
+   "jiang": "辰",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-027",
+   "title": "鬱氏女乙酉生五十一歲占宅",
+   "day": "丁亥",
+   "hour": "戌",
+   "jiang": "申",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-029",
+   "title": "江文老占家宅七月十五丁酉日午將辰時。（辰巳空亡",
+   "day": "丁酉",
+   "hour": "辰",
+   "jiang": "午",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-030",
+   "title": "徐大夫乙丑生占家宅",
+   "day": "丙戌",
+   "hour": "未",
+   "jiang": "子",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-031",
+   "title": "郭德占家宅",
+   "day": "甲寅",
+   "hour": "午",
+   "jiang": "未",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-032",
+   "title": "葉助教丙辰年四月初九日寅時生",
+   "day": "癸丑",
+   "hour": "寅",
+   "jiang": "亥",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-034",
+   "title": "汪四六公癸丑生五十七歲占家宅",
+   "day": "壬午",
+   "hour": "申",
+   "jiang": "辰",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-036",
+   "title": "某占家宅",
+   "day": "丁卯",
+   "hour": "卯",
+   "jiang": "子",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-037",
+   "title": "時生己酉年四十三歲二月朔占。（寅卯空亡）（辰巳落空）",
+   "day": null,
+   "hour": null,
+   "jiang": null,
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-038",
+   "title": "某占宅癸酉日巳將申時。（戌亥空亡",
+   "day": "癸酉",
+   "hour": "申",
+   "jiang": "巳",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-039",
+   "title": "某占家宅",
+   "day": "己巳",
+   "hour": "酉",
+   "jiang": "子",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-042",
+   "title": "劉秘教占宅",
+   "day": "戊申",
+   "hour": "酉",
+   "jiang": "未",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-043",
+   "title": "郭仲起辛未生三十九歲占宅",
+   "day": "甲寅",
+   "hour": "寅",
+   "jiang": "未",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-044",
+   "title": "應貢元丁卯生四十二歲占前程",
+   "day": "丁丑",
+   "hour": "未",
+   "jiang": "午",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-045",
+   "title": "何秀才己未生五十一歲占應試",
+   "day": "庚辰",
+   "hour": "酉",
+   "jiang": "子",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-046",
+   "title": "應秀才占前程",
+   "day": null,
+   "hour": null,
+   "jiang": null,
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-047",
+   "title": "徐將仕辛卯生十八歲占前程",
+   "day": null,
+   "hour": "巳",
+   "jiang": "未",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-050",
+   "title": "應秀才本命酉占前程己卯日午將醜時。（申酉空亡",
+   "day": "己卯",
+   "hour": null,
+   "jiang": "午",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-051",
+   "title": "葉助教四十五歲占前程",
+   "day": "戊寅",
+   "hour": "未",
+   "jiang": "申",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-052",
+   "title": "伊秀才戊辰生四十一歲占科試",
+   "day": "癸亥",
+   "hour": "巳",
+   "jiang": "未",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-053",
+   "title": "應寺簿甲戌生三十六歲占前程",
+   "day": "丁丑",
+   "hour": "辰",
+   "jiang": "午",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-054",
+   "title": "馬知丞一作宋馮丞戊辰生四十二歲",
+   "day": "丙子",
+   "hour": null,
+   "jiang": "卯",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-055",
+   "title": "趙將仕丁巳生一十二歲占武試",
+   "day": null,
+   "hour": "子",
+   "jiang": "子",
+   "source": "liuren_duanan.html"
+  },
+  {
+   "id": "DUAN-056",
+   "title": "鄒大官人庚辰生三十歲占比試弓馬取功名",
+   "day": "戊申",
+   "hour": "申",
+   "jiang": "酉",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-059",
+   "title": "徐學士戊辰年正月初四日寅時生",
+   "day": "甲子",
+   "hour": "寅",
+   "jiang": "亥",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-061",
+   "title": "趙公占子國子監試",
+   "day": "辛巳",
+   "hour": "酉",
+   "jiang": "子",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-062",
+   "title": "邵二十一公占孫前程",
+   "day": null,
+   "hour": null,
+   "jiang": null,
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-063",
+   "title": "何知丞丙寅二月三日酉時生",
+   "day": "癸丑",
+   "hour": "酉",
+   "jiang": null,
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-064",
+   "title": "施主簿乙亥年七月初二日亥時生",
+   "day": "丙申",
+   "hour": "亥",
+   "jiang": "辰",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-065",
+   "title": "邵梓材戊寅三月初一辰時生",
+   "day": "壬寅",
+   "hour": "辰",
+   "jiang": "辰",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-067",
+   "title": "江司戶辛未年十二月廿一日午時生",
+   "day": "戊午",
+   "hour": "午",
+   "jiang": "卯",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-068",
+   "title": "馮機宜丁亥生二十三歲占前程",
+   "day": "丙子",
+   "hour": "戌",
+   "jiang": "卯",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-069",
+   "title": "劉運乾丁卯生四十二歲占前程",
+   "day": "乙卯",
+   "hour": "未",
+   "jiang": "卯",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-070",
+   "title": "鄭子云乙亥生三十四歲",
+   "day": "乙卯",
+   "hour": "辰",
+   "jiang": "卯",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-072",
+   "title": "童七秀才壬申生三十七歲",
+   "day": "丁巳",
+   "hour": "未",
+   "jiang": "未",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-073",
+   "title": "陳主簿戊寅生三十二歲占官任吉凶",
+   "day": "庚辰",
+   "hour": "辰",
+   "jiang": "寅",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-074",
+   "title": "徐通判戊午生五十一歲占赴任及前程",
+   "day": "壬辰",
+   "hour": "午",
+   "jiang": null,
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-075",
+   "title": "錢通判丁巳生五十三歲占前程",
+   "day": "庚辰",
+   "hour": "巳",
+   "jiang": "子",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-076",
+   "title": "時監院庚午生四十歲占謀動遷轉",
+   "day": "辛巳",
+   "hour": "酉",
+   "jiang": "子",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-077",
+   "title": "陳上舍戊辰生四十二歲占科舉",
+   "day": "己亥",
+   "hour": "未",
+   "jiang": "子",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-078",
+   "title": "歐陽秘教戊寅生三十三歲占秋試",
+   "day": "己卯",
+   "hour": "戌",
+   "jiang": "午",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-079",
+   "title": "徐秀才丙子生三十四歲占秋試",
+   "day": "壬戌",
+   "hour": "申",
+   "jiang": "亥",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-080",
+   "title": "何知錄丁丑生三十一歲占前程",
+   "day": "丙戌",
+   "hour": "未",
+   "jiang": "申",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-081",
+   "title": "童七占前程乙未日戌將巳時",
+   "day": "乙未",
+   "hour": "巳",
+   "jiang": "戌",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-082",
+   "title": "蓋判院辛未生三十九歲",
+   "day": "壬子",
+   "hour": "子",
+   "jiang": "未",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-083",
+   "title": "應解元辛未生三十八歲占前程",
+   "day": "戊寅",
+   "hour": "午",
+   "jiang": "子",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-084",
+   "title": "方縣尉己卯生占前程",
+   "day": "戊寅",
+   "hour": "辰",
+   "jiang": "申",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-085",
+   "title": "儀上舍占前程",
+   "day": "辛巳",
+   "hour": "寅",
+   "jiang": "申",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-086",
+   "title": "毛主薄乙亥生三十四歲占前程",
+   "day": "丁亥",
+   "hour": "午",
+   "jiang": "申",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-087",
+   "title": "王法司乙亥生三十四歲占前程",
+   "day": "甲寅",
+   "hour": "戌",
+   "jiang": "未",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-088",
+   "title": "趙監務丁丑生三十二歲占赴任",
+   "day": "辛巳",
+   "hour": "辰",
+   "jiang": "子",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-089",
+   "title": "趙知縣丁巳生五十二歲在任占前程",
+   "day": "乙未",
+   "hour": "未",
+   "jiang": "寅",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-091",
+   "title": "伊知縣丙寅生四十四歲占赴任及前程",
+   "day": "癸亥",
+   "hour": "亥",
+   "jiang": "未",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-092",
+   "title": "童巡檢丁卯生四十三歲占前程",
+   "day": "丁未",
+   "hour": "子",
+   "jiang": "午",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-093",
+   "title": "應汝言癸巳生二十九歲占前程",
+   "day": "丁未",
+   "hour": "寅",
+   "jiang": "卯",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-095",
+   "title": "童知丞乙亥生三十五歲占在任吉凶",
+   "day": "己卯",
+   "hour": null,
+   "jiang": "寅",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-096",
+   "title": "趙主簿丙子生三十四歲占前程",
+   "day": "辛亥",
+   "hour": "巳",
+   "jiang": "卯",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-097",
+   "title": "陳殿院占謫官衢州甲申秋壬辰日巳將子時。（午未空亡",
+   "day": "壬辰",
+   "hour": "子",
+   "jiang": "巳",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-098",
+   "title": "李大夫占憂銀網事",
+   "day": "甲子",
+   "hour": "戌",
+   "jiang": "子",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-099",
+   "title": "姜伯達丁卯生四十三歲占前程",
+   "day": "癸丑",
+   "hour": "寅",
+   "jiang": "未",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-100",
+   "title": "馮乾辦丁卯年八月十七日辰時生",
+   "day": "甲午",
+   "hour": "辰",
+   "jiang": "子",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-102",
+   "title": "劉乾運丙寅生四十四歲占前程",
+   "day": "戊申",
+   "hour": "寅",
+   "jiang": "未",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-103",
+   "title": "何三公丙午生六十三歲占終身",
+   "day": "丙寅",
+   "hour": "寅",
+   "jiang": "未",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-104",
+   "title": "袁知鎮癸酉命三十六歲占終身",
+   "day": "戊戌",
+   "hour": "卯",
+   "jiang": null,
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-105",
+   "title": "王解元辛丑年九月二十八日辰時生",
+   "day": "丁亥",
+   "hour": "辰",
+   "jiang": "子",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-107",
+   "title": "傅清卿壬申年三十八歲占平生",
+   "day": "丁亥",
+   "hour": null,
+   "jiang": "辰",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-108",
+   "title": "叶七秀才丁卯生四十二歲占平生",
+   "day": "辛卯",
+   "hour": "寅",
+   "jiang": null,
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-110",
+   "title": "王知縣己未生五十歲占身位",
+   "day": "甲申",
+   "hour": null,
+   "jiang": "申",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-111",
+   "title": "何子重辛酉生四十八歲占平生",
+   "day": null,
+   "hour": "卯",
+   "jiang": "子",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-112",
+   "title": "姜子庚午生四十歲占向後如何",
+   "day": "己酉",
+   "hour": null,
+   "jiang": "卯",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-113",
+   "title": "顏孔目甲子生四十六歲占平生",
+   "day": "己未",
+   "hour": "寅",
+   "jiang": "卯",
+   "source": "liuren_duanan_991217.html"
+  },
+  {
+   "id": "DUAN-115",
+   "title": "或占平生",
+   "day": "壬午",
+   "hour": "酉",
+   "jiang": "亥",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-117",
+   "title": "韓監倉修職癸酉生三十七歲占平生",
+   "day": "壬戌",
+   "hour": "巳",
+   "jiang": "未",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-118",
+   "title": "劉監倉庚午生四十歲占年內事",
+   "day": "庚辰",
+   "hour": "寅",
+   "jiang": "子",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-119",
+   "title": "唐丞務占一年事",
+   "day": "庚辰",
+   "hour": "子",
+   "jiang": "子",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-120",
+   "title": "祝省元占婚",
+   "day": "己卯",
+   "hour": "辰",
+   "jiang": "戌",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-121",
+   "title": "孔七公戊午生五十二歲占婚",
+   "day": "癸巳",
+   "hour": "亥",
+   "jiang": "寅",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-122",
+   "title": "李二伯乙酉生二十五歲占成親",
+   "day": "庚子",
+   "hour": "未",
+   "jiang": "寅",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-123",
+   "title": "白生占產婦",
+   "day": "庚申",
+   "hour": "寅",
+   "jiang": "卯",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-124",
+   "title": "翁秀才占子息",
+   "day": "丙申",
+   "hour": "亥",
+   "jiang": "戌",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-125",
+   "title": "何解元癸酉生三十六歲占子嗣",
+   "day": "己未",
+   "hour": "卯",
+   "jiang": "巳",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-126",
+   "title": "季官人己卯生三十一歲",
+   "day": "辛酉",
+   "hour": "午",
+   "jiang": "卯",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-127",
+   "title": "郭彥和壬午生二十八歲占討一歲子過房",
+   "day": "丁酉",
+   "hour": "子",
+   "jiang": "寅",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-129",
+   "title": "某占產七月乙丑日午將申時。（戌亥空亡",
+   "day": "乙丑",
+   "hour": "申",
+   "jiang": "午",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-130",
+   "title": "章監稅庚午生三十九歲占財產",
+   "day": "乙未",
+   "hour": "戌",
+   "jiang": null,
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-131",
+   "title": "鄒七丞務戊寅生三十二歲占求財",
+   "day": "癸巳",
+   "hour": null,
+   "jiang": "寅",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-132",
+   "title": "林子成占平生養息",
+   "day": "乙亥",
+   "hour": "午",
+   "jiang": "戌",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-135",
+   "title": "張克用商人占遠方買賣",
+   "day": "己未",
+   "hour": "亥",
+   "jiang": "酉",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-136",
+   "title": "水四哥占求財",
+   "day": "壬寅",
+   "hour": "申",
+   "jiang": "寅",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-137",
+   "title": "劉五官己巳生四十七歲占店",
+   "day": "戊寅",
+   "hour": null,
+   "jiang": "寅",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-138",
+   "title": "甲申生人三十三歲占求財",
+   "day": "丁酉",
+   "hour": "未",
+   "jiang": "申",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-139",
+   "title": "己巳生人四十八歲占求財",
+   "day": "甲寅",
+   "hour": "亥",
+   "jiang": "巳",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-140",
+   "title": "錢三郎甲戌生三十六歲占開店",
+   "day": "丙戌",
+   "hour": "寅",
+   "jiang": "辰",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-141",
+   "title": "王縣丞丙寅生四十三歲占官職",
+   "day": "甲申",
+   "hour": "巳",
+   "jiang": "申",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-142",
+   "title": "汪五公丁未生六十一歲占買賣同得此課。（午未空亡",
+   "day": null,
+   "hour": null,
+   "jiang": null,
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-143",
+   "title": "劉判官己未生五十歲占前程",
+   "day": "癸未",
+   "hour": "卯",
+   "jiang": "午",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-144",
+   "title": "劉一翁代一人占身位亦同此課",
+   "day": null,
+   "hour": null,
+   "jiang": null,
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-145",
+   "title": "何秀才丁亥生二十二歲占膠程",
+   "day": "丁酉",
+   "hour": "辰",
+   "jiang": "申",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-146",
+   "title": "何學錄庚申生四十九歲占身位及家宅同得此課。（辰巳空亡",
+   "day": null,
+   "hour": null,
+   "jiang": null,
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-147",
+   "title": "周氏占與羅氏交易",
+   "day": "乙巳",
+   "hour": "巳",
+   "jiang": "亥",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-148",
+   "title": "曹將仕丙午生六十四歲占謀幹",
+   "day": null,
+   "hour": "辰",
+   "jiang": "寅",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-149",
+   "title": "李秀才占往元真觀訪紫衣張道士",
+   "day": "庚辰",
+   "hour": "午",
+   "jiang": "寅",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-150",
+   "title": "管學正辛酉占往宜興謁縣尹楊公",
+   "day": "甲午",
+   "hour": "戌",
+   "jiang": "寅",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-151",
+   "title": "史某占訪僧見否",
+   "day": "乙酉",
+   "hour": "辰",
+   "jiang": "酉",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-153",
+   "title": "某人丁巳生五十歲占出行",
+   "day": "甲午",
+   "hour": "午",
+   "jiang": "子",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-154",
+   "title": "邵先生自占一人相訪去吉凶",
+   "day": "戊辰",
+   "hour": "酉",
+   "jiang": "子",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-155",
+   "title": "黃秀才占行人",
+   "day": "丁巳",
+   "hour": "未",
+   "jiang": "亥",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-156",
+   "title": "王知縣占新宰幾時至",
+   "day": "甲申",
+   "hour": "申",
+   "jiang": "子",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-157",
+   "title": "汀州府戴公諱儀占風聞朝廷有文字的否",
+   "day": "乙亥",
+   "hour": "巳",
+   "jiang": "未",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-158",
+   "title": "某秀才占赴省試",
+   "day": "甲戌",
+   "hour": "卯",
+   "jiang": "酉",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-159",
+   "title": "寺僧某占舉請長老",
+   "day": "辛亥",
+   "hour": "巳",
+   "jiang": "申",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-160",
+   "title": "張一公占州中相論文字",
+   "day": "辛卯",
+   "hour": "寅",
+   "jiang": "亥",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-161",
+   "title": "孟承務占幼童",
+   "day": "壬午",
+   "hour": null,
+   "jiang": "戌",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-162",
+   "title": "王縣丞甲戌生三十五歲占病",
+   "day": "甲寅",
+   "hour": "卯",
+   "jiang": "未",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-163",
+   "title": "徐孺人己卯生三十歲占病",
+   "day": "癸巳",
+   "hour": "卯",
+   "jiang": "申",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-164",
+   "title": "伊秀才占父病",
+   "day": "丙申",
+   "hour": "寅",
+   "jiang": "寅",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-165",
+   "title": "張逸士庚戌生五十九歲占病",
+   "day": "庚寅",
+   "hour": null,
+   "jiang": "辰",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-166",
+   "title": "葉八即行醫求占生意",
+   "day": "辛卯",
+   "hour": "巳",
+   "jiang": null,
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-168",
+   "title": "某占病戊申年二月初四戊午日亥將戌時。（子丑空亡",
+   "day": "戊午",
+   "hour": "戌",
+   "jiang": "亥",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-169",
+   "title": "尹邦達庚申生五十歲占妻病",
+   "day": "丁亥",
+   "hour": "亥",
+   "jiang": "辰",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-170",
+   "title": "葉解元丁丑生三十四歲占病",
+   "day": "壬辰",
+   "hour": "巳",
+   "jiang": "午",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-171",
+   "title": "韓省幹戊寅生三十三歲占子病",
+   "day": "己亥",
+   "hour": "未",
+   "jiang": "午",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-172",
+   "title": "蔣六公乙巳生六十五歲占自身不安",
+   "day": "辛酉",
+   "hour": "寅",
+   "jiang": "巳",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-173",
+   "title": "蔣七婆戊申生六十二歲占子病",
+   "day": "辛酉",
+   "hour": "申",
+   "jiang": "巳",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-174",
+   "title": "某占病",
+   "day": "庚辰",
+   "hour": "辰",
+   "jiang": "亥",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-175",
+   "title": "某占病",
+   "day": "丁巳",
+   "hour": "寅",
+   "jiang": "未",
+   "source": "liuren_duanan_484620.html"
+  },
+  {
+   "id": "DUAN-177",
+   "title": "某占兒病",
+   "day": "己丑",
+   "hour": "辰",
+   "jiang": null,
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-178",
+   "title": "吳四公六十四歲占進畜",
+   "day": "癸亥",
+   "hour": "辰",
+   "jiang": "卯",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-179",
+   "title": "王寺丞占出兵往饒州取馬何故未回",
+   "day": "丁亥",
+   "hour": "卯",
+   "jiang": "戌",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-180",
+   "title": "遂安官人占失馬",
+   "day": "壬午",
+   "hour": "卯",
+   "jiang": null,
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-181",
+   "title": "某占失馬丁丑日亥將申時。（申酉空亡",
+   "day": "丁丑",
+   "hour": "申",
+   "jiang": "亥",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-182",
+   "title": "某占失羊",
+   "day": "戊子",
+   "hour": "寅",
+   "jiang": "酉",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-183",
+   "title": "某占失狗",
+   "day": "甲辰",
+   "hour": "寅",
+   "jiang": "戌",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-184",
+   "title": "某占失雞",
+   "day": "辛亥",
+   "hour": null,
+   "jiang": "子",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-185",
+   "title": "某占捕逃有罪人",
+   "day": "癸卯",
+   "hour": "辰",
+   "jiang": "寅",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-186",
+   "title": "李四官占失盜",
+   "day": "辛卯",
+   "hour": "巳",
+   "jiang": "寅",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-187",
+   "title": "官人寓寺中失婢而占",
+   "day": "甲寅",
+   "hour": null,
+   "jiang": "卯",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-188",
+   "title": "某占失婢",
+   "day": "己酉",
+   "hour": "未",
+   "jiang": "酉",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-189",
+   "title": "某占婢走失",
+   "day": "己未",
+   "hour": "戌",
+   "jiang": "子",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-190",
+   "title": "某因親事筵會失銀而求占",
+   "day": "庚辰",
+   "hour": "辰",
+   "jiang": "酉",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-192",
+   "title": "某婦占失金耳環",
+   "day": "己丑",
+   "hour": "戌",
+   "jiang": "寅",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-193",
+   "title": "僧占失度牒",
+   "day": "辛卯",
+   "hour": "辰",
+   "jiang": "酉",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-194",
+   "title": "知縣宴同僚反失去銀物衣物而占",
+   "day": "癸丑",
+   "hour": "卯",
+   "jiang": "卯",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-195",
+   "title": "某占失銀子",
+   "day": "庚午",
+   "hour": null,
+   "jiang": "子",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-197",
+   "title": "某占失麥面",
+   "day": "丁卯",
+   "hour": "戌",
+   "jiang": "卯",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-198",
+   "title": "汪淑儀壬戌生占訟",
+   "day": "辛丑",
+   "hour": "巳",
+   "jiang": "戌",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-199",
+   "title": "陸孔目癸亥生四十七歲占訟",
+   "day": "庚申",
+   "hour": "巳",
+   "jiang": "卯",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-200",
+   "title": "林文丙辰生五十三歲占訟",
+   "day": "辛卯",
+   "hour": "午",
+   "jiang": "戌",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-201",
+   "title": "祝秀才壬申生三十八歲占訟",
+   "day": "乙酉",
+   "hour": "卯",
+   "jiang": "辰",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-202",
+   "title": "陸孔目己巳生四十一歲占官事",
+   "day": "己未",
+   "hour": null,
+   "jiang": "卯",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-203",
+   "title": "某占訟",
+   "day": "庚午",
+   "hour": "未",
+   "jiang": "午",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-204",
+   "title": "某占訟",
+   "day": "乙未",
+   "hour": "卯",
+   "jiang": "未",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-205",
+   "title": "某占因人力打死欠米錢人解官",
+   "day": "辛丑",
+   "hour": "未",
+   "jiang": "子",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-206",
+   "title": "或占殺死二人如何決斷",
+   "day": "壬辰",
+   "hour": "寅",
+   "jiang": "酉",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-207",
+   "title": "張大郎占官事",
+   "day": "辛酉",
+   "hour": null,
+   "jiang": null,
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-208",
+   "title": "沈保正壬戌生四十八歲占役事",
+   "day": "乙丑",
+   "hour": "戌",
+   "jiang": "卯",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-211",
+   "title": "長老常占",
+   "day": "癸丑",
+   "hour": "戌",
+   "jiang": "酉",
+   "source": "liuren_duanan_435398.html"
+  },
+  {
+   "id": "DUAN-212",
+   "title": "或占求酒",
+   "day": "壬子",
+   "hour": "亥",
+   "jiang": "申",
+   "source": "liuren_duanan_435398.html"
+  }
+ ],
+ "encoding_audit": {
+  "full_gz": {
+   "n_groups": 44,
+   "n_diff_question": 39,
+   "n_diff_polarity": 31
+  },
+  "zhi": {
+   "n_groups": 48,
+   "n_diff_question": 46,
+   "n_diff_polarity": 35
+  },
+  "liuqin": {
+   "n_groups": 48,
+   "n_diff_question": 42,
+   "n_diff_polarity": 35
+  },
+  "jiang": {
+   "n_groups": 48,
+   "n_diff_question": 40,
+   "n_diff_polarity": 34
+  },
+  "gz_jiang": {
+   "n_groups": 27,
+   "n_diff_question": 19,
+   "n_diff_polarity": 19
+  }
+ }
+}

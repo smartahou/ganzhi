@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "date": "2026-12-16",
+  "station": "CHM00054511",
+  "window": "1951-2023",
+  "metric": "JJA mean TMAX / hot35 days",
+  "excluded_years": [
+   2018
+  ],
+  "coverage_note": "2018年夏季TMAX仅2个有效日，按>=80%覆盖率规则剔除；故天刑仅1958/1988两年。"
+ },
+ "rows": [
+  {
+   "year": 1958,
+   "gz": "戊戌",
+   "subtype": "tianxing",
+   "summer_tmax_mean": 30.46521739130435,
+   "hot35_days": 7
+  },
+  {
+   "year": 1968,
+   "gz": "戊申",
+   "subtype": "tianfu",
+   "summer_tmax_mean": 31.78369565217392,
+   "hot35_days": 16
+  },
+  {
+   "year": 1978,
+   "gz": "戊午",
+   "subtype": "tianfu",
+   "summer_tmax_mean": 30.088043478260875,
+   "hot35_days": 4
+  },
+  {
+   "year": 1988,
+   "gz": "戊辰",
+   "subtype": "tianxing",
+   "summer_tmax_mean": 29.872826086956525,
+   "hot35_days": 4
+  },
+  {
+   "year": 1998,
+   "gz": "戊寅",
+   "subtype": "tianfu",
+   "summer_tmax_mean": 30.03478260869566,
+   "hot35_days": 4
+  },
+  {
+   "year": 2008,
+   "gz": "戊子",
+   "subtype": "tianfu",
+   "summer_tmax_mean": 30.169565217391302,
+   "hot35_days": 3
+  }
+ ],
+ "tianfu_n": 4,
+ "tianxing_n": 2,
+ "tianfu_mean": 30.519021739130437,
+ "tianxing_mean": 30.169021739130436,
+ "diff_tianfu_minus_tianxing": 0.3500000000000014,
+ "welch_p_two_sided": 0.5359448150605088,
+ "detrended_diff_tianfu_minus_tianxing": 0.6474378881987555,
+ "detrended_welch_p_two_sided": 0.13674182528728906,
+ "hot35_tianfu_mean": 6.75,
+ "hot35_tianxing_mean": 5.5,
+ "hot35_diff": 1.25,
+ "hot35_welch_p_two_sided": 0.7348223484663513
+}

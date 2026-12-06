@@ -1,0 +1,231 @@
+{
+ "meta": {
+  "status": "template_not_blind",
+  "rules_version": "retrospective-v1",
+  "note": "当前语料已公开且被分析，不能称独立盲测；此文件仅模板。"
+ },
+ "cases": [
+  {
+   "id": "DUAN-177",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-178",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-179",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-180",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-181",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-182",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-183",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-184",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-185",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-186",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-187",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-188",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-189",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-190",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-191",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-192",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-193",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-194",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-195",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-196",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-197",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-198",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-199",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-200",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-201",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-202",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-203",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-204",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-205",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-206",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-207",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-208",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-209",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-210",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-211",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-212",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  },
+  {
+   "id": "DUAN-213",
+   "predicted_polarity": null,
+   "confidence": null,
+   "abstain": null
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "purpose": "C2 五运六气留出登记与隔离；防止已暴露数据被误称留出。",
+  "rules": ["先登记后读取", "冻结模型/预测/评分后揭晓", "空间站不视为独立年份", "不因结果换区域/变量/时段"]
+ },
+ "datasets": [
+  {
+   "id": "DEV-BJ-TAVG-1960-2014",
+   "status": "development_explored",
+   "station": "CHM00054511 BEIJING",
+   "variables": ["TAVG", "TMAX", "TMIN", "PRCP"],
+   "years": [1960, 2014],
+   "note": "已读；用于首轮与第二轮开发/回顾性分析。"
+  },
+  {
+   "id": "EXPOSED-BJ-2015-2024",
+   "status": "exposed_not_holdout",
+   "station": "CHM00054511 BEIJING",
+   "variables": ["TAVG"],
+   "years": [2015, 2024],
+   "note": "Claude 已分析 1951-2023 北京气温，项目层面暴露；不得作确认性留出。"
+  },
+  {
+   "id": "H-SW-4ST-1960-2014",
+   "status": "sealed_spatial_holdout",
+   "stations": [
+    {"id": "CHM00056294", "name": "CHENGDU", "lat": 30.667, "lon": 104.017, "elev": 508.0},
+    {"id": "CHM00057516", "name": "CHONGQING", "lat": 29.583, "lon": 106.467, "elev": 416.0},
+    {"id": "CHM00056778", "name": "KUNMING", "lat": 25.017, "lon": 102.683, "elev": 1892.0},
+    {"id": "CHM00057816", "name": "GUIYANG", "lat": 26.583, "lon": 106.733, "elev": 1223.0}
+   ],
+   "variables": ["TAVG", "TMAX", "TMIN", "PRCP"],
+   "years": [1960, 2014],
+   "exposure": "same 岁运 years as Beijing; spatial holdout, not independent time",
+   "analysis_status": "not_read_outcomes",
+   "availability_audit": "files downloaded; only first-row metadata and size checked; no seasonal means/effects computed",
+   "planned_analysis": "regional mean, hierarchical/station random effect, year-block bootstrap; freeze before first outcome read"
+  },
+  {
+   "id": "H-BJ-2026-2035",
+   "status": "prospective_not_available",
+   "station": "CHM00054511 BEIJING",
+   "variables": ["TAVG", "PRCP"],
+   "years": [2026, 2035],
+   "note": "未来前瞻；规则/预测/评分冻结后才生成。"
+  }
+ ]
+}

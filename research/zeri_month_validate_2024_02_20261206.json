@@ -1,0 +1,315 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "source": "C:\\projects\\ganzhi\\data\\huangli_2024_02.html",
+  "scope": "2024-01 独立通书 vs 协纪六等 tiered_max；开放标签跨版本试点。",
+  "warning": "不是盲测；现代通书规则版本与协纪不同；差异不直接判协纪错。"
+ },
+ "days": 29,
+ "labels": 145,
+ "overall_strict": {
+  "n": 145,
+  "exact": 36,
+  "exact_rate": 0.248,
+  "conflict": 33,
+  "conflict_rate": 0.228,
+  "ji_agreement": 45,
+  "ji_agreement_rate": 0.31,
+  "neutral_almanac": 36,
+  "confusion": {
+   "忌|宜": 33,
+   "忌|不注": 31,
+   "宜|忌": 24,
+   "忌|忌": 21,
+   "宜|宜": 15,
+   "宜忌|宜": 8,
+   "宜忌|忌": 5,
+   "宜|不注": 3,
+   "宜忌|不注": 2,
+   "忌|宜忌": 2,
+   "宜|宜忌": 1
+  }
+ },
+ "overall_soft": {
+  "n": 145,
+  "exact": 40,
+  "exact_rate": 0.276,
+  "conflict": 33,
+  "conflict_rate": 0.228,
+  "ji_agreement": 49,
+  "ji_agreement_rate": 0.338,
+  "neutral_almanac": 32,
+  "confusion": {
+   "忌|宜": 33,
+   "忌|不注": 27,
+   "忌|忌": 25,
+   "宜|忌": 24,
+   "宜|宜": 15,
+   "宜忌|宜": 8,
+   "宜忌|忌": 5,
+   "宜|不注": 3,
+   "宜忌|不注": 2,
+   "忌|宜忌": 2,
+   "宜|宜忌": 1
+  }
+ },
+ "per_category": {
+  "祭祀": {
+   "strict": {
+    "n": 29,
+    "exact": 8,
+    "exact_rate": 0.276,
+    "conflict": 11,
+    "conflict_rate": 0.379,
+    "ji_agreement": 13,
+    "ji_agreement_rate": 0.448,
+    "neutral": 5,
+    "confusion": {
+     "忌|宜": 8,
+     "宜|宜": 5,
+     "宜忌|宜": 5,
+     "忌|不注": 4,
+     "忌|忌": 3,
+     "宜|忌": 3,
+     "宜忌|不注": 1
+    }
+   },
+   "soft": {
+    "n": 29,
+    "exact": 8,
+    "exact_rate": 0.276,
+    "conflict": 11,
+    "conflict_rate": 0.379,
+    "ji_agreement": 13,
+    "ji_agreement_rate": 0.448,
+    "neutral": 5,
+    "confusion": {
+     "忌|宜": 8,
+     "宜|宜": 5,
+     "宜忌|宜": 5,
+     "忌|不注": 4,
+     "忌|忌": 3,
+     "宜|忌": 3,
+     "宜忌|不注": 1
+    }
+   },
+   "six_dist": {
+    "不可": 15,
+    "混": 6,
+    "可": 8
+   },
+   "alm_dist": {
+    "宜": 18,
+    "忌": 6,
+    "不注": 5
+   }
+  },
+  "嫁娶": {
+   "strict": {
+    "n": 29,
+    "exact": 6,
+    "exact_rate": 0.207,
+    "conflict": 15,
+    "conflict_rate": 0.517,
+    "ji_agreement": 6,
+    "ji_agreement_rate": 0.207,
+    "neutral": 7,
+    "confusion": {
+     "宜|忌": 9,
+     "忌|不注": 6,
+     "忌|宜": 6,
+     "忌|忌": 4,
+     "宜|宜": 2,
+     "宜|不注": 1,
+     "宜忌|忌": 1
+    }
+   },
+   "soft": {
+    "n": 29,
+    "exact": 7,
+    "exact_rate": 0.241,
+    "conflict": 15,
+    "conflict_rate": 0.517,
+    "ji_agreement": 7,
+    "ji_agreement_rate": 0.241,
+    "neutral": 6,
+    "confusion": {
+     "宜|忌": 9,
+     "忌|宜": 6,
+     "忌|不注": 5,
+     "忌|忌": 5,
+     "宜|宜": 2,
+     "宜|不注": 1,
+     "宜忌|忌": 1
+    }
+   },
+   "six_dist": {
+    "不可": 16,
+    "可": 12,
+    "混": 1
+   },
+   "alm_dist": {
+    "不注": 7,
+    "宜": 8,
+    "忌": 14
+   }
+  },
+  "修造动土": {
+   "strict": {
+    "n": 29,
+    "exact": 7,
+    "exact_rate": 0.241,
+    "conflict": 9,
+    "conflict_rate": 0.31,
+    "ji_agreement": 9,
+    "ji_agreement_rate": 0.31,
+    "neutral": 8,
+    "confusion": {
+     "忌|不注": 6,
+     "宜|忌": 5,
+     "忌|忌": 4,
+     "忌|宜": 4,
+     "宜|宜": 3,
+     "宜|不注": 2,
+     "忌|宜忌": 2,
+     "宜忌|宜": 1,
+     "宜|宜忌": 1,
+     "宜忌|忌": 1
+    }
+   },
+   "soft": {
+    "n": 29,
+    "exact": 8,
+    "exact_rate": 0.276,
+    "conflict": 9,
+    "conflict_rate": 0.31,
+    "ji_agreement": 10,
+    "ji_agreement_rate": 0.345,
+    "neutral": 7,
+    "confusion": {
+     "忌|忌": 5,
+     "忌|不注": 5,
+     "宜|忌": 5,
+     "忌|宜": 4,
+     "宜|宜": 3,
+     "宜|不注": 2,
+     "忌|宜忌": 2,
+     "宜忌|宜": 1,
+     "宜|宜忌": 1,
+     "宜忌|忌": 1
+    }
+   },
+   "six_dist": {
+    "不可": 16,
+    "可": 11,
+    "混": 2
+   },
+   "alm_dist": {
+    "忌": 10,
+    "宜": 8,
+    "不注": 8,
+    "宜忌": 3
+   }
+  },
+  "出行": {
+   "strict": {
+    "n": 29,
+    "exact": 5,
+    "exact_rate": 0.172,
+    "conflict": 7,
+    "conflict_rate": 0.241,
+    "ji_agreement": 6,
+    "ji_agreement_rate": 0.207,
+    "neutral": 13,
+    "confusion": {
+     "忌|不注": 12,
+     "忌|宜": 4,
+     "宜|忌": 3,
+     "宜忌|忌": 3,
+     "宜|宜": 3,
+     "忌|忌": 2,
+     "宜忌|宜": 1,
+     "宜忌|不注": 1
+    }
+   },
+   "soft": {
+    "n": 29,
+    "exact": 6,
+    "exact_rate": 0.207,
+    "conflict": 7,
+    "conflict_rate": 0.241,
+    "ji_agreement": 7,
+    "ji_agreement_rate": 0.241,
+    "neutral": 12,
+    "confusion": {
+     "忌|不注": 11,
+     "忌|宜": 4,
+     "宜|忌": 3,
+     "宜忌|忌": 3,
+     "忌|忌": 3,
+     "宜|宜": 3,
+     "宜忌|宜": 1,
+     "宜忌|不注": 1
+    }
+   },
+   "six_dist": {
+    "不可": 18,
+    "混": 5,
+    "可": 6
+   },
+   "alm_dist": {
+    "不注": 13,
+    "宜": 8,
+    "忌": 8
+   }
+  },
+  "安葬": {
+   "strict": {
+    "n": 29,
+    "exact": 10,
+    "exact_rate": 0.345,
+    "conflict": 15,
+    "conflict_rate": 0.517,
+    "ji_agreement": 11,
+    "ji_agreement_rate": 0.379,
+    "neutral": 3,
+    "confusion": {
+     "忌|宜": 11,
+     "忌|忌": 8,
+     "宜|忌": 4,
+     "忌|不注": 3,
+     "宜|宜": 2,
+     "宜忌|宜": 1
+    }
+   },
+   "soft": {
+    "n": 29,
+    "exact": 11,
+    "exact_rate": 0.379,
+    "conflict": 15,
+    "conflict_rate": 0.517,
+    "ji_agreement": 12,
+    "ji_agreement_rate": 0.414,
+    "neutral": 2,
+    "confusion": {
+     "忌|宜": 11,
+     "忌|忌": 9,
+     "宜|忌": 4,
+     "忌|不注": 2,
+     "宜|宜": 2,
+     "宜忌|宜": 1
+    }
+   },
+   "six_dist": {
+    "不可": 22,
+    "可": 6,
+    "混": 1
+   },
+   "alm_dist": {
+    "不注": 3,
+    "宜": 14,
+    "忌": 12
+   }
+  }
+ }
+}
