@@ -1,0 +1,1536 @@
+{
+ "meta": {
+  "date": "2026-12-07",
+  "batch": "20261207_r6",
+  "scope": "A-E 有序裁决的 C-first vs B-first；2024 祭祀为开发/反例材料，不是独立验证。",
+  "warning": "release 表是候选，不是完整原典；matter-specific taboo 未编码。"
+ },
+ "n": 46,
+ "old_acc": 0.5652173913043478,
+ "new_acc": 0.5652173913043478,
+ "always_yi": 0.7608695652173914,
+ "rows": [
+  {
+   "date": [
+    2024,
+    1,
+    1
+   ],
+   "gz": "甲子",
+   "label": "宜",
+   "shensha": [
+    "三合",
+    "天赦",
+    "建",
+    "月建"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [],
+    "C": [
+     "天赦"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "C": [
+     "天赦"
+    ],
+    "reason": "C_no_B"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    2
+   ],
+   "gz": "乙丑",
+   "label": "宜",
+   "shensha": [
+    "六合",
+    "月煞",
+    "除"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "六合"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "六合"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    4
+   ],
+   "gz": "丁卯",
+   "label": "宜",
+   "shensha": [
+    "四相",
+    "平",
+    "月德合"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [],
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "reason": "C_no_B"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    5
+   ],
+   "gz": "戊辰",
+   "label": "宜",
+   "shensha": [
+    "三合",
+    "定"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "三合"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "三合"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    6
+   ],
+   "gz": "己巳",
+   "label": "宜",
+   "shensha": [
+    "三合",
+    "四相",
+    "复日",
+    "定",
+    "往亡"
+   ],
+   "old": "忌",
+   "old_detail": {
+    "B": [
+     "往亡"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B"
+   },
+   "new": "忌",
+   "new_detail": {
+    "B": [
+     "往亡"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B_first"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    7
+   ],
+   "gz": "庚午",
+   "label": "宜",
+   "shensha": [
+    "天德",
+    "执",
+    "月害",
+    "月德"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [
+     "月害"
+    ],
+    "C": [
+     "天德",
+     "月德"
+    ],
+    "reason": "C_first"
+   },
+   "new": "忌",
+   "new_detail": {
+    "B": [
+     "月害"
+    ],
+    "C": [
+     "天德",
+     "月德"
+    ],
+    "release": [],
+    "reason": "B_first"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    8
+   ],
+   "gz": "辛未",
+   "label": "忌",
+   "shensha": [
+    "天喜",
+    "月破",
+    "破"
+   ],
+   "old": "忌",
+   "old_detail": {
+    "B": [
+     "月破"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B"
+   },
+   "new": "忌",
+   "new_detail": {
+    "B": [
+     "月破"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B_first"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    11
+   ],
+   "gz": "甲戌",
+   "label": "宜",
+   "shensha": [
+    "天愿",
+    "收",
+    "月煞"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [],
+    "C": [
+     "天愿"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "C": [
+     "天愿"
+    ],
+    "reason": "C_no_B"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    12
+   ],
+   "gz": "乙亥",
+   "label": "宜",
+   "shensha": [
+    "开",
+    "月德合"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [],
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "reason": "C_no_B"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    13
+   ],
+   "gz": "丙子",
+   "label": "宜",
+   "shensha": [
+    "六合",
+    "闭"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "六合"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "六合"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    14
+   ],
+   "gz": "丁丑",
+   "label": "宜",
+   "shensha": [
+    "三合",
+    "建",
+    "月建",
+    "月恩"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "三合",
+     "月恩"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "三合",
+     "月恩"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    15
+   ],
+   "gz": "戊寅",
+   "label": "忌",
+   "shensha": [
+    "四相",
+    "除"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "四相"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "四相"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    17
+   ],
+   "gz": "庚辰",
+   "label": "宜",
+   "shensha": [
+    "天德",
+    "平",
+    "月德"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [],
+    "C": [
+     "天德",
+     "月德"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "C": [
+     "天德",
+     "月德"
+    ],
+    "reason": "C_no_B"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    18
+   ],
+   "gz": "辛巳",
+   "label": "宜",
+   "shensha": [
+    "三合",
+    "定",
+    "往亡"
+   ],
+   "old": "忌",
+   "old_detail": {
+    "B": [
+     "往亡"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B"
+   },
+   "new": "忌",
+   "new_detail": {
+    "B": [
+     "往亡"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B_first"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    19
+   ],
+   "gz": "壬午",
+   "label": "宜",
+   "shensha": [
+    "执",
+    "月害"
+   ],
+   "old": "忌",
+   "old_detail": {
+    "B": [
+     "月害"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B"
+   },
+   "new": "忌",
+   "new_detail": {
+    "B": [
+     "月害"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B_first"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    20
+   ],
+   "gz": "癸未",
+   "label": "忌",
+   "shensha": [
+    "天喜",
+    "月破",
+    "破"
+   ],
+   "old": "忌",
+   "old_detail": {
+    "B": [
+     "月破"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B"
+   },
+   "new": "忌",
+   "new_detail": {
+    "B": [
+     "月破"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B_first"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    22
+   ],
+   "gz": "乙酉",
+   "label": "宜",
+   "shensha": [
+    "三合",
+    "成",
+    "月厌",
+    "月德合"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [
+     "月厌"
+    ],
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "B": [
+     "月厌"
+    ],
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "release": [
+     "天德/月德/月德合解月厌"
+    ],
+    "reason": "B_first"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    23
+   ],
+   "gz": "丙戌",
+   "label": "忌",
+   "shensha": [
+    "收",
+    "月煞"
+   ],
+   "old": "平",
+   "old_detail": {
+    "reason": "default"
+   },
+   "new": "平",
+   "new_detail": {
+    "reason": "default"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    26
+   ],
+   "gz": "己丑",
+   "label": "宜",
+   "shensha": [
+    "三合",
+    "四相",
+    "复日",
+    "建",
+    "月建"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "三合",
+     "四相"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "三合",
+     "四相"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    27
+   ],
+   "gz": "庚寅",
+   "label": "忌",
+   "shensha": [
+    "天德",
+    "月德",
+    "除"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [],
+    "C": [
+     "天德",
+     "月德"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "C": [
+     "天德",
+     "月德"
+    ],
+    "reason": "C_no_B"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    30
+   ],
+   "gz": "癸巳",
+   "label": "宜",
+   "shensha": [
+    "三合",
+    "定",
+    "往亡"
+   ],
+   "old": "忌",
+   "old_detail": {
+    "B": [
+     "往亡"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B"
+   },
+   "new": "忌",
+   "new_detail": {
+    "B": [
+     "往亡"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B_first"
+   }
+  },
+  {
+   "date": [
+    2024,
+    1,
+    31
+   ],
+   "gz": "甲午",
+   "label": "宜",
+   "shensha": [
+    "执",
+    "月害"
+   ],
+   "old": "忌",
+   "old_detail": {
+    "B": [
+     "月害"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B"
+   },
+   "new": "忌",
+   "new_detail": {
+    "B": [
+     "月害"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B_first"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    1
+   ],
+   "gz": "乙未",
+   "label": "宜",
+   "shensha": [
+    "天喜",
+    "月德合",
+    "月破",
+    "破"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [
+     "月破"
+    ],
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "B": [
+     "月破"
+    ],
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "release": [
+     "月德合解月破"
+    ],
+    "reason": "B_first"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    2
+   ],
+   "gz": "丙申",
+   "label": "忌",
+   "shensha": [
+    "危"
+   ],
+   "old": "平",
+   "old_detail": {
+    "reason": "default"
+   },
+   "new": "平",
+   "new_detail": {
+    "reason": "default"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    3
+   ],
+   "gz": "丁酉",
+   "label": "宜",
+   "shensha": [
+    "三合",
+    "成",
+    "月厌",
+    "月恩"
+   ],
+   "old": "忌",
+   "old_detail": {
+    "B": [
+     "月厌"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B"
+   },
+   "new": "忌",
+   "new_detail": {
+    "B": [
+     "月厌"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B_first"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    5
+   ],
+   "gz": "己亥",
+   "label": "宜",
+   "shensha": [
+    "六合",
+    "收"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "六合"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "六合"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    6
+   ],
+   "gz": "庚子",
+   "label": "宜",
+   "shensha": [
+    "四相",
+    "开",
+    "月恩"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "四相",
+     "月恩",
+     "开"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "四相",
+     "月恩",
+     "开"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    7
+   ],
+   "gz": "辛丑",
+   "label": "宜",
+   "shensha": [
+    "四相",
+    "月德合",
+    "闭"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [],
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "reason": "C_no_B"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    8
+   ],
+   "gz": "壬寅",
+   "label": "忌",
+   "shensha": [
+    "三合",
+    "建",
+    "月建"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "三合"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "三合"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    9
+   ],
+   "gz": "癸卯",
+   "label": "宜",
+   "shensha": [
+    "除"
+   ],
+   "old": "平",
+   "old_detail": {
+    "reason": "default"
+   },
+   "new": "平",
+   "new_detail": {
+    "reason": "default"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    12
+   ],
+   "gz": "丙午",
+   "label": "忌",
+   "shensha": [
+    "三合",
+    "定",
+    "月德"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [],
+    "C": [
+     "月德"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "C": [
+     "月德"
+    ],
+    "reason": "C_no_B"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    13
+   ],
+   "gz": "丁未",
+   "label": "宜",
+   "shensha": [
+    "天德",
+    "执",
+    "月煞"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [],
+    "C": [
+     "天德"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "C": [
+     "天德"
+    ],
+    "reason": "C_no_B"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    14
+   ],
+   "gz": "戊申",
+   "label": "宜",
+   "shensha": [
+    "往亡",
+    "月厌",
+    "月破",
+    "破"
+   ],
+   "old": "忌",
+   "old_detail": {
+    "B": [
+     "月破",
+     "月厌",
+     "往亡"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B"
+   },
+   "new": "忌",
+   "new_detail": {
+    "B": [
+     "月破",
+     "月厌",
+     "往亡"
+    ],
+    "C": [],
+    "release": [],
+    "reason": "B_first"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    15
+   ],
+   "gz": "己酉",
+   "label": "宜",
+   "shensha": [
+    "危"
+   ],
+   "old": "平",
+   "old_detail": {
+    "reason": "default"
+   },
+   "new": "平",
+   "new_detail": {
+    "reason": "default"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    16
+   ],
+   "gz": "庚戌",
+   "label": "忌",
+   "shensha": [
+    "三合",
+    "四相",
+    "天喜",
+    "成",
+    "月恩"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "三合",
+     "四相",
+     "月恩",
+     "天喜",
+     "成"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "三合",
+     "四相",
+     "月恩",
+     "天喜",
+     "成"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    17
+   ],
+   "gz": "辛亥",
+   "label": "宜",
+   "shensha": [
+    "六合",
+    "四相",
+    "收",
+    "月德合"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [],
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "reason": "C_no_B"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    18
+   ],
+   "gz": "壬子",
+   "label": "宜",
+   "shensha": [
+    "开"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "开"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "开"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    19
+   ],
+   "gz": "癸丑",
+   "label": "宜",
+   "shensha": [
+    "闭"
+   ],
+   "old": "平",
+   "old_detail": {
+    "reason": "default"
+   },
+   "new": "平",
+   "new_detail": {
+    "reason": "default"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    20
+   ],
+   "gz": "甲寅",
+   "label": "忌",
+   "shensha": [
+    "三合",
+    "复日",
+    "建",
+    "月建"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "三合"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "三合"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    21
+   ],
+   "gz": "乙卯",
+   "label": "宜",
+   "shensha": [
+    "除"
+   ],
+   "old": "平",
+   "old_detail": {
+    "reason": "default"
+   },
+   "new": "平",
+   "new_detail": {
+    "reason": "default"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    22
+   ],
+   "gz": "丙辰",
+   "label": "宜",
+   "shensha": [
+    "月德",
+    "满"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [],
+    "C": [
+     "月德"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "C": [
+     "月德"
+    ],
+    "reason": "C_no_B"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    23
+   ],
+   "gz": "丁巳",
+   "label": "忌",
+   "shensha": [
+    "天德",
+    "平",
+    "月害"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [
+     "月害"
+    ],
+    "C": [
+     "天德"
+    ],
+    "reason": "C_first"
+   },
+   "new": "忌",
+   "new_detail": {
+    "B": [
+     "月害"
+    ],
+    "C": [
+     "天德"
+    ],
+    "release": [],
+    "reason": "B_first"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    24
+   ],
+   "gz": "戊午",
+   "label": "宜",
+   "shensha": [
+    "三合",
+    "定"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "三合"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "三合"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    27
+   ],
+   "gz": "辛酉",
+   "label": "宜",
+   "shensha": [
+    "危",
+    "四废",
+    "四相",
+    "月德合"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [],
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "reason": "C_no_B"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    28
+   ],
+   "gz": "壬戌",
+   "label": "宜",
+   "shensha": [
+    "三合",
+    "天喜",
+    "成"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "三合",
+     "天喜",
+     "成"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "三合",
+     "天喜",
+     "成"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    29
+   ],
+   "gz": "癸亥",
+   "label": "宜",
+   "shensha": [
+    "六合",
+    "收"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "六合"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "六合"
+    ],
+    "reason": "D"
+   }
+  }
+ ],
+ "counterexamples": [
+  {
+   "date": [
+    2024,
+    1,
+    27
+   ],
+   "gz": "庚寅",
+   "label": "忌",
+   "shensha": [
+    "天德",
+    "月德",
+    "除"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [],
+    "C": [
+     "天德",
+     "月德"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "C": [
+     "天德",
+     "月德"
+    ],
+    "reason": "C_no_B"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    1
+   ],
+   "gz": "乙未",
+   "label": "宜",
+   "shensha": [
+    "天喜",
+    "月德合",
+    "月破",
+    "破"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [
+     "月破"
+    ],
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "reason": "C_first"
+   },
+   "new": "宜",
+   "new_detail": {
+    "B": [
+     "月破"
+    ],
+    "C": [
+     "月德",
+     "月德合"
+    ],
+    "release": [
+     "月德合解月破"
+    ],
+    "reason": "B_first"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    16
+   ],
+   "gz": "庚戌",
+   "label": "忌",
+   "shensha": [
+    "三合",
+    "四相",
+    "天喜",
+    "成",
+    "月恩"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "D": [
+     "三合",
+     "四相",
+     "月恩",
+     "天喜",
+     "成"
+    ],
+    "reason": "D"
+   },
+   "new": "宜",
+   "new_detail": {
+    "D": [
+     "三合",
+     "四相",
+     "月恩",
+     "天喜",
+     "成"
+    ],
+    "reason": "D"
+   }
+  },
+  {
+   "date": [
+    2024,
+    2,
+    23
+   ],
+   "gz": "丁巳",
+   "label": "忌",
+   "shensha": [
+    "天德",
+    "平",
+    "月害"
+   ],
+   "old": "宜",
+   "old_detail": {
+    "B": [
+     "月害"
+    ],
+    "C": [
+     "天德"
+    ],
+    "reason": "C_first"
+   },
+   "new": "忌",
+   "new_detail": {
+    "B": [
+     "月害"
+    ],
+    "C": [
+     "天德"
+    ],
+    "release": [],
+    "reason": "B_first"
+   }
+  }
+ ],
+ "findings": [
+  "OLD 的 C-first 在 C+B 日直接判宜，屏蔽 B 的解除条件；02-23（天德+月害）应忌却判宜。",
+  "NEW 的 B-first 先看 B 是否有明文制化：02-01（月破+月德合）宜；02-23（天德+月害，无制化）忌。",
+  "01-27（天德+月德+除）仍需 matter-specific 祭祀忌；单靠 A-E 不能解释。",
+  "02-16（三合+四相+天喜+成+月恩）仍需版本/事项估值；D 多不等于宜。",
+  "修正不是调权重，而是把 B 的条件解除放到 C 之前；C 只在无 B 时直接判宜。"
+ ]
+}

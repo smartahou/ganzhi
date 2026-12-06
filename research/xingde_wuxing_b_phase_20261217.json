@@ -1,0 +1,168 @@
+{
+ "meta": {
+  "date": "2026-12-17",
+  "batch": "20261217_r7",
+  "fact": "所胜=我克，所不胜=克我(关系词，非能力判断)。",
+  "warning": "土宫'刑主动克伐、德受制而化'是 E4 比较性解释，非原典明文。"
+ },
+ "wuxing_ke": {
+  "水": "火",
+  "火": "金",
+  "金": "木",
+  "木": "土",
+  "土": "水"
+ },
+ "A_type": {
+  "rule": "刑德皆徙所不胜；德入土(5年)，刑不得入中宫而回木(4年)",
+  "de_chain": [
+   "木",
+   "金",
+   "火",
+   "水",
+   "土",
+   "木"
+  ],
+  "xing_chain": [
+   "木",
+   "金",
+   "火",
+   "水",
+   "木"
+  ],
+  "lcm": 20,
+  "note": "A型原文: '刑不得入中宫而徙于木'——只是刑不入土，德可入土。"
+ },
+ "B_type_start_TU": {
+  "start": "土",
+  "de_chain": [
+   "土",
+   "木",
+   "金",
+   "火",
+   "水",
+   "土"
+  ],
+  "xing_chain": [
+   "土",
+   "水",
+   "火",
+   "金",
+   "木",
+   "土"
+  ],
+  "rows": [
+   {
+    "year": 0,
+    "de": "土",
+    "xing": "土",
+    "same": true
+   },
+   {
+    "year": 1,
+    "de": "木",
+    "xing": "水",
+    "same": false
+   },
+   {
+    "year": 2,
+    "de": "金",
+    "xing": "火",
+    "same": false
+   },
+   {
+    "year": 3,
+    "de": "火",
+    "xing": "金",
+    "same": false
+   },
+   {
+    "year": 4,
+    "de": "水",
+    "xing": "木",
+    "same": false
+   },
+   {
+    "year": 5,
+    "de": "土",
+    "xing": "土",
+    "same": true
+   }
+  ],
+  "rejoin_at_year5": true,
+  "rejoin_palace": "土"
+ },
+ "B_type_start_MU": {
+  "start": "木",
+  "de_chain": [
+   "木",
+   "金",
+   "火",
+   "水",
+   "土",
+   "木"
+  ],
+  "xing_chain": [
+   "木",
+   "土",
+   "水",
+   "火",
+   "金",
+   "木"
+  ],
+  "rows": [
+   {
+    "year": 0,
+    "de": "木",
+    "xing": "木",
+    "same": true
+   },
+   {
+    "year": 1,
+    "de": "金",
+    "xing": "土",
+    "same": false
+   },
+   {
+    "year": 2,
+    "de": "火",
+    "xing": "水",
+    "same": false
+   },
+   {
+    "year": 3,
+    "de": "水",
+    "xing": "火",
+    "same": false
+   },
+   {
+    "year": 4,
+    "de": "土",
+    "xing": "金",
+    "same": false
+   },
+   {
+    "year": 5,
+    "de": "木",
+    "xing": "木",
+    "same": true
+   }
+  ],
+  "rejoin_at_year5": true,
+  "rejoin_palace": "木"
+ },
+ "resolution": {
+  "question": "B型是否以土宫为共同起点?",
+  "logic": "刑、德各为 5 年闭环，必在其起点每 5 年重合并。'五岁而复并於土' 指定合并处=土，故共同起点只能是土。",
+  "start_TU_year5": {
+   "de": "土",
+   "xing": "土",
+   "rejoin": "土"
+  },
+  "start_MU_year5": {
+   "de": "木",
+   "xing": "木",
+   "rejoin": "木"
+  },
+  "verdict": "仅'起于土'能让二者第 5 年并於土；'起于木'会让二者并於木，与原文'并於土'矛盾。故 B 型初相=土。"
+ }
+}

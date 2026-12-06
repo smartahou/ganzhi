@@ -1,0 +1,459 @@
+{
+ "meta": {
+  "date": "2026-12-07",
+  "batch": "20261207_r6",
+  "scope": "A/B 两型同宫/相遇的数学条件；不把模型当原典明文。",
+  "source_note": "A 型引 2023 文所引《刑德》‘太阴在甲子，刑德合东方宫，常徙所不胜，合四岁而离，离十六岁而复合；刑不得入中宫，而徙于木’。B 型引 2023 文所述放马滩/银雀山型‘刑徙所胜，德徙所不胜，合于中央土宫，五岁而复并於土’。",
+  "warning": "宫序/起始相位是模型假设；原典版本可能不同。"
+ },
+ "A": {
+  "order_xing": [
+   "木",
+   "火",
+   "金",
+   "水"
+  ],
+  "order_de": [
+   "木",
+   "火",
+   "金",
+   "水",
+   "土"
+  ],
+  "condition": "n mod4 = n mod5 = r, r∈{0,1,2,3}",
+  "meet_years_0_39": [
+   0,
+   1,
+   2,
+   3,
+   20,
+   21,
+   22,
+   23
+  ],
+  "meet_runs": [
+   [
+    0,
+    3
+   ],
+   [
+    20,
+    23
+   ]
+  ],
+  "period": 20,
+  "meet_count_per_period": 4,
+  "apart_years": 16,
+  "meet_palaces": [
+   "木",
+   "火",
+   "金",
+   "水"
+  ],
+  "proof": "n mod4=n mod5=r<4 ⇔ n≡r mod20；每个20年周期有4个连续同宫年，余16年分离。",
+  "table_0_19": [
+   {
+    "n": 0,
+    "xing": "木",
+    "de": "木",
+    "meet": true
+   },
+   {
+    "n": 1,
+    "xing": "火",
+    "de": "火",
+    "meet": true
+   },
+   {
+    "n": 2,
+    "xing": "金",
+    "de": "金",
+    "meet": true
+   },
+   {
+    "n": 3,
+    "xing": "水",
+    "de": "水",
+    "meet": true
+   },
+   {
+    "n": 4,
+    "xing": "木",
+    "de": "土",
+    "meet": false
+   },
+   {
+    "n": 5,
+    "xing": "火",
+    "de": "木",
+    "meet": false
+   },
+   {
+    "n": 6,
+    "xing": "金",
+    "de": "火",
+    "meet": false
+   },
+   {
+    "n": 7,
+    "xing": "水",
+    "de": "金",
+    "meet": false
+   },
+   {
+    "n": 8,
+    "xing": "木",
+    "de": "水",
+    "meet": false
+   },
+   {
+    "n": 9,
+    "xing": "火",
+    "de": "土",
+    "meet": false
+   },
+   {
+    "n": 10,
+    "xing": "金",
+    "de": "木",
+    "meet": false
+   },
+   {
+    "n": 11,
+    "xing": "水",
+    "de": "火",
+    "meet": false
+   },
+   {
+    "n": 12,
+    "xing": "木",
+    "de": "金",
+    "meet": false
+   },
+   {
+    "n": 13,
+    "xing": "火",
+    "de": "水",
+    "meet": false
+   },
+   {
+    "n": 14,
+    "xing": "金",
+    "de": "土",
+    "meet": false
+   },
+   {
+    "n": 15,
+    "xing": "水",
+    "de": "木",
+    "meet": false
+   },
+   {
+    "n": 16,
+    "xing": "木",
+    "de": "火",
+    "meet": false
+   },
+   {
+    "n": 17,
+    "xing": "火",
+    "de": "金",
+    "meet": false
+   },
+   {
+    "n": 18,
+    "xing": "金",
+    "de": "水",
+    "meet": false
+   },
+   {
+    "n": 19,
+    "xing": "水",
+    "de": "土",
+    "meet": false
+   }
+  ],
+  "text_relation": "与‘合四岁而离，离十六岁而复合’一致；但这依赖共同宫序与木宫起始。"
+ },
+ "B": {
+  "ring": [
+   "木",
+   "土",
+   "水",
+   "火",
+   "金"
+  ],
+  "motion": "刑 +1 年；德 −1 年（同一相胜环反向）",
+  "meet_period_years": 5,
+  "meet_formula": "n≡(b−a)·3 mod5；会合宫=(a+b)·3 mod5",
+  "n_initial_pairs": 25,
+  "n_meet_at_tu": 5,
+  "meet_at_tu_pairs": [
+   {
+    "xing0": "木",
+    "de0": "水",
+    "meet_time_mod5": 1,
+    "meet_pos": "土",
+    "meet_at_tu": true
+   },
+   {
+    "xing0": "土",
+    "de0": "土",
+    "meet_time_mod5": 0,
+    "meet_pos": "土",
+    "meet_at_tu": true
+   },
+   {
+    "xing0": "水",
+    "de0": "木",
+    "meet_time_mod5": 4,
+    "meet_pos": "土",
+    "meet_at_tu": true
+   },
+   {
+    "xing0": "火",
+    "de0": "金",
+    "meet_time_mod5": 3,
+    "meet_pos": "土",
+    "meet_at_tu": true
+   },
+   {
+    "xing0": "金",
+    "de0": "火",
+    "meet_time_mod5": 2,
+    "meet_pos": "土",
+    "meet_at_tu": true
+   }
+  ],
+  "same_start_pairs": [
+   {
+    "xing0": "木",
+    "de0": "木",
+    "meet_time_mod5": 0,
+    "meet_pos": "木",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "土",
+    "de0": "土",
+    "meet_time_mod5": 0,
+    "meet_pos": "土",
+    "meet_at_tu": true
+   },
+   {
+    "xing0": "水",
+    "de0": "水",
+    "meet_time_mod5": 0,
+    "meet_pos": "水",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "火",
+    "de0": "火",
+    "meet_time_mod5": 0,
+    "meet_pos": "火",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "金",
+    "de0": "金",
+    "meet_time_mod5": 0,
+    "meet_pos": "金",
+    "meet_at_tu": false
+   }
+  ],
+  "tu_condition": "会合于土 ⇔ a+b≡2 mod5（土 index=1）；共5组初始相位，不是唯一。",
+  "both_start_mu": "a=b=木(0) ⇒ 会合宫=木，不是土；若原文要求五岁复并於土，则‘同起于木’不成立。",
+  "both_start_tu": "a=b=土(1) ⇒ 会合宫=土；这是最简解，但不是唯一。",
+  "central_node": "B 型土为普通节点；若土被禁止，5 环断成路径，相遇位置/周期改变。",
+  "all_pairs": [
+   {
+    "xing0": "木",
+    "de0": "木",
+    "meet_time_mod5": 0,
+    "meet_pos": "木",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "木",
+    "de0": "土",
+    "meet_time_mod5": 3,
+    "meet_pos": "火",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "木",
+    "de0": "水",
+    "meet_time_mod5": 1,
+    "meet_pos": "土",
+    "meet_at_tu": true
+   },
+   {
+    "xing0": "木",
+    "de0": "火",
+    "meet_time_mod5": 4,
+    "meet_pos": "金",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "木",
+    "de0": "金",
+    "meet_time_mod5": 2,
+    "meet_pos": "水",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "土",
+    "de0": "木",
+    "meet_time_mod5": 2,
+    "meet_pos": "火",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "土",
+    "de0": "土",
+    "meet_time_mod5": 0,
+    "meet_pos": "土",
+    "meet_at_tu": true
+   },
+   {
+    "xing0": "土",
+    "de0": "水",
+    "meet_time_mod5": 3,
+    "meet_pos": "金",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "土",
+    "de0": "火",
+    "meet_time_mod5": 1,
+    "meet_pos": "水",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "土",
+    "de0": "金",
+    "meet_time_mod5": 4,
+    "meet_pos": "木",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "水",
+    "de0": "木",
+    "meet_time_mod5": 4,
+    "meet_pos": "土",
+    "meet_at_tu": true
+   },
+   {
+    "xing0": "水",
+    "de0": "土",
+    "meet_time_mod5": 2,
+    "meet_pos": "金",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "水",
+    "de0": "水",
+    "meet_time_mod5": 0,
+    "meet_pos": "水",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "水",
+    "de0": "火",
+    "meet_time_mod5": 3,
+    "meet_pos": "木",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "水",
+    "de0": "金",
+    "meet_time_mod5": 1,
+    "meet_pos": "火",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "火",
+    "de0": "木",
+    "meet_time_mod5": 1,
+    "meet_pos": "金",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "火",
+    "de0": "土",
+    "meet_time_mod5": 4,
+    "meet_pos": "水",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "火",
+    "de0": "水",
+    "meet_time_mod5": 2,
+    "meet_pos": "木",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "火",
+    "de0": "火",
+    "meet_time_mod5": 0,
+    "meet_pos": "火",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "火",
+    "de0": "金",
+    "meet_time_mod5": 3,
+    "meet_pos": "土",
+    "meet_at_tu": true
+   },
+   {
+    "xing0": "金",
+    "de0": "木",
+    "meet_time_mod5": 3,
+    "meet_pos": "水",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "金",
+    "de0": "土",
+    "meet_time_mod5": 1,
+    "meet_pos": "木",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "金",
+    "de0": "水",
+    "meet_time_mod5": 4,
+    "meet_pos": "火",
+    "meet_at_tu": false
+   },
+   {
+    "xing0": "金",
+    "de0": "火",
+    "meet_time_mod5": 2,
+    "meet_pos": "土",
+    "meet_at_tu": true
+   },
+   {
+    "xing0": "金",
+    "de0": "金",
+    "meet_time_mod5": 0,
+    "meet_pos": "金",
+    "meet_at_tu": false
+   }
+  ]
+ },
+ "early_wuxing_labels": {
+  "义保专制困": "本轮未在所据文本中找到可核验的定义；不把它们映射为生克/相胜的有向关系。需要原始条文后再建关系类型。",
+  "status": "unresolved"
+ },
+ "findings": [
+  "A 型同宫条件等价于 n≡0,1,2,3 mod20；4年合、16年离、20年周期；与‘合四岁离十六岁’一致。",
+  "A 型的会合宫在木火金水四宫依次出现（按共同宫序）；‘合东方宫’对应起始，不是每年都在东。",
+  "B 型反向运行必每5年相遇；会合宫由初始相位和决定，不唯一。",
+  "若要求五岁复并於土，则 a+b≡2 mod5，共5组初始相位；仅凭‘复并於土’不能反推唯一初始相位。",
+  "若刑德同起于木，则 B 型会合于木，不是土；与‘复并於土’冲突。",
+  "中央土作为普通节点（B）还是禁止节点（A）改变可达状态与会合位置；不能把两型混为一个模型。"
+ ]
+}

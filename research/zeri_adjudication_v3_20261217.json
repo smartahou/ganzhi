@@ -1,0 +1,269 @@
+{
+ "meta": {
+  "date": "2026-12-17",
+  "batch": "20261217_r7",
+  "fix": "v3 先判 B类(专忌/通忌)再决定 C；修复 r6 第2步 C 直接返回宜、跳过 B 的缺陷。",
+  "principles": [
+   "A绝对专忌(上朔) > B专忌(德亦犹忌) > B通忌(看制化) > C > D > 默认许可(平)。",
+   "多判断并存：每个成立神煞各自记录处置，不压成单一总分。",
+   "未知保留：未归类神煞、或通忌“有德仍忌”存疑 → 未知，不硬判。",
+   "无宜神=平/可用，不是忌。",
+   "2024 两月只作开发/失配，不作独立验证。"
+  ],
+  "warning": "不作现实吉凶预测；只修正裁决结构与展示 old/new 分歧。"
+ },
+ "classes": {
+  "A_abs": [
+   "上朔"
+  ],
+  "B_zhuangji": [
+   "八专",
+   "四忌",
+   "四穷",
+   "土府",
+   "土符",
+   "地囊",
+   "归忌",
+   "往亡",
+   "血忌"
+  ],
+  "B_tongji": [
+   "五墓",
+   "四废",
+   "月厌",
+   "月害",
+   "月煞",
+   "月破"
+  ],
+  "C_de": [
+   "天德",
+   "天德合",
+   "天愿",
+   "天赦",
+   "月德",
+   "月德合"
+  ],
+  "D_yi": [
+   "三合",
+   "六合",
+   "四相",
+   "天喜",
+   "开",
+   "成",
+   "月恩",
+   "除"
+  ],
+  "E_su": [
+   "五姓修宅",
+   "刀砧",
+   "嫁娶周堂",
+   "密日",
+   "火血",
+   "短星",
+   "长星"
+  ]
+ },
+ "rows": [
+  {
+   "date": "2024-02-01",
+   "gz": "乙未",
+   "shensha": [
+    "月破",
+    "月德合"
+   ],
+   "label_2024": "宜",
+   "old_verdict": "宜",
+   "old_why": "C大吉神且无A → 宜（缺陷：跳过B检查）",
+   "new_verdict": "宜",
+   "new_why": "B通忌+德解(月德合)→宜/平",
+   "fired_multi": [
+    {
+     "shensha": "月破",
+     "disposition": "B通忌(可解)"
+    },
+    {
+     "shensha": "月德合",
+     "disposition": "C大吉神(解诸凶)"
+    }
+   ],
+   "old_vs_new_differ": false,
+   "new_vs_label": "一致"
+  },
+  {
+   "date": "2024-02-14",
+   "gz": "戊申",
+   "shensha": [
+    "月破",
+    "月厌",
+    "往亡"
+   ],
+   "label_2024": "宜",
+   "old_verdict": "忌",
+   "old_why": "B无制化",
+   "new_verdict": "忌",
+   "new_why": "B专忌(往亡)，德亦犹忌",
+   "fired_multi": [
+    {
+     "shensha": "往亡",
+     "disposition": "B专忌(德亦犹忌)→忌"
+    },
+    {
+     "shensha": "月厌",
+     "disposition": "B通忌(可解)"
+    },
+    {
+     "shensha": "月破",
+     "disposition": "B通忌(可解)"
+    }
+   ],
+   "old_vs_new_differ": false,
+   "new_vs_label": "失配"
+  },
+  {
+   "date": "2024-01-27",
+   "gz": "庚寅",
+   "shensha": [
+    "除",
+    "天德",
+    "月德"
+   ],
+   "label_2024": "忌",
+   "old_verdict": "宜",
+   "old_why": "C大吉神且无A → 宜（缺陷：跳过B检查）",
+   "new_verdict": "宜",
+   "new_why": "C大吉神，无A/B→宜",
+   "fired_multi": [
+    {
+     "shensha": "天德",
+     "disposition": "C大吉神(解诸凶)"
+    },
+    {
+     "shensha": "月德",
+     "disposition": "C大吉神(解诸凶)"
+    },
+    {
+     "shensha": "除",
+     "disposition": "D一般宜神"
+    }
+   ],
+   "old_vs_new_differ": false,
+   "new_vs_label": "失配"
+  },
+  {
+   "date": "2024-02-16",
+   "gz": "庚戌",
+   "shensha": [
+    "三合",
+    "四相",
+    "天喜",
+    "成",
+    "月恩"
+   ],
+   "label_2024": "忌",
+   "old_verdict": "宜",
+   "old_why": "D宜神",
+   "new_verdict": "宜",
+   "new_why": "D一般宜神，无A/B/C→宜/平",
+   "fired_multi": [
+    {
+     "shensha": "月恩",
+     "disposition": "D一般宜神"
+    },
+    {
+     "shensha": "天喜",
+     "disposition": "D一般宜神"
+    },
+    {
+     "shensha": "成",
+     "disposition": "D一般宜神"
+    },
+    {
+     "shensha": "三合",
+     "disposition": "D一般宜神"
+    },
+    {
+     "shensha": "四相",
+     "disposition": "D一般宜神"
+    }
+   ],
+   "old_vs_new_differ": false,
+   "new_vs_label": "失配"
+  },
+  {
+   "date": "2024-02-23",
+   "gz": "丁巳",
+   "shensha": [
+    "天德",
+    "平",
+    "月害"
+   ],
+   "label_2024": "忌",
+   "old_verdict": "宜",
+   "old_why": "C大吉神且无A → 宜（缺陷：跳过B检查）",
+   "new_verdict": "未知",
+   "new_why": "B通忌+德，但该类通忌曾见“有德仍忌”→制化存疑，保留未知",
+   "fired_multi": [
+    {
+     "shensha": "月害",
+     "disposition": "B通忌(可解)"
+    },
+    {
+     "shensha": "天德",
+     "disposition": "C大吉神(解诸凶)"
+    }
+   ],
+   "old_vs_new_differ": true,
+   "new_vs_label": "未知(未硬判)"
+  },
+  {
+   "date": "SYN-天德+往亡",
+   "gz": "—",
+   "shensha": [
+    "天德",
+    "往亡"
+   ],
+   "label_2024": "(合成)",
+   "old_verdict": "宜",
+   "old_why": "C大吉神且无A → 宜（缺陷：跳过B检查）",
+   "new_verdict": "忌",
+   "new_why": "B专忌(往亡)，德亦犹忌",
+   "fired_multi": [
+    {
+     "shensha": "往亡",
+     "disposition": "B专忌(德亦犹忌)→忌"
+    },
+    {
+     "shensha": "天德",
+     "disposition": "C大吉神(解诸凶)"
+    }
+   ],
+   "old_vs_new_differ": true,
+   "new_vs_label": "失配"
+  },
+  {
+   "date": "SYN-天德+月破(无合)",
+   "gz": "—",
+   "shensha": [
+    "天德",
+    "月破"
+   ],
+   "label_2024": "(合成)",
+   "old_verdict": "宜",
+   "old_why": "C大吉神且无A → 宜（缺陷：跳过B检查）",
+   "new_verdict": "宜",
+   "new_why": "B通忌+德解(天德)→宜/平",
+   "fired_multi": [
+    {
+     "shensha": "月破",
+     "disposition": "B通忌(可解)"
+    },
+    {
+     "shensha": "天德",
+     "disposition": "C大吉神(解诸凶)"
+    }
+   ],
+   "old_vs_new_differ": false,
+   "new_vs_label": "失配"
+  }
+ ]
+}
