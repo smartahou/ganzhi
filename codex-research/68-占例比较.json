@@ -1,0 +1,57 @@
+{
+  "forecast_sha256": "e3e19c90979121aecccce29b1e62e98a84a8e77d0e8fce9e013b0bdb1c124aa4",
+  "lunar_case_timing": [
+    {
+      "case": "XK-旅财-1",
+      "observed": "乙卯",
+      "candidates": {
+        "next_xun": "甲寅",
+        "first_fill": "甲寅",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      "match": []
+    },
+    {
+      "case": "XK-父归-1",
+      "observed": "乙未",
+      "candidates": {
+        "next_xun": "甲午",
+        "first_fill": "乙未",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      "match": [
+        "first_fill"
+      ]
+    }
+  ],
+  "liuren_transmission_matches": {
+    "LR-200": true,
+    "LR-201": true,
+    "LR-202": true,
+    "LR-203": true,
+    "LR-204": true,
+    "LR-184": true
+  },
+  "fixed_public_frame": {
+    "六爻": {
+      "出行": 0,
+      "舟行": 0,
+      "同舟共行": 0,
+      "结论": "三章各有成文规则，所读识典本无逐例占验。规则章节的例另作跨章探索。"
+    },
+    "六壬": {
+      "编号": [
+        200,
+        201,
+        202,
+        203,
+        204
+      ],
+      "叙述条数": 5,
+      "事件组": 4,
+      "确有日期且对应复获端点": 1
+    }
+  }
+}

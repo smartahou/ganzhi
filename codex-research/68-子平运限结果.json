@@ -1,0 +1,787 @@
+{
+  "positions": {
+    "partial_examples": [
+      {
+        "stems": "癸甲丙戊",
+        "initial_text_month_branch": "寅",
+        "expected_month": "甲寅",
+        "possible_month_branches": [
+          "子",
+          "寅"
+        ],
+        "hour_branches": [
+          "子",
+          "戌"
+        ],
+        "can_keep_month_branch": true
+      },
+      {
+        "stems": "戊癸丙甲",
+        "initial_text_month_branch": "寅",
+        "expected_month": "甲寅",
+        "possible_month_branches": [
+          "亥"
+        ],
+        "hour_branches": [
+          "午"
+        ],
+        "can_keep_month_branch": false
+      },
+      {
+        "stems": "甲癸丙戊",
+        "initial_text_month_branch": "寅",
+        "expected_month": "丙寅",
+        "possible_month_branches": [
+          "酉"
+        ],
+        "hour_branches": [
+          "子",
+          "戌"
+        ],
+        "can_keep_month_branch": false
+      },
+      {
+        "stems": "壬戊辛丙",
+        "initial_text_month_branch": "申",
+        "expected_month": "戊申",
+        "possible_month_branches": [
+          "申"
+        ],
+        "hour_branches": [
+          "申"
+        ],
+        "can_keep_month_branch": true
+      },
+      {
+        "stems": "丙壬辛戊",
+        "initial_text_month_branch": "申",
+        "expected_month": "丙申",
+        "possible_month_branches": [
+          "辰"
+        ],
+        "hour_branches": [
+          "子",
+          "戌"
+        ],
+        "can_keep_month_branch": false
+      },
+      {
+        "stems": "戊丙辛壬",
+        "initial_text_month_branch": "申",
+        "expected_month": "庚申",
+        "possible_month_branches": [
+          "辰"
+        ],
+        "hour_branches": [
+          "辰"
+        ],
+        "can_keep_month_branch": false
+      }
+    ],
+    "count_collision_witnesses": [
+      [
+        {
+          "date": "2011-09-16",
+          "pillars": [
+            "辛卯",
+            "丁酉",
+            "甲戌",
+            "戊辰"
+          ]
+        },
+        {
+          "date": "1988-09-16",
+          "pillars": [
+            "戊辰",
+            "辛酉",
+            "甲戌",
+            "丁卯"
+          ]
+        }
+      ],
+      [
+        {
+          "date": "2011-09-26",
+          "pillars": [
+            "辛卯",
+            "丁酉",
+            "甲申",
+            "戊辰"
+          ]
+        },
+        {
+          "date": "1988-09-26",
+          "pillars": [
+            "戊辰",
+            "辛酉",
+            "甲申",
+            "丁卯"
+          ]
+        }
+      ],
+      [
+        {
+          "date": "2011-09-16",
+          "pillars": [
+            "辛卯",
+            "丁酉",
+            "甲戌",
+            "戊辰"
+          ]
+        },
+        {
+          "date": "1928-10-01",
+          "pillars": [
+            "戊辰",
+            "辛酉",
+            "甲戌",
+            "丁卯"
+          ]
+        }
+      ],
+      [
+        {
+          "date": "1951-10-01",
+          "pillars": [
+            "辛卯",
+            "丁酉",
+            "甲戌",
+            "戊辰"
+          ]
+        },
+        {
+          "date": "1988-09-16",
+          "pillars": [
+            "戊辰",
+            "辛酉",
+            "甲戌",
+            "丁卯"
+          ]
+        }
+      ],
+      [
+        {
+          "date": "1951-09-21",
+          "pillars": [
+            "辛卯",
+            "丁酉",
+            "甲子",
+            "戊辰"
+          ]
+        },
+        {
+          "date": "1928-09-21",
+          "pillars": [
+            "戊辰",
+            "辛酉",
+            "甲子",
+            "丁卯"
+          ]
+        }
+      ],
+      [
+        {
+          "date": "1951-09-11",
+          "pillars": [
+            "辛卯",
+            "丁酉",
+            "甲寅",
+            "戊辰"
+          ]
+        },
+        {
+          "date": "1928-09-11",
+          "pillars": [
+            "戊辰",
+            "辛酉",
+            "甲寅",
+            "丁卯"
+          ]
+        }
+      ],
+      [
+        {
+          "date": "1951-10-01",
+          "pillars": [
+            "辛卯",
+            "丁酉",
+            "甲戌",
+            "戊辰"
+          ]
+        },
+        {
+          "date": "1928-10-01",
+          "pillars": [
+            "戊辰",
+            "辛酉",
+            "甲戌",
+            "丁卯"
+          ]
+        }
+      ]
+    ],
+    "only_month_stem_exposed": {
+      "date": [
+        1989,
+        2,
+        10
+      ],
+      "pillars": [
+        "己巳",
+        "丙寅",
+        "辛丑",
+        "乙未"
+      ],
+      "without_month_stem": "甲",
+      "with_month_stem": "丙",
+      "tengod_change": [
+        "正财",
+        "正官"
+      ]
+    }
+  },
+  "chapter26": [
+    {
+      "id": "丁辰运补水局",
+      "partial_input": [
+        "丁",
+        "辰",
+        "壬",
+        "申辰",
+        "庚",
+        "子"
+      ],
+      "natal": [
+        "官已取，候辰水局完成",
+        "原框架",
+        "壬已透，未见本章完成条件",
+        "未断全局"
+      ],
+      "during": [
+        "官已取，候辰水局完成",
+        "成格",
+        "补齐申子辰而会官",
+        "其他败格条件另核"
+      ],
+      "removing_luck": [
+        "官已取，候辰水局完成",
+        "原框架",
+        "壬已透，未见本章完成条件",
+        "未断全局"
+      ]
+    },
+    {
+      "id": "丁辰申而未补子",
+      "partial_input": [
+        "丁",
+        "辰",
+        "壬",
+        "申辰",
+        "庚",
+        "戌"
+      ],
+      "natal": [
+        "官已取，候辰水局完成",
+        "原框架",
+        "壬已透，未见本章完成条件",
+        "未断全局"
+      ],
+      "during": [
+        "官已取，候辰水局完成",
+        "原框架",
+        "壬已透，未见本章完成条件",
+        "未断全局"
+      ],
+      "removing_luck": [
+        "官已取，候辰水局完成",
+        "原框架",
+        "壬已透，未见本章完成条件",
+        "未断全局"
+      ]
+    },
+    {
+      "id": "乙辰运透会印",
+      "partial_input": [
+        "乙",
+        "辰",
+        "辛丙",
+        "申子辰",
+        "壬",
+        "寅"
+      ],
+      "natal": [
+        "支中印局已会，干未透",
+        "原框架",
+        "印伏待透",
+        "未断全局"
+      ],
+      "during": [
+        "支中印局已会，干未透",
+        "成格",
+        "印在运中透清",
+        "其他败格条件另核"
+      ],
+      "removing_luck": [
+        "支中印局已会，干未透",
+        "原框架",
+        "印伏待透",
+        "未断全局"
+      ]
+    },
+    {
+      "id": "乙辰半会是否许可",
+      "partial_input": [
+        "乙",
+        "辰",
+        "辛丙",
+        "子辰",
+        "壬",
+        "寅"
+      ],
+      "natal": [
+        "只有申、子之一",
+        "读法分歧",
+        "全会口径不以印局论，宽读须另验",
+        "未断全局"
+      ],
+      "during": [
+        "只有申、子之一",
+        "读法分歧",
+        "全会口径不以印局论，宽读须另验",
+        "未断全局"
+      ],
+      "removing_luck": [
+        "只有申、子之一",
+        "读法分歧",
+        "全会口径不以印局论，宽读须另验",
+        "未断全局"
+      ]
+    },
+    {
+      "id": "丁辰戊伤官",
+      "partial_input": [
+        "丁",
+        "辰",
+        "壬",
+        "辰",
+        "戊",
+        "戌"
+      ],
+      "natal": [
+        "官已取，候辰水局完成",
+        "原框架",
+        "壬已透，未见本章完成条件",
+        "未断全局"
+      ],
+      "during": [
+        "官已取，候辰水局完成",
+        "变格",
+        "辰藏戊透变为伤，伤官见官",
+        "本条忌"
+      ],
+      "removing_luck": [
+        "官已取，候辰水局完成",
+        "原框架",
+        "壬已透，未见本章完成条件",
+        "未断全局"
+      ]
+    },
+    {
+      "id": "丁辰甲救戊伤",
+      "partial_input": [
+        "丁",
+        "辰",
+        "壬甲",
+        "辰",
+        "戊",
+        "戌"
+      ],
+      "natal": [
+        "官已取，候辰水局完成",
+        "原框架",
+        "壬已透，未见本章完成条件",
+        "未断全局"
+      ],
+      "during": [
+        "官已取，候辰水局完成",
+        "变格",
+        "辰藏戊透变为伤，甲制戊存官",
+        "本条救应"
+      ],
+      "removing_luck": [
+        "官已取，候辰水局完成",
+        "原框架",
+        "壬已透，未见本章完成条件",
+        "未断全局"
+      ]
+    },
+    {
+      "id": "壬亥逢运会伤",
+      "partial_input": [
+        "壬",
+        "亥",
+        "己",
+        "亥卯",
+        "辛",
+        "未"
+      ],
+      "natal": [
+        "建禄用官",
+        "原框架",
+        "未会木",
+        "未断全局"
+      ],
+      "during": [
+        "建禄用官",
+        "变格",
+        "亥卯未会伤，官受制",
+        "本条忌"
+      ],
+      "removing_luck": [
+        "建禄用官",
+        "原框架",
+        "未会木",
+        "未断全局"
+      ]
+    },
+    {
+      "id": "壬亥命透庚救",
+      "partial_input": [
+        "壬",
+        "亥",
+        "己庚",
+        "亥卯",
+        "辛",
+        "未"
+      ],
+      "natal": [
+        "建禄用官",
+        "原框架",
+        "未会木",
+        "未断全局"
+      ],
+      "during": [
+        "建禄用官",
+        "变格",
+        "亥卯未会伤，金能制木",
+        "本条救应"
+      ],
+      "removing_luck": [
+        "建禄用官",
+        "原框架",
+        "未会木",
+        "未断全局"
+      ]
+    },
+    {
+      "id": "壬午成而不喜",
+      "partial_input": [
+        "壬",
+        "午",
+        "甲",
+        "午",
+        "己",
+        "巳"
+      ],
+      "natal": [
+        "章法外",
+        "拒判",
+        "缺适用规则",
+        "未断全局"
+      ],
+      "during": [
+        "午中己官待透",
+        "成格",
+        "己官透而本命甲干介入",
+        "原条成而不喜"
+      ],
+      "removing_luck": [
+        "章法外",
+        "拒判",
+        "缺适用规则",
+        "未断全局"
+      ]
+    }
+  ],
+  "zhang": {
+    "civil_clock": "既不用任一原断反择生日，也不从名臣结局倒推出生时。",
+    "records": [
+      {
+        "lunar_day": 3,
+        "julian": [
+          1525,
+          5,
+          24
+        ],
+        "proleptic_gregorian": [
+          1525,
+          6,
+          3
+        ],
+        "year_month_day": [
+          "乙酉",
+          "辛巳",
+          "辛酉"
+        ],
+        "possible_hours": [
+          "戊子",
+          "己丑",
+          "庚寅",
+          "辛卯",
+          "壬辰",
+          "癸巳",
+          "甲午",
+          "乙未",
+          "丙申",
+          "丁酉",
+          "戊戌",
+          "己亥"
+        ],
+        "mao_pillar_if_morning_assumption": "辛卯",
+        "start_age_civil_minmax": [
+          9.128248982907584,
+          9.461582316240916
+        ],
+        "zhengguan": "丙",
+        "natal_month_hidden_tengods": {
+          "丙": "正官",
+          "戊": "正印",
+          "庚": "劫财"
+        },
+        "annual_evidence": [
+          {
+            "endpoint": "乡试中举",
+            "year": 1540,
+            "liunian": "庚子",
+            "possible_dayun": [
+              "庚辰"
+            ],
+            "visible_officer_in_liunian": false,
+            "possible_visible_officer_in_luck_or_year": false
+          },
+          {
+            "endpoint": "已见会试落第",
+            "year": 1541,
+            "liunian": "辛丑",
+            "possible_dayun": [
+              "庚辰"
+            ],
+            "visible_officer_in_liunian": false,
+            "possible_visible_officer_in_luck_or_year": false
+          },
+          {
+            "endpoint": "首次中进士",
+            "year": 1547,
+            "liunian": "丁未",
+            "possible_dayun": [
+              "己卯"
+            ],
+            "visible_officer_in_liunian": false,
+            "possible_visible_officer_in_luck_or_year": false
+          },
+          {
+            "endpoint": "入阁",
+            "year": 1567,
+            "liunian": "丁卯",
+            "possible_dayun": [
+              "丁丑"
+            ],
+            "visible_officer_in_liunian": false,
+            "possible_visible_officer_in_luck_or_year": false
+          },
+          {
+            "endpoint": "主政",
+            "year": 1572,
+            "liunian": "壬申",
+            "possible_dayun": [
+              "丁丑"
+            ],
+            "visible_officer_in_liunian": false,
+            "possible_visible_officer_in_luck_or_year": false
+          },
+          {
+            "endpoint": "父丧与夺情",
+            "year": 1577,
+            "liunian": "丁丑",
+            "possible_dayun": [
+              "丙子"
+            ],
+            "visible_officer_in_liunian": false,
+            "possible_visible_officer_in_luck_or_year": true
+          },
+          {
+            "endpoint": "卒于任内",
+            "year": 1582,
+            "liunian": "壬午",
+            "possible_dayun": [
+              "丙子"
+            ],
+            "visible_officer_in_liunian": false,
+            "possible_visible_officer_in_luck_or_year": true
+          }
+        ]
+      },
+      {
+        "lunar_day": 5,
+        "julian": [
+          1525,
+          5,
+          26
+        ],
+        "proleptic_gregorian": [
+          1525,
+          6,
+          5
+        ],
+        "year_month_day": [
+          "乙酉",
+          "辛巳",
+          "癸亥"
+        ],
+        "possible_hours": [
+          "壬子",
+          "癸丑",
+          "甲寅",
+          "乙卯",
+          "丙辰",
+          "丁巳",
+          "戊午",
+          "己未",
+          "庚申",
+          "辛酉",
+          "壬戌",
+          "癸亥"
+        ],
+        "mao_pillar_if_morning_assumption": "乙卯",
+        "start_age_civil_minmax": [
+          9.79491564957425,
+          10.128248982907584
+        ],
+        "zhengguan": "戊",
+        "natal_month_hidden_tengods": {
+          "丙": "正财",
+          "戊": "正官",
+          "庚": "正印"
+        },
+        "annual_evidence": [
+          {
+            "endpoint": "乡试中举",
+            "year": 1540,
+            "liunian": "庚子",
+            "possible_dayun": [
+              "庚辰"
+            ],
+            "visible_officer_in_liunian": false,
+            "possible_visible_officer_in_luck_or_year": false
+          },
+          {
+            "endpoint": "已见会试落第",
+            "year": 1541,
+            "liunian": "辛丑",
+            "possible_dayun": [
+              "庚辰"
+            ],
+            "visible_officer_in_liunian": false,
+            "possible_visible_officer_in_luck_or_year": false
+          },
+          {
+            "endpoint": "首次中进士",
+            "year": 1547,
+            "liunian": "丁未",
+            "possible_dayun": [
+              "己卯"
+            ],
+            "visible_officer_in_liunian": false,
+            "possible_visible_officer_in_luck_or_year": false
+          },
+          {
+            "endpoint": "入阁",
+            "year": 1567,
+            "liunian": "丁卯",
+            "possible_dayun": [
+              "丁丑"
+            ],
+            "visible_officer_in_liunian": false,
+            "possible_visible_officer_in_luck_or_year": false
+          },
+          {
+            "endpoint": "主政",
+            "year": 1572,
+            "liunian": "壬申",
+            "possible_dayun": [
+              "丁丑"
+            ],
+            "visible_officer_in_liunian": false,
+            "possible_visible_officer_in_luck_or_year": false
+          },
+          {
+            "endpoint": "父丧与夺情",
+            "year": 1577,
+            "liunian": "丁丑",
+            "possible_dayun": [
+              "丙子"
+            ],
+            "visible_officer_in_liunian": false,
+            "possible_visible_officer_in_luck_or_year": false
+          },
+          {
+            "endpoint": "卒于任内",
+            "year": 1582,
+            "liunian": "壬午",
+            "possible_dayun": [
+              "丙子"
+            ],
+            "visible_officer_in_liunian": false,
+            "possible_visible_officer_in_luck_or_year": false
+          }
+        ]
+      }
+    ]
+  },
+  "zeng": {
+    "birth_gregorian": "1811-11-26",
+    "pillars": [
+      "辛未",
+      "己亥",
+      "丙辰",
+      "己亥"
+    ],
+    "age_at_first_luck_estimate": [
+      6.084544897079468,
+      6.112322674908985
+    ],
+    "zhengguan": "癸",
+    "spring_exam_records": [
+      {
+        "year": 1835,
+        "event": "会试未中",
+        "annual": "乙未",
+        "luck": [
+          "丁酉"
+        ],
+        "visible_officer_in_luck_or_year": false,
+        "annual_branch_opposes_natal_day": false
+      },
+      {
+        "year": 1836,
+        "event": "会试再未中",
+        "annual": "丙申",
+        "luck": [
+          "丁酉"
+        ],
+        "visible_officer_in_luck_or_year": false,
+        "annual_branch_opposes_natal_day": false
+      },
+      {
+        "year": 1838,
+        "event": "首次中进士",
+        "annual": "戊戌",
+        "luck": [
+          "丙申"
+        ],
+        "visible_officer_in_luck_or_year": false,
+        "annual_branch_opposes_natal_day": true
+      }
+    ]
+  }
+}

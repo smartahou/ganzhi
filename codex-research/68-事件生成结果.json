@@ -1,0 +1,2259 @@
+{
+  "calendar": {
+    "cases": 120,
+    "exit_differs_from_first_fill": 60,
+    "can_clash_strictly_before_exit": 54,
+    "can_clash_before_exit_including_origin": 66,
+    "rows": [
+      {
+        "day": "甲子",
+        "empty": "亥",
+        "next_xun": "甲戌",
+        "first_fill": "乙亥",
+        "clash_before_exit": "己巳",
+        "clash_before_exit_including_origin": "己巳"
+      },
+      {
+        "day": "甲子",
+        "empty": "戌",
+        "next_xun": "甲戌",
+        "first_fill": "甲戌",
+        "clash_before_exit": "戊辰",
+        "clash_before_exit_including_origin": "戊辰"
+      },
+      {
+        "day": "乙丑",
+        "empty": "亥",
+        "next_xun": "甲戌",
+        "first_fill": "乙亥",
+        "clash_before_exit": "己巳",
+        "clash_before_exit_including_origin": "己巳"
+      },
+      {
+        "day": "乙丑",
+        "empty": "戌",
+        "next_xun": "甲戌",
+        "first_fill": "甲戌",
+        "clash_before_exit": "戊辰",
+        "clash_before_exit_including_origin": "戊辰"
+      },
+      {
+        "day": "丙寅",
+        "empty": "亥",
+        "next_xun": "甲戌",
+        "first_fill": "乙亥",
+        "clash_before_exit": "己巳",
+        "clash_before_exit_including_origin": "己巳"
+      },
+      {
+        "day": "丙寅",
+        "empty": "戌",
+        "next_xun": "甲戌",
+        "first_fill": "甲戌",
+        "clash_before_exit": "戊辰",
+        "clash_before_exit_including_origin": "戊辰"
+      },
+      {
+        "day": "丁卯",
+        "empty": "亥",
+        "next_xun": "甲戌",
+        "first_fill": "乙亥",
+        "clash_before_exit": "己巳",
+        "clash_before_exit_including_origin": "己巳"
+      },
+      {
+        "day": "丁卯",
+        "empty": "戌",
+        "next_xun": "甲戌",
+        "first_fill": "甲戌",
+        "clash_before_exit": "戊辰",
+        "clash_before_exit_including_origin": "戊辰"
+      },
+      {
+        "day": "戊辰",
+        "empty": "亥",
+        "next_xun": "甲戌",
+        "first_fill": "乙亥",
+        "clash_before_exit": "己巳",
+        "clash_before_exit_including_origin": "己巳"
+      },
+      {
+        "day": "戊辰",
+        "empty": "戌",
+        "next_xun": "甲戌",
+        "first_fill": "甲戌",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": "戊辰"
+      },
+      {
+        "day": "己巳",
+        "empty": "亥",
+        "next_xun": "甲戌",
+        "first_fill": "乙亥",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": "己巳"
+      },
+      {
+        "day": "己巳",
+        "empty": "戌",
+        "next_xun": "甲戌",
+        "first_fill": "甲戌",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "庚午",
+        "empty": "亥",
+        "next_xun": "甲戌",
+        "first_fill": "乙亥",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "庚午",
+        "empty": "戌",
+        "next_xun": "甲戌",
+        "first_fill": "甲戌",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "辛未",
+        "empty": "亥",
+        "next_xun": "甲戌",
+        "first_fill": "乙亥",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "辛未",
+        "empty": "戌",
+        "next_xun": "甲戌",
+        "first_fill": "甲戌",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "壬申",
+        "empty": "亥",
+        "next_xun": "甲戌",
+        "first_fill": "乙亥",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "壬申",
+        "empty": "戌",
+        "next_xun": "甲戌",
+        "first_fill": "甲戌",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "癸酉",
+        "empty": "亥",
+        "next_xun": "甲戌",
+        "first_fill": "乙亥",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "癸酉",
+        "empty": "戌",
+        "next_xun": "甲戌",
+        "first_fill": "甲戌",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "甲戌",
+        "empty": "申",
+        "next_xun": "甲申",
+        "first_fill": "甲申",
+        "clash_before_exit": "戊寅",
+        "clash_before_exit_including_origin": "戊寅"
+      },
+      {
+        "day": "甲戌",
+        "empty": "酉",
+        "next_xun": "甲申",
+        "first_fill": "乙酉",
+        "clash_before_exit": "己卯",
+        "clash_before_exit_including_origin": "己卯"
+      },
+      {
+        "day": "乙亥",
+        "empty": "申",
+        "next_xun": "甲申",
+        "first_fill": "甲申",
+        "clash_before_exit": "戊寅",
+        "clash_before_exit_including_origin": "戊寅"
+      },
+      {
+        "day": "乙亥",
+        "empty": "酉",
+        "next_xun": "甲申",
+        "first_fill": "乙酉",
+        "clash_before_exit": "己卯",
+        "clash_before_exit_including_origin": "己卯"
+      },
+      {
+        "day": "丙子",
+        "empty": "申",
+        "next_xun": "甲申",
+        "first_fill": "甲申",
+        "clash_before_exit": "戊寅",
+        "clash_before_exit_including_origin": "戊寅"
+      },
+      {
+        "day": "丙子",
+        "empty": "酉",
+        "next_xun": "甲申",
+        "first_fill": "乙酉",
+        "clash_before_exit": "己卯",
+        "clash_before_exit_including_origin": "己卯"
+      },
+      {
+        "day": "丁丑",
+        "empty": "申",
+        "next_xun": "甲申",
+        "first_fill": "甲申",
+        "clash_before_exit": "戊寅",
+        "clash_before_exit_including_origin": "戊寅"
+      },
+      {
+        "day": "丁丑",
+        "empty": "酉",
+        "next_xun": "甲申",
+        "first_fill": "乙酉",
+        "clash_before_exit": "己卯",
+        "clash_before_exit_including_origin": "己卯"
+      },
+      {
+        "day": "戊寅",
+        "empty": "申",
+        "next_xun": "甲申",
+        "first_fill": "甲申",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": "戊寅"
+      },
+      {
+        "day": "戊寅",
+        "empty": "酉",
+        "next_xun": "甲申",
+        "first_fill": "乙酉",
+        "clash_before_exit": "己卯",
+        "clash_before_exit_including_origin": "己卯"
+      },
+      {
+        "day": "己卯",
+        "empty": "申",
+        "next_xun": "甲申",
+        "first_fill": "甲申",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "己卯",
+        "empty": "酉",
+        "next_xun": "甲申",
+        "first_fill": "乙酉",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": "己卯"
+      },
+      {
+        "day": "庚辰",
+        "empty": "申",
+        "next_xun": "甲申",
+        "first_fill": "甲申",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "庚辰",
+        "empty": "酉",
+        "next_xun": "甲申",
+        "first_fill": "乙酉",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "辛巳",
+        "empty": "申",
+        "next_xun": "甲申",
+        "first_fill": "甲申",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "辛巳",
+        "empty": "酉",
+        "next_xun": "甲申",
+        "first_fill": "乙酉",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "壬午",
+        "empty": "申",
+        "next_xun": "甲申",
+        "first_fill": "甲申",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "壬午",
+        "empty": "酉",
+        "next_xun": "甲申",
+        "first_fill": "乙酉",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "癸未",
+        "empty": "申",
+        "next_xun": "甲申",
+        "first_fill": "甲申",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "癸未",
+        "empty": "酉",
+        "next_xun": "甲申",
+        "first_fill": "乙酉",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "甲申",
+        "empty": "午",
+        "next_xun": "甲午",
+        "first_fill": "甲午",
+        "clash_before_exit": "戊子",
+        "clash_before_exit_including_origin": "戊子"
+      },
+      {
+        "day": "甲申",
+        "empty": "未",
+        "next_xun": "甲午",
+        "first_fill": "乙未",
+        "clash_before_exit": "己丑",
+        "clash_before_exit_including_origin": "己丑"
+      },
+      {
+        "day": "乙酉",
+        "empty": "午",
+        "next_xun": "甲午",
+        "first_fill": "甲午",
+        "clash_before_exit": "戊子",
+        "clash_before_exit_including_origin": "戊子"
+      },
+      {
+        "day": "乙酉",
+        "empty": "未",
+        "next_xun": "甲午",
+        "first_fill": "乙未",
+        "clash_before_exit": "己丑",
+        "clash_before_exit_including_origin": "己丑"
+      },
+      {
+        "day": "丙戌",
+        "empty": "午",
+        "next_xun": "甲午",
+        "first_fill": "甲午",
+        "clash_before_exit": "戊子",
+        "clash_before_exit_including_origin": "戊子"
+      },
+      {
+        "day": "丙戌",
+        "empty": "未",
+        "next_xun": "甲午",
+        "first_fill": "乙未",
+        "clash_before_exit": "己丑",
+        "clash_before_exit_including_origin": "己丑"
+      },
+      {
+        "day": "丁亥",
+        "empty": "午",
+        "next_xun": "甲午",
+        "first_fill": "甲午",
+        "clash_before_exit": "戊子",
+        "clash_before_exit_including_origin": "戊子"
+      },
+      {
+        "day": "丁亥",
+        "empty": "未",
+        "next_xun": "甲午",
+        "first_fill": "乙未",
+        "clash_before_exit": "己丑",
+        "clash_before_exit_including_origin": "己丑"
+      },
+      {
+        "day": "戊子",
+        "empty": "午",
+        "next_xun": "甲午",
+        "first_fill": "甲午",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": "戊子"
+      },
+      {
+        "day": "戊子",
+        "empty": "未",
+        "next_xun": "甲午",
+        "first_fill": "乙未",
+        "clash_before_exit": "己丑",
+        "clash_before_exit_including_origin": "己丑"
+      },
+      {
+        "day": "己丑",
+        "empty": "午",
+        "next_xun": "甲午",
+        "first_fill": "甲午",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "己丑",
+        "empty": "未",
+        "next_xun": "甲午",
+        "first_fill": "乙未",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": "己丑"
+      },
+      {
+        "day": "庚寅",
+        "empty": "午",
+        "next_xun": "甲午",
+        "first_fill": "甲午",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "庚寅",
+        "empty": "未",
+        "next_xun": "甲午",
+        "first_fill": "乙未",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "辛卯",
+        "empty": "午",
+        "next_xun": "甲午",
+        "first_fill": "甲午",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "辛卯",
+        "empty": "未",
+        "next_xun": "甲午",
+        "first_fill": "乙未",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "壬辰",
+        "empty": "午",
+        "next_xun": "甲午",
+        "first_fill": "甲午",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "壬辰",
+        "empty": "未",
+        "next_xun": "甲午",
+        "first_fill": "乙未",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "癸巳",
+        "empty": "午",
+        "next_xun": "甲午",
+        "first_fill": "甲午",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "癸巳",
+        "empty": "未",
+        "next_xun": "甲午",
+        "first_fill": "乙未",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "甲午",
+        "empty": "巳",
+        "next_xun": "甲辰",
+        "first_fill": "乙巳",
+        "clash_before_exit": "己亥",
+        "clash_before_exit_including_origin": "己亥"
+      },
+      {
+        "day": "甲午",
+        "empty": "辰",
+        "next_xun": "甲辰",
+        "first_fill": "甲辰",
+        "clash_before_exit": "戊戌",
+        "clash_before_exit_including_origin": "戊戌"
+      },
+      {
+        "day": "乙未",
+        "empty": "巳",
+        "next_xun": "甲辰",
+        "first_fill": "乙巳",
+        "clash_before_exit": "己亥",
+        "clash_before_exit_including_origin": "己亥"
+      },
+      {
+        "day": "乙未",
+        "empty": "辰",
+        "next_xun": "甲辰",
+        "first_fill": "甲辰",
+        "clash_before_exit": "戊戌",
+        "clash_before_exit_including_origin": "戊戌"
+      },
+      {
+        "day": "丙申",
+        "empty": "巳",
+        "next_xun": "甲辰",
+        "first_fill": "乙巳",
+        "clash_before_exit": "己亥",
+        "clash_before_exit_including_origin": "己亥"
+      },
+      {
+        "day": "丙申",
+        "empty": "辰",
+        "next_xun": "甲辰",
+        "first_fill": "甲辰",
+        "clash_before_exit": "戊戌",
+        "clash_before_exit_including_origin": "戊戌"
+      },
+      {
+        "day": "丁酉",
+        "empty": "巳",
+        "next_xun": "甲辰",
+        "first_fill": "乙巳",
+        "clash_before_exit": "己亥",
+        "clash_before_exit_including_origin": "己亥"
+      },
+      {
+        "day": "丁酉",
+        "empty": "辰",
+        "next_xun": "甲辰",
+        "first_fill": "甲辰",
+        "clash_before_exit": "戊戌",
+        "clash_before_exit_including_origin": "戊戌"
+      },
+      {
+        "day": "戊戌",
+        "empty": "巳",
+        "next_xun": "甲辰",
+        "first_fill": "乙巳",
+        "clash_before_exit": "己亥",
+        "clash_before_exit_including_origin": "己亥"
+      },
+      {
+        "day": "戊戌",
+        "empty": "辰",
+        "next_xun": "甲辰",
+        "first_fill": "甲辰",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": "戊戌"
+      },
+      {
+        "day": "己亥",
+        "empty": "巳",
+        "next_xun": "甲辰",
+        "first_fill": "乙巳",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": "己亥"
+      },
+      {
+        "day": "己亥",
+        "empty": "辰",
+        "next_xun": "甲辰",
+        "first_fill": "甲辰",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "庚子",
+        "empty": "巳",
+        "next_xun": "甲辰",
+        "first_fill": "乙巳",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "庚子",
+        "empty": "辰",
+        "next_xun": "甲辰",
+        "first_fill": "甲辰",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "辛丑",
+        "empty": "巳",
+        "next_xun": "甲辰",
+        "first_fill": "乙巳",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "辛丑",
+        "empty": "辰",
+        "next_xun": "甲辰",
+        "first_fill": "甲辰",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "壬寅",
+        "empty": "巳",
+        "next_xun": "甲辰",
+        "first_fill": "乙巳",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "壬寅",
+        "empty": "辰",
+        "next_xun": "甲辰",
+        "first_fill": "甲辰",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "癸卯",
+        "empty": "巳",
+        "next_xun": "甲辰",
+        "first_fill": "乙巳",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "癸卯",
+        "empty": "辰",
+        "next_xun": "甲辰",
+        "first_fill": "甲辰",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "甲辰",
+        "empty": "卯",
+        "next_xun": "甲寅",
+        "first_fill": "乙卯",
+        "clash_before_exit": "己酉",
+        "clash_before_exit_including_origin": "己酉"
+      },
+      {
+        "day": "甲辰",
+        "empty": "寅",
+        "next_xun": "甲寅",
+        "first_fill": "甲寅",
+        "clash_before_exit": "戊申",
+        "clash_before_exit_including_origin": "戊申"
+      },
+      {
+        "day": "乙巳",
+        "empty": "卯",
+        "next_xun": "甲寅",
+        "first_fill": "乙卯",
+        "clash_before_exit": "己酉",
+        "clash_before_exit_including_origin": "己酉"
+      },
+      {
+        "day": "乙巳",
+        "empty": "寅",
+        "next_xun": "甲寅",
+        "first_fill": "甲寅",
+        "clash_before_exit": "戊申",
+        "clash_before_exit_including_origin": "戊申"
+      },
+      {
+        "day": "丙午",
+        "empty": "卯",
+        "next_xun": "甲寅",
+        "first_fill": "乙卯",
+        "clash_before_exit": "己酉",
+        "clash_before_exit_including_origin": "己酉"
+      },
+      {
+        "day": "丙午",
+        "empty": "寅",
+        "next_xun": "甲寅",
+        "first_fill": "甲寅",
+        "clash_before_exit": "戊申",
+        "clash_before_exit_including_origin": "戊申"
+      },
+      {
+        "day": "丁未",
+        "empty": "卯",
+        "next_xun": "甲寅",
+        "first_fill": "乙卯",
+        "clash_before_exit": "己酉",
+        "clash_before_exit_including_origin": "己酉"
+      },
+      {
+        "day": "丁未",
+        "empty": "寅",
+        "next_xun": "甲寅",
+        "first_fill": "甲寅",
+        "clash_before_exit": "戊申",
+        "clash_before_exit_including_origin": "戊申"
+      },
+      {
+        "day": "戊申",
+        "empty": "卯",
+        "next_xun": "甲寅",
+        "first_fill": "乙卯",
+        "clash_before_exit": "己酉",
+        "clash_before_exit_including_origin": "己酉"
+      },
+      {
+        "day": "戊申",
+        "empty": "寅",
+        "next_xun": "甲寅",
+        "first_fill": "甲寅",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": "戊申"
+      },
+      {
+        "day": "己酉",
+        "empty": "卯",
+        "next_xun": "甲寅",
+        "first_fill": "乙卯",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": "己酉"
+      },
+      {
+        "day": "己酉",
+        "empty": "寅",
+        "next_xun": "甲寅",
+        "first_fill": "甲寅",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "庚戌",
+        "empty": "卯",
+        "next_xun": "甲寅",
+        "first_fill": "乙卯",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "庚戌",
+        "empty": "寅",
+        "next_xun": "甲寅",
+        "first_fill": "甲寅",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "辛亥",
+        "empty": "卯",
+        "next_xun": "甲寅",
+        "first_fill": "乙卯",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "辛亥",
+        "empty": "寅",
+        "next_xun": "甲寅",
+        "first_fill": "甲寅",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "壬子",
+        "empty": "卯",
+        "next_xun": "甲寅",
+        "first_fill": "乙卯",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "壬子",
+        "empty": "寅",
+        "next_xun": "甲寅",
+        "first_fill": "甲寅",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "癸丑",
+        "empty": "卯",
+        "next_xun": "甲寅",
+        "first_fill": "乙卯",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "癸丑",
+        "empty": "寅",
+        "next_xun": "甲寅",
+        "first_fill": "甲寅",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "甲寅",
+        "empty": "丑",
+        "next_xun": "甲子",
+        "first_fill": "乙丑",
+        "clash_before_exit": "己未",
+        "clash_before_exit_including_origin": "己未"
+      },
+      {
+        "day": "甲寅",
+        "empty": "子",
+        "next_xun": "甲子",
+        "first_fill": "甲子",
+        "clash_before_exit": "戊午",
+        "clash_before_exit_including_origin": "戊午"
+      },
+      {
+        "day": "乙卯",
+        "empty": "丑",
+        "next_xun": "甲子",
+        "first_fill": "乙丑",
+        "clash_before_exit": "己未",
+        "clash_before_exit_including_origin": "己未"
+      },
+      {
+        "day": "乙卯",
+        "empty": "子",
+        "next_xun": "甲子",
+        "first_fill": "甲子",
+        "clash_before_exit": "戊午",
+        "clash_before_exit_including_origin": "戊午"
+      },
+      {
+        "day": "丙辰",
+        "empty": "丑",
+        "next_xun": "甲子",
+        "first_fill": "乙丑",
+        "clash_before_exit": "己未",
+        "clash_before_exit_including_origin": "己未"
+      },
+      {
+        "day": "丙辰",
+        "empty": "子",
+        "next_xun": "甲子",
+        "first_fill": "甲子",
+        "clash_before_exit": "戊午",
+        "clash_before_exit_including_origin": "戊午"
+      },
+      {
+        "day": "丁巳",
+        "empty": "丑",
+        "next_xun": "甲子",
+        "first_fill": "乙丑",
+        "clash_before_exit": "己未",
+        "clash_before_exit_including_origin": "己未"
+      },
+      {
+        "day": "丁巳",
+        "empty": "子",
+        "next_xun": "甲子",
+        "first_fill": "甲子",
+        "clash_before_exit": "戊午",
+        "clash_before_exit_including_origin": "戊午"
+      },
+      {
+        "day": "戊午",
+        "empty": "丑",
+        "next_xun": "甲子",
+        "first_fill": "乙丑",
+        "clash_before_exit": "己未",
+        "clash_before_exit_including_origin": "己未"
+      },
+      {
+        "day": "戊午",
+        "empty": "子",
+        "next_xun": "甲子",
+        "first_fill": "甲子",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": "戊午"
+      },
+      {
+        "day": "己未",
+        "empty": "丑",
+        "next_xun": "甲子",
+        "first_fill": "乙丑",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": "己未"
+      },
+      {
+        "day": "己未",
+        "empty": "子",
+        "next_xun": "甲子",
+        "first_fill": "甲子",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "庚申",
+        "empty": "丑",
+        "next_xun": "甲子",
+        "first_fill": "乙丑",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "庚申",
+        "empty": "子",
+        "next_xun": "甲子",
+        "first_fill": "甲子",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "辛酉",
+        "empty": "丑",
+        "next_xun": "甲子",
+        "first_fill": "乙丑",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "辛酉",
+        "empty": "子",
+        "next_xun": "甲子",
+        "first_fill": "甲子",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "壬戌",
+        "empty": "丑",
+        "next_xun": "甲子",
+        "first_fill": "乙丑",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "壬戌",
+        "empty": "子",
+        "next_xun": "甲子",
+        "first_fill": "甲子",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "癸亥",
+        "empty": "丑",
+        "next_xun": "甲子",
+        "first_fill": "乙丑",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      },
+      {
+        "day": "癸亥",
+        "empty": "子",
+        "next_xun": "甲子",
+        "first_fill": "甲子",
+        "clash_before_exit": null,
+        "clash_before_exit_including_origin": null
+      }
+    ]
+  },
+  "legal_sixyao": {
+    "transitions": 4096,
+    "moving_line_month_combinations": 12288,
+    "witness_fumu_month_broken_and_moving": [
+      "乾",
+      "夬",
+      6,
+      "戌",
+      "辰"
+    ],
+    "canonical_short_names_resolving_to_none": [
+      "无妄"
+    ]
+  },
+  "sixyao": [
+    {
+      "id": "XK-旅财-1",
+      "group": "XK-旅财",
+      "base": "大畜",
+      "changed": null,
+      "month": "子",
+      "day": "辛亥",
+      "endpoint": "启程",
+      "positions": [
+        2
+      ],
+      "palace": "艮",
+      "lines": [
+        {
+          "position": 1,
+          "branch": "子",
+          "relative": "妻财",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "水",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 2,
+          "branch": "寅",
+          "relative": "官鬼",
+          "moving": false,
+          "shi": true,
+          "ying": false,
+          "element": "木",
+          "xun_empty": true,
+          "month_broken": false,
+          "changed": null,
+          "hidden": {
+            "branch": "午",
+            "relative": "父母",
+            "xun_empty": false,
+            "flying_relation": 1
+          }
+        },
+        {
+          "position": 3,
+          "branch": "辰",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null,
+          "hidden": {
+            "branch": "申",
+            "relative": "子孙",
+            "xun_empty": false,
+            "flying_relation": 1
+          }
+        },
+        {
+          "position": 4,
+          "branch": "戌",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 5,
+          "branch": "子",
+          "relative": "妻财",
+          "moving": false,
+          "shi": false,
+          "ying": true,
+          "element": "水",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 6,
+          "branch": "寅",
+          "relative": "官鬼",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "木",
+          "xun_empty": true,
+          "month_broken": false,
+          "changed": null
+        }
+      ],
+      "chosen_empty_clocks": {
+        "2_base": {
+          "next_xun": "甲寅",
+          "first_fill": "甲寅",
+          "clash_before_exit": null,
+          "clash_before_exit_including_origin": null
+        }
+      }
+    },
+    {
+      "id": "XK-旅财-2",
+      "group": "XK-旅财",
+      "base": "明夷",
+      "changed": "丰",
+      "month": "子",
+      "day": "辛亥",
+      "endpoint": "启程／到达后得财",
+      "positions": [
+        4
+      ],
+      "palace": "坎",
+      "lines": [
+        {
+          "position": 1,
+          "branch": "卯",
+          "relative": "子孙",
+          "moving": false,
+          "shi": false,
+          "ying": true,
+          "element": "木",
+          "xun_empty": true,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 2,
+          "branch": "丑",
+          "relative": "官鬼",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 3,
+          "branch": "亥",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "水",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null,
+          "hidden": {
+            "branch": "午",
+            "relative": "妻财",
+            "xun_empty": false,
+            "flying_relation": 2
+          }
+        },
+        {
+          "position": 4,
+          "branch": "丑",
+          "relative": "官鬼",
+          "moving": true,
+          "shi": true,
+          "ying": false,
+          "element": "土",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": {
+            "branch": "午",
+            "element": "火",
+            "relative": "妻财"
+          }
+        },
+        {
+          "position": 5,
+          "branch": "亥",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "水",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 6,
+          "branch": "酉",
+          "relative": "父母",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "金",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        }
+      ],
+      "chosen_empty_clocks": {}
+    },
+    {
+      "id": "XK-父归-1",
+      "group": "XK-父归",
+      "base": "观",
+      "changed": "否",
+      "month": "寅",
+      "day": "辛卯",
+      "endpoint": "父首次归家",
+      "positions": [
+        4
+      ],
+      "palace": "乾",
+      "lines": [
+        {
+          "position": 1,
+          "branch": "未",
+          "relative": "父母",
+          "moving": false,
+          "shi": false,
+          "ying": true,
+          "element": "土",
+          "xun_empty": true,
+          "month_broken": false,
+          "changed": null,
+          "hidden": {
+            "branch": "子",
+            "relative": "子孙",
+            "xun_empty": false,
+            "flying_relation": 2
+          }
+        },
+        {
+          "position": 2,
+          "branch": "巳",
+          "relative": "官鬼",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "火",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 3,
+          "branch": "卯",
+          "relative": "妻财",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "木",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 4,
+          "branch": "未",
+          "relative": "父母",
+          "moving": true,
+          "shi": true,
+          "ying": false,
+          "element": "土",
+          "xun_empty": true,
+          "month_broken": false,
+          "changed": {
+            "branch": "午",
+            "element": "火",
+            "relative": "官鬼"
+          }
+        },
+        {
+          "position": 5,
+          "branch": "巳",
+          "relative": "官鬼",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "火",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null,
+          "hidden": {
+            "branch": "申",
+            "relative": "兄弟",
+            "xun_empty": false,
+            "flying_relation": 2
+          }
+        },
+        {
+          "position": 6,
+          "branch": "卯",
+          "relative": "妻财",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "木",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        }
+      ],
+      "chosen_empty_clocks": {
+        "4_base": {
+          "next_xun": "甲午",
+          "first_fill": "乙未",
+          "clash_before_exit": null,
+          "clash_before_exit_including_origin": null
+        },
+        "4_changed": {
+          "next_xun": "甲午",
+          "first_fill": "甲午",
+          "clash_before_exit": null,
+          "clash_before_exit_including_origin": null
+        }
+      }
+    },
+    {
+      "id": "XK-父归-2",
+      "group": "XK-父归",
+      "base": "履",
+      "changed": "中孚",
+      "month": "寅",
+      "day": "辛卯",
+      "endpoint": "父首次归家",
+      "positions": [
+        4
+      ],
+      "context_prior_contact": "再占前已知父常到此，收到来信说近两日到",
+      "palace": "艮",
+      "lines": [
+        {
+          "position": 1,
+          "branch": "巳",
+          "relative": "父母",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "火",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 2,
+          "branch": "卯",
+          "relative": "官鬼",
+          "moving": false,
+          "shi": false,
+          "ying": true,
+          "element": "木",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 3,
+          "branch": "丑",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 4,
+          "branch": "午",
+          "relative": "父母",
+          "moving": true,
+          "shi": false,
+          "ying": false,
+          "element": "火",
+          "xun_empty": true,
+          "month_broken": false,
+          "changed": {
+            "branch": "未",
+            "element": "土",
+            "relative": "兄弟"
+          }
+        },
+        {
+          "position": 5,
+          "branch": "申",
+          "relative": "子孙",
+          "moving": false,
+          "shi": true,
+          "ying": false,
+          "element": "金",
+          "xun_empty": false,
+          "month_broken": true,
+          "changed": null,
+          "hidden": {
+            "branch": "子",
+            "relative": "妻财",
+            "xun_empty": false,
+            "flying_relation": 1
+          }
+        },
+        {
+          "position": 6,
+          "branch": "戌",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        }
+      ],
+      "chosen_empty_clocks": {
+        "4_base": {
+          "next_xun": "甲午",
+          "first_fill": "甲午",
+          "clash_before_exit": null,
+          "clash_before_exit_including_origin": null
+        },
+        "4_changed": {
+          "next_xun": "甲午",
+          "first_fill": "乙未",
+          "clash_before_exit": null,
+          "clash_before_exit_including_origin": null
+        }
+      }
+    },
+    {
+      "id": "XK-雨-1",
+      "group": "XK-雨",
+      "base": "临",
+      "changed": "师",
+      "month": "午",
+      "day": "己丑",
+      "endpoint": "雨出现",
+      "positions": [
+        1
+      ],
+      "palace": "坤",
+      "lines": [
+        {
+          "position": 1,
+          "branch": "巳",
+          "relative": "父母",
+          "moving": true,
+          "shi": false,
+          "ying": false,
+          "element": "火",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": {
+            "branch": "寅",
+            "element": "木",
+            "relative": "官鬼"
+          }
+        },
+        {
+          "position": 2,
+          "branch": "卯",
+          "relative": "官鬼",
+          "moving": false,
+          "shi": true,
+          "ying": false,
+          "element": "木",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 3,
+          "branch": "丑",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 4,
+          "branch": "丑",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 5,
+          "branch": "亥",
+          "relative": "妻财",
+          "moving": false,
+          "shi": false,
+          "ying": true,
+          "element": "水",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 6,
+          "branch": "酉",
+          "relative": "子孙",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "金",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        }
+      ],
+      "chosen_empty_clocks": {}
+    },
+    {
+      "id": "XK-雨-2",
+      "group": "XK-雨",
+      "base": "既济",
+      "changed": "革",
+      "month": "午",
+      "day": "癸巳",
+      "endpoint": "当日哪时下雨",
+      "positions": [
+        4
+      ],
+      "context_prior_contact": "已进入首占所取的巳日，早上晴",
+      "palace": "坎",
+      "lines": [
+        {
+          "position": 1,
+          "branch": "卯",
+          "relative": "子孙",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "木",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 2,
+          "branch": "丑",
+          "relative": "官鬼",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 3,
+          "branch": "亥",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": true,
+          "ying": false,
+          "element": "水",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null,
+          "hidden": {
+            "branch": "午",
+            "relative": "妻财",
+            "xun_empty": true,
+            "flying_relation": 2
+          }
+        },
+        {
+          "position": 4,
+          "branch": "申",
+          "relative": "父母",
+          "moving": true,
+          "shi": false,
+          "ying": false,
+          "element": "金",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": {
+            "branch": "亥",
+            "element": "水",
+            "relative": "兄弟"
+          }
+        },
+        {
+          "position": 5,
+          "branch": "戌",
+          "relative": "官鬼",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 6,
+          "branch": "子",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": true,
+          "element": "水",
+          "xun_empty": false,
+          "month_broken": true,
+          "changed": null
+        }
+      ],
+      "chosen_empty_clocks": {}
+    },
+    {
+      "id": "XK-财-1",
+      "group": "XK-财",
+      "base": "家人",
+      "changed": "贲",
+      "month": "辰",
+      "day": "乙卯",
+      "endpoint": "求财",
+      "positions": [
+        2,
+        5
+      ],
+      "palace": "巽",
+      "lines": [
+        {
+          "position": 1,
+          "branch": "卯",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "木",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 2,
+          "branch": "丑",
+          "relative": "妻财",
+          "moving": false,
+          "shi": true,
+          "ying": false,
+          "element": "土",
+          "xun_empty": true,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 3,
+          "branch": "亥",
+          "relative": "父母",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "水",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null,
+          "hidden": {
+            "branch": "酉",
+            "relative": "官鬼",
+            "xun_empty": false,
+            "flying_relation": 4
+          }
+        },
+        {
+          "position": 4,
+          "branch": "未",
+          "relative": "妻财",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 5,
+          "branch": "巳",
+          "relative": "子孙",
+          "moving": true,
+          "shi": false,
+          "ying": true,
+          "element": "火",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": {
+            "branch": "子",
+            "element": "水",
+            "relative": "父母"
+          }
+        },
+        {
+          "position": 6,
+          "branch": "卯",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "木",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        }
+      ],
+      "chosen_empty_clocks": {
+        "2_base": {
+          "next_xun": "甲子",
+          "first_fill": "乙丑",
+          "clash_before_exit": "己未",
+          "clash_before_exit_including_origin": "己未"
+        },
+        "5_changed": {
+          "next_xun": "甲子",
+          "first_fill": "甲子",
+          "clash_before_exit": "戊午",
+          "clash_before_exit_including_origin": "戊午"
+        }
+      }
+    },
+    {
+      "id": "XK-财-2",
+      "group": "XK-财",
+      "base": "睽",
+      "changed": "损",
+      "month": "辰",
+      "day": "乙卯",
+      "endpoint": "求财",
+      "positions": [
+        5
+      ],
+      "palace": "艮",
+      "lines": [
+        {
+          "position": 1,
+          "branch": "巳",
+          "relative": "父母",
+          "moving": false,
+          "shi": false,
+          "ying": true,
+          "element": "火",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 2,
+          "branch": "卯",
+          "relative": "官鬼",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "木",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 3,
+          "branch": "丑",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": true,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 4,
+          "branch": "酉",
+          "relative": "子孙",
+          "moving": true,
+          "shi": true,
+          "ying": false,
+          "element": "金",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": {
+            "branch": "戌",
+            "element": "土",
+            "relative": "兄弟"
+          }
+        },
+        {
+          "position": 5,
+          "branch": "未",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null,
+          "hidden": {
+            "branch": "子",
+            "relative": "妻财",
+            "xun_empty": true,
+            "flying_relation": 2
+          }
+        },
+        {
+          "position": 6,
+          "branch": "巳",
+          "relative": "父母",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "火",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        }
+      ],
+      "chosen_empty_clocks": {
+        "5_hidden": {
+          "next_xun": "甲子",
+          "first_fill": "甲子",
+          "clash_before_exit": "戊午",
+          "clash_before_exit_including_origin": "戊午"
+        }
+      }
+    },
+    {
+      "id": "FV-书",
+      "group": "FV-书",
+      "base": "泰",
+      "changed": null,
+      "month": null,
+      "day": "丙申",
+      "endpoint": "文书成否",
+      "positions": [
+        2
+      ],
+      "palace": "坤",
+      "lines": [
+        {
+          "position": 1,
+          "branch": "子",
+          "relative": "妻财",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "水",
+          "xun_empty": false,
+          "month_broken": null,
+          "changed": null
+        },
+        {
+          "position": 2,
+          "branch": "寅",
+          "relative": "官鬼",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "木",
+          "xun_empty": false,
+          "month_broken": null,
+          "changed": null,
+          "hidden": {
+            "branch": "巳",
+            "relative": "父母",
+            "xun_empty": true,
+            "flying_relation": 1
+          }
+        },
+        {
+          "position": 3,
+          "branch": "辰",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": true,
+          "ying": false,
+          "element": "土",
+          "xun_empty": true,
+          "month_broken": null,
+          "changed": null
+        },
+        {
+          "position": 4,
+          "branch": "丑",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": false,
+          "month_broken": null,
+          "changed": null
+        },
+        {
+          "position": 5,
+          "branch": "亥",
+          "relative": "妻财",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "水",
+          "xun_empty": false,
+          "month_broken": null,
+          "changed": null
+        },
+        {
+          "position": 6,
+          "branch": "酉",
+          "relative": "子孙",
+          "moving": false,
+          "shi": false,
+          "ying": true,
+          "element": "金",
+          "xun_empty": false,
+          "month_broken": null,
+          "changed": null
+        }
+      ],
+      "chosen_empty_clocks": {
+        "2_hidden": {
+          "next_xun": "甲辰",
+          "first_fill": "乙巳",
+          "clash_before_exit": "己亥",
+          "clash_before_exit_including_origin": "己亥"
+        }
+      }
+    },
+    {
+      "id": "FV-窖",
+      "group": "FV-窖",
+      "base": "睽",
+      "changed": "蛊",
+      "month": "辰",
+      "day": "丙辰",
+      "endpoint": "地中是否有财物",
+      "positions": [
+        5
+      ],
+      "palace": "艮",
+      "lines": [
+        {
+          "position": 1,
+          "branch": "巳",
+          "relative": "父母",
+          "moving": true,
+          "shi": false,
+          "ying": true,
+          "element": "火",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": {
+            "branch": "丑",
+            "element": "土",
+            "relative": "兄弟"
+          }
+        },
+        {
+          "position": 2,
+          "branch": "卯",
+          "relative": "官鬼",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "木",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        },
+        {
+          "position": 3,
+          "branch": "丑",
+          "relative": "兄弟",
+          "moving": true,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": true,
+          "month_broken": false,
+          "changed": {
+            "branch": "酉",
+            "element": "金",
+            "relative": "子孙"
+          }
+        },
+        {
+          "position": 4,
+          "branch": "酉",
+          "relative": "子孙",
+          "moving": true,
+          "shi": true,
+          "ying": false,
+          "element": "金",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": {
+            "branch": "戌",
+            "element": "土",
+            "relative": "兄弟"
+          }
+        },
+        {
+          "position": 5,
+          "branch": "未",
+          "relative": "兄弟",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "土",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null,
+          "hidden": {
+            "branch": "子",
+            "relative": "妻财",
+            "xun_empty": true,
+            "flying_relation": 2
+          }
+        },
+        {
+          "position": 6,
+          "branch": "巳",
+          "relative": "父母",
+          "moving": false,
+          "shi": false,
+          "ying": false,
+          "element": "火",
+          "xun_empty": false,
+          "month_broken": false,
+          "changed": null
+        }
+      ],
+      "chosen_empty_clocks": {
+        "5_hidden": {
+          "next_xun": "甲子",
+          "first_fill": "甲子",
+          "clash_before_exit": "戊午",
+          "clash_before_exit_including_origin": "戊午"
+        }
+      }
+    }
+  ],
+  "liuren": [
+    {
+      "id": "LR-200",
+      "group": "LR-200",
+      "day": "癸丑",
+      "general": "卯",
+      "hour": "卯",
+      "month": 9,
+      "object": "宴后失贵重品及衣物",
+      "rotation": 0,
+      "course": {
+        "rule": "伏吟",
+        "initial": "丑",
+        "sanc": [
+          "丑",
+          "戌",
+          "未"
+        ],
+        "detail": {
+          "anchor": "日",
+          "relation": "上克下"
+        }
+      },
+      "wood_and_earth_as_separate_positions": null,
+      "wood_counted_once": null
+    },
+    {
+      "id": "LR-201",
+      "group": "LR-201/202",
+      "day": "庚午",
+      "general": "子",
+      "hour": "丑",
+      "object": "失银",
+      "rotation": 11,
+      "course": {
+        "rule": "遥克",
+        "initial": "午",
+        "sanc": [
+          "午",
+          "巳",
+          "辰"
+        ],
+        "detail": {
+          "mode": "神遥克日",
+          "candidates": [
+            "午",
+            "巳"
+          ],
+          "biyong": true
+        }
+      },
+      "wood_and_earth_as_separate_positions": null,
+      "wood_counted_once": null
+    },
+    {
+      "id": "LR-202",
+      "group": "LR-201/202",
+      "day": "庚午",
+      "general": "子",
+      "hour": "酉",
+      "object": "同物，已有查找未见而复占",
+      "rotation": 3,
+      "course": {
+        "rule": "下贼上唯一",
+        "initial": "酉",
+        "sanc": [
+          "酉",
+          "子",
+          "卯"
+        ],
+        "detail": {}
+      },
+      "wood_and_earth_as_separate_positions": null,
+      "wood_counted_once": null
+    },
+    {
+      "id": "LR-203",
+      "group": "LR-203",
+      "day": "壬午",
+      "general": "丑",
+      "hour": "卯",
+      "month": 11,
+      "lunar_day": 1,
+      "object": "失船",
+      "rotation": 10,
+      "course": {
+        "rule": "上克下唯一",
+        "initial": "寅",
+        "sanc": [
+          "寅",
+          "子",
+          "戌"
+        ],
+        "detail": {}
+      },
+      "wood_and_earth_as_separate_positions": 11,
+      "wood_counted_once": 8
+    },
+    {
+      "id": "LR-204",
+      "group": "LR-204",
+      "day": "丁卯",
+      "general": "卯",
+      "hour": "戌",
+      "object": "失麦面",
+      "rotation": 5,
+      "course": {
+        "rule": "下贼上唯一",
+        "initial": "巳",
+        "sanc": [
+          "巳",
+          "戌",
+          "卯"
+        ],
+        "detail": {}
+      },
+      "wood_and_earth_as_separate_positions": null,
+      "wood_counted_once": null
+    },
+    {
+      "id": "LR-184",
+      "group": "LR-184",
+      "day": "壬午",
+      "general": "丑",
+      "hour": "卯",
+      "month": 11,
+      "object": "失马",
+      "cross_reference": "失船条原书所指同式",
+      "rotation": 10,
+      "course": {
+        "rule": "上克下唯一",
+        "initial": "寅",
+        "sanc": [
+          "寅",
+          "子",
+          "戌"
+        ],
+        "detail": {}
+      },
+      "wood_and_earth_as_separate_positions": null,
+      "wood_counted_once": null
+    }
+  ],
+  "transitions": {
+    "counts": {
+      "all_trajectories": 1296,
+      "any_disagreement": 370,
+      "max_of_first_dates": 975,
+      "instant_intersection": 671,
+      "permanent_permission": 865,
+      "expiring_permission_with_reset": 745
+    },
+    "witnesses": {
+      "permission_then_trigger": {
+        "input": "P T - -",
+        "first_dates_zero_based": {
+          "max_of_first_dates": 1,
+          "instant_intersection": null,
+          "permanent_permission": 1,
+          "expiring_permission_with_reset": 1
+        }
+      },
+      "trigger_then_permission": {
+        "input": "T P - -",
+        "first_dates_zero_based": {
+          "max_of_first_dates": 1,
+          "instant_intersection": null,
+          "permanent_permission": null,
+          "expiring_permission_with_reset": null
+        }
+      },
+      "expired_before_trigger": {
+        "input": "P - T -",
+        "first_dates_zero_based": {
+          "max_of_first_dates": 2,
+          "instant_intersection": null,
+          "permanent_permission": 2,
+          "expiring_permission_with_reset": null
+        }
+      },
+      "withdrawn_before_trigger": {
+        "input": "P RT - -",
+        "first_dates_zero_based": {
+          "max_of_first_dates": 1,
+          "instant_intersection": null,
+          "permanent_permission": 1,
+          "expiring_permission_with_reset": null
+        }
+      }
+    }
+  },
+  "risk_clock": [
+    {
+      "rate": 0.6931471805599453,
+      "event_mass": [
+        0.5,
+        0.25
+      ],
+      "no_event": 0.25,
+      "conditional_time": [
+        0.6666666666666666,
+        0.3333333333333333
+      ]
+    },
+    {
+      "rate": 1.3862943611198906,
+      "event_mass": [
+        0.75,
+        0.1875
+      ],
+      "no_event": 0.0625,
+      "conditional_time": [
+        0.8,
+        0.2
+      ]
+    }
+  ]
+}

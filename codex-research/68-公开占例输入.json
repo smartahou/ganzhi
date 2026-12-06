@@ -1,0 +1,23 @@
+{
+  "说明": "书载起盘、问事、已知情境。旬空以下四组为规则篇例，仅做公开的跨章机制核查。输出端点另见公开占例结果。候选角色是据问句或章法预置。",
+  "六爻": [
+    {"id":"XK-旅财-1","group":"XK-旅财","base":"大畜","changed":null,"month":"子","day":"辛亥","endpoint":"启程","positions":[2]},
+    {"id":"XK-旅财-2","group":"XK-旅财","base":"明夷","changed":"丰","month":"子","day":"辛亥","endpoint":"启程／到达后得财","positions":[4]},
+    {"id":"XK-父归-1","group":"XK-父归","base":"观","changed":"否","month":"寅","day":"辛卯","endpoint":"父首次归家","positions":[4]},
+    {"id":"XK-父归-2","group":"XK-父归","base":"履","changed":"中孚","month":"寅","day":"辛卯","endpoint":"父首次归家","positions":[4],"context_prior_contact":"再占前已知父常到此，收到来信说近两日到"},
+    {"id":"XK-雨-1","group":"XK-雨","base":"临","changed":"师","month":"午","day":"己丑","endpoint":"雨出现","positions":[1]},
+    {"id":"XK-雨-2","group":"XK-雨","base":"既济","changed":"革","month":"午","day":"癸巳","endpoint":"当日哪时下雨","positions":[4],"context_prior_contact":"已进入首占所取的巳日，早上晴"},
+    {"id":"XK-财-1","group":"XK-财","base":"家人","changed":"贲","month":"辰","day":"乙卯","endpoint":"求财","positions":[2,5]},
+    {"id":"XK-财-2","group":"XK-财","base":"睽","changed":"损","month":"辰","day":"乙卯","endpoint":"求财","positions":[5]},
+    {"id":"FV-书","group":"FV-书","base":"泰","changed":null,"month":null,"day":"丙申","endpoint":"文书成否","positions":[2]},
+    {"id":"FV-窖","group":"FV-窖","base":"睽","changed":"蛊","month":"辰","day":"丙辰","endpoint":"地中是否有财物","positions":[5]}
+  ],
+  "六壬": [
+    {"id":"LR-200","group":"LR-200","day":"癸丑","general":"卯","hour":"卯","month":9,"object":"宴后失贵重品及衣物"},
+    {"id":"LR-201","group":"LR-201/202","day":"庚午","general":"子","hour":"丑","object":"失银"},
+    {"id":"LR-202","group":"LR-201/202","day":"庚午","general":"子","hour":"酉","object":"同物，已有查找未见而复占"},
+    {"id":"LR-203","group":"LR-203","day":"壬午","general":"丑","hour":"卯","month":11,"lunar_day":1,"object":"失船"},
+    {"id":"LR-204","group":"LR-204","day":"丁卯","general":"卯","hour":"戌","object":"失麦面"},
+    {"id":"LR-184","group":"LR-184","day":"壬午","general":"丑","hour":"卯","month":11,"object":"失马","cross_reference":"失船条原书所指同式"}
+  ]
+}
