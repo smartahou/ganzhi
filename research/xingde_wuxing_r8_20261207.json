@@ -1,0 +1,350 @@
+{
+ "meta": {
+  "date": "2026-12-07",
+  "batch": "20261207_r8",
+  "source": "《淮南子·天文训》(ctext 天文訓 n3075/n3072)",
+  "correction": "A型木金火水(土)；xingde_ab 的木火金水作废。B型初相=土降为条件推论。"
+ },
+ "wuxing_ke": {
+  "水": "火",
+  "火": "金",
+  "金": "木",
+  "木": "土",
+  "土": "水"
+ },
+ "A_type": {
+  "de": [
+   "木",
+   "金",
+   "火",
+   "水",
+   "土",
+   "木"
+  ],
+  "xing": [
+   "木",
+   "金",
+   "火",
+   "水",
+   "木"
+  ],
+  "de_four_corners": [
+   "木",
+   "金",
+   "火",
+   "水"
+  ],
+  "xing_four_corners": [
+   "木",
+   "金",
+   "火",
+   "水"
+  ],
+  "note": "A型四方运行=木→金→火→水；德再入土(第5步)=土。"
+ },
+ "B_type_by_start": {
+  "土": {
+   "start": "土",
+   "de_chain": [
+    "土",
+    "木",
+    "金",
+    "火",
+    "水",
+    "土"
+   ],
+   "xing_chain": [
+    "土",
+    "水",
+    "火",
+    "金",
+    "木",
+    "土"
+   ],
+   "rows": [
+    {
+     "year": 0,
+     "de": "土",
+     "xing": "土",
+     "same": true
+    },
+    {
+     "year": 1,
+     "de": "木",
+     "xing": "水",
+     "same": false
+    },
+    {
+     "year": 2,
+     "de": "金",
+     "xing": "火",
+     "same": false
+    },
+    {
+     "year": 3,
+     "de": "火",
+     "xing": "金",
+     "same": false
+    },
+    {
+     "year": 4,
+     "de": "水",
+     "xing": "木",
+     "same": false
+    },
+    {
+     "year": 5,
+     "de": "土",
+     "xing": "土",
+     "same": true
+    }
+   ],
+   "rejoin_palace_year5": "土"
+  },
+  "木": {
+   "start": "木",
+   "de_chain": [
+    "木",
+    "金",
+    "火",
+    "水",
+    "土",
+    "木"
+   ],
+   "xing_chain": [
+    "木",
+    "土",
+    "水",
+    "火",
+    "金",
+    "木"
+   ],
+   "rows": [
+    {
+     "year": 0,
+     "de": "木",
+     "xing": "木",
+     "same": true
+    },
+    {
+     "year": 1,
+     "de": "金",
+     "xing": "土",
+     "same": false
+    },
+    {
+     "year": 2,
+     "de": "火",
+     "xing": "水",
+     "same": false
+    },
+    {
+     "year": 3,
+     "de": "水",
+     "xing": "火",
+     "same": false
+    },
+    {
+     "year": 4,
+     "de": "土",
+     "xing": "金",
+     "same": false
+    },
+    {
+     "year": 5,
+     "de": "木",
+     "xing": "木",
+     "same": true
+    }
+   ],
+   "rejoin_palace_year5": "木"
+  },
+  "金": {
+   "start": "金",
+   "de_chain": [
+    "金",
+    "火",
+    "水",
+    "土",
+    "木",
+    "金"
+   ],
+   "xing_chain": [
+    "金",
+    "木",
+    "土",
+    "水",
+    "火",
+    "金"
+   ],
+   "rows": [
+    {
+     "year": 0,
+     "de": "金",
+     "xing": "金",
+     "same": true
+    },
+    {
+     "year": 1,
+     "de": "火",
+     "xing": "木",
+     "same": false
+    },
+    {
+     "year": 2,
+     "de": "水",
+     "xing": "土",
+     "same": false
+    },
+    {
+     "year": 3,
+     "de": "土",
+     "xing": "水",
+     "same": false
+    },
+    {
+     "year": 4,
+     "de": "木",
+     "xing": "火",
+     "same": false
+    },
+    {
+     "year": 5,
+     "de": "金",
+     "xing": "金",
+     "same": true
+    }
+   ],
+   "rejoin_palace_year5": "金"
+  },
+  "火": {
+   "start": "火",
+   "de_chain": [
+    "火",
+    "水",
+    "土",
+    "木",
+    "金",
+    "火"
+   ],
+   "xing_chain": [
+    "火",
+    "金",
+    "木",
+    "土",
+    "水",
+    "火"
+   ],
+   "rows": [
+    {
+     "year": 0,
+     "de": "火",
+     "xing": "火",
+     "same": true
+    },
+    {
+     "year": 1,
+     "de": "水",
+     "xing": "金",
+     "same": false
+    },
+    {
+     "year": 2,
+     "de": "土",
+     "xing": "木",
+     "same": false
+    },
+    {
+     "year": 3,
+     "de": "木",
+     "xing": "土",
+     "same": false
+    },
+    {
+     "year": 4,
+     "de": "金",
+     "xing": "水",
+     "same": false
+    },
+    {
+     "year": 5,
+     "de": "火",
+     "xing": "火",
+     "same": true
+    }
+   ],
+   "rejoin_palace_year5": "火"
+  },
+  "水": {
+   "start": "水",
+   "de_chain": [
+    "水",
+    "土",
+    "木",
+    "金",
+    "火",
+    "水"
+   ],
+   "xing_chain": [
+    "水",
+    "火",
+    "金",
+    "木",
+    "土",
+    "水"
+   ],
+   "rows": [
+    {
+     "year": 0,
+     "de": "水",
+     "xing": "水",
+     "same": true
+    },
+    {
+     "year": 1,
+     "de": "土",
+     "xing": "火",
+     "same": false
+    },
+    {
+     "year": 2,
+     "de": "木",
+     "xing": "金",
+     "same": false
+    },
+    {
+     "year": 3,
+     "de": "金",
+     "xing": "木",
+     "same": false
+    },
+    {
+     "year": 4,
+     "de": "火",
+     "xing": "土",
+     "same": false
+    },
+    {
+     "year": 5,
+     "de": "水",
+     "xing": "水",
+     "same": true
+    }
+   ],
+   "rejoin_palace_year5": "水"
+  }
+ },
+ "B_type_resolution": {
+  "fact": "两链皆5年闭环，必在起点每5年重合并；'五岁复并於土'指定合并处=土。",
+  "conditional": "要得'初相皆土'，需额外规定(a)共同起始、(b)起始即为会合时刻；缺此则为条件推论。",
+  "starts_yielding_tu_rejoin": [
+   "土"
+  ],
+  "verdict": "仅'同起于土'使第5年并於土；同起于木则并於木(与原文冲突)。但这只排除'同起于木'，若二者非共同起始，则不必然初相皆土——故不是已考证的唯一起例。"
+ },
+ "huainanzi_yibao_zhuanzhi_kun": {
+  "quote": "水生木，木生火，火生土，土生金，金生水。子生母曰義，母生子曰保，子母相得曰專，母勝子曰制，子勝母曰困。",
+  "application": "以勝擊殺，勝而無報；以專從事，而有功；以義行理，名立而不墮；以保畜養，萬物蕃昌；以困舉事，破滅死亡。",
+  "note": "五关系直接用于'击殺/从事/行理/畜養/举事'——是行动与实际判断的语法，非仅抽象分类；语境是相生母子，不是刑德方向。"
+ }
+}

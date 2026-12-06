@@ -1,0 +1,151 @@
+{
+ "meta": {
+  "date": "2026-12-07",
+  "batch": "20261207_r7",
+  "scope": "真实盘验证 玄武三传/天地盘；不是 B5。",
+  "warning": "类神由事项人工给出；捕获规则不完整；空亡/天将规则仍是候选。"
+ },
+ "cases": [
+  {
+   "cid": "DUAN-192",
+   "verdict": "judged",
+   "xuanwu": {
+    "tianpan": {
+     "子": "辰",
+     "丑": "巳",
+     "寅": "午",
+     "卯": "未",
+     "辰": "申",
+     "巳": "酉",
+     "午": "戌",
+     "未": "亥",
+     "申": "子",
+     "酉": "丑",
+     "戌": "寅",
+     "亥": "卯"
+    },
+    "xuanwu_branch": "巳",
+    "xuanwu_di": "丑",
+    "dao_shen": "酉",
+    "dao_yin": "丑",
+    "xuanwu_san_chuan": [
+     "巳",
+     "酉",
+     "丑"
+    ],
+    "xuanwu_di_shen": [
+     "丑",
+     "巳",
+     "酉"
+    ]
+   },
+   "ordinary_sanc": [
+    "酉",
+    "丑",
+    "巳"
+   ],
+   "enters_ordinary": [
+    "巳",
+    "酉",
+    "丑"
+   ],
+   "kong_wang": [
+    "亥",
+    "午",
+    "戌",
+    "未"
+   ],
+   "xuanwu_sc_kong": [],
+   "caught": "未知",
+   "caught_rules": [],
+   "recovered": "得/可寻",
+   "lei_shen": {
+    "type": "branch",
+    "value": "酉",
+    "pos": "初传",
+    "present": true,
+    "kong": false,
+    "location": "炉灶/灰中（原文：酉加巳，巳为炉灶，蛇亦火）"
+   },
+   "location_lei": "炉灶/灰中（原文：酉加巳，巳为炉灶，蛇亦火）",
+   "location_dao": {
+    "dao_shen": "酉",
+    "dao_wx": "金",
+    "sheng_wx": "水",
+    "direction": "北"
+   },
+   "why": "玄武三传由天地盘生成；普通三传只作对照；空亡单列；捕获/复得分开。"
+  },
+  {
+   "cid": "DUAN-193",
+   "verdict": "judged",
+   "xuanwu": {
+    "tianpan": {
+     "子": "巳",
+     "丑": "午",
+     "寅": "未",
+     "卯": "申",
+     "辰": "酉",
+     "巳": "戌",
+     "午": "亥",
+     "未": "子",
+     "申": "丑",
+     "酉": "寅",
+     "戌": "卯",
+     "亥": "辰"
+    },
+    "xuanwu_branch": "卯",
+    "xuanwu_di": "戌",
+    "dao_shen": "申",
+    "dao_yin": "丑",
+    "xuanwu_san_chuan": [
+     "卯",
+     "申",
+     "丑"
+    ],
+    "xuanwu_di_shen": [
+     "戌",
+     "卯",
+     "申"
+    ]
+   },
+   "ordinary_sanc": [
+    "卯",
+    "申",
+    "丑"
+   ],
+   "enters_ordinary": [
+    "卯",
+    "申",
+    "丑"
+   ],
+   "kong_wang": [
+    "亥",
+    "午",
+    "子",
+    "未"
+   ],
+   "xuanwu_sc_kong": [],
+   "caught": "未知",
+   "caught_rules": [],
+   "recovered": "不得（焚毁）",
+   "lei_shen": {
+    "type": "jiang",
+    "value": "朱雀",
+    "pos": "中传申",
+    "present": true,
+    "kong": false,
+    "burned": true,
+    "location": "火焚（朱雀火，度牒被焚）"
+   },
+   "location_lei": "火焚（朱雀火，度牒被焚）",
+   "location_dao": {
+    "dao_shen": "申",
+    "dao_wx": "金",
+    "sheng_wx": "水",
+    "direction": "北"
+   },
+   "why": "玄武三传由天地盘生成；普通三传只作对照；空亡单列；捕获/复得分开。"
+  }
+ ]
+}

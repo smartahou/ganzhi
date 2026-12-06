@@ -1,0 +1,95 @@
+{
+ "meta": {
+  "date": "2026-12-07",
+  "batch": "20261207_r7",
+  "scope": "禹须臾四分周期/相位的可辨识区间；只用边界不等式，不重复120/120拟合。"
+ },
+ "inequalities": [
+  "3 < b ≤ 4",
+  "10 < b+P/4 ≤ 11",
+  "18 < b+P/2 ≤ 19",
+  "25 < b+3P/4 ≤ 26"
+ ],
+ "range": {
+  "lower_exclusive": 28,
+  "upper_exclusive": 30.666666666666668,
+  "proof": "由(3)-(2): P/4>7 ⇒ P>28；由 b>3 与 b+3P/4≤26 ⇒ 3P/4<23 ⇒ P<92/3。反向：区间内可取 b 满足四式。"
+ },
+ "candidates": [
+  {
+   "P": 28.0,
+   "b_low_exclusive": 4.0,
+   "b_high_inclusive": 4.0,
+   "feasible": false,
+   "width": 0.0
+  },
+  {
+   "P": 28.5,
+   "b_low_exclusive": 3.75,
+   "b_high_inclusive": 3.875,
+   "feasible": true,
+   "width": 0.125
+  },
+  {
+   "P": 29.0,
+   "b_low_exclusive": 3.5,
+   "b_high_inclusive": 3.75,
+   "feasible": true,
+   "width": 0.25
+  },
+  {
+   "P": 29.5306,
+   "b_low_exclusive": 3.2347,
+   "b_high_inclusive": 3.61735,
+   "feasible": true,
+   "width": 0.38264999999999993
+  },
+  {
+   "P": 30.0,
+   "b_low_exclusive": 3.0,
+   "b_high_inclusive": 3.5,
+   "feasible": true,
+   "width": 0.5
+  },
+  {
+   "P": 30.5,
+   "b_low_exclusive": 3.0,
+   "b_high_inclusive": 3.125,
+   "feasible": true,
+   "width": 0.125
+  },
+  {
+   "P": 30.666666666666668,
+   "b_low_exclusive": 3.0,
+   "b_high_inclusive": 3.0,
+   "feasible": false,
+   "width": 0.0
+  },
+  {
+   "P": 31.0,
+   "b_low_exclusive": 3.0,
+   "b_high_inclusive": 2.75,
+   "feasible": false,
+   "width": 0.0
+  },
+  {
+   "P": 32.0,
+   "b_low_exclusive": 3.0,
+   "b_high_inclusive": 2.0,
+   "feasible": false,
+   "width": 0.0
+  }
+ ],
+ "identifiability": {
+  "P30": "可行；b∈(3,3.5]",
+  "P295306": "可行；b∈(3.2347,3.61735]",
+  "P29": "可行；b∈(3.5,3.75]；但30日表少一日，116单元，原文未attested",
+  "conclusion": "30日理想月与29.5306朔望月都可通过相位b精确生成校读表；仅凭拟合不能辨识历史原型。"
+ },
+ "azimuth_correction": {
+  "wrong": "az=180+H 只在赤道/天体在赤道/特殊几何下近似成立，不是一般地平方位角公式。",
+  "general": "sin h=sinφ sinδ+cosφ cosδ cosH；sin A=−cosδ sinH/cos h，cos A=(sinδ−sinφ sinh)/(cosφ cosh)。",
+  "distinguish": "几何示意（四方向）≠理想月相（P、相位）≠真实天文（φ、δ、H、季节）。固定30日表是理想化，不是精密天文历表。",
+  "note": "任何额外拟合参数必须登记；本轮不引入新参数。"
+ }
+}

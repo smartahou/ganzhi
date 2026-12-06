@@ -1,0 +1,914 @@
+{
+ "meta": {
+  "date": "2026-12-07",
+  "batch": "20261207_r6",
+  "matter": "赴任/前程成否",
+  "n_items": 17,
+  "scope": "只用盘式+事项+冻结规则；内部 dry run，不是盲测。",
+  "warning": "规则是候选，不是完整原典；标签是人工主判断，不是实际应验。"
+ },
+ "algorithm": {
+  "类神": "官鬼=职位；父母=文书/任命；驿马=赴任；财=生官；子孙=克官",
+  "步骤": [
+   "盘式完整",
+   "官/父母是否现",
+   "空亡",
+   "驿马",
+   "财/子孙",
+   "成/不成/不确定/拒判"
+  ],
+  "rule": "官空→neg；子孙克官无财→neg；父母空→neg；驿马+官/文→pos；财生官→pos；文书不空→pos；否则 uncertain/reject"
+ },
+ "rows": [
+  {
+   "cid": "LR-044",
+   "label": "pos",
+   "pred": "neg",
+   "reason": "子孙克官且无财通关",
+   "features": {
+    "n_sanc": 3,
+    "raw_liuqin": [
+     "鬼",
+     "鬼",
+     "子"
+    ],
+    "norm_liuqin": [
+     "官",
+     "官",
+     "子"
+    ],
+    "guan": true,
+    "fu": false,
+    "cai": false,
+    "zi": true,
+    "xiong": false,
+    "guan_kong": false,
+    "fu_kong": false,
+    "ma": "亥",
+    "ma_present": true,
+    "mo_branch": "戌",
+    "mo_home": false,
+    "day_branch": "丑"
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "鬼",
+     "kong_flag": false,
+     "gz": "丙子",
+     "branch": "子",
+     "kong": false
+    },
+    "中": {
+     "liuqin": "鬼",
+     "kong_flag": false,
+     "gz": "乙亥",
+     "branch": "亥",
+     "kong": false
+    },
+    "末": {
+     "liuqin": "子",
+     "kong_flag": false,
+     "gz": "甲戌",
+     "branch": "戌",
+     "kong": false
+    }
+   }
+  },
+  {
+   "cid": "LR-045",
+   "label": "mixed",
+   "pred": "pos",
+   "reason": "驿马动+官/文书",
+   "features": {
+    "n_sanc": 3,
+    "raw_liuqin": [
+     "财",
+     "鬼",
+     "兄"
+    ],
+    "norm_liuqin": [
+     "财",
+     "官",
+     "兄"
+    ],
+    "guan": true,
+    "fu": false,
+    "cai": true,
+    "zi": false,
+    "xiong": true,
+    "guan_kong": false,
+    "fu_kong": false,
+    "ma": "寅",
+    "ma_present": true,
+    "mo_branch": "申",
+    "mo_home": false,
+    "day_branch": "辰"
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "财",
+     "kong_flag": false,
+     "gz": "戊寅",
+     "branch": "寅",
+     "kong": false
+    },
+    "中": {
+     "liuqin": "鬼",
+     "kong_flag": false,
+     "gz": "辛巳",
+     "branch": "巳",
+     "kong": false
+    },
+    "末": {
+     "liuqin": "兄",
+     "kong_flag": true,
+     "gz": "申",
+     "branch": "申",
+     "kong": true
+    }
+   }
+  },
+  {
+   "cid": "LR-047",
+   "label": "mixed",
+   "pred": "reject",
+   "reason": "官/父母皆不现",
+   "features": {
+    "n_sanc": 3,
+    "raw_liuqin": [
+     "子",
+     "兄",
+     "财"
+    ],
+    "norm_liuqin": [
+     "子",
+     "兄",
+     "财"
+    ],
+    "guan": false,
+    "fu": false,
+    "cai": true,
+    "zi": true,
+    "xiong": true,
+    "guan_kong": false,
+    "fu_kong": false,
+    "ma": "寅",
+    "ma_present": false,
+    "mo_branch": "子",
+    "mo_home": false,
+    "day_branch": "辰"
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "子",
+     "kong_flag": false,
+     "gz": "壬申",
+     "branch": "申",
+     "kong": false
+    },
+    "中": {
+     "liuqin": "兄",
+     "kong_flag": true,
+     "gz": "戌",
+     "branch": "戌",
+     "kong": true
+    },
+    "末": {
+     "liuqin": "财",
+     "kong_flag": false,
+     "gz": "甲子",
+     "branch": "子",
+     "kong": true
+    }
+   }
+  },
+  {
+   "cid": "LR-048",
+   "label": "mixed",
+   "pred": "neg",
+   "reason": "官空",
+   "features": {
+    "n_sanc": 3,
+    "raw_liuqin": [
+     "财",
+     "鬼",
+     "父"
+    ],
+    "norm_liuqin": [
+     "财",
+     "官",
+     "父"
+    ],
+    "guan": true,
+    "fu": true,
+    "cai": true,
+    "zi": false,
+    "xiong": false,
+    "guan_kong": true,
+    "fu_kong": true,
+    "ma": "申",
+    "ma_present": true,
+    "mo_branch": "寅",
+    "mo_home": true,
+    "day_branch": "寅"
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "财",
+     "kong_flag": false,
+     "gz": "壬申",
+     "branch": "申",
+     "kong": false
+    },
+    "中": {
+     "liuqin": "鬼",
+     "kong_flag": true,
+     "gz": "亥",
+     "branch": "亥",
+     "kong": true
+    },
+    "末": {
+     "liuqin": "父",
+     "kong_flag": false,
+     "gz": "丙寅",
+     "branch": "寅",
+     "kong": true
+    }
+   }
+  },
+  {
+   "cid": "LR-049",
+   "label": "mixed",
+   "pred": "neg",
+   "reason": "子孙克官且无财通关",
+   "features": {
+    "n_sanc": 3,
+    "raw_liuqin": [
+     "父",
+     "鬼",
+     "子"
+    ],
+    "norm_liuqin": [
+     "父",
+     "官",
+     "子"
+    ],
+    "guan": true,
+    "fu": true,
+    "cai": false,
+    "zi": true,
+    "xiong": false,
+    "guan_kong": false,
+    "fu_kong": true,
+    "ma": "申",
+    "ma_present": false,
+    "mo_branch": "子",
+    "mo_home": false,
+    "day_branch": "戌"
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "父",
+     "kong_flag": false,
+     "gz": "庚戌",
+     "branch": "戌",
+     "kong": true
+    },
+    "中": {
+     "liuqin": "鬼",
+     "kong_flag": false,
+     "gz": "乙巳",
+     "branch": "巳",
+     "kong": false
+    },
+    "末": {
+     "liuqin": "子",
+     "kong_flag": false,
+     "gz": "壬子",
+     "branch": "子",
+     "kong": false
+    }
+   }
+  },
+  {
+   "cid": "LR-052",
+   "label": "pos",
+   "pred": "neg",
+   "reason": "官空",
+   "features": {
+    "n_sanc": 3,
+    "raw_liuqin": [
+     "鬼",
+     "子",
+     "财"
+    ],
+    "norm_liuqin": [
+     "官",
+     "子",
+     "财"
+    ],
+    "guan": true,
+    "fu": false,
+    "cai": true,
+    "zi": true,
+    "xiong": false,
+    "guan_kong": true,
+    "fu_kong": false,
+    "ma": "巳",
+    "ma_present": true,
+    "mo_branch": "巳",
+    "mo_home": false,
+    "day_branch": "亥"
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "鬼",
+     "kong_flag": true,
+     "gz": "丑",
+     "branch": "丑",
+     "kong": true
+    },
+    "中": {
+     "liuqin": "子",
+     "kong_flag": false,
+     "gz": "乙卯",
+     "branch": "卯",
+     "kong": true
+    },
+    "末": {
+     "liuqin": "财",
+     "kong_flag": false,
+     "gz": "丁巳",
+     "branch": "巳",
+     "kong": false
+    }
+   }
+  },
+  {
+   "cid": "LR-053",
+   "label": "mixed",
+   "pred": "neg",
+   "reason": "官空",
+   "features": {
+    "n_sanc": 3,
+    "raw_liuqin": [
+     "财",
+     "鬼",
+     "子"
+    ],
+    "norm_liuqin": [
+     "财",
+     "官",
+     "子"
+    ],
+    "guan": true,
+    "fu": false,
+    "cai": true,
+    "zi": true,
+    "xiong": false,
+    "guan_kong": true,
+    "fu_kong": false,
+    "ma": "亥",
+    "ma_present": true,
+    "mo_branch": "丑",
+    "mo_home": true,
+    "day_branch": "丑"
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "财",
+     "kong_flag": true,
+     "gz": "酉",
+     "branch": "酉",
+     "kong": true
+    },
+    "中": {
+     "liuqin": "鬼",
+     "kong_flag": false,
+     "gz": "乙亥",
+     "branch": "亥",
+     "kong": true
+    },
+    "末": {
+     "liuqin": "子",
+     "kong_flag": false,
+     "gz": "丁丑",
+     "branch": "丑",
+     "kong": false
+    }
+   }
+  },
+  {
+   "cid": "LR-046",
+   "label": "mixed",
+   "pred": "pos",
+   "reason": "财生官",
+   "features": {
+    "n_sanc": 3,
+    "raw_liuqin": [
+     "财",
+     "鬼",
+     "兄"
+    ],
+    "norm_liuqin": [
+     "财",
+     "官",
+     "兄"
+    ],
+    "guan": true,
+    "fu": false,
+    "cai": true,
+    "zi": false,
+    "xiong": true,
+    "guan_kong": false,
+    "fu_kong": false,
+    "ma": null,
+    "ma_present": false,
+    "mo_branch": "申",
+    "mo_home": null,
+    "day_branch": null
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "财",
+     "kong_flag": false,
+     "gz": "戊寅",
+     "branch": "寅",
+     "kong": false
+    },
+    "中": {
+     "liuqin": "鬼",
+     "kong_flag": false,
+     "gz": "辛巳",
+     "branch": "巳",
+     "kong": false
+    },
+    "末": {
+     "liuqin": "兄",
+     "kong_flag": true,
+     "gz": "申",
+     "branch": "申",
+     "kong": true
+    }
+   }
+  },
+  {
+   "cid": "LR-050",
+   "label": "unknown",
+   "pred": "reject",
+   "reason": "盘式不全",
+   "features": {
+    "n_sanc": 0,
+    "raw_liuqin": [],
+    "norm_liuqin": [],
+    "guan": false,
+    "fu": false,
+    "cai": false,
+    "zi": false,
+    "xiong": false,
+    "guan_kong": false,
+    "fu_kong": false,
+    "ma": "巳",
+    "ma_present": false,
+    "mo_branch": null,
+    "mo_home": false,
+    "day_branch": "卯"
+   },
+   "sanc": {}
+  },
+  {
+   "cid": "LR-051",
+   "label": "mixed",
+   "pred": "pos",
+   "reason": "文书不空",
+   "features": {
+    "n_sanc": 3,
+    "raw_liuqin": [
+     "兄",
+     "父",
+     "父"
+    ],
+    "norm_liuqin": [
+     "兄",
+     "父",
+     "父"
+    ],
+    "guan": false,
+    "fu": true,
+    "cai": false,
+    "zi": false,
+    "xiong": true,
+    "guan_kong": false,
+    "fu_kong": false,
+    "ma": "申",
+    "ma_present": false,
+    "mo_branch": "午",
+    "mo_home": false,
+    "day_branch": "寅"
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "兄",
+     "kong_flag": false,
+     "gz": "庚辰",
+     "branch": "辰",
+     "kong": false
+    },
+    "中": {
+     "liuqin": "父",
+     "kong_flag": false,
+     "gz": "辛巳",
+     "branch": "巳",
+     "kong": false
+    },
+    "末": {
+     "liuqin": "父",
+     "kong_flag": false,
+     "gz": "壬午",
+     "branch": "午",
+     "kong": false
+    }
+   }
+  },
+  {
+   "cid": "LR-054",
+   "label": "mixed",
+   "pred": "reject",
+   "reason": "官/父母皆不现",
+   "features": {
+    "n_sanc": 3,
+    "raw_liuqin": [
+     "子",
+     "兄",
+     "财"
+    ],
+    "norm_liuqin": [
+     "子",
+     "兄",
+     "财"
+    ],
+    "guan": false,
+    "fu": false,
+    "cai": true,
+    "zi": true,
+    "xiong": true,
+    "guan_kong": false,
+    "fu_kong": false,
+    "ma": "寅",
+    "ma_present": false,
+    "mo_branch": "申",
+    "mo_home": false,
+    "day_branch": "子"
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "子",
+     "kong_flag": false,
+     "gz": "庚辰",
+     "branch": "辰",
+     "kong": false
+    },
+    "中": {
+     "liuqin": "兄",
+     "kong_flag": false,
+     "gz": "壬午",
+     "branch": "午",
+     "kong": false
+    },
+    "末": {
+     "liuqin": "财",
+     "kong_flag": true,
+     "gz": "申",
+     "branch": "申",
+     "kong": true
+    }
+   }
+  },
+  {
+   "cid": "LR-055",
+   "label": "pos",
+   "pred": "reject",
+   "reason": "盘式不全",
+   "features": {
+    "n_sanc": 0,
+    "raw_liuqin": [],
+    "norm_liuqin": [],
+    "guan": false,
+    "fu": false,
+    "cai": false,
+    "zi": false,
+    "xiong": false,
+    "guan_kong": false,
+    "fu_kong": false,
+    "ma": "寅",
+    "ma_present": false,
+    "mo_branch": null,
+    "mo_home": false,
+    "day_branch": "辰"
+   },
+   "sanc": {}
+  },
+  {
+   "cid": "LR-057",
+   "label": "mixed",
+   "pred": "reject",
+   "reason": "官/父母皆不现",
+   "features": {
+    "n_sanc": 3,
+    "raw_liuqin": [
+     "兄",
+     "财",
+     "兄"
+    ],
+    "norm_liuqin": [
+     "兄",
+     "财",
+     "兄"
+    ],
+    "guan": false,
+    "fu": false,
+    "cai": true,
+    "zi": false,
+    "xiong": true,
+    "guan_kong": false,
+    "fu_kong": false,
+    "ma": "申",
+    "ma_present": false,
+    "mo_branch": "子",
+    "mo_home": false,
+    "day_branch": "午"
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "兄",
+     "kong_flag": false,
+     "gz": "乙亥",
+     "branch": "亥",
+     "kong": false
+    },
+    "中": {
+     "liuqin": "财",
+     "kong_flag": false,
+     "gz": "壬午",
+     "branch": "午",
+     "kong": false
+    },
+    "末": {
+     "liuqin": "兄",
+     "kong_flag": false,
+     "gz": "丙子",
+     "branch": "子",
+     "kong": false
+    }
+   }
+  },
+  {
+   "cid": "LR-059",
+   "label": "mixed",
+   "pred": "pos",
+   "reason": "驿马动+官/文书",
+   "features": {
+    "n_sanc": 3,
+    "raw_liuqin": [
+     "兄",
+     "鬼",
+     "兄"
+    ],
+    "norm_liuqin": [
+     "兄",
+     "官",
+     "兄"
+    ],
+    "guan": true,
+    "fu": false,
+    "cai": false,
+    "zi": false,
+    "xiong": true,
+    "guan_kong": false,
+    "fu_kong": false,
+    "ma": "寅",
+    "ma_present": true,
+    "mo_branch": "寅",
+    "mo_home": false,
+    "day_branch": "子"
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "兄",
+     "kong_flag": false,
+     "gz": "丙寅",
+     "branch": "寅",
+     "kong": true
+    },
+    "中": {
+     "liuqin": "鬼",
+     "kong_flag": false,
+     "gz": "壬申",
+     "branch": "申",
+     "kong": false
+    },
+    "末": {
+     "liuqin": "兄",
+     "kong_flag": false,
+     "gz": "丙寅",
+     "branch": "寅",
+     "kong": true
+    }
+   }
+  },
+  {
+   "cid": "LR-100",
+   "label": "mixed",
+   "pred": "reject",
+   "reason": "盘式不全",
+   "features": {
+    "n_sanc": 2,
+    "raw_liuqin": [
+     "财",
+     "兄"
+    ],
+    "norm_liuqin": [
+     "财",
+     "兄"
+    ],
+    "guan": false,
+    "fu": false,
+    "cai": true,
+    "zi": false,
+    "xiong": true,
+    "guan_kong": false,
+    "fu_kong": false,
+    "ma": "亥",
+    "ma_present": true,
+    "mo_branch": null,
+    "mo_home": false,
+    "day_branch": "丑"
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "财",
+     "kong_flag": false,
+     "gz": "丙午",
+     "branch": "午",
+     "kong": false
+    },
+    "中": {
+     "liuqin": "兄",
+     "kong_flag": false,
+     "gz": "辛亥",
+     "branch": "亥",
+     "kong": false
+    }
+   }
+  },
+  {
+   "cid": "LR-101",
+   "label": "neg",
+   "pred": "pos",
+   "reason": "驿马动+官/文书",
+   "features": {
+    "n_sanc": 3,
+    "raw_liuqin": [
+     "兄",
+     "鬼",
+     "兄"
+    ],
+    "norm_liuqin": [
+     "兄",
+     "官",
+     "兄"
+    ],
+    "guan": true,
+    "fu": false,
+    "cai": false,
+    "zi": false,
+    "xiong": true,
+    "guan_kong": false,
+    "fu_kong": false,
+    "ma": "申",
+    "ma_present": true,
+    "mo_branch": "寅",
+    "mo_home": false,
+    "day_branch": "午"
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "兄",
+     "kong_flag": false,
+     "gz": "壬寅",
+     "branch": "寅",
+     "kong": false
+    },
+    "中": {
+     "liuqin": "鬼",
+     "kong_flag": false,
+     "gz": "丙申",
+     "branch": "申",
+     "kong": false
+    },
+    "末": {
+     "liuqin": "兄",
+     "kong_flag": false,
+     "gz": "壬寅",
+     "branch": "寅",
+     "kong": false
+    }
+   }
+  },
+  {
+   "cid": "LR-103",
+   "label": "neg",
+   "pred": "neg",
+   "reason": "官空",
+   "features": {
+    "n_sanc": 3,
+    "raw_liuqin": [
+     "鬼",
+     "子",
+     "兄"
+    ],
+    "norm_liuqin": [
+     "官",
+     "子",
+     "兄"
+    ],
+    "guan": true,
+    "fu": false,
+    "cai": false,
+    "zi": true,
+    "xiong": true,
+    "guan_kong": true,
+    "fu_kong": false,
+    "ma": "寅",
+    "ma_present": false,
+    "mo_branch": "丑",
+    "mo_home": false,
+    "day_branch": "申"
+   },
+   "sanc": {
+    "初": {
+     "liuqin": "鬼",
+     "kong_flag": true,
+     "gz": "卯",
+     "branch": "卯",
+     "kong": true
+    },
+    "中": {
+     "liuqin": "子",
+     "kong_flag": false,
+     "gz": "戊申",
+     "branch": "申",
+     "kong": true
+    },
+    "末": {
+     "liuqin": "兄",
+     "kong_flag": false,
+     "gz": "癸丑",
+     "branch": "丑",
+     "kong": false
+    }
+   }
+  }
+ ],
+ "eval_three": {
+  "n": 16,
+  "acc": 0.0625,
+  "confusion": {
+   "pos|neg": 2,
+   "pos|pos": 0,
+   "pos|reject": 1,
+   "neg|neg": 1,
+   "neg|pos": 1,
+   "neg|reject": 0,
+   "mixed|neg": 3,
+   "mixed|pos": 4,
+   "mixed|reject": 4
+  }
+ },
+ "eval_binary": {
+  "n": 4,
+  "acc": 0.25,
+  "confusion": {
+   "pos|neg": 2,
+   "pos|pos": 0,
+   "neg|neg": 1,
+   "neg|pos": 1
+  }
+ },
+ "coverage": 0.8,
+ "stage_audit": {
+  "n": 17,
+  "sanc_incomplete": 3,
+  "guan_absent": 7,
+  "reject": 6,
+  "uncertain": 0,
+  "guan_kong": 4,
+  "ma_present": 8
+ },
+ "findings": [
+  "前程/科试样本小，mixed 多；算法覆盖率与准确率都受限。",
+  "官鬼不现/盘式不全时拒判是必要的；不能强行吉凶。",
+  "驿马+官/文、财生官、文书不空是候选成条件；官空/子孙克官是候选不成条件。",
+  "这是 dry run，不是 B5；B5 需 Claude 独立预测并分阶段评分。"
+ ]
+}

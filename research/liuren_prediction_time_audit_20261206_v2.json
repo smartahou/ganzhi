@@ -1,0 +1,3974 @@
+{
+ "meta": {
+  "date": "2026-12-06",
+  "batch": "20261206_r4",
+  "source": "liuren_semantic60_20261206.json + input_raw 盘式",
+  "n": 60,
+  "n_sanc_complete": 53,
+  "scope": "只用盘式/事项/冻结规则生成特征；不读断语。",
+  "warning": "标签仍是人工作者判断；特征生成规则是冻结候选，不是唯一原典读法。"
+ },
+ "agreement": {
+  "target_kong": {
+   "n": 23,
+   "agree": 16,
+   "manual_pos": 4,
+   "gen_pos": 5,
+   "rate": 0.6956521739130435
+  },
+  "rescue": {
+   "n": 57,
+   "agree": 28,
+   "manual_pos": 9,
+   "gen_pos": 28,
+   "rate": 0.49122807017543857
+  },
+  "class_spirit": {
+   "n": 60,
+   "agree": 33,
+   "rate": 0.55
+  },
+  "sanc_complete": 53
+ },
+ "items": [
+  {
+   "cid": "LR-001",
+   "matter": "天时",
+   "object": "weather",
+   "manual_label": "neutral",
+   "manual_spirit": "其他",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "己卯",
+    "jiang": "寅",
+    "hour": "酉",
+    "kong": [],
+    "luo": [],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "辛巳",
+      "branch": "巳",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "甲戌",
+      "branch": "戌",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "己卯",
+      "branch": "卯",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "其他",
+    "target_present": false,
+    "target_kong": null,
+    "generator": null,
+    "generator_present": null,
+    "kong_rescue": null,
+    "rescue": null,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-002",
+   "matter": "天时",
+   "object": "weather",
+   "manual_label": "neutral",
+   "manual_spirit": "其他",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "戊申",
+    "jiang": "子",
+    "hour": "申",
+    "kong": [
+     "寅",
+     "卯"
+    ],
+    "luo": [
+     "午",
+     "未"
+    ],
+    "ke_types": [
+     "元首",
+     "润下",
+     "励德",
+     "六仪"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "甲辰",
+      "branch": "辰",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "戊申",
+      "branch": "申",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "壬子",
+      "branch": "子",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "其他",
+    "target_present": false,
+    "target_kong": null,
+    "generator": null,
+    "generator_present": null,
+    "kong_rescue": null,
+    "rescue": null,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-004",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "mixed",
+   "manual_spirit": "宅",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "庚寅",
+    "jiang": "辰",
+    "hour": "未",
+    "kong": [
+     "午",
+     "未"
+    ],
+    "luo": [
+     "卯",
+     "辰"
+    ],
+    "ke_types": [
+     "元首",
+     "元胎"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "癸巳",
+      "branch": "巳",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "庚寅",
+      "branch": "寅",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "丁亥",
+      "branch": "亥",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "官",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-005",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "neg",
+   "manual_spirit": "宅",
+   "manual_kong": 1,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "辛卯",
+    "jiang": "子",
+    "hour": "未",
+    "kong": [
+     "午",
+     "未"
+    ],
+    "luo": [
+     "亥",
+     "子"
+    ],
+    "ke_types": [
+     "重审",
+     "励德",
+     "不备",
+     "斫轮",
+     "赘婿"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "辛卯",
+      "branch": "卯",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "甲申",
+      "branch": "申",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "己丑",
+      "branch": "丑",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "官",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-006",
+   "matter": "宅墓",
+   "object": "spouse",
+   "manual_label": "mixed",
+   "manual_spirit": "妻",
+   "manual_kong": 1,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "辛巳",
+    "jiang": "辰",
+    "hour": "亥",
+    "kong": [
+     "申",
+     "酉"
+    ],
+    "luo": [
+     "丑",
+     "寅"
+    ],
+    "ke_types": [
+     "重审",
+     "励德",
+     "斩关",
+     "不备",
+     "斫轮"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "己卯",
+      "branch": "卯",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": true,
+      "gz": "申",
+      "branch": "申",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "丁丑",
+      "branch": "丑",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "财",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "子",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-008",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "neg",
+   "manual_spirit": "子",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "庚辰",
+    "jiang": "午",
+    "hour": "寅",
+    "kong": [
+     "申",
+     "酉"
+    ],
+    "luo": [
+     "子",
+     "丑"
+    ],
+    "ke_types": [
+     "元首",
+     "润下",
+     "励德",
+     "不备",
+     "闭口"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "庚辰",
+      "branch": "辰",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": true,
+      "gz": "申",
+      "branch": "申",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "丙子",
+      "branch": "子",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "官",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-010",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "mixed",
+   "manual_spirit": "宅",
+   "manual_kong": 1,
+   "manual_rescue": 1,
+   "chart": {
+    "day_gz": "庚寅",
+    "jiang": "寅",
+    "hour": "酉",
+    "kong": [
+     "午",
+     "未"
+    ],
+    "luo": [
+     "亥",
+     "子"
+    ],
+    "ke_types": [
+     "铸印",
+     "知一"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "戊子",
+      "branch": "子",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "丙戌",
+      "branch": "戌",
+      "kong": false
+     }
+    },
+    "sanc_complete": false
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "官",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 2
+   }
+  },
+  {
+   "cid": "LR-012",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "mixed",
+   "manual_spirit": "宅",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "癸丑",
+    "jiang": "巳",
+    "hour": "丑",
+    "kong": [
+     "寅",
+     "卯"
+    ],
+    "luo": [
+     "午",
+     "未"
+    ],
+    "ke_types": [
+     "从革"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "己酉",
+      "branch": "酉",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "癸丑",
+      "branch": "丑",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "乙巳",
+      "branch": "巳",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "官",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-013",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "unknown",
+   "manual_spirit": "宅",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "壬子",
+    "jiang": "卯",
+    "hour": "卯",
+    "kong": [
+     "寅",
+     "卯"
+    ],
+    "luo": [
+     "寅",
+     "卯"
+    ],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "辛亥",
+      "branch": "亥",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "壬子",
+      "branch": "子",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": true,
+      "gz": "卯",
+      "branch": "卯",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "官",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-014",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "mixed",
+   "manual_spirit": "宅",
+   "manual_kong": 0,
+   "manual_rescue": 1,
+   "chart": {
+    "day_gz": "壬戌",
+    "jiang": "未",
+    "hour": "丑",
+    "kong": [
+     "子",
+     "丑"
+    ],
+    "luo": [
+     "午",
+     "未"
+    ],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "丁巳",
+      "branch": "巳",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "癸亥",
+      "branch": "亥",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "丁巳",
+      "branch": "巳",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "官",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-044",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "pos",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "丁丑",
+    "jiang": "午",
+    "hour": "未",
+    "kong": [],
+    "luo": [],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "丙子",
+      "branch": "子",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "乙亥",
+      "branch": "亥",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "甲戌",
+      "branch": "戌",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "财",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-045",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "mixed",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "庚辰",
+    "jiang": "子",
+    "hour": "酉",
+    "kong": [
+     "申",
+     "酉"
+    ],
+    "luo": [
+     "亥",
+     "子"
+    ],
+    "ke_types": [
+     "元胎",
+     "弹射"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "戊寅",
+      "branch": "寅",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "辛巳",
+      "branch": "巳",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": true,
+      "gz": "申",
+      "branch": "申",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-047",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "mixed",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "戊辰",
+    "jiang": "未",
+    "hour": "巳",
+    "kong": [
+     "戌",
+     "亥"
+    ],
+    "luo": [
+     "子",
+     "丑"
+    ],
+    "ke_types": [
+     "重审"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "壬申",
+      "branch": "申",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": true,
+      "gz": "戌",
+      "branch": "戌",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "甲子",
+      "branch": "子",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-048",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "mixed",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "丙寅",
+    "jiang": "亥",
+    "hour": "申",
+    "kong": [
+     "戌",
+     "亥"
+    ],
+    "luo": [
+     "丑",
+     "寅"
+    ],
+    "ke_types": [
+     "重审",
+     "不备"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "壬申",
+      "branch": "申",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": true,
+      "gz": "亥",
+      "branch": "亥",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "丙寅",
+      "branch": "寅",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": true,
+    "target_kong": true,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": true,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-049",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "mixed",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "庚戌",
+    "jiang": "亥",
+    "hour": "辰",
+    "kong": [
+     "寅",
+     "卯"
+    ],
+    "luo": [
+     "酉",
+     "戌"
+    ],
+    "ke_types": [
+     "比用",
+     "芜淫"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "庚戌",
+      "branch": "戌",
+      "kong": true
+     },
+     "中": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "乙巳",
+      "branch": "巳",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "壬子",
+      "branch": "子",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "财",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-052",
+   "matter": "前程",
+   "object": "exam",
+   "manual_label": "pos",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "癸亥",
+    "jiang": "未",
+    "hour": "巳",
+    "kong": [
+     "子",
+     "丑"
+    ],
+    "luo": [
+     "寅",
+     "卯"
+    ],
+    "ke_types": [
+     "励德",
+     "不备",
+     "出户"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": true,
+      "gz": "丑",
+      "branch": "丑",
+      "kong": true
+     },
+     "中": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "乙卯",
+      "branch": "卯",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "丁巳",
+      "branch": "巳",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": true,
+    "target_kong": true,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": false,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-053",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "mixed",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "丁丑",
+    "jiang": "午",
+    "hour": "辰",
+    "kong": [
+     "申",
+     "酉"
+    ],
+    "luo": [
+     "戌",
+     "亥"
+    ],
+    "ke_types": [
+     "重审"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": true,
+      "gz": "酉",
+      "branch": "酉",
+      "kong": true
+     },
+     "中": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "乙亥",
+      "branch": "亥",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "丁丑",
+      "branch": "丑",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": true,
+    "target_kong": true,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": false,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-104",
+   "matter": "终身",
+   "object": "life",
+   "manual_label": "neg",
+   "manual_spirit": "宅",
+   "manual_kong": 0,
+   "manual_rescue": 1,
+   "chart": {
+    "day_gz": "丙寅",
+    "jiang": "未",
+    "hour": "寅",
+    "kong": [],
+    "luo": [],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "甲子",
+      "branch": "子",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "己巳",
+      "branch": "巳",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": true,
+      "gz": "戌",
+      "branch": "戌",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "日干",
+    "target_present": true,
+    "target_kong": null,
+    "generator": "父",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-106",
+   "matter": "终身",
+   "object": "life",
+   "manual_label": "neg",
+   "manual_spirit": "宅",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "丁亥",
+    "jiang": "子",
+    "hour": "辰",
+    "kong": [
+     "午",
+     "未"
+    ],
+    "luo": [
+     "辰",
+     "巳"
+    ],
+    "ke_types": [
+     "弹射"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "乙酉",
+      "branch": "酉",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": true,
+      "gz": "未",
+      "branch": "未",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "癸巳",
+      "branch": "巳",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "日干",
+    "target_present": true,
+    "target_kong": null,
+    "generator": "父",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-113",
+   "matter": "终身",
+   "object": "life",
+   "manual_label": "mixed",
+   "manual_spirit": "日干",
+   "manual_kong": 0,
+   "manual_rescue": 1,
+   "chart": {
+    "day_gz": "己酉",
+    "jiang": "卯",
+    "hour": "丑",
+    "kong": [
+     "寅",
+     "卯"
+    ],
+    "luo": [
+     "辰",
+     "巳"
+    ],
+    "ke_types": [
+     "元首",
+     "不备",
+     "出户",
+     "闭口"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "癸丑",
+      "branch": "丑",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": true,
+      "gz": "卯",
+      "branch": "卯",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "乙巳",
+      "branch": "巳",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "日干",
+    "target_present": true,
+    "target_kong": null,
+    "generator": "父",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-152",
+   "matter": "访谒",
+   "object": "visit",
+   "manual_label": "neg",
+   "manual_spirit": "其他",
+   "manual_kong": 1,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "庚辰",
+    "jiang": "寅",
+    "hour": "午",
+    "kong": [
+     "申",
+     "酉"
+    ],
+    "luo": [
+     "辰",
+     "巳"
+    ],
+    "ke_types": [
+     "重审",
+     "润下",
+     "斩关",
+     "不备"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "丙子",
+      "branch": "子",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": true,
+      "gz": "申",
+      "branch": "申",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "庚辰",
+      "branch": "辰",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "财",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "子",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-154",
+   "matter": "访谒",
+   "object": "visit",
+   "manual_label": "mixed",
+   "manual_spirit": "其他",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "乙酉",
+    "jiang": "酉",
+    "hour": "辰",
+    "kong": [
+     "午",
+     "未"
+    ],
+    "luo": [
+     "亥",
+     "子"
+    ],
+    "ke_types": [
+     "知一",
+     "不备"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": true,
+      "gz": "未",
+      "branch": "未",
+      "kong": true
+     },
+     "中": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "戊子",
+      "branch": "子",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "癸巳",
+      "branch": "巳",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "财",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "子",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-158",
+   "matter": "行人",
+   "object": "travel",
+   "manual_label": "mixed",
+   "manual_spirit": "财",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "丁巳",
+    "jiang": "亥",
+    "hour": "未",
+    "kong": [],
+    "luo": [],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "辛酉",
+      "branch": "酉",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": true,
+      "gz": "丑",
+      "branch": "丑",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "丁巳",
+      "branch": "巳",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "财",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "子",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-160",
+   "matter": "文书",
+   "object": "document",
+   "manual_label": "pos",
+   "manual_spirit": "父",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "乙亥",
+    "jiang": "未",
+    "hour": "巳",
+    "kong": [
+     "申",
+     "酉"
+    ],
+    "luo": [
+     "戌",
+     "亥"
+    ],
+    "ke_types": [
+     "重审"
+    ],
+    "sanc": {
+     "中": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "甲戌",
+      "branch": "戌",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "丙子",
+      "branch": "子",
+      "kong": false
+     }
+    },
+    "sanc_complete": false
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "官",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 2
+   }
+  },
+  {
+   "cid": "LR-165",
+   "matter": "病症",
+   "object": "health",
+   "manual_label": "neg",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "甲寅",
+    "jiang": "未",
+    "hour": "卯",
+    "kong": [
+     "子",
+     "丑"
+    ],
+    "luo": [
+     "辰",
+     "巳"
+    ],
+    "ke_types": [
+     "八专",
+     "励德"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "庚申",
+      "branch": "申",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "戊午",
+      "branch": "午",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "戊午",
+      "branch": "午",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "财",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-167",
+   "matter": "病症",
+   "object": "health",
+   "manual_label": "pos",
+   "manual_spirit": "父",
+   "manual_kong": 0,
+   "manual_rescue": 1,
+   "chart": {
+    "day_gz": "丙申",
+    "jiang": "寅",
+    "hour": "寅",
+    "kong": [],
+    "luo": [],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": true,
+      "gz": "巳",
+      "branch": "巳",
+      "kong": true
+     },
+     "中": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "丙申",
+      "branch": "申",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "壬寅",
+      "branch": "寅",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-170",
+   "matter": "病症",
+   "object": "health",
+   "manual_label": "neg",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "甲子",
+    "jiang": "卯",
+    "hour": "申",
+    "kong": [
+     "戌",
+     "亥"
+    ],
+    "luo": [
+     "巳",
+     "午"
+    ],
+    "ke_types": [
+     "知一"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "丙寅",
+      "branch": "寅",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "癸酉",
+      "branch": "酉",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "戊辰",
+      "branch": "辰",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-172",
+   "matter": "病症",
+   "object": "health",
+   "manual_label": "pos",
+   "manual_spirit": "子",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "丁亥",
+    "jiang": "辰",
+    "hour": "亥",
+    "kong": [
+     "午",
+     "未"
+    ],
+    "luo": [
+     "亥",
+     "子"
+    ],
+    "ke_types": [
+     "重审",
+     "铸印",
+     "斩关"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "癸巳",
+      "branch": "巳",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "丙戌",
+      "branch": "戌",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "辛卯",
+      "branch": "卯",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "财",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-205",
+   "matter": "官讼",
+   "object": "lawsuit",
+   "manual_label": "mixed",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "丁酉",
+    "jiang": "午",
+    "hour": "辰",
+    "kong": [
+     "辰",
+     "巳"
+    ],
+    "luo": [
+     "午",
+     "未"
+    ],
+    "ke_types": [
+     "重审",
+     "不备",
+     "赘婿"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "丁酉",
+      "branch": "酉",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "辛丑",
+      "branch": "丑",
+      "kong": false
+     }
+    },
+    "sanc_complete": false
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 2
+   }
+  },
+  {
+   "cid": "LR-207",
+   "matter": "官讼",
+   "object": "lawsuit",
+   "manual_label": "mixed",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "庚申",
+    "jiang": "卯",
+    "hour": "巳",
+    "kong": [
+     "子",
+     "丑"
+    ],
+    "luo": [
+     "戌",
+     "亥"
+    ],
+    "ke_types": [
+     "元首",
+     "励德",
+     "顾祖"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "戊午",
+      "branch": "午",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "丙辰",
+      "branch": "辰",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "甲寅",
+      "branch": "寅",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-003",
+   "matter": "天时",
+   "object": "weather",
+   "manual_label": "unknown",
+   "manual_spirit": "其他",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "庚辰",
+    "jiang": "辰",
+    "hour": "辰",
+    "kong": [
+     "寅",
+     "卯"
+    ],
+    "luo": [
+     "寅",
+     "卯"
+    ],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "癸丑",
+      "branch": "丑",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "庚戌",
+      "branch": "戌",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "丁未",
+      "branch": "未",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "其他",
+    "target_present": false,
+    "target_kong": null,
+    "generator": null,
+    "generator_present": null,
+    "kong_rescue": null,
+    "rescue": null,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-007",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "unknown",
+   "manual_spirit": "宅",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "乙巳",
+    "jiang": "戌",
+    "hour": "亥",
+    "kong": [
+     "寅",
+     "卯"
+    ],
+    "luo": [
+     "丑",
+     "寅"
+    ],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "甲辰",
+      "branch": "辰",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": true,
+      "gz": "卯",
+      "branch": "卯",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": true,
+      "gz": "寅",
+      "branch": "寅",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "官",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-009",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "neg",
+   "manual_spirit": "宅",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "壬寅",
+    "jiang": "丑",
+    "hour": "申",
+    "kong": [],
+    "luo": [],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "庚子",
+      "branch": "子",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": true,
+      "gz": "巳",
+      "branch": "巳",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "戊戌",
+      "branch": "戌",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "官",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-011",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "neg",
+   "manual_spirit": "宅",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "丁巳",
+    "jiang": "未",
+    "hour": "酉",
+    "kong": [
+     "子",
+     "丑"
+    ],
+    "luo": [
+     "戌",
+     "亥"
+    ],
+    "ke_types": [
+     "重审",
+     "不备",
+     "极阴"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": true,
+      "gz": "丑",
+      "branch": "丑",
+      "kong": true
+     },
+     "中": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "癸亥",
+      "branch": "亥",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "辛酉",
+      "branch": "酉",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "官",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-015",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "mixed",
+   "manual_spirit": "宅",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "癸亥",
+    "jiang": "未",
+    "hour": "酉",
+    "kong": [
+     "子",
+     "丑"
+    ],
+    "luo": [
+     "戌",
+     "亥"
+    ],
+    "ke_types": [
+     "遥克",
+     "不备"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "己未",
+      "branch": "未",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "丁巳",
+      "branch": "巳",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "乙卯",
+      "branch": "卯",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "官",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-016",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "neg",
+   "manual_spirit": "财",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "戊申",
+    "jiang": "未",
+    "hour": "卯",
+    "kong": [],
+    "luo": [],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "甲辰",
+      "branch": "辰",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "戊申",
+      "branch": "申",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "壬子",
+      "branch": "子",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "官",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-017",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "mixed",
+   "manual_spirit": "宅",
+   "manual_kong": 0,
+   "manual_rescue": 1,
+   "chart": {
+    "day_gz": "戊子",
+    "jiang": "戌",
+    "hour": "巳",
+    "kong": [
+     "午",
+     "未"
+    ],
+    "luo": [
+     "亥",
+     "子"
+    ],
+    "ke_types": [
+     "重审",
+     "铸印",
+     "斩关"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "癸巳",
+      "branch": "巳",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "丙戌",
+      "branch": "戌",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "辛卯",
+      "branch": "卯",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "官",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-018",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "neg",
+   "manual_spirit": "宅",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "丙戌",
+    "jiang": "子",
+    "hour": "辰",
+    "kong": [
+     "午",
+     "未"
+    ],
+    "luo": [
+     "寅",
+     "卯"
+    ],
+    "ke_types": [
+     "从革",
+     "弹射"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "乙酉",
+      "branch": "酉",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "癸巳",
+      "branch": "巳",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "己丑",
+      "branch": "丑",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "官",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-019",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "mixed",
+   "manual_spirit": "宅",
+   "manual_kong": 0,
+   "manual_rescue": 1,
+   "chart": {
+    "day_gz": "癸巳",
+    "jiang": "戌",
+    "hour": "未",
+    "kong": [
+     "午",
+     "未"
+    ],
+    "luo": [
+     "酉",
+     "戌"
+    ],
+    "ke_types": [
+     "重审",
+     "六仪",
+     "斩关",
+     "元胎"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "甲申",
+      "branch": "申",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "丁亥",
+      "branch": "亥",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "庚寅",
+      "branch": "寅",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "官",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-040",
+   "matter": "坟地",
+   "object": "tomb",
+   "manual_label": "neg",
+   "manual_spirit": "父",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "壬寅",
+    "jiang": "子",
+    "hour": "未",
+    "kong": [
+     "辰",
+     "巳"
+    ],
+    "luo": [
+     "寅",
+     "卯"
+    ],
+    "ke_types": [
+     "元首"
+    ],
+    "sanc": {},
+    "sanc_complete": false
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "官",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 0
+   }
+  },
+  {
+   "cid": "LR-041",
+   "matter": "坟地",
+   "object": "tomb",
+   "manual_label": "pos",
+   "manual_spirit": "父",
+   "manual_kong": 1,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "癸卯",
+    "jiang": "辰",
+    "hour": "卯",
+    "kong": [],
+    "luo": [],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": true,
+      "gz": "辰",
+      "branch": "辰",
+      "kong": true
+     },
+     "中": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": true,
+      "gz": "巳",
+      "branch": "巳",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "甲午",
+      "branch": "午",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "官",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-042",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "neg",
+   "manual_spirit": "宅",
+   "manual_kong": 1,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "戊申",
+    "jiang": "未",
+    "hour": "酉",
+    "kong": [
+     "寅",
+     "卯"
+    ],
+    "luo": [
+     "子",
+     "丑"
+    ],
+    "ke_types": [
+     "重审",
+     "励德",
+     "极阴"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "癸丑",
+      "branch": "丑",
+      "kong": true
+     },
+     "中": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "辛亥",
+      "branch": "亥",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "己酉",
+      "branch": "酉",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "官",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-043",
+   "matter": "宅墓",
+   "object": "house",
+   "manual_label": "neg",
+   "manual_spirit": "子",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "甲寅",
+    "jiang": "未",
+    "hour": "寅",
+    "kong": [
+     "子",
+     "丑"
+    ],
+    "luo": [
+     "巳",
+     "午"
+    ],
+    "ke_types": [
+     "铸印",
+     "知一"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": true,
+      "gz": "子",
+      "branch": "子",
+      "kong": true
+     },
+     "中": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "丁巳",
+      "branch": "巳",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "壬戌",
+      "branch": "戌",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "父",
+    "target_present": true,
+    "target_kong": true,
+    "generator": "官",
+    "generator_present": false,
+    "kong_rescue": false,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-046",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "mixed",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": null,
+    "jiang": null,
+    "hour": null,
+    "kong": [],
+    "luo": [],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "戊寅",
+      "branch": "寅",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "辛巳",
+      "branch": "巳",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": true,
+      "gz": "申",
+      "branch": "申",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-050",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "unknown",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "己卯",
+    "jiang": "午",
+    "hour": "丑",
+    "kong": [],
+    "luo": [],
+    "ke_types": [],
+    "sanc": {},
+    "sanc_complete": false
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "财",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 0
+   }
+  },
+  {
+   "cid": "LR-051",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "mixed",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "戊寅",
+    "jiang": "申",
+    "hour": "未",
+    "kong": [
+     "申",
+     "酉"
+    ],
+    "luo": [
+     "酉",
+     "戌"
+    ],
+    "ke_types": [
+     "重审"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "庚辰",
+      "branch": "辰",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "辛巳",
+      "branch": "巳",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "壬午",
+      "branch": "午",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "财",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-054",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "mixed",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "丙子",
+    "jiang": "卯",
+    "hour": "丑",
+    "kong": [
+     "申",
+     "酉"
+    ],
+    "luo": [
+     "戌",
+     "亥"
+    ],
+    "ke_types": [
+     "重审",
+     "励德",
+     "登三天"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "庚辰",
+      "branch": "辰",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "壬午",
+      "branch": "午",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": true,
+      "gz": "申",
+      "branch": "申",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-055",
+   "matter": "前程",
+   "object": "exam",
+   "manual_label": "pos",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 1,
+   "chart": {
+    "day_gz": "庚辰",
+    "jiang": "子",
+    "hour": "子",
+    "kong": [
+     "申",
+     "酉"
+    ],
+    "luo": [
+     "申",
+     "酉"
+    ],
+    "ke_types": [],
+    "sanc": {},
+    "sanc_complete": false
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "财",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 0
+   }
+  },
+  {
+   "cid": "LR-057",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "mixed",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "壬午",
+    "jiang": "寅",
+    "hour": "寅",
+    "kong": [
+     "申",
+     "酉"
+    ],
+    "luo": [
+     "申",
+     "酉"
+    ],
+    "ke_types": [
+     "伏吟"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "乙亥",
+      "branch": "亥",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "壬午",
+      "branch": "午",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "丙子",
+      "branch": "子",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-059",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "mixed",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "甲子",
+    "jiang": "亥",
+    "hour": "寅",
+    "kong": [
+     "戌",
+     "亥"
+    ],
+    "luo": [
+     "寅",
+     "卯"
+    ],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "丙寅",
+      "branch": "寅",
+      "kong": true
+     },
+     "中": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "壬申",
+      "branch": "申",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "丙寅",
+      "branch": "寅",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "财",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-100",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "mixed",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "癸丑",
+    "jiang": "未",
+    "hour": "寅",
+    "kong": [
+     "寅",
+     "卯"
+    ],
+    "luo": [
+     "未",
+     "申"
+    ],
+    "ke_types": [
+     "重审"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "丙午",
+      "branch": "午",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "辛亥",
+      "branch": "亥",
+      "kong": false
+     }
+    },
+    "sanc_complete": false
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 2
+   }
+  },
+  {
+   "cid": "LR-101",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "neg",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "甲午",
+    "jiang": "子",
+    "hour": "辰",
+    "kong": [
+     "辰",
+     "巳"
+    ],
+    "luo": [
+     "戌",
+     "亥"
+    ],
+    "ke_types": [],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "壬寅",
+      "branch": "寅",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "丙申",
+      "branch": "申",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "壬寅",
+      "branch": "寅",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": true,
+    "target_kong": false,
+    "generator": "财",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-103",
+   "matter": "前程",
+   "object": "career",
+   "manual_label": "neg",
+   "manual_spirit": "官",
+   "manual_kong": 1,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "戊申",
+    "jiang": "未",
+    "hour": "寅",
+    "kong": [
+     "寅",
+     "卯"
+    ],
+    "luo": [
+     "未",
+     "申"
+    ],
+    "ke_types": [
+     "元首",
+     "斩关"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": true,
+      "gz": "卯",
+      "branch": "卯",
+      "kong": true
+     },
+     "中": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "戊申",
+      "branch": "申",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "癸丑",
+      "branch": "丑",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": true,
+    "target_kong": true,
+    "generator": "财",
+    "generator_present": false,
+    "kong_rescue": false,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-105",
+   "matter": "终身",
+   "object": "life",
+   "manual_label": "neg",
+   "manual_spirit": "日干",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "戊戌",
+    "jiang": "丑",
+    "hour": "卯",
+    "kong": [
+     "辰",
+     "巳"
+    ],
+    "luo": [
+     "寅",
+     "卯"
+    ],
+    "ke_types": [
+     "重审",
+     "励德",
+     "极阴"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "辛丑",
+      "branch": "丑",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "己亥",
+      "branch": "亥",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "丁酉",
+      "branch": "酉",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "日干",
+    "target_present": true,
+    "target_kong": null,
+    "generator": "父",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-107",
+   "matter": "终身",
+   "object": "life",
+   "manual_label": "pos",
+   "manual_spirit": "日干",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "壬子",
+    "jiang": "卯",
+    "hour": "未",
+    "kong": [
+     "寅",
+     "卯"
+    ],
+    "luo": [
+     "辰",
+     "巳"
+    ],
+    "ke_types": [
+     "重审",
+     "励德",
+     "六仪",
+     "登三天",
+     "佚女"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "甲辰",
+      "branch": "辰",
+      "kong": true
+     },
+     "中": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "丙午",
+      "branch": "午",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "戊申",
+      "branch": "申",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "日干",
+    "target_present": true,
+    "target_kong": null,
+    "generator": "父",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-108",
+   "matter": "平生",
+   "object": "career",
+   "manual_label": "mixed",
+   "manual_spirit": "父",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "丁亥",
+    "jiang": "辰",
+    "hour": "丑",
+    "kong": [
+     "午",
+     "未"
+    ],
+    "luo": [
+     "酉",
+     "戌"
+    ],
+    "ke_types": [
+     "炎上",
+     "斩关"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": true,
+      "gz": "午",
+      "branch": "午",
+      "kong": true
+     },
+     "中": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "丙戌",
+      "branch": "戌",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "庚寅",
+      "branch": "寅",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "财",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-109",
+   "matter": "平生",
+   "object": "life",
+   "manual_label": "mixed",
+   "manual_spirit": "妻",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "辛卯",
+    "jiang": "丑",
+    "hour": "寅",
+    "kong": [
+     "午",
+     "未"
+    ],
+    "luo": [
+     "巳",
+     "午"
+    ],
+    "ke_types": [
+     "重审",
+     "励德"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "己丑",
+      "branch": "丑",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "戊子",
+      "branch": "子",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "丁亥",
+      "branch": "亥",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "日干",
+    "target_present": true,
+    "target_kong": null,
+    "generator": "父",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-110",
+   "matter": "平生",
+   "object": "life",
+   "manual_label": "neg",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "甲午",
+    "jiang": "子",
+    "hour": "卯",
+    "kong": [
+     "辰",
+     "巳"
+    ],
+    "luo": [
+     "丑",
+     "寅"
+    ],
+    "ke_types": [
+     "遥克",
+     "元胎"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "官",
+      "raw_liuqin": "鬼",
+      "kong_flag": false,
+      "gz": "丙申",
+      "branch": "申",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": true,
+      "gz": "巳",
+      "branch": "巳",
+      "kong": true
+     },
+     "末": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "壬寅",
+      "branch": "寅",
+      "kong": true
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "日干",
+    "target_present": true,
+    "target_kong": null,
+    "generator": "父",
+    "generator_present": false,
+    "kong_rescue": null,
+    "rescue": false,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-111",
+   "matter": "身位",
+   "object": "career",
+   "manual_label": "neg",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 0,
+   "chart": {
+    "day_gz": "甲申",
+    "jiang": "申",
+    "hour": "丑",
+    "kong": [
+     "午",
+     "未"
+    ],
+    "luo": [
+     "丑",
+     "寅"
+    ],
+    "ke_types": [
+     "铸印",
+     "知一"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "丙戌",
+      "branch": "戌",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "子",
+      "raw_liuqin": "子",
+      "kong_flag": false,
+      "gz": "癸巳",
+      "branch": "巳",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "戊子",
+      "branch": "子",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  },
+  {
+   "cid": "LR-213",
+   "matter": "官讼",
+   "object": "lawsuit",
+   "manual_label": "mixed",
+   "manual_spirit": "官",
+   "manual_kong": 0,
+   "manual_rescue": 1,
+   "chart": {
+    "day_gz": "辛丑",
+    "jiang": "子",
+    "hour": "未",
+    "kong": [
+     "辰",
+     "巳"
+    ],
+    "luo": [
+     "酉",
+     "戌"
+    ],
+    "ke_types": [
+     "重审",
+     "励德",
+     "芜淫"
+    ],
+    "sanc": {
+     "初": {
+      "liuqin": "财",
+      "raw_liuqin": "财",
+      "kong_flag": false,
+      "gz": "癸卯",
+      "branch": "卯",
+      "kong": false
+     },
+     "中": {
+      "liuqin": "兄",
+      "raw_liuqin": "兄",
+      "kong_flag": false,
+      "gz": "丙申",
+      "branch": "申",
+      "kong": false
+     },
+     "末": {
+      "liuqin": "父",
+      "raw_liuqin": "父",
+      "kong_flag": false,
+      "gz": "辛丑",
+      "branch": "丑",
+      "kong": false
+     }
+    },
+    "sanc_complete": true
+   },
+   "gen": {
+    "target_class": "官",
+    "target_present": false,
+    "target_kong": null,
+    "generator": "财",
+    "generator_present": true,
+    "kong_rescue": null,
+    "rescue": true,
+    "n_sanc": 3
+   }
+  }
+ ],
+ "ablation_feature_only_3class": {
+  "majority": {
+   "n": 48,
+   "acc": 0.5,
+   "macro_f1": 0.2222222222222222,
+   "per_class": {
+    "pos": {
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0,
+     "support": 18
+    },
+    "mixed": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666,
+     "support": 24
+    }
+   }
+  },
+  "matter_prior": {
+   "n": 48,
+   "acc": 0.375,
+   "macro_f1": 0.2424242424242424,
+   "per_class": {
+    "pos": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0.2,
+     "recall": 0.16666666666666666,
+     "f1": 0.1818181818181818,
+     "support": 18
+    },
+    "mixed": {
+     "precision": 0.4838709677419355,
+     "recall": 0.625,
+     "f1": 0.5454545454545454,
+     "support": 24
+    }
+   }
+  },
+  "course_prior": {
+   "n": 48,
+   "acc": 0.375,
+   "macro_f1": 0.21966205837173583,
+   "per_class": {
+    "pos": {
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0.2,
+     "recall": 0.1111111111111111,
+     "f1": 0.14285714285714285,
+     "support": 18
+    },
+    "mixed": {
+     "precision": 0.42105263157894735,
+     "recall": 0.6666666666666666,
+     "f1": 0.5161290322580646,
+     "support": 24
+    }
+   }
+  },
+  "object_prior": {
+   "n": 48,
+   "acc": 0.5625,
+   "macro_f1": 0.4078674948240166,
+   "per_class": {
+    "pos": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0.5,
+     "recall": 0.6666666666666666,
+     "f1": 0.5714285714285715,
+     "support": 18
+    },
+    "mixed": {
+     "precision": 0.6818181818181818,
+     "recall": 0.625,
+     "f1": 0.6521739130434783,
+     "support": 24
+    }
+   }
+  },
+  "gen_spirit_prior": {
+   "n": 48,
+   "acc": 0.5833333333333334,
+   "macro_f1": 0.41333333333333333,
+   "per_class": {
+    "pos": {
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0.5454545454545454,
+     "recall": 0.6666666666666666,
+     "f1": 0.6,
+     "support": 18
+    },
+    "mixed": {
+     "precision": 0.6153846153846154,
+     "recall": 0.6666666666666666,
+     "f1": 0.64,
+     "support": 24
+    }
+   }
+  },
+  "gen_kong_rule": {
+   "n": 48,
+   "acc": 0.5,
+   "macro_f1": 0.2768764871295695,
+   "per_class": {
+    "pos": {
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0.4,
+     "recall": 0.1111111111111111,
+     "f1": 0.1739130434782609,
+     "support": 18
+    },
+    "mixed": {
+     "precision": 0.5116279069767442,
+     "recall": 0.9166666666666666,
+     "f1": 0.6567164179104478,
+     "support": 24
+    }
+   }
+  },
+  "gen_rescue_rule": {
+   "n": 48,
+   "acc": 0.22916666666666666,
+   "macro_f1": 0.1847826086956522,
+   "per_class": {
+    "pos": {
+     "precision": 0.15384615384615385,
+     "recall": 0.6666666666666666,
+     "f1": 0.25,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0,
+     "support": 18
+    },
+    "mixed": {
+     "precision": 0.3181818181818182,
+     "recall": 0.2916666666666667,
+     "f1": 0.30434782608695654,
+     "support": 24
+    }
+   }
+  },
+  "gen_combined_rule": {
+   "n": 48,
+   "acc": 0.2708333333333333,
+   "macro_f1": 0.25606060606060604,
+   "per_class": {
+    "pos": {
+     "precision": 0.15384615384615385,
+     "recall": 0.6666666666666666,
+     "f1": 0.25,
+     "support": 6
+    },
+    "neg": {
+     "precision": 1.0,
+     "recall": 0.1111111111111111,
+     "f1": 0.19999999999999998,
+     "support": 18
+    },
+    "mixed": {
+     "precision": 0.35,
+     "recall": 0.2916666666666667,
+     "f1": 0.31818181818181823,
+     "support": 24
+    }
+   }
+  }
+ },
+ "ablation_feature_only_binary": {
+  "majority": {
+   "n": 24,
+   "acc": 0.75,
+   "macro_f1": 0.42857142857142855,
+   "per_class": {
+    "pos": {
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.8571428571428571,
+     "support": 18
+    }
+   }
+  },
+  "matter_prior": {
+   "n": 24,
+   "acc": 0.6666666666666666,
+   "macro_f1": 0.39999999999999997,
+   "per_class": {
+    "pos": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0.7272727272727273,
+     "recall": 0.8888888888888888,
+     "f1": 0.7999999999999999,
+     "support": 18
+    }
+   }
+  },
+  "course_prior": {
+   "n": 24,
+   "acc": 0.75,
+   "macro_f1": 0.42857142857142855,
+   "per_class": {
+    "pos": {
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.8571428571428571,
+     "support": 18
+    }
+   }
+  },
+  "object_prior": {
+   "n": 24,
+   "acc": 0.6666666666666666,
+   "macro_f1": 0.39999999999999997,
+   "per_class": {
+    "pos": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0.7272727272727273,
+     "recall": 0.8888888888888888,
+     "f1": 0.7999999999999999,
+     "support": 18
+    }
+   }
+  },
+  "gen_spirit_prior": {
+   "n": 24,
+   "acc": 0.75,
+   "macro_f1": 0.42857142857142855,
+   "per_class": {
+    "pos": {
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.8571428571428571,
+     "support": 18
+    }
+   }
+  },
+  "gen_kong_rule": {
+   "n": 24,
+   "acc": 0.75,
+   "macro_f1": 0.42857142857142855,
+   "per_class": {
+    "pos": {
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.8571428571428571,
+     "support": 18
+    }
+   }
+  },
+  "gen_rescue_rule": {
+   "n": 24,
+   "acc": 0.7083333333333334,
+   "macro_f1": 0.6606060606060605,
+   "per_class": {
+    "pos": {
+     "precision": 0.4444444444444444,
+     "recall": 0.6666666666666666,
+     "f1": 0.5333333333333333,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0.8666666666666667,
+     "recall": 0.7222222222222222,
+     "f1": 0.7878787878787877,
+     "support": 18
+    }
+   }
+  },
+  "gen_combined_rule": {
+   "n": 24,
+   "acc": 0.7083333333333334,
+   "macro_f1": 0.6606060606060605,
+   "per_class": {
+    "pos": {
+     "precision": 0.4444444444444444,
+     "recall": 0.6666666666666666,
+     "f1": 0.5333333333333333,
+     "support": 6
+    },
+    "neg": {
+     "precision": 0.8666666666666667,
+     "recall": 0.7222222222222222,
+     "f1": 0.7878787878787877,
+     "support": 18
+    }
+   }
+  }
+ },
+ "note": "对照 semantic60 的人工字段消融：若 feature-only 模型不劣于人工字段模型，说明人工字段的增量不可在预测时取得。"
+}

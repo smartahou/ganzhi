@@ -12,9 +12,9 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "research", "xingde_ab_20261207.json")
 
-# A：共同顺序的木火金水四宫；德第五宫为土
-A4 = ["木", "火", "金", "水"]
-A5 = ["木", "火", "金", "水", "土"]
+# A：正确宫序 木、金、火、水；德第五宫为土
+A4 = ["木", "金", "火", "水"]
+A5 = ["木", "金", "火", "水", "土"]
 # B：五行相胜环 木→土→水→火→金→木
 RING = ["木", "土", "水", "火", "金"]
 INV2 = 3  # 2*3=6≡1 mod5

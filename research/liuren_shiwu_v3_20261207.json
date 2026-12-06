@@ -1,0 +1,191 @@
+{
+ "meta": {
+  "date": "2026-12-07",
+  "batch": "20261207_r8",
+  "scope": "普通三传/玄武专传拆分；空亡参与；三标签分离；自动特征。",
+  "warning": "盗神/第三传定义待原典；生克→标签候选；非B5；测试非验证。"
+ },
+ "cases": [
+  {
+   "cid": "DUAN-192",
+   "features": {
+    "day_gan": "己",
+    "day_zhi": "丑",
+    "hour": "戌",
+    "jiang": "寅",
+    "tianpan": {
+     "子": "辰",
+     "丑": "巳",
+     "寅": "午",
+     "卯": "未",
+     "辰": "申",
+     "巳": "酉",
+     "午": "戌",
+     "未": "亥",
+     "申": "子",
+     "酉": "丑",
+     "戌": "寅",
+     "亥": "卯"
+    },
+    "xun_kong": [
+     "午",
+     "未"
+    ],
+    "xuanwu_status": "PRESENT_IN_SCOPE",
+    "xuanwu_cheng_tianzhi": "巳",
+    "xuanwu_lin_dipan": "丑",
+    "dao_shen": "酉",
+    "dao_yin": "丑",
+    "xw_chain": [
+     "巳",
+     "酉",
+     "丑"
+    ],
+    "xw_chain_wx": [
+     "火",
+     "金",
+     "土"
+    ],
+    "xw_chain_rel": [
+     "a克b(盗)",
+     "b生a"
+    ]
+   },
+   "ordinary": {
+    "ordinary_sanc": [
+     "酉",
+     "丑",
+     "巳"
+    ],
+    "note": "普通三传只用于一般事项；盗判不取其生克。"
+   },
+   "theft": {
+    "status": "JUDGED",
+    "xuanwu_cheng_tianzhi": "巳",
+    "xuanwu_lin_dipan": "丑",
+    "dao_shen": "酉",
+    "dao_yin": "丑",
+    "xw_chain": [
+     "巳",
+     "酉",
+     "丑"
+    ],
+    "xw_chain_wx": [
+     "火",
+     "金",
+     "土"
+    ],
+    "xw_chain_rel": [
+     "a克b(盗)",
+     "b生a"
+    ],
+    "chain_kong": [
+     false,
+     false,
+     false
+    ],
+    "note": "盗神/第三传的定义(玄武之阴/盗神之阴)待原典逐字落实；此处为候选接入点。",
+    "catch_rules": [
+     "捕者 vs 玄武: a生b"
+    ]
+   },
+   "labels": {
+    "找回": "得/可寻",
+    "抓获": "未知",
+    "时间": "未知（待类神与空亡定期法）"
+   },
+   "disclaimer": "生克→标签为候选；测试仅证明分支可执行，非规则验证。"
+  },
+  {
+   "cid": "DUAN-193",
+   "features": {
+    "day_gan": "辛",
+    "day_zhi": "卯",
+    "hour": "辰",
+    "jiang": "酉",
+    "tianpan": {
+     "子": "巳",
+     "丑": "午",
+     "寅": "未",
+     "卯": "申",
+     "辰": "酉",
+     "巳": "戌",
+     "午": "亥",
+     "未": "子",
+     "申": "丑",
+     "酉": "寅",
+     "戌": "卯",
+     "亥": "辰"
+    },
+    "xun_kong": [
+     "午",
+     "未"
+    ],
+    "xuanwu_status": "PRESENT_IN_SCOPE",
+    "xuanwu_cheng_tianzhi": "卯",
+    "xuanwu_lin_dipan": "戌",
+    "dao_shen": "申",
+    "dao_yin": "丑",
+    "xw_chain": [
+     "卯",
+     "申",
+     "丑"
+    ],
+    "xw_chain_wx": [
+     "木",
+     "金",
+     "土"
+    ],
+    "xw_chain_rel": [
+     "b克a",
+     "b生a"
+    ]
+   },
+   "ordinary": {
+    "ordinary_sanc": [
+     "卯",
+     "申",
+     "丑"
+    ],
+    "note": "普通三传只用于一般事项；盗判不取其生克。"
+   },
+   "theft": {
+    "status": "JUDGED",
+    "xuanwu_cheng_tianzhi": "卯",
+    "xuanwu_lin_dipan": "戌",
+    "dao_shen": "申",
+    "dao_yin": "丑",
+    "xw_chain": [
+     "卯",
+     "申",
+     "丑"
+    ],
+    "xw_chain_wx": [
+     "木",
+     "金",
+     "土"
+    ],
+    "xw_chain_rel": [
+     "b克a",
+     "b生a"
+    ],
+    "chain_kong": [
+     false,
+     false,
+     false
+    ],
+    "note": "盗神/第三传的定义(玄武之阴/盗神之阴)待原典逐字落实；此处为候选接入点。",
+    "catch_rules": [
+     "捕者 vs 玄武: a克b(盗)",
+     "捕克玄武→可捕（候选）"
+    ]
+   },
+   "labels": {
+    "找回": "不得（焚毁）",
+    "抓获": "可捕/已捕",
+    "时间": "未知（待类神与空亡定期法）"
+   },
+   "disclaimer": "生克→标签为候选；测试仅证明分支可执行，非规则验证。"
+  }
+ ]
+}

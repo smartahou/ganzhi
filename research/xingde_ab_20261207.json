@@ -9,14 +9,14 @@
  "A": {
   "order_xing": [
    "木",
-   "火",
    "金",
+   "火",
    "水"
   ],
   "order_de": [
    "木",
-   "火",
    "金",
+   "火",
    "水",
    "土"
   ],
@@ -46,8 +46,8 @@
   "apart_years": 16,
   "meet_palaces": [
    "木",
-   "火",
    "金",
+   "火",
    "水"
   ],
   "proof": "n mod4=n mod5=r<4 ⇔ n≡r mod20；每个20年周期有4个连续同宫年，余16年分离。",
@@ -60,14 +60,14 @@
    },
    {
     "n": 1,
-    "xing": "火",
-    "de": "火",
+    "xing": "金",
+    "de": "金",
     "meet": true
    },
    {
     "n": 2,
-    "xing": "金",
-    "de": "金",
+    "xing": "火",
+    "de": "火",
     "meet": true
    },
    {
@@ -84,20 +84,20 @@
    },
    {
     "n": 5,
-    "xing": "火",
+    "xing": "金",
     "de": "木",
     "meet": false
    },
    {
     "n": 6,
-    "xing": "金",
-    "de": "火",
+    "xing": "火",
+    "de": "金",
     "meet": false
    },
    {
     "n": 7,
     "xing": "水",
-    "de": "金",
+    "de": "火",
     "meet": false
    },
    {
@@ -108,37 +108,37 @@
    },
    {
     "n": 9,
-    "xing": "火",
+    "xing": "金",
     "de": "土",
     "meet": false
    },
    {
     "n": 10,
-    "xing": "金",
+    "xing": "火",
     "de": "木",
     "meet": false
    },
    {
     "n": 11,
     "xing": "水",
-    "de": "火",
+    "de": "金",
     "meet": false
    },
    {
     "n": 12,
     "xing": "木",
-    "de": "金",
+    "de": "火",
     "meet": false
    },
    {
     "n": 13,
-    "xing": "火",
+    "xing": "金",
     "de": "水",
     "meet": false
    },
    {
     "n": 14,
-    "xing": "金",
+    "xing": "火",
     "de": "土",
     "meet": false
    },
@@ -151,18 +151,18 @@
    {
     "n": 16,
     "xing": "木",
-    "de": "火",
-    "meet": false
-   },
-   {
-    "n": 17,
-    "xing": "火",
     "de": "金",
     "meet": false
    },
    {
-    "n": 18,
+    "n": 17,
     "xing": "金",
+    "de": "火",
+    "meet": false
+   },
+   {
+    "n": 18,
+    "xing": "火",
     "de": "水",
     "meet": false
    },
