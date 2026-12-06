@@ -1,0 +1,414 @@
+{
+ "meta": {
+  "date": "2026-12-07",
+  "batch": "20261207_r12",
+  "source": "增删卜易行人章 HX02/HX08/HX09/HX10 + sixyao 装卦",
+  "scope": "真实卦审计；修正月破填实/临官/旬空/月建日辰；B 类，不是独立预测。",
+  "warning": "n=5；观测支来自原书叙述；hit 只说明候选集包含，不是命中率。"
+ },
+ "corrections": [
+  "月破填实取本支值日，不取冲支",
+  "临官=长生+3（原+4 是帝旺）",
+  "旬空由日干支计算：己卯→申酉",
+  "月建/日辰参与月破、日冲、旺衰",
+  "用神多现按动/旺/不空破排序，保留候选",
+  "真实卦替代构造卦"
+ ],
+ "cases": [
+  {
+   "id": "HX02",
+   "month": "亥",
+   "day": "甲子",
+   "ben": "革",
+   "bian": "夬",
+   "subject": "妻财",
+   "event": "return",
+   "observed": "巳",
+   "error": "用神不现",
+   "fushen": {
+    "pos": 3,
+    "branch": "午",
+    "element": "火",
+    "relative": "妻财",
+    "note": "本宫首卦同位伏神；需看飞神生克，未自动判应期"
+   },
+   "rows": [
+    {
+     "pos": 1,
+     "branch": "卯",
+     "element": "木",
+     "relative": "子孙",
+     "shi": false,
+     "ying": true,
+     "moving": false,
+     "changed": null,
+     "kong": false,
+     "month_po": false,
+     "day_chong": false,
+     "wang": "相",
+     "algo_state": "常"
+    },
+    {
+     "pos": 2,
+     "branch": "丑",
+     "element": "土",
+     "relative": "官鬼",
+     "shi": false,
+     "ying": false,
+     "moving": true,
+     "changed": {
+      "branch": "寅",
+      "element": "木",
+      "relative": "子孙"
+     },
+     "kong": false,
+     "month_po": false,
+     "day_chong": false,
+     "wang": "囚",
+     "algo_state": "动"
+    },
+    {
+     "pos": 3,
+     "branch": "亥",
+     "element": "水",
+     "relative": "兄弟",
+     "shi": false,
+     "ying": false,
+     "moving": false,
+     "changed": null,
+     "kong": true,
+     "month_po": false,
+     "day_chong": false,
+     "wang": "旺",
+     "algo_state": "空"
+    },
+    {
+     "pos": 4,
+     "branch": "亥",
+     "element": "水",
+     "relative": "兄弟",
+     "shi": true,
+     "ying": false,
+     "moving": false,
+     "changed": null,
+     "kong": true,
+     "month_po": false,
+     "day_chong": false,
+     "wang": "旺",
+     "algo_state": "空"
+    },
+    {
+     "pos": 5,
+     "branch": "酉",
+     "element": "金",
+     "relative": "父母",
+     "shi": false,
+     "ying": false,
+     "moving": false,
+     "changed": null,
+     "kong": false,
+     "month_po": false,
+     "day_chong": false,
+     "wang": "休",
+     "algo_state": "常"
+    },
+    {
+     "pos": 6,
+     "branch": "未",
+     "element": "土",
+     "relative": "官鬼",
+     "shi": false,
+     "ying": false,
+     "moving": false,
+     "changed": null,
+     "kong": false,
+     "month_po": false,
+     "day_chong": false,
+     "wang": "囚",
+     "algo_state": "常"
+    }
+   ]
+  },
+  {
+   "id": "HX08",
+   "event": "return",
+   "subject": "官鬼",
+   "month": "亥",
+   "day": "甲子",
+   "kong": [
+    "亥",
+    "戌"
+   ],
+   "palace": "坤",
+   "palace_element": "土",
+   "yao": {
+    "pos": 2,
+    "branch": "寅",
+    "element": "木",
+    "relative": "官鬼",
+    "moving": false,
+    "changed": null,
+    "kong": false,
+    "month_po": false,
+    "day_chong": false,
+    "wang": "相",
+    "algo_state": "常"
+   },
+   "candidates": [
+    {
+     "pos": 2,
+     "branch": "寅",
+     "relative": "官鬼",
+     "moving": false,
+     "kong": false,
+     "wang": "相",
+     "month_po": false
+    }
+   ],
+   "yingqi": {
+    "状态": "忌神动克",
+    "应期支": [
+     "巳",
+     "申"
+    ],
+    "应期层": "日",
+    "可应": true,
+    "说明": "动爻申克用神，逢合或值日应",
+    "规则": "忌神动→逢合/值日"
+   },
+   "observed": "巳",
+   "hit": true,
+   "feature_provenance": "algo: 旬空/月破/日冲/旺衰/动变；无人工旺衰输入"
+  },
+  {
+   "id": "HX09A",
+   "month": "辰",
+   "day": "丙申",
+   "ben": "渐",
+   "bian": "剥",
+   "subject": "妻财",
+   "event": "courier_return",
+   "observed": "申",
+   "error": "用神不现",
+   "fushen": {
+    "pos": 5,
+    "branch": "子",
+    "element": "水",
+    "relative": "妻财",
+    "note": "本宫首卦同位伏神；需看飞神生克，未自动判应期"
+   },
+   "rows": [
+    {
+     "pos": 1,
+     "branch": "辰",
+     "element": "土",
+     "relative": "兄弟",
+     "shi": false,
+     "ying": false,
+     "moving": false,
+     "changed": null,
+     "kong": true,
+     "month_po": false,
+     "day_chong": false,
+     "wang": "旺",
+     "algo_state": "空"
+    },
+    {
+     "pos": 2,
+     "branch": "午",
+     "element": "火",
+     "relative": "父母",
+     "shi": false,
+     "ying": false,
+     "moving": false,
+     "changed": null,
+     "kong": false,
+     "month_po": false,
+     "day_chong": false,
+     "wang": "休",
+     "algo_state": "常"
+    },
+    {
+     "pos": 3,
+     "branch": "申",
+     "element": "金",
+     "relative": "子孙",
+     "shi": true,
+     "ying": false,
+     "moving": true,
+     "changed": {
+      "branch": "卯",
+      "element": "木",
+      "relative": "官鬼"
+     },
+     "kong": false,
+     "month_po": false,
+     "day_chong": false,
+     "wang": "相",
+     "algo_state": "动"
+    },
+    {
+     "pos": 4,
+     "branch": "未",
+     "element": "土",
+     "relative": "兄弟",
+     "shi": false,
+     "ying": false,
+     "moving": false,
+     "changed": null,
+     "kong": false,
+     "month_po": false,
+     "day_chong": false,
+     "wang": "旺",
+     "algo_state": "常"
+    },
+    {
+     "pos": 5,
+     "branch": "巳",
+     "element": "火",
+     "relative": "父母",
+     "shi": false,
+     "ying": false,
+     "moving": true,
+     "changed": {
+      "branch": "子",
+      "element": "水",
+      "relative": "妻财"
+     },
+     "kong": true,
+     "month_po": false,
+     "day_chong": false,
+     "wang": "休",
+     "algo_state": "空"
+    },
+    {
+     "pos": 6,
+     "branch": "卯",
+     "element": "木",
+     "relative": "官鬼",
+     "shi": false,
+     "ying": true,
+     "moving": false,
+     "changed": null,
+     "kong": false,
+     "month_po": false,
+     "day_chong": false,
+     "wang": "囚",
+     "algo_state": "常"
+    }
+   ]
+  },
+  {
+   "id": "HX09B",
+   "event": "letter",
+   "subject": "父母",
+   "month": "辰",
+   "day": "丙申",
+   "kong": [
+    "巳",
+    "辰"
+   ],
+   "palace": "艮",
+   "palace_element": "土",
+   "yao": {
+    "pos": 5,
+    "branch": "巳",
+    "element": "火",
+    "relative": "父母",
+    "moving": true,
+    "changed": {
+     "branch": "子",
+     "element": "水",
+     "relative": "妻财"
+    },
+    "kong": true,
+    "month_po": false,
+    "day_chong": false,
+    "wang": "休",
+    "algo_state": "空"
+   },
+   "candidates": [
+    {
+     "pos": 5,
+     "branch": "巳",
+     "relative": "父母",
+     "moving": true,
+     "kong": true,
+     "wang": "休",
+     "month_po": false
+    },
+    {
+     "pos": 2,
+     "branch": "午",
+     "relative": "父母",
+     "moving": false,
+     "kong": false,
+     "wang": "休",
+     "month_po": false
+    }
+   ],
+   "yingqi": {
+    "状态": "动化回头克",
+    "应期支": [],
+    "应期层": "日",
+    "可应": false,
+    "说明": "动化子(水)回头克用神巳(火)，事难成",
+    "规则": "动化回头克→不成/难成"
+   },
+   "observed": "not_obtained",
+   "hit": null,
+   "feature_provenance": "algo: 旬空/月破/日冲/旺衰/动变；无人工旺衰输入"
+  },
+  {
+   "id": "HX10",
+   "event": "return",
+   "subject": "兄弟",
+   "month": "酉",
+   "day": "癸酉",
+   "kong": [
+    "亥",
+    "戌"
+   ],
+   "palace": "坎",
+   "palace_element": "水",
+   "yao": {
+    "pos": 5,
+    "branch": "亥",
+    "element": "水",
+    "relative": "兄弟",
+    "moving": false,
+    "changed": null,
+    "kong": true,
+    "month_po": false,
+    "day_chong": false,
+    "wang": "相",
+    "algo_state": "空"
+   },
+   "candidates": [
+    {
+     "pos": 5,
+     "branch": "亥",
+     "relative": "兄弟",
+     "moving": false,
+     "kong": true,
+     "wang": "相",
+     "month_po": false
+    }
+   ],
+   "yingqi": {
+    "状态": "空(未到位)",
+    "应期支": [
+     "亥",
+     "巳"
+    ],
+    "应期层": "日/旬",
+    "可应": "出空后",
+    "说明": "旬空(亥,戌)，出空值日(亥)或冲实(巳)方应；出空前未到",
+    "规则": "空→出空值日/冲实"
+   },
+   "observed": "亥",
+   "hit": true,
+   "feature_provenance": "algo: 旬空/月破/日冲/旺衰/动变；无人工旺衰输入"
+  }
+ ]
+}

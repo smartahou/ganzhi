@@ -1,0 +1,481 @@
+{
+ "meta": {
+  "date": "2026-12-08",
+  "batch": "20261208_r13",
+  "note": "独立修正实现(修5 bug),建於sixyao原语;非冻结规格;真实HX案例,构造性零。",
+  "rules": "月破=值+合;空=值+冲;静旺值;静衰冲;动合值+变;回头克blocked。"
+ },
+ "cases": [
+  {
+   "id": "HX01",
+   "用神": "伏父母",
+   "status": "possible",
+   "cands": [
+    "卯",
+    "戌"
+   ],
+   "why": "伏神:月破填实/逢合(值+合)",
+   "kong": [
+    "卯",
+    "寅"
+   ],
+   "observed": {
+    "event": "not_reported_to_return"
+   },
+   "author": {
+    "event": "not_reported_to_return"
+   },
+   "cand_hit_observed": null
+  },
+  {
+   "id": "HX02",
+   "用神": "伏妻财",
+   "status": "possible",
+   "cands": [
+    "子"
+   ],
+   "why": "伏神:静衰逢冲",
+   "kong": [
+    "亥",
+    "戌"
+   ],
+   "observed": {
+    "event": "occurred",
+    "grain": "day",
+    "branch": "巳"
+   },
+   "author": {
+    "event": "occurred",
+    "grain": "day",
+    "branch": "巳",
+    "exact_pillar": "己巳"
+   },
+   "cand_hit_observed": false
+  },
+  {
+   "id": "HX03",
+   "subject": "父母",
+   "kong": [
+    "巳",
+    "辰"
+   ],
+   "lines": [
+    {
+     "pos": 4,
+     "支": "申",
+     "status": "possible",
+     "cands": [
+      "亥",
+      "巳",
+      "申"
+     ],
+     "why": "动逢合/逢值(+变支)"
+    }
+   ],
+   "status": "occurred",
+   "cands": [
+    "亥",
+    "巳",
+    "申"
+   ],
+   "observed": {
+    "event": "occurred",
+    "grain": "month",
+    "branch": "亥"
+   },
+   "author": {
+    "event": "occurred",
+    "grain": "month",
+    "branch": "申"
+   },
+   "cand_hit_observed": null
+  },
+  {
+   "id": "HX04",
+   "subject": "父母",
+   "kong": [
+    "亥",
+    "戌"
+   ],
+   "lines": [
+    {
+     "pos": 1,
+     "支": "巳",
+     "status": "possible",
+     "cands": [
+      "亥"
+     ],
+     "why": "静衰逢冲"
+    },
+    {
+     "pos": 4,
+     "支": "午",
+     "status": "possible",
+     "cands": [
+      "子"
+     ],
+     "why": "静衰逢冲"
+    }
+   ],
+   "status": "occurred",
+   "cands": [
+    "亥",
+    "子"
+   ],
+   "observed": {
+    "event": "occurred",
+    "grain": "day",
+    "branch": "午",
+    "hour": "申"
+   },
+   "author": {
+    "event": "occurred",
+    "grain": "day",
+    "branch": "午"
+   },
+   "cand_hit_observed": false
+  },
+  {
+   "id": "HX05",
+   "用神": "伏父母",
+   "status": "possible",
+   "cands": [
+    "午"
+   ],
+   "why": "伏神:静旺逢值",
+   "kong": [
+    "丑",
+    "子"
+   ],
+   "observed": {
+    "event": "occurred",
+    "grain": "day",
+    "branch": "巳"
+   },
+   "author": {
+    "event": "occurred",
+    "grain": "day",
+    "branch": "巳"
+   },
+   "cand_hit_observed": false
+  },
+  {
+   "id": "HX06A",
+   "subject": "父母",
+   "kong": [
+    "申",
+    "酉"
+   ],
+   "lines": [
+    {
+     "pos": 5,
+     "支": "未",
+     "status": "possible",
+     "cands": [
+      "午",
+      "戌",
+      "未"
+     ],
+     "why": "动逢合/逢值(+变支)"
+    }
+   ],
+   "status": "occurred",
+   "cands": [
+    "午",
+    "戌",
+    "未"
+   ],
+   "observed": {
+    "event": "occurred",
+    "grain": "year",
+    "branch": "午",
+    "month": "戌"
+   },
+   "author": {
+    "event": "not_near"
+   },
+   "cand_hit_observed": null
+  },
+  {
+   "id": "HX06B",
+   "subject": "父母",
+   "kong": [
+    "申",
+    "酉"
+   ],
+   "lines": [
+    {
+     "pos": 5,
+     "支": "未",
+     "status": "possible",
+     "cands": [
+      "午",
+      "戌",
+      "未"
+     ],
+     "why": "动逢合/逢值(+变支)"
+    }
+   ],
+   "status": "occurred",
+   "cands": [
+    "午",
+    "戌",
+    "未"
+   ],
+   "observed": {
+    "event": "occurred",
+    "grain": "year",
+    "branch": "午",
+    "month": "戌"
+   },
+   "author": {
+    "event": "occurred",
+    "grain": "year",
+    "branch": "午"
+   },
+   "cand_hit_observed": true
+  },
+  {
+   "id": "HX07A",
+   "status": "abstain_no_chart",
+   "observed": {
+    "event": "unknown"
+   },
+   "author": {
+    "event": "abstain"
+   },
+   "cand_hit_observed": null
+  },
+  {
+   "id": "HX07B",
+   "subject": "兄弟",
+   "kong": [
+    "午",
+    "未"
+   ],
+   "lines": [
+    {
+     "pos": 3,
+     "支": "丑",
+     "status": "possible",
+     "cands": [
+      "未"
+     ],
+     "why": "静衰逢冲"
+    },
+    {
+     "pos": 4,
+     "支": "未",
+     "status": "possible",
+     "cands": [
+      "未",
+      "丑"
+     ],
+     "why": "空填实(值)/冲空"
+    }
+   ],
+   "status": "occurred",
+   "cands": [
+    "丑",
+    "未"
+   ],
+   "observed": {
+    "event": "unknown"
+   },
+   "author": {
+    "event": "abstain"
+   },
+   "cand_hit_observed": null
+  },
+  {
+   "id": "HX07C",
+   "subject": "父母",
+   "kong": [
+    "午",
+    "未"
+   ],
+   "lines": [
+    {
+     "pos": 4,
+     "支": "申",
+     "status": "possible",
+     "cands": [
+      "申",
+      "巳"
+     ],
+     "why": "月破填实/逢合(值+合)"
+    }
+   ],
+   "status": "occurred",
+   "cands": [
+    "巳",
+    "申"
+   ],
+   "observed": {
+    "event": "unknown"
+   },
+   "author": {
+    "event": "occurred",
+    "grain": "month",
+    "branch": "巳"
+   },
+   "cand_hit_observed": null
+  },
+  {
+   "id": "HX08",
+   "subject": "官鬼",
+   "kong": [
+    "亥",
+    "戌"
+   ],
+   "lines": [
+    {
+     "pos": 2,
+     "支": "寅",
+     "status": "possible",
+     "cands": [
+      "寅"
+     ],
+     "why": "静旺逢值"
+    }
+   ],
+   "status": "occurred",
+   "cands": [
+    "寅"
+   ],
+   "observed": {
+    "event": "occurred",
+    "grain": "day",
+    "branch": "巳"
+   },
+   "author": {
+    "event": "occurred",
+    "grain": "day",
+    "branch": "巳"
+   },
+   "cand_hit_observed": false
+  },
+  {
+   "id": "HX09A",
+   "用神": "伏妻财",
+   "status": "possible",
+   "cands": [
+    "午"
+   ],
+   "why": "伏神:静衰逢冲",
+   "kong": [
+    "巳",
+    "辰"
+   ],
+   "observed": {
+    "event": "occurred",
+    "grain": "day",
+    "branch": "申",
+    "hour": "酉"
+   },
+   "author": {
+    "event": "occurred",
+    "grain": "day",
+    "branch": "申",
+    "hour": "酉"
+   },
+   "cand_hit_observed": false
+  },
+  {
+   "id": "HX09B",
+   "subject": "父母",
+   "kong": [
+    "巳",
+    "辰"
+   ],
+   "lines": [
+    {
+     "pos": 5,
+     "支": "巳",
+     "status": "blocked",
+     "cands": [],
+     "why": "动化回头克"
+    }
+   ],
+   "status": "not_obtained",
+   "cands": [],
+   "observed": {
+    "event": "not_obtained"
+   },
+   "author": {
+    "event": "not_obtained"
+   },
+   "cand_hit_observed": null
+  },
+  {
+   "id": "HX10",
+   "subject": "兄弟",
+   "kong": [
+    "亥",
+    "戌"
+   ],
+   "lines": [
+    {
+     "pos": 5,
+     "支": "亥",
+     "status": "possible",
+     "cands": [
+      "亥"
+     ],
+     "why": "静旺逢值"
+    }
+   ],
+   "status": "occurred",
+   "cands": [
+    "亥"
+   ],
+   "observed": {
+    "event": "occurred",
+    "grain": "day",
+    "branch": "亥"
+   },
+   "author": {
+    "event": "occurred",
+    "grain": "day",
+    "branch": "亥"
+   },
+   "cand_hit_observed": true
+  },
+  {
+   "id": "HX11",
+   "subject": "兄弟",
+   "kong": [
+    "丑",
+    "子"
+   ],
+   "lines": [
+    {
+     "pos": 6,
+     "支": "戌",
+     "status": "possible",
+     "cands": [
+      "戌",
+      "卯"
+     ],
+     "why": "月破填实/逢合(值+合)"
+    }
+   ],
+   "status": "occurred",
+   "cands": [
+    "卯",
+    "戌"
+   ],
+   "observed": {
+    "event": "occurred",
+    "grain": "month",
+    "branch": "戌"
+   },
+   "author": {
+    "event": "occurred",
+    "grain": "month",
+    "branch": "未"
+   },
+   "cand_hit_observed": true
+  }
+ ]
+}
