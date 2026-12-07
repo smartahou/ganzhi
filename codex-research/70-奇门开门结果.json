@@ -1,0 +1,72 @@
+{
+  "n": 1080,
+  "by_palace": {
+    "6": 240,
+    "9": 120,
+    "8": 120,
+    "3": 120,
+    "7": 120,
+    "2": 120,
+    "1": 120,
+    "4": 120
+  },
+  "veto_by_mode": {
+    "演义明例": 120,
+    "符应经": 240,
+    "法窍双向": 360
+  },
+  "rolling_tone": "日时五不遇只筛掉日历见证；矩阵枚举的是形式盘，不假定各盘均匀出现。",
+  "civil_witnesses": {
+    "9": {
+      "date": "2024-01-01",
+      "day": "甲子",
+      "term": "冬至",
+      "yuan": "上",
+      "dun": "阳",
+      "ju": 1,
+      "hour": "乙丑",
+      "open_door": 9,
+      "door_controls_palace": false,
+      "palace_controls_door": true,
+      "blocked": {
+        "演义明例": false,
+        "符应经": false,
+        "法窍双向": true
+      }
+    },
+    "3": {
+      "date": "2024-01-01",
+      "day": "甲子",
+      "term": "冬至",
+      "yuan": "上",
+      "dun": "阳",
+      "ju": 1,
+      "hour": "丁卯",
+      "open_door": 3,
+      "door_controls_palace": true,
+      "palace_controls_door": false,
+      "blocked": {
+        "演义明例": true,
+        "符应经": true,
+        "法窍双向": true
+      }
+    },
+    "4": {
+      "date": "2024-01-01",
+      "day": "甲子",
+      "term": "冬至",
+      "yuan": "上",
+      "dun": "阳",
+      "ju": 1,
+      "hour": "壬申",
+      "open_door": 4,
+      "door_controls_palace": true,
+      "palace_controls_door": false,
+      "blocked": {
+        "演义明例": false,
+        "符应经": true,
+        "法窍双向": true
+      }
+    }
+  }
+}

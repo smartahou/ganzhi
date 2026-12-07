@@ -1,0 +1,2869 @@
+{
+  "commercial_source_replay": [
+    {
+      "input_only_result": {
+        "id": "M01",
+        "month": "寅",
+        "day": "己亥",
+        "base": "山雷颐",
+        "changed": null,
+        "question": "囤买",
+        "chart": {
+          "name": "颐",
+          "full": "山雷颐",
+          "bits": "100001",
+          "palace": "巽",
+          "palace_element": "木",
+          "generation": "游魂",
+          "shi": 4,
+          "ying": 1,
+          "rows": [
+            {
+              "pos": 1,
+              "branch": "子",
+              "element": "水",
+              "relative": "父母",
+              "shi": false,
+              "ying": true,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 2,
+              "branch": "寅",
+              "element": "木",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": true,
+                "月合": false,
+                "日合": true,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 3,
+              "branch": "辰",
+              "element": "土",
+              "relative": "妻财",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": true,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": true,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 4,
+              "branch": "戌",
+              "element": "土",
+              "relative": "妻财",
+              "shi": true,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": true,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 5,
+              "branch": "子",
+              "element": "水",
+              "relative": "父母",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 6,
+              "branch": "寅",
+              "element": "木",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": true,
+                "月合": false,
+                "日合": true,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            }
+          ]
+        },
+        "edges": [],
+        "candidate_uses": [
+          4
+        ],
+        "hidden_uses": [],
+        "verdict": "衰无根，不宜囤",
+        "clock": [],
+        "branches": [
+          {
+            "use": {
+              "pos": 4,
+              "branch": "戌",
+              "relative": "妻财",
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": true,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              },
+              "root": [],
+              "blockers": []
+            },
+            "verdict": "衰无根，不宜囤",
+            "clock": [],
+            "time_constraints": []
+          }
+        ]
+      },
+      "unrestricted_change_edges_added": [],
+      "unrestricted_change_verdict": "衰无根，不宜囤",
+      "unrestricted_change_clock": [],
+      "revealed_source": {
+        "author": "财衰无根，拒囤。",
+        "book": "问者未遵，堆积四年，货朽亏本。",
+        "locator": "校本PDF 151–152，章首颐。"
+      }
+    },
+    {
+      "input_only_result": {
+        "id": "M02",
+        "month": "子",
+        "day": "己丑",
+        "base": "雷泽归妹",
+        "changed": "兑为泽",
+        "question": "货何时得价",
+        "chart": {
+          "name": "归妹",
+          "full": "雷泽归妹",
+          "bits": "110100",
+          "palace": "兑",
+          "palace_element": "金",
+          "generation": "归魂",
+          "shi": 3,
+          "ying": 6,
+          "rows": [
+            {
+              "pos": 1,
+              "branch": "巳",
+              "element": "火",
+              "relative": "官鬼",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": true,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 2,
+              "branch": "卯",
+              "element": "木",
+              "relative": "妻财",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 3,
+              "branch": "丑",
+              "element": "土",
+              "relative": "父母",
+              "shi": true,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": true,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 4,
+              "branch": "午",
+              "element": "火",
+              "relative": "官鬼",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": true,
+                "日冲": false,
+                "旬空": true,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": true,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 5,
+              "branch": "申",
+              "element": "金",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": false,
+              "moving": true,
+              "changed": {
+                "branch": "酉",
+                "element": "金",
+                "relative": "兄弟",
+                "state": {
+                  "月旺相": false,
+                  "月破": false,
+                  "日冲": false,
+                  "旬空": false,
+                  "月扶生": false,
+                  "日扶生": true,
+                  "月合": false,
+                  "日合": false,
+                  "月克": false,
+                  "日克": false
+                }
+              },
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false,
+                "回头克": false,
+                "回头生": false,
+                "化进": true,
+                "化退": false
+              }
+            },
+            {
+              "pos": 6,
+              "branch": "戌",
+              "element": "土",
+              "relative": "父母",
+              "shi": false,
+              "ying": true,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            }
+          ]
+        },
+        "edges": [
+          {
+            "from": "L5",
+            "to": 2,
+            "branch": "申",
+            "action": "克"
+          }
+        ],
+        "candidate_uses": [
+          2
+        ],
+        "hidden_uses": [],
+        "verdict": "待克财爻遇冲",
+        "clock": [
+          {
+            "unit": "month",
+            "offset": 2,
+            "branch": "寅"
+          }
+        ],
+        "branches": [
+          {
+            "use": {
+              "pos": 2,
+              "branch": "卯",
+              "relative": "妻财",
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              },
+              "root": [
+                "月扶生"
+              ],
+              "blockers": [
+                {
+                  "from": "L5",
+                  "to": 2,
+                  "branch": "申",
+                  "action": "克"
+                }
+              ]
+            },
+            "verdict": "待克财爻遇冲",
+            "clock": [
+              {
+                "unit": "month",
+                "offset": 2,
+                "branch": "寅"
+              }
+            ],
+            "time_constraints": [
+              {
+                "kind": "冲去克财爻",
+                "branch": "寅"
+              }
+            ]
+          }
+        ]
+      },
+      "unrestricted_change_edges_added": [
+        {
+          "from": "V5",
+          "to": 2,
+          "branch": "酉",
+          "action": "克"
+        }
+      ],
+      "unrestricted_change_verdict": null,
+      "unrestricted_change_clock": [],
+      "revealed_source": {
+        "author": "寅月冲申，卯财价格上涨。",
+        "book": "正月大涨。",
+        "locator": "校本PDF 152，归妹之兑。Ctext与维基章73有同案。"
+      }
+    },
+    {
+      "input_only_result": {
+        "id": "M03",
+        "month": "巳",
+        "day": "戊申",
+        "base": "地雷复",
+        "changed": "山雷颐",
+        "question": "囤买",
+        "premise": "台连纸",
+        "chart": {
+          "name": "复",
+          "full": "地雷复",
+          "bits": "100000",
+          "palace": "坤",
+          "palace_element": "土",
+          "generation": "一世",
+          "shi": 1,
+          "ying": 4,
+          "rows": [
+            {
+              "pos": 1,
+              "branch": "子",
+              "element": "水",
+              "relative": "妻财",
+              "shi": true,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 2,
+              "branch": "寅",
+              "element": "木",
+              "relative": "官鬼",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": true,
+                "旬空": true,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": true,
+                "暗动": false,
+                "日破": true
+              }
+            },
+            {
+              "pos": 3,
+              "branch": "辰",
+              "element": "土",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 4,
+              "branch": "丑",
+              "element": "土",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": true,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 5,
+              "branch": "亥",
+              "element": "水",
+              "relative": "妻财",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": true,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 6,
+              "branch": "酉",
+              "element": "金",
+              "relative": "子孙",
+              "shi": false,
+              "ying": false,
+              "moving": true,
+              "changed": {
+                "branch": "寅",
+                "element": "木",
+                "relative": "官鬼",
+                "state": {
+                  "月旺相": false,
+                  "月破": false,
+                  "日冲": true,
+                  "旬空": true,
+                  "月扶生": false,
+                  "日扶生": false,
+                  "月合": false,
+                  "日合": false,
+                  "月克": false,
+                  "日克": true
+                }
+              },
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": true,
+                "日克": false,
+                "暗动": false,
+                "日破": false,
+                "回头克": false,
+                "回头生": false,
+                "化进": false,
+                "化退": false
+              }
+            }
+          ]
+        },
+        "edges": [
+          {
+            "from": "L6",
+            "to": 1,
+            "branch": "酉",
+            "action": "生"
+          },
+          {
+            "from": "L6",
+            "to": 2,
+            "branch": "酉",
+            "action": "克"
+          },
+          {
+            "from": "L6",
+            "to": 5,
+            "branch": "酉",
+            "action": "生"
+          }
+        ],
+        "candidate_uses": [
+          1
+        ],
+        "hidden_uses": [],
+        "verdict": "衰而有根，可作候选",
+        "clock": [],
+        "branches": [
+          {
+            "use": {
+              "pos": 1,
+              "branch": "子",
+              "relative": "妻财",
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              },
+              "root": [
+                "日扶生",
+                "L6生"
+              ],
+              "blockers": []
+            },
+            "verdict": "衰而有根，可作候选",
+            "clock": [],
+            "time_constraints": [
+              {
+                "kind": "待生旺",
+                "element": "水"
+              }
+            ]
+          }
+        ]
+      },
+      "unrestricted_change_edges_added": [
+        {
+          "from": "V6",
+          "to": 3,
+          "branch": "寅",
+          "action": "克"
+        },
+        {
+          "from": "V6",
+          "to": 4,
+          "branch": "寅",
+          "action": "克"
+        }
+      ],
+      "unrestricted_change_verdict": "衰而有根，可作候选",
+      "unrestricted_change_clock": [],
+      "revealed_source": {
+        "author": "校本台连纸段似从上一卦串入卯木案文字，末保留冬长、多收。",
+        "book": "校本报告购价每块九钱，转售三两六七。",
+        "locator": "校本PDF 152，复之颐。短本无此条。"
+      }
+    },
+    {
+      "input_only_result": {
+        "id": "M04",
+        "month": "卯",
+        "day": "乙未",
+        "base": "风火家人",
+        "changed": "风天小畜",
+        "question": "卖货",
+        "chart": {
+          "name": "家人",
+          "full": "风火家人",
+          "bits": "101011",
+          "palace": "巽",
+          "palace_element": "木",
+          "generation": "二世",
+          "shi": 2,
+          "ying": 5,
+          "rows": [
+            {
+              "pos": 1,
+              "branch": "卯",
+              "element": "木",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 2,
+              "branch": "丑",
+              "element": "土",
+              "relative": "妻财",
+              "shi": true,
+              "ying": false,
+              "moving": true,
+              "changed": {
+                "branch": "寅",
+                "element": "木",
+                "relative": "兄弟",
+                "state": {
+                  "月旺相": true,
+                  "月破": false,
+                  "日冲": false,
+                  "旬空": false,
+                  "月扶生": true,
+                  "日扶生": false,
+                  "月合": false,
+                  "日合": false,
+                  "月克": false,
+                  "日克": false
+                }
+              },
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": true,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": true,
+                "日克": false,
+                "暗动": false,
+                "日破": false,
+                "回头克": true,
+                "回头生": false,
+                "化进": false,
+                "化退": false
+              }
+            },
+            {
+              "pos": 3,
+              "branch": "亥",
+              "element": "水",
+              "relative": "父母",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": true,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 4,
+              "branch": "未",
+              "element": "土",
+              "relative": "妻财",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": true,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 5,
+              "branch": "巳",
+              "element": "火",
+              "relative": "子孙",
+              "shi": false,
+              "ying": true,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": true,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 6,
+              "branch": "卯",
+              "element": "木",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            }
+          ]
+        },
+        "edges": [
+          {
+            "from": "V2",
+            "to": 2,
+            "branch": "寅",
+            "action": "克"
+          }
+        ],
+        "candidate_uses": [
+          2
+        ],
+        "hidden_uses": [],
+        "verdict": "标的受克，缺复原条件",
+        "clock": [],
+        "branches": [
+          {
+            "use": {
+              "pos": 2,
+              "branch": "丑",
+              "relative": "妻财",
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": true,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": true,
+                "日克": false,
+                "暗动": false,
+                "日破": false,
+                "回头克": true,
+                "回头生": false,
+                "化进": false,
+                "化退": false
+              },
+              "root": [],
+              "blockers": [
+                {
+                  "from": "V2",
+                  "to": 2,
+                  "branch": "寅",
+                  "action": "克"
+                }
+              ]
+            },
+            "verdict": "标的受克，缺复原条件",
+            "clock": [],
+            "time_constraints": [
+              {
+                "kind": "再遇本人月破",
+                "branch": "未"
+              }
+            ],
+            "scope": [
+              "标的",
+              "本人风险"
+            ]
+          }
+        ]
+      },
+      "unrestricted_change_edges_added": [
+        {
+          "from": "V2",
+          "to": 4,
+          "branch": "寅",
+          "action": "克"
+        },
+        {
+          "from": "V2",
+          "to": 5,
+          "branch": "寅",
+          "action": "生"
+        }
+      ],
+      "unrestricted_change_verdict": "标的受克，缺复原条件",
+      "unrestricted_change_clock": [],
+      "revealed_source": {
+        "author": "丑财持世回头克，六月防破财及不测。",
+        "book": "六月货焚，伤者七日后死。",
+        "locator": "校本PDF 152，家人之小畜。短本无此条。"
+      }
+    },
+    {
+      "input_only_result": {
+        "id": "M05",
+        "month": "寅",
+        "day": "己酉",
+        "base": "山火贲",
+        "changed": null,
+        "question": "何时脱货",
+        "chart": {
+          "name": "贲",
+          "full": "山火贲",
+          "bits": "101001",
+          "palace": "艮",
+          "palace_element": "土",
+          "generation": "一世",
+          "shi": 1,
+          "ying": 4,
+          "rows": [
+            {
+              "pos": 1,
+              "branch": "卯",
+              "element": "木",
+              "relative": "官鬼",
+              "shi": true,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": true,
+                "旬空": true,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": true,
+                "暗动": true,
+                "日破": false
+              }
+            },
+            {
+              "pos": 2,
+              "branch": "丑",
+              "element": "土",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": true,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 3,
+              "branch": "亥",
+              "element": "水",
+              "relative": "妻财",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": true,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 4,
+              "branch": "戌",
+              "element": "土",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": true,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": true,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 5,
+              "branch": "子",
+              "element": "水",
+              "relative": "妻财",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 6,
+              "branch": "寅",
+              "element": "木",
+              "relative": "官鬼",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": true,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": true,
+                "暗动": false,
+                "日破": false
+              }
+            }
+          ]
+        },
+        "edges": [
+          {
+            "from": "L1",
+            "to": 2,
+            "branch": "卯",
+            "action": "克"
+          },
+          {
+            "from": "L1",
+            "to": 4,
+            "branch": "卯",
+            "action": "克"
+          }
+        ],
+        "candidate_uses": [
+          3
+        ],
+        "hidden_uses": [],
+        "verdict": "具当前得价条件",
+        "clock": [
+          {
+            "unit": "month",
+            "offset": 0,
+            "branch": "寅"
+          }
+        ],
+        "branches": [
+          {
+            "use": {
+              "pos": 3,
+              "branch": "亥",
+              "relative": "妻财",
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": true,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              },
+              "root": [
+                "日扶生"
+              ],
+              "blockers": []
+            },
+            "verdict": "具当前得价条件",
+            "clock": [
+              {
+                "unit": "month",
+                "offset": 0,
+                "branch": "寅"
+              }
+            ],
+            "time_constraints": []
+          }
+        ],
+        "action_gate": "世暗动，需实际移货或动身；时令并非成交本身"
+      },
+      "unrestricted_change_edges_added": [],
+      "unrestricted_change_verdict": "具当前得价条件",
+      "unrestricted_change_clock": [
+        {
+          "unit": "month",
+          "offset": 0,
+          "branch": "寅"
+        }
+      ],
+      "revealed_source": {
+        "author": "可及时得价，须动身脱售。报价地信息接在初判后。",
+        "book": "去卖后数日得价。",
+        "locator": "校本PDF 152–153，山火贲。无精确日期。"
+      }
+    },
+    {
+      "input_only_result": {
+        "id": "M06",
+        "month": "午",
+        "day": "戊子",
+        "base": "地泽临",
+        "changed": null,
+        "question": "指地购货",
+        "premise": "到楚买豆",
+        "chart": {
+          "name": "临",
+          "full": "地泽临",
+          "bits": "110000",
+          "palace": "坤",
+          "palace_element": "土",
+          "generation": "二世",
+          "shi": 2,
+          "ying": 5,
+          "rows": [
+            {
+              "pos": 1,
+              "branch": "巳",
+              "element": "火",
+              "relative": "父母",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": true,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 2,
+              "branch": "卯",
+              "element": "木",
+              "relative": "官鬼",
+              "shi": true,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 3,
+              "branch": "丑",
+              "element": "土",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": true,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 4,
+              "branch": "丑",
+              "element": "土",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": true,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 5,
+              "branch": "亥",
+              "element": "水",
+              "relative": "妻财",
+              "shi": false,
+              "ying": true,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 6,
+              "branch": "酉",
+              "element": "金",
+              "relative": "子孙",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": true,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            }
+          ]
+        },
+        "edges": [],
+        "candidate_uses": [
+          5
+        ],
+        "hidden_uses": [],
+        "verdict": null,
+        "clock": [],
+        "branches": [
+          {
+            "use": {
+              "pos": 5,
+              "branch": "亥",
+              "relative": "妻财",
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              },
+              "root": [
+                "日扶生"
+              ],
+              "blockers": []
+            },
+            "verdict": null,
+            "clock": [],
+            "time_constraints": []
+          }
+        ],
+        "premise_partition": {
+          "应位": 5,
+          "时令价位候选": "偏低",
+          "自身受助": true
+        }
+      },
+      "unrestricted_change_edges_added": [],
+      "unrestricted_change_verdict": null,
+      "unrestricted_change_clock": [],
+      "revealed_source": {
+        "author": "以外应财衰解为当地货便宜，以日生世解为获利，警间爻兄费用。",
+        "book": "牙人作梗，延一月，到目的地后物价涨，获利。",
+        "locator": "校本PDF 153，往何方买卖。获利、延时分项。"
+      }
+    },
+    {
+      "input_only_result": {
+        "id": "M07",
+        "month": "未",
+        "day": "戊申",
+        "base": "火山旅",
+        "changed": null,
+        "question": "未指定货物",
+        "premise": "往东粤探亲",
+        "chart": {
+          "name": "旅",
+          "full": "火山旅",
+          "bits": "001101",
+          "palace": "离",
+          "palace_element": "火",
+          "generation": "一世",
+          "shi": 1,
+          "ying": 4,
+          "rows": [
+            {
+              "pos": 1,
+              "branch": "辰",
+              "element": "土",
+              "relative": "子孙",
+              "shi": true,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 2,
+              "branch": "午",
+              "element": "火",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": true,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 3,
+              "branch": "申",
+              "element": "金",
+              "relative": "妻财",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 4,
+              "branch": "酉",
+              "element": "金",
+              "relative": "妻财",
+              "shi": false,
+              "ying": true,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 5,
+              "branch": "未",
+              "element": "土",
+              "relative": "子孙",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 6,
+              "branch": "巳",
+              "element": "火",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": true,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            }
+          ]
+        },
+        "edges": [],
+        "candidate_uses": [
+          3,
+          4
+        ],
+        "hidden_uses": [],
+        "verdict": null,
+        "clock": [],
+        "branches": [
+          {
+            "use": {
+              "pos": 3,
+              "branch": "申",
+              "relative": "妻财",
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              },
+              "root": [
+                "月扶生",
+                "日扶生"
+              ],
+              "blockers": []
+            },
+            "verdict": null,
+            "clock": [],
+            "time_constraints": []
+          },
+          {
+            "use": {
+              "pos": 4,
+              "branch": "酉",
+              "relative": "妻财",
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              },
+              "root": [
+                "月扶生",
+                "日扶生"
+              ],
+              "blockers": []
+            },
+            "verdict": null,
+            "clock": [],
+            "time_constraints": []
+          }
+        ],
+        "reason": "品类无定则；无特定标的"
+      },
+      "unrestricted_change_edges_added": [],
+      "unrestricted_change_verdict": null,
+      "unrestricted_change_clock": [],
+      "revealed_source": {
+        "author": "行与交易可成，明确拒断品种。",
+        "book": "买檀香梨获利。",
+        "locator": "校本PDF 153，买何货。品种是结果。"
+      }
+    },
+    {
+      "input_only_result": {
+        "id": "M08",
+        "month": "未",
+        "day": "丁卯",
+        "base": "兑为泽",
+        "changed": "震为雷",
+        "question": "借款",
+        "chart": {
+          "name": "兑",
+          "full": "兑为泽",
+          "bits": "110110",
+          "palace": "兑",
+          "palace_element": "金",
+          "generation": "本宫",
+          "shi": 6,
+          "ying": 3,
+          "rows": [
+            {
+              "pos": 1,
+              "branch": "巳",
+              "element": "火",
+              "relative": "官鬼",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 2,
+              "branch": "卯",
+              "element": "木",
+              "relative": "妻财",
+              "shi": false,
+              "ying": false,
+              "moving": true,
+              "changed": {
+                "branch": "寅",
+                "element": "木",
+                "relative": "妻财",
+                "state": {
+                  "月旺相": false,
+                  "月破": false,
+                  "日冲": false,
+                  "旬空": false,
+                  "月扶生": false,
+                  "日扶生": true,
+                  "月合": false,
+                  "日合": false,
+                  "月克": false,
+                  "日克": false
+                }
+              },
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false,
+                "回头克": false,
+                "回头生": false,
+                "化进": false,
+                "化退": true
+              }
+            },
+            {
+              "pos": 3,
+              "branch": "丑",
+              "element": "土",
+              "relative": "父母",
+              "shi": false,
+              "ying": true,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": true,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": true,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 4,
+              "branch": "亥",
+              "element": "水",
+              "relative": "子孙",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": true,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": true,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 5,
+              "branch": "酉",
+              "element": "金",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": false,
+              "moving": true,
+              "changed": {
+                "branch": "申",
+                "element": "金",
+                "relative": "兄弟",
+                "state": {
+                  "月旺相": true,
+                  "月破": false,
+                  "日冲": false,
+                  "旬空": false,
+                  "月扶生": true,
+                  "日扶生": false,
+                  "月合": false,
+                  "日合": false,
+                  "月克": false,
+                  "日克": false
+                }
+              },
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": true,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false,
+                "回头克": false,
+                "回头生": false,
+                "化进": false,
+                "化退": true
+              }
+            },
+            {
+              "pos": 6,
+              "branch": "未",
+              "element": "土",
+              "relative": "父母",
+              "shi": true,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": true,
+                "暗动": false,
+                "日破": false
+              }
+            }
+          ]
+        },
+        "edges": [
+          {
+            "from": "L2",
+            "to": 1,
+            "branch": "卯",
+            "action": "生"
+          },
+          {
+            "from": "L2",
+            "to": 3,
+            "branch": "卯",
+            "action": "克"
+          },
+          {
+            "from": "L2",
+            "to": 6,
+            "branch": "卯",
+            "action": "克"
+          },
+          {
+            "from": "L5",
+            "to": 2,
+            "branch": "酉",
+            "action": "克"
+          },
+          {
+            "from": "L5",
+            "to": 4,
+            "branch": "酉",
+            "action": "生"
+          }
+        ],
+        "candidate_uses": [
+          2
+        ],
+        "hidden_uses": [],
+        "verdict": "待合住克财爻可借",
+        "clock": [
+          {
+            "unit": "day",
+            "offset": 1,
+            "branch": "辰"
+          }
+        ],
+        "branches": [
+          {
+            "use": {
+              "pos": 2,
+              "branch": "卯",
+              "relative": "妻财",
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false,
+                "回头克": false,
+                "回头生": false,
+                "化进": false,
+                "化退": true
+              },
+              "root": [
+                "日扶生"
+              ],
+              "blockers": [
+                {
+                  "from": "L5",
+                  "to": 2,
+                  "branch": "酉",
+                  "action": "克"
+                }
+              ]
+            },
+            "verdict": "待合住克财爻可借",
+            "clock": [
+              {
+                "unit": "day",
+                "offset": 1,
+                "branch": "辰"
+              }
+            ],
+            "time_constraints": []
+          }
+        ]
+      },
+      "unrestricted_change_edges_added": [
+        {
+          "from": "V2",
+          "to": 1,
+          "branch": "寅",
+          "action": "生"
+        },
+        {
+          "from": "V2",
+          "to": 3,
+          "branch": "寅",
+          "action": "克"
+        },
+        {
+          "from": "V2",
+          "to": 6,
+          "branch": "寅",
+          "action": "克"
+        },
+        {
+          "from": "V5",
+          "to": 2,
+          "branch": "申",
+          "action": "克"
+        },
+        {
+          "from": "V5",
+          "to": 4,
+          "branch": "申",
+          "action": "生"
+        }
+      ],
+      "unrestricted_change_verdict": null,
+      "unrestricted_change_clock": [],
+      "revealed_source": {
+        "author": "旺财暂不退，次日辰合住酉金兄，能借到。",
+        "book": "辰日借到。",
+        "locator": "校本PDF 153–154，借货兑之震。"
+      }
+    },
+    {
+      "input_only_result": {
+        "id": "M09",
+        "month": "丑",
+        "day": "丁卯",
+        "base": "火风鼎",
+        "changed": "火天大有",
+        "question": "贩运牲畜",
+        "premise": "买马，往南贩卖",
+        "chart": {
+          "name": "鼎",
+          "full": "火风鼎",
+          "bits": "011101",
+          "palace": "离",
+          "palace_element": "火",
+          "generation": "二世",
+          "shi": 2,
+          "ying": 5,
+          "rows": [
+            {
+              "pos": 1,
+              "branch": "丑",
+              "element": "土",
+              "relative": "子孙",
+              "shi": false,
+              "ying": false,
+              "moving": true,
+              "changed": {
+                "branch": "子",
+                "element": "水",
+                "relative": "官鬼",
+                "state": {
+                  "月旺相": false,
+                  "月破": false,
+                  "日冲": false,
+                  "旬空": false,
+                  "月扶生": false,
+                  "日扶生": false,
+                  "月合": true,
+                  "日合": false,
+                  "月克": true,
+                  "日克": false
+                }
+              },
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": true,
+                "暗动": false,
+                "日破": false,
+                "回头克": false,
+                "回头生": false,
+                "化进": false,
+                "化退": false
+              }
+            },
+            {
+              "pos": 2,
+              "branch": "亥",
+              "element": "水",
+              "relative": "官鬼",
+              "shi": true,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": true,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": true,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 3,
+              "branch": "酉",
+              "element": "金",
+              "relative": "妻财",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": true,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": true,
+                "日破": false
+              }
+            },
+            {
+              "pos": 4,
+              "branch": "酉",
+              "element": "金",
+              "relative": "妻财",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": true,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": true,
+                "日破": false
+              }
+            },
+            {
+              "pos": 5,
+              "branch": "未",
+              "element": "土",
+              "relative": "子孙",
+              "shi": false,
+              "ying": true,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": true,
+                "月破": true,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": true,
+                "暗动": false,
+                "日破": false
+              }
+            },
+            {
+              "pos": 6,
+              "branch": "巳",
+              "element": "火",
+              "relative": "兄弟",
+              "shi": false,
+              "ying": false,
+              "moving": false,
+              "changed": null,
+              "state": {
+                "月旺相": false,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": true,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": false,
+                "暗动": false,
+                "日破": false
+              }
+            }
+          ]
+        },
+        "edges": [
+          {
+            "from": "L1",
+            "to": 2,
+            "branch": "丑",
+            "action": "克"
+          },
+          {
+            "from": "L1",
+            "to": 3,
+            "branch": "丑",
+            "action": "生"
+          },
+          {
+            "from": "L1",
+            "to": 4,
+            "branch": "丑",
+            "action": "生"
+          },
+          {
+            "from": "L3",
+            "to": 2,
+            "branch": "酉",
+            "action": "生"
+          },
+          {
+            "from": "L4",
+            "to": 2,
+            "branch": "酉",
+            "action": "生"
+          }
+        ],
+        "candidate_uses": [
+          1,
+          5
+        ],
+        "hidden_uses": [],
+        "verdict": "牲畜损耗",
+        "clock": [],
+        "branches": [
+          {
+            "use": {
+              "pos": 1,
+              "branch": "丑",
+              "relative": "子孙",
+              "state": {
+                "月旺相": true,
+                "月破": false,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": true,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": true,
+                "暗动": false,
+                "日破": false,
+                "回头克": false,
+                "回头生": false,
+                "化进": false,
+                "化退": false
+              },
+              "root": [
+                "月扶生"
+              ],
+              "blockers": []
+            },
+            "verdict": null,
+            "clock": [],
+            "time_constraints": []
+          },
+          {
+            "use": {
+              "pos": 5,
+              "branch": "未",
+              "relative": "子孙",
+              "state": {
+                "月旺相": true,
+                "月破": true,
+                "日冲": false,
+                "旬空": false,
+                "月扶生": false,
+                "日扶生": false,
+                "月合": false,
+                "日合": false,
+                "月克": false,
+                "日克": true,
+                "暗动": false,
+                "日破": false
+              },
+              "root": [],
+              "blockers": []
+            },
+            "verdict": null,
+            "clock": [],
+            "time_constraints": []
+          }
+        ],
+        "distinct_outcome": {
+          "endpoint": "财本",
+          "datum": "财暗动/明动生世，有缓冲证据",
+          "support": [
+            {
+              "from": "L3",
+              "to": 2,
+              "branch": "酉",
+              "action": "生"
+            },
+            {
+              "from": "L4",
+              "to": 2,
+              "branch": "酉",
+              "action": "生"
+            }
+          ]
+        }
+      },
+      "unrestricted_change_edges_added": [
+        {
+          "from": "V1",
+          "to": 6,
+          "branch": "子",
+          "action": "克"
+        }
+      ],
+      "unrestricted_change_verdict": "牲畜损耗",
+      "unrestricted_change_clock": [],
+      "revealed_source": {
+        "author": "内外子孙失利，不宜买，财暗动生世使财本不致大亏。",
+        "book": "七十余匹最终二十八匹；售价好，未大亏。",
+        "locator": "校本PDF 154，六畜鼎之大有。"
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "item": "不义之货反复占例",
+      "reason": "只有兄持世及复占描述，无日、月、卦，不能独立装盘；文本报告先跌后涨与亏本。"
+    },
+    {
+      "item": "卖货宜守宜动、放债索债",
+      "reason": "相关段在底本没有具日月和卦名的实占，原帖仅作条款。"
+    }
+  ],
+  "structural_audit": {
+    "counts": {
+      "all_charts": 4096,
+      "moving_tokens": 12288,
+      "moving_tokens_product_depends_on_other_motion": 8960,
+      "base_trine_witnesses": 1408,
+      "double_endpoint_motions": 2048,
+      "return_control_flips": 3072,
+      "reachable_local_trines": 768
+    },
+    "local_trines": {
+      "外/卯/13": 64,
+      "外/丑/13": 64,
+      "外/寅/13": 64,
+      "外/亥/13": 64,
+      "外/午/13": 64,
+      "外/巳/13": 64,
+      "内/酉/13": 64,
+      "内/未/13": 64,
+      "内/申/13": 64,
+      "内/巳/13": 64,
+      "内/子/13": 64,
+      "内/亥/13": 64
+    },
+    "witnesses": {
+      "回头克 True→False": [
+        "乾为天",
+        "天风姤",
+        "天水讼",
+        1,
+        "子",
+        "丑",
+        "寅",
+        [
+          1,
+          3
+        ]
+      ],
+      "回头克 False→True": [
+        "乾为天",
+        "天泽履",
+        "天地否",
+        3,
+        "辰",
+        "丑",
+        "卯",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "外/卯/13": [
+        "泽天夬",
+        "风天小畜",
+        [
+          4,
+          6
+        ],
+        "亥",
+        "未",
+        "卯"
+      ],
+      "外/丑/13": [
+        "火天大有",
+        "地天泰",
+        [
+          4,
+          6
+        ],
+        "酉",
+        "巳",
+        "丑"
+      ],
+      "外/寅/13": [
+        "雷天大壮",
+        "山天大畜",
+        [
+          4,
+          6
+        ],
+        "午",
+        "戌",
+        "寅"
+      ],
+      "外/亥/13": [
+        "风天小畜",
+        "泽天夬",
+        [
+          4,
+          6
+        ],
+        "未",
+        "卯",
+        "亥"
+      ],
+      "外/午/13": [
+        "山天大畜",
+        "雷天大壮",
+        [
+          4,
+          6
+        ],
+        "戌",
+        "寅",
+        "午"
+      ],
+      "外/巳/13": [
+        "地天泰",
+        "火天大有",
+        [
+          4,
+          6
+        ],
+        "丑",
+        "酉",
+        "巳"
+      ],
+      "内/酉/13": [
+        "天泽履",
+        "天风姤",
+        [
+          1,
+          3
+        ],
+        "巳",
+        "丑",
+        "酉"
+      ],
+      "内/未/13": [
+        "天火同人",
+        "天地否",
+        [
+          1,
+          3
+        ],
+        "卯",
+        "亥",
+        "未"
+      ],
+      "内/申/13": [
+        "天雷无妄",
+        "天山遁",
+        [
+          1,
+          3
+        ],
+        "子",
+        "辰",
+        "申"
+      ],
+      "内/巳/13": [
+        "天风姤",
+        "天泽履",
+        [
+          1,
+          3
+        ],
+        "丑",
+        "酉",
+        "巳"
+      ],
+      "内/子/13": [
+        "天山遁",
+        "天雷无妄",
+        [
+          1,
+          3
+        ],
+        "辰",
+        "申",
+        "子"
+      ],
+      "内/亥/13": [
+        "天地否",
+        "天火同人",
+        [
+          1,
+          3
+        ],
+        "未",
+        "卯",
+        "亥"
+      ]
+    }
+  },
+  "two_village_source_witness": {
+    "chart": {
+      "name": "离",
+      "full": "离为火",
+      "bits": "101101",
+      "palace": "离",
+      "palace_element": "火",
+      "generation": "本宫",
+      "shi": 6,
+      "ying": 3,
+      "rows": [
+        {
+          "pos": 1,
+          "branch": "卯",
+          "element": "木",
+          "relative": "父母",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "未",
+            "element": "土",
+            "relative": "子孙",
+            "state": {
+              "月旺相": false,
+              "月破": false,
+              "日冲": false,
+              "旬空": false,
+              "月扶生": false,
+              "日扶生": true,
+              "月合": false,
+              "日合": false,
+              "月克": true,
+              "日克": false
+            }
+          },
+          "state": {
+            "月旺相": true,
+            "月破": false,
+            "日冲": false,
+            "旬空": false,
+            "月扶生": true,
+            "日扶生": false,
+            "月合": false,
+            "日合": false,
+            "月克": false,
+            "日克": false,
+            "暗动": false,
+            "日破": false,
+            "回头克": false,
+            "回头生": false,
+            "化进": false,
+            "化退": false
+          }
+        },
+        {
+          "pos": 2,
+          "branch": "丑",
+          "element": "土",
+          "relative": "子孙",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "state": {
+            "月旺相": false,
+            "月破": false,
+            "日冲": false,
+            "旬空": true,
+            "月扶生": false,
+            "日扶生": true,
+            "月合": false,
+            "日合": false,
+            "月克": true,
+            "日克": false,
+            "暗动": false,
+            "日破": false
+          }
+        },
+        {
+          "pos": 3,
+          "branch": "亥",
+          "element": "水",
+          "relative": "官鬼",
+          "shi": false,
+          "ying": true,
+          "moving": true,
+          "changed": {
+            "branch": "卯",
+            "element": "木",
+            "relative": "父母",
+            "state": {
+              "月旺相": true,
+              "月破": false,
+              "日冲": false,
+              "旬空": false,
+              "月扶生": true,
+              "日扶生": false,
+              "月合": false,
+              "日合": false,
+              "月克": false,
+              "日克": false
+            }
+          },
+          "state": {
+            "月旺相": false,
+            "月破": false,
+            "日冲": true,
+            "旬空": false,
+            "月扶生": false,
+            "日扶生": false,
+            "月合": false,
+            "日合": false,
+            "月克": false,
+            "日克": false,
+            "暗动": false,
+            "日破": false,
+            "回头克": false,
+            "回头生": false,
+            "化进": false,
+            "化退": false
+          }
+        },
+        {
+          "pos": 4,
+          "branch": "酉",
+          "element": "金",
+          "relative": "妻财",
+          "shi": false,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "丑",
+            "element": "土",
+            "relative": "子孙",
+            "state": {
+              "月旺相": false,
+              "月破": false,
+              "日冲": false,
+              "旬空": true,
+              "月扶生": false,
+              "日扶生": true,
+              "月合": false,
+              "日合": false,
+              "月克": true,
+              "日克": false
+            }
+          },
+          "state": {
+            "月旺相": false,
+            "月破": true,
+            "日冲": false,
+            "旬空": false,
+            "月扶生": false,
+            "日扶生": false,
+            "月合": false,
+            "日合": false,
+            "月克": false,
+            "日克": true,
+            "暗动": false,
+            "日破": false,
+            "回头克": false,
+            "回头生": true,
+            "化进": false,
+            "化退": false
+          }
+        },
+        {
+          "pos": 5,
+          "branch": "未",
+          "element": "土",
+          "relative": "子孙",
+          "shi": false,
+          "ying": false,
+          "moving": false,
+          "changed": null,
+          "state": {
+            "月旺相": false,
+            "月破": false,
+            "日冲": false,
+            "旬空": false,
+            "月扶生": false,
+            "日扶生": true,
+            "月合": false,
+            "日合": false,
+            "月克": true,
+            "日克": false,
+            "暗动": false,
+            "日破": false
+          }
+        },
+        {
+          "pos": 6,
+          "branch": "巳",
+          "element": "火",
+          "relative": "兄弟",
+          "shi": true,
+          "ying": false,
+          "moving": true,
+          "changed": {
+            "branch": "酉",
+            "element": "金",
+            "relative": "妻财",
+            "state": {
+              "月旺相": false,
+              "月破": true,
+              "日冲": false,
+              "旬空": false,
+              "月扶生": false,
+              "日扶生": false,
+              "月合": false,
+              "日合": false,
+              "月克": false,
+              "日克": true
+            }
+          },
+          "state": {
+            "月旺相": true,
+            "月破": false,
+            "日冲": false,
+            "旬空": false,
+            "月扶生": true,
+            "日扶生": true,
+            "月合": false,
+            "日合": false,
+            "月克": false,
+            "日克": false,
+            "暗动": false,
+            "日破": false,
+            "回头克": false,
+            "回头生": false,
+            "化进": false,
+            "化退": false
+          }
+        }
+      ]
+    },
+    "scope_structural": "内外合局",
+    "scope_if_both_groups_must_already_be_usable": null,
+    "groups": [
+      {
+        "originals": [
+          "卯",
+          "亥"
+        ],
+        "changed_participant": {
+          "branch": "未",
+          "element": "土",
+          "relative": "子孙",
+          "state": {
+            "月旺相": false,
+            "月破": false,
+            "日冲": false,
+            "旬空": false,
+            "月扶生": false,
+            "日扶生": true,
+            "月合": false,
+            "日合": false,
+            "月克": true,
+            "日克": false
+          }
+        },
+        "possible": true,
+        "has_empty_participant_at_start": false
+      },
+      {
+        "originals": [
+          "酉",
+          "巳"
+        ],
+        "changed_participant": {
+          "branch": "丑",
+          "element": "土",
+          "relative": "子孙",
+          "state": {
+            "月旺相": false,
+            "月破": false,
+            "日冲": false,
+            "旬空": true,
+            "月扶生": false,
+            "日扶生": true,
+            "月合": false,
+            "日合": false,
+            "月克": true,
+            "日克": false
+          }
+        },
+        "possible": true,
+        "has_empty_participant_at_start": true
+      }
+    ],
+    "original_report": "外金克内木；衰金不克旺木；六冲变六冲，劝解散，未成讼。"
+  }
+}
