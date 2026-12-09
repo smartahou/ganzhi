@@ -1,0 +1,196 @@
+{
+ "meta": {
+  "date": "2026-12-07",
+  "batch": "20261207_r16",
+  "source": "Codex 70 紫微合参复算的安星公式；144 合法月时",
+  "scope": "最小充分表示的定量审计；不是命运预测。",
+  "definitions": {
+   "fiber": "q(X) 相同的输入集合",
+   "conflict_fiber": "纤维内 V 不唯一",
+   "majority_error": "每纤维取多数类的错误率；V=f(q) 时为 0",
+   "sufficient": "V 在 q 的每个纤维上恒定 ⇔ 存在 f, V=f∘q"
+  }
+ },
+ "n": 144,
+ "distinct_q1": 72,
+ "audits": {
+  "q1_命身": {
+   "夹命": {
+    "fibers": 72,
+    "conflict_fibers": 4,
+    "conflict_cases": 8,
+    "conflict_rate": 0.05555555555555555,
+    "majority_error": 0.027777777777777776,
+    "n": 144
+   },
+   "昌曲同守": {
+    "fibers": 72,
+    "conflict_fibers": 2,
+    "conflict_cases": 4,
+    "conflict_rate": 0.027777777777777776,
+    "majority_error": 0.013888888888888888,
+    "n": 144
+   },
+   "辅星精确": {
+    "fibers": 72,
+    "conflict_fibers": 72,
+    "conflict_cases": 144,
+    "conflict_rate": 1.0,
+    "majority_error": 0.5,
+    "n": 144
+   },
+   "斗君Y0": {
+    "fibers": 72,
+    "conflict_fibers": 0,
+    "conflict_cases": 0,
+    "conflict_rate": 0.0,
+    "majority_error": 0.0,
+    "n": 144
+   }
+  },
+  "q1+左辅": {
+   "夹命": {
+    "fibers": 144,
+    "conflict_fibers": 0,
+    "conflict_cases": 0,
+    "conflict_rate": 0.0,
+    "majority_error": 0.0,
+    "n": 144
+   },
+   "昌曲同守": {
+    "fibers": 144,
+    "conflict_fibers": 0,
+    "conflict_cases": 0,
+    "conflict_rate": 0.0,
+    "majority_error": 0.0,
+    "n": 144
+   },
+   "辅星精确": {
+    "fibers": 144,
+    "conflict_fibers": 0,
+    "conflict_cases": 0,
+    "conflict_rate": 0.0,
+    "majority_error": 0.0,
+    "n": 144
+   },
+   "斗君Y0": {
+    "fibers": 144,
+    "conflict_fibers": 0,
+    "conflict_cases": 0,
+    "conflict_rate": 0.0,
+    "majority_error": 0.0,
+    "n": 144
+   }
+  },
+  "q1+文昌": {
+   "夹命": {
+    "fibers": 144,
+    "conflict_fibers": 0,
+    "conflict_cases": 0,
+    "conflict_rate": 0.0,
+    "majority_error": 0.0,
+    "n": 144
+   },
+   "昌曲同守": {
+    "fibers": 144,
+    "conflict_fibers": 0,
+    "conflict_cases": 0,
+    "conflict_rate": 0.0,
+    "majority_error": 0.0,
+    "n": 144
+   },
+   "辅星精确": {
+    "fibers": 144,
+    "conflict_fibers": 0,
+    "conflict_cases": 0,
+    "conflict_rate": 0.0,
+    "majority_error": 0.0,
+    "n": 144
+   },
+   "斗君Y0": {
+    "fibers": 144,
+    "conflict_fibers": 0,
+    "conflict_cases": 0,
+    "conflict_rate": 0.0,
+    "majority_error": 0.0,
+    "n": 144
+   }
+  },
+  "q1+夹命": {
+   "夹命": {
+    "fibers": 76,
+    "conflict_fibers": 0,
+    "conflict_cases": 0,
+    "conflict_rate": 0.0,
+    "majority_error": 0.0,
+    "n": 144
+   },
+   "昌曲同守": {
+    "fibers": 76,
+    "conflict_fibers": 0,
+    "conflict_cases": 0,
+    "conflict_rate": 0.0,
+    "majority_error": 0.0,
+    "n": 144
+   },
+   "辅星精确": {
+    "fibers": 76,
+    "conflict_fibers": 68,
+    "conflict_cases": 136,
+    "conflict_rate": 0.9444444444444444,
+    "majority_error": 0.4722222222222222,
+    "n": 144
+   },
+   "斗君Y0": {
+    "fibers": 76,
+    "conflict_fibers": 0,
+    "conflict_cases": 0,
+    "conflict_rate": 0.0,
+    "majority_error": 0.0,
+    "n": 144
+   }
+  },
+  "q1+昌曲": {
+   "夹命": {
+    "fibers": 74,
+    "conflict_fibers": 2,
+    "conflict_cases": 4,
+    "conflict_rate": 0.027777777777777776,
+    "majority_error": 0.013888888888888888,
+    "n": 144
+   },
+   "昌曲同守": {
+    "fibers": 74,
+    "conflict_fibers": 0,
+    "conflict_cases": 0,
+    "conflict_rate": 0.0,
+    "majority_error": 0.0,
+    "n": 144
+   },
+   "辅星精确": {
+    "fibers": 74,
+    "conflict_fibers": 70,
+    "conflict_cases": 140,
+    "conflict_rate": 0.9722222222222222,
+    "majority_error": 0.4861111111111111,
+    "n": 144
+   },
+   "斗君Y0": {
+    "fibers": 74,
+    "conflict_fibers": 0,
+    "conflict_cases": 0,
+    "conflict_rate": 0.0,
+    "majority_error": 0.0,
+    "n": 144
+   }
+  }
+ },
+ "findings": [
+  "q1=(命,身) 有 72 纤维，每纤维 2 个合法月时。",
+  "V=夹命 在 q1 下有 4 个冲突纤维（8 例），多数类误差 4/144=2.78%；加夹命布尔或任一辅星位置可消到 0。",
+  "V=昌曲同守 在 q1 下只有 1 个冲突纤维（9月酉 vs 3月卯），多数类误差 1/144=0.69%。",
+  "V=辅星精确位置 在 q1 下 72 纤维全冲突，多数类误差 50%；加左辅或文昌任一位置到 0。",
+  "V=斗君（固定太岁）只依赖命宫，q1 已充分，0 冲突；小限（固定生年/岁数）也不依赖月时，0 冲突。",
+  "因此“最小充分”依任务而变：同一 q1 对斗君充分，对夹命差 4 类，对辅星精确差 72 类。"
+ ]
+}
