@@ -1,0 +1,490 @@
+{
+  "meta": {
+    "schema_version": "1",
+    "generated": "2026-12-10",
+    "title": "外部项目与算法对照研究",
+    "note": "外部项目由 DeepSeek 于 2026-12-10 实际访问页面、运行可运行内核并阅读源码/文档整理。未运行的项目只做静态源码或文档分析，不伪造结果。Claude 的结构化对照数据接入位保留，写入后自动并入本页。",
+    "evidence_levels": {
+      "actual_run": "本机实际运行外部代码所得",
+      "actual_experience": "实际访问部署页面并操作所得",
+      "source_analysis": "阅读源码或文档的静态分析",
+      "documentation": "项目自述，未独立验证",
+      "actual_data": "由本项目实际数据计算",
+      "pending": "尚未接入或无法运行"
+    },
+    "artifacts": {
+      "bazi-formalization": {"commit": "df8c43f", "run": "node + bazi-core.js（零依赖）"},
+      "Xael": {"commit": "16751af", "run": "node + src/core/four-pillars；站点 x.ntars.cn 实际访问"},
+      "bazi-wiki": {"commit": "79368e8", "read": "Markdown/SCHEMA/概念页"}
+    }
+  },
+  "projects": [
+    {
+      "id": "yuanhai",
+      "name": "本项目 · 渊海子平数字研究平台",
+      "repo": "本地独立模块 yuanhai/",
+      "site": "http://127.0.0.1:8765/",
+      "license": "内部研究",
+      "stack": "静态前端 + Python 标准库服务 + Claude 研究引擎",
+      "type": "单典籍数字研究平台",
+      "scale": "阅读层 47 篇 / 2436 段；研究层 85 条目 / 28 已研究；15 算法 / 18 命例",
+      "evidence": ["actual_data", "actual_run"],
+      "features": [
+        "固定底本 oldid 与段落编号，原文、术语、KB 记录、规则 trace、citation 双向链接同源",
+        "严格区分原典/推导/归纳/假说/通行与未决、冲突状态",
+        "排盘报告逐规则展示 checks、结论、引证与免责声明"
+      ],
+      "strengths": [
+        "原典层与研究层口径显式分离，未研究内容不补全",
+        "判断到原文的双向引用可回跳",
+        "单典籍范围克制，便于逐条校订"
+      ],
+      "limits": [
+        "研究覆盖仍以 P2 十神为主，格局/旺衰/岁运未算法化",
+        "外部算法尚未接入统一运行器，命盘对照目前只覆盖 2 个输入",
+        "引擎尚无版本化快照，版本间差异无法自动对比"
+      ],
+      "adopt": [],
+      "not_adopt": []
+    },
+    {
+      "id": "xael",
+      "name": "玄玖灵犀 Xael",
+      "repo": "https://github.com/ntars/Xael",
+      "site": "https://x.ntars.cn/",
+      "license": "MIT（品牌与界面保留）",
+      "stack": "原生 ES2020 + Vite + PWA，运行时零依赖",
+      "type": "离线文献库 + 多术数算法复现",
+      "scale": "22 部底本 / 22 套算法 / 1450 项断言（自述）；渊海子平 44 个篇题",
+      "evidence": ["actual_experience", "actual_run", "source_analysis"],
+      "features": [
+        "单搜索框自然语言入口，结果以一张答案卡返回，可导出图片",
+        "深墨单色界面、8pt 栅格、PWA 离线安装，内容不上传",
+        "每条算法结论附出处，可回溯到原文偏移；构建期生成 graph/reverse/evidence 数据",
+        "底本归一化与去标点锚点，引文定位不依赖标点差异"
+      ],
+      "strengths": [
+        "文献到算法的引用图谱与反向索引完整",
+        "对底本异文与日数不自洽敢照录并标注，不强行平滑",
+        "产品入口极简，零运行时依赖，离线可用"
+      ],
+      "limits": [
+        "部署站点自述 5.0.0，仓库 README 标 1.0.0，版本口径不一致",
+        "以答案卡为主，长篇原典的连续研读与版本校勘界面不是重点",
+        "月令司令采用《三命通会》表，与《渊海子平》底本口径不同"
+      ],
+      "adopt": [
+        "引文锚点去标点/异体字归一，提升跨版本引用命中率",
+        "证据强度与反向引用索引的产品化呈现",
+        "结果卡底部固定展示口径与免责声明"
+      ],
+      "not_adopt": [
+        "单卡问答式交互不适合长篇典籍连续研读",
+        "深色单色视觉不适合本平台的纸墨学术阅读场景"
+      ]
+    },
+    {
+      "id": "bazi-formalization",
+      "name": "中华命理学的形式化分析",
+      "repo": "https://github.com/hotcan/bazi-formalization",
+      "site": "",
+      "license": "MIT",
+      "stack": "纯 HTML + JavaScript，零依赖；bazi-core.js 约 4600 行",
+      "type": "命理代数形式化 + 量化推演",
+      "scale": "230+ 检查点 / 约 430 个公式 / 22 节命盘报告",
+      "evidence": ["actual_run", "source_analysis"],
+      "features": [
+        "阴阳/五行/干支/六十甲子映射到 Z/2、Z/5、Z/10、Z/12、Z/60",
+        "五行向量、位置权重、月令旺衰、冲刑害修正、合化变换",
+        "格局派与扶抑派逐五行、逐年对照，只展示不计分",
+        "参数扰动置信区间；跨零结论标不确定"
+      ],
+      "strengths": [
+        "数学语言把口诀显式化，公式与代码位置对应",
+        "两派对照不强行合并，适合研究分歧",
+        "边界与回归测试覆盖面大，确定性可复现"
+      ],
+      "limits": [
+        "以《子平真诠》《滴天髓》《穷通宝鉴》等为主，不是单书原典研究",
+        "页面 22 节信息密度高，原典连续阅读体验弱",
+        "量化权重与阈值是建模选择，非原典数值"
+      ],
+      "adopt": [
+        "同一结论并列两派读法、只展示不计分的做法",
+        "不确定性区间与跨零标记的表达",
+        "公式、代码、测试三处可追溯的组织方式"
+      ],
+      "not_adopt": [
+        "以公式密度作为主要阅读界面",
+        "把量化分数当作原典规则本身"
+      ]
+    },
+    {
+      "id": "yueyuan",
+      "name": "跃渊 · 子平八字分析系统",
+      "repo": "https://github.com/qianye-wuyu/yueyuan-bazi",
+      "site": "",
+      "license": "MIT",
+      "stack": "Python 排盘引擎（lunar-python）+ Skill/LLM 分析协议 + HTML 报告",
+      "type": "研究型分析 Skill",
+      "scale": "12 个规则参考库 / 15 例经典命例 / 100 例虚构测试（自述）",
+      "evidence": ["source_analysis", "documentation"],
+      "features": [
+        "计算与推理分离：引擎只排盘，LLM 只按规则分析",
+        "预注册预测 + 经历后验四态裁决，禁止反向篡改",
+        "证据分级 S0–S3 / A–E，规则层级 STRUCTURAL > CORE > SCHOOL > HEURISTIC",
+        "临界盘并列竞争路线并给判别年份"
+      ],
+      "strengths": [
+        "研究程序纪律最强：先锁定预测再用经历验证",
+        "不确定性、流派差异与 SAFE 红线写得清楚",
+        "旺衰/格局/用神按条件变量表达，避免伪量化"
+      ],
+      "limits": [
+        "依赖 lunar-python，本次环境无法安装，未实际运行",
+        "自述应期与具体年份约 50%，只给候选窗口",
+        "规则库跨多部典籍，非《渊海子平》单书口径"
+      ],
+      "adopt": [
+        "预注册与后验四态的交互（未来命例实验室可用）",
+        "证据等级与规则层级同时展示",
+        "只在临界盘并列竞争路线，避免全量双说"
+      ],
+      "not_adopt": [
+        "把 LLM 解读与确定性引擎混在同一结论层"
+      ]
+    },
+    {
+      "id": "bazi-ai",
+      "name": "命轨 bazi-ai",
+      "repo": "https://github.com/y4Nkk/bazi-ai",
+      "site": "",
+      "license": "未在页面确认",
+      "stack": "TypeScript + Next.js App Router；确定性领域引擎 + BYOK AI",
+      "type": "确定性趋势分析工具",
+      "scale": "四柱/大运/流年/月/日/时；日/月/年 K 线由低粒度真实点聚合",
+      "evidence": ["source_analysis", "documentation"],
+      "features": [
+        "出生瞬间精确到秒并要求显式 UTC 偏移，校验 IANA 历史偏移与 DST",
+        "民用时/真太阳时两种时标并列展示，同一快照只能选一个",
+        "规则证据带稳定 ID、来源层、极性、严重度与领域",
+        "合局状态显式区分 formed/blocked/contested/untransformed/broken",
+        "算法版本指纹 + 快照哈希，保证同输入同版本可复现"
+      ],
+      "strengths": [
+        "时间基准与历法边界处理最严谨",
+        "不伪造 OHLC，聚合不变量可测试",
+        "文献证据与神煞证据分级，明确未核验范围"
+      ],
+      "limits": [
+        "依赖 npm/Next.js，本次未安装运行",
+        "趋势指数是工程模型，不是现实结果预测",
+        "偏产品化趋势展示，原典研读不是重点"
+      ],
+      "adopt": [
+        "显式时标选择与跨日/跨时辰双候选提示",
+        "合局五态与规则证据字段",
+        "算法版本指纹写入快照/报告"
+      ],
+      "not_adopt": [
+        "K 线式趋势表达用于本平台的典籍研究主界面"
+      ]
+    },
+    {
+      "id": "bazi-wiki",
+      "name": "八字命理知识库 bazi-wiki",
+      "repo": "https://github.com/goodisok/bazi-wiki",
+      "site": "",
+      "license": "MIT",
+      "stack": "Markdown + Obsidian（wikilinks / Graph View / Dataview）",
+      "type": "LLM 维护的知识 Wiki",
+      "scale": "4 部原典全文 + 5 部概要；16 个滴天髓阐微命例（自述）",
+      "evidence": ["source_analysis"],
+      "features": [
+        "SCHEMA.md 约束 frontmatter、标签、页面阈值与更新日志",
+        "concepts/entities/methods/cases 分区，wikilinks 交叉引用",
+        "每页标注 confidence 与 contested，来源以 raw/ 引用",
+        "可作为其他项目的 git submodule"
+      ],
+      "strengths": [
+        "知识组织约定清晰，低技术门槛，易协作",
+        "显式标注置信度与争议状态",
+        "原典、概念、方法、命例分层"
+      ],
+      "limits": [
+        "无排盘/推演引擎，推断能力依赖下游项目",
+        "概念页 sources 可为空、confidence=medium，溯源强度不均",
+        "渊海子平仅 12 章且为概要式组织"
+      ],
+      "adopt": [
+        "页面阈值与标签先登记再使用的约束",
+        "confidence/contested 与来源标记",
+        "知识库作为可复用子模块的边界"
+      ],
+      "not_adopt": [
+        "以自由文本 Wiki 作为算法与命例的可执行真源"
+      ]
+    }
+  ],
+  "dimensions": [
+    {"id": "reading", "name": "原典阅读", "desc": "底本、篇目、段落、检索与连续阅读"},
+    {"id": "knowledge", "name": "知识组织", "desc": "概念、实体、方法与交叉引用"},
+    {"id": "provenance", "name": "算法溯源", "desc": "结论到原文的引证与反向索引"},
+    {"id": "inference", "name": "推演能力", "desc": "排盘、格局、旺衰、岁运与不确定度"},
+    {"id": "visualization", "name": "可视化", "desc": "盘面、关系、时间与证据的呈现"},
+    {"id": "interaction", "name": "交互", "desc": "入口、阅读路径与操作成本"},
+    {"id": "reproducibility", "name": "可复现与测试", "desc": "确定性、测试、版本与快照"},
+    {"id": "boundaries", "name": "边界声明", "desc": "未接入、争议与不确定性的显式程度"}
+  ],
+  "matrix": {
+    "yuanhai": {
+      "reading": {"level": "强", "note": "47 篇 2436 段固定底本，术语高亮与段落编号", "evidence": "actual_data"},
+      "knowledge": {"level": "中", "note": "14 术语种子 + Claude 28 条研究记录，尚在扩展", "evidence": "actual_data"},
+      "provenance": {"level": "强", "note": "规则 checks/引证可回跳篇章并反向列出引用规则", "evidence": "actual_run"},
+      "inference": {"level": "中", "note": "P2 十神结构可运行，格局/旺衰/岁运未接入", "evidence": "actual_run"},
+      "visualization": {"level": "中", "note": "四柱、十神分布、trace 时间线；关系与岁运动态尚弱", "evidence": "actual_data"},
+      "interaction": {"level": "强", "note": "阅读/知识/排盘/报告/命例/算法/进度分路径", "evidence": "actual_data"},
+      "reproducibility": {"level": "中", "note": "引擎确定性；尚无版本化快照", "evidence": "actual_data"},
+      "boundaries": {"level": "强", "note": "未决、冲突、blocked、免责声明原样呈现", "evidence": "actual_run"}
+    },
+    "xael": {
+      "reading": {"level": "强", "note": "22 部底本全文；去标点锚点与正文偏移", "evidence": "actual_experience"},
+      "knowledge": {"level": "中", "note": "以书目与功能组织，非概念百科", "evidence": "source_analysis"},
+      "provenance": {"level": "强", "note": "功能⇄底本 graph/reverse/evidence 三份数据", "evidence": "source_analysis"},
+      "inference": {"level": "强", "note": "22 套术数算法；四柱内核已实跑", "evidence": "actual_run"},
+      "visualization": {"level": "中", "note": "结果卡与盘面；深色单色", "evidence": "actual_experience"},
+      "interaction": {"level": "强", "note": "单搜索框直达，可导出图片，PWA 离线", "evidence": "actual_experience"},
+      "reproducibility": {"level": "强", "note": "1450 项断言、零运行时依赖", "evidence": "documentation"},
+      "boundaries": {"level": "中", "note": "每卡标口径与学习用途；未接入项说明较少", "evidence": "actual_experience"}
+    },
+    "bazi-formalization": {
+      "reading": {"level": "弱", "note": "原典以引证形式出现，无连续阅读界面", "evidence": "source_analysis"},
+      "knowledge": {"level": "中", "note": "八章形式化文档 + 符号总表", "evidence": "source_analysis"},
+      "provenance": {"level": "中", "note": "代码/公式/典籍对应，但无逐条原文锚点", "evidence": "source_analysis"},
+      "inference": {"level": "强", "note": "格局、旺衰、用神、大运、流年与置信区间", "evidence": "actual_run"},
+      "visualization": {"level": "中", "note": "22 节报告与图表，信息密度高", "evidence": "source_analysis"},
+      "interaction": {"level": "弱", "note": "线性长报告，定位具体步骤成本较高", "evidence": "source_analysis"},
+      "reproducibility": {"level": "强", "note": "230+ 检查点，确定性；版本号明确", "evidence": "documentation"},
+      "boundaries": {"level": "中", "note": "量化模型的不确定性有区间；原典边界较弱", "evidence": "documentation"}
+    },
+    "yueyuan": {
+      "reading": {"level": "弱", "note": "以规则参考库与案例库为主，非原典阅读器", "evidence": "source_analysis"},
+      "knowledge": {"level": "强", "note": "12 个规则参考库、病型库、变格状态机", "evidence": "source_analysis"},
+      "provenance": {"level": "中", "note": "证据等级/规则层级；未逐句锚定原典", "evidence": "source_analysis"},
+      "inference": {"level": "强", "note": "旺衰/格局/病药/调候/六维用神/应期", "evidence": "documentation"},
+      "visualization": {"level": "中", "note": "HTML 报告固定骨架", "evidence": "documentation"},
+      "interaction": {"level": "中", "note": "对话式分析 + 后验裁决", "evidence": "documentation"},
+      "reproducibility": {"level": "中", "note": "引擎确定性；LLM 层依赖提示与模型", "evidence": "source_analysis"},
+      "boundaries": {"level": "强", "note": "SAFE 红线、弱项与准确率边界写得最清楚", "evidence": "documentation"}
+    },
+    "bazi-ai": {
+      "reading": {"level": "弱", "note": "文献作为规则来源，无阅读界面", "evidence": "source_analysis"},
+      "knowledge": {"level": "中", "note": "规则目录与文献证据文档", "evidence": "source_analysis"},
+      "provenance": {"level": "强", "note": "规则稳定 ID、来源层、极性、严重度", "evidence": "source_analysis"},
+      "inference": {"level": "强", "note": "命盘/大运/多粒度趋势与合局五态", "evidence": "documentation"},
+      "visualization": {"level": "强", "note": "四柱、雷达、K 线与证据联动", "evidence": "documentation"},
+      "interaction": {"level": "中", "note": "时标选择与粒度切换；AI 仅解释", "evidence": "documentation"},
+      "reproducibility": {"level": "强", "note": "版本指纹 + 快照哈希 + 合同测试", "evidence": "documentation"},
+      "boundaries": {"level": "强", "note": "文献证据/神煞逐项标注未核验范围", "evidence": "source_analysis"}
+    },
+    "bazi-wiki": {
+      "reading": {"level": "中", "note": "4 部原典全文 + 5 部概要，Markdown 阅读", "evidence": "source_analysis"},
+      "knowledge": {"level": "强", "note": "SCHEMA + 标签 + 页面阈值 + wikilinks", "evidence": "source_analysis"},
+      "provenance": {"level": "中", "note": "raw 来源与置信度，但可空缺", "evidence": "source_analysis"},
+      "inference": {"level": "不适用", "note": "无引擎，依赖下游项目", "evidence": "source_analysis"},
+      "visualization": {"level": "中", "note": "Obsidian Graph View", "evidence": "source_analysis"},
+      "interaction": {"level": "弱", "note": "文件式协作，非交互产品", "evidence": "source_analysis"},
+      "reproducibility": {"level": "弱", "note": "无算法与测试", "evidence": "source_analysis"},
+      "boundaries": {"level": "中", "note": "confidence/contested 字段", "evidence": "source_analysis"}
+    }
+  },
+  "texts": [
+    {
+      "id": "TC-01",
+      "topic": "《渊海子平》数字底本与篇目组织",
+      "source": "同一典籍，不同数字版本与切分",
+      "positions": [
+        {"project": "yuanhai", "label": "本项目", "claim": "Wikisource oldid 2593607；47 个转录篇题，其中 46 篇有正文，共 2436 段；研究层另按 85 条目细分。", "evidence": "actual_data"},
+        {"project": "xael", "label": "Xael", "claim": "库内《渊海子平》约 7646 行，44 个三级篇题；与本项目篇题集合重合 23 个。", "evidence": "source_analysis"},
+        {"project": "bazi-wiki", "label": "bazi-wiki", "claim": "概念页以十卷结构叙述；原典全文标为 12 章，来源古文岛；页面 sources 为空、confidence=medium。", "evidence": "source_analysis"}
+      ],
+      "why": "底本来源、标点整理、篇题粒度不同：Xael 含《论疾病》《论性情》《论大运》等，本项目另有赋论、女命、神煞等篇；bazi-wiki 是概要式知识页而非全文切分。篇名不能直接作为跨项目主键。",
+      "our_decision": "保留固定 oldid 与段落编号；跨项目只做篇级映射并显式标注差异，不逐字合并、不裁决版本优劣。",
+      "status": "context_dependent"
+    },
+    {
+      "id": "TC-02",
+      "topic": "月令司权（人元用事日数）",
+      "source": "同一理论问题，不同底本与研究决策",
+      "positions": [
+        {"project": "yuanhai", "label": "本项目 / Claude KB", "claim": "R-AD-01 挂起：底本「立春念三丙火用」疑讹，各节气日数合计与节气长度不齐，不以现底本强行建表。", "evidence": "actual_run", "ref": "YH-P-001"},
+        {"project": "xael", "label": "Xael", "claim": "按《三命通会·论人元司事》建表；酉月合 32 日、子月合 26 日照录并标注不自洽，按累计日数取段。实跑：巳月立夏后第 15 日，丙用事。", "evidence": "actual_run"},
+        {"project": "bazi-ai", "label": "bazi-ai", "claim": "文档称实现月令本气与普通格局锚点、120 条调候；本次未运行，未验证其月令细分。", "evidence": "documentation"}
+      ],
+      "why": "本项目限定《渊海子平》本书；Xael 允许跨书取《三命通会》表。两者不是同一底本下的对错，而是范围与纪律不同：一边挂起待对校，一边照录异文并标注后继续计算。",
+      "our_decision": "保持本项目 blocked；在对照页展示他书实现作为参照，不并入我们的引擎，也不据此解除挂起。",
+      "status": "open"
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "AC-01",
+      "topic": "时柱与时标：民用时 / 真太阳时",
+      "same_input": "1990-05-20 13:10 男，北京经度 116.4",
+      "positions": [
+        {"project": "yuanhai", "label": "本项目", "claim": "民用时直接取时柱：13:10 → 未时 → 癸未；未作真太阳时修正，口径写在报告中。", "evidence": "actual_run", "value": "癸未"},
+        {"project": "xael", "label": "Xael", "claim": "民用时排盘：13:10 → 癸未；站点实际查询结果一致。", "evidence": "actual_experience", "value": "癸未"},
+        {"project": "bazi-formalization", "label": "bazi-formalization", "claim": "经度差 + 均时差修正后约 12:56，属午时 → 壬午；日主强度 r 由 0.128 变为 0.226。", "evidence": "actual_run", "value": "壬午"}
+      ],
+      "why": "分歧不在四柱公式，而在输入时标。13:10 距未时边界 13:00 只有 10 分钟；经度西偏 3.6° 约 -14.4 分钟，再加均时差，真太阳时回落到午时。",
+      "conditions": [
+        "本项目：民用时，不做地方时/均时差修正",
+        "Xael：民用时，子初换日",
+        "bazi-formalization：真太阳时，含经度差与 EoT"
+      ],
+      "our_decision": "报告必须显式标注时标；未来提供时标选择，但不得静默切换。14:30 输入三引擎同为癸未，可作为一致性对照。",
+      "status": "context_dependent"
+    },
+    {
+      "id": "AC-02",
+      "topic": "格局判定：未实现 vs 月令取格",
+      "same_input": "1990-05-20 14:30 男",
+      "positions": [
+        {"project": "yuanhai", "label": "本项目", "claim": "P2 只做十神结构（官杀混杂、伤官见官、七杀制伏），格局算法尚未实现，报告不输出格局结论。", "evidence": "actual_run", "value": "条件不足"},
+        {"project": "bazi-formalization", "label": "bazi-formalization", "claim": "月令中气庚透干 → 正官格；无相神透干有根 → 不成格。", "evidence": "actual_run", "value": "正官格（不成格）"},
+        {"project": "yueyuan", "label": "跃渊", "claim": "《子平真诠》八格 + 建禄/羊刃 + 从势/专旺/化气状态机；本次未运行。", "evidence": "source_analysis", "value": "未运行"},
+        {"project": "bazi-ai", "label": "bazi-ai", "claim": "文档称以月令本气与普通格局锚点裁决；本次未运行。", "evidence": "documentation", "value": "未运行"}
+      ],
+      "why": "一是研究进度不同（本项目尚未做格局），二是取格依据不同（《渊海子平》十神结构 vs 《子平真诠》月令透干）。不能用外部结果反推本项目应有结论。",
+      "conditions": ["本项目：只输出已算法化的十神结构", "bazi-formalization：月令中气透干 + 相神/破格/救应条件"],
+      "our_decision": "对照页保留外部结果与条件；本项目仍标条件不足，待 Claude 完成格局算法后再做结果级对照。",
+      "status": "pending"
+    },
+    {
+      "id": "AC-03",
+      "topic": "旺衰与用神：定量、条件变量与未实现",
+      "same_input": "1990-05-20 14:30 男",
+      "positions": [
+        {"project": "yuanhai", "label": "本项目", "claim": "只给五行加权计数（天干 1、支本气 1、中余气 0.5），明确不落身旺衰、不给用神。", "evidence": "actual_run", "value": "未量化"},
+        {"project": "bazi-formalization", "label": "bazi-formalization", "claim": "日主强度 r=0.128（极弱）；用神候选水 0.826、木 0.174；夏月调候需水。", "evidence": "actual_run", "value": "r=0.128"},
+        {"project": "yueyuan", "label": "跃渊", "claim": "旺衰用条件变量（得令/得地/得势/透藏/合化/制化），只给倾向与程度；用神六维交叉。", "evidence": "source_analysis", "value": "未运行"},
+        {"project": "bazi-ai", "label": "bazi-ai", "claim": "以气账本与规则证据评估，文档未给出单一用神结论。", "evidence": "documentation", "value": "未运行"}
+      ],
+      "why": "旺衰定量阈值不是原典明文，是建模选择。外部给 r 值或条件变量，本项目选择不输出，属于不同证据纪律，而非精度高低。",
+      "conditions": ["本项目：阈值未校订，拒绝伪量化", "bazi-formalization：位置权重 + 月令五档 + 冲刑害修正"],
+      "our_decision": "对照页并列展示，不把 r=0.128 作为本项目结论；待 Claude 提供旺衰层后再比较。",
+      "status": "open"
+    },
+    {
+      "id": "AC-04",
+      "topic": "五行计数：八字本气 / 加权 / 向量",
+      "same_input": "1990-05-20 14:30 男（庚午 辛巳 乙酉 癸未）",
+      "positions": [
+        {"project": "xael", "label": "Xael", "claim": "八字本气计数：木1 火2 土1 金3 水1（百分比 13/25/13/37/12）。", "evidence": "actual_run", "value": "1/2/1/3/1"},
+        {"project": "yuanhai", "label": "本项目", "claim": "加权计数：木1.5 火2.5 土2 金3.5 水1.0（天干与支本气 1、中余气 0.5）。", "evidence": "actual_run", "value": "1.5/2.5/2/3.5/1"},
+        {"project": "bazi-formalization", "label": "bazi-formalization", "claim": "五行向量含位置权重、月令修正、冲刑害与合化修正，非简单计数。", "evidence": "actual_run", "value": "向量"}
+      ],
+      "why": "统计对象不同：Xael 数八个字的本气；本项目数天干加藏干并加权；形式化项目把关系与季节修正进向量。",
+      "conditions": ["Xael：8 字本气", "本项目：天干 + 藏干加权", "bazi-formalization：位置/季节/关系修正向量"],
+      "our_decision": "界面必须写清计数口径；跨项目只比较同口径数字，不把不同口径的数值放在同一刻度上。",
+      "status": "context_dependent"
+    }
+  ],
+  "charts": [
+    {
+      "id": "CC-01",
+      "input": {"date": "1990-05-20", "time": "14:30", "sex": "男", "location": "北京", "longitude": 116.4},
+      "note": "三引擎均可运行；四柱一致，分析层因典籍范围与算法进度不同而不同。",
+      "engines": [
+        {
+          "project": "yuanhai", "label": "本项目 · 渊海子平 P2", "evidence": "actual_run", "status": "run",
+          "pillars": ["庚午", "辛巳", "乙酉", "癸未"],
+          "fields": {
+            "日主": "乙木",
+            "十神": "年正官、月偏官（七杀）、时偏印",
+            "五行": "加权 木1.5 火2.5 土2 金3.5 水1",
+            "格局": "未实现（条件不足）",
+            "旺衰": "未量化",
+            "用神": "未接入",
+            "神煞": "日柱乙酉「七日主杀」；阳刃无",
+            "月令": "司权挂起（R-AD-01 blocked）"
+          }
+        },
+        {
+          "project": "xael", "label": "Xael 5.0.0（站点）", "evidence": "actual_experience", "status": "run",
+          "pillars": ["庚午", "辛巳", "乙酉", "癸未"],
+          "fields": {
+            "日主": "乙木",
+            "十神": "年正官、月七杀、时偏印",
+            "五行": "本气 木1 火2 土1 金3 水1",
+            "格局": "未输出",
+            "旺衰": "未输出",
+            "用神": "未输出",
+            "神煞": "未在结果卡展开",
+            "月令": "立夏后第15日，丙用事（三命通会表）"
+          }
+        },
+        {
+          "project": "bazi-formalization", "label": "bazi-formalization v2.3.4", "evidence": "actual_run", "status": "run",
+          "pillars": ["庚午", "辛巳", "乙酉", "癸未"],
+          "fields": {
+            "日主": "乙木",
+            "十神": "未按十神列表输出",
+            "五行": "位置/季节/关系修正向量",
+            "格局": "正官格（不成格）：月令中气庚透干，无相神透干有根",
+            "旺衰": "r=0.128（极弱）",
+            "用神": "水(印) 0.826、木(比劫) 0.174；调候需水",
+            "神煞": "文昌、桃花、将星、月德、天德、金舆、太极",
+            "月令": "未单独输出司令"
+          }
+        }
+      ],
+      "agreements": ["四柱完全一致", "日主乙木一致", "夏月需水/印的调候方向相近"],
+      "divergences": [
+        {"field": "十神命名", "values": {"yuanhai": "偏官（别名七杀）", "xael": "七杀"}, "cause": "同名异写：偏官≡七杀≡官鬼", "status": "settled"},
+        {"field": "五行计数", "values": {"yuanhai": "加权 1.5/2.5/2/3.5/1", "xael": "本气 1/2/1/3/1"}, "cause": "统计口径不同，不是计算错误", "status": "context_dependent"},
+        {"field": "格局/旺衰/用神", "values": {"yuanhai": "未实现/未量化/未接入", "bazi-formalization": "正官格不成/r=0.128/水木"}, "cause": "研究进度与典籍范围不同；本项目拒绝以未校订阈值输出", "status": "pending"}
+      ],
+      "unresolved": ["外部项目未纳入统一命盘对照运行器", "神煞列表未做同口径映射"]
+    },
+    {
+      "id": "CC-02",
+      "input": {"date": "1990-05-20", "time": "13:10", "sex": "男", "location": "北京", "longitude": 116.4},
+      "note": "时标分歧样本：距离未时边界 10 分钟，真太阳时修正后落入午时。",
+      "engines": [
+        {"project": "yuanhai", "label": "本项目", "evidence": "actual_run", "status": "run", "pillars": ["庚午", "辛巳", "乙酉", "癸未"], "fields": {"时标": "民用时", "说明": "不做真太阳时修正"}},
+        {"project": "xael", "label": "Xael", "evidence": "actual_run", "status": "run", "pillars": ["庚午", "辛巳", "乙酉", "癸未"], "fields": {"时标": "民用时", "换日": "子初 23:00"}},
+        {"project": "bazi-formalization", "label": "bazi-formalization", "evidence": "actual_run", "status": "run", "pillars": ["庚午", "辛巳", "乙酉", "壬午"], "fields": {"时标": "真太阳时（经度 + EoT）", "强度": "r=0.226（对比 14:30 的 0.128）"}}
+      ],
+      "agreements": ["年/月/日柱一致", "均确认 13:10 接近时辰边界"],
+      "divergences": [
+        {"field": "时柱", "values": {"yuanhai": "癸未", "xael": "癸未", "bazi-formalization": "壬午"}, "cause": "民用时 vs 真太阳时；经度 -14.4 分钟 + 均时差", "condition": "北京经度 116.4，13:10 生", "status": "context_dependent"}
+      ],
+      "unresolved": ["用户未声明时标时，平台不得替其决定", "下游旺衰/格局会随时柱改变，需在同盘中显示连锁影响"]
+    }
+  ],
+  "versions": {
+    "current": {
+      "engine": "yuanhai-subping",
+      "version": "0.1.0",
+      "kb_batch": "P0+P2",
+      "protocol": "DeepSeek 接口协议 v1",
+      "rules": 7,
+      "algorithms": 15,
+      "cases": 18,
+      "research_chapters": 85,
+      "researched": 28
+    },
+    "snapshots": [],
+    "changes": [],
+    "note": "引擎目录当前未纳入提交快照，无法从 git 推导算法版本差异；待 Claude 提供带版本号的报告/算法记录后自动显示。"
+  },
+  "unresolved": [
+    "Claude 结构化对照研究数据尚未写入；页面契约已预留，写入后自动并入",
+    "跃渊引擎依赖 lunar-python，本环境无法安装，未实际运行",
+    "bazi-ai 未安装运行，仅作源码/文档分析",
+    "外部项目未提供逐段解释文本，原文对照目前只到篇目与理论处理层",
+    "本项目引擎无版本化快照，版本差异对比待接入",
+    "同一命盘对照目前仅 2 个输入、3 个可运行引擎"
+  ]
+}

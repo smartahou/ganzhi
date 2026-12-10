@@ -10,8 +10,11 @@
 import glob
 import json
 import os
+import re
 import sys
 import traceback
+import unicodedata
+from collections import Counter
 from datetime import date, datetime, timedelta
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote
@@ -280,7 +283,19 @@ def kb_index():
     return index
 
 
-_ENGINE = {"checked": False, "module": None, "root": None}
+_ENGINE = {"checked": False, "module": None, "root": None, "rules": None}
+
+
+def engine_rule_count(eng):
+    if _ENGINE["rules"] is not None:
+        return _ENGINE["rules"]
+    try:
+        rep = eng.analyze(1990, 5, 20, 14, 30, gender="M", name=None, liunian_year=2026)
+        _ENGINE["rules"] = len(rep.get("rules", []))
+    except Exception:
+        traceback.print_exc()
+        _ENGINE["rules"] = 0
+    return _ENGINE["rules"]
 
 
 def protocol_engine():
@@ -346,6 +361,152 @@ def sample_path(kind):
     return None
 
 
+def normalize_text(s):
+    s = unicodedata.normalize("NFKC", s or "")
+    return re.sub(r"[\s\W_]+", "", s, flags=re.UNICODE)
+
+
+_MAP_CACHE = {"key": None, "data": None}
+
+
+def passage_map():
+    """将 KB 篇章记录的原文与阅读层段落做去标点精确锚定。"""
+    idx = kb_index()
+    corpus_path = os.path.join(ROOT, "data", "corpus.json")
+    if not idx or not os.path.exists(corpus_path):
+        return {"available": False, "passages": {}, "chapters": {}}
+    key = (idx["dir"], os.path.getmtime(corpus_path), _KB_CACHE.get("key"))
+    if _MAP_CACHE["key"] == key:
+        return _MAP_CACHE["data"]
+    with open(corpus_path, encoding="utf-8") as fh:
+        corpus = json.load(fh)
+    pnorm, owner = {}, {}
+    for ch in corpus.get("chapters", []):
+        for p in ch.get("paragraphs", []):
+            pnorm[p["id"]] = normalize_text(p.get("text", ""))
+            owner[p["id"]] = ch["id"]
+    mapping, by_chapter = {}, {}
+    for pid, rec in idx["passages"].items():
+        texts = [t for t in rec.get("original_text", []) if t]
+        if not texts:
+            continue
+        longest = max(texts, key=len)
+        n = normalize_text(longest)
+        if len(n) < 16:
+            continue
+        windows = []
+        for start in (0, max(0, len(n) // 2 - 20), max(0, len(n) - 40)):
+            w = n[start:start + 40]
+            if len(w) >= 16 and w not in windows:
+                windows.append(w)
+        found = None
+        for w in windows:
+            for para_id, pn in pnorm.items():
+                if w in pn:
+                    found = para_id
+                    break
+            if found:
+                break
+        if found:
+            mapping[pid] = {
+                "paragraph": found,
+                "chapter": owner[found],
+                "title": rec.get("title"),
+                "status": rec.get("status"),
+                "quote": longest[:80],
+            }
+            by_chapter.setdefault(owner[found], []).append(pid)
+    data = {"available": True, "passages": mapping, "chapters": by_chapter,
+            "method": "原文 NFKC 归一、去标点后取 40 字窗口精确匹配"}
+    _MAP_CACHE.update(key=key, data=data)
+    return data
+
+
+def compare_data():
+    """本地外部项目对照 + Claude 结构化对照（若已写入）。"""
+    base = {}
+    local = os.path.join(ROOT, "data", "comparisons.json")
+    if os.path.exists(local):
+        with open(local, encoding="utf-8") as fh:
+            base = json.load(fh)
+    claude_path = None
+    for p in (os.environ.get("YUANHAI_COMPARE_FILE"),
+              os.path.join(SIBLING_ROOT, "yuanhai", "comparisons", "comparisons.json"),
+              os.path.join(SIBLING_ROOT, "yuanhai", "protocol", "comparisons.json"),
+              os.path.join(ROOT, "data", "comparisons_claude.json")):
+        if p and os.path.exists(p):
+            claude_path = p
+            break
+    claude = None
+    if claude_path:
+        with open(claude_path, encoding="utf-8") as fh:
+            claude = json.load(fh)
+    if claude:
+        for key in ("projects", "texts", "algorithms", "charts"):
+            got = claude.get(key) or []
+            seen = {x.get("id") for x in base.get(key, []) if isinstance(x, dict)}
+            base.setdefault(key, [])
+            base[key].extend(x for x in got if isinstance(x, dict) and x.get("id") not in seen)
+        versions = claude.get("versions") or {}
+        base.setdefault("versions", {})
+        for key in ("snapshots", "changes"):
+            if versions.get(key):
+                base["versions"].setdefault(key, []).extend(versions[key])
+        if claude.get("unresolved"):
+            base.setdefault("unresolved", [])
+            base["unresolved"].extend(claude["unresolved"])
+    base.setdefault("meta", {})
+    base["meta"]["claude_comparison"] = {
+        "present": claude is not None,
+        "path": os.path.relpath(claude_path, REPO_ROOT) if claude_path else None,
+    }
+    return base
+
+
+def platform_stats():
+    corpus_path = os.path.join(ROOT, "data", "corpus.json")
+    corpus = {}
+    if os.path.exists(corpus_path):
+        with open(corpus_path, encoding="utf-8") as fh:
+            corpus = json.load(fh)
+    chapters = corpus.get("chapters", [])
+    idx = kb_index()
+    research = {"chapters": 0, "by_status": {}, "passages": 0, "algorithms": 0, "cases": 0}
+    kb_cases = []
+    if idx:
+        status = Counter(c.get("status", "未研究") for c in idx["chapters"].values())
+        research = {
+            "chapters": len(idx["chapters"]),
+            "by_status": dict(status),
+            "passages": len(idx["passages"]),
+            "algorithms": len(idx["algorithms"]),
+            "cases": 0,
+        }
+        case_file = os.path.join(idx["dir"], "cases", "cases.json")
+        if os.path.exists(case_file):
+            with open(case_file, encoding="utf-8") as fh:
+                kb_cases = json.load(fh).get("cases", [])
+            research["cases"] = len(kb_cases)
+    eng = protocol_engine()
+    return {
+        "reading": {
+            "chapters": len(chapters),
+            "chapters_with_text": sum(1 for c in chapters if c.get("paragraphs")),
+            "paragraphs": sum(len(c.get("paragraphs", [])) for c in chapters),
+            "terms": len(corpus.get("terms", [])),
+            "source": "data/corpus.json",
+        },
+        "research": dict(research, source=idx["dir"] if idx else None),
+        "engine": {
+            "available": eng is not None,
+            "version": getattr(eng, "VERSION", None) if eng else None,
+            "rules": engine_rule_count(eng) if eng else 0,
+        },
+        "protocol": {"version": "v1", "samples": 2},
+        "cases": kb_cases,
+    }
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
@@ -390,6 +551,22 @@ class Handler(SimpleHTTPRequestHandler):
                     return self._send(404, {"error": "样例不存在"})
                 with open(path, encoding="utf-8") as fh:
                     return self._send(200, json.load(fh))
+            if self.path.startswith("/api/stats"):
+                stats = platform_stats()
+                return self._send(200, stats)
+            if self.path.startswith("/api/compare"):
+                return self._send(200, compare_data())
+            if self.path.startswith("/api/kb/map"):
+                return self._send(200, passage_map())
+            if self.path.startswith("/api/kb/cases"):
+                idx = kb_index()
+                cases = []
+                if idx:
+                    f = os.path.join(idx["dir"], "cases", "cases.json")
+                    if os.path.exists(f):
+                        with open(f, encoding="utf-8") as fh:
+                            cases = json.load(fh).get("cases", [])
+                return self._send(200, {"available": bool(cases), "cases": cases})
             if self.path.startswith("/api/kb/index"):
                 idx = kb_index()
                 if not idx:
@@ -398,11 +575,25 @@ class Handler(SimpleHTTPRequestHandler):
                                   ("id", "title", "chapter_id", "status")}
                             for pid, rec in idx["passages"].items()}
                 algorithms = {aid: {"id": rec.get("id"), "name": rec.get("name"),
-                                    "status": rec.get("status")}
+                                    "status": rec.get("status"),
+                                    "formalization_level": rec.get("formalization_level")}
                               for aid, rec in idx["algorithms"].items()}
-                chapters = {cid: {k: rec.get(k) for k in
-                                   ("id", "title", "group_label", "status", "volume")}
-                            for cid, rec in idx["chapters"].items()}
+                alg_by_chapter = {}
+                for rec in idx["passages"].values():
+                    cid = rec.get("chapter_id")
+                    if cid:
+                        alg_by_chapter.setdefault(cid, set()).update(rec.get("algorithm_ids", []))
+                chapters = {}
+                for cid, rec in idx["chapters"].items():
+                    algs = set(rec.get("algorithm_ids", [])) | alg_by_chapter.get(cid, set())
+                    chapters[cid] = {
+                        "id": rec.get("id"),
+                        "title": rec.get("title"),
+                        "group_label": rec.get("group_label"),
+                        "status": rec.get("status"),
+                        "volume": rec.get("volume"),
+                        "algorithm_ids": sorted(algs),
+                    }
                 return self._send(200, {"available": True, "dir": idx["dir"],
                                         "passages": passages, "algorithms": algorithms,
                                         "chapters": chapters})
