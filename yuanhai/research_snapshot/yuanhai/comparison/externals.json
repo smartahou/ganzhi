@@ -1,0 +1,146 @@
+{
+  "schema": "yuanhai-comparison-externals/1",
+  "updated": "2026-12-10",
+  "note": "外部成果平等研究对象，不预设谁更正确。每条记录材料取得范围、版本、不可访问部分与证据等级。同一命盘整盘输出对照因无法运行对方运行时（见各 limitations）暂以‘构件级同输入’对照，整盘叙事先列‘待补’。",
+  "externals": [
+    {
+      "id": "EXT-HOTCAN",
+      "name": "hotcan/bazi-formalization",
+      "url": "https://github.com/hotcan/bazi-formalization",
+      "license": "MIT",
+      "version": "v2.3.4 (2026-12)，24 commits",
+      "obtained": [
+        "README 全文（算法清单/结构/测试范围/八章形式化文档目录）",
+        "bazi-core.js 主体（约 4600 行的前段：常量表、藏干权重、旺衰五档、长生 gamma、十神公式、合冲刑害量化、格局 determinePattern、用神 selectUsefulGod、调候、十干性情等，后段被截断）"
+      ],
+      "inaccessible": ["bazi-core.js 尾部（流年/合婚/展示层）未完整取得", "未执行其 JS 测试套件，缺乏整盘输出"],
+      "source_texts_basis": ["《子平真诠》《滴天髓》《穷通宝鉴》《三命通会》《五行结构论》", "明确声明非‘证明科学性’，而是显式化内部逻辑"],
+      "key_algorithms": {
+        "藏干权重": "子癸1.0；丑己.6/癸.3/辛.1；寅甲.6/丙.3/戊.1；辰戊.6/乙.3/癸.1；巳丙.6/庚.3/戊.1；午丁.7/己.3；未己.6/丁.3/乙.1；申庚.6/壬.3/戊.1；戌戊.6/辛.3/丁.1；亥壬.7/甲.3",
+        "旺衰五档": "[旺1.5, 相1.2, 死0.5, 囚0.7, 休1.0]（以月令当旺五行距离计）",
+        "十神": "s=(2d+rho)%10, d=(wx(t)-wx(t0)+5)%5, rho=(t0+t)%2；索引[比肩劫财食神伤官偏财正财七杀正官偏印正印]",
+        "格局": "子平取格（月令藏干透出/四正本气/会局）+ 成败救应（相神/破格之神/救神，子平真诠式）+ 清浊；两派对照（格局派 vs 扶抑派）只展示不计分",
+        "用神": "扶抑+调候(穷通)+泄秀+印旺夺食+相战通关+从格(含结构条件与通根安全阀)+十干性情(穷通/滴天髓)",
+        "合冲刑": "三会>三合>六合>六冲>刑(0.92)>害(0.9)；冲战三级(将/臣/众)、土冲土激增、衰神冲旺质量比湮灭、距离衰减、合解冲距离判据",
+        "神煞": "13 种表（天乙/文昌/学堂/国印/驿马/桃花/华盖/将星/禄神/羊刃/月德/天德/金舆/太极/天医），多为三命通会来源"
+      },
+      "alignment_with_yuanhai": [
+        "藏干‘本气/中气/余气’之次序与我们由 YH-P-002 独立推导的位次完全一致（丑己癸辛、巳丙庚戊、未己丁乙、戌戊辛丁）——相互印证。",
+        "十神 s=(2d+rho)%10 与我们 YH-A-001（同性食偏比、异性伤正劫）逐项等价——相互印证。",
+        "旺相休囚死的相对语义（我生=相、我克=死、克我=囚、生我=休）与渊海春令‘木旺火相水休金囚土死’一致——语义印证。"
+      ],
+      "strengths": ["量化一致、可回归测试（230+ 检查点）", "两派（格局/扶抑）并置只展示、不混算分的克制", "对合冲刑害有系统性力量模型"],
+      "weaknesses_for_yuanhai": ["权重数值（1.5/1.2/0.5…、藏干百分比、冲刑系数）均为现代量化，原文所无——不可作为《渊海子平》规则", "格局/用神/调候/十干性情大量取子平真诠/滴天髓/穷通宝鉴——属后世理论层"],
+      "evidence_level": "源码级（常量表实际读取）+ 文档级"
+    },
+    {
+      "id": "EXT-XAEL",
+      "name": "ntars/Xael（玄玖灵犀）",
+      "url": "https://github.com/ntars/Xael",
+      "license": "MIT（底本整理成果不随代码许可）",
+      "version": "1.0.0（夜刻·黑白 PWA），22 commits",
+      "obtained": ["README 全文（22 套算法、22 部公版底本、规则→原文偏移可回溯源、1450 断言）", "仓库结构（src/core 算法内核、refs-texts 底本单一真源、SOURCES.json、tests、tools 自检）"],
+      "inaccessible": ["src/core 具体 bazi 模块源码未逐文件取得（仅有结构）", "refs-texts 未取全文，无法核验其对《渊海子平》条文的具体引证"],
+      "source_texts_basis": ["库内 22 部公版底本（含子平类）；‘每条规则标出处、可点开原文复核’"],
+      "key_algorithms": {"子平格局": "按库内底本逐条校正（未取得细则）", "原则": "算法复现底本写明的构造规则，输入不上传"},
+      "alignment_with_yuanhai": ["理念高度可比：规则→原文可追溯，与我方‘每条算法挂 passage_id + quote_anchor’同构", "同为‘公版底本为单一真源’的克制取向"],
+      "strengths": ["规则可点击回原文的‘证据可复核’工程", "本地离线、零第三方接口"],
+      "weaknesses_for_yuanhai": ["其‘子平格局’底本可能混合多书，是否纯《渊海子平》未核", "源码未取得，未能做算法级对照"],
+      "evidence_level": "文档级（结构/理念）；源码待补"
+    },
+    {
+      "id": "EXT-YUEYUAN",
+      "name": "qianye-wuyu/yueyuan-bazi（跃渊）",
+      "url": "https://github.com/qianye-wuyu/yueyuan-bazi",
+      "license": "MIT",
+      "version": "v1.8 研究版，126 commits，295★",
+      "obtained": ["README 全文（步骤0–10 流程、六维用神、规则分层、证据 S0–S3/A–E、预注册后验、变格状态机、100 案例测试）", "references/liuqin.md 全文（六亲取象 R1、无星纪律、星伤三链、病型×六亲断语分级表等）"],
+      "inaccessible": ["mingli_rules.py 调候120格/旺衰/格局代码表未取得全文", "SKILL.md、patterns.md、biange.md 未取得"],
+      "source_texts_basis": ["《渊海子平》《子平真诠》《滴天髓》《穷通宝鉴》+ 现代格局派/旺衰调候派/盲派交叉验证"],
+      "key_algorithms": {
+        "六亲取象R1": "财=父、印=母（不分男女正偏）；男命财=妻、官杀=子女；女命官杀=夫、食伤=子女；兄弟=比劫",
+        "无星纪律R2": "六亲星三查俱无→只断缘薄/聚少离多，禁断存在性否定",
+        "星伤三链R5": "透干(或岁运透)+被合走/被克+库被冲开 三链齐备才断亡故应期",
+        "规则分层": "STRUCTURAL>CORE>SCHOOL>HEURISTIC>SUPPLEMENTAL；证据 S0–S3 / A–E",
+        "调候": "穷通宝鉴 120 格以代码表裁决"
+      },
+      "alignment_with_yuanhai": [
+        "同引《渊海子平》为源，重视‘证据等级/规则分层’与‘允许不确定’——与我方设计同构。",
+        "其断语分级表注明‘伤官见官……金水伤官喜见官例外’——独立地识别到渊海伤官见官的例外，支持我方 YH-P-013 的张力判断。",
+        "其 liuqin.md 对‘子女配属’自列 [SCHOOL] 分歧（食伤/官杀两口径）——与我方‘子女配属多套并存’结论一致。"
+      ],
+      "strengths": ["研究程序纪律（预注册/后验/SAFE 红线）成熟", "六亲取象与断语分级有体系且标注证据强度", "变格四态状态机处理从格/专旺/化气"],
+      "weaknesses_for_yuanhai": ["六亲取象 R1（男官杀=子女、女食伤=子女）属现代改写，与渊海总篇‘七杀男/正官女’原文口径不同——不可作渊海原法", "其取象多为‘复盘’归纳（作者自述），非逐条原典引证", "调候取穷通，属后世"],
+      "evidence_level": "文档级（liuqin 全文 + README）"
+    },
+    {
+      "id": "EXT-BAZIWIKI",
+      "name": "goodisok/bazi-wiki",
+      "url": "https://github.com/goodisok/bazi-wiki",
+      "license": "MIT",
+      "version": "15 commits",
+      "obtained": ["README 全文（Karpathy LLM-Wiki 模式；concepts/entities/methods/cases 结构）", "资料来源清单（渊海子平 12章、三命通会 382/384章、滴天髓阐微 64章、神峰通考 21章 来自古文岛；子平真诠/穷通/千里命稿等仅概要）"],
+      "inaccessible": ["raw/classics 各书原文未逐条取得核验", "cases 16 例（滴天髓阐微）未取得正文"],
+      "source_texts_basis": ["渊海子平 12 章（古文岛网络版，非 85 篇底本）", "推理主力为滴天髓阐微命例"],
+      "key_algorithms": {"性质": "以概念网络 + 命例参照为主，非确定性排盘/推演引擎", "覆盖": "5 基础概念 + 9 经典概述 + 16 滴天髓命例"},
+      "alignment_with_yuanhai": ["同样把《渊海子平》列为经典之一并保留原文片段", "同采用‘raw 原文不可改 + 概念/实体/方法分层’的知识组织，与我方 kb 结构相近"],
+      "strengths": ["原文可检索的知识库工程", "命例覆盖财/印/官杀/从格/调候"],
+      "weaknesses_for_yuanhai": ["其‘渊海子平’仅 12 章网络版，远少于我方 85 篇底本——不能据此比较条文的完整性", "无算法层，无法做推演链对照", "命例以滴天髓阐微为主，属后世"],
+      "evidence_level": "文档级；原文待核"
+    },
+    {
+      "id": "EXT-BAZIAI",
+      "name": "y4Nkk/bazi-ai（命轨）",
+      "url": "https://github.com/y4Nkk/bazi-ai",
+      "license": "未在页内明示（仓库存在 MEMORY/SPEC/DESIGN）",
+      "version": "18 commits；Next.js + lunar-typescript@1.8.6",
+      "obtained": ["README 全文（确定性计算生成事实+证据、AI 只解释不改数值、真太阳时/节气边界、趋势 K 线、规则目录带来源层/极性/严重度、合局 formed/blocked/contested/untransformed/broken 五态）", "古籍证据边界表（子平真诠·论用神/滴天髓·化气从化与衰旺/穷通·十干分论 120 调候/三命通会神煞表）"],
+      "inaccessible": ["src/domain/bazi 实际源码未取得", "docs/classical-evidence.md、shensha-evidence.md、zp1-validation.md 未取得正文"],
+      "source_texts_basis": ["《子平真诠·论用神》《滴天髓·化气/衰旺》《穷通宝鉴·十干分论》《三命通会》，及神煞查表来源（五行精纪/星学大成/古今图书集成）"],
+      "key_algorithms": {
+        "分层": "NatalChart→AdjudicateRelations→AssessQi→ResolveFavorable(格局+喜忌)→LuckCycles；AI 不写回",
+        "合局五态": "formed/blocked/contested/untransformed/broken，半合拱合不伪装成已化三合",
+        "神煞边界": "神煞不参与旺衰/格局/喜忌/趋势指数",
+        "证据": "每结论带规则ID/来源层/对象/极性/数值方向/严重度/领域；algorithmVersion 指纹"
+      },
+      "alignment_with_yuanhai": [
+        "与我方‘计算与推理分离、AI 不生成/改写数值’、‘结论可追溯来源层’完全同构。",
+        "其‘合局五态’为我方‘合局判据缺失’提供了可借鉴的状态枚举词表（仅词表，非判据）。",
+        "其‘神煞不参与核心判定’的克制，与我方‘神煞单列、不单独断’一致。"
+      ],
+      "strengths": ["可复现快照键 + 规则证据分层 + AI 边界契约", "真太阳时/节气/夏令时边界严谨"],
+      "weaknesses_for_yuanhai": ["其规则来自子平真诠/滴天髓/穷通/三命通会，均非《渊海子平》——不可作渊海规则", "源码未取得，未能算法级复核"],
+      "evidence_level": "文档级；源码待补"
+    },
+    {
+      "id": "EXT-NCCU-THESIS",
+      "name": "張新智《子平學之理論研究》（政大中文博士論文，2002，208页，董金裕指导）",
+      "url": "https://thesis.lib.nccu.edu.tw/thesis/detail/f55bc057bbdefe8bf032062c9dc542ec/",
+      "license": "全文未授权公开（页面明示 This full text is not authorized to be published）",
+      "version": "2002，点阅 2697、下载 194",
+      "obtained": ["完整目录（章节目次 + 表/图清单 + 参考书目）", "正文不可得"],
+      "inaccessible": ["论文正文全部（仅目录可核）"],
+      "source_texts_basis": ["第三章逐书考辨：李虚中命书/珞琭子赋注/徐子平三命消息赋注/《渊海子平》（宋·徐升撰、明·杨淙增校）/三命通会/神峰通考/命理约言/子平真诠/滴天髓阐微", "第六章：六亲→六神/十神符号系统演进（表6-1 六亲符号系统表、表6-2 六亲/六神/十神比较表）、格局、用神（扶抑/通关/病药/调候）"],
+      "key_algorithms": {"性质": "学术理论史研究，非算法；对‘六亲→十神’符号演进的考据与格局/用神思想分析"},
+      "alignment_with_yuanhai": ["其‘六亲符号系统演进表’与我方 YH-P-032 识别的‘配属多套并存（七杀男/正官女 vs 按命主性别）’可能同源，但仅目录可核，不能断言其结论"],
+      "strengths": ["学界对子平学（含渊海子平）的系统性理论梳理与文献考辨"],
+      "weaknesses_for_yuanhai": ["全文不可得，无法据以核验具体逐条判断——只可作为‘待取全文’的二级线索，不得据目录臆断其观点"],
+      "evidence_level": "目录级（正文未授权）"
+    },
+    {
+      "id": "EXT-LUZHIJI",
+      "name": "陆致极《中国命理学史论》《古法论命纲要》及命理学系列著作",
+      "url": "（实体/版权书，无公开电子全文）",
+      "license": "版权著作",
+      "version": "—",
+      "obtained": [],
+      "inaccessible": ["全部正文（未取得任何可核验电子本）"],
+      "source_texts_basis": ["据书目与公开介绍：命理学史与古法（早期以年/纳音为主的禄命法 vs 子平法）梳理"],
+      "key_algorithms": {"性质": "学术史/理论著作"},
+      "alignment_with_yuanhai": ["其‘古法（禄命）与子平法分野’的框架，与我们区分‘《渊海子平》原法 / 后世理论 / 现代形式化’同向"],
+      "strengths": ["命理学史与古法的权威梳理（据学界通识）"],
+      "weaknesses_for_yuanhai": ["无公开全文，本轮未取得任何可核验原文——严禁据二手转述冒充其观点；列为‘待借阅/待购’"],
+      "evidence_level": "不可得（书目级）"
+    }
+  ]
+}

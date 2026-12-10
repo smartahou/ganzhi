@@ -37,6 +37,8 @@ const state = {
   reportRequested: false,
   reportMeta: null,
   reportMetaLoaded: false,
+  reportArchive: [],
+  reportFocus: null,
   kbIndex: null,
   kbIndexLoaded: false,
   kbMode: "terms",
@@ -45,12 +47,18 @@ const state = {
   compareLoaded: false,
   compareError: null,
   compareChart: "CC-01",
+  compareDivFilter: "all",
   stats: null,
   kbCases: null,
   kbCasesLoaded: false,
   kbMap: null,
   kbMapLoaded: false,
   readAnchor: null,
+  editions: null,
+  editionsLoaded: false,
+  caseRevealed: {},
+  caseRuns: {},
+  caseVerdicts: {},
   lastFocus: null,
 };
 
@@ -127,6 +135,10 @@ async function boot() {
     Object.assign(DATA, { corpus, kb, algorithms, coverage, examples, contract, interpretations, demo });
     state.examples = examples.examples || [];
     try { state.stats = await loadJSON("/api/stats"); } catch { state.stats = null; }
+    try { state.reportArchive = JSON.parse(localStorage.getItem("yuanhai.report_archive") || "[]"); }
+    catch { state.reportArchive = []; }
+    try { state.caseVerdicts = JSON.parse(localStorage.getItem("yuanhai.case_verdicts") || "{}"); }
+    catch { state.caseVerdicts = {}; }
     const saved = localStorage.getItem("yuanhai.chart");
     state.chart = saved ? JSON.parse(saved) : demo;
     state.selectedYear = state.chart?.annual?.[0]?.year || 2026;
@@ -226,6 +238,12 @@ function bindGlobal() {
       openAlgorithm(alg.dataset.alg);
       return;
     }
+    const editionsBtn = ev.target.closest("[data-editions]");
+    if (editionsBtn) {
+      ev.preventDefault();
+      openEditions(editionsBtn.dataset.editions);
+      return;
+    }
     const anchor = ev.target.closest("[data-read-anchor]");
     if (anchor) {
       ev.preventDefault();
@@ -264,6 +282,28 @@ function bindGlobal() {
     if (caseRun) {
       ev.preventDefault();
       runKbCase(caseRun.dataset.caseRun);
+      return;
+    }
+    const caseReveal = ev.target.closest("[data-case-reveal]");
+    if (caseReveal) {
+      ev.preventDefault();
+      state.caseRevealed[caseReveal.dataset.caseReveal] = true;
+      const c = (state.kbCases || []).find((x) => x.id === caseReveal.dataset.caseReveal);
+      if (c) renderCaseInspector(c);
+      return;
+    }
+    const caseHide = ev.target.closest("[data-case-hide]");
+    if (caseHide) {
+      ev.preventDefault();
+      state.caseRevealed[caseHide.dataset.caseHide] = false;
+      const c = (state.kbCases || []).find((x) => x.id === caseHide.dataset.caseHide);
+      if (c) renderCaseInspector(c);
+      return;
+    }
+    const verdictSave = ev.target.closest("[data-case-verdict-save]");
+    if (verdictSave) {
+      ev.preventDefault();
+      saveCaseVerdict(verdictSave.dataset.caseVerdictSave);
       return;
     }
     const ex = ev.target.closest("[data-example]");
@@ -342,7 +382,9 @@ function renderHome() {
     paragraphs: c.paragraph_count, terms: s.terms_indexed,
   };
   const research = st.research || { chapters: 0, by_status: {}, passages: 0, algorithms: 0, cases: 0 };
-  const researched = Object.entries(research.by_status || {}).reduce((n, [k, v]) => k === "未研究" ? n : n + v, 0);
+  const researched = research.studied ?? Object.entries(research.by_status || {})
+    .filter(([k]) => ["已算法化", "部分算法化", "已研究"].includes(k))
+    .reduce((n, [, v]) => n + v, 0);
   const eng = st.engine || {};
   const originalPct = Math.round((reading.chapters_with_text / Math.max(1, reading.chapters)) * 100);
   const researchPct = Math.round((researched / Math.max(1, research.chapters)) * 100);
@@ -486,6 +528,7 @@ function renderRead(chapterId) {
             <span>${current.paragraphs.length} 段</span>
             <span>底本：Wikisource oldid ${esc(DATA.corpus.meta.oldid)}</span>
             <a class="source-ref" href="${esc(DATA.corpus.meta.url)}" target="_blank" rel="noreferrer">查看底本 ↗</a>
+            <button class="text-btn" data-editions="${esc(current.id)}">底本与校勘</button>
           </div>
         </div>
         <div class="read-toolbar">
@@ -917,6 +960,17 @@ function renderExamples() {
 function openKbCase(id) {
   const c = (state.kbCases || []).find((x) => x.id === id);
   if (!c) return;
+  state.caseCurrent = id;
+  if (state.caseRevealed[id] === undefined) state.caseRevealed[id] = false;
+  renderCaseInspector(c);
+}
+
+const CASE_VERDICT_TAGS = ["基础结构吻合", "推理路径吻合", "最终断语吻合", "未能自主推导", "与原断冲突"];
+
+function renderCaseInspector(c) {
+  const revealed = !!state.caseRevealed[c.id];
+  const run = state.caseRuns[c.id];
+  const verdict = state.caseVerdicts[c.id] || { tags: [], note: "" };
   const ctx = c.given_context || {};
   openInspector("example", c.name || c.id, `
     <div class="spread"><span class="mono small muted">${esc(c.id)}</span><span class="rs rs-not_triggered">原典命例</span></div>
@@ -926,22 +980,49 @@ function openKbCase(id) {
     <div class="section-block"><div class="section-label">原典出处</div>${c.source_passage ? `<button class="ref" data-passage="${esc(c.source_passage)}">${esc(c.source_passage)}</button>` : `<span class="muted small">未标</span>`}</div>
     ${(c.missing || []).length ? `<div class="section-block"><div class="section-label">缺失输入 · 不补全</div><div class="row wrap" style="gap:6px">${c.missing.map((m) => `<span class="chip gold">${esc(m)}</span>`).join("")}</div></div>` : ""}
     ${Object.keys(ctx).length ? `<div class="section-block"><div class="section-label">所载条件</div><div class="kv-grid small">${Object.entries(ctx).map(([k, v]) => `<div><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("")}</div></div>` : ""}
-    <div class="section-block"><div class="section-label">古人断语</div><blockquote class="cite"><p>${esc(c.stated_judgment || "")}</p></blockquote></div>
-    ${(c.reasoning_elements || []).length ? `<div class="section-block"><div class="section-label">原断推理要素</div><div class="stack small">${c.reasoning_elements.map((x) => `<div>· ${esc(x)}</div>`).join("")}</div></div>` : ""}
-    ${c.engine_scope ? `<div class="section-block"><div class="section-label">研究层可复现范围</div><div class="section-body small">${esc(c.engine_scope)}</div></div>` : ""}
-    ${c.note ? `<p class="small muted">${esc(c.note)}</p>` : ""}
+    ${revealed ? `
+      <div class="section-block"><div class="section-label">古人断语 · 已揭晓</div><blockquote class="cite"><p>${esc(c.stated_judgment || "")}</p></blockquote></div>
+      ${(c.reasoning_elements || []).length ? `<div class="section-block"><div class="section-label">原断推理要素</div><div class="stack small">${c.reasoning_elements.map((x) => `<div>· ${esc(x)}</div>`).join("")}</div></div>` : ""}
+      ${c.engine_scope ? `<div class="section-block"><div class="section-label">研究层可复现范围</div><div class="section-body small">${esc(c.engine_scope)}</div></div>` : ""}
+      ${c.note ? `<p class="small muted">${esc(c.note)}</p>` : ""}
+      <div class="section-block" id="case-verdict">
+        <div class="section-label">人工对照裁决 · 不自动判定</div>
+        <p class="small muted" style="margin:4px 0 8px">结构识别成功不等于完整命例复现。请分别标记，并保留未确定为未确定。</p>
+        <div class="verdict-grid">${CASE_VERDICT_TAGS.map((t) => `<label><input type="checkbox" value="${esc(t)}" ${(verdict.tags || []).includes(t) ? "checked" : ""}/> ${esc(t)}</label>`).join("")}</div>
+        <textarea id="case-verdict-note" placeholder="裁决依据 / 分歧说明（本地保存）" style="width:100%;min-height:64px;margin-top:8px">${esc(verdict.note || "")}</textarea>
+        <div class="row" style="margin-top:8px;gap:10px;align-items:center">
+          <button class="btn small" data-case-verdict-save="${esc(c.id)}">保存本地裁决</button>
+          ${verdict.saved_at ? `<span class="small faint">已保存 ${esc(verdict.saved_at)}</span>` : ""}
+        </div>
+      </div>` : `
+      <div class="section-block"><div class="section-label">原断 · 已隐藏</div>
+        <div class="pending-box small"><strong>先推演，后揭晓。</strong> 原典判断与推理要素在程序重推前不显示。
+          <div class="row" style="margin-top:8px"><button class="btn small" data-case-reveal="${esc(c.id)}">直接揭晓原断</button></div>
+        </div>
+      </div>`}
+    ${run ? renderCaseRun(run) : `<div id="case-run-box"></div>`}
     <div class="row wrap" style="margin-top:14px">
-      <button class="btn small primary" data-case-run="${esc(c.id)}">用引擎重推此盘</button>
+      <button class="btn small primary" data-case-run="${esc(c.id)}">${run ? "重新推演" : "用引擎重推此盘"}</button>
+      ${revealed ? `<button class="btn small ghost" data-case-hide="${esc(c.id)}">隐藏原断</button>` : (run ? `<button class="btn small" data-case-reveal="${esc(c.id)}">揭晓原断</button>` : "")}
       <button class="btn small ghost" data-nav="compare">查看对照研究</button>
     </div>
-    <div id="case-run-result" style="margin-top:14px"></div>
   `);
+}
+
+function renderCaseRun(run) {
+  return `<div class="section-block" id="case-run-box">
+    <div class="section-label">程序重推 · ${esc(run.engine || "engine")} ${esc(run.version || "")}</div>
+    <div class="row wrap" style="gap:6px;margin-bottom:8px">${Object.entries(run.counts || {}).map(([k, v]) => `<span class="rs rs-${esc(k)}">${esc(RULE_STATUS[k] || k)} ${v}</span>`).join("")}</div>
+    <div class="stack small">${(run.conclusions || []).map((x) => `<div><span class="rs rs-${esc(x.status)}">${esc(RULE_STATUS[x.status] || x.status)}</span> ${esc(x.name)}：${esc(x.statement)}</div>`).join("") || `<div class="muted">本次无结论条目。</div>`}</div>
+    ${(run.unresolved || []).length ? `<div class="small muted" style="margin-top:6px">未决 ${run.unresolved.length} 项：${run.unresolved.map((u) => esc(u.item)).join("、")}</div>` : ""}
+    <p class="small muted" style="margin-top:6px">只复现引擎已算法化的推理要素，不复现古人结论；是否吻合由下方人工裁决记录。</p>
+  </div>`;
 }
 
 async function runKbCase(id) {
   const c = (state.kbCases || []).find((x) => x.id === id);
   if (!c) return;
-  const box = $("#case-run-result");
+  const box = $("#case-run-box");
   if (box) box.innerHTML = `<div class="pending-box small">正在调用研究层引擎重推 ${esc(id)}…</div>`;
   try {
     const ctx = c.given_context || {};
@@ -957,18 +1038,31 @@ async function runKbCase(id) {
     if (!res.ok) throw new Error(rep.error || `API ${res.status}`);
     const counts = {};
     for (const r of rep.rules || []) counts[r.status] = (counts[r.status] || 0) + 1;
-    const conclusionRows = (rep.conclusions || []).map((x) => `<div class="small"><span class="rs rs-${esc(x.status)}">${esc(RULE_STATUS[x.status] || x.status)}</span> ${esc(x.name)}：${esc(x.statement)}</div>`).join("");
-    if (box) box.innerHTML = `
-      <div class="section-block"><div class="section-label">程序重推 · ${esc(rep.meta?.engine || "engine")} ${esc(rep.meta?.version || "")}</div>
-        <div class="row wrap" style="gap:6px;margin-bottom:8px">${Object.entries(counts).map(([k, v]) => `<span class="rs rs-${esc(k)}">${esc(RULE_STATUS[k] || k)} ${v}</span>`).join("")}</div>
-        <div class="stack small">${conclusionRows || `<div class="muted">本次无结论条目。</div>`}</div>
-      </div>
-      <div class="section-block"><div class="section-label">未决</div><div class="stack small">${(rep.unresolved || []).map((u) => `<div>· ${esc(u.item)}：${esc(u.reason)}</div>`).join("") || `<div class="muted">无。</div>`}</div></div>
-      <p class="small muted">原断与程序要素并列展示，不做自动等价；一致、分歧与无法解释由研究者判断。</p>`;
+    const now = new Date();
+    state.caseRuns[id] = {
+      engine: rep.meta?.engine, version: rep.meta?.version, counts,
+      conclusions: rep.conclusions || [], unresolved: rep.unresolved || [],
+      at: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`,
+    };
+    renderCaseInspector(c);
     toast("引擎重推完成");
   } catch (e) {
     if (box) box.innerHTML = `<div class="pending-box small">重推失败：${esc(e.message)}</div>`;
   }
+}
+
+function saveCaseVerdict(id) {
+  const tags = [...document.querySelectorAll('#case-verdict input[type="checkbox"]:checked')].map((x) => x.value);
+  const note = $("#case-verdict-note")?.value || "";
+  const now = new Date();
+  state.caseVerdicts[id] = {
+    tags, note,
+    saved_at: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`,
+  };
+  try { localStorage.setItem("yuanhai.case_verdicts", JSON.stringify(state.caseVerdicts)); } catch {}
+  const c = (state.kbCases || []).find((x) => x.id === id);
+  if (c) renderCaseInspector(c);
+  toast("裁决已保存（本地）");
 }
 
 /* ---------- algorithms ---------- */
@@ -1041,7 +1135,9 @@ function renderProgress() {
   };
   const research = st.research || { chapters: 0, by_status: {}, passages: 0, algorithms: 0, cases: 0 };
   const byStatus = research.by_status || {};
-  const researched = Object.entries(byStatus).reduce((n, [k, v]) => k === "未研究" ? n : n + v, 0);
+  const researched = research.studied ?? Object.entries(byStatus)
+    .filter(([k]) => ["已算法化", "部分算法化", "已研究"].includes(k))
+    .reduce((n, [, v]) => n + v, 0);
   const openIssues = [
     `${byStatus["未研究"] || 0} 条研究条目未研究`,
     `${byStatus["争议"] || 0} 条存在原文争议`,
@@ -1054,7 +1150,7 @@ function renderProgress() {
   const kbChapters = Object.entries(state.kbIndex?.chapters || {})
     .filter(([, c]) => c.status !== "未研究")
     .sort((a, b) => {
-      const order = { "已算法化": 0, "部分算法化": 1, "已研究": 2, "争议": 3 };
+      const order = { "已算法化": 0, "部分算法化": 1, "已研究": 2, "争议": 3, "暂不可算法化": 4 };
       return (order[a[1].status] ?? 9) - (order[b[1].status] ?? 9) || a[0].localeCompare(b[0]);
     });
   $("#main").innerHTML = `
@@ -1115,6 +1211,7 @@ function kbStatusClass(s) {
   if (s === "争议") return "conflict";
   if (s === "部分算法化") return "indeterminate";
   if (s === "已研究") return "not_triggered";
+  if (s === "暂不可算法化") return "blocked";
   return "skipped";
 }
 
@@ -1159,6 +1256,13 @@ async function ensureKbMap() {
   catch { state.kbMap = { available: false }; }
 }
 
+async function ensureEditions() {
+  if (state.editionsLoaded) return;
+  state.editionsLoaded = true;
+  try { state.editions = await loadJSON("/api/kb/editions"); }
+  catch { state.editions = { available: false }; }
+}
+
 async function loadReportSample(kind) {
   state.reportLoading = true;
   state.reportError = null;
@@ -1200,6 +1304,7 @@ async function generateReportFromChart() {
     if (!res.ok) throw new Error(obj.error || `API ${res.status}`);
     state.report = obj;
     state.reportFilter = "all";
+    archiveReport(obj, state.reportSource, true);
   } catch (e) {
     state.reportError = "生成失败：" + e.message + "。可先查看协议样例；引擎接入后自动可用。";
   }
@@ -1218,13 +1323,16 @@ function renderReport() {
       if (state.route === "report") renderReport();
     });
   }
+  if (!state.kbMapLoaded) {
+    ensureKbMap().then(() => { if (state.route === "report") renderReport(); });
+  }
   const r = state.report;
   const engOk = !!state.reportMeta?.engine?.available;
   const kbOk = !!state.kbIndex?.available;
   $("#main").innerHTML = `
     <div class="page-head">
-      <div><div class="eyebrow">Protocol Report · v1</div><h1>推演报告</h1>
-        <p class="lede">按《渊海子平》研究层引擎协议渲染：四柱十神、逐规则 trace、citation 双向链接。未决与冲突按协议原样展示，不由页面补全为结论。</p></div>
+      <div><div class="eyebrow">Protocol Report · v1.1</div><h1>推演报告</h1>
+        <p class="lede">按《渊海子平》研究层引擎协议渲染：四柱十神、大运结构、逐规则 trace 与 citation 双向链接。未决与冲突按协议原样展示，不由页面补全为结论。</p></div>
       <div class="row wrap">
         <button class="btn small ${state.reportSource.startsWith("协议样例 · 出生") ? "primary" : ""}" data-report-sample="chart">出生排盘样例</button>
         <button class="btn small ${state.reportSource.startsWith("协议样例 · 原典") ? "primary" : ""}" data-report-sample="case">原典命例样例</button>
@@ -1252,6 +1360,7 @@ function renderReport() {
       state.reportSource = "导入报告 · " + file.name;
       state.reportError = null;
       state.reportFilter = "all";
+      archiveReport(obj, state.reportSource, true);
       renderReport();
     } catch (e) { toast("报告导入失败：" + e.message); }
   });
@@ -1260,6 +1369,21 @@ function renderReport() {
     renderReport();
   }));
   $$("[data-report-year]").forEach((b) => b.addEventListener("click", () => runYearCompare()));
+  $$("[data-report-save]").forEach((b) => b.addEventListener("click", () => {
+    if (!state.report) return;
+    archiveReport(state.report, state.reportSource || "手动存档");
+    renderReport();
+  }));
+  $$("[data-report-archive]").forEach((b) => b.addEventListener("click", () => {
+    const item = (state.reportArchive || []).find((x) => x.id === b.dataset.reportArchive);
+    if (!item || !item.report) return;
+    state.report = item.report;
+    state.reportSource = `本地档案 · ${item.saved_at}`;
+    state.reportError = null;
+    state.reportFilter = "all";
+    renderReport();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
 }
 
 async function runYearCompare() {
@@ -1314,8 +1438,159 @@ async function runYearCompare() {
   }
 }
 
+function hashText(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+
+function reportFingerprint(rep) {
+  const meta = rep.meta || {};
+  const rules = (rep.rules || []).map((x) => [x.rule_id, x.status, x.conclusion]);
+  return {
+    id: hashText(JSON.stringify({ input: rep.input, engine: meta.engine, version: meta.version, kb: meta.kb_batch, rules })),
+    rules_hash: hashText(JSON.stringify(rules)),
+  };
+}
+
+function archiveReport(rep, source, silent = false) {
+  if (!rep) return null;
+  const fp = reportFingerprint(rep);
+  const list = state.reportArchive || [];
+  if (list.some((x) => x.id === fp.id)) {
+    if (!silent) toast("该报告已在档案中");
+    return fp;
+  }
+  const now = new Date();
+  const pad = (x) => String(x).padStart(2, "0");
+  const item = {
+    id: fp.id,
+    rules_hash: fp.rules_hash,
+    saved_at: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`,
+    source,
+    engine: rep.meta?.engine,
+    version: rep.meta?.version,
+    kb_batch: rep.meta?.kb_batch,
+    generated: rep.meta?.generated,
+    rules: (rep.rules || []).length,
+    input: rep.input,
+    report: rep,
+  };
+  state.reportArchive = [item, ...list].slice(0, 10);
+  try { localStorage.setItem("yuanhai.report_archive", JSON.stringify(state.reportArchive)); } catch {}
+  if (!silent) toast("报告已存入档案");
+  return fp;
+}
+
+function renderReportArchiveSection() {
+  const list = state.reportArchive || [];
+  return `<section class="panel report-archive" style="margin-top:16px">
+    <div class="panel-head"><div class="panel-title">报告档案</div><span class="panel-note">${list.length} 条 · 保留最近 10 份</span></div>
+    ${list.length ? `<div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>存档时间</th><th>来源</th><th>引擎</th><th>KB 批次</th><th>规则</th><th>报告指纹</th><th></th></tr></thead><tbody>
+      ${list.map((x) => `<tr><td class="small">${esc(x.saved_at)}</td><td class="small">${esc(x.source || "")}</td><td class="small mono">${esc(x.engine || "")} ${esc(x.version || "")}</td><td class="small">${esc(x.kb_batch || "—")}</td><td class="small">${x.rules}</td><td class="mono small">${esc(x.id)}</td><td><button class="ref" data-report-archive="${esc(x.id)}">打开</button></td></tr>`).join("")}
+    </tbody></table></div>` : `<p class="small muted">尚无存档。生成或导入报告会自动存档，也可在报告头部手动存入。</p>`}
+    <p class="small muted" style="margin-top:8px">档案保存报告全文与规则版本指纹；重新打开的是生成时的结果，不随引擎更新重算。</p>
+  </section>`;
+}
+
+const STAGE_DEFS = [
+  { name: "排盘", ids: [] },
+  { name: "十神", ids: ["R-SS-01"] },
+  { name: "神煞", ids: ["R-SZ-01"] },
+  { name: "月令提纲", ids: ["R-YL-01"] },
+  { name: "月令司权", ids: ["R-AD-01"] },
+  { name: "岁运", ids: ["R-DY-01", "R-TS-01", "R-ZT-01"] },
+  { name: "用神/制化", ids: ["R-YS-01"] },
+  { name: "从格", ids: ["R-CG-01"] },
+  { name: "格局生死", ids: ["R-GJ-01"] },
+  { name: "六亲", ids: ["R-LQ-01"] },
+  { name: "疾病/性情", ids: ["R-BN-01"] },
+  { name: "女命取象", ids: ["R-NV-01"], when: (r) => r.input?.gender === "F" },
+  { name: "旺衰", ids: null, note: "尚无独立旺衰规则；仅 R-BN-01 提供启发式倾向" },
+];
+
+function combinedStatus(ids, ruleMap) {
+  const present = ids.map((id) => ruleMap[id]).filter(Boolean);
+  if (!present.length) return null;
+  const rank = ["conflict", "blocked", "indeterminate", "triggered", "not_triggered", "skipped"];
+  for (const s of rank) if (present.some((r) => r.status === s)) return s;
+  return present[0].status;
+}
+
+function renderReportStages(r) {
+  const ruleMap = Object.fromEntries((r.rules || []).map((x) => [x.rule_id, x]));
+  return `<section class="panel stage-panel" style="margin-top:14px">
+    <div class="panel-head"><div class="panel-title">推演层状态</div><span class="panel-note">按本报告规则实际状态，不补写未实现层</span></div>
+    <div class="stage-strip">${STAGE_DEFS.filter((s) => !s.when || s.when(r)).map((s) => {
+      if (!s.ids) return `<div class="stage off" title="${esc(s.note || "")}"><span class="stage-name">${esc(s.name)}</span><span class="stage-state">未实现</span></div>`;
+      if (!s.ids.length) return `<div class="stage on"><span class="stage-name">${esc(s.name)}</span><span class="stage-state">已计算</span></div>`;
+      const st = combinedStatus(s.ids, ruleMap);
+      if (!st) return `<div class="stage off"><span class="stage-name">${esc(s.name)}</span><span class="stage-state">未输出</span></div>`;
+      return `<button class="stage st-${esc(st)}" data-rule-jump="${esc(s.ids[0])}" title="${esc(s.ids.join(" / "))}"><span class="stage-name">${esc(s.name)}</span><span class="stage-state">${esc(RULE_STATUS[st] || st)}</span></button>`;
+    }).join("")}</div>
+  </section>`;
+}
+
+function renderDayunPanel(dayun) {
+  const steps = dayun?.steps || [];
+  if (!steps.length) return "";
+  const start = dayun.start || {};
+  const cur = dayun.current_step;
+  return `<section class="panel" style="margin-top:16px">
+    <div class="panel-head"><div class="panel-title">大运结构</div><span class="panel-note">${start.direction === 1 ? "顺行" : "逆行"} · 起运 ${esc(start.start_age_desc || "—")}</span></div>
+    <div class="dayun-strip">${steps.map((s) => `<div class="dayun-step ${cur && cur.index === s.index ? "current" : ""}" title="${esc((s.jie_mu || []).join("；"))}">
+      <div class="gz">${esc(s.ganzhi)}</div>
+      <div class="age">${Number(s.start_age).toFixed(1)}–${Number(s.end_age).toFixed(1)} 岁</div>
+      ${(s.jie_mu || []).length ? `<div class="jie">接木</div>` : ""}
+    </div>`).join("")}</div>
+    <div class="kv-grid small" style="margin-top:10px">
+      <div><span>方向口径</span><strong>${esc(start.direction_rule || "—")}</strong></div>
+      <div><span>起运折除</span><strong>${esc(start.method_note || "—")}</strong></div>
+      <div><span>锚点</span><strong>${esc(start.anchor || "—")} · ${esc(start.days ?? "—")} 日</strong></div>
+    </div>
+    ${steps.some((s) => (s.jie_mu || []).length) ? `<p class="small muted" style="margin-top:8px">接木提示：${steps.filter((s) => (s.jie_mu || []).length).map((s) => `${esc(s.ganzhi)}（${esc(s.jie_mu.join("；"))}）`).join(" · ")}</p>` : ""}
+  </section>`;
+}
+
+function renderRuleRelationGraph(r) {
+  const rules = r.rules || [];
+  if (rules.length < 2) return "";
+  const n = rules.length, cx = 380, cy = 175, R = 122;
+  const nodes = rules.map((rule, i) => {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n;
+    return { rule, x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) };
+  });
+  const edges = [];
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const a = rules[i], b = rules[j];
+      const sharedAlg = (a.algorithm_ids || []).filter((x) => (b.algorithm_ids || []).includes(x));
+      const sharedPas = (a.passage_ids || []).filter((x) => (b.passage_ids || []).includes(x));
+      const weight = sharedAlg.length * 2 + sharedPas.length;
+      if (weight > 0) edges.push({ a: nodes[i], b: nodes[j], weight, sharedAlg, sharedPas });
+    }
+  }
+  const statusName = { triggered: "已触发", not_triggered: "未触发", indeterminate: "欠定", conflict: "冲突", blocked: "挂起", skipped: "缺输入" };
+  return `<section class="panel" style="margin-top:16px">
+    <div class="panel-head"><div class="panel-title">规则关联</div><span class="panel-note">${edges.length} 条共享依据连线 · 非因果</span></div>
+    <div class="rule-graph"><svg viewBox="0 0 760 350" role="img" aria-label="规则共享依据关系图">
+      ${edges.map((e) => `<line x1="${e.a.x.toFixed(1)}" y1="${e.a.y.toFixed(1)}" x2="${e.b.x.toFixed(1)}" y2="${e.b.y.toFixed(1)}" stroke="#b9ae9c" stroke-width="1" opacity="${Math.min(0.75, 0.18 + e.weight * 0.1)}"><title>共享算法 ${e.sharedAlg.length} / 篇章 ${e.sharedPas.length}</title></line>`).join("")}
+      ${nodes.map(({ rule, x, y }) => `<g class="rr-node rr-${esc(rule.status)}" data-rule-jump="${esc(rule.rule_id)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
+        <circle r="17"></circle>
+        <text class="rr-id" y="3.5" text-anchor="middle">${esc(rule.rule_id.replace("R-", ""))}</text>
+        <text class="rr-label" y="32" text-anchor="middle">${esc((rule.name || "").slice(0, 10))}</text>
+        <title>${esc(rule.name)} · ${esc(statusName[rule.status] || rule.status)}</title></g>`).join("")}
+    </svg></div>
+    <p class="small muted" style="margin-top:6px">连线表示两条规则共享算法 ID 或篇章引证，仅用于发现依据重叠，不代表因果影响；引擎未提供规则间因果字段。</p>
+  </section>`;
+}
+
 function renderReportBody(r) {
   const meta = r.meta || {};
+  const fp = reportFingerprint(r);
   return `
     <section class="panel report-meta">
       <div class="panel-head" style="padding:0 0 10px;border-bottom:1px solid var(--line)">
@@ -1334,11 +1609,18 @@ function renderReportBody(r) {
         <span class="small muted">同盘换流年，比较规则状态与结论；未实现层不生成结果</span>
       </div>
       <div id="year-result"></div>` : ""}
+      <div class="row wrap small mono faint" style="margin-top:10px;gap:14px">
+        <span>报告指纹 ${esc(fp.id)}</span>
+        <span>规则集 ${esc(fp.rules_hash)}</span>
+        <button class="text-btn" data-report-save>存入档案</button>
+      </div>
     </section>
+    ${renderReportStages(r)}
     <section class="panel" style="margin-top:14px">
       <div class="panel-head"><div class="panel-title">四柱 · 十神 · 藏干</div><span class="panel-note">日主 ${esc(r.chart?.day_master?.stem || "")} · ${esc(r.chart?.day_master?.element || "")}</span></div>
       ${renderReportPillars(r.chart || {})}
     </section>
+    ${renderDayunPanel(r.dayun)}
     <div class="report-grid" style="margin-top:16px">
       ${renderProfilePanel(r.chart?.static)}
       ${renderOfficerPanel(r.chart?.static)}
@@ -1348,10 +1630,12 @@ function renderReportBody(r) {
       ${renderZhihuaPanel(r.chart?.zhihua_candidates)}
     </div>
     ${renderConclusions(r)}
+    ${renderRuleRelationGraph(r)}
     ${renderRuleTimeline(r)}
     ${renderConflicts(r)}
     ${renderUnresolved(r)}
     ${renderCitationIndex(r)}
+    ${renderReportArchiveSection()}
     ${renderReportDisclaimers(meta)}
   `;
 }
@@ -1537,8 +1821,10 @@ function renderRuleCard(rule) {
         <div class="check-body"><div>${esc(c.result)}</div><div class="check-ev small">${linkifyRefs(c.evidence)}</div></div>
       </div>`).join("")}</div>
     <div class="rule-conclusion"><span class="section-label">结论</span><p>${esc(rule.conclusion || "—")}</p></div>
-    ${(rule.citations || []).length ? `<div class="rule-cites"><div class="section-label">引证</div>${rule.citations.map((c) => `
-      <blockquote class="cite"><p>${esc(c.quote || "")}</p><button class="ref" data-passage="${esc(c.passage_id)}">${esc(c.passage_id)}</button></blockquote>`).join("")}</div>` : ""}
+    ${(rule.citations || []).length ? `<div class="rule-cites"><div class="section-label">引证</div>${rule.citations.map((c) => {
+      const loc = state.kbMap?.passages?.[c.passage_id];
+      return `<blockquote class="cite"><p>${esc(c.quote || "")}</p><button class="ref" data-passage="${esc(c.passage_id)}">${esc(c.passage_id)}</button>${loc ? `<button class="ref" style="margin-left:8px" data-read-anchor="${esc(loc.chapter)}:${esc(loc.paragraph)}">原文</button>` : ""}</blockquote>`;
+    }).join("")}</div>` : ""}
     ${(rule.conflicts || []).length ? `<div class="rule-conflicts"><div class="section-label">原文冲突 · 并列不裁决</div>${rule.conflicts.map(renderConflict).join("")}</div>` : ""}
     ${rule.notes ? `<p class="small muted rule-notes">备注：${esc(rule.notes)}</p>` : ""}
   </article>`;
@@ -1621,6 +1907,41 @@ function renderReportDisclaimers(meta) {
     ${list.map((d) => `<p class="small muted">${esc(d)}</p>`).join("")}
     ${meta.engine ? `<p class="small faint mono">${esc(meta.engine)} v${esc(meta.version)} · ${esc(meta.kb_batch || "")} · ${esc(meta.generated || "")}</p>` : ""}
   </section>`;
+}
+
+async function openEditions(chapterId) {
+  openInspector("edition", "底本与校勘", `<div class="pending-box small">正在读取底本清单…</div>`);
+  await ensureEditions();
+  await ensureKbIndex();
+  const data = state.editions || {};
+  const m = data.manifest || {};
+  const editions = m.editions || [];
+  const base = editions.find((x) => x.role === "底本") || editions[0];
+  const others = editions.filter((x) => x !== base);
+  const pids = state.kbMap?.chapters?.[chapterId] || [];
+  const issues = (m.divergence_known || []).filter((x) =>
+    pids.some((p) => String(x.locator || "").startsWith(p)));
+  const algIds = [...new Set(pids.flatMap((p) => state.kbMap?.passages?.[p]?.algorithm_ids || []))].sort();
+  const algRows = algIds.map((id) => ({ id, ...(state.kbIndex?.algorithms?.[id] || {}) }));
+  const body = !data.available ? `<div class="pending-box small"><strong>底本与校勘数据未接入。</strong> 仅显示当前转录文本，不补写版本信息。</div>` : `
+    <p class="small muted">当前阅读篇 ${esc(chapterId)}。以下为 Claude 校勘登记；未取得正文的对校本只标状态，不生成异文。</p>
+    ${base ? `<div class="section-block"><div class="section-label">底本 ${esc(base.id)}</div>
+      <div class="section-body small"><strong>${esc(base.title)}</strong> · ${esc(base.source)} · oldid ${esc(base.oldid)} · ${esc(base.rev_timestamp)} · ${esc(base.license)}</div>
+      ${(base.quality_flags || []).length ? `<div class="section-label" style="margin-top:10px">质量标记</div><div class="stack small">${base.quality_flags.map((x) => `<div>· ${esc(x)}</div>`).join("")}</div>` : ""}
+      ${(base.known_gaps || []).length ? `<details class="fold" style="margin-top:8px"><summary>已知缺篇/缺口 · ${base.known_gaps.length}</summary><div class="stack small" style="margin-top:6px">${base.known_gaps.map((x) => `<div>· ${esc(x)}</div>`).join("")}</div></details>` : ""}
+    </div>` : ""}
+    ${others.length ? `<div class="section-block"><div class="section-label">对校本候选</div><div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>ID</th><th>版本</th><th>状态</th></tr></thead><tbody>${others.map((e) => `<tr><td class="mono small">${esc(e.id)}</td><td class="small">${esc(e.title)}<div class="faint">${esc(e.source || "")} ${esc(e.ident || e.chapters || "")}</div></td><td class="small">${esc(e.status || "")}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
+    <div class="section-block"><div class="section-label">本篇已知异文/争议</div>
+      ${issues.length ? `<div class="stack small">${issues.map((x) => `<div class="ambiguity"><strong>${esc(x.locator)}</strong><div>${esc(x.issue)}</div>${pids.filter((p) => String(x.locator).startsWith(p)).map((p) => `<button class="ref" data-passage="${esc(p)}">${esc(p)}</button>`).join(" ")}</div>`).join("")}</div>` : `<div class="small muted">本篇未登记具体异文。底本 A 的缺篇与讹字风险见上方质量标记。</div>`}
+    </div>
+    <div class="section-block"><div class="section-label">算法受影响范围</div>
+      ${algRows.length ? `<div class="stack small">${algRows.map((a) => `<div class="row" style="gap:8px;align-items:center"><button class="ref" data-kb-alg="${esc(a.id)}">${esc(a.id)}</button><span>${esc(a.name || "")}</span><span class="rs rs-${kbStatusClass(a.status)}">${esc(a.status || "未研究")}</span></div>`).join("")}</div>` : `<div class="small muted">本篇未关联研究层算法。</div>`}
+      <p class="small muted" style="margin:6px 0 0">仅列原典研究层已登记的关联算法；实际触发状态以推演报告为准。</p>
+    </div>
+    ${m.collation_plan ? `<div class="section-block"><div class="section-label">校勘计划</div><div class="stack small">${Object.entries(m.collation_plan).map(([k, v]) => `<div><span class="faint">${esc(k)}</span> ${esc(v)}</div>`).join("")}</div></div>` : ""}
+    <p class="small muted">异文正文尚未取得，暂不能做逐字对照与高亮；待 B3 影印本或点校本接入后扩展。</p>
+  `;
+  $("#inspector-body").innerHTML = body;
 }
 
 function reverseRulesBlock(pid) {
@@ -1756,7 +2077,20 @@ const COMPARE_STATUS = {
   settled: "已解释",
   context_dependent: "条件依赖",
 };
+const DIFF_KIND = {
+  calendar: "历法口径",
+  theory: "命理算法",
+  text: "文本/底本",
+  metric: "统计口径",
+  terminology: "术语命名",
+  implementation: "工程实现",
+};
 const LEVEL_CLASS = { "强": "strong", "中": "mid", "弱": "weak", "不适用": "na" };
+
+function kindChip(kind) {
+  if (!kind) return "";
+  return `<span class="diff-kind dk-${esc(kind)}">${esc(DIFF_KIND[kind] || kind)}</span>`;
+}
 
 function evidenceChip(code) {
   const codes = Array.isArray(code) ? [...new Set(code)] : [code];
@@ -1794,7 +2128,7 @@ function renderCompare() {
       <div><div class="eyebrow">Comparative Study</div><h1>对照研究</h1>
         <p class="lede">同一原文、同一理论、同一命盘在不同研究体系中的表达。展示条件、依据与分歧位置，不裁决谁对谁错；未运行的算法不伪造结果。</p></div>
       <div class="row wrap">
-        <span class="chip ${claude.present ? "jade" : "gold"}">Claude 对照数据 ${claude.present ? "已接入" : "待接入"}</span>
+        <span class="chip ${claude.present ? "jade" : "gold"}">Claude 对照 ${claude.present ? `${claude.externals || 0} 档案 / ${claude.divergences || 0} 分歧` : "待接入"}</span>
         <span class="chip">${esc(meta.generated || "—")}</span>
       </div>
     </div>
@@ -1803,7 +2137,7 @@ function renderCompare() {
     </div>
     ${state.compareError ? `<div class="pending-box" style="margin-bottom:14px">${esc(state.compareError)} <button class="btn small" data-compare-retry style="margin-left:10px">重试</button></div>` : ""}
     ${renderCompareBody(c)}
-    ${!claude.present ? `<div class="pending-box small" style="margin-top:16px">Claude 结构化对照数据尚未写入。契约字段：<span class="mono">projects / texts / algorithms / charts / versions</span>；写入 <span class="mono">yuanhai/comparisons/comparisons.json</span> 后自动并入本页，无需改前端。</div>` : ""}
+    ${!claude.present ? `<div class="pending-box small" style="margin-top:16px">Claude 对照数据尚未接入。读取 <span class="mono">yuanhai/comparison/externals.json</span> 与 <span class="mono">divergences.json</span>；只读合并，不改前端。</div>` : ""}
     <p class="small muted" style="margin-top:18px">${esc(meta.note || "")}</p>
   `;
   $$("[data-compare-mode]").forEach((b) => b.addEventListener("click", () => {
@@ -1812,6 +2146,10 @@ function renderCompare() {
   }));
   $$("[data-compare-chart]").forEach((b) => b.addEventListener("click", () => {
     state.compareChart = b.dataset.compareChart;
+    renderCompare();
+  }));
+  $$("[data-div-filter]").forEach((b) => b.addEventListener("click", () => {
+    state.compareDivFilter = b.dataset.divFilter;
     renderCompare();
   }));
 }
@@ -1827,7 +2165,10 @@ function renderCompareBody(c) {
 function renderCompareOverview(c) {
   const st = state.stats || {};
   const reading = st.reading, research = st.research;
-  const researched = research ? Object.entries(research.by_status || {}).reduce((n, [k, v]) => k === "未研究" ? n : n + v, 0) : null;
+  const researched = research ? (research.studied ??
+    Object.entries(research.by_status || {})
+      .filter(([k]) => ["已算法化", "部分算法化", "已研究"].includes(k))
+      .reduce((n, [, v]) => n + v, 0)) : null;
   const projects = (c.projects || []).map((p) => {
     if (p.id !== "yuanhai" || !reading || !research) return p;
     return { ...p, scale: `阅读层 ${reading.chapters} 篇 / ${reading.paragraphs} 段；研究层 ${research.chapters} 条目 / ${researched} 已研究；${research.algorithms} 算法 / ${research.cases} 命例` };
@@ -1874,8 +2215,28 @@ function renderCompareOverview(c) {
         </tr>`).join("")}</tbody>
       </table></div>
     </section>
+    ${renderClaudeExternals(c)}
     ${renderEvidenceLegend(c)}
   `;
+}
+
+function renderClaudeExternals(c) {
+  const cl = c.claude || {};
+  const ext = cl.externals || [];
+  if (!ext.length) return "";
+  return `<section class="panel" style="margin-top:16px">
+    <div class="panel-head"><div class="panel-title">Claude 外部研究档案</div><span class="panel-note">${ext.length} 项 · ${esc(cl.updated || "")} · 只读</span></div>
+    <div class="compare-table-wrap"><table class="compare-table">
+      <thead><tr><th>项目</th><th>版本 / 证据</th><th>取得材料与限制</th><th>与我方印证 / 分歧</th></tr></thead>
+      <tbody>${ext.map((x) => `<tr>
+        <td><strong>${esc(x.name)}</strong><div class="small faint">${x.url ? `<a class="source-ref" href="${esc(x.url)}" target="_blank" rel="noreferrer">仓库/来源 ↗</a>` : ""}</div></td>
+        <td class="small">${esc(x.version || "—")}<div class="small muted" style="margin-top:4px">${esc(x.evidence_level || "")}</div></td>
+        <td class="small">${(x.obtained || []).slice(0, 2).map((o) => `<div>· ${esc(o)}</div>`).join("")}${(x.inaccessible || []).length ? `<div class="faint" style="margin-top:4px">未取得：${x.inaccessible.slice(0, 2).map(esc).join("；")}</div>` : ""}</td>
+        <td class="small">${(x.alignment_with_yuanhai || []).slice(0, 2).map((o) => `<div>· ${esc(o)}</div>`).join("") || `<span class="faint">—</span>`}</td>
+      </tr>`).join("")}</tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">Claude 档案记录材料取得范围与证据等级；本平台的实际运行/页面体验结果见上方项目档案，两者不互相替代。</p>
+  </section>`;
 }
 
 function renderEvidenceLegend(c) {
@@ -1894,7 +2255,7 @@ function renderCompareTexts(c) {
     <article class="compare-item panel">
       <header class="compare-item-head">
         <div><div class="eyebrow">${esc(t.id)}</div><h2>${esc(t.topic)}</h2><p class="small muted">${esc(t.source || "")}</p></div>
-        ${compareStatusChip(t.status)}
+        <div class="row" style="gap:6px">${kindChip(t.kind)}${compareStatusChip(t.status)}</div>
       </header>
       <div class="position-grid">${(t.positions || []).map((p) => `
         <div class="position">
@@ -1914,7 +2275,7 @@ function renderCompareAlgorithms(c) {
       <header class="compare-item-head">
         <div><div class="eyebrow">${esc(a.id)}</div><h2>${esc(a.topic)}</h2>
           <p class="small muted">同一输入：${esc(a.same_input || "—")}</p></div>
-        ${compareStatusChip(a.status)}
+        <div class="row" style="gap:6px">${kindChip(a.kind)}${compareStatusChip(a.status)}</div>
       </header>
       <div class="position-grid">${(a.positions || []).map((p) => `
         <div class="position">
@@ -1925,7 +2286,63 @@ function renderCompareAlgorithms(c) {
       ${(a.conditions || []).length ? `<div class="reason-block"><span class="section-label">条件差异</span><div class="stack small">${a.conditions.map((x) => `<div>· ${esc(x)}</div>`).join("")}</div></div>` : ""}
       <div class="reason-block"><span class="section-label">为什么不同</span><p class="small">${esc(a.why)}</p></div>
       <div class="reason-block decision"><span class="section-label">本平台处理</span><p class="small">${esc(a.our_decision)}</p></div>
-    </article>`).join("") || `<div class="pending-box">尚未接入算法对照条目。</div>`}</div>`;
+    </article>`).join("") || `<div class="pending-box">尚未接入算法对照条目。</div>`}</div>
+    ${renderClaudeDivergences(c)}`;
+}
+
+function divCategory(s) {
+  const t = s || "";
+  if (t.startsWith("双方皆可")) return "双方皆可";
+  if (t.startsWith("我方修正")) return "我方修正";
+  if (t.includes("他方可疑")) return "他方可疑";
+  if (t.startsWith("暂无法确定")) return "暂无法确定";
+  if (t.includes("后世对照")) return "后世对照不入规则";
+  return "其他";
+}
+
+function adjudicationChip(s) {
+  const cat = divCategory(s);
+  const cls = { "双方皆可": "adj-ok", "我方修正": "adj-fix", "他方可疑": "adj-doubt", "暂无法确定": "adj-unknown", "后世对照不入规则": "adj-later" }[cat] || "adj-unknown";
+  return `<span class="adj ${cls}" title="${esc(s)}">${esc(s)}</span>`;
+}
+
+function renderClaudeDivergences(c) {
+  const cl = c.claude || {};
+  const list = cl.divergences || [];
+  if (!list.length) return "";
+  const counts = {};
+  for (const d of list) counts[divCategory(d.adjudication)] = (counts[divCategory(d.adjudication)] || 0) + 1;
+  const cats = ["all", ...Object.keys(counts)];
+  const filtered = state.compareDivFilter === "all" ? list : list.filter((d) => divCategory(d.adjudication) === state.compareDivFilter);
+  return `<section class="panel" style="margin-top:18px">
+    <div class="panel-head"><div class="panel-title">Claude 理论分歧记录</div><span class="panel-note">${list.length} 条 · ${esc(cl.updated || "")} · 只读</span></div>
+    <div class="filterbar" style="margin-top:0">${cats.map((k) => `<button class="chip clickable ${state.compareDivFilter === k ? "active" : ""}" data-div-filter="${esc(k)}">${k === "all" ? `全部 ${list.length}` : `${esc(k)} ${counts[k]}`}</button>`).join("")}</div>
+    <div class="stack-lg" style="margin-top:12px">${filtered.map(renderClaudeDivergence).join("") || `<p class="small muted">该类别下没有记录。</p>`}</div>
+  </section>`;
+}
+
+function renderClaudeDivergence(d) {
+  return `<article class="compare-item panel">
+    <header class="compare-item-head">
+      <div><div class="eyebrow">${esc(d.id)}</div><h2>${esc(d.topic)}</h2>
+        <div class="row wrap small" style="gap:4px 10px;margin-top:4px">${(d.related || []).map((r) => /YH-|C-YH-/.test(r) ? linkifyRefs(r) : `<span class="mono faint">${esc(r)}</span>`).join(" ")}</div></div>
+      <div class="row" style="gap:6px;flex-wrap:wrap">${d.source_tier ? `<span class="chip">${esc(d.source_tier)}</span>` : ""}${adjudicationChip(d.adjudication)}</div>
+    </header>
+    <div class="position-grid">
+      <div class="position"><div class="row" style="gap:6px;align-items:center"><strong class="small">我方</strong><span class="ev ev-actual_data">规则库</span></div>
+        <p class="small" style="margin:6px 0">${esc(d.mine?.claim || "")}</p>
+        <div class="small">${(d.mine?.citations || []).map((x) => linkifyRefs(x)).join("<br>")}</div></div>
+      <div class="position"><div class="row" style="gap:6px;align-items:center"><strong class="small">对方</strong><span class="ev ev-source_analysis">对照库</span></div>
+        <p class="small" style="margin:6px 0">${esc(d.theirs?.claim || "")}</p>
+        <div class="small faint">${esc(d.theirs?.source || "")}</div></div>
+    </div>
+    <div class="compare-grid-2" style="margin-top:12px">
+      <div class="reason-block" style="border-top:0;margin-top:0;padding-top:0"><span class="section-label">同一输入</span><p class="small">${esc(d.same_input || "—")}</p></div>
+      <div class="reason-block" style="border-top:0;margin-top:0;padding-top:0"><span class="section-label">不同输出</span><p class="small">${esc(d.different_output || "—")}</p></div>
+    </div>
+    <div class="reason-block"><span class="section-label">原因</span><p class="small">${esc(d.cause || "")}</p></div>
+    <div class="reason-block decision"><span class="section-label">裁决与影响</span><p class="small">${esc(d.adjudication || "")}</p><p class="small muted">${esc(d.impact || "")}</p></div>
+  </article>`;
 }
 
 function renderCompareCharts(c) {
@@ -1957,7 +2374,7 @@ function renderCompareCharts(c) {
       <div class="panel-head"><div class="panel-title">分歧定位</div><span class="panel-note">展示条件与依据，不裁决</span></div>
       <div class="stack">${(chart.divergences || []).map((d) => `
         <div class="divergence">
-          <div class="row" style="gap:8px;align-items:center"><strong class="small">${esc(d.field)}</strong>${compareStatusChip(d.status)}</div>
+          <div class="row" style="gap:8px;align-items:center"><strong class="small">${esc(d.field)}</strong>${kindChip(d.kind)}${compareStatusChip(d.status)}</div>
           <div class="div-values">${Object.entries(d.values || {}).map(([k, v]) => `<span><em>${esc(k)}</em>${esc(v)}</span>`).join("")}</div>
           <p class="small" style="margin:6px 0 0"><span class="faint">原因：</span>${esc(d.cause)}</p>
           ${d.condition ? `<p class="small faint" style="margin:2px 0 0">条件：${esc(d.condition)}</p>` : ""}
@@ -1970,12 +2387,16 @@ function renderCompareVersions(c) {
   const cur = v.current || {};
   const st = state.stats || {};
   const research = st.research || {};
-  const researched = Object.entries(research.by_status || {}).reduce((n, [k, val]) => k === "未研究" ? n : n + val, 0);
+  const researched = research.studied ?? Object.entries(research.by_status || {})
+    .filter(([k]) => ["已算法化", "部分算法化", "已研究"].includes(k))
+    .reduce((n, [, val]) => n + val, 0);
   const rows = [
     ["引擎", "yuanhai-subping"],
     ["版本", st.engine?.version || cur.version || "—"],
     ["KB 批次", cur.kb_batch || "—"],
     ["协议", st.protocol?.version ? `DeepSeek 接口协议 ${st.protocol.version}` : (cur.protocol || "—")],
+    ["数据来源", st.data_source === "snapshot" ? "只读快照" : "实时研究区"],
+    ["快照时间", st.snapshot?.generated || "—"],
     ["规则", st.engine?.rules ?? cur.rules ?? "—"],
     ["研究层算法", research.algorithms ?? cur.algorithms ?? "—"],
     ["原典命例", research.cases ?? cur.cases ?? "—"],
@@ -1988,12 +2409,23 @@ function renderCompareVersions(c) {
         ${rows.map(([k, val]) => `<div><span>${esc(k)}</span><strong>${esc(val)}</strong></div>`).join("")}
       </div>
     </section>
+    ${st.snapshot ? `<section class="panel" style="margin-top:16px">
+      <div class="panel-head"><div class="panel-title">研究数据快照</div><span class="panel-note">只读 · ${esc(st.snapshot.generated || "—")}</span></div>
+      <div class="kv-grid" style="margin-top:8px">
+        <div><span>来源</span><strong>${esc(st.snapshot.source?.label || "—")}</strong></div>
+        <div><span>分支 / 提交</span><strong>${esc(st.snapshot.source?.git_branch || "—")} · ${esc(st.snapshot.source?.git_commit || "—")}</strong></div>
+        <div><span>引擎</span><strong>${esc(st.snapshot.engine?.version || "—")}</strong></div>
+        <div><span>数据</span><strong>${esc(`${st.snapshot.counts?.chapters ?? "—"} 篇 / ${st.snapshot.counts?.passages ?? "—"} 记录 / ${st.snapshot.counts?.algorithms ?? "—"} 算法 / ${st.snapshot.counts?.cases ?? "—"} 命例`)}</strong></div>
+      </div>
+      ${(st.snapshot.skipped || []).length ? `<p class="small muted" style="margin-top:8px">同步跳过：${st.snapshot.skipped.map((x) => `${esc(x.file)}（${esc(x.error)}）`).join("；")}</p>` : ""}
+      <p class="small muted" style="margin:6px 0 0">${esc(st.snapshot.note || "")}</p>
+    </section>` : ""}
     <section class="panel" style="margin-top:16px">
       <div class="panel-head"><div class="panel-title">版本快照与算法变化</div><span class="panel-note">${(v.snapshots || []).length} 快照 · ${(v.changes || []).length} 变化</span></div>
       ${(v.snapshots || []).length || (v.changes || []).length ? `
         <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>版本</th><th>算法/规则</th><th>变化</th><th>证据</th></tr></thead><tbody>
           ${(v.changes || []).map((x) => `<tr><td class="mono small">${esc(x.version || "—")}</td><td class="small">${esc(x.algorithm || x.rule || "—")}</td><td class="small">${esc(x.change || "—")}</td><td>${evidenceChip(x.evidence || "pending")}</td></tr>`).join("")}
-        </tbody></table></div>` : `<div class="pending-box"><strong>尚无版本化快照。</strong> ${esc(v.note || "")}</div>`}
+        </tbody></table></div>` : `<div class="pending-box"><strong>尚无版本化变更记录。</strong> ${esc(v.note || "")}</div>`}
     </section>
     <section class="panel" style="margin-top:16px">
       <div class="panel-head"><div class="panel-title">对照研究未决清单</div><span class="panel-note">${(c.unresolved || []).length} 条</span></div>
@@ -2045,7 +2477,7 @@ let inspectorTimer = null;
 function openInspector(kind, title, body) {
   clearTimeout(inspectorTimer);
   state.lastFocus = document.activeElement;
-  $("#inspector-eyebrow").textContent = { knowledge: "知识库", rule: "规则执行", algorithm: "算法", example: "命例", passage: "原典引证" }[kind] || "详情";
+  $("#inspector-eyebrow").textContent = { knowledge: "知识库", rule: "规则执行", algorithm: "算法", example: "命例", passage: "原典引证", edition: "底本与校勘" }[kind] || "详情";
   $("#inspector-title").textContent = title;
   $("#inspector-body").innerHTML = body;
   $("#inspector").hidden = false;

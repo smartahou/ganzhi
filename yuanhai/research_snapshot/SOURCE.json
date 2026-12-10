@@ -1,0 +1,31 @@
+{
+ "schema": "yuanhai-research-snapshot/1",
+ "generated": "2026-12-10 21:15:58",
+ "source": {
+  "kind": "sibling",
+  "label": "ganzhi-yuanhai/yuanhai",
+  "git_branch": "yuanhai-subping",
+  "git_commit": "4f0ee8b",
+  "git_dirty": true
+ },
+ "counts": {
+  "chapters": 85,
+  "passages": 55,
+  "algorithms": 18,
+  "cases": 18,
+  "externals": 7,
+  "divergences": 12
+ },
+ "engine": {
+  "version": "0.1.0",
+  "files": 17
+ },
+ "files": 36,
+ "skipped": [
+  {
+   "file": "kb/algorithms/p4.json",
+   "error": "Expecting ',' delimiter: line 50 column 49 (char 2802)"
+  }
+ ],
+ "note": "只读快照；服务端优先实时工作区，缺失时回退本快照。"
+}

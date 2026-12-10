@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "yuanhai/kb/schema.json",
+  "title": "渊海子平专项知识库记录",
+  "description": "两类记录：passage（篇章研究记录）与 algorithm（算法规范）。所有判断必须标注证据层级（原文/推导/归纳/假说/通行）。",
+  "definitions": {
+    "evidence_level": {
+      "type": "string",
+      "enum": ["原文", "推导", "归纳", "假说", "通行"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["未研究", "研究中", "已研究", "已算法化", "部分算法化", "争议", "暂不可算法化"]
+    },
+    "locator": {
+      "type": "object",
+      "required": ["edition", "section"],
+      "properties": {
+        "edition": {"type": "string", "description": "底本/对校本 id，见 sources/MANIFEST.json"},
+        "section": {"type": "string", "description": "章节定位，如 ws:12 或 inline_after:2"},
+        "quote_anchor": {"type": ["string", "null"], "description": "引用段首句，供程序定位"}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": ["text", "level"],
+      "properties": {
+        "text": {"type": "string"},
+        "level": {"$ref": "#/definitions/evidence_level"},
+        "basis": {"type": ["string", "null"], "description": "推导/归纳/假说所依据的原文段或理由"}
+      }
+    },
+    "passage_record": {
+      "type": "object",
+      "required": ["id", "chapter_id", "title", "locator", "original_text", "status"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^YH-P-[0-9]{3}$"},
+        "chapter_id": {"type": "string", "pattern": "^YH-P-[0-9]{3}$"},
+        "title": {"type": "string"},
+        "title_note": {"type": ["string", "null"]},
+        "locator": {"$ref": "#/definitions/locator"},
+        "original_text": {"type": "array", "items": {"type": "string"}, "description": "底本原文，按段存储，异体字与讹字原样保留"},
+        "text_issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "detail"],
+            "properties": {
+              "type": {"type": "string", "enum": ["讹字", "脱文", "衍文", "倒文", "异文候选", "篇题残缺"]},
+              "detail": {"type": "string"},
+              "resolution": {"type": ["string", "null"], "description": "处置：保留原样/存疑待校/取某读"}
+            }
+          }
+        },
+        "modern_reading": {"type": "string", "description": "现代解读（白话），不得掺入他典规则"},
+        "divination_semantics": {"type": "string", "description": "术数含义：该篇在体系中的功能与信息角色"},
+        "applicability": {"type": "string", "description": "适用条件与作用范围"},
+        "claims": {"type": "array", "items": {"$ref": "#/definitions/claim"}, "description": "逐条判断及其证据层级"},
+        "cross_references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["target", "relation"],
+            "properties": {
+              "target": {"type": "string", "description": "YH-P-### / YH-A-### / 命例 id"},
+              "relation": {"type": "string", "enum": ["引证", "被引证", "定义来源", "应用示例", "前提", "矛盾", "补充"]}
+            }
+          }
+        },
+        "ambiguities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["issue", "options", "adjudication"],
+            "properties": {
+              "issue": {"type": "string"},
+              "options": {"type": "array", "items": {"type": "string"}},
+              "adjudication": {"type": "string", "description": "处置结论：取某说/并列保存/挂起待校"}
+            }
+          }
+        },
+        "algorithm_ids": {"type": "array", "items": {"type": "string"}},
+        "case_ids": {"type": "array", "items": {"type": "string"}},
+        "status": {"$ref": "#/definitions/status"}
+      }
+    },
+    "algorithm_spec": {
+      "type": "object",
+      "required": ["id", "name", "chapter_ids", "statement_original", "formalization_level", "inputs", "outputs", "procedure", "status"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^YH-A-[0-9]{3}$"},
+        "name": {"type": "string"},
+        "chapter_ids": {"type": "array", "items": {"type": "string"}},
+        "statement_original": {"type": "string", "description": "原文引证（含出处定位）"},
+        "formalization_level": {"$ref": "#/definitions/evidence_level"},
+        "rationale": {"type": "string", "description": "解读与算法化理由"},
+        "inputs": {"type": "array", "items": {"type": "string"}},
+        "preconditions": {"type": "array", "items": {"type": "string"}},
+        "scope": {"type": "string", "description": "作用对象与作用范围"},
+        "procedure": {"type": "array", "items": {"type": "string"}},
+        "outputs": {"type": "array", "items": {"type": "string"}},
+        "exceptions": {"type": "array", "items": {"type": "string"}, "description": "例外条款"},
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["with", "issue", "adjudication"],
+            "properties": {
+              "with": {"type": "string"},
+              "issue": {"type": "string"},
+              "adjudication": {"type": "string"}
+            }
+          }
+        },
+        "uncertainty": {"type": "string"},
+        "implementation": {
+          "type": "object",
+          "properties": {
+            "module": {"type": "string"},
+            "entry": {"type": "string"}
+          }
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["case", "expect"],
+            "properties": {
+              "case": {"type": "string"},
+              "expect": {"type": "string"}
+            }
+          }
+        },
+        "status": {"$ref": "#/definitions/status"}
+      }
+    }
+  },
+  "oneOf": [
+    {"$ref": "#/definitions/passage_record"},
+    {"$ref": "#/definitions/algorithm_spec"}
+  ]
+}

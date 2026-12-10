@@ -1,0 +1,20 @@
+{
+  "schema": "yuanhai-comparison-divergence-record/1",
+  "id": "DIV-005",
+  "topic": "六亲配属：子女口径",
+  "related": ["YH-P-032", "YH-A-018"],
+  "mine": {
+    "claim": "渊海总篇：七杀=男、正官=女（按十神性别，男女通用）；偏财=父/妾；正财=妻；正印=正母、偏印=偏母。",
+    "citations": ["YH-P-032"]
+  },
+  "theirs": {
+    "claim": "yueyuan R1：男命官杀=子女、女命食伤=子女；财=妻（不分正偏）；财=父印=母不分男女。",
+    "source": "EXT-YUEYUAN references/liuqin.md"
+  },
+  "same_input": "乙日盘：偏财→我方‘父/妾’，yueyuan‘妻（男命）’；七杀→我方‘子’，yueyuan‘子女’。",
+  "different_output": "同一十神分派不同。",
+  "cause": "yueyuan 为现代通行改写（按命主性别），渊海按十神性别。",
+  "adjudication": "后世对照不入规则",
+  "source_tier": "后世对照",
+  "impact": "引擎以渊海口径为准，现代口径仅对照显示（YH-A-018 对照标记）。"
+}

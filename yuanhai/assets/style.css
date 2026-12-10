@@ -573,6 +573,38 @@ p { margin: 0 0 12px; }
 .report-disclaimers p { margin: 4px 0; }
 .year-compare { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
 .para.flash { background: var(--gold-soft); transition: background .3s; }
+.stage-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 8px; }
+.stage { border: 1px solid var(--line); background: var(--paper); padding: 8px 10px; text-align: left; display: flex; flex-direction: column; gap: 3px; }
+.stage .stage-name { font-size: 12px; }
+.stage .stage-state { font-size: 10px; color: var(--muted); }
+.stage.on .stage-state { color: var(--jade); }
+.stage.off { opacity: .55; border-style: dotted; }
+.stage.st-triggered { border-color: var(--ink); box-shadow: inset 2px 0 0 var(--ink); }
+.stage.st-blocked { border-style: dashed; }
+.stage.st-conflict { border-color: var(--danger); }
+.stage.st-indeterminate { border-color: var(--gold); }
+.dayun-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.dayun-step { min-width: 88px; border: 1px solid var(--line); background: var(--paper); padding: 8px 10px; }
+.dayun-step.current { background: var(--gold-soft); border-color: var(--gold); }
+.dayun-step .gz { font-family: var(--serif); font-size: 20px; }
+.dayun-step .age { font-size: 10px; color: var(--muted); }
+.dayun-step .jie { font-size: 9px; color: var(--gold); margin-top: 2px; }
+.rule-graph svg { width: 100%; height: auto; display: block; }
+.rr-node { cursor: pointer; }
+.rr-node circle { fill: var(--paper); stroke: var(--line-strong); stroke-width: 1.2; }
+.rr-node.rr-triggered circle { fill: var(--ink); stroke: var(--ink); }
+.rr-node.rr-triggered .rr-id { fill: var(--paper-2); }
+.rr-node.rr-indeterminate circle { fill: var(--gold-soft); stroke: var(--gold); }
+.rr-node.rr-conflict circle { fill: var(--paper); stroke: var(--danger); stroke-width: 2; }
+.rr-node.rr-blocked circle { stroke-dasharray: 3 2; fill: var(--paper-2); }
+.rr-node.rr-not_triggered circle { fill: var(--paper-2); }
+.rr-node.rr-skipped circle { fill: var(--paper); stroke: var(--line); opacity: .7; }
+.rr-id { font-family: var(--mono); font-size: 9px; fill: var(--ink); }
+.rr-label { font-size: 9.5px; fill: var(--muted); }
+.rr-node:hover .rr-label { fill: var(--ink); }
+.verdict-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 12px; font-size: 12px; }
+.verdict-grid label { display: flex; align-items: center; gap: 6px; }
+#case-verdict-note { border: 1px solid var(--line-strong); background: var(--paper); padding: 8px 10px; font-family: var(--sans); font-size: 12px; resize: vertical; }
 
 /* compare · 外部项目与算法对照 */
 .segmented { display: inline-flex; border: 1px solid var(--line-strong); background: var(--paper-2); }
@@ -609,6 +641,18 @@ p { margin: 0 0 12px; }
 .ev-documentation { color: var(--gold); border-color: #ddccb0; background: var(--gold-soft); }
 .ev-actual_data { color: var(--accent); border-color: #dcc0b7; background: var(--accent-soft); }
 .ev-pending { color: var(--faint); border-style: dashed; }
+.diff-kind { font-size: 9.5px; padding: 1px 6px; border: 1px solid var(--line-strong); color: var(--muted); }
+.dk-calendar { color: var(--blue); border-color: #c3d0dc; background: var(--blue-soft); }
+.dk-theory { color: var(--accent); border-color: #dcc0b7; background: var(--accent-soft); }
+.dk-text { color: var(--gold); border-color: #ddccb0; background: var(--gold-soft); }
+.dk-metric { color: var(--jade); border-color: #b7cfc5; background: var(--jade-soft); }
+.dk-terminology { color: var(--muted); }
+.adj { font-size: 10px; padding: 1px 7px; border: 1px solid var(--line-strong); }
+.adj-ok { color: var(--jade); border-color: #b7cfc5; background: var(--jade-soft); }
+.adj-fix { color: var(--gold); border-color: #ddccb0; background: var(--gold-soft); }
+.adj-doubt { color: var(--danger); border-color: var(--danger); }
+.adj-unknown { color: var(--muted); border-style: dashed; }
+.adj-later { color: var(--faint); border-style: dotted; }
 .cmp-status { display: inline-block; font-size: 10px; padding: 1px 7px; border: 1px solid var(--line); color: var(--muted); }
 .cmp-status.st-open { color: var(--danger); border-color: var(--danger); }
 .cmp-status.st-pending { color: var(--faint); border-style: dashed; }

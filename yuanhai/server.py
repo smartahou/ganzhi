@@ -8,6 +8,7 @@
   `baseline` and judgment rules remain `pending`.
 """
 import glob
+import hashlib
 import json
 import os
 import re
@@ -24,6 +25,8 @@ REPO_ROOT = os.path.dirname(ROOT)
 # 并行开发约定：Claude 的独立 worktree 与本模块同级（可被环境变量覆盖）。
 SIBLING_ROOT = os.environ.get("YUANHAI_SIBLING_ROOT",
                               os.path.join(os.path.dirname(REPO_ROOT), "ganzhi-yuanhai"))
+# 独立部署回退：tools/sync_research_snapshot.py 生成的只读快照（含 yuanhai/ 包结构）。
+SNAPSHOT_ROOT = os.path.join(ROOT, "research_snapshot")
 sys.path.insert(0, ROOT)
 try:
     import sxtwl
@@ -236,9 +239,11 @@ def try_claude(payload):
 # ---------- DeepSeek 协议 v1：报告引擎 / 知识库 / 样例 ----------
 
 def protocol_dir():
-    for d in (os.path.join(SIBLING_ROOT, "yuanhai", "protocol"),
-              os.path.join(ROOT, "protocol")):
-        if os.path.isdir(d):
+    for d in (os.environ.get("YUANHAI_PROTOCOL_DIR"),
+              os.path.join(SIBLING_ROOT, "yuanhai", "protocol"),
+              os.path.join(ROOT, "protocol"),
+              os.path.join(SNAPSHOT_ROOT, "yuanhai", "protocol")):
+        if d and os.path.isdir(d):
             return d
     return None
 
@@ -246,10 +251,31 @@ def protocol_dir():
 def kb_dir():
     for d in (os.environ.get("YUANHAI_KB_DIR"),
               os.path.join(ROOT, "kb"),
-              os.path.join(SIBLING_ROOT, "yuanhai", "kb")):
+              os.path.join(SIBLING_ROOT, "yuanhai", "kb"),
+              os.path.join(SNAPSHOT_ROOT, "yuanhai", "kb")):
         if d and os.path.isdir(d):
             return d
     return None
+
+
+def load_json(path, default=None):
+    """容错读取并行工作区的 JSON；半写文件跳过并记录，不中断请求。"""
+    if not path or not os.path.exists(path):
+        return default
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError) as exc:
+        sys.stderr.write("skip unreadable json: %s (%s)\n" % (path, exc))
+        return default
+
+
+def is_under(path, root):
+    try:
+        return os.path.commonpath([os.path.abspath(path), os.path.abspath(root)]) == \
+            os.path.abspath(root)
+    except ValueError:
+        return False
 
 
 _KB_CACHE = {"key": None, "index": None}
@@ -266,36 +292,36 @@ def kb_index():
         return _KB_CACHE["index"]
     passages, algorithms, chapters = {}, {}, {}
     for f in files:
-        with open(f, encoding="utf-8") as fh:
-            data = json.load(fh)
+        data = load_json(f, {}) or {}
         for rec in data.get("records", []):
             passages[rec["id"]] = rec
         for rec in data.get("algorithms", []):
             algorithms[rec["id"]] = rec
     chap_file = os.path.join(base, "chapters.json")
-    if os.path.exists(chap_file):
-        with open(chap_file, encoding="utf-8") as fh:
-            for rec in json.load(fh).get("chapters", []):
-                chapters[rec["id"]] = rec
+    for rec in (load_json(chap_file, {}) or {}).get("chapters", []):
+        chapters[rec["id"]] = rec
     index = {"passages": passages, "algorithms": algorithms,
              "chapters": chapters, "dir": base}
     _KB_CACHE.update(key=key, index=index)
     return index
 
 
-_ENGINE = {"checked": False, "module": None, "root": None, "rules": None}
+_ENGINE = {"checked": False, "module": None, "root": None, "rules": None, "rule_ids": None}
 
 
-def engine_rule_count(eng):
+def engine_rule_info(eng):
     if _ENGINE["rules"] is not None:
-        return _ENGINE["rules"]
+        return _ENGINE["rules"], _ENGINE["rule_ids"] or []
     try:
         rep = eng.analyze(1990, 5, 20, 14, 30, gender="M", name=None, liunian_year=2026)
-        _ENGINE["rules"] = len(rep.get("rules", []))
+        rules = rep.get("rules", [])
+        _ENGINE["rules"] = len(rules)
+        _ENGINE["rule_ids"] = [r.get("rule_id") for r in rules]
     except Exception:
         traceback.print_exc()
         _ENGINE["rules"] = 0
-    return _ENGINE["rules"]
+        _ENGINE["rule_ids"] = []
+    return _ENGINE["rules"], _ENGINE["rule_ids"]
 
 
 def protocol_engine():
@@ -303,7 +329,7 @@ def protocol_engine():
     if _ENGINE["checked"]:
         return _ENGINE["module"]
     _ENGINE["checked"] = True
-    roots = [os.environ.get("YUANHAI_ENGINE_ROOT"), REPO_ROOT, SIBLING_ROOT]
+    roots = [os.environ.get("YUANHAI_ENGINE_ROOT"), REPO_ROOT, SIBLING_ROOT, SNAPSHOT_ROOT]
     for root in roots:
         if not root or not os.path.isdir(os.path.join(root, "yuanhai", "engine")):
             continue
@@ -314,6 +340,16 @@ def protocol_engine():
             if hasattr(eng, "analyze"):
                 _ENGINE.update(module=eng, root=root)
                 break
+        except Exception:
+            traceback.print_exc()
+    if _ENGINE["module"] is None and os.path.isdir(os.path.join(ROOT, "engine")):
+        # 合并/独立部署布局：engine/ 与 server.py 同级
+        if ROOT not in sys.path:
+            sys.path.insert(0, ROOT)
+        try:
+            from engine import engine as eng
+            if hasattr(eng, "analyze"):
+                _ENGINE.update(module=eng, root=ROOT)
         except Exception:
             traceback.print_exc()
     return _ENGINE["module"]
@@ -370,7 +406,7 @@ _MAP_CACHE = {"key": None, "data": None}
 
 
 def passage_map():
-    """将 KB 篇章记录的原文与阅读层段落做去标点精确锚定。"""
+    """将 KB 篇章记录的原文与阅读层段落做去标点锚定（精确 + 6-gram 近似）。"""
     idx = kb_index()
     corpus_path = os.path.join(ROOT, "data", "corpus.json")
     if not idx or not os.path.exists(corpus_path):
@@ -380,114 +416,273 @@ def passage_map():
         return _MAP_CACHE["data"]
     with open(corpus_path, encoding="utf-8") as fh:
         corpus = json.load(fh)
-    pnorm, owner = {}, {}
+    ctext, cranges, owner = {}, {}, {}
+    para_exact = {}
+    gram_index = {}
     for ch in corpus.get("chapters", []):
+        cid = ch["id"]
+        parts, ranges, pos = [], [], 0
         for p in ch.get("paragraphs", []):
-            pnorm[p["id"]] = normalize_text(p.get("text", ""))
-            owner[p["id"]] = ch["id"]
+            n = normalize_text(p.get("text", ""))
+            ranges.append((pos, pos + len(n), p["id"]))
+            owner[p["id"]] = cid
+            para_exact.setdefault(n, []).append(p["id"])
+            parts.append(n)
+            pos += len(n)
+            grams = set(n[i:i + 6] for i in range(max(0, len(n) - 5)))
+            for g in grams:
+                gram_index.setdefault(g, set()).add(p["id"])
+        ctext[cid] = "".join(parts)
+        cranges[cid] = ranges
+
+    def locate(window):
+        for cid, full in ctext.items():
+            at = full.find(window)
+            if at >= 0:
+                for start, end, pid in cranges[cid]:
+                    if start <= at < end:
+                        return cid, pid
+        return None
+
     mapping, by_chapter = {}, {}
     for pid, rec in idx["passages"].items():
         texts = [t for t in rec.get("original_text", []) if t]
         if not texts:
             continue
-        longest = max(texts, key=len)
-        n = normalize_text(longest)
-        if len(n) < 16:
-            continue
         windows = []
-        for start in (0, max(0, len(n) // 2 - 20), max(0, len(n) - 40)):
-            w = n[start:start + 40]
-            if len(w) >= 16 and w not in windows:
-                windows.append(w)
-        found = None
+        for t in texts:
+            n = normalize_text(t)
+            for start in (0, max(0, len(n) // 2 - 18), max(0, len(n) - 36)):
+                w = n[start:start + 36]
+                if len(w) >= 18 and w not in windows:
+                    windows.append(w)
+        found, method, score = None, None, None
         for w in windows:
-            for para_id, pn in pnorm.items():
-                if w in pn:
-                    found = para_id
-                    break
-            if found:
+            hit = locate(w)
+            if hit:
+                found, method, score = hit, "exact", 1.0
                 break
+        if not found:
+            # 短句型记录（如「正气官星。财官两旺。」逐条列举）无 36 字窗口，按段落全等匹配。
+            for t in texts[:6]:
+                n = normalize_text(t)
+                cand = para_exact.get(n) if len(n) >= 2 else None
+                if cand and len(cand) == 1:
+                    found, method, score = (owner[cand[0]], cand[0]), "phrase", 1.0
+                    break
+        if not found:
+            target = set()
+            for t in texts:
+                n = normalize_text(t)
+                target.update(n[i:i + 6] for i in range(max(0, len(n) - 5)))
+            scores = Counter()
+            for g in target:
+                for para in gram_index.get(g, ()):
+                    scores[para] += 1
+            if scores and target:
+                para, shared = scores.most_common(1)[0]
+                ratio = shared / len(target)
+                if shared >= 10 and ratio >= 0.5:
+                    found, method, score = (owner[para], para), "fuzzy", round(ratio, 2)
         if found:
+            cid, para = found
             mapping[pid] = {
-                "paragraph": found,
-                "chapter": owner[found],
+                "paragraph": para,
+                "chapter": cid,
                 "title": rec.get("title"),
                 "status": rec.get("status"),
-                "quote": longest[:80],
+                "algorithm_ids": rec.get("algorithm_ids", []),
+                "quote": max(texts, key=len)[:80],
+                "method": method,
+                "score": score,
             }
-            by_chapter.setdefault(owner[found], []).append(pid)
+            by_chapter.setdefault(cid, []).append(pid)
     data = {"available": True, "passages": mapping, "chapters": by_chapter,
-            "method": "原文 NFKC 归一、去标点后取 40 字窗口精确匹配"}
+            "method": "原文 NFKC 归一、去标点；先 36 字精确窗口，再短句逐段匹配，最后 6-gram 近似（仅定位，不作校勘结论）"}
     _MAP_CACHE.update(key=key, data=data)
     return data
 
 
 def compare_data():
-    """本地外部项目对照 + Claude 结构化对照（若已写入）。"""
-    base = {}
-    local = os.path.join(ROOT, "data", "comparisons.json")
-    if os.path.exists(local):
-        with open(local, encoding="utf-8") as fh:
-            base = json.load(fh)
-    claude_path = None
+    """本地外部项目对照 + Claude 外部档案与理论分歧（只读）。"""
+    base = load_json(os.path.join(ROOT, "data", "comparisons.json"), {}) or {}
+    claude_dirs = [os.environ.get("YUANHAI_COMPARISON_DIR"),
+                   os.path.join(SIBLING_ROOT, "yuanhai", "comparison"),
+                   os.path.join(ROOT, "comparison"),
+                   os.path.join(SNAPSHOT_ROOT, "yuanhai", "comparison")]
+    comparison_dir = next((d for d in claude_dirs if d and os.path.isdir(d)), None)
+    claude = {"externals": [], "divergences": [], "schema": None,
+              "updated": None, "paths": []}
+    if comparison_dir:
+        for name, key in (("externals.json", "externals"),
+                          ("divergences.json", "divergences")):
+            p = os.path.join(comparison_dir, name)
+            data = load_json(p)
+            if data:
+                claude[key] = data.get(key) or data.get("records") or []
+                claude["schema"] = data.get("schema") or claude["schema"]
+                claude["updated"] = data.get("updated") or claude["updated"]
+                claude["note"] = data.get("note")
+                claude["paths"].append(os.path.relpath(p, REPO_ROOT))
+    sample_record = None
+    for d in (protocol_dir(), os.path.join(ROOT, "protocol")):
+        p = os.path.join(d, "sample_comparison_record.json") if d else None
+        sample_record = load_json(p)
+        if sample_record:
+            break
+    claude["sample_record"] = sample_record
+    # 兼容旧版 comparisons.json 合并（若存在）
+    legacy_path = None
     for p in (os.environ.get("YUANHAI_COMPARE_FILE"),
               os.path.join(SIBLING_ROOT, "yuanhai", "comparisons", "comparisons.json"),
               os.path.join(SIBLING_ROOT, "yuanhai", "protocol", "comparisons.json"),
               os.path.join(ROOT, "data", "comparisons_claude.json")):
         if p and os.path.exists(p):
-            claude_path = p
+            legacy_path = p
             break
-    claude = None
-    if claude_path:
-        with open(claude_path, encoding="utf-8") as fh:
-            claude = json.load(fh)
-    if claude:
+    if legacy_path:
+        legacy = load_json(legacy_path, {}) or {}
         for key in ("projects", "texts", "algorithms", "charts"):
-            got = claude.get(key) or []
             seen = {x.get("id") for x in base.get(key, []) if isinstance(x, dict)}
             base.setdefault(key, [])
-            base[key].extend(x for x in got if isinstance(x, dict) and x.get("id") not in seen)
-        versions = claude.get("versions") or {}
+            base[key].extend(x for x in (legacy.get(key) or [])
+                             if isinstance(x, dict) and x.get("id") not in seen)
+        versions = legacy.get("versions") or {}
         base.setdefault("versions", {})
         for key in ("snapshots", "changes"):
             if versions.get(key):
                 base["versions"].setdefault(key, []).extend(versions[key])
-        if claude.get("unresolved"):
+        if legacy.get("unresolved"):
             base.setdefault("unresolved", [])
-            base["unresolved"].extend(claude["unresolved"])
+            base["unresolved"].extend(legacy["unresolved"])
+        claude["legacy_path"] = os.path.relpath(legacy_path, REPO_ROOT)
+    base["claude"] = claude
     base.setdefault("meta", {})
     base["meta"]["claude_comparison"] = {
-        "present": claude is not None,
-        "path": os.path.relpath(claude_path, REPO_ROOT) if claude_path else None,
+        "present": bool(claude["externals"] or claude["divergences"] or legacy_path),
+        "externals": len(claude["externals"]),
+        "divergences": len(claude["divergences"]),
+        "updated": claude["updated"],
+        "paths": claude["paths"],
     }
     return base
 
 
+def file_sha256(path):
+    if not path or not os.path.exists(path):
+        return None
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()[:16]
+
+
+def versions_data():
+    idx = kb_index()
+    corpus = os.path.join(ROOT, "data", "corpus.json")
+    eng = protocol_engine()
+    rules, rule_ids = engine_rule_info(eng) if eng else (0, [])
+    coverage = None
+    if idx:
+        module_root = os.path.dirname(idx["dir"])
+        p = os.path.join(module_root, "coverage", "coverage.json")
+        if os.path.exists(p):
+            coverage = load_json(p)
+    cmp_data = compare_data()
+    claude = cmp_data.get("claude", {})
+    case_count = 0
+    if idx:
+        case_file = os.path.join(idx["dir"], "cases", "cases.json")
+        case_count = len((load_json(case_file, {}) or {}).get("cases", []))
+    protocol_sample = None
+    for d in (protocol_dir(), os.path.join(ROOT, "protocol")):
+        if d and os.path.exists(os.path.join(d, "sample_report.json")):
+            protocol_sample = os.path.join(d, "sample_report.json")
+            break
+    return {
+        "generated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "protocol": {
+            "version": "v1.1",
+            "sample_report_sha256": file_sha256(protocol_sample),
+        },
+        "reading": {
+            "edition": "Wikisource oldid 2593607",
+            "corpus_sha256": file_sha256(corpus),
+        },
+        "research": {
+            "engine": {
+                "version": getattr(eng, "VERSION", None) if eng else None,
+                "rules": rules,
+                "rule_ids": rule_ids,
+                "root": _ENGINE.get("root"),
+            },
+            "kb": {
+                "updated": (coverage or {}).get("meta", {}).get("updated"),
+                "chapters": len(idx["chapters"]) if idx else 0,
+                "passages": len(idx["passages"]) if idx else 0,
+                "algorithms": len(idx["algorithms"]) if idx else 0,
+                "cases": case_count,
+                "by_status": (coverage or {}).get("summary", {}).get("status_counts"),
+                "coverage_sha256": file_sha256(os.path.join(os.path.dirname(idx["dir"]),
+                                                            "coverage", "coverage.json")) if idx else None,
+                "chapters_sha256": file_sha256(os.path.join(idx["dir"], "chapters.json")) if idx else None,
+            },
+            "comparison": {
+                "updated": claude.get("updated"),
+                "externals": len(claude.get("externals", [])),
+                "divergences": len(claude.get("divergences", [])),
+            },
+        },
+        "checkpoint": {
+            "mode": "read-only",
+            "sibling_root": SIBLING_ROOT,
+            "snapshot_root": SNAPSHOT_ROOT,
+            "kb_dir": kb_dir(),
+            "data_source": ("snapshot" if kb_dir() and is_under(kb_dir(), SNAPSHOT_ROOT)
+                            else "live"),
+            "snapshot": load_json(os.path.join(SNAPSHOT_ROOT, "SOURCE.json")),
+        },
+    }
+
+
+def editions_data():
+    """Claude 底本清单、对校本状态与已知异文。"""
+    candidates = []
+    if kb_dir():
+        candidates.append(os.path.join(os.path.dirname(kb_dir()), "sources", "MANIFEST.json"))
+    candidates.append(os.path.join(ROOT, "sources", "MANIFEST.json"))
+    for p in candidates:
+        data = load_json(p)
+        if data:
+            return {"available": True, "path": os.path.relpath(p, REPO_ROOT), "manifest": data}
+    return {"available": False, "manifest": None}
+
+
 def platform_stats():
     corpus_path = os.path.join(ROOT, "data", "corpus.json")
-    corpus = {}
-    if os.path.exists(corpus_path):
-        with open(corpus_path, encoding="utf-8") as fh:
-            corpus = json.load(fh)
+    corpus = load_json(corpus_path, {}) or {}
     chapters = corpus.get("chapters", [])
     idx = kb_index()
     research = {"chapters": 0, "by_status": {}, "passages": 0, "algorithms": 0, "cases": 0}
     kb_cases = []
     if idx:
         status = Counter(c.get("status", "未研究") for c in idx["chapters"].values())
+        studied = sum(status.get(k, 0) for k in ("已算法化", "部分算法化", "已研究"))
         research = {
             "chapters": len(idx["chapters"]),
             "by_status": dict(status),
+            "studied": studied,
+            "touched": len(idx["chapters"]) - status.get("未研究", 0),
             "passages": len(idx["passages"]),
             "algorithms": len(idx["algorithms"]),
             "cases": 0,
         }
         case_file = os.path.join(idx["dir"], "cases", "cases.json")
-        if os.path.exists(case_file):
-            with open(case_file, encoding="utf-8") as fh:
-                kb_cases = json.load(fh).get("cases", [])
-            research["cases"] = len(kb_cases)
+        kb_cases = (load_json(case_file, {}) or {}).get("cases", [])
+        research["cases"] = len(kb_cases)
     eng = protocol_engine()
+    rule_count, rule_ids = engine_rule_info(eng) if eng else (0, [])
     return {
         "reading": {
             "chapters": len(chapters),
@@ -500,9 +695,12 @@ def platform_stats():
         "engine": {
             "available": eng is not None,
             "version": getattr(eng, "VERSION", None) if eng else None,
-            "rules": engine_rule_count(eng) if eng else 0,
+            "rules": rule_count,
+            "rule_ids": rule_ids,
         },
-        "protocol": {"version": "v1", "samples": 2},
+        "protocol": {"version": "v1.1", "samples": 2},
+        "data_source": ("snapshot" if idx and is_under(idx["dir"], SNAPSHOT_ROOT) else "live"),
+        "snapshot": load_json(os.path.join(SNAPSHOT_ROOT, "SOURCE.json")),
         "cases": kb_cases,
     }
 
@@ -551,6 +749,10 @@ class Handler(SimpleHTTPRequestHandler):
                     return self._send(404, {"error": "样例不存在"})
                 with open(path, encoding="utf-8") as fh:
                     return self._send(200, json.load(fh))
+            if self.path.startswith("/api/versions"):
+                return self._send(200, versions_data())
+            if self.path.startswith("/api/kb/editions"):
+                return self._send(200, editions_data())
             if self.path.startswith("/api/stats"):
                 stats = platform_stats()
                 return self._send(200, stats)
@@ -563,9 +765,7 @@ class Handler(SimpleHTTPRequestHandler):
                 cases = []
                 if idx:
                     f = os.path.join(idx["dir"], "cases", "cases.json")
-                    if os.path.exists(f):
-                        with open(f, encoding="utf-8") as fh:
-                            cases = json.load(fh).get("cases", [])
+                    cases = (load_json(f, {}) or {}).get("cases", [])
                 return self._send(200, {"available": bool(cases), "cases": cases})
             if self.path.startswith("/api/kb/index"):
                 idx = kb_index()

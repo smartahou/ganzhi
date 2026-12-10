@@ -1,0 +1,216 @@
+{
+ "generated": "2026-12-10 21:22:25",
+ "mode": "read-only integration checkpoint",
+ "frontend_root": "c:\\projects\\ganzhi\\yuanhai",
+ "research_root": "c:\\projects\\ganzhi-yuanhai\\yuanhai",
+ "ok": true,
+ "checks": [
+  {
+   "check": "research_root",
+   "ok": true,
+   "detail": "c:\\projects\\ganzhi-yuanhai\\yuanhai",
+   "warn": false
+  },
+  {
+   "check": "file:kb\\chapters.json",
+   "ok": true,
+   "detail": "",
+   "warn": false
+  },
+  {
+   "check": "file:kb\\cases\\cases.json",
+   "ok": true,
+   "detail": "",
+   "warn": false
+  },
+  {
+   "check": "file:protocol\\deepseek_interface.md",
+   "ok": true,
+   "detail": "",
+   "warn": false
+  },
+  {
+   "check": "file:protocol\\sample_report.json",
+   "ok": true,
+   "detail": "",
+   "warn": false
+  },
+  {
+   "check": "file:protocol\\sample_case_report.json",
+   "ok": true,
+   "detail": "",
+   "warn": false
+  },
+  {
+   "check": "file:comparison\\externals.json",
+   "ok": true,
+   "detail": "",
+   "warn": false
+  },
+  {
+   "check": "file:comparison\\divergences.json",
+   "ok": true,
+   "detail": "",
+   "warn": false
+  },
+  {
+   "check": "file:engine\\engine.py",
+   "ok": true,
+   "detail": "",
+   "warn": false
+  },
+  {
+   "check": "json_parse",
+   "ok": false,
+   "detail": "跳过（并行写入未完成）: p4.json (Expecting ',' delimiter: line 50 column 49 (char 2802))",
+   "warn": true
+  },
+  {
+   "check": "unique_ids:passages",
+   "ok": true,
+   "detail": "55 条",
+   "warn": false
+  },
+  {
+   "check": "unique_ids:algorithms",
+   "ok": true,
+   "detail": "18 条",
+   "warn": false
+  },
+  {
+   "check": "unique_ids:cases",
+   "ok": true,
+   "detail": "18 条",
+   "warn": false
+  },
+  {
+   "check": "unique_ids:chapters",
+   "ok": true,
+   "detail": "85 条",
+   "warn": false
+  },
+  {
+   "check": "divergence_refs",
+   "ok": true,
+   "detail": "12 条记录",
+   "warn": false
+  },
+  {
+   "check": "passage_chapter_refs",
+   "ok": true,
+   "detail": "55 条记录",
+   "warn": false
+  },
+  {
+   "check": "count:chapters",
+   "ok": true,
+   "detail": "实际 85 / coverage 85",
+   "warn": false
+  },
+  {
+   "check": "count:passages",
+   "ok": false,
+   "detail": "实际 55 / coverage 33",
+   "warn": true
+  },
+  {
+   "check": "count:algorithms",
+   "ok": true,
+   "detail": "实际 18 / coverage 18",
+   "warn": false
+  },
+  {
+   "check": "count:cases",
+   "ok": true,
+   "detail": "实际 18 / coverage 18",
+   "warn": false
+  },
+  {
+   "check": "count:studied",
+   "ok": true,
+   "detail": "实际 30 / coverage 30",
+   "warn": false
+  },
+  {
+   "check": "protocol:status",
+   "ok": true,
+   "detail": "非法状态: ",
+   "warn": false
+  },
+  {
+   "check": "protocol:top_keys",
+   "ok": true,
+   "detail": "顶层字段",
+   "warn": false
+  },
+  {
+   "check": "protocol:dayun",
+   "ok": true,
+   "detail": "大运结构",
+   "warn": false
+  },
+  {
+   "check": "engine:rule_ids",
+   "ok": false,
+   "detail": "引擎 14 / 样例 9",
+   "warn": true
+  },
+  {
+   "check": "server:no_abs_path",
+   "ok": true,
+   "detail": "发现绝对路径: []",
+   "warn": false
+  },
+  {
+   "check": "deploy:snapshot",
+   "ok": true,
+   "detail": "快照 2026-12-10 21:15:58 · 36 文件",
+   "warn": false
+  }
+ ],
+ "warnings": [
+  {
+   "check": "json_parse",
+   "ok": false,
+   "detail": "跳过（并行写入未完成）: p4.json (Expecting ',' delimiter: line 50 column 49 (char 2802))",
+   "warn": true
+  },
+  {
+   "check": "count:passages",
+   "ok": false,
+   "detail": "实际 55 / coverage 33",
+   "warn": true
+  },
+  {
+   "check": "engine:rule_ids",
+   "ok": false,
+   "detail": "引擎 14 / 样例 9",
+   "warn": true
+  }
+ ],
+ "counts": {
+  "chapters": 85,
+  "studied": 30,
+  "passages": 55,
+  "algorithms": 18,
+  "cases": 18,
+  "externals": 7,
+  "divergences": 12,
+  "by_status": {
+   "已算法化": 14,
+   "争议": 1,
+   "已研究": 2,
+   "部分算法化": 14,
+   "暂不可算法化": 2,
+   "未研究": 52
+  }
+ },
+ "hashes": {
+  "coverage": "864d7d9886ee427f",
+  "chapters": "cb748c6e2782684d",
+  "sample_report": "352c062d17896e6a",
+  "corpus": "4466a3b58c2f1325",
+  "server": "b84e69d8af735122",
+  "engine": "a8cb4e208f27658d"
+ }
+}

@@ -1,0 +1,1294 @@
+{
+  "meta": {
+    "engine": "yuanhai-subping",
+    "version": "0.1.0",
+    "kb_batch": "P0",
+    "generated": "2026-12-10 18:50:12",
+    "disclaimers": [
+      "本报告仅执行《渊海子平》底本 A（维基文库转录本）已研究并算法化的条文；未覆盖条文明确列为未决。",
+      "十神/藏干/五行关系为原文算法；旺衰阈值、起运方向等标记为‘通行/推导’者非原文规则。",
+      "‘剋重者死’等极言仅作危急候选呈现，不作确定性生死判断。",
+      "原典命例复推只复现其推理要素，不复现其结论。"
+    ]
+  },
+  "input": {
+    "name": null,
+    "solar": {
+      "y": 1990,
+      "m": 5,
+      "d": 20,
+      "hour": 14,
+      "minute": 30,
+      "calendar": "推算格里历（输入口径）"
+    },
+    "gender": "M",
+    "liunian": {
+      "year": 2026,
+      "ganzhi": "丙午",
+      "note": "流年按立春为界之标称年干支（按年份索引）"
+    },
+    "conventions": {
+      "year_boundary": "立春（按节气时刻）",
+      "month_boundary": "十二节（按节气时刻）",
+      "day_boundary": "子初换日（23:00）",
+      "month_stem": "五虎遁（通行排盘法，非本书原文）",
+      "hour_stem": "五鼠遁（通行排盘法，非本书原文）",
+      "timezone": "北京时间（未作地方时差修正）"
+    },
+    "calendar_notes": [],
+    "jie_ctx": {
+      "prev_jie": {
+        "name": "立夏",
+        "jd": 2448017.608,
+        "datetime": "1990-05-06 02:35"
+      },
+      "next_jie": {
+        "name": "芒种",
+        "jd": 2448048.782,
+        "datetime": "1990-06-06 06:46"
+      }
+    }
+  },
+  "chart": {
+    "pillars": [
+      {
+        "position": "年",
+        "ganzhi": "庚午",
+        "stem": "庚",
+        "branch": "午",
+        "stem_element": "金",
+        "branch_element": "火",
+        "stem_ten_god": "正官",
+        "stem_ten_god_aliases": [
+          "禄马"
+        ],
+        "stem_is_day_master": false,
+        "hidden": [
+          {
+            "stem": "丁",
+            "qi": "本气",
+            "element": "火",
+            "ten_god": "食神",
+            "ten_god_aliases": [
+              "天厨",
+              "寿星"
+            ],
+            "qi_level": "原文（成员）/ 推导（位次）"
+          },
+          {
+            "stem": "己",
+            "qi": "中气",
+            "element": "土",
+            "ten_god": "偏财",
+            "ten_god_aliases": [],
+            "qi_level": "原文（成员）/ 推导（位次）"
+          }
+        ]
+      },
+      {
+        "position": "月",
+        "ganzhi": "辛巳",
+        "stem": "辛",
+        "branch": "巳",
+        "stem_element": "金",
+        "branch_element": "火",
+        "stem_ten_god": "偏官",
+        "stem_ten_god_aliases": [
+          "七杀",
+          "官鬼"
+        ],
+        "stem_is_day_master": false,
+        "hidden": [
+          {
+            "stem": "丙",
+            "qi": "本气",
+            "element": "火",
+            "ten_god": "伤官",
+            "ten_god_aliases": [
+              "小人",
+              "盗气"
+            ],
+            "qi_level": "原文（成员）/ 推导（位次）"
+          },
+          {
+            "stem": "庚",
+            "qi": "中气",
+            "element": "金",
+            "ten_god": "正官",
+            "ten_god_aliases": [
+              "禄马"
+            ],
+            "qi_level": "原文（成员）/ 推导（位次）"
+          },
+          {
+            "stem": "戊",
+            "qi": "余气",
+            "element": "土",
+            "ten_god": "正财",
+            "ten_god_aliases": [
+              "正妻"
+            ],
+            "qi_level": "原文（成员）/ 推导（位次）"
+          }
+        ]
+      },
+      {
+        "position": "日",
+        "ganzhi": "乙酉",
+        "stem": "乙",
+        "branch": "酉",
+        "stem_element": "木",
+        "branch_element": "金",
+        "stem_ten_god": "比肩",
+        "stem_ten_god_aliases": [
+          "兄弟",
+          "朋友"
+        ],
+        "stem_is_day_master": true,
+        "hidden": [
+          {
+            "stem": "辛",
+            "qi": "本气",
+            "element": "金",
+            "ten_god": "偏官",
+            "ten_god_aliases": [
+              "七杀",
+              "官鬼"
+            ],
+            "qi_level": "原文（成员）/ 推导（位次）"
+          }
+        ]
+      },
+      {
+        "position": "时",
+        "ganzhi": "癸未",
+        "stem": "癸",
+        "branch": "未",
+        "stem_element": "水",
+        "branch_element": "土",
+        "stem_ten_god": "偏印",
+        "stem_ten_god_aliases": [
+          "倒食",
+          "梟神"
+        ],
+        "stem_is_day_master": false,
+        "hidden": [
+          {
+            "stem": "己",
+            "qi": "本气",
+            "element": "土",
+            "ten_god": "偏财",
+            "ten_god_aliases": [],
+            "qi_level": "原文（成员）/ 推导（位次）"
+          },
+          {
+            "stem": "丁",
+            "qi": "中气",
+            "element": "火",
+            "ten_god": "食神",
+            "ten_god_aliases": [
+              "天厨",
+              "寿星"
+            ],
+            "qi_level": "原文（成员）/ 推导（位次）"
+          },
+          {
+            "stem": "乙",
+            "qi": "余气",
+            "element": "木",
+            "ten_god": "比肩",
+            "ten_god_aliases": [
+              "兄弟",
+              "朋友"
+            ],
+            "qi_level": "原文（成员）/ 推导（位次）"
+          }
+        ]
+      }
+    ],
+    "day_master": {
+      "stem": "乙",
+      "element": "木",
+      "polarity": "阴"
+    },
+    "wuxing": {
+      "raw_counts": {
+        "木": 2,
+        "火": 3,
+        "土": 3,
+        "金": 4,
+        "水": 1
+      },
+      "weighted_counts": {
+        "木": 1.5,
+        "火": 2.5,
+        "土": 2.0,
+        "金": 3.5,
+        "水": 1.0
+      },
+      "weight_note": "天干1.0、支本气1.0、中余气0.5（启发式，推导层，非原文）"
+    },
+    "zhihua_candidates": [
+      {
+        "template": "T4_KE_TA_YU_QIANG",
+        "center": "木",
+        "agent": "土",
+        "statement": "木能剋土，土重木折",
+        "level": "原文（命题）/ 触发阈值=推导"
+      },
+      {
+        "template": "T4_KE_TA_YU_QIANG",
+        "center": "火",
+        "agent": "金",
+        "statement": "火能剋金，金多火熄",
+        "level": "原文（命题）/ 触发阈值=推导"
+      },
+      {
+        "template": "T3_SHENG_TA_TAI_GUO",
+        "center": "土",
+        "agent": "金",
+        "statement": "土能生金，金多土变",
+        "level": "原文（命题）/ 触发阈值=推导"
+      },
+      {
+        "template": "T1_WANG_DE_ZHI",
+        "center": "金",
+        "agent": "火",
+        "statement": "金（加权3.5≥3.0）旺得火，方成器皿",
+        "level": "原文（命题）/ 旺衰阈值=推导"
+      },
+      {
+        "template": "T6_QIANG_DE_XIE",
+        "center": "金",
+        "agent": "水",
+        "statement": "金（加权3.5≥3.0）强得水，方挫其锋",
+        "level": "原文（命题）/ 旺衰阈值=推导"
+      },
+      {
+        "template": "T5_SHUAI_FENG_KE",
+        "center": "水",
+        "agent": "土",
+        "statement": "水（加权1.0≤1.0）衰遇土，必为淤塞",
+        "level": "原文（命题）/ 旺衰阈值=推导"
+      },
+      {
+        "template": "T2_LAI_SHENG_TAI_GUO",
+        "center": "水",
+        "agent": "金",
+        "statement": "水赖金生，金多水浊",
+        "level": "原文（命题）/ 触发阈值=推导"
+      },
+      {
+        "template": "T4_KE_TA_YU_QIANG",
+        "center": "水",
+        "agent": "火",
+        "statement": "水能剋火，火多水热",
+        "level": "原文（命题）/ 触发阈值=推导"
+      }
+    ],
+    "yang_ren": {
+      "day_stem": "乙",
+      "has_yang_ren": false,
+      "hits": [],
+      "day_ren": false,
+      "exception": null,
+      "yin_day_master_note": "五阴干无刃（原文）。"
+    },
+    "static": {
+      "profile": {
+        "counts": {
+          "正官": {
+            "stem": 1,
+            "hidden": 1,
+            "total": 2
+          },
+          "食神": {
+            "stem": 0,
+            "hidden": 2,
+            "total": 2
+          },
+          "偏财": {
+            "stem": 0,
+            "hidden": 2,
+            "total": 2
+          },
+          "偏官": {
+            "stem": 1,
+            "hidden": 1,
+            "total": 2
+          },
+          "伤官": {
+            "stem": 0,
+            "hidden": 1,
+            "total": 1
+          },
+          "正财": {
+            "stem": 0,
+            "hidden": 1,
+            "total": 1
+          },
+          "偏印": {
+            "stem": 1,
+            "hidden": 0,
+            "total": 1
+          },
+          "比肩": {
+            "stem": 0,
+            "hidden": 1,
+            "total": 1
+          }
+        },
+        "positions": {
+          "正官": [
+            {
+              "position": "年",
+              "where": "stem",
+              "stem": "庚",
+              "qi": null
+            },
+            {
+              "position": "月",
+              "where": "hidden",
+              "stem": "庚",
+              "qi": "中气"
+            }
+          ],
+          "食神": [
+            {
+              "position": "年",
+              "where": "hidden",
+              "stem": "丁",
+              "qi": "本气"
+            },
+            {
+              "position": "时",
+              "where": "hidden",
+              "stem": "丁",
+              "qi": "中气"
+            }
+          ],
+          "偏财": [
+            {
+              "position": "年",
+              "where": "hidden",
+              "stem": "己",
+              "qi": "中气"
+            },
+            {
+              "position": "时",
+              "where": "hidden",
+              "stem": "己",
+              "qi": "本气"
+            }
+          ],
+          "偏官": [
+            {
+              "position": "月",
+              "where": "stem",
+              "stem": "辛",
+              "qi": null
+            },
+            {
+              "position": "日",
+              "where": "hidden",
+              "stem": "辛",
+              "qi": "本气"
+            }
+          ],
+          "伤官": [
+            {
+              "position": "月",
+              "where": "hidden",
+              "stem": "丙",
+              "qi": "本气"
+            }
+          ],
+          "正财": [
+            {
+              "position": "月",
+              "where": "hidden",
+              "stem": "戊",
+              "qi": "余气"
+            }
+          ],
+          "偏印": [
+            {
+              "position": "时",
+              "where": "stem",
+              "stem": "癸",
+              "qi": null
+            }
+          ],
+          "比肩": [
+            {
+              "position": "时",
+              "where": "hidden",
+              "stem": "乙",
+              "qi": "余气"
+            }
+          ]
+        },
+        "stems": [
+          {
+            "position": "年",
+            "stem": "庚",
+            "ten_god": "正官",
+            "is_day_master": false
+          },
+          {
+            "position": "月",
+            "stem": "辛",
+            "ten_god": "偏官",
+            "is_day_master": false
+          },
+          {
+            "position": "日",
+            "stem": "乙",
+            "ten_god": "比肩",
+            "is_day_master": true
+          },
+          {
+            "position": "时",
+            "stem": "癸",
+            "ten_god": "偏印",
+            "is_day_master": false
+          }
+        ],
+        "category": {
+          "官杀": 4,
+          "食伤": 3,
+          "财": 3,
+          "印": 1,
+          "比劫": 1
+        }
+      },
+      "officer": {
+        "正官": 2,
+        "七杀": 2,
+        "正官可见": true,
+        "七杀可见": true,
+        "官星可见": true,
+        "正官位置": [
+          {
+            "position": "年",
+            "where": "stem",
+            "stem": "庚",
+            "qi": null
+          },
+          {
+            "position": "月",
+            "where": "hidden",
+            "stem": "庚",
+            "qi": "中气"
+          }
+        ],
+        "七杀位置": [
+          {
+            "position": "月",
+            "where": "stem",
+            "stem": "辛",
+            "qi": null
+          },
+          {
+            "position": "日",
+            "where": "hidden",
+            "stem": "辛",
+            "qi": "本气"
+          }
+        ]
+      },
+      "shang": {
+        "伤官存在": true,
+        "见正官": true,
+        "见七杀": true,
+        "伤官见官": true,
+        "伤尽_口径去正官": false,
+        "伤尽_口径去官杀": false,
+        "见财": true,
+        "伤官五行分区": "木火伤官",
+        "note": "‘伤尽’两口径并列；五行诗诀为本篇例外覆盖（火土宜尽/金水要见官等）。"
+      },
+      "mix": {
+        "正官": 2,
+        "七杀": 2,
+        "官杀合计": 4,
+        "分类": "官杀混杂",
+        "混杂": true,
+        "太过候选": true,
+        "阈值": 3,
+        "note": "‘太过’阈值=推导（默认官杀合计≥3处可见）；‘一位两官不妨’即纯官虽多不妨。"
+      },
+      "sha": {
+        "七杀存在": true,
+        "七杀位置": [
+          {
+            "position": "月",
+            "where": "stem",
+            "stem": "辛",
+            "qi": null
+          },
+          {
+            "position": "日",
+            "where": "hidden",
+            "stem": "辛",
+            "qi": "本气"
+          }
+        ],
+        "制伏要素": [
+          "食伤制杀",
+          "印化杀"
+        ],
+        "制伏数": 2,
+        "忌神": [
+          "财生杀（忌）"
+        ],
+        "合杀明细": [],
+        "制伏过度提示": false,
+        "note": "要素级输出，不落身旺衰与生死；‘制伏复行制伏运’之过度判断待岁运层。"
+      },
+      "hints": {
+        "hints": [
+          {
+            "kind": "tension",
+            "name": "财印并见",
+            "detail": "财篇‘财喜印’与印篇‘印畏财（贪财坏印）’两视角并存，未裁吉凶。",
+            "passages": [
+              "YH-P-016",
+              "YH-P-023"
+            ]
+          },
+          {
+            "kind": "tension",
+            "name": "食枭（倒食）并见",
+            "detail": "倒食夺食，断食生财之路（用食生财则破格；食为病则可制）。",
+            "passages": [
+              "YH-P-015",
+              "YH-P-024"
+            ]
+          },
+          {
+            "kind": "auspicious",
+            "name": "官印两全",
+            "detail": "官星生印、印生身，原文列为贵命结构（须身不弱、无伤官破印）。",
+            "passages": [
+              "YH-P-018",
+              "YH-P-023"
+            ]
+          },
+          {
+            "kind": "tension",
+            "name": "比劫夺财",
+            "detail": "比肩劫财分夺财星，财格忌比劫（偏财尤忌兄弟分夺）。",
+            "passages": [
+              "YH-P-016",
+              "YH-P-025"
+            ]
+          },
+          {
+            "kind": "dual",
+            "name": "财官双面",
+            "detail": "财能生官（贵），亦能盗财（身弱则财官交攻）。",
+            "passages": [
+              "YH-P-016",
+              "YH-P-017"
+            ]
+          },
+          {
+            "kind": "auspicious",
+            "name": "食神制杀",
+            "detail": "食神能制七杀（食先杀后为富贵，食神近杀为殃）。",
+            "passages": [
+              "YH-P-015",
+              "YH-P-019"
+            ]
+          },
+          {
+            "kind": "tension",
+            "name": "伤官见官",
+            "detail": "为祸百端；然诗诀五行有例外（金水要见官等）。",
+            "passages": [
+              "YH-P-013"
+            ]
+          }
+        ],
+        "note": "元素级提示，非格局成败结论。"
+      }
+    }
+  },
+  "dayun": {
+    "start": {
+      "direction": 1,
+      "direction_rule": "通行排盘法：阳年男/阴年女顺行，阴年男/阳年女逆行（非本书原文）",
+      "anchor": "距下一节（芒种）",
+      "days": 16.678,
+      "start_age_years": 5.559,
+      "start_age_desc": "5岁7个月（按三日为年折算）",
+      "method_note": "起运折除：三日为年（原文）；方向为通行排盘法（非原文）"
+    },
+    "steps": [
+      {
+        "index": 1,
+        "ganzhi": "壬午",
+        "start_age": 5.559,
+        "end_age": 15.559,
+        "jie_mu": null
+      },
+      {
+        "index": 2,
+        "ganzhi": "癸未",
+        "start_age": 15.559,
+        "end_age": 25.559,
+        "jie_mu": null
+      },
+      {
+        "index": 3,
+        "ganzhi": "甲申",
+        "start_age": 25.559,
+        "end_age": 35.559,
+        "jie_mu": [
+          "转角接木（未→申）",
+          "干支接木（癸→甲，出癸入甲之类）"
+        ]
+      },
+      {
+        "index": 4,
+        "ganzhi": "乙酉",
+        "start_age": 35.559,
+        "end_age": 45.559,
+        "jie_mu": null
+      },
+      {
+        "index": 5,
+        "ganzhi": "丙戌",
+        "start_age": 45.559,
+        "end_age": 55.559,
+        "jie_mu": null
+      },
+      {
+        "index": 6,
+        "ganzhi": "丁亥",
+        "start_age": 55.559,
+        "end_age": 65.559,
+        "jie_mu": [
+          "转角接木（戌→亥）"
+        ]
+      },
+      {
+        "index": 7,
+        "ganzhi": "戊子",
+        "start_age": 65.559,
+        "end_age": 75.559,
+        "jie_mu": null
+      },
+      {
+        "index": 8,
+        "ganzhi": "己丑",
+        "start_age": 75.559,
+        "end_age": 85.559,
+        "jie_mu": null
+      },
+      {
+        "index": 9,
+        "ganzhi": "庚寅",
+        "start_age": 85.559,
+        "end_age": 95.559,
+        "jie_mu": [
+          "转角接木（丑→寅）"
+        ]
+      },
+      {
+        "index": 10,
+        "ganzhi": "辛卯",
+        "start_age": 95.559,
+        "end_age": 105.559,
+        "jie_mu": null
+      }
+    ],
+    "current_step": {
+      "index": 4,
+      "ganzhi": "乙酉",
+      "start_age": 35.559,
+      "end_age": 45.559,
+      "jie_mu": null
+    }
+  },
+  "rules": [
+    {
+      "rule_id": "R-AD-01",
+      "name": "月令司权（人元用事日数）",
+      "algorithm_ids": [
+        "YH-A-004"
+      ],
+      "passage_ids": [
+        "YH-P-001"
+      ],
+      "status": "blocked",
+      "inputs": {
+        "需要": "节气内用事日数表"
+      },
+      "checks": [
+        {
+          "desc": "底本文字校勘",
+          "result": "存在疑讹：“立春念三丙火用，餘日甲木旺提纲”；“念三”读法与寅月甲木提纲不合；各节气日数合计与节气长度不齐",
+          "evidence": "YH-P-001 ambiguity 栏；sources/MANIFEST.json divergence_known"
+        }
+      ],
+      "conclusion": "月令司权表挂起：不以现在底本强行建表，待取得对校本核对后再算法化。",
+      "citations": [
+        {
+          "passage_id": "YH-P-001",
+          "quote": "立春念三丙火用，餘日甲木旺提纲。"
+        }
+      ],
+      "conflicts": [],
+      "notes": "这是‘不能确定的不得强行编造’原则的示例：引擎显式报告未执行原因，而非静默取一读。"
+    },
+    {
+      "rule_id": "R-YR-01",
+      "name": "阳刃定位与喜忌提示",
+      "algorithm_ids": [
+        "YH-A-008"
+      ],
+      "passage_ids": [
+        "YH-P-026"
+      ],
+      "status": "not_triggered",
+      "inputs": {
+        "日主": "乙"
+      },
+      "checks": [
+        {
+          "desc": "阳刃定位",
+          "result": "未检出阳刃（日主乙）",
+          "evidence": "YH-P-026"
+        },
+        {
+          "desc": "日刃识别",
+          "result": "日柱非日刃日（丙午/戊午/壬子之外）",
+          "evidence": "YH-P-027"
+        }
+      ],
+      "conclusion": "未见阳刃。",
+      "citations": [
+        {
+          "passage_id": "YH-P-026",
+          "quote": "以禄前一位是也；如甲禄在寅，卯为阳刃。"
+        },
+        {
+          "passage_id": "YH-P-026",
+          "quote": "喜偏官七杀，喜印綬；忌反吟伏吟，忌魁罡，忌三合。"
+        },
+        {
+          "passage_id": "YH-P-026",
+          "quote": "杀无刃不显，刃无杀不威！"
+        }
+      ],
+      "conflicts": [],
+      "notes": "忌反吟伏吟/魁罡/三合等条件待相关神煞篇算法化后接入；本批不作完整吉凶结论。"
+    },
+    {
+      "rule_id": "R-TS-01",
+      "name": "太岁吉凶（日犯岁君）",
+      "algorithm_ids": [
+        "YH-A-006"
+      ],
+      "passage_ids": [
+        "YH-P-006"
+      ],
+      "status": "not_triggered",
+      "inputs": {
+        "日干": "乙",
+        "岁干": "丙"
+      },
+      "checks": [
+        {
+          "desc": "日犯岁君",
+          "result": "日干乙不剋岁干丙",
+          "evidence": "YH-P-006"
+        }
+      ],
+      "conclusion": "未触发日犯岁君/运剋岁君。",
+      "citations": [
+        {
+          "passage_id": "YH-P-006",
+          "quote": "日犯岁君，灾殃必重；五行有救，其年反必招财。"
+        }
+      ],
+      "conflicts": [],
+      "notes": "“剋重者死”的量级判断未量化，本规则只输出救护结构，不落生死结论。"
+    },
+    {
+      "rule_id": "R-ZT-01",
+      "name": "征太岁 / 晦",
+      "algorithm_ids": [
+        "YH-A-007"
+      ],
+      "passage_ids": [
+        "YH-P-007"
+      ],
+      "status": "not_triggered",
+      "inputs": {
+        "日柱": "乙酉",
+        "流年": "丙午",
+        "大运": "乙酉"
+      },
+      "checks": [
+        {
+          "desc": "检索结果",
+          "result": "未见征、晦象",
+          "evidence": "YH-P-007"
+        }
+      ],
+      "conclusion": "未见征、晦。",
+      "citations": [
+        {
+          "passage_id": "YH-P-007",
+          "quote": "日干支冲剋太岁曰征，运支干伤冲太岁亦曰征，太岁干支冲日干支者亦曰征；但看八字有无救助。"
+        },
+        {
+          "passage_id": "YH-P-007",
+          "quote": "日干支合太岁干支曰晦。"
+        }
+      ],
+      "conflicts": [],
+      "notes": "寅巳申三刑以外之刑组（丑戌未、子卯、自刑）此篇未列，未纳入；亥未拱木合局判据缺失，原文命例中的“辛未运合木局”断言不自行成立。"
+    },
+    {
+      "rule_id": "R-SS-01",
+      "name": "十神结构诊断（伤官/官杀/七杀/成败）",
+      "algorithm_ids": [
+        "YH-A-010",
+        "YH-A-011",
+        "YH-A-012",
+        "YH-A-013",
+        "YH-A-015"
+      ],
+      "passage_ids": [
+        "YH-P-013",
+        "YH-P-015",
+        "YH-P-016",
+        "YH-P-017",
+        "YH-P-018",
+        "YH-P-019",
+        "YH-P-020",
+        "YH-P-021",
+        "YH-P-022",
+        "YH-P-023",
+        "YH-P-024"
+      ],
+      "status": "triggered",
+      "inputs": {
+        "日主": "乙"
+      },
+      "checks": [
+        {
+          "desc": "伤官见官",
+          "result": "伤官与正官并见（原文主凶；五行诗诀有例外）",
+          "evidence": "YH-P-013"
+        },
+        {
+          "desc": "官杀诊断",
+          "result": "官杀混杂：正官2、七杀2（合计4）；官星太过候选",
+          "evidence": "YH-P-018/021/022"
+        },
+        {
+          "desc": "七杀制伏",
+          "result": "制伏要素：食伤制杀、印化杀；忌：财生杀（忌）",
+          "evidence": "YH-P-019/020"
+        },
+        {
+          "desc": "结构提示：财印并见",
+          "result": "财篇‘财喜印’与印篇‘印畏财（贪财坏印）’两视角并存，未裁吉凶。",
+          "evidence": "YH-P-016、YH-P-023"
+        },
+        {
+          "desc": "结构提示：食枭（倒食）并见",
+          "result": "倒食夺食，断食生财之路（用食生财则破格；食为病则可制）。",
+          "evidence": "YH-P-015、YH-P-024"
+        },
+        {
+          "desc": "结构提示：官印两全",
+          "result": "官星生印、印生身，原文列为贵命结构（须身不弱、无伤官破印）。",
+          "evidence": "YH-P-018、YH-P-023"
+        },
+        {
+          "desc": "结构提示：比劫夺财",
+          "result": "比肩劫财分夺财星，财格忌比劫（偏财尤忌兄弟分夺）。",
+          "evidence": "YH-P-016、YH-P-025"
+        },
+        {
+          "desc": "结构提示：财官双面",
+          "result": "财能生官（贵），亦能盗财（身弱则财官交攻）。",
+          "evidence": "YH-P-016、YH-P-017"
+        },
+        {
+          "desc": "结构提示：食神制杀",
+          "result": "食神能制七杀（食先杀后为富贵，食神近杀为殃）。",
+          "evidence": "YH-P-015、YH-P-019"
+        },
+        {
+          "desc": "结构提示：伤官见官",
+          "result": "为祸百端；然诗诀五行有例外（金水要见官等）。",
+          "evidence": "YH-P-013"
+        }
+      ],
+      "conclusion": "十神结构：官杀混杂；伤官见官；七杀制伏要素2项；提示：财印并见、食枭（倒食）并见、官印两全、比劫夺财、财官双面、食神制杀、伤官见官。",
+      "citations": [
+        {
+          "passage_id": "YH-P-013",
+          "quote": "伤官见官，为祸百端。"
+        },
+        {
+          "passage_id": "YH-P-022",
+          "quote": "官星要纯，不要杂……混杂为杀，以伤其身。"
+        },
+        {
+          "passage_id": "YH-P-020",
+          "quote": "有制伏则为偏官，无制伏则为七杀。"
+        }
+      ],
+      "conflicts": [],
+      "notes": "本规则只做结构共存判定，不落身旺衰/富贵贫贱/生死结论；财印/食枭等张力并列保存。"
+    },
+    {
+      "rule_id": "R-SZ-01",
+      "name": "日柱/时柱神煞（日刃/日贵/日德/魁罡/金神）",
+      "algorithm_ids": [
+        "YH-A-014"
+      ],
+      "passage_ids": [
+        "YH-P-027",
+        "YH-P-028",
+        "YH-P-029",
+        "YH-P-030",
+        "YH-P-031",
+        "YH-P-020"
+      ],
+      "status": "triggered",
+      "inputs": {
+        "日柱": "乙酉",
+        "时柱": "癸未"
+      },
+      "checks": [
+        {
+          "desc": "神煞命中：七日主杀",
+          "result": "乙酉（此日主杀，性急伶俐、心巧聪明）",
+          "evidence": "YH-P-020"
+        }
+      ],
+      "conclusion": "日柱与时柱神煞：七日主杀。",
+      "citations": [
+        {
+          "passage_id": "YH-P-027",
+          "quote": "日刃有戊午、丙午、壬子也。"
+        },
+        {
+          "passage_id": "YH-P-030",
+          "quote": "夫魁罡者有四：壬辰、庚戌、戊戌、庚辰日是也。"
+        },
+        {
+          "passage_id": "YH-P-031",
+          "quote": "夫金神者，止有三时：癸酉、己巳、乙丑。"
+        }
+      ],
+      "conflicts": [],
+      "notes": "静态识别；吉凶须合全局，不单独断。日贵昼夜贵对应表缺失，未实现。"
+    },
+    {
+      "rule_id": "R-BN-01",
+      "name": "疾病脏腑映射与性情禀性",
+      "algorithm_ids": [
+        "YH-A-016",
+        "YH-A-017"
+      ],
+      "passage_ids": [
+        "YH-P-009",
+        "YH-P-010"
+      ],
+      "status": "triggered",
+      "inputs": {
+        "日主": "乙"
+      },
+      "checks": [
+        {
+          "desc": "疾病候选：受克最重（伤重）",
+          "result": "木行→肝胆（筋骨、眼目、四肢（肝主筋、开窍于目））",
+          "evidence": "YH-P-009"
+        },
+        {
+          "desc": "疾病候选：过旺（太旺亦病）",
+          "result": "金行→大肠、肺（皮毛、鼻、大肠）",
+          "evidence": "YH-P-009"
+        },
+        {
+          "desc": "性情：金",
+          "result": "太过：太过则好斗贪欲、自无仁心",
+          "evidence": "YH-P-010"
+        },
+        {
+          "desc": "日主性情",
+          "result": "主德=仁；弱则退缩怕羞（r=0.24）",
+          "evidence": "YH-P-010"
+        }
+      ],
+      "conclusion": "疾病倾向：木行受克最重→肝胆；性情主德仁。",
+      "citations": [
+        {
+          "passage_id": "YH-P-009",
+          "quote": "取伤重者而断之；五行干支太旺、不及俱病。"
+        },
+        {
+          "passage_id": "YH-P-010",
+          "quote": "木曰曲直……主仁……太过则折……不及少仁。"
+        }
+      ],
+      "conflicts": [],
+      "notes": "脏腑/部位/性情为原文类比映射；病机与旺衰为启发式候选，不作医学诊断。"
+    },
+    {
+      "rule_id": "R-LQ-01",
+      "name": "六亲配属与受克（总篇）",
+      "algorithm_ids": [
+        "YH-A-018"
+      ],
+      "passage_ids": [
+        "YH-P-032",
+        "YH-P-000"
+      ],
+      "status": "triggered",
+      "inputs": {
+        "性别": "M"
+      },
+      "checks": [
+        {
+          "desc": "配属口径",
+          "result": "YH-P-032 通用（七杀男/正官女）",
+          "evidence": "YH-P-032"
+        },
+        {
+          "desc": "可见六亲星",
+          "result": "偏印(偏母/祖父)、偏财(父（兼偏妻/妾）)、正财(妻)、比肩(兄弟姐妹)、正官(女（女）)、食神(男孙)、伤官(女孙及祖母)",
+          "evidence": "YH-P-032"
+        },
+        {
+          "desc": "受克候选",
+          "result": "印见财→克母及祖母",
+          "evidence": "YH-P-032"
+        },
+        {
+          "desc": "受克候选",
+          "result": "见比劫/阳刃→克妻妾及父",
+          "evidence": "YH-P-032"
+        },
+        {
+          "desc": "受克候选",
+          "result": "伤官食神多→难为子息",
+          "evidence": "YH-P-032"
+        },
+        {
+          "desc": "受克候选",
+          "result": "枭印伤孙→克祖母（候选）",
+          "evidence": "YH-P-032"
+        },
+        {
+          "desc": "口径对照",
+          "result": "现代通行：男命官杀=子女、女命食伤=子女（非本书原文口径）",
+          "evidence": "YH-P-000/032"
+        },
+        {
+          "desc": "口径对照",
+          "result": "YH-P-000 十神表以食神为男/伤官为子甥，与总篇七杀男/正官女口径冲突，并列不裁",
+          "evidence": "YH-P-000/032"
+        }
+      ],
+      "conclusion": "六亲配属（YH-P-032 通用（七杀男/正官女））：可见星偏印、偏财、正财、比肩、正官、食神、伤官。受克候选：印见财→克母及祖母；见比劫/阳刃→克妻妾及父；伤官食神多→难为子息；枭印伤孙→克祖母（候选）。",
+      "citations": [
+        {
+          "passage_id": "YH-P-032",
+          "quote": "正印正母；偏财是父……七杀是男；正官是女……"
+        },
+        {
+          "passage_id": "YH-P-032",
+          "quote": "印綬见财，剋母及祖母也……"
+        }
+      ],
+      "conflicts": [],
+      "notes": "受克为定性候选；子女配属多套口径并列；应期属岁运；合化‘不正’未实现。"
+    },
+    {
+      "rule_id": "R-DY-01",
+      "name": "大运结构（起运与接木、岁运关系）",
+      "algorithm_ids": [
+        "YH-A-009"
+      ],
+      "passage_ids": [
+        "YH-P-008",
+        "YH-P-081"
+      ],
+      "status": "triggered",
+      "inputs": {
+        "月柱": "辛巳"
+      },
+      "checks": [
+        {
+          "desc": "起运",
+          "result": "5岁7个月（按三日为年折算）（距下一节（芒种），方向顺行）",
+          "evidence": "YH-P-081“一辰十载、三日为年”；方向=通行排盘法"
+        },
+        {
+          "desc": "交运接木",
+          "result": "甲申运（25.559岁起）：转角接木（未→申）；干支接木（癸→甲，出癸入甲之类）；丁亥运（55.559岁起）：转角接木（戌→亥）；庚寅运（85.559岁起）：转角接木（丑→寅）",
+          "evidence": "YH-P-008“交运同接木”“转角接木”"
+        },
+        {
+          "desc": "当年大运",
+          "result": "乙酉（35.559–45.559岁；按公历年差近似，未按立春交割）",
+          "evidence": "通行计算"
+        }
+      ],
+      "conclusion": "大运结构已列出（运重支、岁重干；接木为结构警示，不单独生成吉凶）。",
+      "citations": [
+        {
+          "passage_id": "YH-P-008",
+          "quote": "子平之法，大运看支，岁君看干，交运同接木。"
+        },
+        {
+          "passage_id": "YH-P-008",
+          "quote": "丑运交寅，辰交巳，未交申，戌交亥，此乃转角接木。"
+        },
+        {
+          "passage_id": "YH-P-081",
+          "quote": "运行则一辰十载。折除乃三日为年。"
+        }
+      ],
+      "conflicts": [],
+      "notes": "接木仅警示；‘格局凶者死，格局善者灾’依赖格局判定，本批尚未实现。"
+    }
+  ],
+  "conclusions": [
+    {
+      "rule_id": "R-SS-01",
+      "name": "十神结构诊断（伤官/官杀/七杀/成败）",
+      "statement": "十神结构：官杀混杂；伤官见官；七杀制伏要素2项；提示：财印并见、食枭（倒食）并见、官印两全、比劫夺财、财官双面、食神制杀、伤官见官。",
+      "status": "triggered",
+      "level": "原文规则+引擎裁决（详见 checks 与 citations）"
+    },
+    {
+      "rule_id": "R-SZ-01",
+      "name": "日柱/时柱神煞（日刃/日贵/日德/魁罡/金神）",
+      "statement": "日柱与时柱神煞：七日主杀。",
+      "status": "triggered",
+      "level": "原文规则+引擎裁决（详见 checks 与 citations）"
+    },
+    {
+      "rule_id": "R-BN-01",
+      "name": "疾病脏腑映射与性情禀性",
+      "statement": "疾病倾向：木行受克最重→肝胆；性情主德仁。",
+      "status": "triggered",
+      "level": "原文规则+引擎裁决（详见 checks 与 citations）"
+    },
+    {
+      "rule_id": "R-LQ-01",
+      "name": "六亲配属与受克（总篇）",
+      "statement": "六亲配属（YH-P-032 通用（七杀男/正官女））：可见星偏印、偏财、正财、比肩、正官、食神、伤官。受克候选：印见财→克母及祖母；见比劫/阳刃→克妻妾及父；伤官食神多→难为子息；枭印伤孙→克祖母（候选）。",
+      "status": "triggered",
+      "level": "原文规则+引擎裁决（详见 checks 与 citations）"
+    },
+    {
+      "rule_id": "R-DY-01",
+      "name": "大运结构（起运与接木、岁运关系）",
+      "statement": "大运结构已列出（运重支、岁重干；接木为结构警示，不单独生成吉凶）。",
+      "status": "triggered",
+      "level": "原文规则+引擎裁决（详见 checks 与 citations）"
+    }
+  ],
+  "conflicts": [],
+  "unresolved": [
+    {
+      "item": "月令司权（人元用事日数）",
+      "reason": "底本文字疑讹，待对校本",
+      "ref": "R-AD-01 / YH-P-001"
+    },
+    {
+      "item": "神煞诸篇（天乙贵人、驿马、空亡、桃花等）",
+      "reason": "底本神煞大部缺佚",
+      "ref": "MANIFEST known_gaps"
+    },
+    {
+      "item": "合局（三合/半合/拱合）判据",
+      "reason": "本书相关篇目未见于底本，原文命例中的合局断言不自行成立",
+      "ref": "YH-P-007 notes"
+    },
+    {
+      "item": "旺衰定量阈值",
+      "reason": "原文未给量化；当前加权阈值为启发式（推导层）",
+      "ref": "YH-A-003"
+    },
+    {
+      "item": "岁运吉凶两说",
+      "reason": "YH-P-008 内部矛盾，并列保存",
+      "ref": "R-DY-01 conflicts"
+    }
+  ],
+  "citations": {
+    "passages": [
+      "YH-P-000",
+      "YH-P-001",
+      "YH-P-002",
+      "YH-P-003",
+      "YH-P-004",
+      "YH-P-005",
+      "YH-P-006",
+      "YH-P-007",
+      "YH-P-008",
+      "YH-P-009",
+      "YH-P-010",
+      "YH-P-013",
+      "YH-P-015",
+      "YH-P-016",
+      "YH-P-017",
+      "YH-P-018",
+      "YH-P-019",
+      "YH-P-020",
+      "YH-P-021",
+      "YH-P-022",
+      "YH-P-023",
+      "YH-P-024",
+      "YH-P-026",
+      "YH-P-027",
+      "YH-P-028",
+      "YH-P-029",
+      "YH-P-030",
+      "YH-P-031",
+      "YH-P-032",
+      "YH-P-081"
+    ],
+    "algorithms": [
+      "YH-A-001",
+      "YH-A-002",
+      "YH-A-003",
+      "YH-A-004",
+      "YH-A-005",
+      "YH-A-006",
+      "YH-A-007",
+      "YH-A-008",
+      "YH-A-009",
+      "YH-A-010",
+      "YH-A-011",
+      "YH-A-012",
+      "YH-A-013",
+      "YH-A-014",
+      "YH-A-015",
+      "YH-A-016",
+      "YH-A-017",
+      "YH-A-018"
+    ],
+    "kb_files": [
+      "kb/passages/vol00_foundation.json",
+      "kb/passages/p2_tenshen.json",
+      "kb/algorithms/vol00.json",
+      "kb/algorithms/p2.json",
+      "kb/chapters.json"
+    ]
+  }
+}
