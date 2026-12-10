@@ -1,0 +1,240 @@
+{
+  "file": "cases/cases.json",
+  "batch": "P0",
+  "discipline": "原典命例只登记原文四柱、原文断语与原文给出的推理要素；引擎复推只复现推理要素，不复现结论、不硬编码结论。缺柱者如实标缺。",
+  "cases": [
+    {
+      "id": "C-YH-001",
+      "name": "征太岁·死于非命例",
+      "source_passage": "YH-P-007",
+      "pillars": ["乙丑", "乙亥", "壬申", "乙巳"],
+      "missing": [],
+      "given_context": {"dayun": "辛未", "liunian": "丙寅", "month_note": "其年甲午月"},
+      "stated_judgment": "其年甲午月火旺，战剋己土，乙木生所为战，故死于非命矣！",
+      "reasoning_elements": [
+        "日干壬剋太岁之丙",
+        "日支申（庚）剋太岁之寅（甲）（且申寅相冲）",
+        "寅刑巳、巳刑申、申刑寅（三刑连环）",
+        "行辛未运，合太岁之木局伤官（亥未拱木，合局判据缺）",
+        "皆不为吉"
+      ],
+      "engine_scope": "R-ZT-01 可复现：壬克丙、申冲寅、寅巳申俱见；合局断言挂起。R-TS-01 亦触发（日犯岁君）。",
+      "note": "原文断语为古人自述；程序不输出‘死于非命’。"
+    },
+    {
+      "id": "C-YH-002",
+      "name": "岳飞命（阳刃）",
+      "source_passage": "YH-P-026",
+      "pillars": ["癸未", "乙卯", "甲子", "己巳"],
+      "missing": [],
+      "given_context": {"person": "岳飞", "dayun": "辛亥", "liunian": "辛酉"},
+      "stated_judgment": "此命卯刃癸印……运行辛亥，亥卯未合起阳刃；辛酉年……冲起卯刃二辛，则太过……亦遭刑也",
+      "reasoning_elements": [
+        "甲日见卯为刃（月支）",
+        "癸为印",
+        "时上己巳破印",
+        "辛亥运，亥卯未合起阳刃（合局判据缺）",
+        "辛酉年，酉冲卯刃"
+      ],
+      "engine_scope": "R-YR-01 可复现：甲日、卯月为阳刃；合局/冲刃判断部分挂起。",
+      "note": "历史：岳飞卒于宋绍兴十一年十二月廿九（约 1142-01-27），以立春为界仍在辛酉年，与原文‘辛酉年’相合（供历史校核；不参与推演）。"
+    },
+    {
+      "id": "C-YH-003",
+      "name": "伤官·脱气而死例",
+      "source_passage": "YH-P-013",
+      "pillars": ["乙亥", "己丑", "丁亥", "庚戌"],
+      "missing": [],
+      "given_context": {"dayun": "行申酉限"},
+      "stated_judgment": "丁以壬为官。丑戌本为伤官，只是丑为金库，又时上有庚字作财；此人行申酉限如意，入金脱气遂死矣！",
+      "reasoning_elements": [
+        "丁日主，壬为官（藏于亥）",
+        "丑戌为伤官（土）",
+        "时干庚为财",
+        "行申酉（金）运：财旺脱气"
+      ],
+      "engine_scope": "十神/藏干静态部分可复现；伤官格成败断语属 P2 批。",
+      "note": ""
+    },
+    {
+      "id": "C-YH-004",
+      "name": "食神·有官有寿例",
+      "source_passage": "YH-P-015",
+      "pillars": ["己未", "己巳", "丁未", "辛丑"],
+      "missing": [],
+      "given_context": {},
+      "stated_judgment": "丁见己为食神，有一丑巳合起金局得之为财；又喜身不弱，所以有官亦有寿也。",
+      "reasoning_elements": ["丁日主，己为食神（多）", "丑巳合金局为财（合局判据缺）", "身不弱"],
+      "engine_scope": "十神定位可复现：己对丁为食神。",
+      "note": ""
+    },
+    {
+      "id": "C-YH-005",
+      "name": "食神·名利无成例",
+      "source_passage": "YH-P-015",
+      "pillars": ["乙巳", "乙酉", "癸酉", "乙卯"],
+      "missing": [],
+      "given_context": {},
+      "stated_judgment": "此命见三乙为食神，见巳酉丑合局为印綬，又有三乙化为伤官……名利都无成也。",
+      "reasoning_elements": ["癸日主，乙为食神", "巳酉（丑）合金局为印", "食神化伤官"],
+      "engine_scope": "十神定位可复现：乙对癸为食神；巳酉合局判据缺。",
+      "note": ""
+    },
+    {
+      "id": "C-YH-006",
+      "name": "正财·巨富例",
+      "source_passage": "YH-P-016",
+      "pillars": ["辛丑", "丁酉", "丁巳", "丁未"],
+      "missing": [],
+      "given_context": {},
+      "stated_judgment": "此命丁日身坐财之地，又见巳酉丑金局，故主财旺……运行东南方，宜乎巨富。",
+      "reasoning_elements": ["丁日主", "坐财（巳?）", "巳酉丑金局为财"],
+      "engine_scope": "静态十神/藏干可复现；身旺担当与运程判断属 P2。",
+      "note": ""
+    },
+    {
+      "id": "C-YH-007",
+      "name": "正财·财旺生鬼贫例",
+      "source_passage": "YH-P-016",
+      "pillars": ["庚申", "乙酉", "丙申", "丙申"],
+      "missing": [],
+      "given_context": {},
+      "stated_judgment": "此命丙日见三申为财……盖缘日弱……财旺生鬼，败剋其身，故不能胜其财，所以贫也。",
+      "reasoning_elements": ["丙日主", "三申为财", "日弱", "财旺生鬼"],
+      "engine_scope": "静态可复现财星定位；日弱判定依赖旺衰阈值（候选）。",
+      "note": ""
+    },
+    {
+      "id": "C-YH-008",
+      "name": "印綬·官印两全贵例",
+      "source_passage": "YH-P-023",
+      "pillars": ["戊戌", "庚申", "癸酉", "庚申"],
+      "missing": [],
+      "given_context": {},
+      "stated_judgment": "癸日生于七月中气之后，月时皆是庚申，自坐金库，所以印綬；岁干又透出戊官，谓之官印两全，极为贵命。",
+      "reasoning_elements": ["癸日主", "庚申印綬", "戊官透", "官印两全"],
+      "engine_scope": "静态十神可复现：庚对癸为印（正印）。",
+      "note": ""
+    },
+    {
+      "id": "C-YH-009",
+      "name": "七杀·合杀为权贵例",
+      "source_passage": "YH-P-020",
+      "pillars": ["辛丑", "乙未", "乙卯", "丙子"],
+      "missing": [],
+      "given_context": {},
+      "stated_judgment": "此命身旺，生于六月之中，岁干透出辛丑为七杀；喜得丙子合辛丑之杀，乃贵而有权。",
+      "reasoning_elements": ["乙日主", "辛为七杀", "丙辛合杀", "身旺"],
+      "engine_scope": "静态可复现七杀定位与丙辛合。",
+      "note": "原文称‘丙子合辛丑之杀’，即丙合辛（天干五合）使杀受制。"
+    },
+    {
+      "id": "C-YH-010",
+      "name": "七杀·身弱杀旺带病例",
+      "source_passage": "YH-P-020",
+      "pillars": ["甲午", "丙寅", "庚子", "丙子"],
+      "missing": [],
+      "given_context": {},
+      "stated_judgment": "此命身弱，见火局，又见月令丙寅七杀，时又见丙子；火剋庚金，金死于子，身弱杀旺，又无制伏，宜乎带病贫薄。",
+      "reasoning_elements": ["庚日主", "丙为七杀", "火局（寅午?）", "金死于子"],
+      "engine_scope": "静态七杀定位可复现；身弱/死地判定部分挂起。",
+      "note": ""
+    },
+    {
+      "id": "C-YH-011",
+      "name": "七杀·身旺贵例",
+      "source_passage": "YH-P-020",
+      "pillars": ["丁巳", "戊申", "壬子", "戊申"],
+      "missing": [],
+      "given_context": {},
+      "stated_judgment": "此命身旺，见二戊为七杀，引归于巳；丁与壬合，戊与癸合，金又长生于巳，戊禄在巳；乃壬戊二字俱旺，所以贵也。",
+      "reasoning_elements": ["壬日主", "戊为七杀", "丁壬合", "戊癸合"],
+      "engine_scope": "静态七杀定位与合可复现。",
+      "note": ""
+    },
+    {
+      "id": "C-YH-012",
+      "name": "倒食·身弱受制死例",
+      "source_passage": "YH-P-024",
+      "pillars": ["丁未", "丁未", "己亥", "丁卯"],
+      "missing": [],
+      "given_context": {"dayun": "乙巳", "liunian": "癸亥"},
+      "stated_judgment": "己亥日，己临亥上，身弱于亥；加以亥卯未木局剋身，年月时透出三丁食己……岁运癸亥，所以死矣！",
+      "reasoning_elements": ["己日主", "三丁食神（?）", "亥卯未木局", "乙巳运、癸亥年"],
+      "engine_scope": "静态可复现：丁对己为印（非食）。注意原文‘三丁食己’之‘食’义存疑（当为印生己）。合局挂起。",
+      "note": "原文断语‘三丁食己’与十神表（丁对己为正印）不合，属原文内部用字问题，登记不改。"
+    },
+    {
+      "id": "C-YH-013",
+      "name": "倒食·食神被伤名利无成例",
+      "source_passage": "YH-P-024",
+      "pillars": ["甲戌", "丙寅", "甲戌", "壬申"],
+      "missing": [],
+      "given_context": {"dayun": "己巳", "liunian": "庚子"},
+      "stated_judgment": "甲见丙食神，生于正月，甲木旺，身与食神俱旺，本是贵命；不合时上壬申，壬水伤其丙火，申金冲其寅木；又申中有庚七杀，所以利名无成。",
+      "reasoning_elements": ["甲日主", "丙食神", "壬倒食伤丙", "申冲寅"],
+      "engine_scope": "静态可复现：壬对甲为偏印（倒食），丙为食神。",
+      "note": ""
+    },
+    {
+      "id": "C-YH-014",
+      "name": "日刃·乙卯时制刃化福例（葛参政）",
+      "source_passage": "YH-P-026",
+      "pillars": ["壬申", "壬子", "戊午", "乙卯"],
+      "missing": [],
+      "given_context": {"person": "葛参政"},
+      "stated_judgment": "戊日刃在午，喜得乙卯时，正官制伏去了，所以为福也。",
+      "reasoning_elements": ["戊日刃在午（日支）", "乙卯时为正官制刃"],
+      "engine_scope": "R-YR-01 可复现：戊日、午在日支为刃；日刃识别（戊午）。",
+      "note": ""
+    },
+    {
+      "id": "C-YH-015",
+      "name": "阳刃·缺时例",
+      "source_passage": "YH-P-026",
+      "pillars": ["庚申", "己卯", "甲寅", null],
+      "missing": ["时柱"],
+      "given_context": {"dayun": "身旺南方运"},
+      "stated_judgment": "甲日见卯为刃，庚为七杀……却藉卯中乙木以配合，其杀有情……所以为贵。",
+      "reasoning_elements": ["甲日", "卯为刃", "庚为七杀", "乙庚合（甲以乙妹妻庚）"],
+      "engine_scope": "缺时柱，复推限三柱并标注；刃识别可复现。",
+      "note": "原文时柱作‘ＸＸ’，如实收缺。"
+    },
+    {
+      "id": "C-YH-016",
+      "name": "阳刃·刃杀全午作印例",
+      "source_passage": "YH-P-026",
+      "pillars": ["戊午", "戊午", "戊午", "甲寅"],
+      "missing": [],
+      "given_context": {},
+      "stated_judgment": "此命刃杀全，而又以午火为印，所以为贵。故《喜忌篇》云：戊日午月，勿作刃看；岁时火多，却为印綬。",
+      "reasoning_elements": ["戊日午月午日", "午为印（例外读法）", "甲为七杀"],
+      "engine_scope": "R-YR-01 例外申报：戊日午月两读并列。",
+      "note": ""
+    },
+    {
+      "id": "C-YH-017",
+      "name": "阳刃·杀刃印伤官死例",
+      "source_passage": "YH-P-026",
+      "pillars": ["辛酉", "甲午", "戊午", "甲寅"],
+      "missing": [],
+      "given_context": {"dayun": "辛卯", "liunian": "壬辰"},
+      "stated_judgment": "此命杀刃全，而有印綬。不合年干伤官透出，运行辛卯，犯伤官元有之辰；壬为财……壬辰岁凶事投水而死。",
+      "reasoning_elements": ["戊日午月午日（刃/印两读）", "甲七杀", "辛伤官", "辛卯运、壬辰年"],
+      "engine_scope": "阳刃识别与例外两读；死例断言不复现。",
+      "note": ""
+    },
+    {
+      "id": "C-YH-018",
+      "name": "小儿·生杀坏印夭例",
+      "source_passage": "YH-P-038",
+      "pillars": ["庚子", "戊寅", "戊子", "丁巳"],
+      "missing": [],
+      "given_context": {"age": "当年十一月"},
+      "stated_judgment": "月逢七杀，赖有丁火为印綬……不合见庚子……其二子之水为财，剋丁火生气，反生月中七杀……身弱难敌；故当年十一月，其子死矣！",
+      "reasoning_elements": ["戊日", "寅中甲七杀", "丁印", "财克印生杀"],
+      "engine_scope": "静态十神可复现：甲对戊为七杀，丁对戊为印（正印）。",
+      "note": "属 P3 批（小儿），此处仅登记。"
+    }
+  ]
+}
