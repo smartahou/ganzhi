@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "version": "0.1",
+    "note": "等待 Claude 录入原典命例；不要用现代案例冒充原典命例。"
+  },
+  "schema": {
+    "id": "YH-EX-001",
+    "source_chapter": "YH-000",
+    "source_text": "原文",
+    "birth": {
+      "date": "YYYY-MM-DD",
+      "time": "HH:MM",
+      "location": "地点",
+      "sex": "male|female"
+    },
+    "original_judgment": "古人断语",
+    "original_outcome": "所载结果",
+    "program_judgment": "程序输出",
+    "diff": "一致/分歧/无法解释",
+    "notes": "研究备注"
+  },
+  "examples": []
+}

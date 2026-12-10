@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "version": "0.1-seed",
+    "note": "算法状态与依赖；研究层待接入。"
+  },
+  "algorithms": [
+    {
+      "id": "ALG-01",
+      "name": "排四柱",
+      "category": "历法",
+      "status": "baseline",
+      "depends_on": [],
+      "trigger": "出生日期、时刻、地点",
+      "output": "年柱/月柱/日柱/时柱",
+      "source_refs": [],
+      "note": "通用历法基线；待 Claude 按《渊海子平》口径校订。"
+    },
+    {
+      "id": "ALG-02",
+      "name": "定十神",
+      "category": "十神",
+      "status": "baseline",
+      "depends_on": [
+        "ALG-01"
+      ],
+      "trigger": "日干与其余天干/藏干",
+      "output": "十神标签",
+      "source_refs": [
+        "YH-001"
+      ],
+      "note": "以日干为中心的十神映射；胜负/喜忌待研究层。"
+    },
+    {
+      "id": "ALG-03",
+      "name": "五行计数与旺衰",
+      "category": "五行",
+      "status": "partial",
+      "depends_on": [
+        "ALG-01"
+      ],
+      "trigger": "四柱干支、月令",
+      "output": "五行分布/旺衰候选",
+      "source_refs": [],
+      "note": "只做计数与月令提示，不输出吉凶。"
+    },
+    {
+      "id": "ALG-04",
+      "name": "地支藏干",
+      "category": "干支",
+      "status": "baseline",
+      "depends_on": [
+        "ALG-01"
+      ],
+      "trigger": "四柱地支",
+      "output": "藏干表",
+      "source_refs": [],
+      "note": "通用藏干表；原典歌诀待逐条校订。"
+    },
+    {
+      "id": "ALG-05",
+      "name": "刑冲会合害",
+      "category": "关系",
+      "status": "baseline",
+      "depends_on": [
+        "ALG-01"
+      ],
+      "trigger": "四柱地支",
+      "output": "关系边",
+      "source_refs": [],
+      "note": "结构关系；成立/有效/作用范围待研究层。"
+    },
+    {
+      "id": "ALG-06",
+      "name": "排大运",
+      "category": "运限",
+      "status": "partial",
+      "depends_on": [
+        "ALG-01"
+      ],
+      "trigger": "年干阴阳、性别、月柱、节气",
+      "output": "大运序列/起运",
+      "source_refs": [],
+      "note": "通用排法基线；起运口径待 Claude 校订。"
+    },
+    {
+      "id": "ALG-07",
+      "name": "流年",
+      "category": "运限",
+      "status": "baseline",
+      "depends_on": [
+        "ALG-01"
+      ],
+      "trigger": "年份",
+      "output": "流年干支",
+      "source_refs": [],
+      "note": "历法基线。"
+    },
+    {
+      "id": "ALG-08",
+      "name": "格局判定",
+      "category": "格局",
+      "status": "pending",
+      "depends_on": [
+        "ALG-02",
+        "ALG-03",
+        "ALG-05"
+      ],
+      "trigger": "月令、透干、会合、救应",
+      "output": "格局候选/成立/破败",
+      "source_refs": [
+        "YH-045"
+      ],
+      "note": "等待 Claude 研究层算法接口。"
+    },
+    {
+      "id": "ALG-09",
+      "name": "用神/喜忌",
+      "category": "格局",
+      "status": "pending",
+      "depends_on": [
+        "ALG-08"
+      ],
+      "trigger": "格局、旺衰、调候",
+      "output": "用神候选/喜忌",
+      "source_refs": [
+        "YH-009"
+      ],
+      "note": "等待 Claude 研究层算法接口。"
+    },
+    {
+      "id": "ALG-10",
+      "name": "神煞",
+      "category": "神煞",
+      "status": "pending",
+      "depends_on": [
+        "ALG-01"
+      ],
+      "trigger": "干支、月令、年支",
+      "output": "神煞命中",
+      "source_refs": [
+        "YH-006"
+      ],
+      "note": "等待原典条目与算法化。"
+    },
+    {
+      "id": "ALG-11",
+      "name": "救应/破格",
+      "category": "格局",
+      "status": "pending",
+      "depends_on": [
+        "ALG-08",
+        "ALG-09"
+      ],
+      "trigger": "格局冲突、合冲、制化",
+      "output": "救应/破格/条件不足",
+      "source_refs": [
+        "YH-045"
+      ],
+      "note": "等待 Claude 研究层。"
+    },
+    {
+      "id": "ALG-12",
+      "name": "命例验证",
+      "category": "研究",
+      "status": "pending",
+      "depends_on": [
+        "ALG-08",
+        "ALG-09",
+        "ALG-10",
+        "ALG-11"
+      ],
+      "trigger": "原典命例",
+      "output": "原断/程序/分歧",
+      "source_refs": [],
+      "note": "等待原典命例录入。"
+    }
+  ]
+}

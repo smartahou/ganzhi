@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "version": "0.1",
+    "note": "Claude 研究层现代解读接口。按章节 ID 写入 summary / notes / controversies；前端自动合并。未写入时显示“研究层待接入”。",
+    "schema": {
+      "YH-001": {
+        "summary": "现代解读摘要",
+        "notes": [{"label": "术语", "text": "解释"}],
+        "controversies": [{"label": "争议", "text": "说明", "sources": []}],
+        "algorithm_refs": ["ALG-02"]
+      }
+    }
+  },
+  "chapters": {}
+}

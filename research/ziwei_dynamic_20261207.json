@@ -1,0 +1,82 @@
+{
+ "meta": {
+  "date": "2026-12-07",
+  "batch": "20261207_r18",
+  "scope": "紫微辅曜动态复算；固定子年顺行小限。",
+  "warning": "只读照临，不是现实断事。"
+ },
+ "result": {
+  "pairs": 72,
+  "split_unnamed": 36,
+  "split_identity": 72,
+  "split_opposite": 60
+ },
+ "examples": [
+  {
+   "命身": [
+    2,
+    2
+   ],
+   "m": 0,
+   "h": 0,
+   "split_unnamed": false,
+   "split_identity": true,
+   "split_opposite": false
+  },
+  {
+   "命身": [
+    1,
+    3
+   ],
+   "m": 0,
+   "h": 1,
+   "split_unnamed": false,
+   "split_identity": true,
+   "split_opposite": false
+  },
+  {
+   "命身": [
+    0,
+    4
+   ],
+   "m": 0,
+   "h": 2,
+   "split_unnamed": false,
+   "split_identity": true,
+   "split_opposite": false
+  },
+  {
+   "命身": [
+    11,
+    5
+   ],
+   "m": 0,
+   "h": 3,
+   "split_unnamed": false,
+   "split_identity": true,
+   "split_opposite": false
+  },
+  {
+   "命身": [
+    10,
+    6
+   ],
+   "m": 0,
+   "h": 4,
+   "split_unnamed": false,
+   "split_identity": true,
+   "split_opposite": false
+  }
+ ],
+ "checks": {
+  "unnamed_36": true,
+  "identity_72": true,
+  "opposite_60": true
+ },
+ "findings": [
+  "72 命身对在 12 岁内，只问三合含同宫的无名辅曜数量，36 对分叉。",
+  "问左右身份，72 对全分叉；身份比数量保留更多信息。",
+  "含对宫后只问数量，60 对分叉；对宫增加了区分但非全部。",
+  "因此“当前夹命 76 类”不自动保证未来动态夹命；动态输出要按具体读法重算。"
+ ]
+}

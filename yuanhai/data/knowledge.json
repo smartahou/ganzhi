@@ -1,0 +1,652 @@
+{
+  "meta": {
+    "title": "《渊海子平》理论知识库",
+    "version": "0.1-seed",
+    "note": "原典摘录 + 概念依赖；释义/算法/争议/命例由 Claude 研究层补全。",
+    "categories": [
+      {
+        "id": "base",
+        "name": "基础",
+        "desc": "干支、阴阳、五行与十神的基本关系。"
+      },
+      {
+        "id": "ten_gods",
+        "name": "十神",
+        "desc": "以日干为中心的十类关系。"
+      },
+      {
+        "id": "five_elements",
+        "name": "五行",
+        "desc": "生克制化与旺衰。"
+      },
+      {
+        "id": "ganzhi",
+        "name": "干支",
+        "desc": "天干地支、藏干与月令。"
+      },
+      {
+        "id": "pattern",
+        "name": "格局",
+        "desc": "格局成立、破败与救应。"
+      },
+      {
+        "id": "relations",
+        "name": "关系",
+        "desc": "刑冲会合害等结构关系。"
+      },
+      {
+        "id": "shensha",
+        "name": "神煞",
+        "desc": "原典所列神煞与关煞。"
+      },
+      {
+        "id": "luck",
+        "name": "运限",
+        "desc": "大运、流年与岁运。"
+      },
+      {
+        "id": "special",
+        "name": "专题",
+        "desc": "女命、小儿等专题篇章。"
+      },
+      {
+        "id": "liuqin",
+        "name": "六亲",
+        "desc": "六亲定位与亲属关系。"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "ganzhi",
+      "term": "干支",
+      "category": "base",
+      "aliases": [
+        "干支",
+        "天干",
+        "地支",
+        "甲子"
+      ],
+      "status": "original_excerpt",
+      "meaning": null,
+      "meaning_status": "待Claude校订",
+      "source_refs": [
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P008",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        },
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P011",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        },
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P012",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        }
+      ],
+      "excerpt": "予尝观唐书所载，有李虚中者，取人所生年月日时干支生剋，论命之贵贱寿夭之说，已详之矣！至于宋时，方有子平之说；取日干为主，以年为根，以月为苗，以日为花，以时为果；以生旺死绝休囚制化，决人生休咎。其理必然矣，复有何疑哉！",
+      "conditions": null,
+      "algorithm": null,
+      "relations": [],
+      "exceptions": null,
+      "examples": [],
+      "provenance": "原典摘录；现代释义、成立条件、算法与争议待 Claude 研究层接入。"
+    },
+    {
+      "id": "ten_gods",
+      "term": "十神",
+      "category": "ten_gods",
+      "aliases": [
+        "十神",
+        "比肩",
+        "劫财",
+        "食神",
+        "伤官",
+        "正官",
+        "七杀",
+        "正财",
+        "偏财",
+        "印綬",
+        "梟神"
+      ],
+      "status": "original_excerpt",
+      "meaning": null,
+      "meaning_status": "待Claude校订",
+      "source_refs": [
+        {
+          "chapter": "YH-001",
+          "paragraph": "YH-001-P002",
+          "title": "基础"
+        },
+        {
+          "chapter": "YH-001",
+          "paragraph": "YH-001-P003",
+          "title": "基础"
+        },
+        {
+          "chapter": "YH-001",
+          "paragraph": "YH-001-P004",
+          "title": "基础"
+        }
+      ],
+      "excerpt": "以甲为例见甲：为比肩、兄弟。",
+      "conditions": null,
+      "algorithm": null,
+      "relations": [
+        "five_elements",
+        "ganzhi"
+      ],
+      "exceptions": null,
+      "examples": [],
+      "provenance": "原典摘录；现代释义、成立条件、算法与争议待 Claude 研究层接入。"
+    },
+    {
+      "id": "five_elements",
+      "term": "五行",
+      "category": "five_elements",
+      "aliases": [
+        "五行",
+        "生剋",
+        "生克",
+        "制化"
+      ],
+      "status": "original_excerpt",
+      "meaning": null,
+      "meaning_status": "待Claude校订",
+      "source_refs": [
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P008",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        },
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P022",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        },
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P024",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        }
+      ],
+      "excerpt": "予尝观唐书所载，有李虚中者，取人所生年月日时干支生剋，论命之贵贱寿夭之说，已详之矣！至于宋时，方有子平之说；取日干为主，以年为根，以月为苗，以日为花，以时为果；以生旺死绝休囚制化，决人生休咎。其理必然矣，复有何疑哉！",
+      "conditions": null,
+      "algorithm": null,
+      "relations": [
+        "ganzhi",
+        "strength"
+      ],
+      "exceptions": null,
+      "examples": [],
+      "provenance": "原典摘录；现代释义、成立条件、算法与争议待 Claude 研究层接入。"
+    },
+    {
+      "id": "hidden_stems",
+      "term": "地支藏干",
+      "category": "ganzhi",
+      "aliases": [
+        "藏",
+        "遁",
+        "暗藏"
+      ],
+      "status": "original_excerpt",
+      "meaning": null,
+      "meaning_status": "待Claude校订",
+      "source_refs": [
+        {
+          "chapter": "YH-002",
+          "paragraph": "YH-002-P012",
+          "title": "论天干地支暗藏总诀"
+        },
+        {
+          "chapter": "YH-003",
+          "paragraph": "YH-003-P001",
+          "title": "又地支藏遁歌"
+        },
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P054",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        }
+      ],
+      "excerpt": "小寒七日癸水养，八日辛金丑库藏；大寒十日己土胜，术者精研仔细详。",
+      "conditions": null,
+      "algorithm": null,
+      "relations": [
+        "ganzhi",
+        "ten_gods"
+      ],
+      "exceptions": null,
+      "examples": [],
+      "provenance": "原典摘录；现代释义、成立条件、算法与争议待 Claude 研究层接入。"
+    },
+    {
+      "id": "pattern",
+      "term": "格局",
+      "category": "pattern",
+      "aliases": [
+        "格局",
+        "成格",
+        "破格",
+        "贵格",
+        "贱格"
+      ],
+      "status": "original_excerpt",
+      "meaning": null,
+      "meaning_status": "待Claude校订",
+      "source_refs": [
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P009",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        },
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P011",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        },
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P038",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        }
+      ],
+      "excerpt": "一曰官，分之阴阳，曰官、曰杀，甲乙见庚辛也；二曰财，分之阴阳，曰正财、偏财，甲乙见戊己也；三曰生气之阴阳，曰印綬、曰倒食，甲乙见壬癸是也；四曰窃气之阴阳，曰食神、曰伤官，甲乙见丙丁是也；五曰同类之阴阳，曰劫财、曰阳刃，甲乙见甲乙是也。大抵贵贱寿夭死生，皆不出于五者；倘有妄立格局，从列其名，而无实用，其飞天禄马、倒冲井栏叉，即伤官，析而为之。举此一端，餘可知矣！",
+      "conditions": null,
+      "algorithm": null,
+      "relations": [
+        "ten_gods",
+        "yongshen",
+        "relations"
+      ],
+      "exceptions": null,
+      "examples": [],
+      "provenance": "原典摘录；现代释义、成立条件、算法与争议待 Claude 研究层接入。"
+    },
+    {
+      "id": "yongshen",
+      "term": "用神/喜忌",
+      "category": "pattern",
+      "aliases": [
+        "用神",
+        "喜忌",
+        "所喜",
+        "所害"
+      ],
+      "status": "original_excerpt",
+      "meaning": null,
+      "meaning_status": "待Claude校订",
+      "source_refs": [
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P019",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        },
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P020",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        },
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P035",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        }
+      ],
+      "excerpt": "假令月令有用神，得父母力。",
+      "conditions": null,
+      "algorithm": null,
+      "relations": [
+        "pattern",
+        "strength",
+        "relations"
+      ],
+      "exceptions": null,
+      "examples": [],
+      "provenance": "原典摘录；现代释义、成立条件、算法与争议待 Claude 研究层接入。"
+    },
+    {
+      "id": "relations",
+      "term": "刑冲会合",
+      "category": "relations",
+      "aliases": [
+        "刑",
+        "冲",
+        "合",
+        "害",
+        "会"
+      ],
+      "status": "original_excerpt",
+      "meaning": null,
+      "meaning_status": "待Claude校订",
+      "source_refs": [
+        {
+          "chapter": "YH-001",
+          "paragraph": "YH-001-P001",
+          "title": "基础"
+        },
+        {
+          "chapter": "YH-001",
+          "paragraph": "YH-001-P007",
+          "title": "基础"
+        },
+        {
+          "chapter": "YH-001",
+          "paragraph": "YH-001-P012",
+          "title": "基础"
+        }
+      ],
+      "excerpt": "五干属阳，喜合。",
+      "conditions": null,
+      "algorithm": null,
+      "relations": [
+        "ganzhi"
+      ],
+      "exceptions": null,
+      "examples": [],
+      "provenance": "原典摘录；现代释义、成立条件、算法与争议待 Claude 研究层接入。"
+    },
+    {
+      "id": "shensha",
+      "term": "神煞",
+      "category": "shensha",
+      "aliases": [
+        "神煞",
+        "煞",
+        "金神",
+        "关煞"
+      ],
+      "status": "original_excerpt",
+      "meaning": null,
+      "meaning_status": "待Claude校订",
+      "source_refs": [
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P025",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        },
+        {
+          "chapter": "YH-009",
+          "paragraph": "YH-009-P064",
+          "title": "论七杀"
+        },
+        {
+          "chapter": "YH-011",
+          "paragraph": "YH-011-P001",
+          "title": "论金神"
+        }
+      ],
+      "excerpt": "犯岁君者，其年必主凶丧、剋妻妾及破财是非、犯上之悔；加以勾绞、空亡、咸池、宅墓、病符、死符、白虎、阳刃诸杀併临，祸患百出。神煞加临，轻重推之。",
+      "conditions": null,
+      "algorithm": null,
+      "relations": [
+        "ganzhi",
+        "relations"
+      ],
+      "exceptions": null,
+      "examples": [],
+      "provenance": "原典摘录；现代释义、成立条件、算法与争议待 Claude 研究层接入。"
+    },
+    {
+      "id": "luck",
+      "term": "大运流年",
+      "category": "luck",
+      "aliases": [
+        "大运",
+        "流年",
+        "行运",
+        "岁运"
+      ],
+      "status": "original_excerpt",
+      "meaning": null,
+      "meaning_status": "待Claude校订",
+      "source_refs": [
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P011",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        },
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P026",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        },
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P031",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        }
+      ],
+      "excerpt": "以日为主，大要看日加临于甚度，或身旺？或身弱？又看地支有何格局？金木水火土之数；后看月令中金木水火土，何者旺？又看岁运有何旺？却次日下消详。此非是拘之一隅之说也。",
+      "conditions": null,
+      "algorithm": null,
+      "relations": [
+        "ganzhi",
+        "pattern"
+      ],
+      "exceptions": null,
+      "examples": [],
+      "provenance": "原典摘录；现代释义、成立条件、算法与争议待 Claude 研究层接入。"
+    },
+    {
+      "id": "liuqin",
+      "term": "六亲",
+      "category": "liuqin",
+      "aliases": [
+        "六亲",
+        "父母",
+        "兄弟",
+        "妻财",
+        "子息"
+      ],
+      "status": "original_excerpt",
+      "meaning": null,
+      "meaning_status": "待Claude校订",
+      "source_refs": [
+        {
+          "chapter": "YH-001",
+          "paragraph": "YH-001-P002",
+          "title": "基础"
+        },
+        {
+          "chapter": "YH-001",
+          "paragraph": "YH-001-P009",
+          "title": "基础"
+        },
+        {
+          "chapter": "YH-001",
+          "paragraph": "YH-001-P014",
+          "title": "基础"
+        }
+      ],
+      "excerpt": "以甲为例见甲：为比肩、兄弟。",
+      "conditions": null,
+      "algorithm": null,
+      "relations": [
+        "ten_gods"
+      ],
+      "exceptions": null,
+      "examples": [],
+      "provenance": "原典摘录；现代释义、成立条件、算法与争议待 Claude 研究层接入。"
+    },
+    {
+      "id": "strength",
+      "term": "旺衰",
+      "category": "five_elements",
+      "aliases": [
+        "旺",
+        "衰",
+        "身弱",
+        "身强"
+      ],
+      "status": "original_excerpt",
+      "meaning": null,
+      "meaning_status": "待Claude校订",
+      "source_refs": [
+        {
+          "chapter": "YH-002",
+          "paragraph": "YH-002-P001",
+          "title": "论天干地支暗藏总诀"
+        },
+        {
+          "chapter": "YH-002",
+          "paragraph": "YH-002-P003",
+          "title": "论天干地支暗藏总诀"
+        },
+        {
+          "chapter": "YH-002",
+          "paragraph": "YH-002-P005",
+          "title": "论天干地支暗藏总诀"
+        }
+      ],
+      "excerpt": "立春念三丙火用，餘日甲木旺提纲。",
+      "conditions": null,
+      "algorithm": null,
+      "relations": [
+        "five_elements",
+        "relations"
+      ],
+      "exceptions": null,
+      "examples": [],
+      "provenance": "原典摘录；现代释义、成立条件、算法与争议待 Claude 研究层接入。"
+    },
+    {
+      "id": "female",
+      "term": "女命",
+      "category": "special",
+      "aliases": [
+        "女命",
+        "妇人",
+        "阴命"
+      ],
+      "status": "original_excerpt",
+      "meaning": null,
+      "meaning_status": "待Claude校订",
+      "source_refs": [
+        {
+          "chapter": "YH-006",
+          "paragraph": "YH-006-P017",
+          "title": "伤官说"
+        },
+        {
+          "chapter": "YH-009",
+          "paragraph": "YH-009-P079",
+          "title": "论七杀"
+        },
+        {
+          "chapter": "YH-012",
+          "paragraph": "YH-012-P003",
+          "title": "六亲总篇"
+        }
+      ],
+      "excerpt": "女命比肩，即姊妹贪合，多谎诈。",
+      "conditions": null,
+      "algorithm": null,
+      "relations": [
+        "pattern",
+        "liuqin"
+      ],
+      "exceptions": null,
+      "examples": [],
+      "provenance": "原典摘录；现代释义、成立条件、算法与争议待 Claude 研究层接入。"
+    },
+    {
+      "id": "child",
+      "term": "小儿",
+      "category": "special",
+      "aliases": [
+        "小儿",
+        "关煞"
+      ],
+      "status": "original_excerpt",
+      "meaning": null,
+      "meaning_status": "待Claude校订",
+      "source_refs": [
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P055",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        },
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P056",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        },
+        {
+          "chapter": "YH-004",
+          "paragraph": "YH-004-P057",
+          "title": "《论五行生剋制化》各有所喜所害例"
+        }
+      ],
+      "excerpt": "木命见庚辛申酉多者，肝胆病。内则惊精虚怯、癆瘵呕血、头眩目暗、痰喘头风脚气、左瘫右痪、口眼歪斜、风症筋骨疼痛；外则皮肤乾燥、眼目之疾、发鬚疏少、颠扑手足、损伤之患；女生堕胎、血气不调；小儿急慢惊风、夜啼咳嗽。经云：『筋骨疼痛，盖因木被金伤。』",
+      "conditions": null,
+      "algorithm": null,
+      "relations": [
+        "relations",
+        "shensha"
+      ],
+      "exceptions": null,
+      "examples": [],
+      "provenance": "原典摘录；现代释义、成立条件、算法与争议待 Claude 研究层接入。"
+    },
+    {
+      "id": "geju_life",
+      "term": "格局生死",
+      "category": "pattern",
+      "aliases": [
+        "格局生死",
+        "生死"
+      ],
+      "status": "original_excerpt",
+      "meaning": null,
+      "meaning_status": "待Claude校订",
+      "source_refs": [
+        {
+          "chapter": "YH-029",
+          "paragraph": "YH-029-P041",
+          "title": "妖祥赋"
+        },
+        {
+          "chapter": "YH-033",
+          "paragraph": "YH-033-P001",
+          "title": "五行元理消息赋"
+        },
+        {
+          "chapter": "YH-033",
+          "paragraph": "YH-033-P002",
+          "title": "五行元理消息赋"
+        }
+      ],
+      "excerpt": "参天地之奥妙，测造化之幽微，别人生之贵贱，取法则于干支；决生死之吉凶，推得失之玄妙。",
+      "conditions": null,
+      "algorithm": null,
+      "relations": [
+        "pattern",
+        "yongshen"
+      ],
+      "exceptions": null,
+      "examples": [],
+      "provenance": "原典摘录；现代释义、成立条件、算法与争议待 Claude 研究层接入。"
+    }
+  ],
+  "term_index": {
+    "干支": "ganzhi",
+    "十神": "ten_gods",
+    "五行": "five_elements",
+    "地支藏干": "hidden_stems",
+    "格局": "pattern",
+    "用神/喜忌": "yongshen",
+    "刑冲会合": "relations",
+    "神煞": "shensha",
+    "大运流年": "luck",
+    "六亲": "liuqin",
+    "旺衰": "strength",
+    "女命": "female",
+    "小儿": "child",
+    "格局生死": "geju_life"
+  }
+}

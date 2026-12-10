@@ -1,0 +1,52 @@
+{
+  "version": "0.1",
+  "engine": "yuanhai-claude",
+  "input": {
+    "date": "YYYY-MM-DD",
+    "time": "HH:MM",
+    "sex": "male|female",
+    "location": {
+      "name": "",
+      "lon": 0,
+      "lat": 0
+    }
+  },
+  "output": {
+    "pillars": {
+      "year": "",
+      "month": "",
+      "day": "",
+      "hour": ""
+    },
+    "ten_gods": {},
+    "five_elements": {},
+    "hidden_stems": {},
+    "luck": {
+      "start_age": 0,
+      "direction": "forward|backward",
+      "cycles": []
+    },
+    "rules": [
+      {
+        "id": "",
+        "name": "",
+        "status": "determined|disputed|insufficient|not_triggered",
+        "inputs": [],
+        "result": "",
+        "source_refs": [],
+        "explanation": ""
+      }
+    ],
+    "judgments": [
+      {
+        "id": "",
+        "label": "",
+        "confidence": "",
+        "basis": [],
+        "source_refs": []
+      }
+    ]
+  },
+  "status": "waiting-for-claude",
+  "note": "前端只消费该契约；未接入时使用历法基线与 pending 状态，不编造传统判断。"
+}

@@ -1,0 +1,300 @@
+{
+  "engine": {
+    "name": "baseline-sxtwl",
+    "version": "0.1",
+    "status": "baseline",
+    "note": "历法与结构基线；研究层判断未接入，不编造传统结论。"
+  },
+  "input": {
+    "date": "1990-05-20",
+    "time": "12:00",
+    "sex": "male",
+    "location": {
+      "name": "北京"
+    }
+  },
+  "pillars": {
+    "year": "庚午",
+    "month": "辛巳",
+    "day": "乙酉",
+    "hour": "壬午"
+  },
+  "ten_gods": {
+    "年": "正官",
+    "月": "七杀",
+    "日": "日主",
+    "时": "正印"
+  },
+  "hidden_stems": {
+    "年": [
+      {
+        "stem": "丁",
+        "god": "食神"
+      },
+      {
+        "stem": "己",
+        "god": "偏财"
+      }
+    ],
+    "月": [
+      {
+        "stem": "丙",
+        "god": "伤官"
+      },
+      {
+        "stem": "庚",
+        "god": "正官"
+      },
+      {
+        "stem": "戊",
+        "god": "正财"
+      }
+    ],
+    "日": [
+      {
+        "stem": "辛",
+        "god": "七杀"
+      }
+    ],
+    "时": [
+      {
+        "stem": "丁",
+        "god": "食神"
+      },
+      {
+        "stem": "己",
+        "god": "偏财"
+      }
+    ]
+  },
+  "five_elements": {
+    "木": 1,
+    "火": 3,
+    "土": 0,
+    "金": 3,
+    "水": 1
+  },
+  "relations": [],
+  "luck": {
+    "direction": "forward",
+    "start_age": 5.67,
+    "start_jie": "1990-06-06",
+    "cycles": [
+      {
+        "index": 1,
+        "gz": "壬午",
+        "start_age": 5.67,
+        "start_year": 1995
+      },
+      {
+        "index": 2,
+        "gz": "癸未",
+        "start_age": 15.67,
+        "start_year": 2005
+      },
+      {
+        "index": 3,
+        "gz": "甲申",
+        "start_age": 25.67,
+        "start_year": 2015
+      },
+      {
+        "index": 4,
+        "gz": "乙酉",
+        "start_age": 35.67,
+        "start_year": 2025
+      },
+      {
+        "index": 5,
+        "gz": "丙戌",
+        "start_age": 45.67,
+        "start_year": 2035
+      },
+      {
+        "index": 6,
+        "gz": "丁亥",
+        "start_age": 55.67,
+        "start_year": 2045
+      },
+      {
+        "index": 7,
+        "gz": "戊子",
+        "start_age": 65.67,
+        "start_year": 2055
+      },
+      {
+        "index": 8,
+        "gz": "己丑",
+        "start_age": 75.67,
+        "start_year": 2065
+      }
+    ]
+  },
+  "annual": [
+    {
+      "year": 2026,
+      "gz": "丙午"
+    },
+    {
+      "year": 2027,
+      "gz": "丁未"
+    },
+    {
+      "year": 2028,
+      "gz": "戊申"
+    },
+    {
+      "year": 2029,
+      "gz": "己酉"
+    },
+    {
+      "year": 2030,
+      "gz": "庚戌"
+    },
+    {
+      "year": 2031,
+      "gz": "辛亥"
+    },
+    {
+      "year": 2032,
+      "gz": "壬子"
+    },
+    {
+      "year": 2033,
+      "gz": "癸丑"
+    },
+    {
+      "year": 2034,
+      "gz": "甲寅"
+    },
+    {
+      "year": 2035,
+      "gz": "乙卯"
+    }
+  ],
+  "rules": [
+    {
+      "id": "ALG-01",
+      "name": "排四柱",
+      "status": "determined",
+      "result": "庚午 / 辛巳 / 乙酉 / 壬午",
+      "explanation": "通用节气历法基线；年/月以立春与节月为界。",
+      "source_refs": []
+    },
+    {
+      "id": "ALG-02",
+      "name": "定十神",
+      "status": "determined",
+      "result": "年正官、月七杀、日日主、时正印",
+      "explanation": "以日干为中心，按五行生克与阴阳同异定十神。",
+      "source_refs": [
+        "YH-001"
+      ]
+    },
+    {
+      "id": "ALG-03",
+      "name": "五行计数",
+      "status": "partial",
+      "result": "木1、火3、土0、金3、水1",
+      "explanation": "只计天干与地支本气，未加权旺衰；旺衰判断待研究层。",
+      "source_refs": []
+    },
+    {
+      "id": "ALG-04",
+      "name": "地支藏干",
+      "status": "determined",
+      "result": "年藏丁己；月藏丙庚戊；日藏辛；时藏丁己",
+      "explanation": "通用藏干表；原典歌诀逐条校订待研究层。",
+      "source_refs": [
+        "YH-003"
+      ]
+    },
+    {
+      "id": "ALG-05",
+      "name": "刑冲会合害",
+      "status": "determined",
+      "result": "未检出",
+      "explanation": "只列结构关系；成立/有效/作用范围待研究层。",
+      "source_refs": []
+    },
+    {
+      "id": "ALG-06",
+      "name": "排大运",
+      "status": "partial",
+      "result": "顺行；起运约5.67岁",
+      "explanation": "通用排法基线；起运口径与交运时刻待 Claude 校订。",
+      "source_refs": []
+    },
+    {
+      "id": "ALG-07",
+      "name": "流年",
+      "status": "determined",
+      "result": "2026–2035 已列",
+      "explanation": "历法流年干支。",
+      "source_refs": []
+    },
+    {
+      "id": "ALG-08",
+      "name": "格局判定",
+      "status": "insufficient",
+      "result": "未接入",
+      "explanation": "等待 Claude 研究层的格局算法与条件表。",
+      "source_refs": [
+        "YH-046"
+      ]
+    },
+    {
+      "id": "ALG-09",
+      "name": "用神/喜忌",
+      "status": "insufficient",
+      "result": "未接入",
+      "explanation": "等待 Claude 研究层的用神/喜忌算法。",
+      "source_refs": [
+        "YH-023"
+      ]
+    },
+    {
+      "id": "ALG-10",
+      "name": "神煞",
+      "status": "insufficient",
+      "result": "未接入",
+      "explanation": "等待原典神煞条目与算法化。",
+      "source_refs": [
+        "YH-010"
+      ]
+    },
+    {
+      "id": "ALG-11",
+      "name": "救应/破格",
+      "status": "insufficient",
+      "result": "未接入",
+      "explanation": "等待 Claude 研究层的救应/破格条件。",
+      "source_refs": [
+        "YH-046"
+      ]
+    }
+  ],
+  "judgments": [
+    {
+      "id": "J-00",
+      "label": "结构排盘已完成",
+      "status": "determined",
+      "basis": [
+        "四柱",
+        "十神",
+        "藏干",
+        "五行计数",
+        "结构关系",
+        "大运/流年"
+      ],
+      "source_refs": []
+    },
+    {
+      "id": "J-01",
+      "label": "格局/用神/神煞判断待研究层接入",
+      "status": "pending",
+      "basis": [],
+      "source_refs": []
+    }
+  ]
+}

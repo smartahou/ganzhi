@@ -1,0 +1,448 @@
+{
+  "meta": {
+    "date": "2026-12-10",
+    "note": "原典层已录；研究层进度以 Claude 知识库为准。"
+  },
+  "summary": {
+    "chapters": 47,
+    "paragraphs": 2436,
+    "original_done": 47,
+    "terms_indexed": 14,
+    "algorithms_total": 12,
+    "algorithms_baseline": 5,
+    "algorithms_partial": 2,
+    "algorithms_pending": 5,
+    "examples": 0
+  },
+  "chapters": [
+    {
+      "chapter": "YH-001",
+      "title": "基础",
+      "paragraphs": 22,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "partial",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-002",
+      "title": "论天干地支暗藏总诀",
+      "paragraphs": 12,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-003",
+      "title": "又地支藏遁歌",
+      "paragraphs": 1,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "partial",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-004",
+      "title": "《论五行生剋制化》各有所喜所害例",
+      "paragraphs": 91,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-005",
+      "title": "渊海子平十神",
+      "paragraphs": 37,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-006",
+      "title": "伤官说",
+      "paragraphs": 24,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-007",
+      "title": "论食神",
+      "paragraphs": 51,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-008",
+      "title": "正官论",
+      "paragraphs": 45,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-009",
+      "title": "论七杀",
+      "paragraphs": 79,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-010",
+      "title": "【渊海子平】神煞",
+      "paragraphs": 63,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-011",
+      "title": "论金神",
+      "paragraphs": 12,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-012",
+      "title": "六亲总篇",
+      "paragraphs": 75,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-013",
+      "title": "论小儿关煞",
+      "paragraphs": 8,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-014",
+      "title": "论妇人总诀",
+      "paragraphs": 36,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-015",
+      "title": "阴命赋",
+      "paragraphs": 13,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-016",
+      "title": "女命总断歌",
+      "paragraphs": 22,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-017",
+      "title": "女命富贵贫贱篇",
+      "paragraphs": 41,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-018",
+      "title": "女命贵格",
+      "paragraphs": 19,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-019",
+      "title": "女命贱格",
+      "paragraphs": 20,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-020",
+      "title": "【渊海子平】赋论",
+      "paragraphs": 0,
+      "original": "done",
+      "indexed": "pending",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-021",
+      "title": "子平举要歌",
+      "paragraphs": 6,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-022",
+      "title": "详解定真论",
+      "paragraphs": 14,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-023",
+      "title": "喜忌篇",
+      "paragraphs": 135,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-024",
+      "title": "神趣八法",
+      "paragraphs": 8,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-025",
+      "title": "杂论口诀",
+      "paragraphs": 85,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-026",
+      "title": "群兴论",
+      "paragraphs": 85,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-027",
+      "title": "论命细法",
+      "paragraphs": 59,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-028",
+      "title": "心镜歌",
+      "paragraphs": 48,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-029",
+      "title": "妖祥赋",
+      "paragraphs": 96,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-030",
+      "title": "相心赋",
+      "paragraphs": 26,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-031",
+      "title": "玄机赋",
+      "paragraphs": 85,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-032",
+      "title": "幽微赋",
+      "paragraphs": 57,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-033",
+      "title": "五行元理消息赋",
+      "paragraphs": 382,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-034",
+      "title": "造微论",
+      "paragraphs": 59,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-035",
+      "title": "人鑑论",
+      "paragraphs": 58,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-036",
+      "title": "爱憎赋",
+      "paragraphs": 102,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-037",
+      "title": "万金赋",
+      "paragraphs": 23,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-038",
+      "title": "挈要捷驰玄妙诀",
+      "paragraphs": 81,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-039",
+      "title": "渊源集说",
+      "paragraphs": 38,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-040",
+      "title": "子平百章论科甲歌",
+      "paragraphs": 113,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-041",
+      "title": "身弱论",
+      "paragraphs": 16,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-042",
+      "title": "弃命从杀论",
+      "paragraphs": 39,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-043",
+      "title": "五行生剋赋",
+      "paragraphs": 47,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-044",
+      "title": "珞琭子消息赋",
+      "paragraphs": 72,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-045",
+      "title": "论八字撮要法",
+      "paragraphs": 15,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-046",
+      "title": "格局生死引用",
+      "paragraphs": 13,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    },
+    {
+      "chapter": "YH-047",
+      "title": "会要命书说",
+      "paragraphs": 3,
+      "original": "done",
+      "indexed": "done",
+      "algorithmized": "pending",
+      "examples": 0
+    }
+  ],
+  "issues": [
+    "现代释义、成立条件、算法逻辑与争议解释待 Claude 研究层接入。",
+    "原典命例尚未录入；命例实验室当前为空态。",
+    "底本、异文与篇章分级待校订；当前仅保留 Wikisource 固定版本。",
+    "大运起运、格局/用神/神煞判断尚未作为确认性算法输出。"
+  ]
+}
