@@ -1,0 +1,151 @@
+{
+  "schema": "yuanhai-comparison-divergences/1",
+  "updated": "2026-12-10",
+  "note": "每条记录：议题、我方判断与引证、外部判断与引证、同一输入对照（构件级）、差异原因、裁决（双方皆可/我方修正/他方可疑/暂无法确定/后世对照不入规则）、对我方体系的影响与修订记录。‘后世对照不入规则’=记录于对照层，不进入渊海引擎规则。",
+  "records": [
+    {
+      "id": "DIV-001",
+      "topic": "地支藏干位次（本/中/余气）",
+      "related": ["YH-A-002", "YH-P-002"],
+      "mine": {"claim": "成员为原文歌诀明示；位次（本气/中气/余气）由地支五行推导，标注‘推导’。丑=己癸辛、巳=丙庚戊、未=己丁乙、戌=戊辛丁。", "citations": ["YH-P-002 藏遁歌"]},
+      "theirs": {"claim": "同一次序，并赋数值权重（本.6~.7/中.3/余.1；单藏干支1.0）。", "source": "EXT-HOTCAN bazi-core.js CANG_GAN"},
+      "same_input": "支=丑：我方→[己(本),癸(中),辛(余)]；hotcan→[{己,0.6},{癸,0.3},{辛,0.1}]。次序一致。",
+      "different_output": "次序无差异；数值权重为 hotcan 独有。",
+      "cause": "hotcan 需要连续量化做力量模型；我方只承诺位次。",
+      "adjudication": "双方皆可（位次互相印证；权重属现代量化）",
+      "impact": "位次获外部印证，YH-A-002 的‘推导’标签维持；权重不入规则。未修正我方体系。"
+    },
+    {
+      "id": "DIV-002",
+      "topic": "十神映射（含食伤正偏方向）",
+      "related": ["YH-A-001", "YH-P-000"],
+      "mine": {"claim": "同性→食神/偏财/偏官/偏印/比肩；异性→伤官/正财/正官/正印/劫财。", "citations": ["YH-P-000 甲乙表20行"]},
+      "theirs": {"claim": "s=(2d+rho)%10，索引序列与我方映射完全等价。", "source": "EXT-HOTCAN shiShen()"},
+      "same_input": "日干甲、见庚：我方→偏官（七杀）；hotcan→index 6 七杀。日干甲、见丙：我方→食神；hotcan→index 2 食神。",
+      "different_output": "无实质差异。",
+      "cause": "双方从不同表达（穷举表 vs 代数式）得到同一映射。",
+      "adjudication": "双方皆可（完全一致，相互印证）",
+      "impact": "YH-A-001 获强印证；hotcan 的代数式可作为我方实现参考（简化代码，不改变语义）。已采纳为内部备注，未改判定。"
+    },
+    {
+      "id": "DIV-003",
+      "topic": "旺相休囚死语义与旺衰量化",
+      "related": ["YH-P-003", "YH-A-003"],
+      "mine": {"claim": "渊海春令例：木旺、火相、水休、金囚、土死；即 我生=相、生我=休、克我=囚、我克=死。原文无数值。", "citations": ["YH-P-003"]},
+      "theirs": {"claim": "旺[1.5]相[1.2]死[0.5]囚[0.7]休[1.0]，按 (w−ws)%5 距离取值——语义对应关系与我方一致。", "source": "EXT-HOTCAN WANG_SHUAI_MUL"},
+      "same_input": "春月（ws=木）五行土：我方→死；hotcan→dist=2→死×0.5。五行金：我方→囚；hotcan→dist=3→囚×0.7。",
+      "different_output": "语义同；hotcan 另有连续数值与位置/空亡修正。",
+      "cause": "量化需求。",
+      "adjudication": "双方皆可（语义印证；数值为现代量化，不入规则）",
+      "impact": "我方‘旺相休囚死语义’获印证；确认任何具体阈值为推导层。维持现状。"
+    },
+    {
+      "id": "DIV-004",
+      "topic": "格局判定体系（八格/相神/救神）",
+      "related": ["YH-P-013", "YH-P-018", "YH-P-022"],
+      "mine": {"claim": "《渊海子平》底本无‘子平真诠式相神/破格/救神’算法；我方仅做官杀纯杂、伤官伤尽、七杀制伏要素、魁罡/日贵等结构判定，不建‘取格—成败’框架。", "citations": ["YH-A-010~015"]},
+      "theirs": {"claim": "取格（月令藏干透出/四正/会局）+成败救应+清浊，且两派（格局/扶抑）并置只展示；测试含格局典型盘与6000盘抽样不变量。", "source": "EXT-HOTCAN determinePattern；EXT-YUEYUAN（八格+变格状态机）；EXT-BAZIAI（格局锚点取子平真诠·论用神）"},
+      "same_input": "整盘对照未做（未执行对方运行时）；构件级：其取格以月令本气/透干为锚，我方月令司权表（YH-A-004）因底本讹文挂起——同区域我方当前不可比。",
+      "different_output": "待补（需运行对方引擎或人工复算其测试盘）。",
+      "cause": "理论来源不同（真诠 vs 渊海）+ 我方司权篇讹文挂起。",
+      "adjudication": "后世对照不入规则",
+      "impact": "登记为后世对照层；真诠相神体系工程质量高，但依本支线纪律不得进入渊海引擎。YH-A-004 挂起维持。"
+    },
+    {
+      "id": "DIV-005",
+      "topic": "六亲配属：子女/父母/妻妾口径",
+      "related": ["YH-P-032", "YH-P-000", "YH-A-018"],
+      "mine": {"claim": "渊海总篇原文口径：正印=正母、偏印=偏母/祖父、偏财=父（兼偏妻妾）、正财=妻、七杀=男（子）、正官=女（女）、食神=男孙、伤官=女孙及祖母；妇人另套：官=夫、杀=偏夫、食=男、伤=女。", "citations": ["YH-P-032 逐句"]},
+      "theirs": {"claim": "R1：财=父、印=母不分男女与正偏；男命官杀=子女、女命食伤=子女；男命财=妻（正偏皆可）。其自注：子女取象两口径各获命例支持（[SCHOOL] 分歧）。", "source": "EXT-YUEYUAN references/liuqin.md"},
+      "same_input": "构件级对照（以乙日盘为例）：我方：七杀→子、正官→女、偏财→父/妾、正印→母。yueyuan：男命官杀→子女、财→妻（不分正偏）。",
+      "different_output": "同一‘偏财’我方断‘父/妾’、yueyuan 断‘妻（男命）’；同一‘七杀’我方断‘子’、yueyuan 断‘子女（男命）之一部分’。",
+      "cause": "yueyuan 为现代通行改写（按命主性别分派），且其标注为复盘归纳 [SCHOOL]；渊海原文按十神性别分派。",
+      "adjudication": "他方可疑（作为渊海原文口径）+ 后世对照不入规则",
+      "impact": "已将现代口径写入 YH-P-032 歧义与 YH-A-018 ‘对照标记’，引擎以渊海口径为准、现代口径仅对照显示。YH-P-000 与总篇断语冲突继续并列。"
+    },
+    {
+      "id": "DIV-006",
+      "topic": "神煞范围与参与度",
+      "related": ["YH-P-026~031", "YH-A-014"],
+      "mine": {"claim": "仅实现渊海底本明列之神煞（阳刃/日刃/日贵/日德/魁罡/金神/七日主杀），其余（天乙/驿马/桃花等）因底本缺篇列为未决；神煞不单独断吉凶。", "citations": ["MANIFEST known_gaps", "YH-A-014"]},
+      "theirs": {"claim": "hotcan：13 种神煞查表并生成十神联动文案；bazi-ai：神煞不参与旺衰/格局/喜忌/趋势（只展示并逐项标注‘原典直引/流派变体/待原典核验’）。", "source": "EXT-HOTCAN calcShenSha；EXT-BAZIAI README 古典文献边界表"},
+      "same_input": "同一日柱戊午：我方→日刃（YH-P-027）；hotcan 亦检羊刃（戊→午）——此条一致。天乙/驿马等我方不判、hotcan 判。",
+      "different_output": "范围差异为主；凡双方都覆盖之神煞（阳刃/日刃）判定一致。",
+      "cause": "底本范围不同（渊海神煞篇缺 vs 三命通会全集可用）。",
+      "adjudication": "双方皆可（范围因底本而异）；bazi-ai 的‘原典直引/流派变体/待核验’三分类可借鉴",
+      "impact": "维持底本缺篇不判；借鉴其三分类法登记我方神煞证据等级（已在 YH-A-014 gaps 标注）。"
+    },
+    {
+      "id": "DIV-007",
+      "topic": "合局状态词表与判据",
+      "related": ["MANIFEST 合局缺口", "YH-P-007 notes"],
+      "mine": {"claim": "底本未见合局判据专篇；命例中合局断言不自行成立，列为未决。", "citations": ["MANIFEST known_gaps"]},
+      "theirs": {"claim": "合局五态 formed/blocked/contested/untransformed/broken；半合/拱合不伪装成已化三合。", "source": "EXT-BAZIAI README"},
+      "same_input": "未做（判据不同源）。",
+      "different_output": "—",
+      "cause": "bazi-ai 依子平真诠/滴天髓体系建判据；我方须渊海底本。",
+      "adjudication": "暂无法确定（词表可借鉴、判据不入）",
+      "impact": "已将其五态词表登记为‘合局状态枚举候选’（协议层词表），判据待渊海对校本/他篇研究后再定，不得先行引入。"
+    },
+    {
+      "id": "DIV-008",
+      "topic": "伤官见官及其例外",
+      "related": ["YH-P-013", "YH-A-010"],
+      "mine": {"claim": "正文‘伤官见官为祸百端’为默认；诗诀五行五分法（金水要见官等）为例外覆盖；机制解释存疑（倾向病药/寒暖），标‘假说’。", "citations": ["YH-P-013 正文+诗诀", "docs/tension_study.md T1"]},
+      "theirs": {"claim": "yueyuan 断语分级表：‘伤官见官……金水伤官喜见官例外’，禁断夫亡/克夫；hotcan 伤官格以财/印为相神、正官为破格（真诠式）。", "source": "EXT-YUEYUAN liuqin.md 病型表；EXT-HOTCAN determinePattern"},
+      "same_input": "未做整盘对照。",
+      "different_output": "—",
+      "cause": "yueyuan 与我方都从各自来源识别到同一例外；hotcan 以真诠法消解例外（无五行分说）。",
+      "adjudication": "双方皆可（例外存在获独立印证）",
+      "impact": "YH-P-013 例外判定获外部印证；机制仍标‘假说’，不下调为规则。"
+    },
+    {
+      "id": "DIV-009",
+      "topic": "调候体系",
+      "related": ["YH-P-013", "YH-P-023"],
+      "mine": {"claim": "《渊海子平》底本无‘调候’专法；干支体象诗与五行篇有寒暖语（如辛要丙丁），我方仅登记不立规则。", "citations": ["YH-P-011", "YH-P-003"]},
+      "theirs": {"claim": "穷通宝鉴十干×十二月 120 条调候条款入引擎，并有节气/节内阶段/五行偏旺覆写。", "source": "EXT-BAZIAI；EXT-YUEYUAN（调候120格）；EXT-HOTCAN（调候定义5.8）"},
+      "same_input": "未做。",
+      "different_output": "—",
+      "cause": "穷通为清中后起之书，非渊海。",
+      "adjudication": "后世对照不入规则",
+      "impact": "我方 T1（伤官例外机制）的‘寒暖说’解释因此只能停留在假说层——若渊海内部无法自洽解释五行诗诀，例外维持并列。"
+    },
+    {
+      "id": "DIV-010",
+      "topic": "《渊海子平》文本基座规模",
+      "related": ["MANIFEST", "kb/chapters.json"],
+      "mine": {"claim": "以维基文库 85 篇转录本为底本 A，另有明刊本（李钦刻）等待对校。", "citations": ["sources/MANIFEST.json"]},
+      "theirs": {"claim": "bazi-wiki 所收‘渊海子平’仅 12 章（古文岛网络版）；政大论文考辨以万历二十八年闽书林刊本等善本为据（正文不可得）。", "source": "EXT-BAZIWIKI README；EXT-NCCU-THESIS 参考书目"},
+      "same_input": "—",
+      "different_output": "条目数量 85 vs 12——对方为节略网络版。",
+      "cause": "版本来源不同。",
+      "adjudication": "双方皆可（各按其底本）",
+      "impact": "确认我方底本规模优势；对校需求维持（李钦本/渊海子平评注本列为 MANIFEST 待补）。"
+    },
+    {
+      "id": "DIV-011",
+      "topic": "计算与 AI 的边界契约",
+      "related": ["protocol/deepseek_interface.md"],
+      "mine": {"claim": "引擎产出可追溯 trace（为何触发/未触发/欠定/冲突/挂起），DeepSeek 只消费不回写；不硬编结论。", "citations": ["protocol v1"]},
+      "theirs": {"claim": "bazi-ai：‘确定性计算生成事实与证据，AI 只负责解释，不能改写数值/K线/规则事实’，输出过 schema 校验；yueyuan 预注册+后验四态裁决。", "source": "EXT-BAZIAI；EXT-YUEYUAN"},
+      "same_input": "—",
+      "different_output": "—",
+      "cause": "同代工程理念。",
+      "adjudication": "双方皆可",
+      "impact": "协议 v1 与外部最佳实践一致；新增 comparison 结构时沿用‘只读不回写’契约。"
+    },
+    {
+      "id": "DIV-012",
+      "topic": "证据分层词表",
+      "related": ["kb/schema.json"],
+      "mine": {"claim": "五级：原文/推导/归纳/假说/通行；状态：已研究/已算法化/部分算法化/争议/暂不可算法化。", "citations": ["kb/schema.json"]},
+      "theirs": {"claim": "yueyuan：规则分层 STRUCTURAL>CORE>SCHOOL>HEURISTIC>SUPPLEMENTAL + 证据 S0–S3/A–E；bazi-ai：来源层+极性+严重度+‘原典直引/流派变体/待原典核验’；hotcan：参数扰动置信区间与跨零标*。", "source": "EXT-YUEYUAN；EXT-BAZIAI；EXT-HOTCAN"},
+      "same_input": "—",
+      "different_output": "—",
+      "cause": "同为‘显式化不确定性’。",
+      "adjudication": "双方皆可（词表互鉴）",
+      "impact": "已在 comparison 结构中新增 source_tier 字段（原文/推导/…/后世对照），并保留我方五级为引擎主词表，不替换。"
+    }
+  ]
+}

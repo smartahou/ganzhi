@@ -35,6 +35,8 @@ def analyze_pillars(year_gz, month_gz, day_gz, hour_gz, gender="M", name=None,
         rules.rule_zheng_taisui(chart, liunian_ganzhi, step),
         rules.rule_shishen_structure(chart),
         rules.rule_day_shensha(chart),
+        rules.rule_body_nature(chart),
+        rules.rule_liuqin(chart, gender),
     ]
     if dayun_ganzhi:
         traces.append(rules._trace(
@@ -133,6 +135,8 @@ def analyze(y, m, d, hour, minute=0, gender="M", name=None, liunian_year=None,
         rules.rule_zheng_taisui(chart, liunian_gz, current_step),
         rules.rule_shishen_structure(chart),
         rules.rule_day_shensha(chart),
+        rules.rule_body_nature(chart),
+        rules.rule_liuqin(chart, gender),
         rules.rule_dayun(chart, dayun_data, liunian_gz, liunian_year, y),
     ]
 

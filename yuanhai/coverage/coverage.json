@@ -7,21 +7,22 @@
   },
   "summary": {
     "total_chapters": 85,
-    "studied": 27,
+    "studied": 30,
     "algorithmized": 14,
-    "partially_algorithmized": 11,
+    "partially_algorithmized": 14,
     "disputed": 1,
-    "unstudied": 57,
-    "coverage_ratio": 0.318,
-    "passage_records": 28,
-    "algorithm_specs": 15,
+    "unstudied": 52,
+    "coverage_ratio": 0.353,
+    "passage_records": 33,
+    "algorithm_specs": 18,
     "cases": 18,
     "status_counts": {
       "已算法化": 14,
       "争议": 1,
       "已研究": 2,
-      "部分算法化": 11,
-      "未研究": 57
+      "部分算法化": 14,
+      "暂不可算法化": 2,
+      "未研究": 52
     }
   },
   "by_status": {
@@ -50,6 +51,8 @@
     ],
     "部分算法化": [
       "YH-P-008",
+      "YH-P-009",
+      "YH-P-010",
       "YH-P-013",
       "YH-P-015",
       "YH-P-016",
@@ -59,14 +62,14 @@
       "YH-P-020",
       "YH-P-021",
       "YH-P-023",
-      "YH-P-024"
+      "YH-P-024",
+      "YH-P-032"
+    ],
+    "暂不可算法化": [
+      "YH-P-011",
+      "YH-P-012"
     ],
     "未研究": [
-      "YH-P-009",
-      "YH-P-010",
-      "YH-P-011",
-      "YH-P-012",
-      "YH-P-032",
       "YH-P-033",
       "YH-P-034",
       "YH-P-035",
@@ -227,37 +230,41 @@
       "id": "YH-P-009",
       "title": "论疾病",
       "priority": "P1",
-      "status": "未研究",
-      "has_passage": false,
-      "algorithms": [],
-      "passage_file": null
+      "status": "部分算法化",
+      "has_passage": true,
+      "algorithms": [
+        "YH-A-016"
+      ],
+      "passage_file": "passages/p1_p3.json"
     },
     {
       "id": "YH-P-010",
       "title": "论性情",
       "priority": "P1",
-      "status": "未研究",
-      "has_passage": false,
-      "algorithms": [],
-      "passage_file": null
+      "status": "部分算法化",
+      "has_passage": true,
+      "algorithms": [
+        "YH-A-017"
+      ],
+      "passage_file": "passages/p1_p3.json"
     },
     {
       "id": "YH-P-011",
       "title": "干支体象·天干（十干诗）",
       "priority": "P1",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "暂不可算法化",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "passages/p1_p3.json"
     },
     {
       "id": "YH-P-012",
       "title": "干支体象·地支（十二支诗）",
       "priority": "P1",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "暂不可算法化",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "passages/p1_p3.json"
     },
     {
       "id": "YH-P-013",
@@ -474,10 +481,12 @@
       "id": "YH-P-032",
       "title": "六亲总篇",
       "priority": "P3",
-      "status": "未研究",
-      "has_passage": false,
-      "algorithms": [],
-      "passage_file": null
+      "status": "部分算法化",
+      "has_passage": true,
+      "algorithms": [
+        "YH-A-018"
+      ],
+      "passage_file": "passages/p1_p3.json"
     },
     {
       "id": "YH-P-033",
@@ -980,6 +989,16 @@
       "YH-P-018",
       "YH-P-021",
       "YH-P-022"
+    ],
+    "YH-A-016": [
+      "YH-P-009"
+    ],
+    "YH-A-017": [
+      "YH-P-010"
+    ],
+    "YH-A-018": [
+      "YH-P-032",
+      "YH-P-005"
     ],
     "YH-A-001": [
       "YH-P-000",

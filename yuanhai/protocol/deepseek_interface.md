@@ -121,3 +121,24 @@ report = engine.analyze_pillars(
 - 合局（三合/半合/拱合）判据——底本未见完整篇；
 - 旺衰定量阈值——原文未给，当前为启发式（推导层）；
 - 岁运冲克吉凶两说——`YH-P-008` 内部矛盾，`conflict` 并列。
+
+## 9. 外部对照数据结构（v1.1 增补，向后兼容）
+
+为第二轮“外部成果对照”新增只读数据结构，**不改变** v1 既有引擎报告字段（只增不改）。
+对照库位于 `yuanhai/comparison/`，DeepSeek 侧**只读消费、不回写、不混入引擎规则**：
+
+- `comparison/externals.json`（schema `yuanhai-comparison-externals/1`）：外部项目档案
+  （来源典籍、取得材料、不可访问部分、关键算法、与我方印证/分歧、证据等级）。
+- `comparison/divergences.json`（schema `yuanhai-comparison-divergences/1`）：逐条分歧记录，
+  字段：`topic / related / mine{claim,citations} / theirs{claim,source} / same_input /
+  different_output / cause / adjudication / impact`。
+- `adjudication` 取值：`双方皆可`｜`我方修正`｜`他方可疑`｜`暂无法确定`｜`后世对照不入规则`。
+
+纪律（与 §7 一致并强调）：
+- 外部成果是**平等研究对象**，不以规模/声望/多数裁决；分歧回原典，不依对方裁。
+- `他方可疑`/`后世对照不入规则` 的条目**禁止**进入《渊海子平》引擎结论；
+  仅可作页面“对照层”展示，并须标 `source_tier=后世对照`。
+- 新增 `source_tier` 词表（用于证据分层互鉴）：`原文 / 推导 / 归纳 / 假说 / 通行 / 后世对照`。
+- 对照记录与 `<R2>` 内部张力研究（`docs/tension_study.md`）互引：机制假说标 `导出/假说`，
+  不得因外部同样主张而降格为“规则”。
+

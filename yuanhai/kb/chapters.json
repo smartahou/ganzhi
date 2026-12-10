@@ -14,7 +14,7 @@
       "暂不可算法化"
     ],
     "updated": "2026-12-10",
-    "batch_note": "P0 已完成；P2（十神专论 + 日柱神煞）已研究并接入引擎。"
+    "batch_note": "P0+P2 完成；P1+P3（疾病/性情/干支体象/六亲总篇）已接入引擎。"
   },
   "chapters": [
     {
@@ -180,9 +180,13 @@
       "group_label": "基础",
       "volume": null,
       "priority": "P1",
-      "status": "未研究",
-      "algorithms": [],
-      "passages": [],
+      "status": "部分算法化",
+      "algorithms": [
+        "YH-A-016"
+      ],
+      "passages": [
+        "passages/p1_p3.json"
+      ],
       "notes": ""
     },
     {
@@ -193,9 +197,13 @@
       "group_label": "基础",
       "volume": null,
       "priority": "P1",
-      "status": "未研究",
-      "algorithms": [],
-      "passages": [],
+      "status": "部分算法化",
+      "algorithms": [
+        "YH-A-017"
+      ],
+      "passages": [
+        "passages/p1_p3.json"
+      ],
       "notes": ""
     },
     {
@@ -206,9 +214,11 @@
       "group_label": "基础",
       "volume": null,
       "priority": "P1",
-      "status": "未研究",
+      "status": "暂不可算法化",
       "algorithms": [],
-      "passages": [],
+      "passages": [
+        "passages/p1_p3.json"
+      ],
       "notes": "嵌入篇题；十干取象诗。"
     },
     {
@@ -219,9 +229,11 @@
       "group_label": "基础",
       "volume": null,
       "priority": "P1",
-      "status": "未研究",
+      "status": "暂不可算法化",
       "algorithms": [],
-      "passages": [],
+      "passages": [
+        "passages/p1_p3.json"
+      ],
       "notes": "嵌入篇题；十二支取象诗。"
     },
     {
@@ -557,9 +569,13 @@
       "group_label": "渊海子平六亲",
       "volume": null,
       "priority": "P3",
-      "status": "未研究",
-      "algorithms": [],
-      "passages": [],
+      "status": "部分算法化",
+      "algorithms": [
+        "YH-A-018"
+      ],
+      "passages": [
+        "passages/p1_p3.json"
+      ],
       "notes": "六亲配十神之总纲（男命/女命两套）。"
     },
     {

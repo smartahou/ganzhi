@@ -12,6 +12,8 @@ from . import calendar as cal
 from . import relations as rel
 from . import shishen_profile
 from . import shensha_day
+from . import body_nature
+from . import liuqin
 
 ZHI = cal.ZHI
 GAN = cal.GAN
@@ -387,4 +389,61 @@ def rule_day_shensha(chart):
          {"passage_id": "YH-P-030", "quote": "夫魁罡者有四：壬辰、庚戌、戊戌、庚辰日是也。"},
          {"passage_id": "YH-P-031", "quote": "夫金神者，止有三时：癸酉、己巳、乙丑。"}],
         notes="静态识别；吉凶须合全局，不单独断。日贵昼夜贵对应表缺失，未实现。",
+    )
+
+
+def rule_body_nature(chart):
+    """R-BN-01 疾病脏腑映射与性情禀性（YH-A-016 / YH-A-017）。"""
+    dz = body_nature.disease_candidates(chart)
+    nx = body_nature.nature_candidates(chart)
+    checks = []
+    for c in dz["candidates"]:
+        checks.append({"desc": "疾病候选：" + c["kind"], "result": "{}行→{}（{}）".format(
+            c["五行"], c["脏腑"], c["部位"]), "evidence": "YH-P-009"})
+    for row in nx["各行性情"]:
+        if row["性情"].startswith(("太过", "不及")):
+            checks.append({"desc": "性情：" + row["五行"], "result": row["性情"], "evidence": "YH-P-010"})
+    checks.append({"desc": "日主性情", "result": "主德={}；{}（r={}）".format(
+        list(nx["主德"].values())[0], nx["日主强弱"]["倾向"], nx["日主强弱"]["r"]),
+        "evidence": "YH-P-010"})
+    concl = "疾病倾向：{}行受克最重→{}；性情主德{}。".format(
+        dz["candidates"][0]["五行"], dz["candidates"][0]["脏腑"],
+        list(nx["主德"].values())[0])
+    return _trace(
+        "R-BN-01", "疾病脏腑映射与性情禀性",
+        ["YH-A-016", "YH-A-017"], ["YH-P-009", "YH-P-010"],
+        "triggered", {"日主": chart["day_master"]["stem"]},
+        checks, concl,
+        [{"passage_id": "YH-P-009", "quote": "取伤重者而断之；五行干支太旺、不及俱病。"},
+         {"passage_id": "YH-P-010", "quote": "木曰曲直……主仁……太过则折……不及少仁。"}],
+        notes="脏腑/部位/性情为原文类比映射；病机与旺衰为启发式候选，不作医学诊断。",
+    )
+
+
+def rule_liuqin(chart, gender="M"):
+    """R-LQ-01 六亲配属与受克（YH-A-018）。"""
+    res = liuqin.liuqin_profile(chart, gender)
+    checks = []
+    visible = [r for r in res["general"] if r["可见"]]
+    checks.append({"desc": "配属口径", "result": res["配属口径"], "evidence": "YH-P-032"})
+    checks.append({"desc": "可见六亲星", "result": "、".join(
+        "{}({})".format(r["十神"], r["六亲"]) for r in visible) or "无",
+        "evidence": "YH-P-032"})
+    for k in res["受克候选"]:
+        checks.append({"desc": "受克候选", "result": k["rule"], "evidence": k["evidence"]})
+    for t in res["对照标记"]:
+        checks.append({"desc": "口径对照", "result": t, "evidence": "YH-P-000/032"})
+    concl = "六亲配属（{}）：可见星{}。".format(
+        res["配属口径"], "、".join(r["十神"] for r in visible) or "无")
+    if res["受克候选"]:
+        concl += "受克候选：" + "；".join(k["rule"] for k in res["受克候选"]) + "。"
+    return _trace(
+        "R-LQ-01", "六亲配属与受克（总篇）",
+        ["YH-A-018"], ["YH-P-032", "YH-P-000"],
+        "triggered" if (visible or res["受克候选"]) else "not_triggered",
+        {"性别": gender},
+        checks, concl,
+        [{"passage_id": "YH-P-032", "quote": "正印正母；偏财是父……七杀是男；正官是女……"},
+         {"passage_id": "YH-P-032", "quote": "印綬见财，剋母及祖母也……"}],
+        notes="受克为定性候选；子女配属多套口径并列；应期属岁运；合化‘不正’未实现。",
     )
