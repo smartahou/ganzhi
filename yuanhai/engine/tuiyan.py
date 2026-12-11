@@ -1,0 +1,229 @@
+# -*- coding: utf-8 -*-
+"""《渊海子平》完整推演链（从原始四柱到受原文支持的判断）。
+
+区别于「断语匹配器」：本模块按原文机制给出有序推演步骤，每步说明
+  为什么成立 / 哪些条件影响 / 其他规则如何改变 / 例外 / 岁运是否改变 / 原典依据，
+并把某步的确定性如实标为：原文 / 推导 / 并列 / 欠定。
+
+不是预设固定流程，而是把前阶段 `docs/mechanism_study.md` 中据原文确立的
+判断层次（月令提纲→旺衰分层→会合判据→取格→成破→病药→去留→位置→岁运）
+显式化为可追溯链条。凡机制未确定的步，输出竞争/欠定而非强行结论。
+"""
+from . import paipan
+from . import shishen
+from . import shishen_profile
+from . import relations
+from . import heju as heju_mod
+from . import congrong
+from . import geju_life_death
+from . import nvming
+from . import liuqin
+from . import rules
+
+
+def _basis(pid, quote):
+    return {"passage_id": pid, "quote": quote}
+
+
+def _step(name, question, basis, finding, conditions, exceptions, luck_effect, certainty, alternatives=None):
+    return {
+        "step": name,
+        "question": question,
+        "basis": basis,
+        "finding": finding,
+        "conditions": conditions,
+        "exceptions": exceptions,
+        "luck_effect": luck_effect,
+        "certainty": certainty,
+        "alternatives": alternatives or [],
+    }
+
+
+def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None):
+    y, m, d, h = pillars
+    chart = paipan.build_chart_from_pillars([y, m, d, h], gender)
+    dm = chart["day_master"]["stem"]
+    dm_elem = relations.ELEM_OF_GAN[dm]
+    prof = shishen_profile.build_profile(chart)
+
+    def n(x):
+        return prof["counts"].get(x, {}).get("total", 0)
+
+    steps = []
+
+    # ---- S1 排盘与十神 ----
+    counts = {k: prof["counts"].get(k, {}).get("total", 0)
+              for k in ["比肩", "劫财", "食神", "伤官", "正财", "偏财", "正官", "七杀", "正印", "偏印"]}
+    steps.append(_step(
+        "排盘·十神", "四柱既定，各干支对日主各为何十神？",
+        [_basis("YH-P-002", "地支藏遁歌（藏干）"), _basis("YH-P-000", "十神表（阳见阴为正、阴见阳为正）")],
+        {"四柱": [p["stem"] + p["branch"] for p in chart["pillars"]],
+         "日主": dm, "十神计数": counts},
+        "藏干展开后逐位定十神", "—", "十神为后续一切判断的基本单位", "原文"))
+
+    # ---- S2 月令提纲 ----
+    r_yl = rules.rule_yueling_tigang(chart)
+    steps.append(_step(
+        "月令提纲", "月令如何同时参与旺衰与取格？",
+        [_basis("YH-P-047", "天时月令号提纲，元有元无旺重举。"),
+         _basis("YH-P-047", "月令虽逢建禄，切忌会杀为凶。")],
+        {"月令关系": r_yl["checks"][0]["result"] if r_yl["checks"] else "",
+         "元有/元无": r_yl["checks"][1]["result"] if len(r_yl["checks"]) > 1 else "",
+         "官星纯杂": r_yl["checks"][2]["result"] if len(r_yl["checks"]) > 2 else ""},
+        "月令为提纲：定得令/失令，并据藏干透出（元有）定取格锚点",
+        ["月令建禄会杀为凶（特殊约束）", "月令司权（人元用事日数）底本未决，不输出"],
+        "岁运与原局月令会合可改其势", "原文（司权日数欠定）"))
+
+    # ---- S3 旺衰分层 ----
+    cong = congrong.cong_ge(chart)
+    steps.append(_step(
+        "旺衰·强弱分层", "日主是强是弱？可否弃命相从？",
+        [_basis("YH-P-077", "阳木无根，生于丑月；水多转贵，金多则折。"),
+         _basis("YH-P-080", "固用不如固本，花繁岂若根深。")],
+        {"无根判定": cong["无根判定"], "阴阳维度": "日主{}（{}）".format(dm, "阳" if dm in "甲丙戊庚壬" else "阴"),
+         "生扶": {"印": n("正印") + n("偏印"), "比劫": n("比肩") + n("劫财")},
+         "受制": {"官杀": n("正官") + n("七杀"), "财": n("正财") + n("偏财"), "食伤": n("食神") + n("伤官")}},
+        "先判有根/无根（定性开关）→ 得令 → 得助/受制，综合给分层强弱候选",
+        ["阴阳日主对同一五行吉凶可相反（身弱论）", "不折算百分制（五行生克赋：太过反害）"],
+        "岁运得地/得比印可转强，受克泄可转弱", "原文（强弱为分层，非计分）",
+        ["竞争读法：以五行力量的计分旺衰（本书不支持，仅并列备查）"]))
+
+    # ---- S4 刑冲会合 ----
+    hj = heju_mod.heju_profile(chart, extra_zhi=[liunian_ganzhi[1]] if liunian_ganzhi else None)
+    r_hj = rules.rule_heju(chart, extra_zhi=[liunian_ganzhi[1]] if liunian_ganzhi else None)
+    steps.append(_step(
+        "刑冲会合", "地支之间有无三合/六合/冲/刑/害？",
+        [_basis("YH-P-085", "寅午戌结成火局，巳酉丑会成金局，亥卯未会成木局，申子辰会成水局。")],
+        {"三合": hj["三合"], "半合待考": hj["半合待考"], "六合": hj["六合"],
+         "六冲": hj["六冲"], "三刑": hj["三刑"], "六害": hj["六害"], "会局关系": hj["会局关系"]},
+        "三字全为结成局；六合/六冲/三刑/六害按配对",
+        ["半合/拱合只标待考", "六合化气为推导", "三刑原文有讹取通行"], "岁运地支并入则重算会合",
+        "原文（明本卷一）"))
+
+    # ---- S5 取格候选 ----
+    month = chart["pillars"][1]
+    benqi = month["hidden"][0]["stem"] if month.get("hidden") else None
+    ge_cands = []
+    if benqi:
+        ge_cands.append({"格候选": "月令本气：" + shishen.ten_god(dm, benqi)["name"], "源": "月令本气"})
+    for p in chart["pillars"]:
+        for hid in p.get("hidden", []):
+            if hid["stem"] in [q["stem"] for q in chart["pillars"]] and p is month:
+                ge_cands.append({"格候选": "月令透干：" + shishen.ten_god(dm, hid["stem"])["name"], "源": "元有（藏干透出）"})
+    for rel in hj["会局关系"]:
+        ge_cands.append({"格候选": "会局成格：{}（{}）".format(rel["关系"], rel["局"]), "源": "三合会局"})
+    steps.append(_step(
+        "取格候选", "月令与透干、会局给出哪些格局候选？",
+        [_basis("YH-P-047", "官星要纯粹，正偏杂乱反无情；露官藏杀方为福，露杀藏官是祸胎。"),
+         _basis("YH-P-066", "八字得局失垣，平生不遇；四柱归垣得令，早岁轩昂。")],
+        {"格候选集": ge_cands, "说明": "多候选并列，非唯一格"},
+        "月令本气 + 藏干透出（元有）+ 会局；得局与得垣分算",
+        ["格可去留变通（去杀留官/去官留杀）", "成局≠得令（得局失垣）"], "岁运可令格由成转破或由破转成",
+        "原文（多候选，具体格名归属并列）"))
+
+    # ---- S6 成格/破格 ----
+    ys = rules.rule_yongshen_guard(chart)
+    gj = geju_life_death.geju_life_death(chart, liunian_ganzhi)
+    build = []
+    for c in ys["checks"]:
+        build.append(c["result"])
+    steps.append(_step(
+        "成格·破格", "格神是否得用、是否被伤？",
+        [_basis("YH-P-082", "用之为官，不可伤……七杀须要制，制伏太过反为凶。"),
+         _basis("YH-P-047", "月令虽逢建禄，切忌会杀为凶。")],
+        {"病根（原局）": gj["原局病根"], "护用/互制": build or "未见明显伤破"},
+        "格神得用且不被伤=成；被冲刑克破/填实/会杀=破",
+        ["制伏太过反为凶", "官杀混杂反贱"], "岁运冲合可破已成之格", "原文"))
+
+    # ---- S7 病药 ----
+    meds = []
+    if n("比肩") + n("劫财") > 0:
+        meds.append("比肩/劫财（解印财之制、帮身）")
+    if n("食神") > 0:
+        meds.append("食神（制杀）")
+    if any(x["关系"] == "会官杀" for x in hj["会局关系"]):
+        meds.append("合杀为贵（会杀得制）")
+    steps.append(_step(
+        "病药·救应", "原局之病有无药救？去病后何者为用？",
+        [_basis("YH-P-078", "有病方为贵，无伤不是奇；格中如去病，财禄两相随。"),
+         _basis("YH-P-083", "如柱有比肩，庶几有解；身轻有救则吉，无救则凶。")],
+        {"病": [r["病根"] for r in gj["原局病根"]] or "未见明显病根",
+         "药/救应": meds or "未见明显救应"},
+        "先识病→寻药→去病后论用；无救则凶、有救则残伤/吉",
+        ["病重药轻/药被破则救应失效"], "岁运补齐药（比肩/食神/合杀）可救", "原文"))
+
+    # ---- S8 用神与去留 ----
+    yousha = n("七杀") > n("正官")
+    qu = []
+    if n("正官") > 0 and n("七杀") > 0:
+        qu.append("官杀混杂→去留：去杀留官（论福）/去官留杀（威权）二读并列")
+    steps.append(_step(
+        "用神·去留", "有杀则先论杀、无杀方论用；官杀混杂如何去留？",
+        [_basis("YH-P-078", "有杀只论杀，无杀方论用；只要去杀星，不怕提纲重。"),
+         _basis("YH-P-066", "去杀留官方论福，去官留杀有威权。")],
+        {"主导": "七杀偏多，先论制杀" if yousha else "正官或官杀并见，论官/去留",
+         "去留候选": qu or "无官杀混杂"},
+        "有杀先制杀，无杀再论用；混杂则去留",
+        ["去留取向依身强弱与制化而定，未必唯一"], "岁运改变官杀力量→去留可反转", "原文"))
+
+    # ---- S9 十神位置作用 ----
+    steps.append(_step(
+        "十神·位置", "同一十神在天干/地支、在何宫，作用是否不同？",
+        [_basis("YH-P-081", "天元羸弱，宫吉不及以为营；日下兴隆，月凶不能成其咎。"),
+         _basis("YH-P-066", "天干杀显，无制者贱；地支财伏，暗生者奇。")],
+        {"位置权重": "日主强弱优先于宫位；干主显、支主藏；尊（日主/用神）吉则卑凶可自愈"},
+        "先看日主（本），再看宫位（末）；干显支藏分工",
+        ["尊凶则卑吉无功"], "岁运干支偏重（明本：在干少论地支，在支弃天干）", "原文"))
+
+    # ---- S10 六亲/女命 ----
+    lq = liuqin.liuqin_profile(chart, gender)
+    nv = nvming.nvming_profile(chart, gender)
+    steps.append(_step(
+        "六亲·女命", "六亲与（若女命）夫星格局如何？",
+        [_basis("YH-P-032", "六亲总篇：偏财为父、正印为母、比肩兄弟、正财妻、七杀子（女命另论）"),
+         _basis("YH-P-040", "女命取官为夫，为福星；财旺生官，则夫纳福。")],
+        {"性别": gender, "六亲": lq if isinstance(lq, dict) else {}, "女命线索": nv.get("cues", []) if gender == "F" else "（男命略）"},
+        "六亲以十神为星；女命取官为夫、官杀一位良",
+        ["‘淫贱/孤寒’属类比，不落现实身份"], "岁运引动夫星/子星", "原文/部分（断语为类比）"))
+
+    # ---- S11 岁运引动 ----
+    if dayun_ganzhi or liunian_ganzhi:
+        steps.append(_step(
+            "岁运引动", "大运/流年如何改变前述判断？",
+            [_basis("YH-P-083", "印綬见财，行财运、又兼死绝，必入黄泉；如柱有比肩，庶几有解。"),
+             _basis("YH-P-078", "得一分三格，财官印綬同；运中逢剋破，一命丧黄泉。")],
+            {"大运": dayun_ganzhi, "流年": liunian_ganzhi, "岁运触发": gj.get("岁运触发", {}),
+             "说明": "岁运只引动原局病药，非独立吉凶；冲合判据用明本卷一"},
+            "原局定基调→大运引动（十年/上下五年分）→流年触发→救应覆盖",
+            ["无救则凶候选；有救则残伤候选"], "—（岁运本身即此步）", "原文（触发链）"))
+
+    narrative = _narrate(steps, gender)
+    cert = {}
+    for s in steps:
+        cert[s["certainty"]] = cert.get(s["certainty"], 0) + 1
+    return {
+        "pillars": [y, m, d, h],
+        "gender": gender,
+        "chain": steps,
+        "certainty_summary": cert,
+        "narrative": narrative,
+        "disclaimer": "本链按《渊海子平》已理解机制推演；未确定处并列/欠定；古籍疾病寿夭仅作历史理论研究，不作现代医学或确定性人生预测。",
+    }
+
+
+def _narrate(steps, gender):
+    parts = []
+    for s in steps:
+        parts.append("【{}】{}".format(s["step"], s["question"]))
+        f = s["finding"]
+        if isinstance(f, dict):
+            bits = []
+            for k, v in f.items():
+                if isinstance(v, (list, dict)):
+                    continue
+                bits.append("{}={}".format(k, v))
+            if bits:
+                parts.append("  结论：" + "；".join(bits))
+        parts.append("  依据：" + "；".join("{}「{}」".format(b["passage_id"], b["quote"]) for b in s["basis"]))
+        parts.append("  确定性：" + s["certainty"])
+    return "\n".join(parts)
