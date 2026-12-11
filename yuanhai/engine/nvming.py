@@ -10,13 +10,15 @@ from . import shishen_profile
 
 
 def _n(profile, name):
+    alias = {"七杀": "偏官", "倒食": "偏印", "枭神": "偏印"}
+    name = alias.get(name, name)
     return profile["counts"].get(name, {}).get("total", 0)
 
 
 def nvming_profile(chart, gender="M"):
     profile = shishen_profile.build_profile(chart)
     guan = _n(profile, "正官")
-    sha = _n(profile, "七杀")
+    sha = _n(profile, "偏官")
     cai = _n(profile, "正财") + _n(profile, "偏财")
     yin = _n(profile, "正印") + _n(profile, "偏印")
     shi = _n(profile, "食神")

@@ -1,0 +1,85 @@
+# -*- coding: utf-8 -*-
+"""M 卷三/卷五新增算法测试：三会/成局、从格(会局非必要)、专旺、化气（YH-A-025/028/029）。"""
+import unittest
+import sys
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from engine import paipan, heju, congrong, huagi
+
+
+def ch(gzs):
+    return paipan.build_chart_from_pillars(gzs, gender="M")
+
+
+class TestSanhui(unittest.TestCase):
+    def test_sanhui_full(self):
+        hj = heju.heju_profile(ch(["戊辰", "甲寅", "甲辰", "丁卯"]))
+        names = [x["局"] for x in hj["三会"]]
+        self.assertTrue(any("寅卯辰" in n for n in names))
+        self.assertTrue(all(x["成局"] for x in hj["三会"]))
+
+    def test_chengju_broken_by_chong(self):
+        # 申子辰水局，另见午冲子，应标受破
+        hj = heju.heju_profile(ch(["庚午", "戊子", "庚辰", "壬申"]))
+        sanhe = {x["局"]: x for x in hj["三合"]}
+        self.assertTrue(sanhe, "申子辰应结成局")
+        # 申子辰局内 子 被 午冲 -> 受破
+        target = [v for k, v in sanhe.items() if "申子辰" in k]
+        self.assertTrue(target and target[0]["成局"] is False, "见午冲子应使水局成局受破")
+
+
+class TestCong(unittest.TestCase):
+    def test_cong_cai_not_needs_sanhe(self):
+        # 乙日，辰戌丑未土财成势、无根，不以三合为必要
+        r = congrong.cong_ge(ch(["丙戌", "戊戌", "乙丑", "丁丑"]))
+        self.assertTrue(r["无根判定"]["无根"])
+        cai = [c for c in r["从格候选"] if c["格"] == "弃命从财格"]
+        self.assertTrue(cai, "财旺成势应成从财候选")
+        self.assertEqual(cai[0]["会财"], "财旺成势")
+
+    def test_cong_sha_huiju_no_zhisha(self):
+        # 乙日，巳酉丑金局(官杀)、无透干食伤/印、无根 -> 从杀
+        r = congrong.cong_ge(ch(["戊巳", "己酉", "乙丑", "庚戌"]))
+        self.assertTrue(r["无根判定"]["无根"])
+        sha = [c for c in r["从格候选"] if c["格"] == "弃命从杀格"]
+        self.assertTrue(sha and sha[0]["成立"])
+
+    def test_you_gen_breaks_cong(self):
+        # 戊日，寅巳藏戊为根 -> 不从
+        r = congrong.cong_ge(ch(["庚子", "戊寅", "戊子", "丁巳"]))
+        self.assertFalse(r["无根判定"]["无根"])
+        self.assertTrue(any("命逢根气" in p["项"] for p in r["破格项"]))
+
+    def test_zhuanwang_yan_shang(self):
+        # 丙丁日寅午戌火局全无水
+        r = congrong.cong_ge(ch(["丙寅", "甲午", "丙戌", "庚寅"]))
+        self.assertTrue(any(z["格"] == "炎上格" for z in r["专旺候选"]))
+
+
+class TestHuaqi(unittest.TestCase):
+    def test_jia_ji_true_hua(self):
+        # 甲日见己月干，月令巳(火)生化出土->得时近似真化候选
+        r = huagi.huagi_profile(ch(["甲子", "己巳", "甲辰", "丙寅"]))
+        cand = r["化气候选"]
+        self.assertTrue(any(c["合"].startswith("甲己") for c in cand))
+        self.assertTrue(any(c["真化候选"] for c in cand if c["合"].startswith("甲己")))
+
+    def test_no_he(self):
+        r = huagi.huagi_profile(ch(["甲子", "丙寅", "甲辰", "庚午"]))
+        self.assertEqual(r["化气候选"], [])
+
+
+class TestRuleIntegration(unittest.TestCase):
+    def test_engine_has_huagi_and_heju(self):
+        from engine import rules
+        c = ch(["甲子", "己巳", "甲辰", "丙寅"])
+        ids = {rules.rule_huagi(c)["rule_id"], rules.rule_heju(c)["rule_id"]}
+        self.assertIn("R-HG-01", ids)
+        self.assertIn("R-HJ-01", ids)
+
+
+
+if __name__ == "__main__":
+    unittest.main()

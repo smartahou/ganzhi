@@ -31,6 +31,8 @@ MODERN_CHILDREN = "现代通行：男命官杀=子女、女命食伤=子女（�
 
 
 def _n(profile, name):
+    alias = {"七杀": "偏官", "倒食": "偏印", "枭神": "偏印"}
+    name = alias.get(name, name)
     return profile["counts"].get(name, {}).get("total", 0)
 
 
