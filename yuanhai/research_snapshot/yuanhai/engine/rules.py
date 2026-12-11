@@ -17,6 +17,7 @@ from . import liuqin
 from . import nvming
 from . import geju_life_death
 from . import congrong
+from . import heju
 
 ZHI = cal.ZHI
 GAN = cal.GAN
@@ -456,11 +457,11 @@ def rule_nvming(chart, gender="M"):
     """R-NV-01 女命取象与格局（YH-A-020）。"""
     res = nvming.nvming_profile(chart, gender)
     checks = []
-    checks.append({"desc": "配属口径", "result": res["配属口径"], "evidence": "YH-P-039"})
+    checks.append({"desc": "配属口径", "result": res["配属口径"], "evidence": "YH-P-040"})
     checks.append({"desc": "官杀", "result": "正官{}、七杀{}、合计{}".format(
-        res["正官"], res["七杀"], res["官杀合计"]), "evidence": "YH-P-042"})
+        res["正官"], res["七杀"], res["官杀合计"]), "evidence": "YH-P-043"})
     checks.append({"desc": "财印食伤比", "result": "财{}、印{}、食神{}、伤官{}、比劫{}".format(
-        res["财"], res["印"], res["食神"], res["伤官"], res["比劫"]), "evidence": "YH-P-044/045"})
+        res["财"], res["印"], res["食神"], res["伤官"], res["比劫"]), "evidence": "YH-P-045/046"})
     for c in res["cues"]:
         checks.append({"desc": "女命口径：" + c["rule"], "result": c["rule"], "evidence": c["evidence"]})
     for t in res["对照标记"]:
@@ -472,12 +473,12 @@ def rule_nvming(chart, gender="M"):
         concl += "候选：" + "；".join(c["rule"] for c in res["cues"]) + "。"
     return _trace(
         "R-NV-01", "女命取象与格局",
-        ["YH-A-020"], ["YH-P-039", "YH-P-040", "YH-P-041", "YH-P-042", "YH-P-043", "YH-P-044", "YH-P-045"],
+        ["YH-A-020"], ["YH-P-040", "YH-P-041", "YH-P-042", "YH-P-043", "YH-P-044", "YH-P-045", "YH-P-046"],
         "triggered" if triggered else "not_triggered",
         {"性别": gender},
         checks, concl,
-        [{"passage_id": "YH-P-039", "quote": "取官为夫，为福星；财旺生官，则夫纳福。"},
-         {"passage_id": "YH-P-042", "quote": "官杀胜而无制伏，不为娼妓，定作尼姑。"}],
+        [{"passage_id": "YH-P-040", "quote": "取官为夫，为福星；财旺生官，则夫纳福。"},
+         {"passage_id": "YH-P-043", "quote": "官杀胜而无制伏，不为娼妓，定作尼姑。"}],
         notes="贵贱格为候选；‘淫贱/孤寒’属类比不落现实身份；旺衰为启发式层。",
     )
 
@@ -489,20 +490,20 @@ def rule_geju_life_death(chart, liunian_gz=None):
     for r in res["原局病根"]:
         checks.append({"desc": "原局病根：" + r["病根"], "result": "{}；救：{}".format(
             r["判"], r["救"] or "—"), "evidence": r["evidence"]})
-    checks.append({"desc": "岁运触发", "result": res["岁运触发"]["状态"], "evidence": "YH-P-054/YH-P-001"})
+    checks.append({"desc": "岁运触发", "result": res["岁运触发"]["状态"], "evidence": "YH-P-083/YH-P-001"})
     if not res["原局病根"]:
-        checks.append({"desc": "原局病根", "result": "未见明显病根（按十神分布）", "evidence": "YH-P-054"})
+        checks.append({"desc": "原局病根", "result": "未见明显病根（按十神分布）", "evidence": "YH-P-083"})
     triggered = bool(res["原局病根"])
     concl = "格局生死引用：病根{}项。".format(len(res["原局病根"]))
     if res["原局病根"]:
         concl += "；".join(r["病根"] for r in res["原局病根"]) + "。岁运触发判据待补。"
     return _trace(
         "R-GJ-01", "格局生死引用与岁运引发",
-        ["YH-A-021"], ["YH-P-050", "YH-P-054"],
+        ["YH-A-021"], ["YH-P-066", "YH-P-083"],
         "triggered" if triggered else "not_triggered",
         {"日主": chart["day_master"]["stem"]},
         checks, concl,
-        [{"passage_id": "YH-P-054", "quote": "印綬见财，行财运、又兼死绝，必入黄泉；如柱有比肩，庶几有解。"}],
+        [{"passage_id": "YH-P-083", "quote": "印綬见财，行财运、又兼死绝，必入黄泉；如柱有比肩，庶几有解。"}],
         notes="‘必死’作最高风险级候选，不落生死/医学；岁运冲合判据待补。",
     )
 
@@ -512,7 +513,7 @@ def rule_cong_ge(chart):
     res = congrong.cong_ge(chart)
     checks = [{"desc": "无根判定", "result": "{}（依据：{}；生扶{}）".format(
         "无根" if res["无根判定"]["无根"] else "有根", res["无根判定"]["依据"],
-        res["无根判定"]["生扶计数"]), "evidence": "YH-P-047/048"}]
+        res["无根判定"]["生扶计数"]), "evidence": "YH-P-077/078"}]
     for c in res["从格候选"]:
         checks.append({"desc": "从格候选：" + c["格"], "result": "{}；{}".format(c["会财"] if "会财" in c else c.get("会杀", ""), c["忌喜"]), "evidence": c["evidence"]})
     for p in res["破格项"]:
@@ -525,11 +526,11 @@ def rule_cong_ge(chart):
         concl += "破格：命逢根气主凶候选。"
     return _trace(
         "R-CG-01", "从格弃命条件",
-        ["YH-A-023"], ["YH-P-047", "YH-P-048", "YH-P-049"],
+        ["YH-A-023"], ["YH-P-077", "YH-P-078", "YH-P-080"],
         "triggered" if triggered else "not_triggered",
         {"日主": chart["day_master"]["stem"]},
         checks, concl,
-        [{"passage_id": "YH-P-048", "quote": "弃命从财，须要会财。弃命从杀，须要会杀……命逢根气，命殞无猜。"}],
+        [{"passage_id": "YH-P-078", "quote": "弃命从财，须要会财。弃命从杀，须要会杀……命逢根气，命殞无猜。"}],
         notes="无根为启发式（印比=0）；会财/会杀合局判据待补；中和仅背景。",
     )
 
@@ -554,11 +555,11 @@ def rule_yueling_tigang(chart):
     elif rel.SHENG[dm_elem] == m_elem:
         rel_name = "失令（我生，食伤）"
     checks = [{"desc": "月令为提纲", "result": "月令{}，日主{}，关系：{}".format(m_branch, dm, rel_name),
-               "evidence": "YH-P-046“天时月令号提纲”"}]
+               "evidence": "YH-P-047“天时月令号提纲”"}]
     # 月令藏干透出（元有/元无）
     tou = [h["stem"] for h in month["hidden"] if h["stem"] in [p["stem"] for p in chart["pillars"]]]
     checks.append({"desc": "元有/元无", "result": "月令藏干透出：{}".format("、".join(tou) or "无（元无）"),
-                   "evidence": "YH-P-046“元有元无旺重举”"})
+                   "evidence": "YH-P-047“元有元无旺重举”"})
     prof = shishen_profile.build_profile(chart)
     guan = prof["counts"].get("正官", {}).get("total", 0)
     sha = prof["counts"].get("七杀", {}).get("total", 0)
@@ -570,16 +571,16 @@ def rule_yueling_tigang(chart):
     elif sha > 0:
         chun.append("杀纯（或露杀藏官）")
     checks.append({"desc": "官星纯杂", "result": "正官{}、七杀{}：{}".format(
-        guan, sha, "；".join(chun) or "无官杀"), "evidence": "YH-P-046"})
+        guan, sha, "；".join(chun) or "无官杀"), "evidence": "YH-P-047"})
     concl = "月令提纲：{}；{}。".format(rel_name, "；".join(chun) or "无官杀")
     return _trace(
         "R-YL-01", "月令与提纲（原典口径）",
-        ["YH-A-024"], ["YH-P-046"],
+        ["YH-A-024"], ["YH-P-047"],
         "triggered",
         {"日主": dm, "月令": m_branch},
         checks, concl,
-        [{"passage_id": "YH-P-046", "quote": "天时月令号提纲，元有元无旺重举。"},
-         {"passage_id": "YH-P-046", "quote": "月令虽逢建禄，切忌会杀为凶。"}],
+        [{"passage_id": "YH-P-047", "quote": "天时月令号提纲，元有元无旺重举。"},
+         {"passage_id": "YH-P-047", "quote": "月令虽逢建禄，切忌会杀为凶。"}],
         notes="只输出月令参与旺衰/取格之口径，不输出人元用事日数（挂起）。",
     )
 
@@ -599,11 +600,11 @@ def rule_yongshen_guard(chart):
     checks = []
     # 护用候选：用神是否被伤破
     if guan > 0 and (n("伤官") > 0 or sha > 0):
-        checks.append({"desc": "用神官被伤", "result": "正官见伤官/七杀（YH-P-053 用之官不可伤）", "evidence": "YH-P-053"})
+        checks.append({"desc": "用神官被伤", "result": "正官见伤官/七杀（YH-P-082 用之官不可伤）", "evidence": "YH-P-082"})
     if cai > 0 and bijie > 0:
-        checks.append({"desc": "用神财被劫", "result": "财见比劫（用之财不可劫）", "evidence": "YH-P-053"})
+        checks.append({"desc": "用神财被劫", "result": "财见比劫（用之财不可劫）", "evidence": "YH-P-082"})
     if yin > 0 and cai > 0:
-        checks.append({"desc": "用神印被破", "result": "印见财（用之印不可破）", "evidence": "YH-P-053"})
+        checks.append({"desc": "用神印被破", "result": "印见财（用之印不可破）", "evidence": "YH-P-082"})
     # 制杀
     if sha > 0:
         zhi = []
@@ -612,18 +613,54 @@ def rule_yongshen_guard(chart):
         if yin > 0:
             zhi.append("印化")
         checks.append({"desc": "七杀须要制", "result": "制杀要素：{}（制伏太过反为凶，阈值未量化）".format(
-            "、".join(zhi) or "无"), "evidence": "YH-P-053"})
+            "、".join(zhi) or "无"), "evidence": "YH-P-082"})
     # 刃冲宜合
     if chart.get("yang_ren", {}).get("hits"):
-        checks.append({"desc": "阳刃", "result": "阳刃怕冲，宜合迎", "evidence": "YH-P-053"})
+        checks.append({"desc": "阳刃", "result": "阳刃怕冲，宜合迎", "evidence": "YH-P-082"})
     triggered = len(checks) > 0
     concl = "撮要法护用：检出{}项用神护持/互制条件。".format(len(checks))
     return _trace(
         "R-YS-01", "八字撮要法与用神护持",
-        ["YH-A-022"], ["YH-P-050", "YH-P-046", "YH-P-051"],
+        ["YH-A-022"], ["YH-P-082", "YH-P-081", "YH-P-047", "YH-P-066"],
         "triggered" if triggered else "not_triggered",
         {"日主": chart["day_master"]["stem"]},
         checks, concl,
-        [{"passage_id": "YH-P-053", "quote": "用之为官，不可伤……七杀须要制，制伏太过反为凶。"}],
+        [{"passage_id": "YH-P-082", "quote": "用之为官，不可伤……七杀须要制，制伏太过反为凶。"}],
         notes="只输出护用/互制要素，不落吉凶；制伏太过阈值未量化。",
     )
+
+
+def rule_heju(chart, extra_zhi=None):
+    """R-HJ-01 刑冲会合判据（YH-A-025，依据明本卷一·诸家起例）。"""
+    hj = heju.heju_profile(chart, extra_zhi)
+    checks = []
+    if hj["三合"]:
+        checks.append({"desc": "三合结成局", "result": "；".join(
+            "{}{}".format(s["局"], s["五行"]) for s in hj["三合"]), "evidence": "YH-P-085"})
+    if hj["半合待考"]:
+        checks.append({"desc": "半合/拱合", "result": "；".join(x["近似"] for x in hj["半合待考"]) + "（待考）",
+                       "evidence": "YH-P-085"})
+    if hj["六合"]:
+        checks.append({"desc": "六合", "result": "；".join(x["合"] for x in hj["六合"]), "evidence": "YH-P-085"})
+    if hj["六冲"]:
+        checks.append({"desc": "六冲", "result": "；".join(x["冲"] for x in hj["六冲"]), "evidence": "YH-P-085"})
+    if hj["三刑"]:
+        checks.append({"desc": "三刑", "result": "；".join("{}({})".format(x["刑"], x["名"]) for x in hj["三刑"]),
+                       "evidence": "YH-P-085"})
+    if hj["六害"]:
+        checks.append({"desc": "六害", "result": "；".join(x["害"] for x in hj["六害"]), "evidence": "YH-P-085"})
+    if hj["会局关系"]:
+        checks.append({"desc": "会局关系", "result": "；".join(
+            "{}({})".format(x["局"], x["关系"]) for x in hj["会局关系"]), "evidence": "YH-P-085"})
+    triggered = len(checks) > 0
+    concl = "刑冲会合：{}。".format("；".join(c["desc"] for c in checks) or "无")
+    return _trace(
+        "R-HJ-01", "刑冲会合判据（明本卷一）",
+        ["YH-A-025"], ["YH-P-085"],
+        "triggered" if triggered else "not_triggered",
+        {"日主": chart["day_master"]["stem"]},
+        checks, concl,
+        [{"passage_id": "YH-P-085", "quote": "寅午戌结成火局，巳酉丑会成金局，亥卯未会成木局，申子辰会成水局。"}],
+        notes="三合只认三字全；半合/拱合待考；六合化气为推导；据明本卷一。",
+    )
+

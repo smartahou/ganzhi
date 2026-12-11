@@ -1041,6 +1041,7 @@ function renderCaseRun(run) {
     <div class="stack small">${(run.conclusions || []).map((x) => `<div><span class="rs rs-${esc(x.status)}">${esc(RULE_STATUS[x.status] || x.status)}</span> ${esc(x.name)}：${esc(x.statement)}</div>`).join("") || `<div class="muted">本次无结论条目。</div>`}</div>
     ${(run.unresolved || []).length ? `<div class="small muted" style="margin-top:6px">未决 ${run.unresolved.length} 项：${run.unresolved.map((u) => esc(u.item)).join("、")}</div>` : ""}
     <p class="small muted" style="margin-top:6px">只复现引擎已算法化的推理要素，不复现古人结论；是否吻合由下方人工裁决记录。</p>
+    ${run.chain?.chain?.length ? `<details class="fold" style="margin-top:8px"><summary>完整推演链 · ${run.chain.chain.length} 步 · 与报告同源</summary>${renderChainSteps(run.chain)}</details>` : ""}
   </div>`;
 }
 
@@ -1067,6 +1068,7 @@ async function runKbCase(id) {
     state.caseRuns[id] = {
       engine: rep.meta?.engine, version: rep.meta?.version, counts,
       conclusions: rep.conclusions || [], unresolved: rep.unresolved || [],
+      chain: rep.chain || null,
       at: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`,
     };
     renderCaseInspector(c);
@@ -1176,7 +1178,7 @@ function renderProgress() {
   const kbChapters = Object.entries(state.kbIndex?.chapters || {})
     .filter(([, c]) => c.status !== "未研究")
     .sort((a, b) => {
-      const order = { "已算法化": 0, "部分算法化": 1, "已研究": 2, "争议": 3, "暂不可算法化": 4 };
+      const order = { "已算法化": 0, "部分算法化": 1, "已研究": 2, "争议": 3, "暂不可算法化": 4, "未算法化": 5 };
       return (order[a[1].status] ?? 9) - (order[b[1].status] ?? 9) || a[0].localeCompare(b[0]);
     });
   $("#main").innerHTML = `
@@ -1239,6 +1241,7 @@ function kbStatusClass(s) {
   if (s === "部分算法化") return "indeterminate";
   if (s === "已研究") return "not_triggered";
   if (s === "暂不可算法化") return "blocked";
+  if (s === "未算法化") return "skipped";
   return "skipped";
 }
 
@@ -1620,6 +1623,82 @@ function renderRuleRelationGraph(r) {
   </section>`;
 }
 
+function chainLayer(index) {
+  if (index <= 4) return { key: "struct", label: "结构识别" };
+  if (index <= 7) return { key: "action", label: "实际作用/格局裁决" };
+  if (index <= 9) return { key: "position", label: "位置/六亲" };
+  return { key: "luck", label: "岁运引动" };
+}
+
+function chainValue(v) {
+  if (Array.isArray(v)) {
+    return v.map((x) => (typeof x === "object" && x !== null ? JSON.stringify(x) : String(x))).join("；");
+  }
+  if (typeof v === "object" && v !== null) return JSON.stringify(v);
+  return String(v ?? "");
+}
+
+function renderChainFinding(finding) {
+  if (!finding) return `<p class="small muted">—</p>`;
+  if (typeof finding !== "object") return `<p class="small">${esc(finding)}</p>`;
+  return Object.entries(finding).map(([k, v]) => {
+    if (Array.isArray(v) || (typeof v === "object" && v !== null)) {
+      return `<details class="fold"><summary>${esc(k)}</summary><pre class="small mono" style="white-space:pre-wrap;margin:6px 0 0">${esc(JSON.stringify(v, null, 1))}</pre></details>`;
+    }
+    return `<div class="chain-finding"><span>${esc(k)}</span><div>${esc(chainValue(v))}</div></div>`;
+  }).join("");
+}
+
+function renderChainBasis(basis) {
+  return (basis || []).map((b) => {
+    const loc = state.kbMap?.passages?.[b.passage_id];
+    return `<blockquote class="cite small"><p>${esc(b.quote || "")}</p><button class="ref" data-passage="${esc(b.passage_id)}">${esc(b.passage_id)}</button>${loc ? `<button class="ref" style="margin-left:6px" data-read-anchor="${esc(loc.chapter)}:${esc(loc.paragraph)}">原文</button>` : ""}</blockquote>`;
+  }).join("");
+}
+
+function renderChainSteps(chain) {
+  const steps = chain?.chain || [];
+  return `<div class="chain-steps">${steps.map((s, i) => {
+    const layer = chainLayer(i);
+    return `<details class="chain-step" ${i < 2 ? "open" : ""}>
+      <summary><span class="chain-index">S${i + 1}</span><span class="chain-name">${esc(s.step)}</span><span class="chain-layer ${esc(layer.key)}">${esc(layer.label)}</span><span class="chain-certainty">${esc(s.certainty || "—")}</span></summary>
+      <div class="chain-body">
+        <p class="small muted" style="margin:0 0 6px">${esc(s.question || "")}</p>
+        ${renderChainFinding(s.finding)}
+        ${(s.basis || []).length ? `<div class="section-label" style="margin-top:8px">原典依据</div>${renderChainBasis(s.basis)}` : ""}
+        <div class="kv-grid small" style="margin-top:8px">
+          ${s.conditions ? `<div><span>条件</span><strong>${esc(chainValue(s.conditions))}</strong></div>` : ""}
+          ${s.exceptions ? `<div><span>例外</span><strong>${esc(chainValue(s.exceptions))}</strong></div>` : ""}
+          ${s.luck_effect ? `<div><span>岁运影响</span><strong>${esc(chainValue(s.luck_effect))}</strong></div>` : ""}
+        </div>
+        ${(s.alternatives || []).length ? `<div class="chain-alt"><div class="section-label">竞争读法 · 并列不裁决</div>${s.alternatives.map((a) => `<div class="small">· ${esc(chainValue(a))}</div>`).join("")}</div>` : ""}
+      </div>
+    </details>`;
+  }).join("")}</div>`;
+}
+
+function renderChain(chain) {
+  if (!chain) return "";
+  if (chain.available === false) {
+    return `<section class="panel" style="margin-top:16px"><div class="panel-head"><div class="panel-title">完整推演链</div><span class="panel-note">未接入</span></div><div class="pending-box small">${esc(chain.reason || "tuiyan 模块未返回结果")}</div></section>`;
+  }
+  const steps = chain.chain || [];
+  if (!steps.length) return "";
+  const cert = chain.certainty_summary || {};
+  return `<section class="panel" style="margin-top:16px">
+    <div class="panel-head"><div class="panel-title">完整推演链 · ${steps.length} 步</div><span class="panel-note">tuiyan.build_chain · 确定性原样显示</span></div>
+    <div class="chain-legend">
+      ${["struct", "action", "position", "luck"].map((k) => `<span class="chain-layer ${k}">${({ struct: "结构识别", action: "实际作用/格局裁决", position: "位置/六亲", luck: "岁运引动（非最终断语）" })[k]}</span>`).join("")}
+      <span class="small muted" style="margin-left:auto">分层仅作阅读导航，不改变链序与结论</span>
+    </div>
+    <div class="row wrap" style="gap:6px;margin:8px 0">${Object.entries(cert).map(([k, v]) => `<span class="chip">${esc(k)} ${v}</span>`).join("")}</div>
+    <p class="small muted" style="margin:0 0 6px">确定性标记沿用引擎原文：原文＝底本明示；括号内为欠定/并列/推导说明；竞争读法单独列出，不裁决。</p>
+    ${renderChainSteps(chain)}
+    ${chain.narrative ? `<details class="fold" style="margin-top:8px"><summary>文字摘要</summary><pre class="small" style="white-space:pre-wrap;margin:8px 0 0;font-family:var(--mono)">${esc(chain.narrative)}</pre></details>` : ""}
+    <p class="small muted" style="margin-top:8px">链完整不等于判断能力完整：结构识别、实际作用、格局裁决与岁运应期分别标注；本链不输出最终吉凶断语，未定处并列，不强行裁决。${chain.disclaimer ? " " + esc(chain.disclaimer) : ""}</p>
+  </section>`;
+}
+
 function renderReportBody(r) {
   const meta = r.meta || {};
   const fp = reportFingerprint(r);
@@ -1649,6 +1728,7 @@ function renderReportBody(r) {
       ${renderPlatformLock(r.platform)}
     </section>
     ${renderReportStages(r)}
+    ${renderChain(r.chain)}
     <section class="panel" style="margin-top:14px">
       <div class="panel-head"><div class="panel-title">四柱 · 十神 · 藏干</div><span class="panel-note">日主 ${esc(r.chart?.day_master?.stem || "")} · ${esc(r.chart?.day_master?.element || "")}</span></div>
       ${renderReportPillars(r.chart || {})}
@@ -1913,8 +1993,10 @@ function renderUnresolved(r) {
   const list = r.unresolved || [];
   return `<section class="panel" style="margin-top:16px">
     <div class="panel-head"><div class="panel-title">未决 · 未计算项</div><span class="panel-note">${list.length} 条</span></div>
-    <div class="unresolved-list">${list.map((u) => `
-      <div class="unresolved-row"><div><strong>${esc(u.item)}</strong><div class="small muted">${esc(u.reason)}</div></div><div class="small mono">${linkifyRefs(u.ref)}</div></div>`).join("") || `<p class="small muted">无。</p>`}</div>
+    <div class="unresolved-list">${list.map((u) => {
+      const notes = (r.platform_notes || []).filter((n) => String(u.item || "").includes(n.item));
+      return `<div class="unresolved-row"><div><strong>${esc(u.item)}</strong><div class="small muted">${esc(u.reason)}</div>${notes.map((n) => `<div class="small" style="margin-top:4px;color:var(--gold)">平台注：${esc(n.note)}</div>`).join("")}</div><div class="small mono">${linkifyRefs(u.ref)}</div></div>`;
+    }).join("") || `<p class="small muted">无。</p>`}</div>
     <p class="small muted" style="margin-top:10px">未决项不由页面补全为确定结论；仅在研究层给出条件与依据后变更。</p>
   </section>`;
 }
@@ -1983,6 +2065,7 @@ async function openEditions(chapterId) {
     pids.some((p) => String(x.locator || "").startsWith(p)));
   const algIds = [...new Set(pids.flatMap((p) => state.kbMap?.passages?.[p]?.algorithm_ids || []))].sort();
   const algRows = algIds.map((id) => ({ id, ...(state.kbIndex?.algorithms?.[id] || {}) }));
+  const passageEditions = data.passage_editions || [];
   const body = !data.available ? `<div class="pending-box small"><strong>底本与校勘数据未接入。</strong> 仅显示当前转录文本，不补写版本信息。</div>` : `
     <p class="small muted">当前阅读篇 ${esc(chapterId)}。以下为 Claude 校勘登记；未取得正文的对校本只标状态，不生成异文。</p>
     ${base ? `<div class="section-block"><div class="section-label">底本 ${esc(base.id)}</div>
@@ -1991,6 +2074,8 @@ async function openEditions(chapterId) {
       ${(base.known_gaps || []).length ? `<details class="fold" style="margin-top:8px"><summary>已知缺篇/缺口 · ${base.known_gaps.length}</summary><div class="stack small" style="margin-top:6px">${base.known_gaps.map((x) => `<div>· ${esc(x)}</div>`).join("")}</div></details>` : ""}
     </div>` : ""}
     ${others.length ? `<div class="section-block"><div class="section-label">对校本候选</div><div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>ID</th><th>版本</th><th>状态</th></tr></thead><tbody>${others.map((e) => `<tr><td class="mono small">${esc(e.id)}</td><td class="small">${esc(e.title)}<div class="faint">${esc(e.source || "")} ${esc(e.ident || e.chapters || "")}</div></td><td class="small">${esc(e.status || "")}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
+    ${passageEditions.length ? `<div class="section-block"><div class="section-label">篇章所属底本</div><div class="stack small">${passageEditions.map((e) => `<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><span class="mono">${esc(e.id)}</span><span>${esc((e.books || []).join(" / ") || "—")}</span><span class="faint">${esc((e.volumes || []).join(" / "))}</span><span class="chip">${e.count} 条</span><span class="small faint">${e.registered ? "MANIFEST 已登记" : "按 passage locator 汇总"}</span>${e.id !== "A" ? (e.passages || []).slice(0, 4).map((p) => `<button class="ref" data-passage="${esc(p.id)}">${esc(p.id)}</button>`).join("") : ""}</div>`).join("")}</div><p class="small muted" style="margin:6px 0 0">底本 M 的原文位于 KB passage；阅读层 A 无对应段落时，以 passage 卡与 locator 锚点定位。</p></div>` : ""}
+    ${passageEditions.some((e) => e.id === "M") ? `<div class="section-block"><div class="section-label">明本补篇</div><div class="section-body small">明万历本《刻京台增补渊海子平大全》卷一提供「结成局」、六合、六冲、三刑、六害与支中所藏明文；底本 A 缺此节，已由 YH-A-025 算法化。</div><div class="row wrap" style="gap:6px;margin-top:6px">${passageEditions.filter((e) => e.id === "M").flatMap((e) => e.passages || []).slice(0, 6).map((p) => `<button class="ref" data-passage="${esc(p.id)}">${esc(p.id)}</button>`).join("")}</div></div>` : ""}
     <div class="section-block"><div class="section-label">本篇已知异文/争议</div>
       ${issues.length ? `<div class="stack small">${issues.map((x) => `<div class="ambiguity"><strong>${esc(x.locator)}</strong><div>${esc(x.issue)}</div>${pids.filter((p) => String(x.locator).startsWith(p)).map((p) => `<button class="ref" data-passage="${esc(p)}">${esc(p)}</button>`).join(" ")}</div>`).join("")}</div>` : `<div class="small muted">本篇未登记具体异文。底本 A 的缺篇与讹字风险见上方质量标记。</div>`}
     </div>
@@ -2063,6 +2148,7 @@ function passageCard(id, quote, data, err) {
     ${quote ? `<blockquote class="cite" style="margin-top:10px"><p>${esc(quote)}</p><span class="small faint">报告内引文</span></blockquote>` : ""}
     ${(p.original_text || []).length ? `<div class="section-block"><div class="section-label">原文</div><div class="section-body serif" style="line-height:1.9">${p.original_text.map((x) => `<p>${esc(x)}</p>`).join("")}</div></div>` : ""}
     ${p.locator ? `<p class="small muted">底本 ${esc(p.locator.edition || "")} · ${esc(p.locator.section || "")} · 锚点「${esc(p.locator.quote_anchor || "")}」</p>` : ""}
+    ${!loc ? `<div class="section-block"><div class="section-label">阅读层定位</div><div class="small muted">${p.locator?.edition && p.locator.edition !== "A" ? `本条来自底本 ${esc(p.locator.edition)}${p.locator.book ? `（${esc(p.locator.book)}${p.locator.volume ? " · " + esc(p.locator.volume) : ""}）` : ""}；当前阅读层为 A 本转录，无对应段落，定位以 KB passage 与 locator 锚点为准。` : "未匹配到阅读层段落；暂以 KB passage 与 locator 锚点为准。"}</div></div>` : ""}
     ${p.modern_reading ? `<div class="section-block"><div class="section-label">现代解读 · 研究层</div><div class="section-body">${esc(p.modern_reading)}</div></div>` : ""}
     ${p.divination_semantics ? `<div class="section-block"><div class="section-label">术数含义 · 研究层</div><div class="section-body">${esc(p.divination_semantics)}</div></div>` : ""}
     ${(p.claims || []).length ? `<div class="section-block"><div class="section-label">claims · 证据层级</div><div class="stack small">${p.claims.map((c) => `

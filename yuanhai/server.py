@@ -9,6 +9,7 @@
 """
 import glob
 import hashlib
+import importlib
 import json
 import os
 import re
@@ -298,7 +299,9 @@ def kb_index():
         return None
     files = sorted(glob.glob(os.path.join(base, "passages", "*.json")) +
                    glob.glob(os.path.join(base, "algorithms", "*.json")))
-    key = (base, tuple((f, os.path.getmtime(f)) for f in files))
+    cov_path = os.path.join(os.path.dirname(base), "coverage", "coverage.json")
+    key = (base, tuple((f, os.path.getmtime(f)) for f in files),
+           os.path.getmtime(cov_path) if os.path.exists(cov_path) else None)
     if _KB_CACHE["key"] == key:
         return _KB_CACHE["index"]
     passages, algorithms, chapters = {}, {}, {}
@@ -316,8 +319,16 @@ def kb_index():
     chap_data = load_json(chap_file, {}) or {}
     for rec in chap_data.get("chapters", []):
         chapters[rec["id"]] = rec
+    # coverage.json 是研究进度的权威口径；chapters.json 的状态仅作历史元数据。
+    coverage = load_json(cov_path, {}) or {}
+    for rec in coverage.get("chapters", []):
+        cid = rec.get("id")
+        if cid in chapters:
+            chapters[cid] = dict(chapters[cid], status=rec.get("status", chapters[cid].get("status")),
+                                 algorithms=rec.get("algorithms", chapters[cid].get("algorithms")))
     index = {"passages": passages, "algorithms": algorithms,
-             "chapters": chapters, "dir": base, "errors": errors}
+             "chapters": chapters, "dir": base, "errors": errors,
+             "coverage": coverage}
     _KB_CACHE.update(key=key, index=index)
     return index
 
@@ -385,13 +396,13 @@ def engine_report(payload):
         pillars = payload.get("pillars") or []
         if len(pillars) != 4 or not all(isinstance(p, str) and len(p) == 2 for p in pillars):
             raise ValueError("四柱模式需要 4 个干支字符串")
-        return attach_lock(eng.analyze_pillars(
+        return attach_chain(attach_lock(eng.analyze_pillars(
             *pillars,
             gender=payload.get("gender") or "M",
             name=payload.get("name"),
             liunian_ganzhi=payload.get("liunian_ganzhi"),
             dayun_ganzhi=payload.get("dayun_ganzhi"),
-        ))
+        )))
     ds = payload.get("date") or ""
     ts = payload.get("time") or "12:00"
     y, m, d = [int(x) for x in ds.split("-")]
@@ -400,14 +411,14 @@ def engine_report(payload):
     mm = int(parts[1]) if len(parts) > 1 else 0
     sex = payload.get("sex") or "male"
     gender = "F" if sex in ("female", "F", "女") else "M"
-    return attach_lock(eng.analyze(
+    return attach_chain(attach_lock(eng.analyze(
         y, m, d, hh, mm,
         gender=gender,
         name=payload.get("name"),
         liunian_year=int(payload.get("liunian_year") or 2026),
         late_zi_shift=bool(payload.get("late_zi_shift", True)),
         dayun_count=int(payload.get("dayun_count") or 10),
-    ))
+    )))
 
 
 def sample_path(kind):
@@ -467,6 +478,10 @@ def passage_map():
 
     mapping, by_chapter = {}, {}
     for pid, rec in idx["passages"].items():
+        edition = (rec.get("locator") or {}).get("edition")
+        if edition and edition != "A":
+            # 非 A 底本不映射到 A 阅读层，避免把明本文字错配到维基段落。
+            continue
         texts = [t for t in rec.get("original_text", []) if t]
         if not texts:
             continue
@@ -608,12 +623,7 @@ def versions_data():
     corpus = os.path.join(ROOT, "data", "corpus.json")
     eng = protocol_engine()
     rules, rule_ids = engine_rule_info(eng) if eng else (0, [])
-    coverage = None
-    if idx:
-        module_root = os.path.dirname(idx["dir"])
-        p = os.path.join(module_root, "coverage", "coverage.json")
-        if os.path.exists(p):
-            coverage = load_json(p)
+    coverage = idx.get("coverage") if idx else None
     cmp_data = compare_data()
     claude = cmp_data.get("claude", {})
     case_count = 0
@@ -625,11 +635,11 @@ def versions_data():
         if d and os.path.exists(os.path.join(d, "sample_report.json")):
             protocol_sample = os.path.join(d, "sample_report.json")
             break
-    status_counts = Counter(c.get("status", "未研究")
-                            for c in (idx["chapters"].values() if idx else []))
-    studied = sum(status_counts.get(k, 0)
-                  for k in ("已算法化", "部分算法化", "已研究"))
     declared = (coverage or {}).get("summary", {}) or {}
+    status_counts = (coverage or {}).get("status_counts", {}) or {}
+    studied = declared.get("unique_chapters_studied")
+    if studied is None:
+        studied = sum(v for k, v in status_counts.items() if k != "未研究")
     return {
         "generated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "protocol": {
@@ -652,21 +662,25 @@ def versions_data():
             },
             "kb": {
                 "updated": (coverage or {}).get("meta", {}).get("updated"),
-                "chapters": len(idx["chapters"]) if idx else 0,
-                "passages": len(idx["passages"]) if idx else 0,
-                "algorithms": len(idx["algorithms"]) if idx else 0,
-                "cases": case_count,
+                "chapters": declared.get("total_chapters", len(idx["chapters"]) if idx else 0),
+                "passages": declared.get("passage_records", len(idx["passages"]) if idx else 0),
+                "algorithms": declared.get("algorithm_specs", len(idx["algorithms"]) if idx else 0),
+                "cases": declared.get("cases", case_count),
                 "by_status": dict(status_counts),
                 "integrity": {"degraded": bool(idx and idx.get("errors")),
                               "errors": (idx.get("errors") if idx else [])},
                 "coverage": {
                     "declared_passages": declared.get("passage_records"),
                     "declared_algorithms": declared.get("algorithm_specs"),
-                    "declared_studied": declared.get("studied"),
-                    "actual_studied": studied,
+                    "declared_studied": declared.get("unique_chapters_studied"),
+                    "actual_passages": len(idx["passages"]) if idx else 0,
+                    "actual_algorithms": len(idx["algorithms"]) if idx else 0,
+                    "actual_studied": sum(v for k, v in status_counts.items() if k != "未研究"),
+                    "coverage_ratio": declared.get("coverage_ratio_by_chapter"),
                     "consistent": (declared.get("passage_records") in (None, len(idx["passages"]) if idx else 0) and
                                    declared.get("algorithm_specs") in (None, len(idx["algorithms"]) if idx else 0) and
-                                   declared.get("studied") in (None, studied)),
+                                   declared.get("total_chapters") in (None, len(idx["chapters"]) if idx else 0) and
+                                   sum(v for k, v in status_counts.items() if k != "未研究") == studied),
                 },
                 "coverage_sha256": file_sha256(os.path.join(os.path.dirname(idx["dir"]),
                                                             "coverage", "coverage.json")) if idx else None,
@@ -748,17 +762,97 @@ def attach_lock(rep):
     return rep
 
 
+def chain_module():
+    for name in ("yuanhai.engine.tuiyan", "engine.tuiyan"):
+        try:
+            return importlib.import_module(name)
+        except Exception:
+            continue
+    return None
+
+
+def attach_chain(rep):
+    """把 Claude 的完整推演链附加到报告；失败不阻断报告本身。"""
+    if not isinstance(rep, dict):
+        return rep
+    chart = rep.get("chart") or {}
+    pillars = ["".join([p.get("stem", ""), p.get("branch", "")])
+               for p in (chart.get("pillars") or [])]
+    if len(pillars) != 4 or not all(len(p) == 2 for p in pillars):
+        return rep
+    inp = rep.get("input") or {}
+    cur = (rep.get("dayun") or {}).get("current_step") or {}
+    dayun = cur.get("ganzhi") or inp.get("dayun")
+    li = inp.get("liunian")
+    liunian = li.get("ganzhi") if isinstance(li, dict) else li
+    mod = chain_module()
+    if mod is None:
+        rep["chain"] = {"available": False, "reason": "tuiyan 模块未接入"}
+        return rep
+    try:
+        rep["chain"] = mod.build_chain(
+            pillars,
+            gender=inp.get("gender") or "M",
+            dayun_ganzhi=dayun,
+            liunian_ganzhi=liunian,
+        )
+    except Exception as exc:  # noqa: BLE001
+        traceback.print_exc()
+        rep["chain"] = {"available": False, "reason": str(exc)}
+    notes = []
+    for item in rep.get("unresolved", []):
+        if "合局" in (item.get("item") or ""):
+            notes.append({
+                "item": "合局",
+                "note": "R3 已由 YH-A-025 实现三合结成局/六合/六冲/三刑/六害；半合/拱合仍标待考。引擎 unresolved 文案为 R2 遗留。",
+            })
+    if notes:
+        rep["platform_notes"] = notes
+    return rep
+
+
 def editions_data():
-    """Claude 底本清单、对校本状态与已知异文。"""
+    """Claude 底本清单、对校本状态与已知异文；并汇总篇章 locator 中实际出现的底本。"""
     candidates = []
     if kb_dir():
         candidates.append(os.path.join(os.path.dirname(kb_dir()), "sources", "MANIFEST.json"))
     candidates.append(os.path.join(ROOT, "sources", "MANIFEST.json"))
+    manifest, path = None, None
     for p in candidates:
         data = load_json(p)
         if data:
-            return {"available": True, "path": os.path.relpath(p, REPO_ROOT), "manifest": data}
-    return {"available": False, "manifest": None}
+            manifest, path = data, p
+            break
+    idx = kb_index()
+    editions = {}
+    if idx:
+        for rec in idx["passages"].values():
+            loc = rec.get("locator") or {}
+            eid = loc.get("edition")
+            if not eid:
+                continue
+            item = editions.setdefault(eid, {
+                "id": eid, "books": [], "volumes": [], "sources": [], "passages": [],
+            })
+            for key, field in (("books", "book"), ("volumes", "volume"), ("sources", "source")):
+                val = loc.get(field)
+                if val and val not in item[key]:
+                    item[key].append(val)
+            item["passages"].append({"id": rec.get("id"), "title": rec.get("title"),
+                                     "status": rec.get("status")})
+    registered = {e.get("id") for e in (manifest or {}).get("editions", [])}
+    passage_editions = []
+    for item in editions.values():
+        item["registered"] = item["id"] in registered
+        item["count"] = len(item["passages"])
+        passage_editions.append(item)
+    passage_editions.sort(key=lambda x: x["id"])
+    if not manifest and not passage_editions:
+        return {"available": False, "manifest": None, "passage_editions": []}
+    return {"available": True,
+            "path": os.path.relpath(path, REPO_ROOT) if path else None,
+            "manifest": manifest or {},
+            "passage_editions": passage_editions}
 
 
 def platform_stats():
@@ -769,32 +863,37 @@ def platform_stats():
     research = {"chapters": 0, "by_status": {}, "passages": 0, "algorithms": 0, "cases": 0}
     kb_cases = []
     if idx:
-        status = Counter(c.get("status", "未研究") for c in idx["chapters"].values())
-        studied = sum(status.get(k, 0) for k in ("已算法化", "部分算法化", "已研究"))
-        research = {
-            "chapters": len(idx["chapters"]),
-            "by_status": dict(status),
-            "studied": studied,
-            "touched": len(idx["chapters"]) - status.get("未研究", 0),
-            "passages": len(idx["passages"]),
-            "algorithms": len(idx["algorithms"]),
-            "cases": 0,
-        }
+        cov = idx.get("coverage") or {}
+        summary = cov.get("summary") or {}
+        status = cov.get("status_counts") or {}
+        studied = summary.get("unique_chapters_studied")
+        if studied is None:
+            studied = sum(v for k, v in status.items() if k != "未研究")
         case_file = os.path.join(idx["dir"], "cases", "cases.json")
         kb_cases = (load_json(case_file, {}) or {}).get("cases", [])
-        research["cases"] = len(kb_cases)
+        research = {
+            "chapters": summary.get("total_chapters", len(idx["chapters"])),
+            "by_status": status,
+            "studied": studied,
+            "touched": studied,
+            "passages": summary.get("passage_records", len(idx["passages"])),
+            "algorithms": summary.get("algorithm_specs", len(idx["algorithms"])),
+            "cases": summary.get("cases", len(kb_cases)),
+        }
         research["integrity"] = {"degraded": bool(idx.get("errors")),
                                  "errors": idx.get("errors", [])}
-        cov_path = os.path.join(os.path.dirname(idx["dir"]), "coverage", "coverage.json")
-        declared = ((load_json(cov_path, {}) or {}).get("summary") or {})
         research["coverage"] = {
-            "declared_passages": declared.get("passage_records"),
-            "declared_algorithms": declared.get("algorithm_specs"),
-            "declared_studied": declared.get("studied"),
-            "actual_studied": studied,
-            "consistent": (declared.get("passage_records") in (None, len(idx["passages"])) and
-                           declared.get("algorithm_specs") in (None, len(idx["algorithms"])) and
-                           declared.get("studied") in (None, studied)),
+            "declared_passages": summary.get("passage_records"),
+            "declared_algorithms": summary.get("algorithm_specs"),
+            "declared_studied": summary.get("unique_chapters_studied"),
+            "actual_passages": len(idx["passages"]),
+            "actual_algorithms": len(idx["algorithms"]),
+            "actual_studied": sum(v for k, v in status.items() if k != "未研究"),
+            "coverage_ratio": summary.get("coverage_ratio_by_chapter"),
+            "consistent": (summary.get("passage_records") in (None, len(idx["passages"])) and
+                           summary.get("algorithm_specs") in (None, len(idx["algorithms"])) and
+                           summary.get("total_chapters") in (None, len(idx["chapters"])) and
+                           sum(v for k, v in status.items() if k != "未研究") == studied),
         }
     eng = protocol_engine()
     rule_count, rule_ids = engine_rule_info(eng) if eng else (0, [])
@@ -864,7 +963,8 @@ class Handler(SimpleHTTPRequestHandler):
                 if not path:
                     return self._send(404, {"error": "样例不存在"})
                 with open(path, encoding="utf-8") as fh:
-                    return self._send(200, json.load(fh))
+                    sample = json.load(fh)
+                return self._send(200, attach_chain(sample))
             if self.path.startswith("/api/versions"):
                 return self._send(200, versions_data())
             if self.path.startswith("/api/kb/editions"):

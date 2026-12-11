@@ -15,10 +15,13 @@ FRONTEND = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(FRONTEND)
 SIBLING = os.environ.get("YUANHAI_SIBLING_ROOT",
                          os.path.join(os.path.dirname(REPO), "ganzhi-yuanhai"))
-CANDIDATES = [os.environ.get("YUANHAI_RESEARCH_ROOT"),
-              os.path.join(SIBLING, "yuanhai"),
-              os.path.join(FRONTEND, "research_snapshot", "yuanhai"),
-              FRONTEND]
+SNAPSHOT = os.path.join(FRONTEND, "research_snapshot", "yuanhai")
+PREFER_SNAPSHOT = os.environ.get("YUANHAI_DATA_SOURCE", "live").strip().lower() in (
+    "snapshot", "stable", "dev")
+CANDIDATES = [os.environ.get("YUANHAI_RESEARCH_ROOT")]
+CANDIDATES += ([SNAPSHOT, os.path.join(SIBLING, "yuanhai")] if PREFER_SNAPSHOT
+               else [os.path.join(SIBLING, "yuanhai"), SNAPSHOT])
+CANDIDATES.append(FRONTEND)
 RESEARCH = next((p for p in CANDIDATES if p and os.path.isdir(os.path.join(p, "kb"))), None)
 
 
@@ -95,17 +98,28 @@ def main():
     check("isolation:module_tracked", tracked_rc == 0,
           "yuanhai/server.py 已纳入版本控制" if tracked_rc == 0 else "未被主仓跟踪",
           warn=tracked_rc is None)
-    research_repo = os.path.dirname(RESEARCH.rstrip("\\/"))
-    res_top_rc, res_top = git(["rev-parse", "--show-toplevel"], research_repo)
-    res_branch_rc, res_branch = git(["rev-parse", "--abbrev-ref", "HEAD"], research_repo)
-    res_dirty_rc, res_dirty = git(["status", "--porcelain"], research_repo)
-    check("isolation:research_worktree", res_top_rc == 0 and
-          norm(res_top) != norm(main_top) and res_branch != main_branch,
-          "research %s / %s" % (res_top or "非 git 目录", res_branch),
-          warn=res_top_rc is None)
-    check("isolation:research_dirty", res_dirty_rc == 0 and not res_dirty,
-          "%d 个未提交文件" % len(res_dirty.splitlines()) if res_dirty else "工作区干净",
-          warn=True)
+    research_is_snapshot = bool(RESEARCH and
+                                norm(RESEARCH).startswith(
+                                    norm(os.path.join(FRONTEND, "research_snapshot"))))
+    if research_is_snapshot:
+        snap = load(os.path.join(FRONTEND, "research_snapshot", "SOURCE.json"), {}) or {}
+        src = snap.get("source") or {}
+        check("isolation:research_worktree", snap.get("stability") == "stable",
+              "只读快照 %s / %s" % (src.get("git_commit") or "—", snap.get("stability") or "—"),
+              warn=True)
+        check("isolation:research_dirty", True, "只读快照，无实时工作区写入")
+    else:
+        research_repo = os.path.dirname(RESEARCH.rstrip("\\/"))
+        res_top_rc, res_top = git(["rev-parse", "--show-toplevel"], research_repo)
+        res_branch_rc, res_branch = git(["rev-parse", "--abbrev-ref", "HEAD"], research_repo)
+        res_dirty_rc, res_dirty = git(["status", "--porcelain"], research_repo)
+        check("isolation:research_worktree", res_top_rc == 0 and
+              norm(res_top) != norm(main_top) and res_branch != main_branch,
+              "research %s / %s" % (res_top or "非 git 目录", res_branch),
+              warn=res_top_rc is None)
+        check("isolation:research_dirty", res_dirty_rc == 0 and not res_dirty,
+              "%d 个未提交文件" % len(res_dirty.splitlines()) if res_dirty else "工作区干净",
+              warn=True)
     if not RESEARCH:
         write(checks, {}, {}, {})
         return
@@ -181,8 +195,15 @@ def main():
           ", ".join(orphan_passages[:8]) if orphan_passages else f"{len(passages)} 条记录",
           warn=True)
 
-    status_counts = Counter(c.get("status") for c in chapters)
-    studied = sum(status_counts.get(k, 0) for k in ("已算法化", "部分算法化", "已研究"))
+    # coverage.json 是研究进度的权威口径；chapters.json 状态不再用于统计。
+    status_counts = coverage.get("status_counts") or {}
+    studied = summary.get("unique_chapters_studied")
+    if studied is None:
+        studied = sum(v for k, v in status_counts.items() if k != "未研究")
+    status_sum = sum(status_counts.values())
+    check("coverage:status_sum", status_counts and
+          status_sum == summary.get("total_chapters", status_sum),
+          f"状态合计 {status_sum} / coverage 总篇 {summary.get('total_chapters')}", warn=True)
     check("count:chapters", len(chapters) == summary.get("total_chapters", len(chapters)),
           f"实际 {len(chapters)} / coverage {summary.get('total_chapters')}", warn=True)
     check("count:passages", len(passages) == summary.get("passage_records", len(passages)),
@@ -191,8 +212,9 @@ def main():
           f"实际 {len(algorithms)} / coverage {summary.get('algorithm_specs')}", warn=True)
     check("count:cases", len(cases) == summary.get("cases", len(cases)),
           f"实际 {len(cases)} / coverage {summary.get('cases')}", warn=True)
-    check("count:studied", studied == summary.get("studied", studied),
-          f"实际 {studied} / coverage {summary.get('studied')}", warn=True)
+    check("count:studied", studied == sum(v for k, v in status_counts.items() if k != "未研究"),
+          f"coverage 已研究 {studied} / 状态合计 {sum(v for k, v in status_counts.items() if k != '未研究')}",
+          warn=True)
 
     sample = load(os.path.join(protocol, "sample_report.json"), {})
     sample_rules = sample.get("rules", [])

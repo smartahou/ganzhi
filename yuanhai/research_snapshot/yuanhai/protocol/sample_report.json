@@ -3,7 +3,7 @@
     "engine": "yuanhai-subping",
     "version": "0.1.0",
     "kb_batch": "P0",
-    "generated": "2026-12-10 18:50:12",
+    "generated": "2026-12-11 10:20:14",
     "disclaimers": [
       "本报告仅执行《渊海子平》底本 A（维基文库转录本）已研究并算法化的条文；未覆盖条文明确列为未决。",
       "十神/藏干/五行关系为原文算法；旺衰阈值、起运方向等标记为‘通行/推导’者非原文规则。",
@@ -1046,6 +1046,177 @@
       "notes": "脏腑/部位/性情为原文类比映射；病机与旺衰为启发式候选，不作医学诊断。"
     },
     {
+      "rule_id": "R-YL-01",
+      "name": "月令与提纲（原典口径）",
+      "algorithm_ids": [
+        "YH-A-024"
+      ],
+      "passage_ids": [
+        "YH-P-047"
+      ],
+      "status": "triggered",
+      "inputs": {
+        "日主": "乙",
+        "月令": "巳"
+      },
+      "checks": [
+        {
+          "desc": "月令为提纲",
+          "result": "月令巳，日主乙，关系：失令（我生，食伤）",
+          "evidence": "YH-P-047“天时月令号提纲”"
+        },
+        {
+          "desc": "元有/元无",
+          "result": "月令藏干透出：庚",
+          "evidence": "YH-P-047“元有元无旺重举”"
+        },
+        {
+          "desc": "官星纯杂",
+          "result": "正官2、七杀0：官纯（或露官藏杀）",
+          "evidence": "YH-P-047"
+        }
+      ],
+      "conclusion": "月令提纲：失令（我生，食伤）；官纯（或露官藏杀）。",
+      "citations": [
+        {
+          "passage_id": "YH-P-047",
+          "quote": "天时月令号提纲，元有元无旺重举。"
+        },
+        {
+          "passage_id": "YH-P-047",
+          "quote": "月令虽逢建禄，切忌会杀为凶。"
+        }
+      ],
+      "conflicts": [],
+      "notes": "只输出月令参与旺衰/取格之口径，不输出人元用事日数（挂起）。"
+    },
+    {
+      "rule_id": "R-YS-01",
+      "name": "八字撮要法与用神护持",
+      "algorithm_ids": [
+        "YH-A-022"
+      ],
+      "passage_ids": [
+        "YH-P-082",
+        "YH-P-081",
+        "YH-P-047",
+        "YH-P-066"
+      ],
+      "status": "triggered",
+      "inputs": {
+        "日主": "乙"
+      },
+      "checks": [
+        {
+          "desc": "用神官被伤",
+          "result": "正官见伤官/七杀（YH-P-082 用之官不可伤）",
+          "evidence": "YH-P-082"
+        },
+        {
+          "desc": "用神财被劫",
+          "result": "财见比劫（用之财不可劫）",
+          "evidence": "YH-P-082"
+        },
+        {
+          "desc": "用神印被破",
+          "result": "印见财（用之印不可破）",
+          "evidence": "YH-P-082"
+        }
+      ],
+      "conclusion": "撮要法护用：检出3项用神护持/互制条件。",
+      "citations": [
+        {
+          "passage_id": "YH-P-082",
+          "quote": "用之为官，不可伤……七杀须要制，制伏太过反为凶。"
+        }
+      ],
+      "conflicts": [],
+      "notes": "只输出护用/互制要素，不落吉凶；制伏太过阈值未量化。"
+    },
+    {
+      "rule_id": "R-CG-01",
+      "name": "从格弃命条件",
+      "algorithm_ids": [
+        "YH-A-023"
+      ],
+      "passage_ids": [
+        "YH-P-077",
+        "YH-P-078",
+        "YH-P-080"
+      ],
+      "status": "triggered",
+      "inputs": {
+        "日主": "乙"
+      },
+      "checks": [
+        {
+          "desc": "无根判定",
+          "result": "有根（依据：启发式（印比=0近似无根）；生扶2）",
+          "evidence": "YH-P-077/078"
+        },
+        {
+          "desc": "破格：命逢根气",
+          "result": "从格破格主凶（命殞无猜候选）",
+          "evidence": "YH-P-078"
+        }
+      ],
+      "conclusion": "从格判断：有根。破格：命逢根气主凶候选。",
+      "citations": [
+        {
+          "passage_id": "YH-P-078",
+          "quote": "弃命从财，须要会财。弃命从杀，须要会杀……命逢根气，命殞无猜。"
+        }
+      ],
+      "conflicts": [],
+      "notes": "无根为启发式（印比=0）；会财/会杀合局判据待补；中和仅背景。"
+    },
+    {
+      "rule_id": "R-GJ-01",
+      "name": "格局生死引用与岁运引发",
+      "algorithm_ids": [
+        "YH-A-021"
+      ],
+      "passage_ids": [
+        "YH-P-066",
+        "YH-P-083"
+      ],
+      "status": "triggered",
+      "inputs": {
+        "日主": "乙"
+      },
+      "checks": [
+        {
+          "desc": "原局病根：印綬见财",
+          "result": "破印；救：柱有比肩庶几有解",
+          "evidence": "YH-P-054"
+        },
+        {
+          "desc": "原局病根：正财偏财见比肩劫财（分夺）",
+          "result": "岁运冲合必死候选；救：—",
+          "evidence": "YH-P-054"
+        },
+        {
+          "desc": "原局病根：伤官之格（财旺身弱/官杀重见/混杂冲刃）",
+          "result": "岁运又见必死；活则残伤；救：—",
+          "evidence": "YH-P-054"
+        },
+        {
+          "desc": "岁运触发",
+          "result": "待补（冲合判据缺失）",
+          "evidence": "YH-P-083/YH-P-001"
+        }
+      ],
+      "conclusion": "格局生死引用：病根3项。印綬见财；正财偏财见比肩劫财（分夺）；伤官之格（财旺身弱/官杀重见/混杂冲刃）。岁运触发判据待补。",
+      "citations": [
+        {
+          "passage_id": "YH-P-083",
+          "quote": "印綬见财，行财运、又兼死绝，必入黄泉；如柱有比肩，庶几有解。"
+        }
+      ],
+      "conflicts": [],
+      "notes": "‘必死’作最高风险级候选，不落生死/医学；岁运冲合判据待补。"
+    },
+    {
       "rule_id": "R-LQ-01",
       "name": "六亲配属与受克（总篇）",
       "algorithm_ids": [
@@ -1114,6 +1285,101 @@
       ],
       "conflicts": [],
       "notes": "受克为定性候选；子女配属多套口径并列；应期属岁运；合化‘不正’未实现。"
+    },
+    {
+      "rule_id": "R-NV-01",
+      "name": "女命取象与格局",
+      "algorithm_ids": [
+        "YH-A-020"
+      ],
+      "passage_ids": [
+        "YH-P-040",
+        "YH-P-041",
+        "YH-P-042",
+        "YH-P-043",
+        "YH-P-044",
+        "YH-P-045",
+        "YH-P-046"
+      ],
+      "status": "triggered",
+      "inputs": {
+        "性别": "M"
+      },
+      "checks": [
+        {
+          "desc": "配属口径",
+          "result": "妇人总诀：取官为夫，七杀偏夫，食神男，伤官女",
+          "evidence": "YH-P-040"
+        },
+        {
+          "desc": "官杀",
+          "result": "正官2、七杀0、合计2",
+          "evidence": "YH-P-043"
+        },
+        {
+          "desc": "财印食伤比",
+          "result": "财3、印1、食神2、伤官1、比劫1",
+          "evidence": "YH-P-045/046"
+        },
+        {
+          "desc": "女命口径：杀多则夫多",
+          "result": "杀多则夫多",
+          "evidence": "YH-P-040"
+        },
+        {
+          "desc": "女命口径：财旺生官，夫纳福",
+          "result": "财旺生官，夫纳福",
+          "evidence": "YH-P-040"
+        },
+        {
+          "desc": "女命口径：伤官见官，克夫再嫁、身心劳役",
+          "result": "伤官见官，克夫再嫁、身心劳役",
+          "evidence": "YH-P-040"
+        },
+        {
+          "desc": "女命口径：贪财坏印（贱格候选）",
+          "result": "贪财坏印（贱格候选）",
+          "evidence": "YH-P-046"
+        },
+        {
+          "desc": "女命口径：比肩犯重（贱格候选）",
+          "result": "比肩犯重（贱格候选）",
+          "evidence": "YH-P-046"
+        },
+        {
+          "desc": "女命口径：食神生财（贵格候选）",
+          "result": "食神生财（贵格候选）",
+          "evidence": "YH-P-045"
+        },
+        {
+          "desc": "女命口径：印綬天德 / 二德扶身（贵格候选）",
+          "result": "印綬天德 / 二德扶身（贵格候选）",
+          "evidence": "YH-P-045"
+        },
+        {
+          "desc": "口径对照",
+          "result": "现代通行：男命官杀=子女、女命食伤=子女（非本书原文口径，仅作对照）",
+          "evidence": "YH-P-032/039"
+        },
+        {
+          "desc": "口径对照",
+          "result": "女命‘淫贱/孤寒’断语属类比，不落现实身份判定",
+          "evidence": "YH-P-032/039"
+        }
+      ],
+      "conclusion": "女命取象（妇人总诀：取官为夫，七杀偏夫，食神男，伤官女）：官杀合计2；命中口径7项。候选：杀多则夫多；财旺生官，夫纳福；伤官见官，克夫再嫁、身心劳役；贪财坏印（贱格候选）；比肩犯重（贱格候选）；食神生财（贵格候选）；印綬天德 / 二德扶身（贵格候选）。",
+      "citations": [
+        {
+          "passage_id": "YH-P-040",
+          "quote": "取官为夫，为福星；财旺生官，则夫纳福。"
+        },
+        {
+          "passage_id": "YH-P-043",
+          "quote": "官杀胜而无制伏，不为娼妓，定作尼姑。"
+        }
+      ],
+      "conflicts": [],
+      "notes": "贵贱格为候选；‘淫贱/孤寒’属类比不落现实身份；旺衰为启发式层。"
     },
     {
       "rule_id": "R-DY-01",
@@ -1188,9 +1454,44 @@
       "level": "原文规则+引擎裁决（详见 checks 与 citations）"
     },
     {
+      "rule_id": "R-YL-01",
+      "name": "月令与提纲（原典口径）",
+      "statement": "月令提纲：失令（我生，食伤）；官纯（或露官藏杀）。",
+      "status": "triggered",
+      "level": "原文规则+引擎裁决（详见 checks 与 citations）"
+    },
+    {
+      "rule_id": "R-YS-01",
+      "name": "八字撮要法与用神护持",
+      "statement": "撮要法护用：检出3项用神护持/互制条件。",
+      "status": "triggered",
+      "level": "原文规则+引擎裁决（详见 checks 与 citations）"
+    },
+    {
+      "rule_id": "R-CG-01",
+      "name": "从格弃命条件",
+      "statement": "从格判断：有根。破格：命逢根气主凶候选。",
+      "status": "triggered",
+      "level": "原文规则+引擎裁决（详见 checks 与 citations）"
+    },
+    {
+      "rule_id": "R-GJ-01",
+      "name": "格局生死引用与岁运引发",
+      "statement": "格局生死引用：病根3项。印綬见财；正财偏财见比肩劫财（分夺）；伤官之格（财旺身弱/官杀重见/混杂冲刃）。岁运触发判据待补。",
+      "status": "triggered",
+      "level": "原文规则+引擎裁决（详见 checks 与 citations）"
+    },
+    {
       "rule_id": "R-LQ-01",
       "name": "六亲配属与受克（总篇）",
       "statement": "六亲配属（YH-P-032 通用（七杀男/正官女））：可见星偏印、偏财、正财、比肩、正官、食神、伤官。受克候选：印见财→克母及祖母；见比劫/阳刃→克妻妾及父；伤官食神多→难为子息；枭印伤孙→克祖母（候选）。",
+      "status": "triggered",
+      "level": "原文规则+引擎裁决（详见 checks 与 citations）"
+    },
+    {
+      "rule_id": "R-NV-01",
+      "name": "女命取象与格局",
+      "statement": "女命取象（妇人总诀：取官为夫，七杀偏夫，食神男，伤官女）：官杀合计2；命中口径7项。候选：杀多则夫多；财旺生官，夫纳福；伤官见官，克夫再嫁、身心劳役；贪财坏印（贱格候选）；比肩犯重（贱格候选）；食神生财（贵格候选）；印綬天德 / 二德扶身（贵格候选）。",
       "status": "triggered",
       "level": "原文规则+引擎裁决（详见 checks 与 citations）"
     },
@@ -1211,13 +1512,13 @@
     },
     {
       "item": "神煞诸篇（天乙贵人、驿马、空亡、桃花等）",
-      "reason": "底本神煞大部缺佚",
-      "ref": "MANIFEST known_gaps"
+      "reason": "维基A缺卷一神煞全套；明本M卷一齐备，引擎已实现部分，余按M起例待补",
+      "ref": "docs/keben_collation.md"
     },
     {
       "item": "合局（三合/半合/拱合）判据",
-      "reason": "本书相关篇目未见于底本，原文命例中的合局断言不自行成立",
-      "ref": "YH-P-007 notes"
+      "reason": "维基A缺此篇；明万历本卷一「诸家起例」有『结成局』明文（寅午戌火局等），待据明本算法化",
+      "ref": "docs/keben_collation.md"
     },
     {
       "item": "旺衰定量阈值",
@@ -1261,7 +1562,21 @@
       "YH-P-030",
       "YH-P-031",
       "YH-P-032",
-      "YH-P-081"
+      "YH-P-040",
+      "YH-P-041",
+      "YH-P-042",
+      "YH-P-043",
+      "YH-P-044",
+      "YH-P-045",
+      "YH-P-046",
+      "YH-P-047",
+      "YH-P-066",
+      "YH-P-077",
+      "YH-P-078",
+      "YH-P-080",
+      "YH-P-081",
+      "YH-P-082",
+      "YH-P-083"
     ],
     "algorithms": [
       "YH-A-001",
@@ -1281,13 +1596,23 @@
       "YH-A-015",
       "YH-A-016",
       "YH-A-017",
-      "YH-A-018"
+      "YH-A-018",
+      "YH-A-020",
+      "YH-A-021",
+      "YH-A-022",
+      "YH-A-023",
+      "YH-A-024"
     ],
     "kb_files": [
       "kb/passages/vol00_foundation.json",
       "kb/passages/p2_tenshen.json",
+      "kb/passages/p1_p3.json",
+      "kb/passages/p3_remainder.json",
+      "kb/passages/p4_head.json",
       "kb/algorithms/vol00.json",
       "kb/algorithms/p2.json",
+      "kb/algorithms/p3.json",
+      "kb/algorithms/p4.json",
       "kb/chapters.json"
     ]
   }

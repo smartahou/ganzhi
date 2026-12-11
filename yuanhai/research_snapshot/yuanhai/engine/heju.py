@@ -1,0 +1,136 @@
+# -*- coding: utf-8 -*-
+"""刑冲会合判据（YH-A-025，依据明本《刻京台增补渊海子平大全》卷一「诸家起例」）。
+
+原典（M 卷一）：
+- 结成局：寅午戌结火局，巳酉丑会金局，亥卯未会木局，申子辰会水局。
+- 十二支相合：子丑、寅亥、卯戌、辰酉、巳申、午未。
+- 十二支相冲：子午、丑未、寅申、卯酉、辰戌、巳亥。
+- 三刑杀：寅刑巳、巳刑申、申刑寅（无恩）；丑戌未（恃势）；子卯（无礼）；辰午酉亥自刑。
+- 穿心六害：丑午、子未、寅巳、卯辰、申亥、酉戌。
+
+纪律：本模块只用 M 卷一明文判据；三合只认「三字全」之结成局，半合/拱合标『待考』不下确定结论；
+      六合化气五行属推导，单独标注，不与「相合」本身混同。
+"""
+from . import relations
+
+SANHE = {
+    ("寅", "午", "戌"): "火",
+    ("巳", "酉", "丑"): "金",
+    ("亥", "卯", "未"): "木",
+    ("申", "子", "辰"): "水",
+}
+
+LIUHE = [("子", "丑"), ("寅", "亥"), ("卯", "戌"), ("辰", "酉"), ("巳", "申"), ("午", "未")]
+LIUHE_HUA = {("子", "丑"): "土", ("寅", "亥"): "木", ("卯", "戌"): "火",
+             ("辰", "酉"): "金", ("巳", "申"): "水", ("午", "未"): "土"}
+
+LIUCHONG = [("子", "午"), ("丑", "未"), ("寅", "申"), ("卯", "酉"), ("辰", "戌"), ("巳", "亥")]
+
+# 三刑（M 文有讹，取通行三类 + 自刑，标为整理）
+SANXING = [
+    ({"寅", "巳", "申"}, "无恩之刑"),
+    ({"丑", "戌", "未"}, "恃势之刑"),
+    ({"子", "卯"}, "无礼之刑"),
+]
+ZIXING = {"辰", "午", "酉", "亥"}  # 自刑（M：辰刑午午刑亥等文讹，取通行自刑支）
+
+LIUHAI = [("子", "未"), ("丑", "午"), ("寅", "巳"), ("卯", "辰"), ("申", "亥"), ("酉", "戌")]
+
+
+def _pillar_branches(chart, extra_zhi=None):
+    zhi = [p["branch"] for p in chart["pillars"]]
+    if extra_zhi:
+        zhi += list(extra_zhi)
+    return zhi
+
+
+def detect_sanhe(chart, extra_zhi=None):
+    """三合「结成局」：三字全者成立。返回 [{局,五行,支,成立:True}]；缺字者入 half_pending。"""
+    zhi = _pillar_branches(chart, extra_zhi)
+    present = set(zhi)
+    out = []
+    for triad, elem in SANHE.items():
+        if all(b in present for b in triad):
+            out.append({"局": "".join(triad) + "局", "五行": elem,
+                        "支": [b for b in triad if zhi.count(b) > 0], "成立": True})
+    return out
+
+
+def detect_sanhe_pending(chart, extra_zhi=None):
+    """半合/拱合：两字在、缺一字者，列『待考』（M 只给结成局，半合不下确定结论）。"""
+    zhi = _pillar_branches(chart, extra_zhi)
+    present = set(zhi)
+    pend = []
+    for triad, elem in SANHE.items():
+        have = [b for b in triad if b in present]
+        if len(have) == 2:
+            pend.append({"近似": "".join(have) + "（缺" + "".join(b for b in triad if b not in present) + "）",
+                         "五行": elem, "状态": "半合/拱合待考"})
+    return pend
+
+
+def detect_liuhe(chart, extra_zhi=None):
+    zhi = _pillar_branches(chart, extra_zhi)
+    out = []
+    for a, b in LIUHE:
+        if a in zhi and b in zhi:
+            out.append({"合": a + b, "化": LIUHE_HUA.get((a, b), "—"), "化属推导": True})
+    return out
+
+
+def detect_liuchong(chart, extra_zhi=None):
+    zhi = _pillar_branches(chart, extra_zhi)
+    return [{"冲": a + b} for a, b in LIUCHONG if a in zhi and b in zhi]
+
+
+def detect_xing(chart, extra_zhi=None):
+    zhi = _pillar_branches(chart, extra_zhi)
+    present = set(zhi)
+    out = []
+    for group, name in SANXING:
+        hit = group & present
+        if len(hit) == len(group) and len(group) > 1:
+            out.append({"刑": "".join(sorted(hit)), "名": name})
+        elif len(hit) >= 2 and len(group) == 2:
+            out.append({"刑": "".join(sorted(hit)), "名": name})
+    zx = [b for b in ZIXING if zhi.count(b) >= 2]
+    if zx:
+        out.append({"刑": "、".join(zx), "名": "自刑"})
+    return out
+
+
+def detect_hai(chart, extra_zhi=None):
+    zhi = _pillar_branches(chart, extra_zhi)
+    return [{"害": a + b} for a, b in LIUHAI if a in zhi and b in zhi]
+
+
+def heju_profile(chart, extra_zhi=None):
+    """汇总会局/合/冲/刑/害，并据日主给出「会财/会官杀/会比」判据（供从格/变局使用）。"""
+    dm = chart["day_master"]["stem"]
+    dm_elem = relations.ELEM_OF_GAN[dm]
+    sanhe = detect_sanhe(chart, extra_zhi)
+    hui = []
+    for s in sanhe:
+        e = s["五行"]
+        if relations.KE[dm_elem] == e:      # 我克者为财
+            hui.append({"局": s["局"], "关系": "会财", "五行": e})
+        elif relations.KE[e] == dm_elem:    # 克我者为官杀
+            hui.append({"局": s["局"], "关系": "会官杀", "五行": e})
+        elif e == dm_elem:
+            hui.append({"局": s["局"], "关系": "会比（我党）", "五行": e})
+        elif relations.SHENG[e] == dm_elem:
+            hui.append({"局": s["局"], "关系": "会印", "五行": e})
+        else:
+            hui.append({"局": s["局"], "关系": "会食伤", "五行": e})
+    return {
+        "三合": sanhe,
+        "半合待考": detect_sanhe_pending(chart, extra_zhi),
+        "六合": detect_liuhe(chart, extra_zhi),
+        "六冲": detect_liuchong(chart, extra_zhi),
+        "三刑": detect_xing(chart, extra_zhi),
+        "六害": detect_hai(chart, extra_zhi),
+        "会局关系": hui,
+        "会财": any(x["关系"] == "会财" for x in hui),
+        "会官杀": any(x["关系"] == "会官杀" for x in hui),
+        "note": "三合只认三字全；半合/拱合待考；六合化气为推导；据明本卷一。",
+    }

@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-11 07:59:03",
+ "generated": "2026-12-11 10:41:37",
  "mode": "read-only integration checkpoint",
  "frontend_root": "yuanhai",
- "research_root": "../ganzhi-yuanhai/yuanhai",
+ "research_root": "yuanhai/research_snapshot/yuanhai",
  "ok": true,
- "stability": "dev",
+ "stability": "stable",
  "checks": [
   {
    "check": "research_root",
    "ok": true,
-   "detail": "../ganzhi-yuanhai/yuanhai",
+   "detail": "yuanhai/research_snapshot/yuanhai",
    "warn": false
   },
   {
@@ -33,14 +33,14 @@
   {
    "check": "isolation:research_worktree",
    "ok": true,
-   "detail": "research C:/projects/ganzhi-yuanhai / yuanhai-subping",
+   "detail": "只读快照 6d82713 / stable",
    "warn": false
   },
   {
    "check": "isolation:research_dirty",
-   "ok": false,
-   "detail": "47 个未提交文件",
-   "warn": true
+   "ok": true,
+   "detail": "只读快照，无实时工作区写入",
+   "warn": false
   },
   {
    "check": "file:kb\\chapters.json",
@@ -92,20 +92,20 @@
   },
   {
    "check": "json_parse",
-   "ok": false,
-   "detail": "跳过（并行写入未完成）: p4.json (Expecting ',' delimiter: line 50 column 49 (char 2802))",
-   "warn": true
+   "ok": true,
+   "detail": "全部可解析",
+   "warn": false
   },
   {
    "check": "unique_ids:passages",
    "ok": true,
-   "detail": "55 条",
+   "detail": "56 条",
    "warn": false
   },
   {
    "check": "unique_ids:algorithms",
    "ok": true,
-   "detail": "18 条",
+   "detail": "25 条",
    "warn": false
   },
   {
@@ -117,7 +117,7 @@
   {
    "check": "unique_ids:chapters",
    "ok": true,
-   "detail": "85 条",
+   "detail": "86 条",
    "warn": false
   },
   {
@@ -129,25 +129,31 @@
   {
    "check": "passage_chapter_refs",
    "ok": true,
-   "detail": "55 条记录",
+   "detail": "56 条记录",
+   "warn": false
+  },
+  {
+   "check": "coverage:status_sum",
+   "ok": true,
+   "detail": "状态合计 86 / coverage 总篇 86",
    "warn": false
   },
   {
    "check": "count:chapters",
    "ok": true,
-   "detail": "实际 85 / coverage 85",
+   "detail": "实际 86 / coverage 86",
    "warn": false
   },
   {
    "check": "count:passages",
-   "ok": false,
-   "detail": "实际 55 / coverage 33",
-   "warn": true
+   "ok": true,
+   "detail": "实际 56 / coverage 56",
+   "warn": false
   },
   {
    "check": "count:algorithms",
    "ok": true,
-   "detail": "实际 18 / coverage 18",
+   "detail": "实际 25 / coverage 25",
    "warn": false
   },
   {
@@ -158,9 +164,9 @@
   },
   {
    "check": "count:studied",
-   "ok": false,
-   "detail": "实际 9 / coverage 30",
-   "warn": true
+   "ok": true,
+   "detail": "coverage 已研究 56 / 状态合计 56",
+   "warn": false
   },
   {
    "check": "protocol:status",
@@ -182,9 +188,9 @@
   },
   {
    "check": "engine:rule_ids",
-   "ok": false,
-   "detail": "引擎 14 / 样例 9",
-   "warn": true
+   "ok": true,
+   "detail": "引擎 14 / 样例 14",
+   "warn": false
   },
   {
    "check": "server:no_abs_path",
@@ -194,72 +200,37 @@
   },
   {
    "check": "deploy:snapshot",
-   "ok": false,
-   "detail": "快照为开发态（dev）",
-   "warn": true
+   "ok": true,
+   "detail": "稳定快照 2026-12-11 10:30:04 · 41 文件",
+   "warn": false
   }
  ],
  "failed": [],
- "warnings": [
-  {
-   "check": "isolation:research_dirty",
-   "ok": false,
-   "detail": "47 个未提交文件",
-   "warn": true
-  },
-  {
-   "check": "json_parse",
-   "ok": false,
-   "detail": "跳过（并行写入未完成）: p4.json (Expecting ',' delimiter: line 50 column 49 (char 2802))",
-   "warn": true
-  },
-  {
-   "check": "count:passages",
-   "ok": false,
-   "detail": "实际 55 / coverage 33",
-   "warn": true
-  },
-  {
-   "check": "count:studied",
-   "ok": false,
-   "detail": "实际 9 / coverage 30",
-   "warn": true
-  },
-  {
-   "check": "engine:rule_ids",
-   "ok": false,
-   "detail": "引擎 14 / 样例 9",
-   "warn": true
-  },
-  {
-   "check": "deploy:snapshot",
-   "ok": false,
-   "detail": "快照为开发态（dev）",
-   "warn": true
-  }
- ],
+ "warnings": [],
  "counts": {
-  "chapters": 85,
-  "studied": 9,
-  "passages": 55,
-  "algorithms": 18,
+  "chapters": 86,
+  "studied": 56,
+  "passages": 56,
+  "algorithms": 25,
   "cases": 18,
   "externals": 7,
   "divergences": 12,
   "by_status": {
-   "已算法化": 7,
+   "已算法化": 15,
+   "部分算法化": 35,
+   "已研究": 2,
    "争议": 1,
-   "已研究": 1,
-   "部分算法化": 1,
-   "未研究": 75
+   "暂不可算法化": 2,
+   "未算法化": 1,
+   "未研究": 30
   }
  },
  "hashes": {
-  "coverage": "864d7d9886ee427f",
-  "chapters": "b8a1b47f3df160a2",
-  "sample_report": "352c062d17896e6a",
+  "coverage": "6feb9806e32eae81",
+  "chapters": "be5b731e4917eb29",
+  "sample_report": "c0fa0450b420d40c",
   "corpus": "4466a3b58c2f1325",
-  "server": "1bd16992d403fd41",
-  "engine": "7b844ce35ae6cbb3"
+  "server": "60d670c65334f08f",
+  "engine": "a362f53252d8536e"
  }
 }

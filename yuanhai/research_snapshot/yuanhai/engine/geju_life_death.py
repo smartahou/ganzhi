@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""格局生死引用与岁运引发（YH-A-021，依据 YH-P-050、YH-P-054）。
+"""格局生死引用与岁运引发（YH-A-021，依据 YH-P-066、YH-P-083）。
 
 依据《渊海子平·格局生死引用》与《五行元理消息赋》。只做“原局病根 × 岁运冲合触发 × 有无救应”的
 候选输出；‘必死/必入黄泉’作最高风险级候选，不落生死结论，不作现实医学/预测。
@@ -35,7 +35,7 @@ def geju_life_death(chart, liunian_gz=None):
     if guan > 0 and cai > 0 and sha > 0:
         roots.append({"病根": "杀官大忌（财官杀并见）", "判": "岁运相併必死候选", "救": "", "evidence": "YH-P-054"})
     if sha > 0 and shi == 0 and yin == 0:
-        roots.append({"病根": "杀重无制", "判": "险", "救": "", "evidence": "YH-P-053"})
+        roots.append({"病根": "杀重无制", "判": "险", "救": "", "evidence": "YH-P-082"})
 
     trigger = {"liunian_gz": liunian_gz, "状态": "未检查" if not liunian_gz else "待补（冲合判据缺失）", "note": "岁运冲合/死绝并临判据据 YH-P-001 部分挂起"}
 

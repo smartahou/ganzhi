@@ -1,65 +1,50 @@
 {
  "schema": "yuanhai-research-snapshot/2",
- "generated": "2026-12-11 07:47:36",
- "stability": "dev",
- "stability_reasons": [
-  "来源工作区存在未提交改动",
-  "存在未完成/损坏的 JSON: kb/algorithms/p4.json",
-  "coverage 计数滞后: passage_records: coverage 33 / actual 55",
-  "协议样例 9 条 / 引擎 14 条"
- ],
+ "generated": "2026-12-11 10:30:04",
+ "stability": "stable",
+ "stability_reasons": [],
  "source": {
   "kind": "sibling",
   "label": "ganzhi-yuanhai/yuanhai",
   "git_branch": "yuanhai-subping",
-  "git_commit": "4f0ee8b",
-  "git_dirty": true
+  "git_commit": "6d82713",
+  "git_dirty": false
  },
  "counts": {
-  "chapters": 85,
-  "passages": 55,
-  "algorithms": 18,
+  "chapters": 86,
+  "passages": 56,
+  "algorithms": 25,
   "cases": 18,
   "externals": 7,
   "divergences": 12
  },
  "coverage": {
   "declared": {
-   "total_chapters": 85,
-   "studied": 30,
-   "algorithmized": 14,
-   "partially_algorithmized": 14,
-   "disputed": 1,
-   "unstudied": 52,
-   "coverage_ratio": 0.353,
-   "passage_records": 33,
-   "algorithm_specs": 18,
+   "total_chapters": 86,
+   "passage_records": 56,
+   "unique_chapters_studied": 56,
+   "fully_algorithmized_chapters": 15,
+   "partially_algorithmized_chapters": 35,
+   "studied_not_algorithmized_chapters": 2,
+   "disputed_chapters": 1,
+   "not_algorithmizable_chapters": 2,
+   "studied_but_not_algorithmized_chapters": 1,
+   "unstudied_chapters": 30,
+   "algorithm_specs": 25,
+   "algorithm_specs_counted_twice": 0,
    "cases": 18,
-   "status_counts": {
-    "已算法化": 14,
-    "争议": 1,
-    "已研究": 2,
-    "部分算法化": 14,
-    "暂不可算法化": 2,
-    "未研究": 52
-   }
+   "passage_records_over_unique_chapters": "56/86",
+   "coverage_ratio_by_chapter": 0.651
   },
-  "mismatch": [
-   "passage_records: coverage 33 / actual 55"
-  ]
+  "mismatch": []
  },
  "engine": {
   "version": "0.1.0",
   "rules": 14,
-  "files": 17
+  "files": 19
  },
- "sample_rules": 9,
- "files": 36,
- "skipped": [
-  {
-   "file": "kb/algorithms/p4.json",
-   "error": "Expecting ',' delimiter: line 50 column 49 (char 2802)"
-  }
- ],
+ "sample_rules": 14,
+ "files": 41,
+ "skipped": [],
  "note": "只读快照；服务端优先实时工作区，缺失时回退本快照。stability=stable 才视为已验证检查点。"
 }

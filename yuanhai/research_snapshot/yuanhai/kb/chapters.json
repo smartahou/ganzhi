@@ -92,6 +92,7 @@
     {"id": "YH-P-081", "order": 81, "title": "珞琭子消息赋", "ws_section": 69, "group_label": "渊海子平赋论", "volume": null, "priority": "P4", "status": "未研究", "algorithms": [], "passages": [], "notes": "“运行则一辰十载，折除乃三日为年”为大运十年与起运折算法之原典依据。"},
     {"id": "YH-P-082", "order": 82, "title": "论八字撮要法", "ws_section": 70, "group_label": "渊海子平赋论", "volume": null, "priority": "P4", "status": "未研究", "algorithms": [], "passages": [], "notes": ""},
     {"id": "YH-P-083", "order": 83, "title": "格局生死引用", "ws_section": 71, "group_label": "渊海子平赋论", "volume": null, "priority": "P4", "status": "未研究", "algorithms": [], "passages": [], "notes": ""},
-    {"id": "YH-P-084", "order": 84, "title": "会要命书说", "ws_section": 72, "group_label": "渊海子平赋论", "volume": null, "priority": "P4", "status": "未研究", "algorithms": [], "passages": [], "notes": "叙《渊海》《渊源》二书合成之例，为版本学关键段。"}
+    {"id": "YH-P-084", "order": 84, "title": "会要命书说", "ws_section": 72, "group_label": "渊海子平赋论", "volume": null, "priority": "P4", "status": "未研究", "algorithms": [], "passages": [], "notes": "叙《渊海》《渊源》二书合成之例，为版本学关键段。"},
+    {"id": "YH-P-085", "order": 85, "title": "〔明本M增〕诸家起例·结成局/六合/三刑/六害", "ws_section": null, "group_label": "明本M补篇", "volume": "卷一", "priority": "P4", "status": "未研究", "algorithms": [], "passages": [], "notes": "维基A缺此节；明万历本《刻京台增补渊海子平大全》卷一有结成局、十二支相合/相冲、三刑、六害、支中所藏明文。见 docs/keben_collation.md。"}
   ]
 }

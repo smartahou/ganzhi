@@ -574,6 +574,23 @@ p { margin: 0 0 12px; }
 .year-compare { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
 .para.flash { background: var(--gold-soft); transition: background .3s; }
 .stage-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 8px; }
+.chain-legend { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.chain-layer { font-size: 10px; padding: 2px 7px; border: 1px solid var(--line); color: var(--muted); }
+.chain-layer.struct { border-color: var(--jade); color: var(--jade); }
+.chain-layer.action { border-color: var(--gold); color: var(--gold); }
+.chain-layer.position { border-color: var(--ink); color: var(--ink); }
+.chain-layer.luck { border-color: var(--danger); color: var(--danger); }
+.chain-steps { display: grid; gap: 8px; margin-top: 8px; }
+.chain-step { border: 1px solid var(--line); background: var(--paper); padding: 8px 10px; }
+.chain-step > summary { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; cursor: pointer; list-style: none; }
+.chain-step > summary::-webkit-details-marker { display: none; }
+.chain-index { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.chain-name { font-weight: 600; font-size: 13px; }
+.chain-certainty { margin-left: auto; font-size: 10px; color: var(--gold); }
+.chain-body { padding-top: 8px; }
+.chain-finding { display: grid; grid-template-columns: 110px 1fr; gap: 8px; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.chain-finding > span { color: var(--muted); }
+.chain-alt { border-left: 2px solid var(--gold); padding-left: 9px; margin-top: 8px; }
 .stage { border: 1px solid var(--line); background: var(--paper); padding: 8px 10px; text-align: left; display: flex; flex-direction: column; gap: 3px; }
 .stage .stage-name { font-size: 12px; }
 .stage .stage-state { font-size: 10px; color: var(--muted); }
