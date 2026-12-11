@@ -27,6 +27,8 @@ SIBLING_ROOT = os.environ.get("YUANHAI_SIBLING_ROOT",
                               os.path.join(os.path.dirname(REPO_ROOT), "ganzhi-yuanhai"))
 # 独立部署回退：tools/sync_research_snapshot.py 生成的只读快照（含 yuanhai/ 包结构）。
 SNAPSHOT_ROOT = os.path.join(ROOT, "research_snapshot")
+DATA_SOURCE = os.environ.get("YUANHAI_DATA_SOURCE", "live").strip().lower()
+PREFER_SNAPSHOT = DATA_SOURCE in ("snapshot", "stable", "dev")
 sys.path.insert(0, ROOT)
 try:
     import sxtwl
@@ -239,20 +241,29 @@ def try_claude(payload):
 # ---------- DeepSeek 协议 v1：报告引擎 / 知识库 / 样例 ----------
 
 def protocol_dir():
-    for d in (os.environ.get("YUANHAI_PROTOCOL_DIR"),
-              os.path.join(SIBLING_ROOT, "yuanhai", "protocol"),
-              os.path.join(ROOT, "protocol"),
-              os.path.join(SNAPSHOT_ROOT, "yuanhai", "protocol")):
+    dirs = [os.environ.get("YUANHAI_PROTOCOL_DIR")]
+    if PREFER_SNAPSHOT:
+        dirs += [os.path.join(SNAPSHOT_ROOT, "yuanhai", "protocol"),
+                 os.path.join(SIBLING_ROOT, "yuanhai", "protocol")]
+    else:
+        dirs += [os.path.join(SIBLING_ROOT, "yuanhai", "protocol"),
+                 os.path.join(SNAPSHOT_ROOT, "yuanhai", "protocol")]
+    dirs.append(os.path.join(ROOT, "protocol"))
+    for d in dirs:
         if d and os.path.isdir(d):
             return d
     return None
 
 
 def kb_dir():
-    for d in (os.environ.get("YUANHAI_KB_DIR"),
-              os.path.join(ROOT, "kb"),
-              os.path.join(SIBLING_ROOT, "yuanhai", "kb"),
-              os.path.join(SNAPSHOT_ROOT, "yuanhai", "kb")):
+    dirs = [os.environ.get("YUANHAI_KB_DIR"), os.path.join(ROOT, "kb")]
+    if PREFER_SNAPSHOT:
+        dirs += [os.path.join(SNAPSHOT_ROOT, "yuanhai", "kb"),
+                 os.path.join(SIBLING_ROOT, "yuanhai", "kb")]
+    else:
+        dirs += [os.path.join(SIBLING_ROOT, "yuanhai", "kb"),
+                 os.path.join(SNAPSHOT_ROOT, "yuanhai", "kb")]
+    for d in dirs:
         if d and os.path.isdir(d):
             return d
     return None
@@ -291,22 +302,28 @@ def kb_index():
     if _KB_CACHE["key"] == key:
         return _KB_CACHE["index"]
     passages, algorithms, chapters = {}, {}, {}
+    errors = []
     for f in files:
-        data = load_json(f, {}) or {}
+        data = load_json(f)
+        if data is None:
+            errors.append(os.path.relpath(f, base).replace("\\", "/"))
+            continue
         for rec in data.get("records", []):
             passages[rec["id"]] = rec
         for rec in data.get("algorithms", []):
             algorithms[rec["id"]] = rec
     chap_file = os.path.join(base, "chapters.json")
-    for rec in (load_json(chap_file, {}) or {}).get("chapters", []):
+    chap_data = load_json(chap_file, {}) or {}
+    for rec in chap_data.get("chapters", []):
         chapters[rec["id"]] = rec
     index = {"passages": passages, "algorithms": algorithms,
-             "chapters": chapters, "dir": base}
+             "chapters": chapters, "dir": base, "errors": errors}
     _KB_CACHE.update(key=key, index=index)
     return index
 
 
-_ENGINE = {"checked": False, "module": None, "root": None, "rules": None, "rule_ids": None}
+_ENGINE = {"checked": False, "module": None, "root": None, "rules": None,
+           "rule_ids": None, "kb_batch": None}
 
 
 def engine_rule_info(eng):
@@ -317,10 +334,12 @@ def engine_rule_info(eng):
         rules = rep.get("rules", [])
         _ENGINE["rules"] = len(rules)
         _ENGINE["rule_ids"] = [r.get("rule_id") for r in rules]
+        _ENGINE["kb_batch"] = (rep.get("meta") or {}).get("kb_batch")
     except Exception:
         traceback.print_exc()
         _ENGINE["rules"] = 0
         _ENGINE["rule_ids"] = []
+        _ENGINE["kb_batch"] = None
     return _ENGINE["rules"], _ENGINE["rule_ids"]
 
 
@@ -329,7 +348,9 @@ def protocol_engine():
     if _ENGINE["checked"]:
         return _ENGINE["module"]
     _ENGINE["checked"] = True
-    roots = [os.environ.get("YUANHAI_ENGINE_ROOT"), REPO_ROOT, SIBLING_ROOT, SNAPSHOT_ROOT]
+    roots = [os.environ.get("YUANHAI_ENGINE_ROOT")]
+    roots += ([SNAPSHOT_ROOT, REPO_ROOT, SIBLING_ROOT] if PREFER_SNAPSHOT
+              else [REPO_ROOT, SIBLING_ROOT, SNAPSHOT_ROOT])
     for root in roots:
         if not root or not os.path.isdir(os.path.join(root, "yuanhai", "engine")):
             continue
@@ -364,13 +385,13 @@ def engine_report(payload):
         pillars = payload.get("pillars") or []
         if len(pillars) != 4 or not all(isinstance(p, str) and len(p) == 2 for p in pillars):
             raise ValueError("四柱模式需要 4 个干支字符串")
-        return eng.analyze_pillars(
+        return attach_lock(eng.analyze_pillars(
             *pillars,
             gender=payload.get("gender") or "M",
             name=payload.get("name"),
             liunian_ganzhi=payload.get("liunian_ganzhi"),
             dayun_ganzhi=payload.get("dayun_ganzhi"),
-        )
+        ))
     ds = payload.get("date") or ""
     ts = payload.get("time") or "12:00"
     y, m, d = [int(x) for x in ds.split("-")]
@@ -379,14 +400,14 @@ def engine_report(payload):
     mm = int(parts[1]) if len(parts) > 1 else 0
     sex = payload.get("sex") or "male"
     gender = "F" if sex in ("female", "F", "女") else "M"
-    return eng.analyze(
+    return attach_lock(eng.analyze(
         y, m, d, hh, mm,
         gender=gender,
         name=payload.get("name"),
         liunian_year=int(payload.get("liunian_year") or 2026),
         late_zi_shift=bool(payload.get("late_zi_shift", True)),
         dayun_count=int(payload.get("dayun_count") or 10),
-    )
+    ))
 
 
 def sample_path(kind):
@@ -506,10 +527,14 @@ def passage_map():
 def compare_data():
     """本地外部项目对照 + Claude 外部档案与理论分歧（只读）。"""
     base = load_json(os.path.join(ROOT, "data", "comparisons.json"), {}) or {}
-    claude_dirs = [os.environ.get("YUANHAI_COMPARISON_DIR"),
-                   os.path.join(SIBLING_ROOT, "yuanhai", "comparison"),
-                   os.path.join(ROOT, "comparison"),
-                   os.path.join(SNAPSHOT_ROOT, "yuanhai", "comparison")]
+    claude_dirs = [os.environ.get("YUANHAI_COMPARISON_DIR")]
+    if PREFER_SNAPSHOT:
+        claude_dirs += [os.path.join(SNAPSHOT_ROOT, "yuanhai", "comparison"),
+                        os.path.join(SIBLING_ROOT, "yuanhai", "comparison")]
+    else:
+        claude_dirs += [os.path.join(SIBLING_ROOT, "yuanhai", "comparison"),
+                        os.path.join(SNAPSHOT_ROOT, "yuanhai", "comparison")]
+    claude_dirs.append(os.path.join(ROOT, "comparison"))
     comparison_dir = next((d for d in claude_dirs if d and os.path.isdir(d)), None)
     claude = {"externals": [], "divergences": [], "schema": None,
               "updated": None, "paths": []}
@@ -600,6 +625,11 @@ def versions_data():
         if d and os.path.exists(os.path.join(d, "sample_report.json")):
             protocol_sample = os.path.join(d, "sample_report.json")
             break
+    status_counts = Counter(c.get("status", "未研究")
+                            for c in (idx["chapters"].values() if idx else []))
+    studied = sum(status_counts.get(k, 0)
+                  for k in ("已算法化", "部分算法化", "已研究"))
+    declared = (coverage or {}).get("summary", {}) or {}
     return {
         "generated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "protocol": {
@@ -616,6 +646,9 @@ def versions_data():
                 "rules": rules,
                 "rule_ids": rule_ids,
                 "root": _ENGINE.get("root"),
+                "kb_batch": _ENGINE.get("kb_batch"),
+                "source": ("snapshot" if _ENGINE.get("root") and
+                           is_under(_ENGINE.get("root"), SNAPSHOT_ROOT) else "live"),
             },
             "kb": {
                 "updated": (coverage or {}).get("meta", {}).get("updated"),
@@ -623,7 +656,18 @@ def versions_data():
                 "passages": len(idx["passages"]) if idx else 0,
                 "algorithms": len(idx["algorithms"]) if idx else 0,
                 "cases": case_count,
-                "by_status": (coverage or {}).get("summary", {}).get("status_counts"),
+                "by_status": dict(status_counts),
+                "integrity": {"degraded": bool(idx and idx.get("errors")),
+                              "errors": (idx.get("errors") if idx else [])},
+                "coverage": {
+                    "declared_passages": declared.get("passage_records"),
+                    "declared_algorithms": declared.get("algorithm_specs"),
+                    "declared_studied": declared.get("studied"),
+                    "actual_studied": studied,
+                    "consistent": (declared.get("passage_records") in (None, len(idx["passages"]) if idx else 0) and
+                                   declared.get("algorithm_specs") in (None, len(idx["algorithms"]) if idx else 0) and
+                                   declared.get("studied") in (None, studied)),
+                },
                 "coverage_sha256": file_sha256(os.path.join(os.path.dirname(idx["dir"]),
                                                             "coverage", "coverage.json")) if idx else None,
                 "chapters_sha256": file_sha256(os.path.join(idx["dir"], "chapters.json")) if idx else None,
@@ -644,6 +688,64 @@ def versions_data():
             "snapshot": load_json(os.path.join(SNAPSHOT_ROOT, "SOURCE.json")),
         },
     }
+
+
+def version_lock():
+    """报告可复现定位：引擎、KB、协议与快照版本；不暴露绝对路径。"""
+    idx = kb_index()
+    eng = protocol_engine()
+    rules, rule_ids = engine_rule_info(eng) if eng else (0, [])
+    sample = None
+    for d in (protocol_dir(), os.path.join(ROOT, "protocol"),
+              os.path.join(SNAPSHOT_ROOT, "yuanhai", "protocol")):
+        p = os.path.join(d, "sample_report.json") if d else None
+        if p and os.path.exists(p):
+            sample = p
+            break
+    snap = load_json(os.path.join(SNAPSHOT_ROOT, "SOURCE.json"), {}) or {}
+    kb = {}
+    if idx:
+        case_file = os.path.join(idx["dir"], "cases", "cases.json")
+        kb = {
+            "source": "snapshot" if is_under(idx["dir"], SNAPSHOT_ROOT) else "live",
+            "chapters": len(idx["chapters"]),
+            "passages": len(idx["passages"]),
+            "algorithms": len(idx["algorithms"]),
+            "cases": len((load_json(case_file, {}) or {}).get("cases", [])),
+            "chapters_sha256": file_sha256(os.path.join(idx["dir"], "chapters.json")),
+            "coverage_sha256": file_sha256(os.path.join(os.path.dirname(idx["dir"]),
+                                                        "coverage", "coverage.json")),
+            "integrity": {"degraded": bool(idx.get("errors")),
+                          "errors": idx.get("errors", [])},
+        }
+    snap_src = snap.get("source") or {}
+    return {
+        "schema": "yuanhai-platform-lock/1",
+        "generated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "protocol": {"version": "v1.1", "sample_sha256": file_sha256(sample)},
+        "engine": {
+            "version": getattr(eng, "VERSION", None) if eng else None,
+            "rules": rules,
+            "rule_ids": rule_ids,
+            "kb_batch": _ENGINE.get("kb_batch"),
+            "source": ("snapshot" if _ENGINE.get("root") and
+                       is_under(_ENGINE.get("root"), SNAPSHOT_ROOT) else "live"),
+        },
+        "kb": kb,
+        "snapshot": {
+            "generated": snap.get("generated"),
+            "stability": snap.get("stability"),
+            "git_branch": snap_src.get("git_branch"),
+            "git_commit": snap_src.get("git_commit"),
+            "stability_reasons": snap.get("stability_reasons", []),
+        } if snap else None,
+    }
+
+
+def attach_lock(rep):
+    if isinstance(rep, dict):
+        rep.setdefault("platform", version_lock())
+    return rep
 
 
 def editions_data():
@@ -681,6 +783,19 @@ def platform_stats():
         case_file = os.path.join(idx["dir"], "cases", "cases.json")
         kb_cases = (load_json(case_file, {}) or {}).get("cases", [])
         research["cases"] = len(kb_cases)
+        research["integrity"] = {"degraded": bool(idx.get("errors")),
+                                 "errors": idx.get("errors", [])}
+        cov_path = os.path.join(os.path.dirname(idx["dir"]), "coverage", "coverage.json")
+        declared = ((load_json(cov_path, {}) or {}).get("summary") or {})
+        research["coverage"] = {
+            "declared_passages": declared.get("passage_records"),
+            "declared_algorithms": declared.get("algorithm_specs"),
+            "declared_studied": declared.get("studied"),
+            "actual_studied": studied,
+            "consistent": (declared.get("passage_records") in (None, len(idx["passages"])) and
+                           declared.get("algorithm_specs") in (None, len(idx["algorithms"])) and
+                           declared.get("studied") in (None, studied)),
+        }
     eng = protocol_engine()
     rule_count, rule_ids = engine_rule_info(eng) if eng else (0, [])
     return {
@@ -697,6 +812,7 @@ def platform_stats():
             "version": getattr(eng, "VERSION", None) if eng else None,
             "rules": rule_count,
             "rule_ids": rule_ids,
+            "kb_batch": _ENGINE.get("kb_batch"),
         },
         "protocol": {"version": "v1.1", "samples": 2},
         "data_source": ("snapshot" if idx and is_under(idx["dir"], SNAPSHOT_ROOT) else "live"),

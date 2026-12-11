@@ -1,15 +1,46 @@
 {
- "generated": "2026-12-10 21:22:25",
+ "generated": "2026-12-11 07:59:03",
  "mode": "read-only integration checkpoint",
- "frontend_root": "c:\\projects\\ganzhi\\yuanhai",
- "research_root": "c:\\projects\\ganzhi-yuanhai\\yuanhai",
+ "frontend_root": "yuanhai",
+ "research_root": "../ganzhi-yuanhai/yuanhai",
  "ok": true,
+ "stability": "dev",
  "checks": [
   {
    "check": "research_root",
    "ok": true,
-   "detail": "c:\\projects\\ganzhi-yuanhai\\yuanhai",
+   "detail": "../ganzhi-yuanhai/yuanhai",
    "warn": false
+  },
+  {
+   "check": "isolation:branch",
+   "ok": true,
+   "detail": "工作分支 yuanhai-platform；main c03777f",
+   "warn": false
+  },
+  {
+   "check": "isolation:main_untouched",
+   "ok": true,
+   "detail": "main c03777f；范围外改动 0",
+   "warn": false
+  },
+  {
+   "check": "isolation:module_tracked",
+   "ok": true,
+   "detail": "yuanhai/server.py 已纳入版本控制",
+   "warn": false
+  },
+  {
+   "check": "isolation:research_worktree",
+   "ok": true,
+   "detail": "research C:/projects/ganzhi-yuanhai / yuanhai-subping",
+   "warn": false
+  },
+  {
+   "check": "isolation:research_dirty",
+   "ok": false,
+   "detail": "47 个未提交文件",
+   "warn": true
   },
   {
    "check": "file:kb\\chapters.json",
@@ -127,9 +158,9 @@
   },
   {
    "check": "count:studied",
-   "ok": true,
-   "detail": "实际 30 / coverage 30",
-   "warn": false
+   "ok": false,
+   "detail": "实际 9 / coverage 30",
+   "warn": true
   },
   {
    "check": "protocol:status",
@@ -163,12 +194,19 @@
   },
   {
    "check": "deploy:snapshot",
-   "ok": true,
-   "detail": "快照 2026-12-10 21:15:58 · 36 文件",
-   "warn": false
+   "ok": false,
+   "detail": "快照为开发态（dev）",
+   "warn": true
   }
  ],
+ "failed": [],
  "warnings": [
+  {
+   "check": "isolation:research_dirty",
+   "ok": false,
+   "detail": "47 个未提交文件",
+   "warn": true
+  },
   {
    "check": "json_parse",
    "ok": false,
@@ -182,35 +220,46 @@
    "warn": true
   },
   {
+   "check": "count:studied",
+   "ok": false,
+   "detail": "实际 9 / coverage 30",
+   "warn": true
+  },
+  {
    "check": "engine:rule_ids",
    "ok": false,
    "detail": "引擎 14 / 样例 9",
+   "warn": true
+  },
+  {
+   "check": "deploy:snapshot",
+   "ok": false,
+   "detail": "快照为开发态（dev）",
    "warn": true
   }
  ],
  "counts": {
   "chapters": 85,
-  "studied": 30,
+  "studied": 9,
   "passages": 55,
   "algorithms": 18,
   "cases": 18,
   "externals": 7,
   "divergences": 12,
   "by_status": {
-   "已算法化": 14,
+   "已算法化": 7,
    "争议": 1,
-   "已研究": 2,
-   "部分算法化": 14,
-   "暂不可算法化": 2,
-   "未研究": 52
+   "已研究": 1,
+   "部分算法化": 1,
+   "未研究": 75
   }
  },
  "hashes": {
   "coverage": "864d7d9886ee427f",
-  "chapters": "cb748c6e2782684d",
+  "chapters": "b8a1b47f3df160a2",
   "sample_report": "352c062d17896e6a",
   "corpus": "4466a3b58c2f1325",
-  "server": "b84e69d8af735122",
-  "engine": "a8cb4e208f27658d"
+  "server": "1bd16992d403fd41",
+  "engine": "7b844ce35ae6cbb3"
  }
 }

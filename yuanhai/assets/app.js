@@ -371,6 +371,27 @@ function route() {
 }
 
 /* ---------- home ---------- */
+function dataHealthIssues(st = state.stats) {
+  const research = st?.research || {};
+  const issues = [];
+  if (research.integrity?.degraded) {
+    issues.push(`KB ${research.integrity.errors.length} 个文件未载入（${research.integrity.errors.join("、")}）`);
+  }
+  if (research.coverage && research.coverage.consistent === false) {
+    issues.push(`coverage 声明 ${research.coverage.declared_studied ?? "—"} 已研究 / ${research.coverage.declared_passages ?? "—"} 记录 / ${research.coverage.declared_algorithms ?? "—"} 算法，实际 ${research.studied ?? "—"} / ${research.passages ?? "—"} / ${research.algorithms ?? "—"}`);
+  }
+  if (st?.snapshot?.stability === "dev") {
+    issues.push(`快照为开发态：${st.snapshot.stability_reasons?.[0] || "未通过稳定门禁"}`);
+  }
+  return issues;
+}
+
+function renderDataHealth(st = state.stats) {
+  const issues = dataHealthIssues(st);
+  if (!issues.length) return "";
+  return `<div class="pending-box small" style="margin-top:12px"><strong>研究数据处于开发态。</strong> ${issues.map(esc).join("；")}。页面以实际解析数据为准，不补全缺失项。</div>`;
+}
+
 function renderHome() {
   const c = DATA.corpus.meta;
   const s = DATA.coverage.summary;
@@ -409,6 +430,7 @@ function renderHome() {
         <div><span>引擎</span><strong>${eng.available ? `${esc(eng.version || "0.1.0")} · ${eng.rules} 条规则` : "未接入"}</strong></div>
       </div>
     </section>
+    ${renderDataHealth(st)}
 
     <section class="stats">
       <div class="stat"><div class="n">${reading.chapters}</div><div class="l">阅读篇次</div></div>
@@ -631,6 +653,7 @@ function renderKnowledge() {
         <button class="btn small ${state.graphMode === "graph" ? "primary" : ""}" data-kb-mode="graph">关系图</button>
       </div>` : `<span class="chip ${state.kbIndexLoaded ? "jade" : "gold"}">KB ${state.kbIndexLoaded ? "已接入" : "载入中"}</span>`}
     </div>
+    ${renderDataHealth()}
     <div class="segmented" style="margin-bottom:12px">
       <button class="${mode === "terms" ? "active" : ""}" data-kb-view="terms">术语索引 ${counts.terms}</button>
       <button class="${mode === "records" ? "active" : ""}" data-kb-view="records">原典研究记录 ${counts.records}</button>
@@ -702,6 +725,7 @@ function sectionBlock(label, body, pending = false) {
 function renderEntryDetail(e) {
   const cat = DATA.kb.meta.categories.find((c) => c.id === e.category);
   const rel = (e.relations || []).map((id) => entryById(id)).filter(Boolean);
+  const refChapters = [...new Set((e.source_refs || []).map((r) => r.chapter))];
   return `
     <div class="panel">
       <div class="eyebrow">${esc(cat?.name || e.category)}</div>
@@ -712,7 +736,7 @@ function renderEntryDetail(e) {
       <p class="small muted" style="margin-top:6px">${esc(e.provenance || "")}</p>
       ${sectionBlock("理论含义", e.meaning ? `<p>${esc(e.meaning)}</p>` : "现代释义尚未写入。", !e.meaning)}
       ${sectionBlock("原典依据", `
-        ${e.source_refs?.length ? `<div class="stack">${e.source_refs.map((r) => `<button class="source-ref" data-chapter="${r.chapter}">${esc(r.title)} · ${esc(r.paragraph)}</button>`).join("")}</div>` : "<span class='muted'>原文索引待补。</span>"}
+        ${e.source_refs?.length ? `<div class="small muted" style="margin-bottom:6px">跨 ${refChapters.length} 篇：${refChapters.map(esc).join(" / ")}</div><div class="stack">${e.source_refs.map((r) => `<button class="source-ref" data-read-anchor="${esc(r.chapter)}:${esc(r.paragraph)}">${esc(r.title)} · ${esc(r.paragraph)}</button>`).join("")}</div>` : "<span class='muted'>原文索引待补。</span>"}
         ${e.excerpt ? `<div class="interpretation" style="margin-top:10px"><div class="serif">${esc(e.excerpt)}</div></div>` : ""}
       `)}
       ${sectionBlock("成立条件", e.conditions ? `<p>${esc(e.conditions)}</p>` : "成立条件、例外与争议由 Claude 研究层校订。", !e.conditions)}
@@ -1000,6 +1024,7 @@ function renderCaseInspector(c) {
           <div class="row" style="margin-top:8px"><button class="btn small" data-case-reveal="${esc(c.id)}">直接揭晓原断</button></div>
         </div>
       </div>`}
+    <p class="small muted" style="margin-top:8px">隐藏原断是研究交互，不等同严格盲测；正式留出实验需冻结引擎版本并独立管理答案。</p>
     ${run ? renderCaseRun(run) : `<div id="case-run-box"></div>`}
     <div class="row wrap" style="margin-top:14px">
       <button class="btn small primary" data-case-run="${esc(c.id)}">${run ? "重新推演" : "用引擎重推此盘"}</button>
@@ -1141,9 +1166,10 @@ function renderProgress() {
   const openIssues = [
     `${byStatus["未研究"] || 0} 条研究条目未研究`,
     `${byStatus["争议"] || 0} 条存在原文争议`,
-    "引擎的格局、旺衰、岁运仍按 KB 实际状态显示",
+    ...dataHealthIssues(st),
+    "格局、旺衰、岁运的显示范围以引擎当前实际规则为准",
     "外部算法未纳入统一对照运行器",
-    "引擎与 KB 尚无版本化快照",
+    st.snapshot ? `研究快照：${st.snapshot.stability === "stable" ? "稳定" : "开发态"} · ${st.snapshot.generated || "—"}` : "尚无研究快照",
   ];
   const researchPct = Math.round((researched / Math.max(1, research.chapters)) * 100);
   const chapters = DATA.coverage.chapters.filter((c) => c.paragraphs > 0);
@@ -1155,6 +1181,7 @@ function renderProgress() {
     });
   $("#main").innerHTML = `
     <div class="page-head"><div><div class="eyebrow">Coverage</div><h1>研究进度</h1><p class="lede">阅读层与研究层分列，所有数量来自当前数据；不用条目数量代替真实研究进展。</p></div><span class="chip gold">${esc(DATA.coverage.meta.date)}</span></div>
+    ${renderDataHealth(st)}
     <div class="progress-grid">
       <div class="progress-card"><div class="n">${reading.chapters}</div><div class="l">阅读篇次</div></div>
       <div class="progress-card"><div class="n">${Number(reading.paragraphs).toLocaleString()}</div><div class="l">转录段落</div></div>
@@ -1289,7 +1316,7 @@ async function generateReportFromChart() {
   const inp = chartInput();
   state.reportLoading = true;
   state.reportError = null;
-  state.reportSource = "实时引擎 · 当前排盘";
+  state.reportSource = "当前引擎 · 生成中";
   renderReport();
   try {
     const res = await fetch("/api/report", {
@@ -1303,6 +1330,8 @@ async function generateReportFromChart() {
     const obj = await res.json();
     if (!res.ok) throw new Error(obj.error || `API ${res.status}`);
     state.report = obj;
+    state.reportSource = obj.platform?.kb?.source === "snapshot"
+      ? "快照数据 · 当前引擎" : "实时引擎 · 当前排盘";
     state.reportFilter = "all";
     archiveReport(obj, state.reportSource, true);
   } catch (e) {
@@ -1558,6 +1587,9 @@ function renderDayunPanel(dayun) {
 function renderRuleRelationGraph(r) {
   const rules = r.rules || [];
   if (rules.length < 2) return "";
+  const causalFields = ["effects", "depends_on", "interactions", "relations", "feedback", "supersedes"];
+  const causalCount = rules.reduce((total, rule) => total + causalFields.reduce((n, key) =>
+    n + (Array.isArray(rule[key]) ? rule[key].length : 0), 0), 0);
   const n = rules.length, cx = 380, cy = 175, R = 122;
   const nodes = rules.map((rule, i) => {
     const a = -Math.PI / 2 + i * 2 * Math.PI / n;
@@ -1584,7 +1616,7 @@ function renderRuleRelationGraph(r) {
         <text class="rr-label" y="32" text-anchor="middle">${esc((rule.name || "").slice(0, 10))}</text>
         <title>${esc(rule.name)} · ${esc(statusName[rule.status] || rule.status)}</title></g>`).join("")}
     </svg></div>
-    <p class="small muted" style="margin-top:6px">连线表示两条规则共享算法 ID 或篇章引证，仅用于发现依据重叠，不代表因果影响；引擎未提供规则间因果字段。</p>
+    <p class="small muted" style="margin-top:6px">连线表示两条规则共享算法 ID 或篇章引证，仅用于发现依据重叠，不代表因果影响。引擎显式因果/反馈字段：${causalCount} 条；未提供时不以共享依据推断因果。</p>
   </section>`;
 }
 
@@ -1614,6 +1646,7 @@ function renderReportBody(r) {
         <span>规则集 ${esc(fp.rules_hash)}</span>
         <button class="text-btn" data-report-save>存入档案</button>
       </div>
+      ${renderPlatformLock(r.platform)}
     </section>
     ${renderReportStages(r)}
     <section class="panel" style="margin-top:14px">
@@ -1638,6 +1671,26 @@ function renderReportBody(r) {
     ${renderReportArchiveSection()}
     ${renderReportDisclaimers(meta)}
   `;
+}
+
+function renderPlatformLock(lock) {
+  if (!lock) return "";
+  const kb = lock.kb || {};
+  const snap = lock.snapshot;
+  return `<details class="fold" style="margin-top:10px">
+    <summary>版本锁定 · 引擎 ${esc(lock.engine?.rules ?? "—")} 规则 · KB ${esc(kb.passages ?? "—")} 记录 · 协议 ${esc(lock.protocol?.version || "—")}</summary>
+    <div class="kv-grid small" style="margin-top:8px">
+      <div><span>引擎</span><strong>${esc(lock.engine?.version || "—")} · ${esc(lock.engine?.source || "—")}</strong></div>
+      <div><span>KB 来源</span><strong>${esc(kb.source || "—")} · ${esc(kb.chapters ?? "—")} 篇 / ${esc(kb.passages ?? "—")} 记录 / ${esc(kb.algorithms ?? "—")} 算法</strong></div>
+      <div><span>chapters sha</span><strong class="mono">${esc(kb.chapters_sha256 || "—")}</strong></div>
+      <div><span>coverage sha</span><strong class="mono">${esc(kb.coverage_sha256 || "—")}</strong></div>
+      <div><span>协议样例 sha</span><strong class="mono">${esc(lock.protocol?.sample_sha256 || "—")}</strong></div>
+      <div><span>快照</span><strong>${snap ? `${esc(snap.stability || "—")} · ${esc(snap.git_commit || "—")}` : "无"}</strong></div>
+    </div>
+    ${kb.integrity?.degraded ? `<p class="small muted" style="margin:6px 0 0">数据完整性：${(kb.integrity.errors || []).map(esc).join("、")} 未载入；本报告仅使用已解析数据。</p>` : ""}
+    ${snap?.stability_reasons?.length ? `<p class="small muted" style="margin:6px 0 0">快照未稳定：${snap.stability_reasons.map(esc).join("；")}</p>` : ""}
+    <p class="small muted" style="margin:6px 0 0">报告指纹基于输入、引擎版本与规则状态；以上 SHA 用于定位生成时的 KB 与协议版本。</p>
+  </details>`;
 }
 
 function renderReportInput(r) {
@@ -1812,7 +1865,14 @@ function renderRuleCard(rule) {
       <span class="rs rs-${esc(status)}">${esc(RULE_STATUS[status] || status)}</span>
     </header>
     <div class="rule-inputs small">${Object.entries(rule.inputs || {}).map(([k, v]) => `<span><em>${esc(k)}</em> ${esc(typeof v === "string" ? v : JSON.stringify(v))}</span>`).join("")}</div>
-    ${(rule.algorithm_ids || []).length ? `<div class="row wrap small" style="margin-top:6px;gap:4px"><span class="faint">算法</span>${rule.algorithm_ids.map((a) => `<button class="ref" data-kb-alg="${esc(a)}">${esc(a)}</button>`).join("")}</div>` : ""}
+    ${(rule.algorithm_ids || []).length ? `<div class="row wrap small" style="margin-top:6px;gap:4px"><span class="faint">算法</span>${rule.algorithm_ids.map((a) => {
+      const known = state.kbIndex?.algorithms?.[a];
+      return `<button class="ref" data-kb-alg="${esc(a)}" title="${known ? esc(known.name || "") : "算法记录未载入（KB 开发中）"}">${esc(a)}${known ? "" : " · 未载入"}</button>`;
+    }).join("")}</div>` : ""}
+    ${(rule.passage_ids || []).length ? `<details class="fold" style="margin-top:6px"><summary>依据篇章 · ${rule.passage_ids.length}</summary><div class="row wrap small" style="gap:4px;margin-top:6px">${rule.passage_ids.map((p) => {
+      const loc = state.kbMap?.passages?.[p];
+      return `<button class="ref" data-passage="${esc(p)}">${esc(p)}</button>${loc ? `<button class="ref" data-read-anchor="${esc(loc.chapter)}:${esc(loc.paragraph)}" title="定位 ${esc(loc.paragraph)}">定位</button>` : ""}`;
+    }).join("")}</div></details>` : ""}
     ${status === "blocked" ? `<div class="rule-halt"><strong>挂起</strong>该规则未执行，原因见下列校勘检查。</div>` : ""}
     ${status === "skipped" ? `<div class="rule-halt faint"><strong>缺输入</strong>该规则未执行，原因见下列检查。</div>` : ""}
     <div class="checks">${(rule.checks || []).map((c) => `
@@ -1945,6 +2005,9 @@ async function openEditions(chapterId) {
 }
 
 function reverseRulesBlock(pid) {
+  if (!state.report?.rules?.length) {
+    return `<div class="section-block"><div class="section-label">反向引用</div><div class="small muted">尚未载入推演报告；生成报告后显示引用此篇的规则。</div></div>`;
+  }
   const rules = (state.report?.rules || []).filter((r) =>
     (r.passage_ids || []).includes(pid) || (r.citations || []).some((c) => c.passage_id === pid));
   if (!rules.length) {
@@ -1975,6 +2038,8 @@ async function openPassage(id, quote = "") {
 function passageCard(id, quote, data, err) {
   const loc = state.kbMap?.passages?.[id];
   const readLink = loc ? `<div class="section-block"><div class="section-label">阅读层定位</div><button class="btn small" data-read-anchor="${esc(loc.chapter)}:${esc(loc.paragraph)}">${esc(loc.chapter)} · ${esc(loc.paragraph)}</button></div>` : "";
+  const relatedTerms = (DATA.kb?.entries || []).filter((e) =>
+    (e.source_refs || []).some((r) => loc && (r.paragraph === loc.paragraph || r.chapter === loc.chapter)));
   if (!data) {
     const ch = state.kbIndex?.chapters?.[id];
     return `${quote ? `<blockquote class="cite"><p>${esc(quote)}</p></blockquote>` : ""}
@@ -1984,9 +2049,17 @@ function passageCard(id, quote, data, err) {
   }
   const p = data.passage || {};
   const ch = data.chapter || {};
+  const readChapter = loc ? DATA.corpus?.chapters?.find((c) => c.id === loc.chapter) : null;
+  const chapterLine = readChapter
+    ? `阅读层 ${loc.chapter} · ${readChapter.title}`
+    : (ch.title ? `${ch.group_label || ""} · ${ch.title}` : "");
+  const researchLine = ch.title && readChapter && ch.title !== readChapter.title
+    ? `研究层章节归属：${ch.title}${ch.status ? `（${ch.status}）` : ""} · 与阅读层篇题不一致，以原文锚定为准` : "";
   return `
     <div class="spread"><span class="mono small muted">${esc(id)}</span><span class="rs rs-${kbStatusClass(p.status)}">${esc(p.status || "未研究")}</span></div>
-    ${ch.title ? `<p class="small muted" style="margin-top:4px">${esc(ch.group_label || "")} · ${esc(ch.title)}${ch.volume ? ` · 卷${esc(ch.volume)}` : " · 卷次未核"}</p>` : ""}
+    ${p.title ? `<p class="small" style="margin-top:4px">${esc(p.title)}</p>` : ""}
+    ${chapterLine ? `<p class="small muted" style="margin-top:2px">${esc(chapterLine)}${ch.volume ? ` · 卷${esc(ch.volume)}` : ""}</p>` : ""}
+    ${researchLine ? `<p class="small muted" style="margin-top:2px">${esc(researchLine)}</p>` : ""}
     ${quote ? `<blockquote class="cite" style="margin-top:10px"><p>${esc(quote)}</p><span class="small faint">报告内引文</span></blockquote>` : ""}
     ${(p.original_text || []).length ? `<div class="section-block"><div class="section-label">原文</div><div class="section-body serif" style="line-height:1.9">${p.original_text.map((x) => `<p>${esc(x)}</p>`).join("")}</div></div>` : ""}
     ${p.locator ? `<p class="small muted">底本 ${esc(p.locator.edition || "")} · ${esc(p.locator.section || "")} · 锚点「${esc(p.locator.quote_anchor || "")}」</p>` : ""}
@@ -1994,14 +2067,20 @@ function passageCard(id, quote, data, err) {
     ${p.divination_semantics ? `<div class="section-block"><div class="section-label">术数含义 · 研究层</div><div class="section-body">${esc(p.divination_semantics)}</div></div>` : ""}
     ${(p.claims || []).length ? `<div class="section-block"><div class="section-label">claims · 证据层级</div><div class="stack small">${p.claims.map((c) => `
       <div class="claim"><span class="level lv-${esc(c.level)}">${esc(c.level)}</span><div>${esc(c.text)}${c.basis ? `<div class="faint">依据：${esc(c.basis)}</div>` : ""}</div></div>`).join("")}</div></div>` : ""}
-    ${(p.ambiguities || []).length ? `<div class="section-block"><div class="section-label">歧义与争议 · 并列保存</div><div class="stack small">${p.ambiguities.map((a) => `
-      <div class="ambiguity"><strong>${esc(a.issue)}</strong><div class="faint">选项：${(a.options || []).map(esc).join(" / ")}</div>${a.adjudication ? `<div>处理：${esc(a.adjudication)}</div>` : ""}</div>`).join("")}</div></div>` : ""}
+    ${(p.ambiguities || []).length ? `<div class="section-block"><div class="section-label">歧义与争议 · 并列保存</div><div class="stack small">${p.ambiguities.map((a) => {
+      const opts = Array.isArray(a.options) ? a.options : (a.options ? [a.options] : []);
+      return `<div class="ambiguity"><strong>${esc(a.issue)}</strong><div class="faint">选项：${opts.map(esc).join(" / ") || "—"}</div>${a.adjudication ? `<div>处理：${esc(a.adjudication)}</div>` : ""}</div>`;
+    }).join("")}</div></div>` : ""}
     ${(p.cross_references || []).length ? `<div class="section-block"><div class="section-label">关联</div><div class="row wrap" style="gap:6px">${p.cross_references.map((x) => {
       const target = x.target || "";
       const attr = target.startsWith("YH-P") ? `data-passage="${esc(target)}"` : target.startsWith("YH-A") ? `data-kb-alg="${esc(target)}"` : "";
       return `<button class="chip clickable" ${attr}>${esc(x.relation || "关联")} · ${esc(target)}</button>`;
     }).join("")}</div></div>` : ""}
-    ${(data.algorithms || []).length ? `<div class="section-block"><div class="section-label">相关算法</div><div class="row wrap" style="gap:6px">${data.algorithms.map((a) => `<button class="ref" data-kb-alg="${esc(a.id)}">${esc(a.id)} · ${esc(a.name || "")}</button>`).join("")}</div></div>` : ""}
+    ${(p.algorithm_ids || []).length ? `<div class="section-block"><div class="section-label">相关算法</div><div class="row wrap" style="gap:6px">${p.algorithm_ids.map((id) => {
+      const a = (data.algorithms || []).find((x) => x.id === id);
+      return `<button class="ref" data-kb-alg="${esc(id)}" title="${a ? esc(a.name || "") : "算法记录未载入（KB 开发中）"}">${esc(id)}${a ? ` · ${esc(a.name || "")}` : " · 未载入"}</button>`;
+    }).join("")}</div></div>` : ""}
+    ${relatedTerms.length ? `<div class="section-block"><div class="section-label">相关术语</div><div class="row wrap" style="gap:6px">${relatedTerms.map((e) => `<button class="chip clickable" data-entry="${esc(e.id)}">${esc(e.term)}</button>`).join("")}</div><p class="small muted" style="margin:6px 0 0">按术语 source_refs 与本篇阅读层定位匹配，仅作跨层入口。</p></div>` : ""}
     ${readLink}
     ${reverseRulesBlock(id)}
   `;
@@ -2390,13 +2469,15 @@ function renderCompareVersions(c) {
   const researched = research.studied ?? Object.entries(research.by_status || {})
     .filter(([k]) => ["已算法化", "部分算法化", "已研究"].includes(k))
     .reduce((n, [, val]) => n + val, 0);
+  const snap = st.snapshot || null;
+  const stability = snap?.stability === "stable" ? "稳定快照" : snap ? "开发快照" : "未生成";
   const rows = [
     ["引擎", "yuanhai-subping"],
     ["版本", st.engine?.version || cur.version || "—"],
-    ["KB 批次", cur.kb_batch || "—"],
+    ["KB 批次", st.engine?.kb_batch || cur.kb_batch || "—"],
     ["协议", st.protocol?.version ? `DeepSeek 接口协议 ${st.protocol.version}` : (cur.protocol || "—")],
-    ["数据来源", st.data_source === "snapshot" ? "只读快照" : "实时研究区"],
-    ["快照时间", st.snapshot?.generated || "—"],
+    ["数据来源", st.data_source === "snapshot" ? `只读快照 · ${stability}` : `实时开发版 · 快照 ${stability}`],
+    ["快照时间", snap?.generated || "—"],
     ["规则", st.engine?.rules ?? cur.rules ?? "—"],
     ["研究层算法", research.algorithms ?? cur.algorithms ?? "—"],
     ["原典命例", research.cases ?? cur.cases ?? "—"],
@@ -2404,21 +2485,24 @@ function renderCompareVersions(c) {
   ];
   return `
     <section class="panel">
-      <div class="panel-head"><div class="panel-title">当前版本指纹</div><span class="panel-note">数字取自实时引擎与 KB</span></div>
+      <div class="panel-head"><div class="panel-title">当前版本指纹</div><span class="panel-note">数字取自当前数据源与引擎</span></div>
       <div class="kv-grid" style="margin-top:8px">
         ${rows.map(([k, val]) => `<div><span>${esc(k)}</span><strong>${esc(val)}</strong></div>`).join("")}
       </div>
+      ${research.integrity?.degraded ? `<p class="small" style="margin:8px 0 0">KB 完整性：${(research.integrity.errors || []).map(esc).join("、")} 未载入；以上计数仅按已解析数据。</p>` : ""}
+      ${research.coverage && research.coverage.consistent === false ? `<p class="small" style="margin:6px 0 0">覆盖口径滞后：coverage 声明 ${esc(research.coverage.declared_studied ?? "—")} 已研究 / ${esc(research.coverage.declared_passages ?? "—")} 记录 / ${esc(research.coverage.declared_algorithms ?? "—")} 算法，实际 ${esc(research.studied ?? "—")} / ${esc(research.passages ?? "—")} / ${esc(research.algorithms ?? "—")}；页面以实际数据为准。</p>` : ""}
     </section>
-    ${st.snapshot ? `<section class="panel" style="margin-top:16px">
-      <div class="panel-head"><div class="panel-title">研究数据快照</div><span class="panel-note">只读 · ${esc(st.snapshot.generated || "—")}</span></div>
+    ${snap ? `<section class="panel" style="margin-top:16px">
+      <div class="panel-head"><div class="panel-title">研究数据快照</div><span class="panel-note"><span class="chip ${snap.stability === "stable" ? "jade" : "gold"}">${esc(stability)}</span> · ${esc(snap.generated || "—")}</span></div>
       <div class="kv-grid" style="margin-top:8px">
-        <div><span>来源</span><strong>${esc(st.snapshot.source?.label || "—")}</strong></div>
-        <div><span>分支 / 提交</span><strong>${esc(st.snapshot.source?.git_branch || "—")} · ${esc(st.snapshot.source?.git_commit || "—")}</strong></div>
-        <div><span>引擎</span><strong>${esc(st.snapshot.engine?.version || "—")}</strong></div>
-        <div><span>数据</span><strong>${esc(`${st.snapshot.counts?.chapters ?? "—"} 篇 / ${st.snapshot.counts?.passages ?? "—"} 记录 / ${st.snapshot.counts?.algorithms ?? "—"} 算法 / ${st.snapshot.counts?.cases ?? "—"} 命例`)}</strong></div>
+        <div><span>来源</span><strong>${esc(snap.source?.label || "—")}</strong></div>
+        <div><span>分支 / 提交</span><strong>${esc(snap.source?.git_branch || "—")} · ${esc(snap.source?.git_commit || "—")}</strong></div>
+        <div><span>引擎</span><strong>${esc(snap.engine?.version || "—")} · ${esc(snap.engine?.rules ?? "—")} 规则</strong></div>
+        <div><span>数据</span><strong>${esc(`${snap.counts?.chapters ?? "—"} 篇 / ${snap.counts?.passages ?? "—"} 记录 / ${snap.counts?.algorithms ?? "—"} 算法 / ${snap.counts?.cases ?? "—"} 命例`)}</strong></div>
       </div>
-      ${(st.snapshot.skipped || []).length ? `<p class="small muted" style="margin-top:8px">同步跳过：${st.snapshot.skipped.map((x) => `${esc(x.file)}（${esc(x.error)}）`).join("；")}</p>` : ""}
-      <p class="small muted" style="margin:6px 0 0">${esc(st.snapshot.note || "")}</p>
+      ${(snap.stability_reasons || []).length ? `<p class="small" style="margin-top:8px">未稳定原因：${snap.stability_reasons.map(esc).join("；")}</p>` : ""}
+      ${(snap.skipped || []).length ? `<p class="small muted" style="margin-top:8px">同步跳过：${snap.skipped.map((x) => `${esc(x.file)}（${esc(x.error)}）`).join("；")}</p>` : ""}
+      <p class="small muted" style="margin:6px 0 0">${esc(snap.note || "")}</p>
     </section>` : ""}
     <section class="panel" style="margin-top:16px">
       <div class="panel-head"><div class="panel-title">版本快照与算法变化</div><span class="panel-note">${(v.snapshots || []).length} 快照 · ${(v.changes || []).length} 变化</span></div>

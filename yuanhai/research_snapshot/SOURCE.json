@@ -1,6 +1,13 @@
 {
- "schema": "yuanhai-research-snapshot/1",
- "generated": "2026-12-10 21:15:58",
+ "schema": "yuanhai-research-snapshot/2",
+ "generated": "2026-12-11 07:47:36",
+ "stability": "dev",
+ "stability_reasons": [
+  "来源工作区存在未提交改动",
+  "存在未完成/损坏的 JSON: kb/algorithms/p4.json",
+  "coverage 计数滞后: passage_records: coverage 33 / actual 55",
+  "协议样例 9 条 / 引擎 14 条"
+ ],
  "source": {
   "kind": "sibling",
   "label": "ganzhi-yuanhai/yuanhai",
@@ -16,10 +23,37 @@
   "externals": 7,
   "divergences": 12
  },
+ "coverage": {
+  "declared": {
+   "total_chapters": 85,
+   "studied": 30,
+   "algorithmized": 14,
+   "partially_algorithmized": 14,
+   "disputed": 1,
+   "unstudied": 52,
+   "coverage_ratio": 0.353,
+   "passage_records": 33,
+   "algorithm_specs": 18,
+   "cases": 18,
+   "status_counts": {
+    "已算法化": 14,
+    "争议": 1,
+    "已研究": 2,
+    "部分算法化": 14,
+    "暂不可算法化": 2,
+    "未研究": 52
+   }
+  },
+  "mismatch": [
+   "passage_records: coverage 33 / actual 55"
+  ]
+ },
  "engine": {
   "version": "0.1.0",
+  "rules": 14,
   "files": 17
  },
+ "sample_rules": 9,
  "files": 36,
  "skipped": [
   {
@@ -27,5 +61,5 @@
    "error": "Expecting ',' delimiter: line 50 column 49 (char 2802)"
   }
  ],
- "note": "只读快照；服务端优先实时工作区，缺失时回退本快照。"
+ "note": "只读快照；服务端优先实时工作区，缺失时回退本快照。stability=stable 才视为已验证检查点。"
 }

@@ -6,6 +6,7 @@ import importlib
 import json
 import os
 import re
+import subprocess
 import sys
 from collections import Counter
 from datetime import datetime
@@ -54,6 +55,19 @@ def record_glob(folder):
     return out
 
 
+def norm(path):
+    return os.path.normcase(os.path.normpath(path or "")).replace("\\", "/")
+
+
+def git(args, cwd):
+    try:
+        p = subprocess.run(["git", "-C", cwd] + args, stdout=subprocess.PIPE,
+                           stderr=subprocess.DEVNULL)
+        return p.returncode, p.stdout.decode("utf-8", "replace").rstrip()
+    except Exception:  # noqa: BLE001
+        return None, ""
+
+
 def main():
     checks = []
 
@@ -61,7 +75,37 @@ def main():
         checks.append({"check": name, "ok": bool(ok), "detail": detail,
                        "warn": bool(warn) and not ok})
 
-    check("research_root", bool(RESEARCH), RESEARCH or "未找到含 kb/ 的研究根目录")
+    check("research_root", bool(RESEARCH),
+          os.path.relpath(RESEARCH, REPO).replace("\\", "/") if RESEARCH
+          else "未找到含 kb/ 的研究根目录")
+    main_top_rc, main_top = git(["rev-parse", "--show-toplevel"], REPO)
+    main_branch_rc, main_branch = git(["rev-parse", "--abbrev-ref", "HEAD"], REPO)
+    main_dirty_rc, main_dirty = git(["status", "--porcelain"], REPO)
+    main_head_rc, main_head = git(["rev-parse", "--short", "main"], REPO)
+    dirty_files = [line[3:] for line in main_dirty.splitlines() if len(line) > 3]
+    outside = [x for x in dirty_files
+               if not (x == "yuanhai" or x.startswith("yuanhai/"))]
+    check("isolation:branch", main_branch_rc == 0 and main_branch not in ("main", "master"),
+          "工作分支 %s；main %s" % (main_branch, main_head),
+          warn=main_branch_rc is None)
+    check("isolation:main_untouched", main_top_rc == 0 and not outside,
+          "main %s；范围外改动 %d" % (main_head, len(outside)),
+          warn=main_top_rc is None)
+    tracked_rc, tracked = git(["ls-files", "--error-unmatch", "yuanhai/server.py"], REPO)
+    check("isolation:module_tracked", tracked_rc == 0,
+          "yuanhai/server.py 已纳入版本控制" if tracked_rc == 0 else "未被主仓跟踪",
+          warn=tracked_rc is None)
+    research_repo = os.path.dirname(RESEARCH.rstrip("\\/"))
+    res_top_rc, res_top = git(["rev-parse", "--show-toplevel"], research_repo)
+    res_branch_rc, res_branch = git(["rev-parse", "--abbrev-ref", "HEAD"], research_repo)
+    res_dirty_rc, res_dirty = git(["status", "--porcelain"], research_repo)
+    check("isolation:research_worktree", res_top_rc == 0 and
+          norm(res_top) != norm(main_top) and res_branch != main_branch,
+          "research %s / %s" % (res_top or "非 git 目录", res_branch),
+          warn=res_top_rc is None)
+    check("isolation:research_dirty", res_dirty_rc == 0 and not res_dirty,
+          "%d 个未提交文件" % len(res_dirty.splitlines()) if res_dirty else "工作区干净",
+          warn=True)
     if not RESEARCH:
         write(checks, {}, {}, {})
         return
@@ -140,18 +184,15 @@ def main():
     status_counts = Counter(c.get("status") for c in chapters)
     studied = sum(status_counts.get(k, 0) for k in ("已算法化", "部分算法化", "已研究"))
     check("count:chapters", len(chapters) == summary.get("total_chapters", len(chapters)),
-          f"实际 {len(chapters)} / coverage {summary.get('total_chapters')}")
+          f"实际 {len(chapters)} / coverage {summary.get('total_chapters')}", warn=True)
     check("count:passages", len(passages) == summary.get("passage_records", len(passages)),
-          f"实际 {len(passages)} / coverage {summary.get('passage_records')}",
-          warn=len(passages) > summary.get("passage_records", len(passages)))
+          f"实际 {len(passages)} / coverage {summary.get('passage_records')}", warn=True)
     check("count:algorithms", len(algorithms) == summary.get("algorithm_specs", len(algorithms)),
-          f"实际 {len(algorithms)} / coverage {summary.get('algorithm_specs')}",
-          warn=len(algorithms) > summary.get("algorithm_specs", len(algorithms)))
+          f"实际 {len(algorithms)} / coverage {summary.get('algorithm_specs')}", warn=True)
     check("count:cases", len(cases) == summary.get("cases", len(cases)),
-          f"实际 {len(cases)} / coverage {summary.get('cases')}",
-          warn=len(cases) > summary.get("cases", len(cases)))
+          f"实际 {len(cases)} / coverage {summary.get('cases')}", warn=True)
     check("count:studied", studied == summary.get("studied", studied),
-          f"实际 {studied} / coverage {summary.get('studied')}")
+          f"实际 {studied} / coverage {summary.get('studied')}", warn=True)
 
     sample = load(os.path.join(protocol, "sample_report.json"), {})
     sample_rules = sample.get("rules", [])
@@ -200,10 +241,12 @@ def main():
     snap_counts = snap.get("counts") or {}
     stale = [k for k in ("chapters", "passages", "algorithms", "cases", "externals", "divergences")
              if snap_counts.get(k) != counts.get(k)]
-    check("deploy:snapshot", bool(snap) and not stale,
+    snap_stable = snap.get("stability") == "stable"
+    check("deploy:snapshot", bool(snap) and snap_stable and not stale,
           ("缺少 research_snapshot/SOURCE.json（可运行 tools/sync_research_snapshot.py）"
-           if not snap else "快照计数落后: " + ", ".join(stale) if stale else
-           f"快照 {snap.get('generated')} · {snap.get('files')} 文件"),
+           if not snap else "快照为开发态（%s）" % snap.get("stability")
+           if not snap_stable else "快照计数落后: " + ", ".join(stale) if stale else
+           f"稳定快照 {snap.get('generated')} · {snap.get('files')} 文件"),
           warn=True)
     hashes = {
         "coverage": sha256(coverage_path),
@@ -217,21 +260,25 @@ def main():
     failing = [c for c in checks if not c["ok"] and not c.get("warn")]
     warnings = [c for c in checks if not c["ok"] and c.get("warn")]
     ok = not failing
-    print(json.dumps({"ok": ok, "research_root": RESEARCH, "counts": counts,
-                      "failed": failing, "warnings": warnings},
+    stability = "stable" if ok and not warnings else "dev"
+    print(json.dumps({"ok": ok, "stability": stability, "research_root": RESEARCH,
+                      "counts": counts, "failed": failing, "warnings": warnings},
                      ensure_ascii=False, indent=1))
 
 
 def write(checks, counts, hashes):
     failing = [c for c in checks if not c["ok"] and not c.get("warn")]
+    warnings = [c for c in checks if not c["ok"] and c.get("warn")]
     payload = {
         "generated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "mode": "read-only integration checkpoint",
-        "frontend_root": FRONTEND,
-        "research_root": RESEARCH,
+        "frontend_root": os.path.relpath(FRONTEND, REPO).replace("\\", "/"),
+        "research_root": os.path.relpath(RESEARCH, REPO).replace("\\", "/") if RESEARCH else None,
         "ok": not failing,
+        "stability": "stable" if not failing and not warnings else "dev",
         "checks": checks,
-        "warnings": [c for c in checks if not c["ok"] and c.get("warn")],
+        "failed": failing,
+        "warnings": warnings,
         "counts": counts,
         "hashes": hashes,
     }
