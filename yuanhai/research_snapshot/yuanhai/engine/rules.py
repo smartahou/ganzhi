@@ -19,6 +19,7 @@ from . import geju_life_death
 from . import congrong
 from . import heju
 from . import huagi
+from . import tege
 
 ZHI = cal.ZHI
 GAN = cal.GAN
@@ -484,28 +485,42 @@ def rule_nvming(chart, gender="M"):
     )
 
 
-def rule_geju_life_death(chart, liunian_gz=None):
-    """R-GJ-01 格局生死引用与岁运引发（YH-A-021）。"""
-    res = geju_life_death.geju_life_death(chart, liunian_gz)
+def rule_geju_life_death(chart, liunian_gz=None, dayun_gz=None):
+    """R-GJ-01 格局生死引用与岁运引发（YH-A-021/032）。"""
+    res = geju_life_death.geju_life_death(chart, liunian_gz, dayun_gz)
     checks = []
     for r in res["原局病根"]:
         checks.append({"desc": "原局病根：" + r["病根"], "result": "{}；救：{}".format(
             r["判"], r["救"] or "—"), "evidence": r["evidence"]})
-    checks.append({"desc": "岁运触发", "result": res["岁运触发"]["状态"], "evidence": "YH-P-083/YH-P-001"})
+    checks.append({"desc": "岁运触发", "result": res["岁运触发"]["状态"], "evidence": "YH-P-083/YH-A-032"})
+    for d in res["岁运触发"].get("引动病根", []):
+        checks.append({"desc": "岁运引动：" + d["病根"], "result": "岁运见{}；{}".format(
+            "、".join(d["引动岁运十神"]) or "死绝/冲合", d["级别"]), "evidence": d["basis"]})
+    ch = res["岁运触发"].get("岁运冲合", {})
+    if ch.get("六冲") or ch.get("六合"):
+        checks.append({"desc": "岁运冲合", "result": "冲：{}；合：{}".format(
+            "、".join(ch.get("六冲", [])) or "—", "、".join(ch.get("六合", [])) or "—"),
+            "evidence": "YH-A-025"})
     if not res["原局病根"]:
         checks.append({"desc": "原局病根", "result": "未见明显病根（按十神分布）", "evidence": "YH-P-083"})
-    triggered = bool(res["原局病根"])
+    triggered = bool(res["原局病根"]) or bool(res["岁运触发"].get("引动病根"))
     concl = "格局生死引用：病根{}项。".format(len(res["原局病根"]))
     if res["原局病根"]:
-        concl += "；".join(r["病根"] for r in res["原局病根"]) + "。岁运触发判据待补。"
+        concl += "；".join(r["病根"] for r in res["原局病根"]) + "。"
+    dong = res["岁运触发"].get("引动病根", [])
+    if dong:
+        concl += "岁运引动{}项（{}）。".format(len(dong), "、".join(d["级别"] for d in dong))
+    else:
+        concl += "岁运未检出引动。" if liunian_gz or dayun_gz else "未提供岁运。"
     return _trace(
         "R-GJ-01", "格局生死引用与岁运引发",
-        ["YH-A-021"], ["YH-P-066", "YH-P-083"],
+        ["YH-A-021", "YH-A-032"], ["YH-P-066", "YH-P-083"],
         "triggered" if triggered else "not_triggered",
-        {"日主": chart["day_master"]["stem"]},
+        {"日主": chart["day_master"]["stem"], "流年": liunian_gz, "大运": dayun_gz},
         checks, concl,
-        [{"passage_id": "YH-P-083", "quote": "印綬见财，行财运、又兼死绝，必入黄泉；如柱有比肩，庶几有解。"}],
-        notes="‘必死’作最高风险级候选，不落生死/医学；岁运冲合判据待补。",
+        [{"passage_id": "YH-P-083", "quote": "印綬见财，行财运、又兼死绝，必入黄泉；如柱有比肩，庶几有解。"},
+         {"passage_id": "YH-P-066", "quote": "丙（艮生丙而遇酉死）……十干生死同断"}],
+        notes="‘必死’作最高风险级候选，不落生死/医学；岁运引动为推导映射（据原文字面）。",
     )
 
 
@@ -709,5 +724,36 @@ def rule_huagi(chart):
         checks, concl,
         [{"passage_id": "YH-P-090", "quote": "月令生旺、養庫、臨官之地，方化……太過不及，皆不能化。"}],
         notes="月令生旺养库临官以五行四时旺相近似（待考）；真/假化为候选，不落最终吉凶。",
+    )
+
+
+def rule_tege(chart):
+    """R-TG-01 命名格局识别（喜忌篇诸格 + 卷五内十八格，YH-A-031）。"""
+    res = tege.tege_profile(chart)
+    checks = []
+    for c in res["候选"]:
+        st = "成立" if c["成立"] else "破格"
+        pen = []
+        if c["欠定"]:
+            pen.append("欠定：{}".format("；".join(c["欠定"])))
+        checks.append({"desc": "特格：" + c["格"],
+                       "result": "{}；满足：{}；破：{}。{}".format(
+                           st, "、".join(c["满足"]) or "—", "、".join(c["破格"]) or "—",
+                           "；".join(pen)),
+                       "evidence": c["evidence"]})
+    if not res["候选"]:
+        checks.append({"desc": "特格检索", "result": "未命中喜忌篇/内十八格之可判特格", "evidence": "YH-P-047/091"})
+    triggered = bool(res["候选"])
+    concl = "命名格候选{}项：成立【{}】；破格【{}】。".format(
+        len(res["候选"]), "、".join(res["成立"]) or "无", "、".join(res["破格"]) or "无")
+    return _trace(
+        "R-TG-01", "命名格局识别（喜忌篇·内十八格）",
+        ["YH-A-031"], ["YH-P-047", "YH-P-091"],
+        "triggered" if triggered else "not_triggered",
+        {"日主": chart["day_master"]["stem"]},
+        checks, concl,
+        [{"passage_id": "YH-P-047", "quote": "日禄居时没官星，号青云得路；庚日全逢润下，忌壬癸巳午之方。"},
+         {"passage_id": "YH-P-091", "quote": "正官格：月内有官星是也；月上偏官用地支只要一位，喜身旺、怕冲、喜见阳刃。"}],
+        notes="据原文字面识别；一名可多格读法（并列候选）；欠定处（拱禄拱贵日时、飞天禄马敕文）并列不裁；吉凶归病药/岁运层。",
     )
 

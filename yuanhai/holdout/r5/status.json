@@ -1,0 +1,20 @@
+{
+ "schema": "yuanhai-holdout-status/2",
+ "round": "R5",
+ "experiment": "R5 冻结 · 原典命例准留出（含 R4 回归）",
+ "frozen_sha256": "d5f667f912e0c9e839369437266099f62ff6cdbb3e434efa999090bea00b25f0",
+ "answers_sha256": "7d50a2e356cd4f6a4b6e70b80b421e5c47447b1d8205026c6d39a7d20f3e4d14",
+ "evaluation_sha256": "d714dd8dd4e64854c7efb00d8a2f6d1c69f8ec3a6cf704638ca607caa382426d",
+ "evaluated_at": "2026-12-13",
+ "summary": {
+  "cases": 5,
+  "new_cases": 1,
+  "regression_cases": 4,
+  "structure": {"符合": 0, "部分": 4, "冲突": 1},
+  "path": {"符合": 0, "部分": 3, "冲突": 2},
+  "final": {"符合": 0, "部分": 1, "未尝试": 4},
+  "luck": {"符合": 0, "部分": 1, "不适用": 4}
+ },
+ "scope": "本文件只保留聚合统计与指纹；逐例原断、推理要素与比对记录在共享仓库之外，不进入页面。",
+ "discipline": "准留出：5 例均在原文/现代解读可见，未登记为 C-YH 命例、未用于测试与调参；不得表述为严格盲测。A 全文扫描未发现第 6 个未登记四柱命例；严格 holdout 需 M 卷四/五/六或 B3 全文。"
+}

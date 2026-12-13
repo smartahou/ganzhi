@@ -76,19 +76,23 @@ def freeze_case(case, gender):
 
 
 def main():
-    manifest_path = os.path.join(ROOT, "holdout", "manifest.json")
+    round_name = (sys.argv[1] if len(sys.argv) > 1
+                  else os.environ.get("YUANHAI_HOLDOUT_ROUND", "r5")).strip()
+    base = os.path.join(ROOT, "holdout", round_name)
+    manifest_path = os.path.join(base, "manifest.json")
     manifest = json.load(open(manifest_path, encoding="utf-8"))
     if any("original_judgment" in c for c in manifest.get("cases", [])):
         raise SystemExit("清单含原断，拒绝冻结：请把答案移到共享仓库之外")
     cases = []
     for case in manifest.get("cases", []):
-        item = {"id": case["id"], "source_passage": case.get("source_passage"),
+        item = {"id": case["id"], "role": case.get("role"),
                 "runs": {}}
         for gender in ("M", "F"):
             item["runs"][gender] = freeze_case(case, gender)
         cases.append(item)
     body = {
-        "schema": "yuanhai-holdout-frozen/1",
+        "schema": "yuanhai-holdout-frozen/2",
+        "round": manifest.get("round") or round_name.upper(),
         "manifest_sha256": hashlib.sha256(
             open(manifest_path, "rb").read()).hexdigest(),
         "answers_sha256": manifest.get("answers_sha256"),
@@ -103,11 +107,11 @@ def main():
     frozen_sha = sha256_json(body)
     body["frozen_sha256"] = frozen_sha
     body["frozen_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    out = os.path.join(ROOT, "holdout", "predictions_frozen.json")
+    out = os.path.join(base, "predictions_frozen.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(body, fh, ensure_ascii=False, indent=1)
     print(json.dumps({
-        "frozen": out, "cases": len(cases),
+        "frozen": out, "round": body["round"], "cases": len(cases),
         "frozen_sha256": frozen_sha,
         "engine_version": body["engine"]["version"],
         "source": body["source"],

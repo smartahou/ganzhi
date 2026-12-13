@@ -18,6 +18,7 @@ from . import congrong
 from . import geju_life_death
 from . import nvming
 from . import liuqin
+from . import tege
 from . import rules
 
 
@@ -46,13 +47,17 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None):
     dm_elem = relations.ELEM_OF_GAN[dm]
     prof = shishen_profile.build_profile(chart)
 
+    # 十神别名归一：profile 以「偏官」「偏印」为规范键；「七杀」「倒食」「枭神」须先归一，
+    # 否则读取恒为 0（R4 曾修 shishen_profile/各规则，独漏本推演链，见 R5 复检）。
+    _ALIAS = {"七杀": "偏官", "倒食": "偏印", "枭神": "偏印"}
+
     def n(x):
-        return prof["counts"].get(x, {}).get("total", 0)
+        return prof["counts"].get(_ALIAS.get(x, x), {}).get("total", 0)
 
     steps = []
 
     # ---- S1 排盘与十神 ----
-    counts = {k: prof["counts"].get(k, {}).get("total", 0)
+    counts = {k: n(k)
               for k in ["比肩", "劫财", "食神", "伤官", "正财", "偏财", "正官", "七杀", "正印", "偏印"]}
     steps.append(_step(
         "排盘·十神", "四柱既定，各干支对日主各为何十神？",
@@ -112,6 +117,10 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None):
                 ge_cands.append({"格候选": "月令透干：" + shishen.ten_god(dm, hid["stem"])["name"], "源": "元有（藏干透出）"})
     for rel in hj["会局关系"]:
         ge_cands.append({"格候选": "会局成格：{}（{}）".format(rel["关系"], rel["局"]), "源": "三合会局"})
+    tp = tege.tege_profile(chart)
+    for c in tp["候选"]:
+        ge_cands.append({"格候选": "特格：{}{}".format(c["格"], "" if c["成立"] else "（破）"),
+                         "源": "喜忌篇/内十八格"})
     steps.append(_step(
         "取格候选", "月令与透干、会局给出哪些格局候选？",
         [_basis("YH-P-047", "官星要纯粹，正偏杂乱反无情；露官藏杀方为福，露杀藏官是祸胎。"),
@@ -123,15 +132,18 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None):
 
     # ---- S6 成格/破格 ----
     ys = rules.rule_yongshen_guard(chart)
-    gj = geju_life_death.geju_life_death(chart, liunian_ganzhi)
+    gj = geju_life_death.geju_life_death(chart, liunian_ganzhi, dayun_ganzhi)
     build = []
     for c in ys["checks"]:
         build.append(c["result"])
+    gj_finding = {"病根（原局）": gj["原局病根"], "护用/互制": build or "未见明显伤破"}
+    if gj["岁运触发"].get("引动病根"):
+        gj_finding["岁运引动"] = gj["岁运触发"]["引动病根"]
     steps.append(_step(
         "成格·破格", "格神是否得用、是否被伤？",
         [_basis("YH-P-082", "用之为官，不可伤……七杀须要制，制伏太过反为凶。"),
          _basis("YH-P-047", "月令虽逢建禄，切忌会杀为凶。")],
-        {"病根（原局）": gj["原局病根"], "护用/互制": build or "未见明显伤破"},
+        gj_finding,
         "格神得用且不被伤=成；被冲刑克破/填实/会杀=破",
         ["制伏太过反为凶", "官杀混杂反贱"], "岁运冲合可破已成之格", "原文"))
 

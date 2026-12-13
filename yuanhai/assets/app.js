@@ -1199,7 +1199,7 @@ function renderProgress() {
     <div class="grid-3">
       <div class="panel"><div class="panel-head"><div class="panel-title">阅读层</div><span class="panel-note">${reading.chapters_with_text}/${reading.chapters}</span></div><div class="bar"><span style="width:${Math.round((reading.chapters_with_text / Math.max(1, reading.chapters)) * 100)}%"></span></div><p class="small muted" style="margin-top:10px">固定底本 oldid、段落编号与术语索引已建立；阅读层不随研究进度改写。</p></div>
       <div class="panel"><div class="panel-head"><div class="panel-title">研究层</div><span class="panel-note">Claude KB</span></div><div class="bar accent"><span style="width:${researchPct}%"></span></div><p class="small muted" style="margin-top:10px">${Object.entries(byStatus).map(([k, v]) => `${esc(k)} ${v}`).join(" · ") || "研究条目未接入"}；共 ${research.passages || 0} 条篇章记录、${research.cases || 0} 个命例。</p></div>
-      <div class="panel"><div class="panel-head"><div class="panel-title">推演层</div><span class="panel-note">${st.engine?.available ? `引擎 ${esc(st.engine.version || "")}` : "未接入"}</span></div><div class="bar gold"><span style="width:${st.engine?.available ? 100 : 0}%"></span></div><p class="small muted" style="margin-top:10px">${st.engine?.available ? `当前 ${st.engine.rules} 条规则可运行；格局、旺衰、岁运按 KB 实际状态显示。` : "研究层引擎未接入。"}</p></div>
+      <div class="panel"><div class="panel-head"><div class="panel-title">推演层</div><span class="panel-note">${st.engine?.available ? `引擎 ${esc(st.engine.version || "")}` : "未接入"}</span></div><div class="bar gold"><span style="width:${st.engine?.available ? 100 : 0}%"></span></div><p class="small muted" style="margin-top:10px">${st.engine?.available ? `当前 ${st.engine.rules} 条规则可运行；命名格局/十二长生/岁运引动已接入，欠定与未接线项按实际状态显示。` : "研究层引擎未接入。"}</p></div>
     </div>
     <div class="panel" style="margin-top:18px;padding:0">
       <div class="panel-head" style="padding:16px 16px 0"><div class="panel-title">研究层覆盖</div><span class="panel-note">${researched}/${research.chapters} 条 · 点击查看原文与引证</span></div>
@@ -1233,14 +1233,14 @@ function renderProgress() {
       <div class="panel"><div class="panel-title">命例留出检验</div>
         ${holdout.available ? `<div class="stack small" style="margin-top:10px">
           <p class="muted" style="margin:0 0 6px">${esc(holdout.title || "")}</p>
-          <div class="spread"><span>状态</span><span>${holdout.status === "frozen" ? "预测已冻结" : "待冻结"}</span></div>
-          <div class="spread"><span>命例</span><span>${(holdout.cases || []).length} 例</span></div>
+          <div class="spread"><span>轮次 / 状态</span><span>${esc(holdout.round || "—")} · ${holdout.status === "frozen" ? "预测已冻结" : "待冻结"}</span></div>
+          <div class="spread"><span>命例</span><span>${(holdout.cases || []).length} 例 <span class="faint">新 ${(holdout.cases || []).filter((c) => c.role === "新样本").length} / 回归 ${(holdout.cases || []).filter((c) => c.role === "回归").length}</span></span></div>
           <div class="spread"><span>冻结时间</span><span class="mono">${esc(holdout.frozen_at || "—")}</span></div>
           <div class="spread"><span>引擎</span><span>${esc(holdout.engine?.version || "—")} · ${holdout.engine?.rules || "—"} 规则</span></div>
           <div class="spread"><span>原断封存</span><span class="mono">${esc((holdout.answers_sha256 || "—").slice(0, 12))}</span></div>
-          ${holdout.evaluation_summary ? `<div class="spread"><span>评估（聚合）</span><span>全复现 ${holdout.evaluation_summary.full_reproduction ?? "—"} · 部分 ${holdout.evaluation_summary.partial_reproduction ?? "—"} · 冲突 ${holdout.evaluation_summary.material_conflict ?? "—"}</span></div>` : ""}
+          ${holdout.evaluation_summary?.structure ? `<div class="small"><span class="faint">评估（聚合）</span><br>结构 部分${holdout.evaluation_summary.structure["部分"] ?? "—"} / 冲突${holdout.evaluation_summary.structure["冲突"] ?? "—"}；路径 部分${holdout.evaluation_summary.path["部分"] ?? "—"} / 冲突${holdout.evaluation_summary.path["冲突"] ?? "—"}；最终 未尝试${holdout.evaluation_summary.final["未尝试"] ?? "—"}</div>` : ""}
           <p class="muted" style="margin:6px 0 0">${esc(holdout.answer_policy || "原断保存在共享仓库之外；页面只显示输入与冻结指纹，不显示答案。")}</p>
-          <details class="fold" style="margin-top:4px"><summary>留出命例输入 · ${(holdout.cases || []).length} 例</summary><div class="stack small" style="margin-top:6px">${(holdout.cases || []).map((c) => `<div><span class="mono">${esc((c.pillars || []).join(" "))}</span> <span class="faint">${esc(c.source_passage || "")} · ${esc(c.contamination || "")}</span></div>`).join("")}</div></details>
+          <details class="fold" style="margin-top:4px"><summary>留出命例输入 · ${(holdout.cases || []).length} 例</summary><div class="stack small" style="margin-top:6px">${(holdout.cases || []).map((c) => `<div><span class="mono">${esc((c.pillars || []).join(" "))}</span> <span class="faint">${esc(c.role || "")} · ${esc(c.id || "")}</span></div>`).join("")}</div></details>
         </div>` : `<p class="small muted" style="margin-top:10px">尚未建立留出检验。</p>`}
       </div>
     </div>`;
@@ -1577,7 +1577,8 @@ const STAGE_DEFS = [
   { name: "用神/制化", ids: ["R-YS-01"] },
   { name: "从格/专旺", ids: ["R-CG-01"] },
   { name: "化气", ids: ["R-HG-01"] },
-  { name: "格局生死", ids: ["R-GJ-01"] },
+  { name: "命名格局", ids: ["R-TG-01"] },
+  { name: "格局生死/岁运", ids: ["R-GJ-01"], note: "含十二长生死绝与岁运引动；引动映射为推导" },
   { name: "六亲", ids: ["R-LQ-01"] },
   { name: "疾病/性情", ids: ["R-BN-01"] },
   { name: "女命取象", ids: ["R-NV-01"], when: (r) => r.input?.gender === "F" },
@@ -1624,6 +1625,15 @@ function renderDayunPanel(dayun) {
       <div><span>锚点</span><strong>${esc(start.anchor || "—")} · ${esc(start.days ?? "—")} 日</strong></div>
     </div>
     ${steps.some((s) => (s.jie_mu || []).length) ? `<p class="small muted" style="margin-top:8px">接木提示：${steps.filter((s) => (s.jie_mu || []).length).map((s) => `${esc(s.ganzhi)}（${esc(s.jie_mu.join("；"))}）`).join(" · ")}</p>` : ""}
+  </section>`;
+}
+
+function renderChangshengPanel(cs) {
+  if (!cs?.available || !(cs.items || []).length) return "";
+  return `<section class="panel" style="margin-top:14px">
+    <div class="panel-head"><div class="panel-title">十二长生 · 日主在岁运支</div><span class="panel-note">YH-A-032 · 通行阳顺阴逆</span></div>
+    <div class="stack small">${cs.items.map((x) => `<div class="spread"><span>${esc(x.源)} ${esc(x.ganzhi)} · ${esc(x.支)}</span><strong>${esc(x.stage)}</strong></div>`).join("")}</div>
+    <p class="small muted" style="margin-top:8px">${esc(cs.note || "")}</p>
   </section>`;
 }
 
@@ -1782,6 +1792,7 @@ function renderReportBody(r) {
       ${renderReportPillars(r.chart || {})}
     </section>
     ${renderDayunPanel(r.dayun)}
+    ${renderChangshengPanel(r.platform_changsheng)}
     <div class="report-grid" style="margin-top:16px">
       ${renderProfilePanel(r.chart?.static)}
       ${renderOfficerPanel(r.chart?.static)}

@@ -1,22 +1,21 @@
 {
  "schema": "yuanhai-research-snapshot/2",
- "generated": "2026-12-13 09:41:49",
+ "generated": "2026-12-13 12:29:51",
  "stability": "dev",
  "stability_reasons": [
-  "coverage 计数滞后: cases: coverage 18 / actual 24",
-  "协议样例 14 条 / 引擎 16 条"
+  "协议样例 14 条 / 引擎 17 条"
  ],
  "source": {
   "kind": "sibling",
   "label": "ganzhi-yuanhai/yuanhai",
   "git_branch": "yuanhai-subping",
-  "git_commit": "9bc2fd9",
+  "git_commit": "3153074",
   "git_dirty": false
  },
  "counts": {
   "chapters": 95,
   "passages": 65,
-  "algorithms": 29,
+  "algorithms": 31,
   "cases": 24,
   "externals": 7,
   "divergences": 12
@@ -24,34 +23,30 @@
  "coverage": {
   "declared": {
    "total_chapters": 95,
-   "studied": 19,
-   "algorithmized": 8,
-   "partially_algorithmized": 10,
-   "disputed": 1,
-   "unstudied": 75,
-   "coverage_ratio": 0.2,
    "passage_records": 65,
-   "algorithm_specs": 29,
-   "cases": 18,
-   "status_counts": {
-    "已算法化": 8,
-    "争议": 1,
-    "已研究": 1,
-    "部分算法化": 10,
-    "未研究": 75
-   }
+   "unique_chapters_studied": 65,
+   "fully_algorithmized_chapters": 16,
+   "partially_algorithmized_chapters": 43,
+   "studied_not_algorithmized_chapters": 2,
+   "disputed_chapters": 1,
+   "not_algorithmizable_chapters": 2,
+   "studied_but_not_algorithmized_chapters": 1,
+   "unstudied_chapters": 30,
+   "algorithm_specs": 31,
+   "algorithm_specs_counted_twice": 0,
+   "cases": 24,
+   "passage_records_over_unique_chapters": "65/95",
+   "coverage_ratio_by_chapter": 0.684
   },
-  "mismatch": [
-   "cases: coverage 18 / actual 24"
-  ]
+  "mismatch": []
  },
  "engine": {
   "version": "0.1.0",
-  "rules": 16,
-  "files": 20
+  "rules": 17,
+  "files": 22
  },
  "sample_rules": 14,
- "files": 44,
+ "files": 47,
  "skipped": [],
  "note": "只读快照；服务端优先实时工作区，缺失时回退本快照。stability=stable 才视为已验证检查点。"
 }

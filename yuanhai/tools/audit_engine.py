@@ -26,9 +26,10 @@ if PKG not in sys.path:
     sys.path.insert(0, PKG)
 
 import sxtwl  # noqa: E402
-from yuanhai.engine import (calendar as cal, canggan, congrong, engine,  # noqa: E402
-                            heju, huagi, paipan, rules, shensha_day, shishen,
-                            shishen_profile, tuiyan)
+from yuanhai.engine import (calendar as cal, canggan, changsheng, congrong,  # noqa: E402
+                            engine, geju_life_death, heju, huagi, paipan,
+                            rules, shensha_day, shishen, shishen_profile,
+                            tege, tuiyan)
 
 GZ_RE = re.compile(r"[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]")
 RESULTS = []
@@ -334,6 +335,314 @@ def audit_report():
            {"unwired": unwired}, "kb/algorithms vs engine rules", "high")
 
 
+# ---------------------------------------------------------------- R5 扩展边界
+def _rule_status(rep, rid):
+    t = rule_of(rep, rid) or {}
+    return t.get("status")
+
+
+def _tege(gzs):
+    return tege.detect(chart_of(gzs))
+
+
+def _find_pattern(cands, name):
+    return next((c for c in cands if c["格"] == name), None)
+
+
+def audit_late_zi_expanded():
+    a = cal.pillars_from_datetime(2024, 6, 15, 23, 30, late_zi_shift=True)
+    b = cal.pillars_from_datetime(2024, 6, 16, 0, 30, late_zi_shift=False)
+    c = cal.pillars_from_datetime(2024, 6, 15, 12, 0, late_zi_shift=False)
+    record("late_zi_day", a["day_gz"] == b["day_gz"] and a["day_gz"] != c["day_gz"],
+           "子初换日：23:30 与次日 00:30 同日柱",
+           "23:30=%s / 次日00:30=%s / 当日12:00=%s" % (a["day_gz"], b["day_gz"], c["day_gz"]),
+           {"repro": ["2024-06-15 23:30"]}, "calendar.py:163-173", "high")
+
+    before_t = cal.pillars_from_datetime(1951, 2, 4, 23, 10, late_zi_shift=True)
+    before_f = cal.pillars_from_datetime(1951, 2, 4, 23, 10, late_zi_shift=False)
+    after_t = cal.pillars_from_datetime(1951, 2, 4, 23, 30, late_zi_shift=True)
+    after_f = cal.pillars_from_datetime(1951, 2, 4, 23, 30, late_zi_shift=False)
+    ok = (before_t["year_gz"] == before_f["year_gz"] == "庚寅" and
+          after_t["year_gz"] == after_f["year_gz"] == "辛卯")
+    record("late_zi_lichun", ok, "立春 23:13 前后年柱不因晚子移位改变",
+           "23:10 True/False=%s/%s；23:30 True/False=%s/%s" % (
+               before_t["year_gz"], before_f["year_gz"], after_t["year_gz"], after_f["year_gz"]),
+           {"repro": ["1951-02-04 23:10", "1951-02-04 23:30"]},
+           "calendar.py:163-194", "high")
+
+    def civil_jd(y, m, d, hh, mm):
+        t = sxtwl.Time()
+        t.Y, t.M, t.D = y, m, d
+        t.h, t.m, t.s = hh, mm, 0
+        return float(sxtwl.toJD(t))
+
+    def prev_jie(y, m, d, hh, mm):
+        jd0 = civil_jd(y, m, d, hh, mm)
+        day = sxtwl.fromSolar(y, m, d)
+        for _ in range(45):
+            day = day.before(1)
+            if not day.hasJieQi():
+                continue
+            k = int(day.getJieQi())
+            if k not in cal.JIE_INDEX:
+                continue
+            jd = float(day.getJieQiJD())
+            if jd <= jd0:
+                return jd, cal.JQ_NAMES[k]
+        return None, None
+
+    jd0 = civil_jd(1951, 2, 4, 23, 10)
+    pj, pname = prev_jie(1951, 2, 4, 23, 10)
+    expected = (jd0 - pj) / 3.0
+    rep = engine.analyze(1951, 2, 4, 23, 10, gender="M")
+    sa = rep["dayun"]["start"]
+    got = sa.get("start_age_years")
+    ok = (sa.get("direction") == -1 and abs((got or 0) - expected) < 0.5)
+    record("late_zi_qiyun", ok, "晚子交节不得改变起运锚点",
+           "阴年男逆行；实际距%s %.2f 日→%.2f 岁；引擎 %.2f 岁" % (
+               pname, jd0 - pj, expected, got or 0),
+           {"repro": ["1951-02-04 23:10 男"], "engine_anchor": sa.get("anchor")},
+           "calendar.py:163-173; dayun.py:34-50", "high")
+
+
+def audit_cong_distinctions():
+    normal = engine.analyze_pillars("甲子", "丙寅", "甲辰", "丙寅")
+    t = rule_of(normal, "R-CG-01") or {}
+    checks = " ".join(c.get("result", "") for c in t.get("checks") or [])
+    record("cong_normal_explicit", t.get("status") == "not_triggered" and "从格破格主凶" not in checks,
+           "普通有根命不进入从格讨论",
+           "状态=%s；含破格主凶=%s" % (t.get("status"), "从格破格主凶" in checks),
+           {"repro": ["甲子", "丙寅", "甲辰", "丙寅"]}, "congrong.py:128-129; rules.py:548", "high")
+
+    cand = engine.analyze_pillars("戊午", "戊午", "甲戌", "己巳")
+    t2 = rule_of(cand, "R-CG-01") or {}
+    record("cong_candidate", "弃命从财格" in (t2.get("conclusion") or ""),
+           "财旺无依时给出从财候选",
+           "结论：%s" % (t2.get("conclusion") or ""),
+           {"repro": ["戊午", "戊午", "甲戌", "己巳"]}, "congrong.py:104-113", "high")
+
+    no = engine.analyze_pillars("甲寅", "戊辰", "甲申", "戊辰")
+    t3 = rule_of(no, "R-CG-01") or {}
+    checks3 = " ".join(c.get("result", "") for c in t3.get("checks") or [])
+    record("cong_not_established", t3.get("status") == "not_triggered" and "从格破格主凶" not in checks3,
+           "有根且财旺：从格不成立，不输出破格主凶",
+           "状态=%s；含破格主凶=%s" % (t3.get("status"), "从格破格主凶" in checks3),
+           {"repro": ["甲寅", "戊辰", "甲申", "戊辰"]}, "congrong.py:128-129", "high")
+
+    ch = chart_of(("戊戌", "戊戌", "甲申", "戊戌"))
+    res = congrong.cong_ge(ch)
+    prof = shishen_profile.build_profile(ch)
+    hidden_yin = [p for p in (prof["positions"].get("正印", []) + prof["positions"].get("偏印", []))
+                  if p["where"] == "hidden"]
+    ok = not (hidden_yin and any(c.get("成立") for c in res["从格候选"]))
+    record("cong_hidden_yin", ok, "藏干有印时不得无条件判从格成立",
+           "藏印=%s；候选=%s" % ([p["stem"] for p in hidden_yin],
+                              [(c["格"], c.get("成立")) for c in res["从格候选"]]),
+           {"repro": ["戊戌", "戊戌", "甲申", "戊戌"]}, "congrong.py:85-113", "high")
+
+
+def audit_hidden_layers():
+    ch = chart_of(("癸亥", "癸亥", "甲寅", "甲子"))
+    prof = shishen_profile.build_profile(ch)
+    pos = prof["positions"].get("偏财", [])
+    hidden_only = bool(pos) and all(p["where"] == "hidden" for p in pos)
+    tp = _tege(("癸亥", "癸亥", "甲寅", "甲子"))
+    tege_yin = _find_pattern(tp, "印綬格")
+    rep = engine.analyze_pillars("癸亥", "癸亥", "甲寅", "甲子")
+    ss = rule_of(rep, "R-SS-01") or {}
+    ok = not (hidden_only and tege_yin and tege_yin.get("成立") and
+              "财印并见" in (ss.get("conclusion") or ""))
+    record("hidden_cai_h02", ok, "印綬格无天财 vs 通用财印并见的层间冲突",
+           "偏财位置=%s；tege 印綬=%s；R-SS=%s" % (
+               [(p["stem"], p["where"], p.get("qi")) for p in pos],
+               tege_yin and tege_yin.get("成立"), ss.get("conclusion")),
+           {"repro": ["癸亥", "癸亥", "甲寅", "甲子"]},
+           "tege.py:105-113; shishen_profile.py:24-47; rules.py:308-363", "high")
+
+    hidden_break = _tege(("甲子", "癸酉", "甲午", "丙寅"))
+    zg = _find_pattern(hidden_break, "正官格")
+    gl = _find_pattern(hidden_break, "归禄格")
+    ok = all(c is None or any(("藏" in x) or ("欠定" in x) for x in (c["破格"] + c["欠定"]))
+             for c in (zg, gl))
+    record("hidden_break_reason", ok, "藏干伤官/官星破格须标明层次或欠定",
+           "正官=%s；归禄=%s" % (zg and (zg["成立"], zg["破格"]), gl and (gl["成立"], gl["破格"])),
+           {"repro": ["甲子", "癸酉", "甲午", "丙寅"]}, "tege.py:214-258", "medium")
+
+    res = congrong.cong_ge(chart_of(("乙丑", "庚辰", "乙酉", "丙子")))
+    txt = json.dumps(res, ensure_ascii=False)
+    ok = (not res["无根判定"].get("本气根支")) or ("余气" in txt) or ("欠定" in txt)
+    record("yuqi_root_label", ok, "乙见辰余气根须标欠定",
+           "根支=%s；说明=%s" % (res["无根判定"].get("本气根支"), res["无根判定"].get("依据")),
+           {"repro": ["乙丑", "庚辰", "乙酉", "丙子"]}, "congrong.py:60-75", "medium")
+
+
+def audit_state_propagation():
+    ch = chart_of(("己丑", "癸巳", "丁酉", "己亥"))
+    hj = heju.heju_profile(ch)
+    ok = (hj.get("会财") and not hj.get("会财_成局") and
+          any(x["成局"] is False for x in hj["会局关系"]))
+    record("heju_cai_broken_flag", ok, "会财受破：存在与成局分离",
+           "会财=%s 成局=%s 关系=%s" % (hj.get("会财"), hj.get("会财_成局"),
+                                      [(x["局"], x["关系"], x["成局"]) for x in hj["会局关系"]]),
+           {"repro": ["己丑", "癸巳", "丁酉", "己亥"]}, "heju.py:146-177", "high")
+
+    ch2 = chart_of(("乙丑", "辛巳", "乙酉", "己亥"))
+    hj2 = heju.heju_profile(ch2)
+    ok2 = (hj2.get("会官杀") and not hj2.get("会官杀_成局") and
+           any(x["成局"] is False for x in hj2["会局关系"]))
+    record("heju_sha_broken_flag", ok2, "会官杀受破：存在与成局分离",
+           "会官杀=%s 成局=%s" % (hj2.get("会官杀"), hj2.get("会官杀_成局")),
+           {"repro": ["乙丑", "辛巳", "乙酉", "己亥"]}, "heju.py:146-177", "high")
+
+    rep = engine.analyze_pillars("己巳", "己巳", "甲子", "己巳")
+    hg = rule_of(rep, "R-HG-01") or {}
+    cg = rule_of(rep, "R-CG-01") or {}
+    ok = not (hg.get("status") == "triggered" and cg.get("status") == "triggered"
+              and not rep.get("conflicts"))
+    record("huagi_cong_conflict", ok, "化气与从格并列须有冲突/竞争标记",
+           "R-HG=%s R-CG=%s conflicts=%s" % (hg.get("status"), cg.get("status"),
+                                            rep.get("conflicts")),
+           {"repro": ["己巳", "己巳", "甲子", "己巳"]}, "huagi.py; congrong.py; engine.py", "high")
+
+    ch3 = chart_of(("己卯", "丁卯", "丙辰", "壬辰"))
+    res = geju_life_death.geju_life_death(ch3, "庚申", "癸亥")
+    tr = res["岁运触发"]
+    sijue = tr.get("死绝", [])
+    ok = (tr.get("状态", "").startswith("已检查") and bool(tr.get("引动病根")) and
+          any(x.get("源") == "大运" and x.get("长生") == "绝" for x in sijue))
+    record("suiyun_h04_checked", ok, "H-04 岁运引动可计算并检出大运死绝",
+           "状态=%s；死绝=%s；引动=%s" % (tr.get("状态"), sijue,
+                                       [(d["病根"], d["级别"]) for d in tr.get("引动病根", [])]),
+           {"repro": ["己卯", "丁卯", "丙辰", "壬辰", "癸亥运", "庚申年"]},
+           "geju_life_death.py:109-153", "high")
+
+    roots = [r["病根"] for r in res.get("原局病根", [])]
+    dong = [d["病根"] for d in tr.get("引动病根", [])]
+    ok = any("印綬见财" in r for r in roots) or any("印" in d for d in dong)
+    record("suiyun_h04_poyin_path", ok, "H-04 庚申破印须进入推理路径",
+           "原局病根=%s；引动=%s" % (roots, dong),
+           {"repro": ["己卯", "丁卯", "丙辰", "壬辰", "癸亥运", "庚申年"],
+            "original": "庚申年，水七杀生于申，乃被庚申破印，故不吉"},
+           "geju_life_death.py:88-153", "high")
+
+
+def audit_tege():
+    patterns = [
+        ("合禄格", ("戊辰", "庚申", "戊子", "庚申")),
+        ("印綬格", ("戊戌", "庚申", "癸酉", "庚申")),
+        ("归禄格", ("甲子", "丙寅", "甲寅", "丙寅")),
+        ("壬骑龙背格", ("壬辰", "甲辰", "壬子", "庚子")),
+        ("六乙鼠贵格", ("乙丑", "己卯", "乙亥", "丙子")),
+        ("井栏叉格", ("庚申", "戊子", "庚辰", "丙子")),
+        ("刑合格", ("癸丑", "甲寅", "癸卯", "甲寅")),
+        ("子遥巳格", ("甲子", "丙子", "甲子", "甲子")),
+        ("丑遥巳格", ("辛丑", "辛丑", "辛卯", "己丑")),
+        ("时上偏财格", ("甲子", "丙寅", "戊子", "壬子")),
+        ("六阴朝阳格", ("辛丑", "辛卯", "辛卯", "戊子")),
+        ("杂气财官格", ("甲子", "丙辰", "甲子", "丙寅")),
+        ("时上一位贵格", ("甲子", "丙寅", "甲子", "庚午")),
+        ("飞天禄马格", ("庚子", "戊子", "庚子", "丙子")),
+    ]
+    missing = []
+    for name, gz in patterns:
+        if not _find_pattern(_tege(gz), name):
+            missing.append(name)
+    extra = []
+    for name, gz in (("正官格", ("甲子", "癸酉", "甲午", "丙寅")),
+                     ("月上偏官格", ("甲子", "丙申", "甲子", "丙寅"))):
+        if not _find_pattern(_tege(gz), name):
+            extra.append(name)
+    record("tege_16_patterns", not missing and not extra, "16 类命名格局最小输入实跑",
+           "缺失=%s；正官/月上偏官缺失=%s" % (missing, extra),
+           {"patterns": [p[0] for p in patterns]}, "tege.py:74-289", "high")
+
+    gong = _find_pattern(_tege(("甲子", "丙寅", "甲子", "丙寅")), "拱禄拱贵")
+    record("tege_gonglu", gong is not None, "拱禄拱贵应给出欠定条目",
+           "候选=%s（模块文档/算法规格列拱禄拱贵，但 detect 无分支）" % gong,
+           {"repro": ["甲子", "丙寅", "甲子", "丙寅"]}, "tege.py:189-192; r5.json YH-A-031", "medium")
+
+    over = _find_pattern(_tege(("壬辰", "甲辰", "壬子", "庚子")), "月上偏官格")
+    record("tege_yueshang_over_one", over is not None and not over.get("成立"),
+           "月上偏官『只要一位』：多杀不得判成立",
+           "月上偏官=%s" % ((over and (over["成立"], over["欠定"])),),
+           {"repro": ["壬辰", "甲辰", "壬子", "庚子"]}, "tege.py:242-258", "high")
+
+    weak = _find_pattern(_tege(("甲子", "丙子", "甲午", "庚午")), "时上一位贵格")
+    record("tege_shishang_weak", weak is not None and not weak.get("成立"),
+           "时上一位贵须日主刚强：无根不得判成立",
+           "时上一位贵=%s" % ((weak and (weak["成立"], weak["欠定"])),),
+           {"repro": ["甲子", "丙子", "甲午", "庚午"]}, "tege.py:260-269", "high")
+
+    well = _find_pattern(_tege(("庚寅", "甲申", "庚子", "庚辰")), "井栏叉格")
+    record("tege_jinglan_broken", well is not None and not well.get("成立"),
+           "井栏叉：申子辰受寅冲不得判成立",
+           "井栏叉=%s" % ((well and (well["成立"], well["破格"], well["欠定"])),),
+           {"repro": ["庚寅", "甲申", "庚子", "庚辰"]}, "tege.py:140-155", "high")
+
+
+def audit_changsheng():
+    bad = [s for s, sid in changsheng.SI_DI.items()
+           if changsheng.stage(s, sid)[0] != "死"]
+    record("changsheng_sidi", not bad, "十干死地与 YH-P-066 逐一吻合",
+           "不一致=%s" % bad, {"checked": len(changsheng.SI_DI)},
+           "changsheng.py:24-31,60-65", "high")
+
+    checks = [
+        ("甲亥", changsheng.stage("甲", "亥")[0], "长生"),
+        ("甲午", changsheng.stage("甲", "午")[0], "死"),
+        ("乙午", changsheng.stage("乙", "午")[0], "长生"),
+        ("乙亥", changsheng.stage("乙", "亥")[0], "死"),
+        ("丙亥", changsheng.stage("丙", "亥")[0], "绝"),
+        ("丙申", changsheng.stage("丙", "申")[0], "病"),
+    ]
+    bad2 = [x for x in checks if x[1] != x[2]]
+    record("changsheng_stages", not bad2, "十二长生关键位序",
+           "不一致=%s" % bad2, {"checks": checks}, "changsheng.py:34-44", "high")
+
+    res = geju_life_death.geju_life_death(
+        chart_of(("己卯", "丁卯", "丙辰", "壬辰")), "庚申", "癸亥")
+    sijue = res["岁运触发"].get("死绝", [])
+    ok = any(x.get("支") == "亥" and x.get("长生") == "绝" for x in sijue)
+    record("changsheng_suiyun", ok, "H-04 日主丙在癸亥运为绝",
+           "死绝=%s" % sijue, {"repro": ["丙日", "癸亥运"]},
+           "geju_life_death.py:65-75", "high")
+
+
+def audit_r5_integration():
+    rep = engine.analyze(1990, 5, 20, 14, 30, gender="M", name=None, liunian_year=2026)
+    names = [r.get("rule_id") for r in rep.get("rules", [])]
+    record("r5_ruleset", "R-TG-01" in names and len(names) == 17,
+           "R5 规则集含命名格局且为 17 条",
+           "规则数=%d；含R-TG-01=%s" % (len(names), "R-TG-01" in names),
+           {"rules": names}, "engine.py:138-156", "high")
+
+    sample_path = os.path.join(RESEARCH, "protocol", "sample_report.json")
+    sample = json.load(open(sample_path, encoding="utf-8")) if os.path.exists(sample_path) else {}
+    sample_rules = sample.get("rules", [])
+    record("r5_sample_sync", len(sample_rules) == len(names),
+           "协议样例与引擎规则集同步",
+           "样例=%d / 引擎=%d" % (len(sample_rules), len(names)),
+           {"sample": [r.get("rule_id") for r in sample_rules]},
+           "protocol/sample_report.json", "high")
+
+    version = getattr(engine, "VERSION", None)
+    kb_batch = (rep.get("meta") or {}).get("kb_batch")
+    record("r5_version", version not in (None, "0.1.0") or kb_batch not in (None, "P0", "P0+P2"),
+           "规则集变更须更新版本/KB 批次指纹",
+           "VERSION=%s；kb_batch=%s" % (version, kb_batch),
+           {}, "engine.py:20,188-189", "medium")
+
+    t = rule_of(rep, "R-GJ-01") or {}
+    cites = t.get("citations") or []
+    quote = next((c.get("quote", "") for c in cites if c.get("passage_id") == "YH-P-066"), "")
+    p066 = PASSAGES.get("YH-P-066") or {}
+    norm = lambda s: re.sub(r"[\s\W_]+", "", s or "")
+    exact = bool(quote) and norm(quote) in norm("".join(p066.get("original_text") or []))
+    record("r5_citation_exact", exact, "YH-P-066 引文须为原文直引",
+           "引文=%s" % quote,
+           {"passage": "YH-P-066"}, "rules.py:515-523", "medium")
+
+
 def main():
     audit_ten_god()
     audit_hidden()
@@ -345,6 +654,13 @@ def main():
     audit_tuiyan_alias()
     audit_shensha_overlap()
     audit_report()
+    audit_late_zi_expanded()
+    audit_cong_distinctions()
+    audit_hidden_layers()
+    audit_state_propagation()
+    audit_tege()
+    audit_changsheng()
+    audit_r5_integration()
 
     passed = sum(1 for r in RESULTS if r["ok"])
     payload = {

@@ -93,7 +93,7 @@
       "ambiguities": [
         {"issue": "月令“元有元无旺重举”的“元有/元无”指月令藏干透出与否还是本气是否得令", "options": "A 藏干透出=元有、不透=元无；B 月令本气是否当令；C 二者兼指", "adjudication": "并列保留，按不同格局候选分别检验，不强行归一"}
       ],
-      "algorithm_ids": ["YH-A-024", "YH-A-022"],
+      "algorithm_ids": ["YH-A-024", "YH-A-022", "YH-A-031"],
       "case_ids": [],
       "status": "部分算法化"
     },
@@ -181,7 +181,7 @@
       ],
       "cross_references": [{"target": "YH-P-080", "relation": "引证"}, {"target": "YH-P-082", "relation": "补充"}, {"target": "YH-A-022", "relation": "定义来源"}],
       "ambiguities": [],
-      "algorithm_ids": ["YH-A-022"],
+      "algorithm_ids": ["YH-A-022", "YH-A-032"],
       "case_ids": [],
       "status": "部分算法化"
     },
@@ -443,7 +443,7 @@
       "ambiguities": [
         {"issue": "“必死/必入黄泉”等断语应视为古法确断还是条件性高风险提示", "options": "A 直接确断；B 视作格局已破且岁运触发的最高风险级；C 仅作古籍理论不落实", "adjudication": "研究口径取 B（条件组合最高风险级），并声明不作现代医学/现实预测"}
       ],
-      "algorithm_ids": ["YH-A-021"],
+      "algorithm_ids": ["YH-A-021", "YH-A-032"],
       "case_ids": [],
       "status": "部分算法化"
     },

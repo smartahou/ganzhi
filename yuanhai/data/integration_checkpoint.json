@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 10:02:09",
+ "generated": "2026-12-13 12:43:56",
  "mode": "read-only integration checkpoint",
  "frontend_root": "yuanhai",
  "research_root": "yuanhai/research_snapshot/yuanhai",
@@ -26,9 +26,9 @@
   },
   {
    "check": "isolation:outside_untracked",
-   "ok": false,
-   "detail": "未跟踪的范围外文件/目录（不纳入本模块提交）: formal/",
-   "warn": true
+   "ok": true,
+   "detail": "无",
+   "warn": false
   },
   {
    "check": "isolation:module_tracked",
@@ -39,7 +39,7 @@
   {
    "check": "isolation:research_worktree",
    "ok": false,
-   "detail": "只读快照 9bc2fd9 / dev",
+   "detail": "只读快照 3153074 / dev",
    "warn": true
   },
   {
@@ -111,7 +111,7 @@
   {
    "check": "unique_ids:algorithms",
    "ok": true,
-   "detail": "29 条",
+   "detail": "31 条",
    "warn": false
   },
   {
@@ -159,19 +159,19 @@
   {
    "check": "count:algorithms",
    "ok": true,
-   "detail": "实际 29 / coverage 29",
+   "detail": "实际 31 / coverage 31",
    "warn": false
   },
   {
    "check": "count:cases",
-   "ok": false,
-   "detail": "实际 24 / coverage 18",
-   "warn": true
+   "ok": true,
+   "detail": "实际 24 / coverage 24",
+   "warn": false
   },
   {
    "check": "count:studied",
    "ok": true,
-   "detail": "coverage 已研究 19 / 状态合计 19",
+   "detail": "coverage 已研究 65 / 状态合计 65",
    "warn": false
   },
   {
@@ -195,7 +195,7 @@
   {
    "check": "engine:rule_ids",
    "ok": false,
-   "detail": "引擎 16 / 样例 14",
+   "detail": "引擎 17 / 样例 14",
    "warn": true
   },
   {
@@ -225,8 +225,14 @@
   {
    "check": "engine:independent_audit",
    "ok": false,
-   "detail": "13/20 通过；失败: calendar_late_zi_jie, heju_conclusion, cong_ge_normal, cong_ge_zhuanwang, tuiyan_alias, shensha_dekuigang, engine_kb_wiring",
+   "detail": "24/47 通过；失败: calendar_late_zi_jie, heju_conclusion, cong_ge_normal, cong_ge_zhuanwang, shensha_dekuigang, engine_kb_wiring, late_zi_lichun, late_zi_qiyun, cong_normal_explicit, cong_not_established, cong_hidden_yin, hidden_cai_h02, hidden_break_reason, yuqi_root_label, huagi_cong_conflict, suiyun_h04_poyin_path, tege_gonglu, tege_yueshang_over_one, tege_shishang_weak, tege_jinglan_broken, r5_sample_sync, r5_version, r5_citation_exact",
    "warn": true
+  },
+  {
+   "check": "holdout:frozen",
+   "ok": true,
+   "detail": "R5 · 5 例 · d5f667f912e0 · 已评估",
+   "warn": false
   },
   {
    "check": "deploy:snapshot",
@@ -238,27 +244,15 @@
  "failed": [],
  "warnings": [
   {
-   "check": "isolation:outside_untracked",
-   "ok": false,
-   "detail": "未跟踪的范围外文件/目录（不纳入本模块提交）: formal/",
-   "warn": true
-  },
-  {
    "check": "isolation:research_worktree",
    "ok": false,
-   "detail": "只读快照 9bc2fd9 / dev",
-   "warn": true
-  },
-  {
-   "check": "count:cases",
-   "ok": false,
-   "detail": "实际 24 / coverage 18",
+   "detail": "只读快照 3153074 / dev",
    "warn": true
   },
   {
    "check": "engine:rule_ids",
    "ok": false,
-   "detail": "引擎 16 / 样例 14",
+   "detail": "引擎 17 / 样例 14",
    "warn": true
   },
   {
@@ -270,7 +264,7 @@
   {
    "check": "engine:independent_audit",
    "ok": false,
-   "detail": "13/20 通过；失败: calendar_late_zi_jie, heju_conclusion, cong_ge_normal, cong_ge_zhuanwang, tuiyan_alias, shensha_dekuigang, engine_kb_wiring",
+   "detail": "24/47 通过；失败: calendar_late_zi_jie, heju_conclusion, cong_ge_normal, cong_ge_zhuanwang, shensha_dekuigang, engine_kb_wiring, late_zi_lichun, late_zi_qiyun, cong_normal_explicit, cong_not_established, cong_hidden_yin, hidden_cai_h02, hidden_break_reason, yuqi_root_label, huagi_cong_conflict, suiyun_h04_poyin_path, tege_gonglu, tege_yueshang_over_one, tege_shishang_weak, tege_jinglan_broken, r5_sample_sync, r5_version, r5_citation_exact",
    "warn": true
   },
   {
@@ -282,21 +276,23 @@
  ],
  "counts": {
   "chapters": 95,
-  "studied": 19,
+  "studied": 65,
   "passages": 65,
-  "algorithms": 29,
+  "algorithms": 31,
   "cases": 24,
   "externals": 7,
   "divergences": 12,
   "by_status": {
-   "已算法化": 8,
+   "已算法化": 16,
+   "部分算法化": 43,
+   "已研究": 2,
    "争议": 1,
-   "已研究": 1,
-   "部分算法化": 10,
-   "未研究": 75
+   "暂不可算法化": 2,
+   "未算法化": 1,
+   "未研究": 30
   },
-  "declared_cases": 18,
-  "declared_studied": 19,
+  "declared_cases": 24,
+  "declared_studied": 65,
   "engine_algorithms": [
    "YH-A-001",
    "YH-A-002",
@@ -322,7 +318,9 @@
    "YH-A-024",
    "YH-A-025",
    "YH-A-028",
-   "YH-A-029"
+   "YH-A-029",
+   "YH-A-031",
+   "YH-A-032"
   ],
   "unwired_algorithms": [
    "YH-A-019",
@@ -336,17 +334,39 @@
    "heju_conclusion",
    "cong_ge_normal",
    "cong_ge_zhuanwang",
-   "tuiyan_alias",
    "shensha_dekuigang",
-   "engine_kb_wiring"
-  ]
+   "engine_kb_wiring",
+   "late_zi_lichun",
+   "late_zi_qiyun",
+   "cong_normal_explicit",
+   "cong_not_established",
+   "cong_hidden_yin",
+   "hidden_cai_h02",
+   "hidden_break_reason",
+   "yuqi_root_label",
+   "huagi_cong_conflict",
+   "suiyun_h04_poyin_path",
+   "tege_gonglu",
+   "tege_yueshang_over_one",
+   "tege_shishang_weak",
+   "tege_jinglan_broken",
+   "r5_sample_sync",
+   "r5_version",
+   "r5_citation_exact"
+  ],
+  "holdout": {
+   "round": "R5",
+   "cases": 5,
+   "frozen_sha256": "d5f667f912e0c9e839369437266099f62ff6cdbb3e434efa999090bea00b25f0",
+   "evaluated": true
+  }
  },
  "hashes": {
-  "coverage": "1f2e492dbbcab97f",
+  "coverage": "fb7b3260322df232",
   "chapters": "091699c9850e8aff",
   "sample_report": "c0fa0450b420d40c",
   "corpus": "4466a3b58c2f1325",
-  "server": "da588330ed2547e2",
-  "engine": "149e01f4b35d770d"
+  "server": "f6e5b29fed85c893",
+  "engine": "e7182f97a1cd598d"
  }
 }

@@ -217,8 +217,7 @@ def main():
     if studied is None:
         studied = summary.get("studied")
     if studied is None:
-        studied = sum(v for k, v in status_counts.items()
-                      if k in ("已研究", "已算法化", "部分算法化"))
+        studied = sum(v for k, v in status_counts.items() if k != "未研究")
     status_sum = sum(status_counts.values())
     check("coverage:status_sum", status_counts and
           status_sum == summary.get("total_chapters", status_sum),
@@ -232,9 +231,9 @@ def main():
     check("count:cases", len(cases) == summary.get("cases", len(cases)),
           f"实际 {len(cases)} / coverage {summary.get('cases')}", warn=True)
     check("count:studied", studied == sum(v for k, v in status_counts.items()
-                                          if k in ("已研究", "已算法化", "部分算法化")),
+                                          if k != "未研究"),
           f"coverage 已研究 {studied} / 状态合计 "
-          f"{sum(v for k, v in status_counts.items() if k in ('已研究', '已算法化', '部分算法化'))}",
+          f"{sum(v for k, v in status_counts.items() if k != '未研究')}",
           warn=True)
 
     sample = load(os.path.join(protocol, "sample_report.json"), {})
@@ -307,6 +306,20 @@ def main():
                                     ", ".join(r.get("id", "?") for r in audit_failed))),
           warn=True)
 
+    holdout_root = os.path.join(FRONTEND, "holdout", "r5")
+    if not os.path.isdir(holdout_root):
+        holdout_root = os.path.join(FRONTEND, "holdout")
+    holdout_manifest = load(os.path.join(holdout_root, "manifest.json"), {}) or {}
+    holdout_frozen = load(os.path.join(holdout_root, "predictions_frozen.json"), {}) or {}
+    holdout_status_data = load(os.path.join(holdout_root, "status.json"), {}) or {}
+    check("holdout:frozen", bool(holdout_manifest) and bool(holdout_frozen),
+          "%s · %d 例 · %s%s" % (
+              holdout_manifest.get("round", "?"),
+              len(holdout_manifest.get("cases") or []),
+              (holdout_frozen.get("frozen_sha256") or "未冻结")[:12],
+              " · 已评估" if holdout_status_data.get("summary") else ""),
+          warn=True)
+
     counts = {
         "chapters": len(chapters), "studied": studied,
         "passages": len(passages), "algorithms": len(algorithms),
@@ -319,6 +332,12 @@ def main():
         "unwired_algorithms": sorted(declared_algs - engine_algorithms),
         "undeclared_algorithms": sorted(engine_algorithms - {a.get("id") for a in algorithms}),
         "audit_failed": [r.get("id") for r in audit_failed],
+        "holdout": {
+            "round": holdout_manifest.get("round"),
+            "cases": len(holdout_manifest.get("cases") or []),
+            "frozen_sha256": holdout_frozen.get("frozen_sha256"),
+            "evaluated": bool(holdout_status_data.get("summary")),
+        },
     }
     snap = load(os.path.join(FRONTEND, "research_snapshot", "SOURCE.json"), {}) or {}
     snap_counts = snap.get("counts") or {}

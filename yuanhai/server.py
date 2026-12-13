@@ -376,9 +376,10 @@ def coverage_summary(cov):
     if studied is None:
         studied = summary.get("studied")
     if studied is None:
-        studied = sum(v for k, v in status_counts.items()
-                      if k in ("已研究", "已算法化", "部分算法化"))
-    disputed = summary.get("disputed")
+        studied = sum(v for k, v in status_counts.items() if k != "未研究")
+    disputed = summary.get("disputed_chapters")
+    if disputed is None:
+        disputed = summary.get("disputed")
     if disputed is None:
         disputed = status_counts.get("争议", 0)
     ratio = summary.get("coverage_ratio_by_chapter")
@@ -391,7 +392,15 @@ def coverage_summary(cov):
         "cases": summary.get("cases"),
         "studied": studied,
         "disputed": disputed,
-        "touched": (studied or 0) + (disputed or 0),
+        "algorithmized": summary.get("fully_algorithmized_chapters",
+                                     status_counts.get("已算法化")),
+        "partially_algorithmized": summary.get("partially_algorithmized_chapters",
+                                               status_counts.get("部分算法化")),
+        "not_algorithmizable": summary.get("not_algorithmizable_chapters",
+                                           status_counts.get("暂不可算法化")),
+        "not_algorithmized": summary.get("studied_but_not_algorithmized_chapters",
+                                         status_counts.get("未算法化")),
+        "touched": studied,
         "coverage_ratio": ratio,
         "status_counts": dict(status_counts),
     }
@@ -512,16 +521,54 @@ def engine_kb_audit(idx):
     }
 
 
+def changsheng_context(eng, rep):
+    """直读引擎 changsheng 模块，显示日主在岁运支的十二长生（不另立规则）。"""
+    try:
+        pkg = (getattr(eng, "__package__", "") or "").rstrip(".")
+        cs = importlib.import_module((pkg + ".changsheng") if pkg else "changsheng")
+    except Exception:  # noqa: BLE001
+        return {"available": False, "reason": "changsheng 模块未接入"}
+    dm = ((rep.get("chart") or {}).get("day_master") or {}).get("stem")
+    if not dm:
+        return {"available": False, "reason": "缺少日主"}
+    items = []
+    cur = (rep.get("dayun") or {}).get("current_step") or {}
+    inp = rep.get("input") or {}
+    dayun = cur.get("ganzhi") or (inp.get("dayun") if isinstance(inp.get("dayun"), str) else None)
+    li = inp.get("liunian")
+    liunian = li.get("ganzhi") if isinstance(li, dict) else (li if isinstance(li, str) else None)
+    for src, gz in (("大运", dayun), ("流年", liunian)):
+        if not gz or len(gz) < 2:
+            continue
+        try:
+            stage = cs.stage(dm, gz[1])[0]
+        except Exception:  # noqa: BLE001
+            continue
+        items.append({"源": src, "ganzhi": gz, "支": gz[1], "stage": stage})
+    if not items:
+        return {"available": False, "reason": "未提供大运/流年干支"}
+    return {
+        "available": True,
+        "day_master": dm,
+        "items": items,
+        "note": "直读引擎 changsheng（YH-A-032）；阳顺阴逆为通行排法；"
+                "只显示日主在岁运支的十二长生，不另判吉凶。",
+    }
+
 def holdout_status():
     """留出检验状态：只暴露输入与冻结指纹，不暴露原断答案。"""
-    manifest = load_json(os.path.join(ROOT, "holdout", "manifest.json"), {}) or {}
-    frozen = load_json(os.path.join(ROOT, "holdout", "predictions_frozen.json"), {}) or {}
-    status = load_json(os.path.join(ROOT, "holdout", "status.json"), {}) or {}
+    base = os.path.join(ROOT, "holdout")
+    r5 = os.path.join(base, "r5")
+    root = r5 if os.path.isdir(r5) else base
+    manifest = load_json(os.path.join(root, "manifest.json"), {}) or {}
+    frozen = load_json(os.path.join(root, "predictions_frozen.json"), {}) or {}
+    status = load_json(os.path.join(root, "status.json"), {}) or {}
     if not manifest:
         return {"available": False}
     cases = manifest.get("cases") or []
     return {
         "available": True,
+        "round": manifest.get("round") or ("R5" if root == r5 else "R4"),
         "title": manifest.get("title"),
         "discipline": manifest.get("discipline"),
         "status": "frozen" if frozen else "pending",
@@ -532,7 +579,8 @@ def holdout_status():
         "evaluation_sha256": status.get("evaluation_sha256"),
         "evaluation_summary": status.get("summary"),
         "answer_policy": manifest.get("answer_policy"),
-        "cases": [{"id": c.get("id"), "source_passage": c.get("source_passage"),
+        "cases": [{"id": c.get("id"), "role": c.get("role"),
+                   "source_passage": c.get("source_passage"),
                    "pillars": c.get("pillars"), "gender": c.get("gender"),
                    "contamination": c.get("contamination")} for c in cases],
     }
@@ -601,13 +649,15 @@ def engine_report(payload):
         pillars = payload.get("pillars") or []
         if len(pillars) != 4 or not all(isinstance(p, str) and len(p) == 2 for p in pillars):
             raise ValueError("四柱模式需要 4 个干支字符串")
-        return attach_chain(attach_lock(eng.analyze_pillars(
+        rep = attach_chain(attach_lock(eng.analyze_pillars(
             *pillars,
             gender=payload.get("gender") or "M",
             name=payload.get("name"),
             liunian_ganzhi=payload.get("liunian_ganzhi"),
             dayun_ganzhi=payload.get("dayun_ganzhi"),
         )))
+        rep["platform_changsheng"] = changsheng_context(eng, rep)
+        return rep
     ds = payload.get("date") or ""
     ts = payload.get("time") or "12:00"
     y, m, d = [int(x) for x in ds.split("-")]
@@ -637,6 +687,7 @@ def engine_report(payload):
                         "该差异由晚子时移位参与节气判界导致（独立审计项 calendar_late_zi_jie），"
                         "页面并列显示，不自行改判。" % (nxt, pcal["month_branch"], engine_branch),
             })
+    rep["platform_changsheng"] = changsheng_context(eng, rep)
     return rep
 
 
@@ -866,7 +917,7 @@ def versions_data():
                   cov["total_chapters"] in (None, actual_chapters) and
                   declared_cases in (None, case_count) and
                   studied in (None, sum(v for k, v in status_counts.items()
-                                        if k in ("已研究", "已算法化", "部分算法化"))))
+                                        if k != "未研究")))
     return {
         "generated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "protocol": {
@@ -907,7 +958,7 @@ def versions_data():
                     "actual_passages": actual_passages,
                     "actual_algorithms": actual_algorithms,
                     "actual_studied": sum(v for k, v in status_counts.items()
-                                          if k in ("已研究", "已算法化", "部分算法化")),
+                                          if k != "未研究"),
                     "actual_cases": case_count,
                     "coverage_ratio": cov["coverage_ratio"],
                     "consistent": consistent,
@@ -1104,8 +1155,7 @@ def platform_stats():
             "passages": len(idx["passages"]),
             "algorithms": len(idx["algorithms"]),
             "cases": len(kb_cases),
-            "studied": sum(v for k, v in status.items()
-                           if k in ("已研究", "已算法化", "部分算法化")),
+            "studied": sum(v for k, v in status.items() if k != "未研究"),
         }
         research = {
             "chapters": actual["chapters"],
