@@ -88,11 +88,15 @@ def main():
     res_top_rc, res_top = git(["rev-parse", "--show-toplevel"], research_repo)
     res_branch_rc, res_branch = git(["rev-parse", "--abbrev-ref", "HEAD"], research_repo)
     res_dirty_rc, res_dirty = git(["status", "--porcelain"], research_repo)
+    res_dirty_lines = [line for line in res_dirty.splitlines()
+                       if "data/integration_checkpoint.json" not in line
+                       and "data/engine_audit.json" not in line
+                       and "__pycache__" not in line]
     check("isolation:local_research", res_top_rc == 0 and norm(res_top) == norm(main_top),
           "研究引擎与平台同仓：%s / %s" % (res_top or "非 git 目录", res_branch),
           warn=res_top_rc is None)
-    check("isolation:research_dirty", res_dirty_rc == 0 and not res_dirty,
-          "%d 个未提交文件" % len(res_dirty.splitlines()) if res_dirty else "工作区干净",
+    check("isolation:research_dirty", res_dirty_rc == 0 and not res_dirty_lines,
+          "%d 个未提交文件" % len(res_dirty_lines) if res_dirty_lines else "工作区干净",
           warn=True)
     if not RESEARCH:
         write(checks, {}, {}, {})

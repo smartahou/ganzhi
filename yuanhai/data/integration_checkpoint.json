@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 14:17:37",
+ "generated": "2026-12-13 14:19:00",
  "mode": "read-only integration checkpoint",
  "frontend_root": "yuanhai",
  "research_root": "yuanhai",
@@ -33,7 +33,7 @@
   {
    "check": "isolation:research_dirty",
    "ok": false,
-   "detail": "139 个未提交文件",
+   "detail": "1 个未提交文件",
    "warn": true
   },
   {
@@ -228,7 +228,7 @@
   {
    "check": "isolation:research_dirty",
    "ok": false,
-   "detail": "139 个未提交文件",
+   "detail": "1 个未提交文件",
    "warn": true
   },
   {
