@@ -991,7 +991,7 @@
     },
     "snapshots": [],
     "changes": [],
-    "note": "引擎目录已生成只读快照（research_snapshot/SOURCE.json，含 git 分支/提交与数据计数）；报告指纹与本地档案可追溯规则版本，跨版本自动 diff 待接入。"
+    "note": "引擎与平台已合并到 main 同一目录（yuanhai/engine 与 server.py 并列）；报告指纹与本地档案可追溯规则版本，跨版本自动 diff 待接入。"
   },
   "unresolved": [
     "研究快照已固定到 Claude R3 6d82713；实时开发版与稳定快照分开呈现",

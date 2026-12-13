@@ -1,122 +1,102 @@
 # -*- coding: utf-8 -*-
-"""留出检验冻结器：只读输入清单，运行引擎并冻结预测。
+"""留出命例『冻结—揭盲』工具（第 4 项：独立验证）。
 
-纪律：
-- 只读取 holdout/manifest.json（无原断）与研究快照；不读取外部答案文件；
-- 冻结文件记录引擎版本、KB/快照指纹、每例 M/F 两套规则 trace；
-- 冻结后不得改写；比对只能新增 evaluation 文件。
+流程（先冻结预测，后揭原断）：
+  1. 输入 cases 文件：JSON，形如
+       {"cases": [{"id": "H-02", "pillars": ["甲","子",...四柱干支], "gender": "M",
+                   "dayun": "庚申"(可空), "liunian": "辛酉"(可空)}]}
+     注意：**输入文件不含原断**；原断单独保管，本工具不读取。
+  2. 运行：python tools/holdout_freeze.py <cases.json> <out_freeze.json>
+  3. 本工具对每例运行 build_chain / tege / analyze_pillars，落盘引擎**冻结预测**，
+     并对全部预测算 SHA256 承诺（commitment）。揭盲时只需比对该 hash 不变，
+     即可证明「预测在揭晓前已冻结、事后未被篡改」。
+
+纪律：冻结的是『结构 + 候选 + 欠定 + 多读并列』，不含任何吉凶后验；揭盲评分另见文档
+  docs/holdout_protocol_r6.md。与 DeepSeek 的留出集协调为外部流程，本工具只保证
+  引擎侧可独立复核、可复算。
 """
-import hashlib
 import json
-import os
 import sys
-from datetime import datetime
+import os
+import hashlib
+import datetime
 
-sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = os.path.dirname(ROOT)
-SNAPSHOT = os.path.join(ROOT, "research_snapshot", "yuanhai")
-SIBLING = os.path.join(os.path.dirname(REPO), "ganzhi-yuanhai", "yuanhai")
-RESEARCH = os.environ.get("YUANHAI_AUDIT_ROOT") or (SNAPSHOT if os.path.isdir(SNAPSHOT) else SIBLING)
-PKG = os.path.dirname(RESEARCH.rstrip("\\/"))
-if PKG not in sys.path:
-    sys.path.insert(0, PKG)
-
-from yuanhai.engine import engine  # noqa: E402
+from engine import tuiyan, tege, paipan, engine  # noqa: E402
 
 
-def sha256_json(obj):
-    data = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(data.encode("utf-8")).hexdigest()
-
-
-def source_info():
-    path = os.path.join(ROOT, "research_snapshot", "SOURCE.json")
-    if os.path.exists(path):
-        meta = json.load(open(path, encoding="utf-8"))
-        src = meta.get("source") or {}
-        return {"commit": src.get("git_commit"), "branch": src.get("git_branch"),
-                "snapshot_stability": meta.get("stability")}
-    return {}
-
-
-def freeze_case(case, gender):
-    ctx = case.get("given_context") or {}
-    rep = engine.analyze_pillars(
-        *case["pillars"], gender=gender,
-        dayun_ganzhi=ctx.get("dayun"), liunian_ganzhi=ctx.get("liunian"))
-    rules = []
-    for t in rep.get("rules", []):
-        rules.append({
-            "rule_id": t.get("rule_id"),
-            "status": t.get("status"),
-            "conclusion": t.get("conclusion"),
-            "checks": [{"desc": c.get("desc"), "result": c.get("result")}
-                       for c in (t.get("checks") or [])],
-            "passage_ids": t.get("passage_ids") or [],
-            "algorithm_ids": t.get("algorithm_ids") or [],
-        })
+def _predict(case):
+    pillars = case["pillars"]
+    gender = case.get("gender", "M")
+    dayun = case.get("dayun")
+    liunian = case.get("liunian")
+    chain = tuiyan.build_chain(pillars, gender=gender,
+                               dayun_ganzhi=dayun, liunian_ganzhi=liunian)
+    chart = paipan.build_chart_from_pillars(pillars, gender)
+    tg = tege.tege_profile(chart)
+    rep = engine.analyze_pillars(pillars[0], pillars[1], pillars[2], pillars[3],
+                                 gender=gender, liunian_ganzhi=liunian, dayun_ganzhi=dayun)
+    # 仅取可复核之结构面（不取 narrative 之类包含时间戳者）
     return {
-        "pillars": case["pillars"],
+        "pillars": pillars,
         "gender": gender,
-        "given_context": ctx,
-        "engine": rep.get("meta"),
-        "conclusions": rep.get("conclusions") or [],
-        "rules": rules,
-        "unresolved": rep.get("unresolved") or [],
-        "citations": rep.get("citations") or {},
-        "chart": {
-            "day_master": rep.get("chart", {}).get("day_master"),
-            "pillars": rep.get("chart", {}).get("pillars"),
-            "wuxing": rep.get("chart", {}).get("wuxing"),
-            "zhihua_candidates": rep.get("chart", {}).get("zhihua_candidates"),
-        },
+        "dayun": dayun,
+        "liunian": liunian,
+        "chain_steps": [{"step": s["step"], "finding": s["finding"],
+                         "certainty": s["certainty"], "alternatives": s["alternatives"]}
+                        for s in chain["chain"]],
+        "tege_candidates": tg["候选"],
+        "rule_conclusions": [{"rule_id": c["rule_id"], "status": c["status"],
+                              "statement": c["statement"]} for c in rep["conclusions"]],
     }
 
 
-def main():
-    round_name = (sys.argv[1] if len(sys.argv) > 1
-                  else os.environ.get("YUANHAI_HOLDOUT_ROUND", "r5")).strip()
-    base = os.path.join(ROOT, "holdout", round_name)
-    manifest_path = os.path.join(base, "manifest.json")
-    manifest = json.load(open(manifest_path, encoding="utf-8"))
-    if any("original_judgment" in c for c in manifest.get("cases", [])):
-        raise SystemExit("清单含原断，拒绝冻结：请把答案移到共享仓库之外")
-    cases = []
-    for case in manifest.get("cases", []):
-        item = {"id": case["id"], "role": case.get("role"),
-                "runs": {}}
-        for gender in ("M", "F"):
-            item["runs"][gender] = freeze_case(case, gender)
-        cases.append(item)
-    body = {
-        "schema": "yuanhai-holdout-frozen/2",
-        "round": manifest.get("round") or round_name.upper(),
-        "manifest_sha256": hashlib.sha256(
-            open(manifest_path, "rb").read()).hexdigest(),
-        "answers_sha256": manifest.get("answers_sha256"),
-        "engine": {
-            "name": getattr(engine, "__name__", "yuanhai.engine.engine"),
-            "version": getattr(engine, "VERSION", None),
-            "rules": len(engine.analyze(1990, 5, 20, 14, 30).get("rules", [])),
+def _canonical(obj):
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def freeze(cases_path, out_path):
+    with open(cases_path, encoding="utf-8-sig") as f:
+        data = json.load(f)
+    cases = data.get("cases", data if isinstance(data, list) else [])
+    preds = {}
+    for c in cases:
+        preds[c["id"]] = _predict(c)
+    commitment = hashlib.sha256(_canonical(preds).encode("utf-8")).hexdigest()
+    bundle = {
+        "meta": {
+            "tool": "holdout_freeze",
+            "engine_version": engine.VERSION,
+            "frozen_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "case_count": len(preds),
+            "sha256": commitment,
+            "note": "揭盲前冻结预测；sha256 覆盖全部 predictions（canonical JSON）。",
         },
-        "source": source_info(),
-        "cases": cases,
+        "predictions": preds,
     }
-    frozen_sha = sha256_json(body)
-    body["frozen_sha256"] = frozen_sha
-    body["frozen_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    out = os.path.join(base, "predictions_frozen.json")
-    with open(out, "w", encoding="utf-8") as fh:
-        json.dump(body, fh, ensure_ascii=False, indent=1)
-    print(json.dumps({
-        "frozen": out, "round": body["round"], "cases": len(cases),
-        "frozen_sha256": frozen_sha,
-        "engine_version": body["engine"]["version"],
-        "source": body["source"],
-    }, ensure_ascii=False, indent=1))
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(bundle, f, ensure_ascii=False, indent=2)
+    print("frozen {} cases -> {}".format(len(preds), out_path))
+    print("sha256(commitment) =", commitment)
+    return commitment
+
+
+def verify(freeze_path):
+    """复算既有冻结文件的 commitment，确认预测未被篡改。"""
+    with open(freeze_path, encoding="utf-8") as f:
+        bundle = json.load(f)
+    recomputed = hashlib.sha256(_canonical(bundle["predictions"]).encode("utf-8")).hexdigest()
+    ok = (recomputed == bundle["meta"]["sha256"])
+    print("commitment match:", ok, "|", recomputed)
+    return ok
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) >= 2 and sys.argv[1] == "--verify":
+        sys.exit(0 if verify(sys.argv[2]) else 1)
+    if len(sys.argv) < 3:
+        print("usage: python tools/holdout_freeze.py <cases.json> <out_freeze.json>")
+        print("       python tools/holdout_freeze.py --verify <freeze.json>")
+        sys.exit(2)
+    freeze(sys.argv[1], sys.argv[2])

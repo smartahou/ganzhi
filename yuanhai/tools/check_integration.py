@@ -15,15 +15,7 @@ sys.dont_write_bytecode = True
 
 FRONTEND = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(FRONTEND)
-SIBLING = os.environ.get("YUANHAI_SIBLING_ROOT",
-                         os.path.join(os.path.dirname(REPO), "ganzhi-yuanhai"))
-SNAPSHOT = os.path.join(FRONTEND, "research_snapshot", "yuanhai")
-PREFER_SNAPSHOT = os.environ.get("YUANHAI_DATA_SOURCE", "live").strip().lower() in (
-    "snapshot", "stable", "dev")
-CANDIDATES = [os.environ.get("YUANHAI_RESEARCH_ROOT")]
-CANDIDATES += ([SNAPSHOT, os.path.join(SIBLING, "yuanhai")] if PREFER_SNAPSHOT
-               else [os.path.join(SIBLING, "yuanhai"), SNAPSHOT])
-CANDIDATES.append(FRONTEND)
+CANDIDATES = [os.environ.get("YUANHAI_RESEARCH_ROOT"), FRONTEND]
 RESEARCH = next((p for p in CANDIDATES if p and os.path.isdir(os.path.join(p, "kb"))), None)
 
 
@@ -85,57 +77,23 @@ def main():
           else "未找到含 kb/ 的研究根目录")
     main_top_rc, main_top = git(["rev-parse", "--show-toplevel"], REPO)
     main_branch_rc, main_branch = git(["rev-parse", "--abbrev-ref", "HEAD"], REPO)
-    main_dirty_rc, main_dirty = git(["status", "--porcelain"], REPO)
-    main_head_rc, main_head = git(["rev-parse", "--short", "main"], REPO)
-    tracked_outside, untracked_outside = [], []
-    for line in main_dirty.splitlines():
-        if len(line) <= 3:
-            continue
-        status, path = line[:2], line[3:]
-        if path == "yuanhai" or path.startswith("yuanhai/"):
-            continue
-        if status.strip() == "??":
-            untracked_outside.append(path)
-        else:
-            tracked_outside.append(path)
-    check("isolation:branch", main_branch_rc == 0 and main_branch not in ("main", "master"),
-          "工作分支 %s；main %s" % (main_branch, main_head),
+    check("workspace:branch", main_branch_rc == 0 and main_branch == "main",
+          "当前分支 %s（单目录单分支）" % main_branch,
           warn=main_branch_rc is None)
-    check("isolation:main_untouched", main_top_rc == 0 and not tracked_outside,
-          "main %s；已跟踪范围外改动 %d%s" % (
-              main_head, len(tracked_outside),
-              ("（" + "、".join(tracked_outside[:5]) + "）") if tracked_outside else ""),
-          warn=main_top_rc is None)
-    check("isolation:outside_untracked", not untracked_outside,
-          "未跟踪的范围外文件/目录（不纳入本模块提交）: " +
-          "、".join(untracked_outside[:5]) if untracked_outside else "无",
-          warn=True)
     tracked_rc, tracked = git(["ls-files", "--error-unmatch", "yuanhai/server.py"], REPO)
     check("isolation:module_tracked", tracked_rc == 0,
           "yuanhai/server.py 已纳入版本控制" if tracked_rc == 0 else "未被主仓跟踪",
           warn=tracked_rc is None)
-    research_is_snapshot = bool(RESEARCH and
-                                norm(RESEARCH).startswith(
-                                    norm(os.path.join(FRONTEND, "research_snapshot"))))
-    if research_is_snapshot:
-        snap = load(os.path.join(FRONTEND, "research_snapshot", "SOURCE.json"), {}) or {}
-        src = snap.get("source") or {}
-        check("isolation:research_worktree", snap.get("stability") == "stable",
-              "只读快照 %s / %s" % (src.get("git_commit") or "—", snap.get("stability") or "—"),
-              warn=True)
-        check("isolation:research_dirty", True, "只读快照，无实时工作区写入")
-    else:
-        research_repo = os.path.dirname(RESEARCH.rstrip("\\/"))
-        res_top_rc, res_top = git(["rev-parse", "--show-toplevel"], research_repo)
-        res_branch_rc, res_branch = git(["rev-parse", "--abbrev-ref", "HEAD"], research_repo)
-        res_dirty_rc, res_dirty = git(["status", "--porcelain"], research_repo)
-        check("isolation:research_worktree", res_top_rc == 0 and
-              norm(res_top) != norm(main_top) and res_branch != main_branch,
-              "research %s / %s" % (res_top or "非 git 目录", res_branch),
-              warn=res_top_rc is None)
-        check("isolation:research_dirty", res_dirty_rc == 0 and not res_dirty,
-              "%d 个未提交文件" % len(res_dirty.splitlines()) if res_dirty else "工作区干净",
-              warn=True)
+    research_repo = REPO
+    res_top_rc, res_top = git(["rev-parse", "--show-toplevel"], research_repo)
+    res_branch_rc, res_branch = git(["rev-parse", "--abbrev-ref", "HEAD"], research_repo)
+    res_dirty_rc, res_dirty = git(["status", "--porcelain"], research_repo)
+    check("isolation:local_research", res_top_rc == 0 and norm(res_top) == norm(main_top),
+          "研究引擎与平台同仓：%s / %s" % (res_top or "非 git 目录", res_branch),
+          warn=res_top_rc is None)
+    check("isolation:research_dirty", res_dirty_rc == 0 and not res_dirty,
+          "%d 个未提交文件" % len(res_dirty.splitlines()) if res_dirty else "工作区干净",
+          warn=True)
     if not RESEARCH:
         write(checks, {}, {}, {})
         return
@@ -339,17 +297,6 @@ def main():
             "evaluated": bool(holdout_status_data.get("summary")),
         },
     }
-    snap = load(os.path.join(FRONTEND, "research_snapshot", "SOURCE.json"), {}) or {}
-    snap_counts = snap.get("counts") or {}
-    stale = [k for k in ("chapters", "passages", "algorithms", "cases", "externals", "divergences")
-             if snap_counts.get(k) != counts.get(k)]
-    snap_stable = snap.get("stability") == "stable"
-    check("deploy:snapshot", bool(snap) and snap_stable and not stale,
-          ("缺少 research_snapshot/SOURCE.json（可运行 tools/sync_research_snapshot.py）"
-           if not snap else "快照为开发态（%s）" % snap.get("stability")
-           if not snap_stable else "快照计数落后: " + ", ".join(stale) if stale else
-           f"稳定快照 {snap.get('generated')} · {snap.get('files')} 文件"),
-          warn=True)
     hashes = {
         "coverage": sha256(coverage_path),
         "chapters": sha256(os.path.join(kb, "chapters.json")),

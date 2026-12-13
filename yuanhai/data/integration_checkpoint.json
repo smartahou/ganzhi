@@ -1,33 +1,21 @@
 {
- "generated": "2026-12-13 12:43:56",
+ "generated": "2026-12-13 14:17:37",
  "mode": "read-only integration checkpoint",
  "frontend_root": "yuanhai",
- "research_root": "yuanhai/research_snapshot/yuanhai",
+ "research_root": "yuanhai",
  "ok": true,
  "stability": "dev",
  "checks": [
   {
    "check": "research_root",
    "ok": true,
-   "detail": "yuanhai/research_snapshot/yuanhai",
+   "detail": "yuanhai",
    "warn": false
   },
   {
-   "check": "isolation:branch",
+   "check": "workspace:branch",
    "ok": true,
-   "detail": "工作分支 yuanhai-platform；main c03777f",
-   "warn": false
-  },
-  {
-   "check": "isolation:main_untouched",
-   "ok": true,
-   "detail": "main c03777f；已跟踪范围外改动 0",
-   "warn": false
-  },
-  {
-   "check": "isolation:outside_untracked",
-   "ok": true,
-   "detail": "无",
+   "detail": "当前分支 main（单目录单分支）",
    "warn": false
   },
   {
@@ -37,16 +25,16 @@
    "warn": false
   },
   {
-   "check": "isolation:research_worktree",
-   "ok": false,
-   "detail": "只读快照 3153074 / dev",
-   "warn": true
+   "check": "isolation:local_research",
+   "ok": true,
+   "detail": "研究引擎与平台同仓：C:/projects/ganzhi / main",
+   "warn": false
   },
   {
    "check": "isolation:research_dirty",
-   "ok": true,
-   "detail": "只读快照，无实时工作区写入",
-   "warn": false
+   "ok": false,
+   "detail": "139 个未提交文件",
+   "warn": true
   },
   {
    "check": "file:kb\\chapters.json",
@@ -225,7 +213,7 @@
   {
    "check": "engine:independent_audit",
    "ok": false,
-   "detail": "24/47 通过；失败: calendar_late_zi_jie, heju_conclusion, cong_ge_normal, cong_ge_zhuanwang, shensha_dekuigang, engine_kb_wiring, late_zi_lichun, late_zi_qiyun, cong_normal_explicit, cong_not_established, cong_hidden_yin, hidden_cai_h02, hidden_break_reason, yuqi_root_label, huagi_cong_conflict, suiyun_h04_poyin_path, tege_gonglu, tege_yueshang_over_one, tege_shishang_weak, tege_jinglan_broken, r5_sample_sync, r5_version, r5_citation_exact",
+   "detail": "31/47 通过；失败: cong_ge_normal, engine_kb_wiring, late_zi_qiyun, cong_normal_explicit, cong_not_established, cong_hidden_yin, hidden_break_reason, yuqi_root_label, huagi_cong_conflict, suiyun_h04_poyin_path, tege_gonglu, tege_yueshang_over_one, tege_shishang_weak, tege_jinglan_broken, r5_sample_sync, r5_citation_exact",
    "warn": true
   },
   {
@@ -233,20 +221,14 @@
    "ok": true,
    "detail": "R5 · 5 例 · d5f667f912e0 · 已评估",
    "warn": false
-  },
-  {
-   "check": "deploy:snapshot",
-   "ok": false,
-   "detail": "快照为开发态（dev）",
-   "warn": true
   }
  ],
  "failed": [],
  "warnings": [
   {
-   "check": "isolation:research_worktree",
+   "check": "isolation:research_dirty",
    "ok": false,
-   "detail": "只读快照 3153074 / dev",
+   "detail": "139 个未提交文件",
    "warn": true
   },
   {
@@ -264,13 +246,7 @@
   {
    "check": "engine:independent_audit",
    "ok": false,
-   "detail": "24/47 通过；失败: calendar_late_zi_jie, heju_conclusion, cong_ge_normal, cong_ge_zhuanwang, shensha_dekuigang, engine_kb_wiring, late_zi_lichun, late_zi_qiyun, cong_normal_explicit, cong_not_established, cong_hidden_yin, hidden_cai_h02, hidden_break_reason, yuqi_root_label, huagi_cong_conflict, suiyun_h04_poyin_path, tege_gonglu, tege_yueshang_over_one, tege_shishang_weak, tege_jinglan_broken, r5_sample_sync, r5_version, r5_citation_exact",
-   "warn": true
-  },
-  {
-   "check": "deploy:snapshot",
-   "ok": false,
-   "detail": "快照为开发态（dev）",
+   "detail": "31/47 通过；失败: cong_ge_normal, engine_kb_wiring, late_zi_qiyun, cong_normal_explicit, cong_not_established, cong_hidden_yin, hidden_break_reason, yuqi_root_label, huagi_cong_conflict, suiyun_h04_poyin_path, tege_gonglu, tege_yueshang_over_one, tege_shishang_weak, tege_jinglan_broken, r5_sample_sync, r5_citation_exact",
    "warn": true
   }
  ],
@@ -330,18 +306,12 @@
   ],
   "undeclared_algorithms": [],
   "audit_failed": [
-   "calendar_late_zi_jie",
-   "heju_conclusion",
    "cong_ge_normal",
-   "cong_ge_zhuanwang",
-   "shensha_dekuigang",
    "engine_kb_wiring",
-   "late_zi_lichun",
    "late_zi_qiyun",
    "cong_normal_explicit",
    "cong_not_established",
    "cong_hidden_yin",
-   "hidden_cai_h02",
    "hidden_break_reason",
    "yuqi_root_label",
    "huagi_cong_conflict",
@@ -351,7 +321,6 @@
    "tege_shishang_weak",
    "tege_jinglan_broken",
    "r5_sample_sync",
-   "r5_version",
    "r5_citation_exact"
   ],
   "holdout": {
@@ -366,7 +335,7 @@
   "chapters": "091699c9850e8aff",
   "sample_report": "c0fa0450b420d40c",
   "corpus": "4466a3b58c2f1325",
-  "server": "f6e5b29fed85c893",
-  "engine": "e7182f97a1cd598d"
+  "server": "68e8d8bb592a1eb3",
+  "engine": "b10e1239523207d7"
  }
 }

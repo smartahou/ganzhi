@@ -17,7 +17,7 @@ from . import paipan
 from . import rules
 from . import shishen_profile
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 def analyze_pillars(year_gz, month_gz, day_gz, hour_gz, gender="M", name=None,
@@ -68,7 +68,7 @@ def analyze_pillars(year_gz, month_gz, day_gz, hour_gz, gender="M", name=None,
 
     report = {
         "meta": {
-            "engine": "yuanhai-subping",
+            "engine": "yuanhai",
             "version": VERSION,
             "kb_batch": "P0+P2",
             "mode": "given_pillars",
@@ -185,7 +185,7 @@ def analyze(y, m, d, hour, minute=0, gender="M", name=None, liunian_year=None,
 
     report = {
         "meta": {
-            "engine": "yuanhai-subping",
+            "engine": "yuanhai",
             "version": VERSION,
             "kb_batch": "P0",
             "generated": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),

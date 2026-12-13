@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-13 12:40:54",
- "source": "yuanhai/research_snapshot/yuanhai",
- "engine_version": "0.1.0",
+ "generated": "2026-12-13 14:17:36",
+ "source": "yuanhai",
+ "engine_version": "0.2.0",
  "summary": {
-  "passed": 24,
-  "failed": 23,
+  "passed": 31,
+  "failed": 16,
   "total": 47
  },
  "results": [
@@ -55,43 +55,12 @@
   },
   {
    "id": "calendar_late_zi_jie",
-   "ok": false,
+   "ok": true,
    "title": "晚子时不得改变节气判界（年/月柱）",
-   "detail": "扫描 101 个临界点，101 个不一致",
+   "detail": "扫描 101 个临界点，0 个不一致",
    "repro": {
     "scanned": 101,
-    "mismatches": [
-     {
-      "birth": "1951-02-04 23:10",
-      "jie": "立春 23:13",
-      "before_shift": "庚寅己丑",
-      "after_shift": "辛卯庚寅"
-     },
-     {
-      "birth": "1954-12-07 23:10",
-      "jie": "大雪 23:28",
-      "before_shift": "甲午乙亥",
-      "after_shift": "甲午丙子"
-     },
-     {
-      "birth": "1954-12-07 23:20",
-      "jie": "大雪 23:28",
-      "before_shift": "甲午乙亥",
-      "after_shift": "甲午丙子"
-     },
-     {
-      "birth": "1958-07-07 23:10",
-      "jie": "小暑 23:33",
-      "before_shift": "戊戌戊午",
-      "after_shift": "戊戌己未"
-     },
-     {
-      "birth": "1958-07-07 23:20",
-      "jie": "小暑 23:33",
-      "before_shift": "戊戌戊午",
-      "after_shift": "戊戌己未"
-     }
-    ]
+    "mismatches": []
    },
    "source": "calendar.py:155-193（jd_birth 使用移位后的日期/时刻）",
    "severity": "high"
@@ -171,9 +140,9 @@
   },
   {
    "id": "heju_conclusion",
-   "ok": false,
+   "ok": true,
    "title": "受破局在结论层可见",
-   "detail": "结论：刑冲会合：三合结成局；六冲；会局关系。",
+   "detail": "结论：刑冲会合：申子辰局水·成局受破(被冲(子))；六冲：子午。",
    "repro": {
     "repro": [
      "甲申",
@@ -189,7 +158,7 @@
    "id": "cong_ge_normal",
    "ok": false,
    "title": "普通有根命不触发从格破格",
-   "detail": "状态=triggered；含破格主凶=True",
+   "detail": "状态=triggered；含破格主凶=False",
    "repro": {
     "repro": [
      "甲子",
@@ -204,9 +173,9 @@
   },
   {
    "id": "cong_ge_zhuanwang",
-   "ok": false,
+   "ok": true,
    "title": "专旺格不并列从格破格",
-   "detail": "炎上格 checks：有根（依据：地支藏干同我根计数；生扶8） 寅午戌局；成局=True 从格破格主凶（命殞无猜候选） 专旺忌财（须辨护格）",
+   "detail": "炎上格 checks：有根（依据：地支藏干同我根计数；生扶8） 寅午戌局；成局=True 不成立（无官杀，无从杀可言） 不成立（财不旺且日主有根，普通命局） 专旺忌财（须辨护格）",
    "repro": {
     "repro": [
      "丙寅",
@@ -260,9 +229,9 @@
   },
   {
    "id": "shensha_dekuigang",
-   "ok": false,
+   "ok": true,
    "title": "日德与魁罡同柱的互忌",
-   "detail": "命中日德=True 魁罡=True 互忌=无",
+   "detail": "命中日德=True 魁罡=True 互忌=['日德见魁罡（化成杀曜，大忌；日柱同属魁罡）']",
    "repro": {
     "repro": [
      "辛巳",
@@ -335,9 +304,9 @@
   },
   {
    "id": "late_zi_lichun",
-   "ok": false,
+   "ok": true,
    "title": "立春 23:13 前后年柱不因晚子移位改变",
-   "detail": "23:10 True/False=辛卯/庚寅；23:30 True/False=辛卯/辛卯",
+   "detail": "23:10 True/False=庚寅/庚寅；23:30 True/False=辛卯/辛卯",
    "repro": {
     "repro": [
      "1951-02-04 23:10",
@@ -351,12 +320,12 @@
    "id": "late_zi_qiyun",
    "ok": false,
    "title": "晚子交节不得改变起运锚点",
-   "detail": "阴年男逆行；实际距小寒 29.49 日→9.83 岁；引擎 0.01 岁",
+   "detail": "阴年男逆行；实际距小寒 29.49 日→9.83 岁；引擎 0.00 岁",
    "repro": {
     "repro": [
      "1951-02-04 23:10 男"
     ],
-    "engine_anchor": "距上一节（立春）"
+    "engine_anchor": "距下一节（立春）"
    },
    "source": "calendar.py:163-173; dayun.py:34-50",
    "severity": "high"
@@ -365,7 +334,7 @@
    "id": "cong_normal_explicit",
    "ok": false,
    "title": "普通有根命不进入从格讨论",
-   "detail": "状态=triggered；含破格主凶=True",
+   "detail": "状态=triggered；含破格主凶=False",
    "repro": {
     "repro": [
      "甲子",
@@ -397,7 +366,7 @@
    "id": "cong_not_established",
    "ok": false,
    "title": "有根且财旺：从格不成立，不输出破格主凶",
-   "detail": "状态=triggered；含破格主凶=True",
+   "detail": "状态=triggered；含破格主凶=False",
    "repro": {
     "repro": [
      "甲寅",
@@ -427,9 +396,9 @@
   },
   {
    "id": "hidden_cai_h02",
-   "ok": false,
+   "ok": true,
    "title": "印綬格无天财 vs 通用财印并见的层间冲突",
-   "detail": "偏财位置=[('戊', 'hidden', '余气')]；tege 印綬=True；R-SS=十神结构：无官杀；提示：财印并见、食枭（倒食）并见、比劫夺财。",
+   "detail": "偏财位置=[('戊', 'hidden', '余气')]；tege 印綬=True；R-SS=十神结构：无官杀；提示：财印并见（仅中余气财·存疑）、食枭（倒食）并见、比劫夺财。",
    "repro": {
     "repro": [
      "癸亥",
@@ -772,9 +741,9 @@
   },
   {
    "id": "r5_version",
-   "ok": false,
+   "ok": true,
    "title": "规则集变更须更新版本/KB 批次指纹",
-   "detail": "VERSION=0.1.0；kb_batch=P0",
+   "detail": "VERSION=0.2.0；kb_batch=P0",
    "repro": {},
    "source": "engine.py:20,188-189",
    "severity": "medium"

@@ -164,7 +164,7 @@ tuiyan.build_chain(["辛酉", "庚寅", "甲子", "丙寅"])
   - H-03 `甲寅 庚午 戊戌 壬子`（YH-P-023）
   - H-04 `己卯 丁卯 丙辰 壬辰`（YH-P-023，原文给定癸亥运、庚申年）
 - 隔离：输入清单 `yuanhai/holdout/manifest.json` 只含四柱、出处、原文已给运年；原断答案在共享仓库之外（`C:/projects/ganzhi-holdout/yuanhai_holdout_answers.json`），清单只存 SHA256。
-- 冻结：`yuanhai/tools/holdout_freeze.py` 用 R4 快照（9bc2fd9）分别跑 M/F 两套，冻结 `holdout/predictions_frozen.json`；冻结指纹 `7fbb41d7…`，事后重算一致。
+- 冻结：`yuanhai/tools/holdout_round_freeze.py` 用 R4 快照（9bc2fd9）分别跑 M/F 两套，冻结 `holdout/predictions_frozen.json`；冻结指纹 `7fbb41d7…`，事后重算一致。
 - 诚实标签：三篇 `modern_reading` 曾以摘要提及这些命例，因此只能算**准留出**，不是严格盲测；未用于调参。
 
 ### 结果（逐例比对在仓库外，页面只显示聚合）
@@ -203,7 +203,7 @@ tuiyan.build_chain(["辛酉", "庚寅", "甲子", "丙寅"])
 - `server.py`：兼容 R3/R4 coverage；统计改用实际数据；新增引擎—KB 对账、留出状态、实时工作区脏检测、中气位置（平台历法，明确不判旺衰）、月柱判界并列提示。
 - `app.js`：新增“会合/化气”阶段；从格改名“从格/专旺”；报告默认实跑当前排盘，协议样例滞后时提示；新增“引擎—KB 对账”和“命例留出检验”面板；平台注独立展示。
 - `tools/audit_engine.py`：20 项独立审计，输出 `data/engine_audit.json`；`check_integration.py` 读取并告警。
-- `tools/holdout_freeze.py` + `holdout/manifest.json` + `holdout/status.json`：准留出冻结与聚合状态；逐例答案与比对在仓库外。
+- `tools/holdout_round_freeze.py` + `holdout/manifest.json` + `holdout/status.json`：准留出冻结与聚合状态；逐例答案与比对在仓库外。
 - `check_integration.py`：兼容 R4 coverage；隔离检查区分“已跟踪范围外改动”（失败）与“未跟踪范围外文件”（警告）；新增引擎接线与独立审计检查。
 
 ## 7. 复现命令
@@ -217,7 +217,7 @@ $env:YUANHAI_DATA_SOURCE='snapshot'
 python yuanhai/tools/check_integration.py
 
 # 留出预测冻结（只读输入清单，不读答案）
-python yuanhai/tools/holdout_freeze.py
+python yuanhai/tools/holdout_round_freeze.py
 
 # 平台
 $env:YUANHAI_DATA_SOURCE='snapshot'; python yuanhai/server.py

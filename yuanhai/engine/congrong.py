@@ -82,44 +82,73 @@ def cong_ge(chart, day_root_counts=None):
                     if i != 2 and relations.ELEM_OF_GAN[p["stem"]] in (sheng_e, yin_e)]
     wuzhi_sha = len(zhisha_stems) == 0
 
+    sha_you = hui_sha or (sha + guan) >= 3          # 官杀旺（会局成 或 成势）
+    cai_you = hui_cai or cai >= 3                   # 财旺（会局成 或 成势）
+    # 从神之「势」是否已成（决定是否有从格之背景）——用于区分『不成立』与『似从而有根』
+    cong_context = {"从杀": (sha + guan) > 0 and sha_you,
+                    "从财": cai > 0 and cai_you}
+
     candidates = []
     unmet = []
-    if wugen:
-        # 从杀：官杀会局或成势，且无制杀
-        sha_you = hui_sha or (sha + guan) >= 3
-        cai_you = hui_cai or cai >= 3
-        if (sha + guan) > 0:
-            if sha_you and wuzhi_sha:
-                candidates.append({"格": "弃命从杀格",
-                                   "会杀": "会官杀局(成)" if hui_sha else "官杀成势",
-                                   "制杀": "无透干食伤/印制杀",
-                                   "成立": True,
-                                   "忌喜": "从杀喜财，忌日主有根及比肩",
-                                   "evidence": "YH-P-092 / YH-P-078"})
-            elif not wuzhi_sha:
-                unmet.append("从杀虽官杀旺，但透干有食伤/印制化，未入从格")
-            elif not sha_you:
-                if hui_sha_present:
-                    unmet.append("会官杀局受破（被冲）且官杀势不足，未入从格")
-                else:
-                    unmet.append("从杀须官杀会局或太盛，本命官杀势不足，未入从格")
-        # 从财：财旺成势/会财，且无官杀会局（会杀则格归从杀）
-        if cai > 0:
-            if cai_you and not hui_sha:
-                candidates.append({"格": "弃命从财格",
-                                   "会财": "会财局(成)" if hui_cai else "财旺成势",
-                                   "成立": True,
-                                   "忌喜": "从财忌杀", "evidence": "YH-P-092 / YH-P-078"})
-            elif hui_sha:
-                unmet.append("本命官杀会局，格归从杀，不入从财")
-            elif not cai_you:
-                if hui_cai_present:
-                    unmet.append("会财局受破（被冲）且财势不足，未入从格")
-                else:
-                    unmet.append("从财须财神极旺（会局或财旺成势），本命财势不足，未入从格")
-        # 财杀两旺并列提示
-        if len(candidates) >= 2:
-            unmet.append("财杀两旺，从财/从杀并列候选，须以月令司权与制化再裁")
+    states = {}   # 三态：不成立 / 条件不足 / 成立 / 破格主凶（似从而有根）
+
+    # ---- 从杀 ----
+    if (sha + guan) == 0:
+        states["从杀"] = {"状态": "不成立", "因": "无官杀，无从杀可言"}
+    elif not sha_you:
+        if can_root:
+            states["从杀"] = {"状态": "不成立", "因": "官杀不旺且日主有根，普通命局"}
+        elif hui_sha_present:
+            states["从杀"] = {"状态": "条件不足", "因": "会官杀局受破（被冲）且官杀势不足"}
+            unmet.append("会官杀局受破（被冲）且官杀势不足，未入从格")
+        else:
+            states["从杀"] = {"状态": "不成立", "因": "官杀势不足，无从可论"}
+            unmet.append("从杀须官杀会局或太盛，本命官杀势不足，未入从格")
+    else:  # 官杀旺
+        if not wugen:
+            # 似从而日主有根：原文『命逢根气，命殞无猜』——诚为破格主凶之候
+            states["从杀"] = {"状态": "破格主凶", "因": "官杀旺而日主藏干有根，似从实不从"}
+        elif not wuzhi_sha:
+            states["从杀"] = {"状态": "条件不足", "因": "官杀旺但透干有食伤/印制化（无制不满足）"}
+            unmet.append("从杀虽官杀旺，但透干有食伤/印制化，未入从格")
+        else:
+            candidates.append({"格": "弃命从杀格",
+                               "会杀": "会官杀局(成)" if hui_sha else "官杀成势",
+                               "制杀": "无透干食伤/印制杀",
+                               "成立": True,
+                               "忌喜": "从杀喜财，忌日主有根及比肩",
+                               "evidence": "YH-P-092 / YH-P-078"})
+            states["从杀"] = {"状态": "成立", "因": "无根＋官杀旺＋无透干制"}
+
+    # ---- 从财 ----
+    if cai == 0:
+        states["从财"] = {"状态": "不成立", "因": "无财，无从财可言"}
+    elif hui_sha:
+        # 官杀会局，财之从格让位从杀（并列候选另议），不从财
+        states["从财"] = {"状态": "不成立", "因": "本命官杀会局，格归从杀，不入从财"}
+        unmet.append("本命官杀会局，格归从杀，不入从财")
+    elif not cai_you:
+        if can_root:
+            states["从财"] = {"状态": "不成立", "因": "财不旺且日主有根，普通命局"}
+        elif hui_cai_present:
+            states["从财"] = {"状态": "条件不足", "因": "会财局受破（被冲）且财势不足"}
+            unmet.append("会财局受破（被冲）且财势不足，未入从格")
+        else:
+            states["从财"] = {"状态": "不成立", "因": "财势不足，无从可论"}
+            unmet.append("从财须财神极旺（会局或财旺成势），本命财势不足，未入从格")
+    else:  # 财旺
+        if not wugen:
+            states["从财"] = {"状态": "破格主凶", "因": "财旺而日主藏干有根，似从实不从"}
+        else:
+            candidates.append({"格": "弃命从财格",
+                               "会财": "会财局(成)" if hui_cai else "财旺成势",
+                               "成立": True,
+                               "忌喜": "从财忌杀", "evidence": "YH-P-092 / YH-P-078"})
+            states["从财"] = {"状态": "成立", "因": "无根＋财旺＋无官杀会局"}
+
+    # 财杀两旺并列提示
+    if len(candidates) >= 2:
+        unmet.append("财杀两旺，从财/从杀并列候选，须以月令司权与制化再裁")
 
     zhuangwang = _zhuangwang(chart, hj, profile)
     zw_popo = []
@@ -132,15 +161,22 @@ def cong_ge(chart, day_root_counts=None):
         if not z.get("成局", True):
             zw_popo.append({"格": z["格"], "项": "局受冲破", "判": "成局受破", "evidence": "YH-P-092"})
 
+    # 破格主凶：**仅当确有从神旺之背景（cong_context）而日主有根**——即『似从而有根』，
+    # 原文『命逢根气，命殞无猜』方有所指。普通有根命局不得输出从格破格主凶。
     popo = []
     if can_root:
-        popo.append({"项": "命逢根气（日主藏干根）", "判": "从格破格主凶（命殞无猜候选）", "evidence": "YH-P-078"})
+        for ge, ctx in cong_context.items():
+            if ctx:
+                popo.append({"格": "弃命" + ("从杀格" if ge == "从杀" else "从财格"),
+                             "项": "命逢根气（日主藏干根）", "判": "破格主凶（命殞无猜候选）",
+                             "evidence": "YH-P-078"})
 
     return {
         "日主": chart.get("day") if isinstance(chart, dict) else None,
         "无根判定": {"无根": wugen, "依据": root_basis, "生扶计数": shengfu,
                      "本气根支": root_branches},
         "从格候选": candidates,        "专旺候选": zhuangwang,
+        "从格三态": states,           # 不成立 / 条件不足 / 成立 / 破格主凶
         "专旺破格项": zw_popo,
         "未成会项": unmet,
         "会局": {"三合": hj["三合"], "三会": hj["三会"],
@@ -148,5 +184,6 @@ def cong_ge(chart, day_root_counts=None):
                  "会财存在": hui_cai_present, "会官杀存在": hui_sha_present},
         "破格项": popo,
         "背景": "五行贵在中和；过寒/太过为背景，不作独立规则（YH-P-080）",
-        "note": "据 M 卷五：会财/会杀为充分非普遍必要（财旺/杀盛成势亦可从）；半合不判成局；结果为候选。",
+        "note": "三态（不成立/条件不足/成立/破格主凶）区分：仅『从神旺而有根』者方为破格主凶；"
+                "会财/会杀为充分非普遍必要（财旺/杀盛成势亦可从）；半合不判成局；结果为候选。",
     }

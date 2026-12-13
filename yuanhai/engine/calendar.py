@@ -8,6 +8,8 @@
   sxtwl 输入为「历史历」（1582-10-15 前儒略历），本层负责经 JDN 作唯一转换。
 - 四柱判界：年界=立春（按节气时刻，非整日）；月界=十二节（非中气）；
   日界默认子初换日（23:00 起为次日，通行口径，非《渊海子平》原文，报告中须标注）。
+- R6 分离纪律：子初换日只改日柱/时柱，绝不改真实出生天文时刻 jd_birth；
+  立春/节气判界与起运一律依真实 (y,m,d,hour,minute)，避免 23:xx 出生者月柱/起运漂移。
 """
 import sxtwl
 
@@ -155,24 +157,31 @@ def _lichun_jd_of_year(year):
 def pillars_from_datetime(y, m, d, hour, minute=0, late_zi_shift=True):
     """四柱计算。年界按立春时刻、月界按节时刻、日界子初换日（可关）。
 
-    返回 dict: {year_gz, month_gz, day_gz, hour_gz, year_stem, ..., jie_ctx, notes}
+    关键纪律（R6 修复）：子初换日只改「日柱归属」与「时柱」，**绝不改实际出生天文时刻**。
+    - jd_birth 一律由真实 (y,m,d,hour,minute) 计算，用于立春/节气判界、起运；
+    - 日柱仅在 23:00 后按子初换日顺延一日（通行口径）；
+    - 时支由真实 hour 得（23 时即子时），时干随（换日后之）日干起五鼠遁。
+    这样 23:xx 出生者的年柱/月柱/起运仍依真实时刻，不因换日而漂移。
+
+    返回 dict: {year_gz, month_gz, day_gz, hour_gz, ..., jdn, jd_birth, jie_ctx, notes}
     """
     notes = []
-    # 子初换日：23:00 起按翌日计算日柱与时柱（通行口径）
-    yy, mm, dd = y, m, d
-    if hour >= 23 and late_zi_shift:
-        jdn_next = jdn_from_gregorian(y, m, d) + 1
-        yy, mm, dd = greg_from_jdn(jdn_next)
-        hour_eff = 0
-        notes.append("出生时刻在 23:00 后，按子初换日计为翌日 {}，属通行口径（非原文规定）。".format(
-            "{}-{:02d}-{:02d}".format(yy, mm, dd)))
+    # 真实出生天文时刻（用于节气判界与起运）
+    jd_birth = _civil_to_jd(y, m, d, hour, minute)
+
+    # 日柱归属：子初换日时顺延一日（仅影响日柱/时干，不影响 jd_birth）
+    shift_day = (hour >= 23 and late_zi_shift)
+    if shift_day:
+        jdn = jdn_from_gregorian(y, m, d) + 1
+        sy, sm, sd = greg_from_jdn(jdn)
+        notes.append("出生时刻在 23:00 后，按子初换日计翌日 {} 起日柱，属通行口径（非原文规定）；"
+                     "年/月柱与起运仍依真实出生时刻。".format(
+                         "{}-{:02d}-{:02d}".format(sy, sm, sd)))
     else:
-        hour_eff = hour
+        jdn = jdn_from_gregorian(y, m, d)
 
-    jdn = jdn_from_gregorian(yy, mm, dd)
-    jd_birth = _civil_to_jd(yy, mm, dd, hour_eff, minute)
-
-    jies = jie_list(yy, mm, dd)
+    # 节气扫描围绕真实日期
+    jies = jie_list(y, m, d)
     prev_jie = None
     next_jie = None
     for (j, k, jd) in jies:
@@ -181,19 +190,19 @@ def pillars_from_datetime(y, m, d, hour, minute=0, late_zi_shift=True):
         elif next_jie is None:
             next_jie = (j, k, jd)
     if prev_jie is None:  # 极端边界（扫描窗不足），再扩
-        jies = jie_list(yy, mm, dd, back=80, fwd=160)
+        jies = jie_list(y, m, d, back=80, fwd=160)
         for (j, k, jd) in jies:
             if jd <= jd_birth:
                 prev_jie = (j, k, jd)
             elif next_jie is None:
                 next_jie = (j, k, jd)
 
-    # 年：以立春时刻为界（JD 整数界为北京正午，与 sxtwl.toJD 同尺度）
-    lc_this = _lichun_jd_of_year(yy)
-    astro_year = yy if jd_birth >= lc_this else yy - 1
+    # 年：以立春时刻为界（用真实 jd_birth）
+    lc_this = _lichun_jd_of_year(y)
+    astro_year = y if jd_birth >= lc_this else y - 1
     year_gz = year_ganzhi_of_astro_year(astro_year)
 
-    # 月：最近一个节
+    # 月：最近一个节（用真实 jd_birth）
     mk = prev_jie[1]
     month_branch = JIE_TO_BRANCH[mk]
     year_stem_idx = GAN.index(year_gz[0])
@@ -206,8 +215,8 @@ def pillars_from_datetime(y, m, d, hour, minute=0, late_zi_shift=True):
 
     day_gz = day_ganzhi_by_jdn(jdn)
 
-    # 时：五鼠遁（通行排盘法）
-    hour_branch = ((hour_eff + 1) % 24) // 2
+    # 时：真实 hour 定时支（23 时即子），时干随（换日后之）日干起五鼠遁
+    hour_branch = ((hour + 1) % 24) // 2
     day_stem_idx = GAN.index(day_gz[0])
     wushu = {0: 0, 5: 0, 1: 2, 6: 2, 2: 4, 7: 4, 3: 6, 8: 6, 4: 8, 9: 8}
     zi_stem = wushu[day_stem_idx]

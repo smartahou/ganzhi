@@ -21,17 +21,33 @@ SHENG = rel.SHENG
 KE = rel.KE
 
 
+QI_LEVELS = ("本气", "中气", "余气")
+
+
 def build_profile(chart):
-    """统计十神分布（透干 + 藏干）。日柱天干为日主本身，不计入他神计数。"""
+    """统计十神分布（透干 + 藏干），并按藏干气位分层（本/中/余）。
+
+    纪律（R6）：`total` 仍是「透干＋全部藏干」之**存在数**，但它**不等于力量**。
+    气位分层 `stem / ben / zhong / yu` 只是**作用资格标签**，不赋权重：
+    原文「无财星」等表述在不同上下文可指『无透干』或『无本气』或『连余气亦无』，
+    故本层把四层计数如实暴露，供各规则按上下文择取，禁止把存在数直接当力量。
+    """
     counts = {}
     positions = {}
 
     def _bump(name, pos, where, stem, qi=None):
-        c = counts.setdefault(name, {"stem": 0, "hidden": 0, "total": 0})
+        c = counts.setdefault(name, {"stem": 0, "hidden": 0, "total": 0,
+                                     "ben": 0, "zhong": 0, "yu": 0})
         if where == "stem":
             c["stem"] += 1
         else:
             c["hidden"] += 1
+            if qi == "本气":
+                c["ben"] += 1
+            elif qi == "中气":
+                c["zhong"] += 1
+            else:
+                c["yu"] += 1
         c["total"] += 1
         positions.setdefault(name, []).append(
             {"position": pos, "where": where, "stem": stem, "qi": qi})
@@ -69,6 +85,34 @@ def _has(profile, *names):
 
 def _n(profile, name):
     return profile["counts"].get(name, {}).get("total", 0)
+
+
+def star_presence(profile, *names):
+    """某类十神（可多名，如财=正财+偏财）之气位分布。
+
+    返回 {透干, 本气, 中气, 余气, 合计}; 均为**存在计数**（非力量、不加权）。
+    """
+    agg = {"透干": 0, "本气": 0, "中气": 0, "余气": 0, "合计": 0}
+    for n in names:
+        c = profile["counts"].get(n, {})
+        agg["透干"] += c.get("stem", 0)
+        agg["本气"] += c.get("ben", 0)
+        agg["中气"] += c.get("zhong", 0)
+        agg["余气"] += c.get("yu", 0)
+        agg["合计"] += c.get("total", 0)
+    return agg
+
+
+def visibility_level(presence):
+    """据气位分布给出可见性等级（定性标签，不含权重）：
+    none：全无；tou：有透干；ben：无透干但有本气藏支；zhong_yu：仅中/余气藏。"""
+    if presence["合计"] == 0:
+        return "none"
+    if presence["透干"] > 0:
+        return "tou"
+    if presence["本气"] > 0:
+        return "ben"
+    return "zhong_yu"
 
 
 # ---------------------------------------------------------------- YH-A-011 官星可见性
@@ -193,9 +237,23 @@ def pattern_hints(chart, profile):
     shang = _has(profile, "伤官")
 
     if cai and yin:
-        hints.append({"kind": "tension", "name": "财印并见",
-                      "detail": "财篇‘财喜印’与印篇‘印畏财（贪财坏印）’两视角并存，未裁吉凶。",
-                      "passages": ["YH-P-016", "YH-P-023"]})
+        cai_pres = star_presence(profile, "正财", "偏财")
+        cai_lvl = visibility_level(cai_pres)
+        if cai_lvl in ("tou", "ben"):
+            hints.append({"kind": "tension", "name": "财印并见", "财可见性": cai_lvl,
+                          "财层级": cai_pres,
+                          "detail": "财（{}）篇‘财喜印’与印篇‘印畏财（贪财坏印）’两视角并存，未裁吉凶。".format(
+                              "透干" if cai_lvl == "tou" else "本气藏"),
+                          "passages": ["YH-P-016", "YH-P-023"]})
+        else:
+            # 仅中/余气藏之财：原文『无财星』口径下未必成立，按两读并列、不强行判财印并见。
+            hints.append({"kind": "tension", "name": "财印并见（仅中余气财·存疑）",
+                          "财可见性": cai_lvl, "财层级": cai_pres,
+                          "detail": "财仅见于中/余气藏（合计{}：中气{}、余气{}），非透干亦非本气；"
+                                    "若依原文『无财星』（译作无透干/无本气之财）之口径，则财印并不并见。"
+                                    "此处并列两读，不赋能权重、不直接落财印相战。".format(
+                                        cai_pres["合计"], cai_pres["中气"], cai_pres["余气"]),
+                          "passages": ["YH-P-016", "YH-P-023"]})
     if shi and dao:
         hints.append({"kind": "tension", "name": "食枭（倒食）并见",
                       "detail": "倒食夺食，断食生财之路（用食生财则破格；食为病则可制）。",
@@ -223,6 +281,49 @@ def pattern_hints(chart, profile):
     return {"hints": hints, "note": "元素级提示，非格局成败结论。"}
 
 
+# ---------------------------------------------------------------- 无财/无官/无印 之多口径
+def _presence_one(profile, name):
+    c = profile["counts"].get(name, {})
+    return {"透干": c.get("stem", 0), "本气": c.get("ben", 0),
+            "中气": c.get("zhong", 0), "余气": c.get("yu", 0), "合计": c.get("total", 0)}
+
+
+def _merge_presence(*presences):
+    agg = {"透干": 0, "本气": 0, "中气": 0, "余气": 0, "合计": 0}
+    for p in presences:
+        for k in agg:
+            agg[k] += p[k]
+    return agg
+
+
+def wu_star_report(profile):
+    """『无财/无官/无印』在不同上下文中的确切含义（多口径并列，不裁唯一）。
+
+    原典「无财星」「无官星」「无印」并非单一口径：
+      - 严口径(无透无本)：无透干且无本气藏（余/中气不算）——最接近「主气无此星」；
+      - 宽口径(全无)：连中余气亦无（合计=0）；
+      - 透口径(无透干)：仅无透干（藏支皆可当有）。
+    返回每类三口径之真假与气位明细，供规则按上下文择取；不引入权重。
+    """
+    stars = {
+        "财": ("正财", "偏财"),
+        "官杀": ("正官", "偏官"),
+        "印": ("正印", "偏印"),
+    }
+    out = {}
+    for cat, names in stars.items():
+        pres = _presence_one(profile, names[0])
+        if len(names) > 1:
+            pres = _merge_presence(pres, _presence_one(profile, names[1]))
+        out[cat] = {
+            "气位": pres,
+            "无(宽,连余气亦无)": pres["合计"] == 0,
+            "无(严,无透无本)": (pres["透干"] == 0 and pres["本气"] == 0),
+            "无(仅无透干)": pres["透干"] == 0,
+        }
+    return out
+
+
 # ---------------------------------------------------------------- 汇总
 def analyze_static(chart):
     profile = build_profile(chart)
@@ -234,4 +335,5 @@ def analyze_static(chart):
         "mix": officer_mix(profile),
         "sha": seven_killings(chart, profile),
         "hints": pattern_hints(chart, profile),
+        "wu_star": wu_star_report(profile),
     }

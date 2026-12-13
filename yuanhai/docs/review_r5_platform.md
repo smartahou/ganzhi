@@ -136,7 +136,7 @@
 ```powershell
 python yuanhai/tools/audit_engine.py          # 47 项：原 20 + R5 扩展 27
 $env:YUANHAI_DATA_SOURCE='snapshot'; python yuanhai/tools/check_integration.py
-python yuanhai/tools/holdout_freeze.py r5    # 只读 r5/manifest.json，不读答案
+python yuanhai/tools/holdout_round_freeze.py r5    # 只读 r5/manifest.json，不读答案
 $env:YUANHAI_DATA_SOURCE='snapshot'; python yuanhai/server.py
 # http://127.0.0.1:8765/
 ```

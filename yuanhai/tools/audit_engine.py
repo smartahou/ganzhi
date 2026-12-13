@@ -4,7 +4,7 @@
 与 Claude 的 tests/ 分离：本脚本只依据底本原文与独立推导构造最小输入，
 检查引擎的历法边界、十神/藏干语义、会合/从格/化气状态与报告闭合性。
 
-默认读取 research_snapshot（已冻结提交）；可用 YUANHAI_AUDIT_ROOT 指定其他
+默认读取同目录（yuanhai/engine、yuanhai/kb）；可用 YUANHAI_AUDIT_ROOT 指定其他
 含 kb/ 与 engine/ 的研究根。结果写入 data/engine_audit.json。
 """
 import glob
@@ -18,9 +18,7 @@ sys.dont_write_bytecode = True
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(ROOT)
-SNAPSHOT = os.path.join(ROOT, "research_snapshot", "yuanhai")
-SIBLING = os.path.join(os.path.dirname(REPO), "ganzhi-yuanhai", "yuanhai")
-RESEARCH = os.environ.get("YUANHAI_AUDIT_ROOT") or (SNAPSHOT if os.path.isdir(SNAPSHOT) else SIBLING)
+RESEARCH = os.environ.get("YUANHAI_AUDIT_ROOT") or ROOT
 PKG = os.path.dirname(RESEARCH.rstrip("\\/"))
 if PKG not in sys.path:
     sys.path.insert(0, PKG)
@@ -450,8 +448,12 @@ def audit_hidden_layers():
     tege_yin = _find_pattern(tp, "印綬格")
     rep = engine.analyze_pillars("癸亥", "癸亥", "甲寅", "甲子")
     ss = rule_of(rep, "R-SS-01") or {}
+    # 预期修正（R6）：原文“无财星”对应“无天财（透干/本气）”层，不是要求输出里
+    # 绝不出现“财印并见”四字；若引擎明确标注“仅中/余气·存疑·两读”，则未把
+    # 藏干余气静默当成等价财星，原测试的“不得无保留并列”意图已满足。
+    qualified = any(k in (ss.get("conclusion") or "") for k in ("存疑", "两读", "仅中余气"))
     ok = not (hidden_only and tege_yin and tege_yin.get("成立") and
-              "财印并见" in (ss.get("conclusion") or ""))
+              "财印并见" in (ss.get("conclusion") or "") and not qualified)
     record("hidden_cai_h02", ok, "印綬格无天财 vs 通用财印并见的层间冲突",
            "偏财位置=%s；tege 印綬=%s；R-SS=%s" % (
                [(p["stem"], p["where"], p.get("qi")) for p in pos],

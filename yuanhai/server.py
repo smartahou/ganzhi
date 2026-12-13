@@ -26,13 +26,9 @@ sys.dont_write_bytecode = True
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(ROOT)
-# 并行开发约定：Claude 的独立 worktree 与本模块同级（可被环境变量覆盖）。
-SIBLING_ROOT = os.environ.get("YUANHAI_SIBLING_ROOT",
-                              os.path.join(os.path.dirname(REPO_ROOT), "ganzhi-yuanhai"))
-# 独立部署回退：tools/sync_research_snapshot.py 生成的只读快照（含 yuanhai/ 包结构）。
-SNAPSHOT_ROOT = os.path.join(ROOT, "research_snapshot")
-DATA_SOURCE = os.environ.get("YUANHAI_DATA_SOURCE", "live").strip().lower()
-PREFER_SNAPSHOT = DATA_SOURCE in ("snapshot", "stable", "dev")
+# R6 起平台与研究引擎合并在同一 main 分支、同一目录：yuanhai/engine 与平台并列。
+LOCAL_PKG_ROOT = REPO_ROOT
+sys.path.insert(0, LOCAL_PKG_ROOT)
 sys.path.insert(0, ROOT)
 try:
     import sxtwl
@@ -313,14 +309,8 @@ def try_claude(payload):
 # ---------- DeepSeek 协议 v1：报告引擎 / 知识库 / 样例 ----------
 
 def protocol_dir():
-    dirs = [os.environ.get("YUANHAI_PROTOCOL_DIR")]
-    if PREFER_SNAPSHOT:
-        dirs += [os.path.join(SNAPSHOT_ROOT, "yuanhai", "protocol"),
-                 os.path.join(SIBLING_ROOT, "yuanhai", "protocol")]
-    else:
-        dirs += [os.path.join(SIBLING_ROOT, "yuanhai", "protocol"),
-                 os.path.join(SNAPSHOT_ROOT, "yuanhai", "protocol")]
-    dirs.append(os.path.join(ROOT, "protocol"))
+    dirs = [os.environ.get("YUANHAI_PROTOCOL_DIR"),
+            os.path.join(ROOT, "protocol")]
     for d in dirs:
         if d and os.path.isdir(d):
             return d
@@ -328,13 +318,8 @@ def protocol_dir():
 
 
 def kb_dir():
-    dirs = [os.environ.get("YUANHAI_KB_DIR"), os.path.join(ROOT, "kb")]
-    if PREFER_SNAPSHOT:
-        dirs += [os.path.join(SNAPSHOT_ROOT, "yuanhai", "kb"),
-                 os.path.join(SIBLING_ROOT, "yuanhai", "kb")]
-    else:
-        dirs += [os.path.join(SIBLING_ROOT, "yuanhai", "kb"),
-                 os.path.join(SNAPSHOT_ROOT, "yuanhai", "kb")]
+    dirs = [os.environ.get("YUANHAI_KB_DIR"),
+            os.path.join(ROOT, "kb")]
     for d in dirs:
         if d and os.path.isdir(d):
             return d
@@ -586,9 +571,9 @@ def holdout_status():
     }
 
 
-def live_workspace_status():
-    """研究侧实时工作区状态；有未提交改动时提示当前 live 数据并非冻结版本。"""
-    repo = SIBLING_ROOT
+def workspace_status():
+    """当前 main 工作区状态；有未提交改动时提示平台读到的是开发态。"""
+    repo = REPO_ROOT
     if not os.path.exists(os.path.join(repo, ".git")):
         return {"available": False}
     try:
@@ -608,13 +593,11 @@ def live_workspace_status():
 
 
 def protocol_engine():
-    """加载 Claude 的 yuanhai.engine；只读取，不修改其工作区。"""
+    """加载同目录的 yuanhai.engine；只读取，不修改研究层。"""
     if _ENGINE["checked"]:
         return _ENGINE["module"]
     _ENGINE["checked"] = True
-    roots = [os.environ.get("YUANHAI_ENGINE_ROOT")]
-    roots += ([SNAPSHOT_ROOT, REPO_ROOT, SIBLING_ROOT] if PREFER_SNAPSHOT
-              else [REPO_ROOT, SIBLING_ROOT, SNAPSHOT_ROOT])
+    roots = [os.environ.get("YUANHAI_ENGINE_ROOT"), LOCAL_PKG_ROOT]
     for root in roots:
         if not root or not os.path.isdir(os.path.join(root, "yuanhai", "engine")):
             continue
@@ -812,14 +795,8 @@ def passage_map():
 def compare_data():
     """本地外部项目对照 + Claude 外部档案与理论分歧（只读）。"""
     base = load_json(os.path.join(ROOT, "data", "comparisons.json"), {}) or {}
-    claude_dirs = [os.environ.get("YUANHAI_COMPARISON_DIR")]
-    if PREFER_SNAPSHOT:
-        claude_dirs += [os.path.join(SNAPSHOT_ROOT, "yuanhai", "comparison"),
-                        os.path.join(SIBLING_ROOT, "yuanhai", "comparison")]
-    else:
-        claude_dirs += [os.path.join(SIBLING_ROOT, "yuanhai", "comparison"),
-                        os.path.join(SNAPSHOT_ROOT, "yuanhai", "comparison")]
-    claude_dirs.append(os.path.join(ROOT, "comparison"))
+    claude_dirs = [os.environ.get("YUANHAI_COMPARISON_DIR"),
+                   os.path.join(ROOT, "comparison")]
     comparison_dir = next((d for d in claude_dirs if d and os.path.isdir(d)), None)
     claude = {"externals": [], "divergences": [], "schema": None,
               "updated": None, "paths": []}
@@ -844,8 +821,8 @@ def compare_data():
     # 兼容旧版 comparisons.json 合并（若存在）
     legacy_path = None
     for p in (os.environ.get("YUANHAI_COMPARE_FILE"),
-              os.path.join(SIBLING_ROOT, "yuanhai", "comparisons", "comparisons.json"),
-              os.path.join(SIBLING_ROOT, "yuanhai", "protocol", "comparisons.json"),
+              os.path.join(ROOT, "comparison", "comparisons.json"),
+              os.path.join(ROOT, "protocol", "comparisons.json"),
               os.path.join(ROOT, "data", "comparisons_claude.json")):
         if p and os.path.exists(p):
             legacy_path = p
@@ -935,8 +912,7 @@ def versions_data():
                 "rule_ids": rule_ids,
                 "root": _ENGINE.get("root"),
                 "kb_batch": _ENGINE.get("kb_batch"),
-                "source": ("snapshot" if _ENGINE.get("root") and
-                           is_under(_ENGINE.get("root"), SNAPSHOT_ROOT) else "live"),
+                "source": "local",
                 "audit": engine_kb_audit(idx),
             },
             "kb": {
@@ -976,12 +952,10 @@ def versions_data():
         "holdout": holdout_status(),
         "checkpoint": {
             "mode": "read-only",
-            "sibling_root": SIBLING_ROOT,
-            "snapshot_root": SNAPSHOT_ROOT,
+            "main_root": REPO_ROOT,
             "kb_dir": kb_dir(),
-            "data_source": ("snapshot" if kb_dir() and is_under(kb_dir(), SNAPSHOT_ROOT)
-                            else "live"),
-            "snapshot": load_json(os.path.join(SNAPSHOT_ROOT, "SOURCE.json")),
+            "data_source": "local",
+            "workspace": workspace_status(),
         },
     }
 
@@ -992,18 +966,16 @@ def version_lock():
     eng = protocol_engine()
     rules, rule_ids = engine_rule_info(eng) if eng else (0, [])
     sample = None
-    for d in (protocol_dir(), os.path.join(ROOT, "protocol"),
-              os.path.join(SNAPSHOT_ROOT, "yuanhai", "protocol")):
+    for d in (protocol_dir(), os.path.join(ROOT, "protocol")):
         p = os.path.join(d, "sample_report.json") if d else None
         if p and os.path.exists(p):
             sample = p
             break
-    snap = load_json(os.path.join(SNAPSHOT_ROOT, "SOURCE.json"), {}) or {}
     kb = {}
     if idx:
         case_file = os.path.join(idx["dir"], "cases", "cases.json")
         kb = {
-            "source": "snapshot" if is_under(idx["dir"], SNAPSHOT_ROOT) else "live",
+            "source": "local",
             "chapters": len(idx["chapters"]),
             "passages": len(idx["passages"]),
             "algorithms": len(idx["algorithms"]),
@@ -1014,9 +986,8 @@ def version_lock():
             "integrity": {"degraded": bool(idx.get("errors")),
                           "errors": idx.get("errors", [])},
         }
-    snap_src = snap.get("source") or {}
     return {
-        "schema": "yuanhai-platform-lock/1",
+        "schema": "yuanhai-platform-lock/2",
         "generated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "protocol": {"version": "v1.1", "sample_sha256": file_sha256(sample)},
         "engine": {
@@ -1024,17 +995,10 @@ def version_lock():
             "rules": rules,
             "rule_ids": rule_ids,
             "kb_batch": _ENGINE.get("kb_batch"),
-            "source": ("snapshot" if _ENGINE.get("root") and
-                       is_under(_ENGINE.get("root"), SNAPSHOT_ROOT) else "live"),
+            "source": "local",
         },
         "kb": kb,
-        "snapshot": {
-            "generated": snap.get("generated"),
-            "stability": snap.get("stability"),
-            "git_branch": snap_src.get("git_branch"),
-            "git_commit": snap_src.get("git_commit"),
-            "stability_reasons": snap.get("stability_reasons", []),
-        } if snap else None,
+        "workspace": workspace_status(),
     }
 
 
@@ -1201,12 +1165,12 @@ def platform_stats():
             "rules": rule_count,
             "rule_ids": rule_ids,
             "kb_batch": _ENGINE.get("kb_batch"),
+            "source": "local",
             "audit": engine_kb_audit(idx),
         },
         "protocol": {"version": "v1.1", "samples": 2},
-        "data_source": ("snapshot" if idx and is_under(idx["dir"], SNAPSHOT_ROOT) else "live"),
-        "snapshot": load_json(os.path.join(SNAPSHOT_ROOT, "SOURCE.json")),
-        "live": live_workspace_status(),
+        "data_source": "local",
+        "workspace": workspace_status(),
         "holdout": holdout_status(),
         "cases": kb_cases,
     }

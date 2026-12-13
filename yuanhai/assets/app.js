@@ -381,11 +381,8 @@ function dataHealthIssues(st = state.stats) {
   if (research.coverage && research.coverage.consistent === false) {
     issues.push(`coverage 声明 ${research.coverage.declared_studied ?? "—"} 已研究 / ${research.coverage.declared_passages ?? "—"} 记录 / ${research.coverage.declared_algorithms ?? "—"} 算法 / ${research.coverage.declared_cases ?? "—"} 命例，实际 ${research.coverage.actual_studied ?? "—"} / ${research.coverage.actual_passages ?? "—"} / ${research.coverage.actual_algorithms ?? "—"} / ${research.coverage.actual_cases ?? "—"}`);
   }
-  if (st?.live?.dirty) {
-    issues.push(`研究侧工作区 ${st.live.branch || ""} ${st.live.commit || ""} 有 ${st.live.changed?.length || 0} 个未提交改动；当前 live 数据为开发态，不代表稳定提交`);
-  }
-  if (st?.snapshot?.stability === "dev") {
-    issues.push(`快照为开发态：${st.snapshot.stability_reasons?.[0] || "未通过稳定门禁"}`);
+  if (st?.workspace?.dirty) {
+    issues.push(`当前工作区 ${st.workspace.branch || ""} ${st.workspace.commit || ""} 有 ${st.workspace.changed?.length || 0} 个未提交改动；报告为开发态`);
   }
   return issues;
 }
@@ -1175,7 +1172,7 @@ function renderProgress() {
     ...dataHealthIssues(st),
     "格局、旺衰、岁运的显示范围以引擎当前实际规则为准",
     "外部算法未纳入统一对照运行器",
-    st.snapshot ? `研究快照：${st.snapshot.stability === "stable" ? "稳定" : "开发态"} · ${st.snapshot.generated || "—"}` : "尚无研究快照",
+    st.workspace ? `工作区：${st.workspace.branch || "—"} ${st.workspace.commit || "—"}${st.workspace.dirty ? "（有未提交改动）" : ""}` : "尚未取得工作区状态",
   ];
   const researchPct = Math.round((researched / Math.max(1, research.chapters)) * 100);
   const audit = st.engine?.audit || {};
@@ -1366,8 +1363,7 @@ async function generateReportFromChart() {
     if (!res.ok) throw new Error(obj.error || `API ${res.status}`);
     state.report = obj;
     state.reportStale = false;
-    state.reportSource = obj.platform?.kb?.source === "snapshot"
-      ? "快照数据 · 当前引擎" : "实时引擎 · 当前排盘";
+    state.reportSource = "实时引擎 · 当前排盘";
     state.reportFilter = "all";
     archiveReport(obj, state.reportSource, true);
   } catch (e) {
@@ -1815,7 +1811,7 @@ function renderReportBody(r) {
 function renderPlatformLock(lock) {
   if (!lock) return "";
   const kb = lock.kb || {};
-  const snap = lock.snapshot;
+  const ws = lock.workspace;
   return `<details class="fold" style="margin-top:10px">
     <summary>版本锁定 · 引擎 ${esc(lock.engine?.rules ?? "—")} 规则 · KB ${esc(kb.passages ?? "—")} 记录 · 协议 ${esc(lock.protocol?.version || "—")}</summary>
     <div class="kv-grid small" style="margin-top:8px">
@@ -1824,10 +1820,9 @@ function renderPlatformLock(lock) {
       <div><span>chapters sha</span><strong class="mono">${esc(kb.chapters_sha256 || "—")}</strong></div>
       <div><span>coverage sha</span><strong class="mono">${esc(kb.coverage_sha256 || "—")}</strong></div>
       <div><span>协议样例 sha</span><strong class="mono">${esc(lock.protocol?.sample_sha256 || "—")}</strong></div>
-      <div><span>快照</span><strong>${snap ? `${esc(snap.stability || "—")} · ${esc(snap.git_commit || "—")}` : "无"}</strong></div>
+      <div><span>工作区</span><strong>${ws ? `${esc(ws.branch || "—")} ${esc(ws.commit || "—")}` : "—"}</strong></div>
     </div>
     ${kb.integrity?.degraded ? `<p class="small muted" style="margin:6px 0 0">数据完整性：${(kb.integrity.errors || []).map(esc).join("、")} 未载入；本报告仅使用已解析数据。</p>` : ""}
-    ${snap?.stability_reasons?.length ? `<p class="small muted" style="margin:6px 0 0">快照未稳定：${snap.stability_reasons.map(esc).join("；")}</p>` : ""}
     <p class="small muted" style="margin:6px 0 0">报告指纹基于输入、引擎版本与规则状态；以上 SHA 用于定位生成时的 KB 与协议版本。</p>
   </details>`;
 }
@@ -2627,15 +2622,14 @@ function renderCompareVersions(c) {
   const researched = research.studied ?? Object.entries(research.by_status || {})
     .filter(([k]) => ["已算法化", "部分算法化", "已研究"].includes(k))
     .reduce((n, [, val]) => n + val, 0);
-  const snap = st.snapshot || null;
-  const stability = snap?.stability === "stable" ? "稳定快照" : snap ? "开发快照" : "未生成";
+  const ws = st.workspace || null;
   const rows = [
-    ["引擎", "yuanhai-subping"],
+    ["引擎", "yuanhai（main 同目录）"],
     ["版本", st.engine?.version || cur.version || "—"],
     ["KB 批次", st.engine?.kb_batch || cur.kb_batch || "—"],
     ["协议", st.protocol?.version ? `DeepSeek 接口协议 ${st.protocol.version}` : (cur.protocol || "—")],
-    ["数据来源", st.data_source === "snapshot" ? `只读快照 · ${stability}` : `实时开发版 · 快照 ${stability}`],
-    ["快照时间", snap?.generated || "—"],
+    ["数据来源", ws ? `本地 main · ${ws.branch || "—"} ${ws.commit || "—"}${ws.dirty ? " · 开发态" : ""}` : "本地 main"],
+    ["工作区", ws?.dirty ? "有未提交改动" : "已提交/干净"],
     ["规则", st.engine?.rules ?? cur.rules ?? "—"],
     ["研究层算法", research.algorithms ?? cur.algorithms ?? "—"],
     ["原典命例", research.cases ?? cur.cases ?? "—"],
@@ -2650,18 +2644,6 @@ function renderCompareVersions(c) {
       ${research.integrity?.degraded ? `<p class="small" style="margin:8px 0 0">KB 完整性：${(research.integrity.errors || []).map(esc).join("、")} 未载入；以上计数仅按已解析数据。</p>` : ""}
       ${research.coverage && research.coverage.consistent === false ? `<p class="small" style="margin:6px 0 0">覆盖口径滞后：coverage 声明 ${esc(research.coverage.declared_studied ?? "—")} 已研究 / ${esc(research.coverage.declared_passages ?? "—")} 记录 / ${esc(research.coverage.declared_algorithms ?? "—")} 算法，实际 ${esc(research.studied ?? "—")} / ${esc(research.passages ?? "—")} / ${esc(research.algorithms ?? "—")}；页面以实际数据为准。</p>` : ""}
     </section>
-    ${snap ? `<section class="panel" style="margin-top:16px">
-      <div class="panel-head"><div class="panel-title">研究数据快照</div><span class="panel-note"><span class="chip ${snap.stability === "stable" ? "jade" : "gold"}">${esc(stability)}</span> · ${esc(snap.generated || "—")}</span></div>
-      <div class="kv-grid" style="margin-top:8px">
-        <div><span>来源</span><strong>${esc(snap.source?.label || "—")}</strong></div>
-        <div><span>分支 / 提交</span><strong>${esc(snap.source?.git_branch || "—")} · ${esc(snap.source?.git_commit || "—")}</strong></div>
-        <div><span>引擎</span><strong>${esc(snap.engine?.version || "—")} · ${esc(snap.engine?.rules ?? "—")} 规则</strong></div>
-        <div><span>数据</span><strong>${esc(`${snap.counts?.chapters ?? "—"} 篇 / ${snap.counts?.passages ?? "—"} 记录 / ${snap.counts?.algorithms ?? "—"} 算法 / ${snap.counts?.cases ?? "—"} 命例`)}</strong></div>
-      </div>
-      ${(snap.stability_reasons || []).length ? `<p class="small" style="margin-top:8px">未稳定原因：${snap.stability_reasons.map(esc).join("；")}</p>` : ""}
-      ${(snap.skipped || []).length ? `<p class="small muted" style="margin-top:8px">同步跳过：${snap.skipped.map((x) => `${esc(x.file)}（${esc(x.error)}）`).join("；")}</p>` : ""}
-      <p class="small muted" style="margin:6px 0 0">${esc(snap.note || "")}</p>
-    </section>` : ""}
     <section class="panel" style="margin-top:16px">
       <div class="panel-head"><div class="panel-title">版本快照与算法变化</div><span class="panel-note">${(v.snapshots || []).length} 快照 · ${(v.changes || []).length} 变化</span></div>
       ${(v.snapshots || []).length || (v.changes || []).length ? `

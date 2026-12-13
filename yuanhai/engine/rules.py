@@ -541,8 +541,11 @@ def rule_cong_ge(chart):
     for z in res.get("专旺候选", []):
         checks.append({"desc": "专旺候选：" + z["格"], "result": "{}；成局={}".format(
             z["局"], z["成立"]), "evidence": z["evidence"]})
+    for ge, st in res.get("从格三态", {}).items():
+        checks.append({"desc": "从格三态：" + ge, "result": "{}（{}）".format(st["状态"], st["因"]),
+                       "evidence": "YH-P-078/092"})
     for p in res["破格项"]:
-        checks.append({"desc": "破格：" + p["项"], "result": p["判"], "evidence": p["evidence"]})
+        checks.append({"desc": "破格：" + p.get("格", "") + "·" + p["项"], "result": p["判"], "evidence": p["evidence"]})
     for p in res.get("专旺破格项", []):
         checks.append({"desc": "专旺破格：" + p["格"] + "·" + p["项"], "result": p["判"], "evidence": p["evidence"]})
     triggered = bool(res["从格候选"]) or bool(res.get("专旺候选")) or bool(res["破格项"])
@@ -689,7 +692,20 @@ def rule_heju(chart, extra_zhi=None):
         checks.append({"desc": "会局关系", "result": "；".join(
             "{}({})".format(x["局"], x["关系"]) for x in hj["会局关系"]), "evidence": "YH-P-085"})
     triggered = len(checks) > 0
-    concl = "刑冲会合：{}。".format("；".join(c["desc"] for c in checks) or "无")
+    # 结论须反映「成局/受破」真实状态，不可仅列 desc（旧版把受破局笼统称『结成局』，属状态传递缺陷）
+    parts = []
+    for s in hj["三合"] + hj["三会"]:
+        tail = "成局" if s.get("成局", True) else "成局受破({})".format(s.get("受破", "被冲"))
+        parts.append("{}{}·{}".format(s["局"], s["五行"], tail))
+    if hj["六合"]:
+        parts.append("六合：" + "、".join(x["合"] for x in hj["六合"]))
+    if hj["六冲"]:
+        parts.append("六冲：" + "、".join(x["冲"] for x in hj["六冲"]))
+    if hj["三刑"]:
+        parts.append("三刑：" + "、".join(x["刑"] for x in hj["三刑"]))
+    if hj["六害"]:
+        parts.append("六害：" + "、".join(x["害"] for x in hj["六害"]))
+    concl = "刑冲会合：{}。".format("；".join(parts) or "无")
     return _trace(
         "R-HJ-01", "刑冲会合判据（明本卷一·卷五）",
         ["YH-A-025"], ["YH-P-085", "YH-P-091", "YH-P-092"],

@@ -49,16 +49,22 @@ def locate_day_shensha(pillars, chart=None):
     if hour_gz in JIN_SHEN_TIME:
         _add("金神", hour_gz, "YH-P-031", "癸酉/己巳/乙丑（时柱论）；喜火制、忌水")
 
-    # 互忌：日德/日贵 忌见魁罡（同一命局内日柱为德/贵，别柱见魁罡？原文指会合加临）
+    # 互忌：日德/日贵 忌见魁罡。
+    # R6 修复：原实现只看「别柱」之魁罡，漏了「日柱本身既为日德/日贵又属魁罡」之同柱互忌
+    #   （庚辰既在日德又在魁罡，戊辰属日德；旧代码 kg_in_chart 变量算出却从未使用）。
     mutual = []
     day_is_de = day_gz in DAY_DE
     day_is_gui = day_gz in DAY_GUI
+    day_is_kg = day_gz in KUI_GANG
     other_gz = [_gz(p) for p in pillars if p["position"] != "日"]
-    kg_in_chart = [gz for gz in other_gz if gz in KUI_GANG] or (["(日)"] if day_gz in KUI_GANG and (day_is_de or day_is_gui) else [])
-    if day_is_de and any(gz in KUI_GANG for gz in other_gz):
-        mutual.append("日德见魁罡（化成杀曜，大忌）")
-    if day_is_gui and any(gz in KUI_GANG for gz in other_gz):
-        mutual.append("日贵见魁罡（加会不要魁罡）")
+    kg_other = [gz for gz in other_gz if gz in KUI_GANG]
+    # 日德忌魁罡（含日柱同株庚辰之两属，及别柱见魁罡）
+    if day_is_de and (day_is_kg or kg_other):
+        where = "日柱同属魁罡" if day_is_kg else "别柱见魁罡：" + "、".join(kg_other)
+        mutual.append("日德见魁罡（化成杀曜，大忌；{}）".format(where))
+    # 日贵忌魁罡（日贵四日丁酉/丁亥/癸巳/癸卯与魁罡无交集，仅别柱加会）
+    if day_is_gui and kg_other:
+        mutual.append("日贵见魁罡（加会不要魁罡；别柱见" + "、".join(kg_other) + "）")
 
     # 金神火/水倾向（仅当命中金神）
     jin_note = None

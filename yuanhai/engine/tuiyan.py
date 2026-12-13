@@ -121,14 +121,31 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None):
     for c in tp["候选"]:
         ge_cands.append({"格候选": "特格：{}{}".format(c["格"], "" if c["成立"] else "（破）"),
                          "源": "喜忌篇/内十八格"})
+    # 格局竞争标记（F11）：化气真化 与 从格（成立/破格主凶）并存时，须先辨『日干合化成格』
+    # 与『弃命相从』之别，不可简单叠加；此处显式并列，不强行归一。
+    from . import huagi
+    hg = huagi.huagi_profile(chart)
+    zhen_hua = [c for c in hg["化气候选"] if c.get("真化候选")]
+    cong_active = (cong["从格候选"] or [s for s in cong.get("从格三态", {}).values()
+                                       if s["状态"] == "破格主凶"])
+    ge_conflicts = []
+    if zhen_hua and cong_active:
+        ge_conflicts.append("格局竞争：化气真化（{}）与从格/弃命并存，须先辨合化成格 vs 弃命相从".format(
+            "、".join(c["合"] for c in zhen_hua)))
+    if len(cong.get("从格候选", [])) >= 2:
+        ge_conflicts.append("从财/从杀并列候选，须以月令司权与制化再裁")
     steps.append(_step(
         "取格候选", "月令与透干、会局给出哪些格局候选？",
         [_basis("YH-P-047", "官星要纯粹，正偏杂乱反无情；露官藏杀方为福，露杀藏官是祸胎。"),
          _basis("YH-P-066", "八字得局失垣，平生不遇；四柱归垣得令，早岁轩昂。")],
-        {"格候选集": ge_cands, "说明": "多候选并列，非唯一格"},
+        {"格候选集": ge_cands, "说明": "多候选并列，非唯一格",
+         "格局竞争": ge_conflicts or "未见化气/从格正面冲突"},
         "月令本气 + 藏干透出（元有）+ 会局；得局与得垣分算",
-        ["格可去留变通（去杀留官/去官留杀）", "成局≠得令（得局失垣）"], "岁运可令格由成转破或由破转成",
-        "原文（多候选，具体格名归属并列）"))
+        ["格可去留变通（去杀留官/去官留杀）", "成局≠得令（得局失垣）",
+         "化气真化与从格并存时并列不叠加（见格局竞争）"],
+        "岁运可令格由成转破或由破转成",
+        "原文（多候选，具体格名归属并列）",
+        alternatives=ge_conflicts))
 
     # ---- S6 成格/破格 ----
     ys = rules.rule_yongshen_guard(chart)
