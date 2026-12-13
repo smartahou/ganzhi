@@ -55,11 +55,25 @@ class TestCong(unittest.TestCase):
         sha = [c for c in r["从格候选"] if c["格"] == "弃命从杀格"]
         self.assertTrue(sha and sha[0]["成立"])
 
-    def test_you_gen_breaks_cong(self):
-        # 戊日，寅巳藏戊为根 -> 不从
+    def test_you_gen_ordinary_no_popo(self):
+        # F2 回归：戊日 寅巳藏戊为根，但官杀/财并不旺（无会局、成势不足），
+        # 属普通有根命局 -> 不得输出「从格破格主凶」，也不得列入任何从格背景。
         r = congrong.cong_ge(ch(["庚子", "戊寅", "戊子", "丁巳"]))
         self.assertFalse(r["无根判定"]["无根"])
-        self.assertTrue(any("命逢根气" in p["项"] for p in r["破格项"]))
+        self.assertFalse(r["从格候选"])
+        self.assertFalse(any("命逢根气" in p["项"] for p in r["破格项"]),
+                         "普通有根命盘不应输出从格破格主凶")
+        self.assertEqual(r["从格三态"]["从杀"]["状态"], "不成立")
+
+    def test_siha_cong_with_root_is_popo(self):
+        # 似从而有根：乙日 巳酉丑会官杀成局、无冲，时支辰藏乙为日主根 ->
+        # 官杀旺而日主有根，方为原文「命逢根气，命殞无猜」之破格主凶候。
+        r = congrong.cong_ge(ch(["乙巳", "己酉", "乙丑", "庚辰"]))
+        self.assertTrue(r["会局"]["会官杀_成局"], "巳酉丑应成会官杀局")
+        self.assertFalse(r["无根判定"]["无根"], "辰藏乙应为日主之根")
+        self.assertTrue(any("命逢根气" in p["项"] for p in r["破格项"]),
+                        "似从而有根应输出破格主凶")
+        self.assertEqual(r["从格三态"]["从杀"]["状态"], "破格主凶")
 
     def test_cong_sha_broken_huiju_labeled_chengshi(self):
         # 乙日 巳酉丑(会官杀)受亥冲(巳)未成局；官杀3见成势、无透食伤/印。强制无根后，

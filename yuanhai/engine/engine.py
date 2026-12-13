@@ -17,7 +17,7 @@ from . import paipan
 from . import rules
 from . import shishen_profile
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 def analyze_pillars(year_gz, month_gz, day_gz, hour_gz, gender="M", name=None,
