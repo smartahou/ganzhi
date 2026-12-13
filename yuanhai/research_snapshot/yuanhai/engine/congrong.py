@@ -1,64 +1,142 @@
 # -*- coding: utf-8 -*-
-"""从格弃命条件（YH-A-023，依据 YH-P-077、YH-P-078、YH-P-080）。
+"""从格与专旺格（YH-A-029，依据 M 卷五「外十八格」「弃命从财/从杀」、YH-P-078/080）。
 
-依据《身弱论》《弃命从杀论》《五行生克赋》：
-- 从格成立：日主无根（无本气根、无印/比生扶）且弃命相从；
-- 必须“会财/会杀”（财/杀成会局），否则不入从格；
-- 从财忌杀、从杀喜财；命逢根气则格破主凶（命殞无猜）。
-合局判据（会财/会杀）部分缺失（见 YH-P-001），以十神数量作近似并标‘待补’，不强行给确定从格。
+本版据明万历本卷五修正 R3 过强读法：
+- 弃命从财：『财神极旺、四柱无依则舍而从之』——**不限于三合**，财旺成势（财极旺/财库多）亦可；
+  三合/三会财局为其中一种充分形态，非普遍必要条件。
+- 弃命从杀：『官杀（金局）太盛、又无制杀、身主无气则从』，忌日主有根及比肩；
+  会局(三合/三会)为充分形态之一，官杀太盛成势亦可。
+- 专旺五格：炎上(丙丁火局)、润下(壬癸水局)、从革(庚辛金局)、稼穑(戊己辰戌丑未全)、
+  曲直(甲乙木局)，以同类三合或三会全为成立、忌官杀财冲。
+
+纪律：『会局』为充分非普遍必要；半合/拱合不判成局；结果均为候选，不落最终吉凶。
 """
-from . import shishen_profile, heju
+from . import shishen_profile, heju, relations
 
 
 def _n(profile, name):
+    alias = {"七杀": "偏官", "倒食": "偏印", "枭神": "偏印"}
+    name = alias.get(name, name)
     return profile["counts"].get(name, {}).get("total", 0)
 
 
+ZHUANWANG_NAME = {"火": "炎上格", "水": "润下格", "金": "从革格", "木": "曲直格", "土": "稼穑格"}
+
+
+def _zhuangwang(chart, hj, profile):
+    """专旺格候选：同类三合/三会全（日主与局五行相同），土取辰戌丑未全。"""
+    dm_elem = relations.ELEM_OF_GAN[chart["day_master"]["stem"]]
+    zhi = [p["branch"] for p in chart["pillars"]]
+    out = []
+    # 三合/三会同类且成局
+    for s in hj["三合"] + hj["三会"]:
+        if s["五行"] == dm_elem:
+            out.append({"格": ZHUANWANG_NAME[dm_elem], "局": s["局"],
+                        "成局": s.get("成局", True), "受破": s.get("受破", ""),
+                        "成立": bool(s.get("成局", True)), "evidence": "YH-P-092"})
+    # 稼穑：戊己日见辰戌丑未全（土无三合）
+    if dm_elem == "土" and all(b in zhi for b in ("辰", "戌", "丑", "未")):
+        out.append({"格": "稼穑格", "局": "辰戌丑未全", "成局": True, "受破": "",
+                    "成立": True, "evidence": "YH-P-092"})
+    # 去重
+    seen, uniq = set(), []
+    for x in out:
+        if x["格"] not in seen:
+            seen.add(x["格"]); uniq.append(x)
+    return uniq
+
+
 def cong_ge(chart, day_root_counts=None):
-    """day_root_counts: 可选，日主根气计数（藏干本气/禄、印比生扶）判定‘无根’；
-    未提供时用印比偏少近似并标‘启发式’。会财/会杀据明本卷一三合局判据（heju）实测。"""
+    """day_root_counts: 可选，外部日主根气计数；未提供时以『地支藏干同我之根』自动判定。"""
     profile = shishen_profile.build_profile(chart)
+    dm_elem = relations.ELEM_OF_GAN[chart["day_master"]["stem"]]
     yin = _n(profile, "正印") + _n(profile, "偏印")
     bijie = _n(profile, "比肩") + _n(profile, "劫财")
     cai = _n(profile, "正财") + _n(profile, "偏财")
-    sha = _n(profile, "七杀")
+    sha = _n(profile, "偏官")
     guan = _n(profile, "正官")
-    shishang = _n(profile, "食神") + _n(profile, "伤官")
 
-    shengfu = yin + bijie  # 生扶（印+比劫）
-    wugen = shengfu == 0
-    root_basis = "藏干根气计数" if day_root_counts is not None else "启发式（印比=0近似无根）"
+    shengfu = yin + bijie
+    # 日主之『根』：地支藏干中含『同我五行』者（比劫本中余气皆可为根，如戊见寅巳之戊、乙见辰之乙）；
+    # 异我之印（如乙见丑中之癸）不计为根。无根方论从。
+    root_branches = []
+    for p in chart["pillars"]:
+        if any(relations.ELEM_OF_GAN[h["stem"]] == dm_elem for h in p["hidden"]):
+            root_branches.append(p["branch"])
+    wugen = len(root_branches) == 0
+    root_basis = "地支藏干同我根计数" if day_root_counts is None else "外部根气计数"
     if day_root_counts is not None:
         wugen = day_root_counts == 0
+    can_root = len(root_branches) > 0
 
     hj = heju.heju_profile(chart)
     hui_cai = hj["会财"]
     hui_sha = hj["会官杀"]
 
+    pillars = chart["pillars"]
+    sheng_e = relations.SHENG[dm_elem]
+    yin_e = next(k for k, v in relations.SHENG.items() if v == dm_elem)
+    zhisha_stems = [p["stem"] for i, p in enumerate(pillars)
+                    if i != 2 and relations.ELEM_OF_GAN[p["stem"]] in (sheng_e, yin_e)]
+    wuzhi_sha = len(zhisha_stems) == 0
+
     candidates = []
     unmet = []
     if wugen:
-        if cai > 0 and cai >= sha and cai >= guan:
-            candidates.append({"格": "弃命从财格", "会财": "成会" if hui_cai else "未会财（未入从格）",
-                               "忌喜": "从财忌杀", "成立": hui_cai, "evidence": "YH-P-078"})
-            if not hui_cai:
-                unmet.append("弃命从财须要会财，本命未见财局，未入从格")
-        if sha > 0 and sha >= cai:
-            candidates.append({"格": "弃命从杀格", "会杀": "成会" if hui_sha else "未会杀（未入从格）",
-                               "忌喜": "从杀喜财", "成立": hui_sha, "evidence": "YH-P-078"})
-            if not hui_sha:
-                unmet.append("弃命从杀须要会杀，本命未见官杀局，未入从格")
+        # 从杀：官杀会局或成势，且无制杀
+        sha_you = hui_sha or (sha + guan) >= 3
+        cai_you = hui_cai or cai >= 3
+        if (sha + guan) > 0:
+            if sha_you and wuzhi_sha:
+                candidates.append({"格": "弃命从杀格",
+                                   "会杀": "会官杀局" if hui_sha else "官杀成势",
+                                   "制杀": "无透干食伤/印制杀",
+                                   "成立": True,
+                                   "忌喜": "从杀喜财，忌日主有根及比肩",
+                                   "evidence": "YH-P-092 / YH-P-078"})
+            elif not wuzhi_sha:
+                unmet.append("从杀虽官杀旺，但透干有食伤/印制化，未入从格")
+            elif not sha_you:
+                unmet.append("从杀须官杀会局或太盛，本命官杀势不足，未入从格")
+        # 从财：财旺成势/会财，且无官杀会局（会杀则格归从杀）
+        if cai > 0:
+            if cai_you and not hui_sha:
+                candidates.append({"格": "弃命从财格",
+                                   "会财": "会财局" if hui_cai else "财旺成势",
+                                   "成立": True,
+                                   "忌喜": "从财忌杀", "evidence": "YH-P-092 / YH-P-078"})
+            elif hui_sha:
+                unmet.append("本命官杀会局，格归从杀，不入从财")
+            elif not cai_you:
+                unmet.append("从财须财神极旺（会局或财旺成势），本命财势不足，未入从格")
+        # 财杀两旺并列提示
+        if len(candidates) >= 2:
+            unmet.append("财杀两旺，从财/从杀并列候选，须以月令司权与制化再裁")
+
+    zhuangwang = _zhuangwang(chart, hj, profile)
+    zw_popo = []
+    for z in zhuangwang:
+        # 忌官杀财冲：见官杀或财则破格
+        if (sha + guan) > 0:
+            zw_popo.append({"格": z["格"], "项": "见官杀", "判": "破格（专旺忌官杀）", "evidence": "YH-P-092"})
+        if cai > 0:
+            zw_popo.append({"格": z["格"], "项": "见财", "判": "专旺忌财（须辨护格）", "evidence": "YH-P-092"})
+        if not z.get("成局", True):
+            zw_popo.append({"格": z["格"], "项": "局受冲破", "判": "成局受破", "evidence": "YH-P-092"})
+
     popo = []
-    if shengfu > 0 or (day_root_counts is not None and day_root_counts > 0):
-        popo.append({"项": "命逢根气", "判": "从格破格主凶（命殞无猜候选）", "evidence": "YH-P-078"})
+    if can_root:
+        popo.append({"项": "命逢根气（日主藏干根）", "判": "从格破格主凶（命殞无猜候选）", "evidence": "YH-P-078"})
 
     return {
         "日主": chart.get("day") if isinstance(chart, dict) else None,
-        "无根判定": {"无根": wugen, "依据": root_basis, "生扶计数": shengfu},
-        "从格候选": candidates,
+        "无根判定": {"无根": wugen, "依据": root_basis, "生扶计数": shengfu,
+                     "本气根支": root_branches},
+        "从格候选": candidates,        "专旺候选": zhuangwang,
+        "专旺破格项": zw_popo,
         "未成会项": unmet,
-        "会局": {"三合": hj["三合"], "会财": hui_cai, "会官杀": hui_sha},
+        "会局": {"三合": hj["三合"], "三会": hj["三会"], "会财": hui_cai, "会官杀": hui_sha},
         "破格项": popo,
         "背景": "五行贵在中和；过寒/太过为背景，不作独立规则（YH-P-080）",
-        "note": "会财/会杀据明本卷一三合局实测（三字全为准）；无根未提供根气计数时为启发式。",
+        "note": "据 M 卷五：会财/会杀为充分非普遍必要（财旺/杀盛成势亦可从）；半合不判成局；结果为候选。",
     }

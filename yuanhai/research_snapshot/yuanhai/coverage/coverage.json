@@ -1,34 +1,28 @@
 {
   "meta": {
-    "generated_by": "yuanhai/tools/verify_coverage.py",
+    "generated_by": "yuanhai/tools/gen_coverage.py",
     "edition": "A (zh.wikisource oldid=2593607)",
-    "note": "按唯一篇章 ID 计算。研究记录数（passage_records）与唯一篇章数（total_chapters）分列，避免混计；篇章状态以其自有 passage 记录的 status 为准，无记录者为未研究。"
+    "updated": "2026-12-10",
+    "note": "覆盖率=已研究/已算法化/部分算法化 占全部篇目。"
   },
   "summary": {
-    "total_chapters": 86,
-    "passage_records": 56,
-    "unique_chapters_studied": 56,
-    "fully_algorithmized_chapters": 15,
-    "partially_algorithmized_chapters": 35,
-    "studied_not_algorithmized_chapters": 2,
-    "disputed_chapters": 1,
-    "not_algorithmizable_chapters": 2,
-    "studied_but_not_algorithmized_chapters": 1,
-    "unstudied_chapters": 30,
-    "algorithm_specs": 25,
-    "algorithm_specs_counted_twice": 0,
+    "total_chapters": 95,
+    "studied": 19,
+    "algorithmized": 8,
+    "partially_algorithmized": 10,
+    "disputed": 1,
+    "unstudied": 75,
+    "coverage_ratio": 0.2,
+    "passage_records": 65,
+    "algorithm_specs": 29,
     "cases": 18,
-    "passage_records_over_unique_chapters": "56/86",
-    "coverage_ratio_by_chapter": 0.651
-  },
-  "status_counts": {
-    "已算法化": 15,
-    "部分算法化": 35,
-    "已研究": 2,
-    "争议": 1,
-    "暂不可算法化": 2,
-    "未算法化": 1,
-    "未研究": 30
+    "status_counts": {
+      "已算法化": 8,
+      "争议": 1,
+      "已研究": 1,
+      "部分算法化": 10,
+      "未研究": 75
+    }
   },
   "by_status": {
     "已算法化": [
@@ -38,21 +32,34 @@
       "YH-P-004",
       "YH-P-006",
       "YH-P-007",
-      "YH-P-022",
-      "YH-P-025",
       "YH-P-026",
-      "YH-P-027",
-      "YH-P-028",
-      "YH-P-029",
-      "YH-P-030",
-      "YH-P-031",
-      "YH-P-085"
+      "YH-P-094"
+    ],
+    "争议": [
+      "YH-P-001"
+    ],
+    "已研究": [
+      "YH-P-005"
     ],
     "部分算法化": [
       "YH-P-008",
+      "YH-P-085",
+      "YH-P-086",
+      "YH-P-087",
+      "YH-P-088",
+      "YH-P-089",
+      "YH-P-090",
+      "YH-P-091",
+      "YH-P-092",
+      "YH-P-093"
+    ],
+    "未研究": [
       "YH-P-009",
       "YH-P-010",
+      "YH-P-011",
+      "YH-P-012",
       "YH-P-013",
+      "YH-P-014",
       "YH-P-015",
       "YH-P-016",
       "YH-P-017",
@@ -60,8 +67,15 @@
       "YH-P-019",
       "YH-P-020",
       "YH-P-021",
+      "YH-P-022",
       "YH-P-023",
       "YH-P-024",
+      "YH-P-025",
+      "YH-P-027",
+      "YH-P-028",
+      "YH-P-029",
+      "YH-P-030",
+      "YH-P-031",
       "YH-P-032",
       "YH-P-033",
       "YH-P-034",
@@ -69,6 +83,7 @@
       "YH-P-036",
       "YH-P-037",
       "YH-P-038",
+      "YH-P-039",
       "YH-P-040",
       "YH-P-041",
       "YH-P-042",
@@ -77,30 +92,6 @@
       "YH-P-045",
       "YH-P-046",
       "YH-P-047",
-      "YH-P-066",
-      "YH-P-077",
-      "YH-P-078",
-      "YH-P-080",
-      "YH-P-081",
-      "YH-P-082",
-      "YH-P-083"
-    ],
-    "已研究": [
-      "YH-P-005",
-      "YH-P-014"
-    ],
-    "争议": [
-      "YH-P-001"
-    ],
-    "暂不可算法化": [
-      "YH-P-011",
-      "YH-P-012"
-    ],
-    "未算法化": [
-      "YH-P-084"
-    ],
-    "未研究": [
-      "YH-P-039",
       "YH-P-048",
       "YH-P-049",
       "YH-P-050",
@@ -119,6 +110,7 @@
       "YH-P-063",
       "YH-P-064",
       "YH-P-065",
+      "YH-P-066",
       "YH-P-067",
       "YH-P-068",
       "YH-P-069",
@@ -129,13 +121,15 @@
       "YH-P-074",
       "YH-P-075",
       "YH-P-076",
-      "YH-P-079"
+      "YH-P-077",
+      "YH-P-078",
+      "YH-P-079",
+      "YH-P-080",
+      "YH-P-081",
+      "YH-P-082",
+      "YH-P-083",
+      "YH-P-084"
     ]
-  },
-  "consistency": {
-    "problems": [],
-    "passage_duplicates": [],
-    "algorithm_duplicates": []
   },
   "chapters": [
     {
@@ -148,7 +142,7 @@
         "YH-A-001",
         "YH-A-005"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-001",
@@ -159,7 +153,7 @@
       "algorithms": [
         "YH-A-004"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-002",
@@ -170,7 +164,7 @@
       "algorithms": [
         "YH-A-002"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-003",
@@ -181,7 +175,7 @@
       "algorithms": [
         "YH-A-003"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-004",
@@ -193,7 +187,7 @@
         "YH-A-001",
         "YH-A-005"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-005",
@@ -204,7 +198,7 @@
       "algorithms": [
         "YH-A-005"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-006",
@@ -215,7 +209,7 @@
       "algorithms": [
         "YH-A-006"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-007",
@@ -226,7 +220,7 @@
       "algorithms": [
         "YH-A-007"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-008",
@@ -237,192 +231,160 @@
       "algorithms": [
         "YH-A-009"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-009",
       "title": "论疾病",
       "priority": "P1",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-016"
-      ],
-      "passage_file": "kb\\passages\\p1_p3.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-010",
       "title": "论性情",
       "priority": "P1",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-017"
-      ],
-      "passage_file": "kb\\passages\\p1_p3.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-011",
       "title": "干支体象·天干（十干诗）",
       "priority": "P1",
-      "status": "暂不可算法化",
+      "status": "未研究",
       "has_passage": true,
       "algorithms": [],
-      "passage_file": "kb\\passages\\p1_p3.json"
+      "passage_file": null
     },
     {
       "id": "YH-P-012",
       "title": "干支体象·地支（十二支诗）",
       "priority": "P1",
-      "status": "暂不可算法化",
+      "status": "未研究",
       "has_passage": true,
       "algorithms": [],
-      "passage_file": "kb\\passages\\p1_p3.json"
+      "passage_file": null
     },
     {
       "id": "YH-P-013",
       "title": "论伤官",
       "priority": "P2",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-010",
-        "YH-A-011"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-014",
       "title": "伤官说",
       "priority": "P2",
-      "status": "已研究",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-013"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-015",
       "title": "论食神",
       "priority": "P2",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-013"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-016",
       "title": "论正财",
       "priority": "P2",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-013"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-017",
       "title": "论偏财",
       "priority": "P2",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-013"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-018",
       "title": "正官论",
       "priority": "P2",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-011",
-        "YH-A-015"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-019",
       "title": "论偏官",
       "priority": "P2",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-012"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-020",
       "title": "论七杀",
       "priority": "P2",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-012"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-021",
       "title": "论官星太过",
       "priority": "P2",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-014"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-022",
       "title": "论官杀混杂要制伏",
       "priority": "P2",
-      "status": "已算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-014"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-023",
       "title": "论印綬",
       "priority": "P2",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-013"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-024",
       "title": "论倒食",
       "priority": "P2",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-013"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-025",
       "title": "论劫财",
       "priority": "P2",
-      "status": "已算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-001"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-026",
@@ -433,139 +395,115 @@
       "algorithms": [
         "YH-A-008"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-027",
       "title": "论日刃",
       "priority": "P2",
-      "status": "已算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-012"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-028",
       "title": "论日贵",
       "priority": "P2",
-      "status": "已算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-012"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-029",
       "title": "论日德",
       "priority": "P2",
-      "status": "已算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-012"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-030",
       "title": "论魁罡",
       "priority": "P2",
-      "status": "已算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-012"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-031",
       "title": "论金神",
       "priority": "P2",
-      "status": "已算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-012"
-      ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-032",
       "title": "六亲总篇",
       "priority": "P3",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-018"
-      ],
-      "passage_file": "kb\\passages\\p1_p3.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-033",
       "title": "论父",
       "priority": "P3",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-019"
-      ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-034",
       "title": "论母",
       "priority": "P3",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-019"
-      ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-035",
       "title": "论兄弟姊妹",
       "priority": "P3",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-019"
-      ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-036",
       "title": "论妻妾",
       "priority": "P3",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-019"
-      ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-037",
       "title": "论子息",
       "priority": "P3",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-019"
-      ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-038",
       "title": "论小儿",
       "priority": "P3",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-019"
-      ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-039",
@@ -580,90 +518,73 @@
       "id": "YH-P-040",
       "title": "论妇人总诀",
       "priority": "P3",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-020"
-      ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-041",
       "title": "阴命赋",
       "priority": "P3",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-020"
-      ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-042",
       "title": "女命总断歌",
       "priority": "P3",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-020"
-      ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-043",
       "title": "女命富贵贫贱篇",
       "priority": "P3",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-020"
-      ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-044",
       "title": "滚浪桃花",
       "priority": "P3",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-020"
-      ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-045",
       "title": "女命贵格",
       "priority": "P3",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-020"
-      ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-046",
       "title": "女命贱格",
       "priority": "P3",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-020"
-      ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-047",
       "title": "子平举要歌",
       "priority": "P4",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-024",
-        "YH-A-022"
-      ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-048",
@@ -831,12 +752,10 @@
       "id": "YH-P-066",
       "title": "五行元理消息赋",
       "priority": "P4",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-022"
-      ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-067",
@@ -932,23 +851,19 @@
       "id": "YH-P-077",
       "title": "身弱论",
       "priority": "P4",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-023"
-      ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-078",
       "title": "弃命从杀论",
       "priority": "P4",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-023"
-      ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-079",
@@ -963,70 +878,179 @@
       "id": "YH-P-080",
       "title": "五行生剋赋",
       "priority": "P4",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-023"
-      ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-081",
       "title": "珞琭子消息赋",
       "priority": "P4",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-024"
-      ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-082",
       "title": "论八字撮要法",
       "priority": "P4",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-022"
-      ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-083",
       "title": "格局生死引用",
       "priority": "P4",
-      "status": "部分算法化",
+      "status": "未研究",
       "has_passage": true,
-      "algorithms": [
-        "YH-A-021"
-      ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "algorithms": [],
+      "passage_file": null
     },
     {
       "id": "YH-P-084",
       "title": "会要命书说",
       "priority": "P4",
-      "status": "未算法化",
+      "status": "未研究",
       "has_passage": true,
       "algorithms": [],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "passage_file": null
     },
     {
       "id": "YH-P-085",
       "title": "〔明本M增〕诸家起例·结成局/六合/三刑/六害",
       "priority": "P4",
-      "status": "已算法化",
+      "status": "部分算法化",
       "has_passage": true,
       "algorithms": [
         "YH-A-025"
       ],
-      "passage_file": "kb\\passages\\m_bu.json"
+      "passage_file": "m_bu"
+    },
+    {
+      "id": "YH-P-086",
+      "title": "〔明本M增〕论正官（月令提纲·中气司令）",
+      "priority": "P4",
+      "status": "部分算法化",
+      "has_passage": true,
+      "algorithms": [
+        "YH-A-026"
+      ],
+      "passage_file": "m_vol3_5"
+    },
+    {
+      "id": "YH-P-087",
+      "title": "〔明本M增〕论偏官七杀（制伏适度·月杀时杀位置）",
+      "priority": "P4",
+      "status": "部分算法化",
+      "has_passage": true,
+      "algorithms": [
+        "YH-A-030"
+      ],
+      "passage_file": "m_vol3_5"
+    },
+    {
+      "id": "YH-P-088",
+      "title": "〔明本M增〕卷三十神细论（印绶/正财/偏财/食神/倒食/伤官）",
+      "priority": "P4",
+      "status": "部分算法化",
+      "has_passage": true,
+      "algorithms": [
+        "YH-A-030"
+      ],
+      "passage_file": "m_vol3_5"
+    },
+    {
+      "id": "YH-P-089",
+      "title": "〔明本M增〕论阳刃/日刃（喜杀忌杀·位置）",
+      "priority": "P4",
+      "status": "部分算法化",
+      "has_passage": true,
+      "algorithms": [
+        "YH-A-030"
+      ],
+      "passage_file": "m_vol3_5"
+    },
+    {
+      "id": "YH-P-090",
+      "title": "〔明本M增〕论造化气/十段锦（化气格）",
+      "priority": "P4",
+      "status": "部分算法化",
+      "has_passage": true,
+      "algorithms": [
+        "YH-A-028"
+      ],
+      "passage_file": "m_vol3_5"
+    },
+    {
+      "id": "YH-P-091",
+      "title": "〔明本M增〕内十八格（格之成立与破格）",
+      "priority": "P4",
+      "status": "部分算法化",
+      "has_passage": true,
+      "algorithms": [
+        "YH-A-025",
+        "YH-A-029"
+      ],
+      "passage_file": "m_vol3_5"
+    },
+    {
+      "id": "YH-P-092",
+      "title": "〔明本M增〕外十八格（从格/专旺格）",
+      "priority": "P4",
+      "status": "部分算法化",
+      "has_passage": true,
+      "algorithms": [
+        "YH-A-029"
+      ],
+      "passage_file": "m_vol3_5"
+    },
+    {
+      "id": "YH-P-093",
+      "title": "〔明本M增〕论大运（接木转角·干显支藏·岁运克冲）",
+      "priority": "P4",
+      "status": "部分算法化",
+      "has_passage": true,
+      "algorithms": [
+        "YH-A-009"
+      ],
+      "passage_file": "m_vol3_5"
+    },
+    {
+      "id": "YH-P-094",
+      "title": "〔明本M增〕论格局生死引用（M卷三·与A卷末对校）",
+      "priority": "P4",
+      "status": "已算法化",
+      "has_passage": true,
+      "algorithms": [
+        "YH-A-021"
+      ],
+      "passage_file": "m_vol3_5"
     }
   ],
   "algorithm_to_chapters": {
     "YH-A-025": [
       "YH-P-085"
+    ],
+    "YH-A-026": [
+      "YH-P-086",
+      "YH-P-047"
+    ],
+    "YH-A-028": [
+      "YH-P-090"
+    ],
+    "YH-A-029": [
+      "YH-P-092",
+      "YH-P-078",
+      "YH-P-080"
+    ],
+    "YH-A-030": [
+      "YH-P-088",
+      "YH-P-087",
+      "YH-P-089"
     ],
     "YH-A-010": [
       "YH-P-013"
@@ -1048,12 +1072,12 @@
       "YH-P-024"
     ],
     "YH-A-014": [
-      "YH-P-020",
       "YH-P-027",
       "YH-P-028",
       "YH-P-029",
       "YH-P-030",
-      "YH-P-031"
+      "YH-P-031",
+      "YH-P-020"
     ],
     "YH-A-015": [
       "YH-P-018",
@@ -1067,8 +1091,8 @@
       "YH-P-010"
     ],
     "YH-A-018": [
-      "YH-P-005",
-      "YH-P-032"
+      "YH-P-032",
+      "YH-P-005"
     ],
     "YH-A-019": [
       "YH-P-032",
@@ -1093,9 +1117,9 @@
       "YH-P-083"
     ],
     "YH-A-022": [
+      "YH-P-081",
       "YH-P-047",
-      "YH-P-066",
-      "YH-P-081"
+      "YH-P-066"
     ],
     "YH-A-023": [
       "YH-P-077",
@@ -1119,9 +1143,9 @@
       "YH-P-001"
     ],
     "YH-A-005": [
-      "YH-P-000",
       "YH-P-004",
-      "YH-P-005"
+      "YH-P-005",
+      "YH-P-000"
     ],
     "YH-A-006": [
       "YH-P-006"
@@ -1137,5 +1161,24 @@
       "YH-P-081"
     ]
   },
-  "case_to_passage": {}
+  "case_to_passage": {
+    "C-YH-001": "YH-P-007",
+    "C-YH-002": "YH-P-026",
+    "C-YH-003": "YH-P-013",
+    "C-YH-004": "YH-P-015",
+    "C-YH-005": "YH-P-015",
+    "C-YH-006": "YH-P-016",
+    "C-YH-007": "YH-P-016",
+    "C-YH-008": "YH-P-023",
+    "C-YH-009": "YH-P-020",
+    "C-YH-010": "YH-P-020",
+    "C-YH-011": "YH-P-020",
+    "C-YH-012": "YH-P-024",
+    "C-YH-013": "YH-P-024",
+    "C-YH-014": "YH-P-026",
+    "C-YH-015": "YH-P-026",
+    "C-YH-016": "YH-P-026",
+    "C-YH-017": "YH-P-026",
+    "C-YH-018": "YH-P-038"
+  }
 }

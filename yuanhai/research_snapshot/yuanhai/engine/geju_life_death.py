@@ -9,6 +9,8 @@ from . import shishen_profile
 
 
 def _n(profile, name):
+    alias = {"七杀": "偏官", "倒食": "偏印", "枭神": "偏印"}
+    name = alias.get(name, name)
     return profile["counts"].get(name, {}).get("total", 0)
 
 
@@ -16,7 +18,7 @@ def geju_life_death(chart, liunian_gz=None):
     profile = shishen_profile.build_profile(chart)
     yin = _n(profile, "正印") + _n(profile, "偏印")
     guan = _n(profile, "正官")
-    sha = _n(profile, "七杀")
+    sha = _n(profile, "偏官")
     cai = _n(profile, "正财") + _n(profile, "偏财")
     shi = _n(profile, "食神")
     shang = _n(profile, "伤官")

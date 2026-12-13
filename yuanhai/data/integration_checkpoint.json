@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-11 10:41:37",
+ "generated": "2026-12-13 10:02:09",
  "mode": "read-only integration checkpoint",
  "frontend_root": "yuanhai",
  "research_root": "yuanhai/research_snapshot/yuanhai",
  "ok": true,
- "stability": "stable",
+ "stability": "dev",
  "checks": [
   {
    "check": "research_root",
@@ -21,8 +21,14 @@
   {
    "check": "isolation:main_untouched",
    "ok": true,
-   "detail": "main c03777f；范围外改动 0",
+   "detail": "main c03777f；已跟踪范围外改动 0",
    "warn": false
+  },
+  {
+   "check": "isolation:outside_untracked",
+   "ok": false,
+   "detail": "未跟踪的范围外文件/目录（不纳入本模块提交）: formal/",
+   "warn": true
   },
   {
    "check": "isolation:module_tracked",
@@ -32,9 +38,9 @@
   },
   {
    "check": "isolation:research_worktree",
-   "ok": true,
-   "detail": "只读快照 6d82713 / stable",
-   "warn": false
+   "ok": false,
+   "detail": "只读快照 9bc2fd9 / dev",
+   "warn": true
   },
   {
    "check": "isolation:research_dirty",
@@ -99,25 +105,25 @@
   {
    "check": "unique_ids:passages",
    "ok": true,
-   "detail": "56 条",
+   "detail": "65 条",
    "warn": false
   },
   {
    "check": "unique_ids:algorithms",
    "ok": true,
-   "detail": "25 条",
+   "detail": "29 条",
    "warn": false
   },
   {
    "check": "unique_ids:cases",
    "ok": true,
-   "detail": "18 条",
+   "detail": "24 条",
    "warn": false
   },
   {
    "check": "unique_ids:chapters",
    "ok": true,
-   "detail": "86 条",
+   "detail": "95 条",
    "warn": false
   },
   {
@@ -129,43 +135,43 @@
   {
    "check": "passage_chapter_refs",
    "ok": true,
-   "detail": "56 条记录",
+   "detail": "65 条记录",
    "warn": false
   },
   {
    "check": "coverage:status_sum",
    "ok": true,
-   "detail": "状态合计 86 / coverage 总篇 86",
+   "detail": "状态合计 95 / coverage 总篇 95",
    "warn": false
   },
   {
    "check": "count:chapters",
    "ok": true,
-   "detail": "实际 86 / coverage 86",
+   "detail": "实际 95 / coverage 95",
    "warn": false
   },
   {
    "check": "count:passages",
    "ok": true,
-   "detail": "实际 56 / coverage 56",
+   "detail": "实际 65 / coverage 65",
    "warn": false
   },
   {
    "check": "count:algorithms",
    "ok": true,
-   "detail": "实际 25 / coverage 25",
+   "detail": "实际 29 / coverage 29",
    "warn": false
   },
   {
    "check": "count:cases",
-   "ok": true,
-   "detail": "实际 18 / coverage 18",
-   "warn": false
+   "ok": false,
+   "detail": "实际 24 / coverage 18",
+   "warn": true
   },
   {
    "check": "count:studied",
    "ok": true,
-   "detail": "coverage 已研究 56 / 状态合计 56",
+   "detail": "coverage 已研究 19 / 状态合计 19",
    "warn": false
   },
   {
@@ -188,8 +194,26 @@
   },
   {
    "check": "engine:rule_ids",
+   "ok": false,
+   "detail": "引擎 16 / 样例 14",
+   "warn": true
+  },
+  {
+   "check": "engine:algorithms_wired",
+   "ok": false,
+   "detail": "KB 标为已/部分算法化但引擎 trace 未引用: YH-A-019, YH-A-023, YH-A-026, YH-A-030",
+   "warn": true
+  },
+  {
+   "check": "engine:algorithms_declared",
    "ok": true,
-   "detail": "引擎 14 / 样例 14",
+   "detail": "无",
+   "warn": false
+  },
+  {
+   "check": "engine:passage_refs",
+   "ok": true,
+   "detail": "无",
    "warn": false
   },
   {
@@ -199,38 +223,130 @@
    "warn": false
   },
   {
+   "check": "engine:independent_audit",
+   "ok": false,
+   "detail": "13/20 通过；失败: calendar_late_zi_jie, heju_conclusion, cong_ge_normal, cong_ge_zhuanwang, tuiyan_alias, shensha_dekuigang, engine_kb_wiring",
+   "warn": true
+  },
+  {
    "check": "deploy:snapshot",
-   "ok": true,
-   "detail": "稳定快照 2026-12-11 10:30:04 · 41 文件",
-   "warn": false
+   "ok": false,
+   "detail": "快照为开发态（dev）",
+   "warn": true
   }
  ],
  "failed": [],
- "warnings": [],
+ "warnings": [
+  {
+   "check": "isolation:outside_untracked",
+   "ok": false,
+   "detail": "未跟踪的范围外文件/目录（不纳入本模块提交）: formal/",
+   "warn": true
+  },
+  {
+   "check": "isolation:research_worktree",
+   "ok": false,
+   "detail": "只读快照 9bc2fd9 / dev",
+   "warn": true
+  },
+  {
+   "check": "count:cases",
+   "ok": false,
+   "detail": "实际 24 / coverage 18",
+   "warn": true
+  },
+  {
+   "check": "engine:rule_ids",
+   "ok": false,
+   "detail": "引擎 16 / 样例 14",
+   "warn": true
+  },
+  {
+   "check": "engine:algorithms_wired",
+   "ok": false,
+   "detail": "KB 标为已/部分算法化但引擎 trace 未引用: YH-A-019, YH-A-023, YH-A-026, YH-A-030",
+   "warn": true
+  },
+  {
+   "check": "engine:independent_audit",
+   "ok": false,
+   "detail": "13/20 通过；失败: calendar_late_zi_jie, heju_conclusion, cong_ge_normal, cong_ge_zhuanwang, tuiyan_alias, shensha_dekuigang, engine_kb_wiring",
+   "warn": true
+  },
+  {
+   "check": "deploy:snapshot",
+   "ok": false,
+   "detail": "快照为开发态（dev）",
+   "warn": true
+  }
+ ],
  "counts": {
-  "chapters": 86,
-  "studied": 56,
-  "passages": 56,
-  "algorithms": 25,
-  "cases": 18,
+  "chapters": 95,
+  "studied": 19,
+  "passages": 65,
+  "algorithms": 29,
+  "cases": 24,
   "externals": 7,
   "divergences": 12,
   "by_status": {
-   "已算法化": 15,
-   "部分算法化": 35,
-   "已研究": 2,
+   "已算法化": 8,
    "争议": 1,
-   "暂不可算法化": 2,
-   "未算法化": 1,
-   "未研究": 30
-  }
+   "已研究": 1,
+   "部分算法化": 10,
+   "未研究": 75
+  },
+  "declared_cases": 18,
+  "declared_studied": 19,
+  "engine_algorithms": [
+   "YH-A-001",
+   "YH-A-002",
+   "YH-A-003",
+   "YH-A-004",
+   "YH-A-005",
+   "YH-A-006",
+   "YH-A-007",
+   "YH-A-008",
+   "YH-A-009",
+   "YH-A-010",
+   "YH-A-011",
+   "YH-A-012",
+   "YH-A-013",
+   "YH-A-014",
+   "YH-A-015",
+   "YH-A-016",
+   "YH-A-017",
+   "YH-A-018",
+   "YH-A-020",
+   "YH-A-021",
+   "YH-A-022",
+   "YH-A-024",
+   "YH-A-025",
+   "YH-A-028",
+   "YH-A-029"
+  ],
+  "unwired_algorithms": [
+   "YH-A-019",
+   "YH-A-023",
+   "YH-A-026",
+   "YH-A-030"
+  ],
+  "undeclared_algorithms": [],
+  "audit_failed": [
+   "calendar_late_zi_jie",
+   "heju_conclusion",
+   "cong_ge_normal",
+   "cong_ge_zhuanwang",
+   "tuiyan_alias",
+   "shensha_dekuigang",
+   "engine_kb_wiring"
+  ]
  },
  "hashes": {
-  "coverage": "6feb9806e32eae81",
-  "chapters": "be5b731e4917eb29",
+  "coverage": "1f2e492dbbcab97f",
+  "chapters": "091699c9850e8aff",
   "sample_report": "c0fa0450b420d40c",
   "corpus": "4466a3b58c2f1325",
-  "server": "60d670c65334f08f",
-  "engine": "a362f53252d8536e"
+  "server": "da588330ed2547e2",
+  "engine": "149e01f4b35d770d"
  }
 }

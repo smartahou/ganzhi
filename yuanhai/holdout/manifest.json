@@ -1,0 +1,47 @@
+{
+ "schema": "yuanhai-holdout-manifest/1",
+ "title": "《渊海子平》原典命例准留出检验 · R4 冻结",
+ "discipline": "输入与原断隔离：本清单只含四柱、原典出处与原文已给出的运年；原断答案保存在共享仓库之外，仅登记 SHA256；引擎预测先冻结，再解封比对。",
+ "answer_policy": "答案文件位于共享仓库之外（C:/projects/ganzhi-holdout/yuanhai_holdout_answers.json），不入库；页面只显示输入与冻结指纹，不显示原断。",
+ "answers_sha256": "f9e8f3ea64c334167a0797086b2ff8e9d4bb60e8b54e550b0cd13d65e8f831b2",
+ "provenance": {
+  "edition": "A (zh.wikisource oldid 2593607)",
+  "selection": "原典明示四柱、未被登记为 C-YH-001~024 命例；H-01 出自论正财，H-02~04 出自论印綬。",
+  "contamination": "三篇 modern_reading 曾以摘要提及这些命例（未列原断全文、未用于测试）；因此本批只能标为准留出，不冒充严格盲测。",
+  "gender": "原文未载性别；冻结时分别运行 M/F 两套，比对以不依赖性别的规则为主。"
+ },
+ "cases": [
+  {
+   "id": "H-01",
+   "source_passage": "YH-P-016",
+   "pillars": ["乙卯", "癸未", "辛酉", "戊子"],
+   "gender": null,
+   "given_context": {},
+   "contamination": "准留出：YH-P-016 modern_reading 摘要提及，未登记为命例"
+  },
+  {
+   "id": "H-02",
+   "source_passage": "YH-P-023",
+   "pillars": ["癸亥", "癸亥", "甲寅", "甲子"],
+   "gender": null,
+   "given_context": {},
+   "contamination": "准留出：YH-P-023 modern_reading 摘要提及，未登记为命例"
+  },
+  {
+   "id": "H-03",
+   "source_passage": "YH-P-023",
+   "pillars": ["甲寅", "庚午", "戊戌", "壬子"],
+   "gender": null,
+   "given_context": {},
+   "contamination": "准留出：YH-P-023 modern_reading 摘要提及，未登记为命例"
+  },
+  {
+   "id": "H-04",
+   "source_passage": "YH-P-023",
+   "pillars": ["己卯", "丁卯", "丙辰", "壬辰"],
+   "gender": null,
+   "given_context": {"dayun": "癸亥", "liunian": "庚申"},
+   "contamination": "准留出：YH-P-023 modern_reading 摘要提及，未登记为命例"
+  }
+ ]
+}

@@ -13,6 +13,7 @@ import importlib
 import json
 import os
 import re
+import subprocess
 import sys
 import traceback
 import unicodedata
@@ -20,6 +21,8 @@ from collections import Counter
 from datetime import date, datetime, timedelta
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote
+
+sys.dont_write_bytecode = True
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(ROOT)
@@ -56,6 +59,10 @@ HAI = {frozenset(p) for p in [("子", "未"), ("丑", "午"), ("寅", "巳"),
 SANHE = [("申", "子", "辰"), ("亥", "卯", "未"), ("寅", "午", "戌"), ("巳", "酉", "丑")]
 SANHUI = [("寅", "卯", "辰"), ("巳", "午", "未"), ("申", "酉", "戌"), ("亥", "子", "丑")]
 JIE_INDEX = {1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23}
+JIE_BRANCH = {3: 2, 5: 3, 7: 4, 9: 5, 11: 6, 13: 7, 15: 8, 17: 9, 19: 10, 21: 11, 23: 0, 1: 1}
+JQ_NAMES = ["冬至", "小寒", "大寒", "立春", "雨水", "惊蛰", "春分", "清明", "谷雨", "立夏",
+            "小满", "芒种", "夏至", "小暑", "大暑", "立秋", "处暑", "白露", "秋分", "寒露",
+            "霜降", "立冬", "小雪", "大雪"]
 POS = ["年", "月", "日", "时"]
 
 
@@ -88,6 +95,70 @@ def find_jie(y, m, d, forward):
         if day.hasJieQi() and day.getJieQi() in JIE_INDEX:
             return nd, i
     return None, None
+
+
+def _jd_of_civil(y, m, d, hh, mm):
+    t = sxtwl.Time()
+    t.Y, t.M, t.D = y, m, d
+    t.h, t.m, t.s = hh, mm, 0
+    return float(sxtwl.toJD(t))
+
+
+def platform_calendar(y, m, d, hour, minute=0):
+    """平台历法补充：该出生时刻在本月节气中的位置（节 → 中气 → 下节）。
+
+    只呈现天文位置，不据此判旺衰。研究引擎的 YH-A-026（节气深浅）尚未执行，
+    页面必须把“中气前后”与命理裁决分开显示。
+    """
+    if sxtwl is None:
+        return {"available": False, "reason": "sxtwl 未安装"}
+    if (y, m, d) < (1582, 10, 15):
+        return {"available": False,
+                "reason": "1582-10-15 前需历史历转换；请以引擎报告的节令为准"}
+    birth = date(y, m, d)
+    birth_jd = _jd_of_civil(y, m, d, hour, minute)
+    terms = []
+    for i in range(-40, 46):
+        nd = birth + timedelta(days=i)
+        try:
+            day = sxtwl.fromSolar(nd.year, nd.month, nd.day)
+        except Exception:  # noqa: BLE001
+            continue
+        if not day.hasJieQi():
+            continue
+        k = int(day.getJieQi())
+        jd = float(day.getJieQiJD())
+        t = sxtwl.JD2DD(jd)
+        terms.append({
+            "index": k, "name": JQ_NAMES[k], "jd": jd,
+            "is_jie": k in JIE_INDEX,
+            "datetime": "{}-{:02d}-{:02d} {:02d}:{:02d}".format(
+                int(t.Y), int(t.M), int(t.D), int(t.h), int(t.m)),
+        })
+    terms.sort(key=lambda x: x["jd"])
+    prev_jie = next((t for t in reversed(terms)
+                     if t["is_jie"] and t["jd"] <= birth_jd), None)
+    next_jie = next((t for t in terms
+                     if t["is_jie"] and t["jd"] > birth_jd), None)
+    mid = next((t for t in terms
+                if (not t["is_jie"]) and prev_jie and t["jd"] > prev_jie["jd"]), None)
+    if not prev_jie or not mid:
+        return {"available": False, "reason": "节气扫描失败"}
+    after_mid = birth_jd >= mid["jd"]
+    offset_days = (birth_jd - mid["jd"])
+    branch_idx = JIE_BRANCH.get(prev_jie["index"])
+    return {
+        "available": True,
+        "month_jie": {"name": prev_jie["name"], "datetime": prev_jie["datetime"]},
+        "month_mid": {"name": mid["name"], "datetime": mid["datetime"]},
+        "month_branch": DZ[branch_idx] if branch_idx is not None else None,
+        "next_jie": ({"name": next_jie["name"], "datetime": next_jie["datetime"]}
+                     if next_jie else None),
+        "after_mid": bool(after_mid),
+        "offset_days": round(offset_days, 2),
+        "note": "平台历法：按北京时间计算该时刻在『节→中气』中的位置；"
+                "仅作天文位置呈现，不据此判旺衰。研究引擎 YH-A-026 节气深浅口径尚未执行。",
+    }
 
 
 def relations(branches):
@@ -290,6 +361,42 @@ def is_under(path, root):
         return False
 
 
+def coverage_summary(cov):
+    """归一 R3/R4 两种 coverage 结构，统一“已研究”口径。
+
+    - R3：summary.unique_chapters_studied / coverage_ratio_by_chapter
+    - R4：summary.studied / coverage_ratio / summary.status_counts
+    `studied` 只计 已研究/已算法化/部分算法化（不含“争议”），与 gen_coverage.py 一致；
+    争议条目另计 disputed。
+    """
+    cov = cov or {}
+    summary = cov.get("summary") or {}
+    status_counts = cov.get("status_counts") or summary.get("status_counts") or {}
+    studied = summary.get("unique_chapters_studied")
+    if studied is None:
+        studied = summary.get("studied")
+    if studied is None:
+        studied = sum(v for k, v in status_counts.items()
+                      if k in ("已研究", "已算法化", "部分算法化"))
+    disputed = summary.get("disputed")
+    if disputed is None:
+        disputed = status_counts.get("争议", 0)
+    ratio = summary.get("coverage_ratio_by_chapter")
+    if ratio is None:
+        ratio = summary.get("coverage_ratio")
+    return {
+        "total_chapters": summary.get("total_chapters"),
+        "passage_records": summary.get("passage_records"),
+        "algorithm_specs": summary.get("algorithm_specs"),
+        "cases": summary.get("cases"),
+        "studied": studied,
+        "disputed": disputed,
+        "touched": (studied or 0) + (disputed or 0),
+        "coverage_ratio": ratio,
+        "status_counts": dict(status_counts),
+    }
+
+
 _KB_CACHE = {"key": None, "index": None}
 
 
@@ -334,7 +441,8 @@ def kb_index():
 
 
 _ENGINE = {"checked": False, "module": None, "root": None, "rules": None,
-           "rule_ids": None, "kb_batch": None}
+           "rule_ids": None, "kb_batch": None, "algorithm_ids": None,
+           "passage_ids": None}
 
 
 def engine_rule_info(eng):
@@ -343,15 +451,112 @@ def engine_rule_info(eng):
     try:
         rep = eng.analyze(1990, 5, 20, 14, 30, gender="M", name=None, liunian_year=2026)
         rules = rep.get("rules", [])
+        cites = rep.get("citations") or {}
         _ENGINE["rules"] = len(rules)
         _ENGINE["rule_ids"] = [r.get("rule_id") for r in rules]
+        _ENGINE["algorithm_ids"] = sorted(
+            {a for r in rules for a in (r.get("algorithm_ids") or [])} |
+            set(cites.get("algorithms") or []))
+        _ENGINE["passage_ids"] = sorted(
+            {p for r in rules for p in (r.get("passage_ids") or [])} |
+            set(cites.get("passages") or []))
         _ENGINE["kb_batch"] = (rep.get("meta") or {}).get("kb_batch")
     except Exception:
         traceback.print_exc()
         _ENGINE["rules"] = 0
         _ENGINE["rule_ids"] = []
+        _ENGINE["algorithm_ids"] = []
+        _ENGINE["passage_ids"] = []
         _ENGINE["kb_batch"] = None
     return _ENGINE["rules"], _ENGINE["rule_ids"]
+
+
+def engine_kb_audit(idx):
+    """引擎实际引用的算法/篇章 vs KB 声明状态的对账（只读，不修改研究层）。"""
+    eng = protocol_engine()
+    if eng is None or not idx:
+        return {"available": False,
+                "reason": "引擎或 KB 未接入"}
+    engine_rule_info(eng)
+    runtime_algs = set(_ENGINE["algorithm_ids"] or [])
+    runtime_passages = set(_ENGINE["passage_ids"] or [])
+    kb_algs = idx["algorithms"]
+    # 只有“已算法化/部分算法化”才被平台显示为已有算法规格；二者都必须能在运行时 trace 中找到。
+    declared = {aid: a for aid, a in kb_algs.items()
+                if a.get("status") in ("已算法化", "部分算法化")}
+    unwired = []
+    for aid in sorted(set(declared) - runtime_algs):
+        a = kb_algs[aid]
+        unwired.append({
+            "id": aid,
+            "name": a.get("name"),
+            "status": a.get("status"),
+            "formalization_level": a.get("formalization_level"),
+            "chapter_ids": a.get("chapter_ids", []),
+        })
+    undeclared = [{"id": aid,
+                   "name": (kb_algs.get(aid) or {}).get("name"),
+                   "status": (kb_algs.get(aid) or {}).get("status")}
+                  for aid in sorted(runtime_algs - set(kb_algs))]
+    unknown_passages = sorted(p for p in runtime_passages if p not in idx["passages"])
+    return {
+        "available": True,
+        "runtime_algorithms": sorted(runtime_algs),
+        "declared_implemented": sorted(declared),
+        "unwired": unwired,
+        "undeclared": undeclared,
+        "unknown_passages": unknown_passages,
+        "ok": not unwired and not undeclared and not unknown_passages,
+        "note": "unwired=KB 标为已算法化/部分算法化、但引擎 trace 未引用；"
+                "undeclared=引擎引用但 KB 无记录；unknown_passages=引文不在 KB。",
+    }
+
+
+def holdout_status():
+    """留出检验状态：只暴露输入与冻结指纹，不暴露原断答案。"""
+    manifest = load_json(os.path.join(ROOT, "holdout", "manifest.json"), {}) or {}
+    frozen = load_json(os.path.join(ROOT, "holdout", "predictions_frozen.json"), {}) or {}
+    status = load_json(os.path.join(ROOT, "holdout", "status.json"), {}) or {}
+    if not manifest:
+        return {"available": False}
+    cases = manifest.get("cases") or []
+    return {
+        "available": True,
+        "title": manifest.get("title"),
+        "discipline": manifest.get("discipline"),
+        "status": "frozen" if frozen else "pending",
+        "frozen_at": frozen.get("frozen_at"),
+        "frozen_sha256": frozen.get("frozen_sha256"),
+        "engine": (frozen.get("engine") or {}),
+        "answers_sha256": manifest.get("answers_sha256"),
+        "evaluation_sha256": status.get("evaluation_sha256"),
+        "evaluation_summary": status.get("summary"),
+        "answer_policy": manifest.get("answer_policy"),
+        "cases": [{"id": c.get("id"), "source_passage": c.get("source_passage"),
+                   "pillars": c.get("pillars"), "gender": c.get("gender"),
+                   "contamination": c.get("contamination")} for c in cases],
+    }
+
+
+def live_workspace_status():
+    """研究侧实时工作区状态；有未提交改动时提示当前 live 数据并非冻结版本。"""
+    repo = SIBLING_ROOT
+    if not os.path.exists(os.path.join(repo, ".git")):
+        return {"available": False}
+    try:
+        p = subprocess.run(["git", "-C", repo, "status", "--porcelain"],
+                           stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        changed = [line[3:] for line in p.stdout.decode("utf-8", "replace").splitlines()
+                   if len(line) > 3]
+        b = subprocess.run(["git", "-C", repo, "rev-parse", "--abbrev-ref", "HEAD"],
+                           stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        c = subprocess.run(["git", "-C", repo, "rev-parse", "--short", "HEAD"],
+                           stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        return {"available": True, "branch": b.stdout.decode().strip(),
+                "commit": c.stdout.decode().strip(),
+                "dirty": bool(changed), "changed": changed[:12]}
+    except Exception:  # noqa: BLE001
+        return {"available": False}
 
 
 def protocol_engine():
@@ -411,7 +616,7 @@ def engine_report(payload):
     mm = int(parts[1]) if len(parts) > 1 else 0
     sex = payload.get("sex") or "male"
     gender = "F" if sex in ("female", "F", "女") else "M"
-    return attach_chain(attach_lock(eng.analyze(
+    rep = attach_chain(attach_lock(eng.analyze(
         y, m, d, hh, mm,
         gender=gender,
         name=payload.get("name"),
@@ -419,6 +624,20 @@ def engine_report(payload):
         late_zi_shift=bool(payload.get("late_zi_shift", True)),
         dayun_count=int(payload.get("dayun_count") or 10),
     )))
+    rep["platform_calendar"] = platform_calendar(y, m, d, hh, mm)
+    pcal = rep["platform_calendar"]
+    chart_pillars = (rep.get("chart") or {}).get("pillars") or []
+    if pcal.get("available") and pcal.get("month_branch") and len(chart_pillars) > 1:
+        engine_branch = chart_pillars[1].get("branch")
+        if engine_branch and engine_branch != pcal["month_branch"]:
+            nxt = (pcal.get("next_jie") or {}).get("name") or "下一节"
+            rep.setdefault("platform_notes", []).append({
+                "item": "月柱判界",
+                "note": "平台历法：出生时刻在%s前，月支应为%s；引擎报告月支为%s。"
+                        "该差异由晚子时移位参与节气判界导致（独立审计项 calendar_late_zi_jie），"
+                        "页面并列显示，不自行改判。" % (nxt, pcal["month_branch"], engine_branch),
+            })
+    return rep
 
 
 def sample_path(kind):
@@ -635,11 +854,19 @@ def versions_data():
         if d and os.path.exists(os.path.join(d, "sample_report.json")):
             protocol_sample = os.path.join(d, "sample_report.json")
             break
-    declared = (coverage or {}).get("summary", {}) or {}
-    status_counts = (coverage or {}).get("status_counts", {}) or {}
-    studied = declared.get("unique_chapters_studied")
-    if studied is None:
-        studied = sum(v for k, v in status_counts.items() if k != "未研究")
+    cov = coverage_summary(coverage)
+    status_counts = cov["status_counts"]
+    studied = cov["studied"]
+    actual_passages = len(idx["passages"]) if idx else 0
+    actual_algorithms = len(idx["algorithms"]) if idx else 0
+    actual_chapters = len(idx["chapters"]) if idx else 0
+    declared_cases = cov["cases"]
+    consistent = (cov["passage_records"] in (None, actual_passages) and
+                  cov["algorithm_specs"] in (None, actual_algorithms) and
+                  cov["total_chapters"] in (None, actual_chapters) and
+                  declared_cases in (None, case_count) and
+                  studied in (None, sum(v for k, v in status_counts.items()
+                                        if k in ("已研究", "已算法化", "部分算法化"))))
     return {
         "generated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "protocol": {
@@ -659,28 +886,31 @@ def versions_data():
                 "kb_batch": _ENGINE.get("kb_batch"),
                 "source": ("snapshot" if _ENGINE.get("root") and
                            is_under(_ENGINE.get("root"), SNAPSHOT_ROOT) else "live"),
+                "audit": engine_kb_audit(idx),
             },
             "kb": {
                 "updated": (coverage or {}).get("meta", {}).get("updated"),
-                "chapters": declared.get("total_chapters", len(idx["chapters"]) if idx else 0),
-                "passages": declared.get("passage_records", len(idx["passages"]) if idx else 0),
-                "algorithms": declared.get("algorithm_specs", len(idx["algorithms"]) if idx else 0),
-                "cases": declared.get("cases", case_count),
+                "chapters": actual_chapters or cov["total_chapters"],
+                "passages": actual_passages or cov["passage_records"],
+                "algorithms": actual_algorithms or cov["algorithm_specs"],
+                "cases": case_count,
                 "by_status": dict(status_counts),
+                "studied": studied,
+                "disputed": cov["disputed"],
                 "integrity": {"degraded": bool(idx and idx.get("errors")),
                               "errors": (idx.get("errors") if idx else [])},
                 "coverage": {
-                    "declared_passages": declared.get("passage_records"),
-                    "declared_algorithms": declared.get("algorithm_specs"),
-                    "declared_studied": declared.get("unique_chapters_studied"),
-                    "actual_passages": len(idx["passages"]) if idx else 0,
-                    "actual_algorithms": len(idx["algorithms"]) if idx else 0,
-                    "actual_studied": sum(v for k, v in status_counts.items() if k != "未研究"),
-                    "coverage_ratio": declared.get("coverage_ratio_by_chapter"),
-                    "consistent": (declared.get("passage_records") in (None, len(idx["passages"]) if idx else 0) and
-                                   declared.get("algorithm_specs") in (None, len(idx["algorithms"]) if idx else 0) and
-                                   declared.get("total_chapters") in (None, len(idx["chapters"]) if idx else 0) and
-                                   sum(v for k, v in status_counts.items() if k != "未研究") == studied),
+                    "declared_passages": cov["passage_records"],
+                    "declared_algorithms": cov["algorithm_specs"],
+                    "declared_studied": studied,
+                    "declared_cases": declared_cases,
+                    "actual_passages": actual_passages,
+                    "actual_algorithms": actual_algorithms,
+                    "actual_studied": sum(v for k, v in status_counts.items()
+                                          if k in ("已研究", "已算法化", "部分算法化")),
+                    "actual_cases": case_count,
+                    "coverage_ratio": cov["coverage_ratio"],
+                    "consistent": consistent,
                 },
                 "coverage_sha256": file_sha256(os.path.join(os.path.dirname(idx["dir"]),
                                                             "coverage", "coverage.json")) if idx else None,
@@ -692,6 +922,7 @@ def versions_data():
                 "divergences": len(claude.get("divergences", [])),
             },
         },
+        "holdout": holdout_status(),
         "checkpoint": {
             "mode": "read-only",
             "sibling_root": SIBLING_ROOT,
@@ -804,7 +1035,7 @@ def attach_chain(rep):
         if "合局" in (item.get("item") or ""):
             notes.append({
                 "item": "合局",
-                "note": "R3 已由 YH-A-025 实现三合结成局/六合/六冲/三刑/六害；半合/拱合仍标待考。引擎 unresolved 文案为 R2 遗留。",
+                "note": "R4 已由 YH-A-025 实现三合/三会成局与受破（六冲）；半合/拱合仍标待考。引擎 unresolved 文案为 R2 遗留，未反映 R3/R4 已实现部分。",
             })
     if notes:
         rep["platform_notes"] = notes
@@ -863,37 +1094,45 @@ def platform_stats():
     research = {"chapters": 0, "by_status": {}, "passages": 0, "algorithms": 0, "cases": 0}
     kb_cases = []
     if idx:
-        cov = idx.get("coverage") or {}
-        summary = cov.get("summary") or {}
-        status = cov.get("status_counts") or {}
-        studied = summary.get("unique_chapters_studied")
-        if studied is None:
-            studied = sum(v for k, v in status.items() if k != "未研究")
+        cov = coverage_summary(idx.get("coverage"))
+        status = cov["status_counts"]
+        studied = cov["studied"]
         case_file = os.path.join(idx["dir"], "cases", "cases.json")
         kb_cases = (load_json(case_file, {}) or {}).get("cases", [])
+        actual = {
+            "chapters": len(idx["chapters"]),
+            "passages": len(idx["passages"]),
+            "algorithms": len(idx["algorithms"]),
+            "cases": len(kb_cases),
+            "studied": sum(v for k, v in status.items()
+                           if k in ("已研究", "已算法化", "部分算法化")),
+        }
         research = {
-            "chapters": summary.get("total_chapters", len(idx["chapters"])),
+            "chapters": actual["chapters"],
             "by_status": status,
             "studied": studied,
-            "touched": studied,
-            "passages": summary.get("passage_records", len(idx["passages"])),
-            "algorithms": summary.get("algorithm_specs", len(idx["algorithms"])),
-            "cases": summary.get("cases", len(kb_cases)),
+            "touched": cov["touched"],
+            "passages": actual["passages"],
+            "algorithms": actual["algorithms"],
+            "cases": actual["cases"],
         }
         research["integrity"] = {"degraded": bool(idx.get("errors")),
                                  "errors": idx.get("errors", [])}
         research["coverage"] = {
-            "declared_passages": summary.get("passage_records"),
-            "declared_algorithms": summary.get("algorithm_specs"),
-            "declared_studied": summary.get("unique_chapters_studied"),
-            "actual_passages": len(idx["passages"]),
-            "actual_algorithms": len(idx["algorithms"]),
-            "actual_studied": sum(v for k, v in status.items() if k != "未研究"),
-            "coverage_ratio": summary.get("coverage_ratio_by_chapter"),
-            "consistent": (summary.get("passage_records") in (None, len(idx["passages"])) and
-                           summary.get("algorithm_specs") in (None, len(idx["algorithms"])) and
-                           summary.get("total_chapters") in (None, len(idx["chapters"])) and
-                           sum(v for k, v in status.items() if k != "未研究") == studied),
+            "declared_passages": cov["passage_records"],
+            "declared_algorithms": cov["algorithm_specs"],
+            "declared_studied": studied,
+            "declared_cases": cov["cases"],
+            "actual_passages": actual["passages"],
+            "actual_algorithms": actual["algorithms"],
+            "actual_studied": actual["studied"],
+            "actual_cases": actual["cases"],
+            "coverage_ratio": cov["coverage_ratio"],
+            "consistent": (cov["passage_records"] in (None, actual["passages"]) and
+                           cov["algorithm_specs"] in (None, actual["algorithms"]) and
+                           cov["total_chapters"] in (None, actual["chapters"]) and
+                           cov["cases"] in (None, actual["cases"]) and
+                           studied == actual["studied"]),
         }
     eng = protocol_engine()
     rule_count, rule_ids = engine_rule_info(eng) if eng else (0, [])
@@ -912,10 +1151,13 @@ def platform_stats():
             "rules": rule_count,
             "rule_ids": rule_ids,
             "kb_batch": _ENGINE.get("kb_batch"),
+            "audit": engine_kb_audit(idx),
         },
         "protocol": {"version": "v1.1", "samples": 2},
         "data_source": ("snapshot" if idx and is_under(idx["dir"], SNAPSHOT_ROOT) else "live"),
         "snapshot": load_json(os.path.join(SNAPSHOT_ROOT, "SOURCE.json")),
+        "live": live_workspace_status(),
+        "holdout": holdout_status(),
         "cases": kb_cases,
     }
 

@@ -20,6 +20,14 @@ SANHE = {
     ("申", "子", "辰"): "水",
 }
 
+# 三会方局（M 卷五外格：寅卯辰木、巳午未火、申酉戌金、亥子丑水）
+SANHUI = {
+    ("寅", "卯", "辰"): "木",
+    ("巳", "午", "未"): "火",
+    ("申", "酉", "戌"): "金",
+    ("亥", "子", "丑"): "水",
+}
+
 LIUHE = [("子", "丑"), ("寅", "亥"), ("卯", "戌"), ("辰", "酉"), ("巳", "申"), ("午", "未")]
 LIUHE_HUA = {("子", "丑"): "土", ("寅", "亥"): "木", ("卯", "戌"): "火",
              ("辰", "酉"): "金", ("巳", "申"): "水", ("午", "未"): "土"}
@@ -45,14 +53,39 @@ def _pillar_branches(chart, extra_zhi=None):
 
 
 def detect_sanhe(chart, extra_zhi=None):
-    """三合「结成局」：三字全者成立。返回 [{局,五行,支,成立:True}]；缺字者入 half_pending。"""
+    """三合「结成局」：三字全者成立。返回 [{局,五行,支,成立,成局,受破}]；
+    成局：三字全且局内支未被六冲克破（受破义）。缺字者入 half_pending。"""
     zhi = _pillar_branches(chart, extra_zhi)
     present = set(zhi)
+    chong_branches = set()
+    for a, b in LIUCHONG:
+        if a in present and b in present:
+            chong_branches.update((a, b))
     out = []
     for triad, elem in SANHE.items():
         if all(b in present for b in triad):
+            broken = [b for b in triad if b in chong_branches]
             out.append({"局": "".join(triad) + "局", "五行": elem,
-                        "支": [b for b in triad if zhi.count(b) > 0], "成立": True})
+                        "支": [b for b in triad if zhi.count(b) > 0], "成立": True,
+                        "成局": not broken, "受破": ("被冲(" + "、".join(broken) + ")") if broken else ""})
+    return out
+
+
+def detect_sanhui(chart, extra_zhi=None):
+    """三会方局：三字全者成立；同样区分成局/受破。"""
+    zhi = _pillar_branches(chart, extra_zhi)
+    present = set(zhi)
+    chong_branches = set()
+    for a, b in LIUCHONG:
+        if a in present and b in present:
+            chong_branches.update((a, b))
+    out = []
+    for triad, elem in SANHUI.items():
+        if all(b in present for b in triad):
+            broken = [b for b in triad if b in chong_branches]
+            out.append({"局": "".join(triad) + "会", "五行": elem,
+                        "支": [b for b in triad if zhi.count(b) > 0], "成立": True,
+                        "成局": not broken, "受破": ("被冲(" + "、".join(broken) + ")") if broken else ""})
     return out
 
 
@@ -109,8 +142,9 @@ def heju_profile(chart, extra_zhi=None):
     dm = chart["day_master"]["stem"]
     dm_elem = relations.ELEM_OF_GAN[dm]
     sanhe = detect_sanhe(chart, extra_zhi)
+    sanhui = detect_sanhui(chart, extra_zhi)
     hui = []
-    for s in sanhe:
+    for s in sanhe + sanhui:
         e = s["五行"]
         if relations.KE[dm_elem] == e:      # 我克者为财
             hui.append({"局": s["局"], "关系": "会财", "五行": e})
@@ -124,6 +158,7 @@ def heju_profile(chart, extra_zhi=None):
             hui.append({"局": s["局"], "关系": "会食伤", "五行": e})
     return {
         "三合": sanhe,
+        "三会": sanhui,
         "半合待考": detect_sanhe_pending(chart, extra_zhi),
         "六合": detect_liuhe(chart, extra_zhi),
         "六冲": detect_liuchong(chart, extra_zhi),
@@ -132,5 +167,5 @@ def heju_profile(chart, extra_zhi=None):
         "会局关系": hui,
         "会财": any(x["关系"] == "会财" for x in hui),
         "会官杀": any(x["关系"] == "会官杀" for x in hui),
-        "note": "三合只认三字全；半合/拱合待考；六合化气为推导；据明本卷一。",
+        "note": "三合/三会只认三字全；成局另判无冲；半合/拱合待考；六合化气为推导；据明本卷一、卷五。",
     }

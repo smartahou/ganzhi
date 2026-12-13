@@ -1,0 +1,325 @@
+{
+ "generated": "2026-12-13 10:02:08",
+ "source": "yuanhai/research_snapshot/yuanhai",
+ "engine_version": "0.1.0",
+ "summary": {
+  "passed": 13,
+  "failed": 7,
+  "total": 20
+ },
+ "results": [
+  {
+   "id": "ten_god_100",
+   "ok": true,
+   "title": "十神 10x10 独立映射",
+   "detail": "全部 100 组一致",
+   "repro": {
+    "mismatches": []
+   },
+   "source": "shishen.py:66",
+   "severity": "high"
+  },
+  {
+   "id": "ten_god_alias",
+   "ok": true,
+   "title": "十神核心名与原文别名",
+   "detail": "抽检一致",
+   "repro": {
+    "mismatches": []
+   },
+   "source": "shishen.py:39-63",
+   "severity": "high"
+  },
+  {
+   "id": "hidden_members",
+   "ok": true,
+   "title": "藏干成员与《又地支藏遁歌》",
+   "detail": "12 支成员一致",
+   "repro": {
+    "mismatches": [],
+    "parsed": 12
+   },
+   "source": "canggan.py:18-31",
+   "severity": "high"
+  },
+  {
+   "id": "hidden_benqi",
+   "ok": true,
+   "title": "本气与地支五行一致",
+   "detail": "12 支本气一致",
+   "repro": {
+    "branches": []
+   },
+   "source": "canggan.py:18-31",
+   "severity": "high"
+  },
+  {
+   "id": "calendar_late_zi_jie",
+   "ok": false,
+   "title": "晚子时不得改变节气判界（年/月柱）",
+   "detail": "扫描 101 个临界点，101 个不一致",
+   "repro": {
+    "scanned": 101,
+    "mismatches": [
+     {
+      "birth": "1951-02-04 23:10",
+      "jie": "立春 23:13",
+      "before_shift": "庚寅己丑",
+      "after_shift": "辛卯庚寅"
+     },
+     {
+      "birth": "1954-12-07 23:10",
+      "jie": "大雪 23:28",
+      "before_shift": "甲午乙亥",
+      "after_shift": "甲午丙子"
+     },
+     {
+      "birth": "1954-12-07 23:20",
+      "jie": "大雪 23:28",
+      "before_shift": "甲午乙亥",
+      "after_shift": "甲午丙子"
+     },
+     {
+      "birth": "1958-07-07 23:10",
+      "jie": "小暑 23:33",
+      "before_shift": "戊戌戊午",
+      "after_shift": "戊戌己未"
+     },
+     {
+      "birth": "1958-07-07 23:20",
+      "jie": "小暑 23:33",
+      "before_shift": "戊戌戊午",
+      "after_shift": "戊戌己未"
+     }
+    ]
+   },
+   "source": "calendar.py:155-193（jd_birth 使用移位后的日期/时刻）",
+   "severity": "high"
+  },
+  {
+   "id": "calendar_lichun",
+   "ok": true,
+   "title": "立春时刻前后年柱切换",
+   "detail": "前 癸卯 / 后 甲辰",
+   "repro": {
+    "jie": "立春 4 16:26",
+    "before": "癸卯",
+    "after": "甲辰"
+   },
+   "source": "calendar.py:191-207",
+   "severity": "high"
+  },
+  {
+   "id": "calendar_jingzhe",
+   "ok": true,
+   "title": "惊蛰时刻前后月柱切换",
+   "detail": "前 丙寅 / 后 丁卯",
+   "repro": {
+    "before": "丙寅",
+    "after": "丁卯"
+   },
+   "source": "calendar.py:197-206",
+   "severity": "high"
+  },
+  {
+   "id": "heju_sanhe_chong",
+   "ok": true,
+   "title": "三合遇六冲判成局受破",
+   "detail": "申子辰+午 → 受破",
+   "repro": {
+    "repro": [
+     "甲申",
+     "丙子",
+     "庚辰",
+     "壬午"
+    ]
+   },
+   "source": "heju.py:55-71",
+   "severity": "high"
+  },
+  {
+   "id": "heju_sanhe_intact",
+   "ok": true,
+   "title": "无冲三合判成局",
+   "detail": "申子辰无冲 → 成局",
+   "repro": {
+    "repro": [
+     "甲申",
+     "丙子",
+     "庚辰",
+     "乙酉"
+    ]
+   },
+   "source": "heju.py:55-71",
+   "severity": "high"
+  },
+  {
+   "id": "heju_sanhui",
+   "ok": true,
+   "title": "三会方局识别",
+   "detail": "寅卯辰 → ['寅卯辰会']",
+   "repro": {
+    "repro": [
+     "甲寅",
+     "丁卯",
+     "戊辰",
+     "甲寅"
+    ]
+   },
+   "source": "heju.py:74-89",
+   "severity": "medium"
+  },
+  {
+   "id": "heju_conclusion",
+   "ok": false,
+   "title": "受破局在结论层可见",
+   "detail": "结论：刑冲会合：三合结成局；六冲；会局关系。",
+   "repro": {
+    "repro": [
+     "甲申",
+     "丙子",
+     "庚辰",
+     "壬午"
+    ]
+   },
+   "source": "rules.py:649-687",
+   "severity": "medium"
+  },
+  {
+   "id": "cong_ge_normal",
+   "ok": false,
+   "title": "普通有根命不触发从格破格",
+   "detail": "状态=triggered；含破格主凶=True",
+   "repro": {
+    "repro": [
+     "甲子",
+     "丙寅",
+     "甲辰",
+     "丙寅"
+    ],
+    "conclusion": "从格/专旺判断：有根。破格/忌项见下。"
+   },
+   "source": "congrong.py:139-144; rules.py:533",
+   "severity": "high"
+  },
+  {
+   "id": "cong_ge_zhuanwang",
+   "ok": false,
+   "title": "专旺格不并列从格破格",
+   "detail": "炎上格 checks：有根（依据：地支藏干同我根计数；生扶8） 寅午戌局；成局=True 从格破格主凶（命殞无猜候选） 专旺忌财（须辨护格）",
+   "repro": {
+    "repro": [
+     "丙寅",
+     "甲午",
+     "丙戌",
+     "甲午"
+    ]
+   },
+   "source": "congrong.py:139-144",
+   "severity": "high"
+  },
+  {
+   "id": "huagi_jiaji",
+   "ok": true,
+   "title": "甲己化土（巳月）候选",
+   "detail": "状态=triggered；真化=True",
+   "repro": {
+    "repro": [
+     "己巳",
+     "己巳",
+     "甲子",
+     "己巳"
+    ]
+   },
+   "source": "huagi.py:31-64",
+   "severity": "medium"
+  },
+  {
+   "id": "tuiyan_alias",
+   "ok": false,
+   "title": "推演链读取七杀键",
+   "detail": "S1 七杀=0；S8 去留=无官杀混杂",
+   "repro": {
+    "repro": [
+     "辛酉",
+     "庚寅",
+     "甲子",
+     "丙寅"
+    ],
+    "profile_keys": [
+     "偏官",
+     "偏财",
+     "正印",
+     "正官",
+     "比肩",
+     "食神"
+    ]
+   },
+   "source": "tuiyan.py:49-56,85,156-158",
+   "severity": "high"
+  },
+  {
+   "id": "shensha_dekuigang",
+   "ok": false,
+   "title": "日德与魁罡同柱的互忌",
+   "detail": "命中日德=True 魁罡=True 互忌=无",
+   "repro": {
+    "repro": [
+     "辛巳",
+     "己卯",
+     "庚辰",
+     "丙子"
+    ]
+   },
+   "source": "shensha_day.py:52-61（kg_in_chart 未参与判断）",
+   "severity": "medium"
+  },
+  {
+   "id": "report_citation_closure",
+   "ok": true,
+   "title": "规则引文/算法均在 KB 中",
+   "detail": "未知篇章 0、未知算法 0",
+   "repro": {
+    "passages": [],
+    "algorithms": []
+   },
+   "source": "engine.py:138-155",
+   "severity": "high"
+  },
+  {
+   "id": "report_status",
+   "ok": true,
+   "title": "规则状态取值合法",
+   "detail": "全部合法",
+   "repro": {},
+   "source": "engine.py",
+   "severity": "medium"
+  },
+  {
+   "id": "report_determinism",
+   "ok": true,
+   "title": "同输入两次运行结果一致",
+   "detail": "规则签名一致",
+   "repro": {},
+   "source": "engine.py",
+   "severity": "medium"
+  },
+  {
+   "id": "engine_kb_wiring",
+   "ok": false,
+   "title": "KB 声明已/部分算法化均被引擎引用",
+   "detail": "未接线: YH-A-019, YH-A-023, YH-A-026, YH-A-030",
+   "repro": {
+    "unwired": [
+     "YH-A-019",
+     "YH-A-023",
+     "YH-A-026",
+     "YH-A-030"
+    ]
+   },
+   "source": "kb/algorithms vs engine rules",
+   "severity": "high"
+  }
+ ],
+ "note": "平台独立审计；不复用研究层 tests。失败项应附最小复现与原文/源码位置反馈研究侧。"
+}

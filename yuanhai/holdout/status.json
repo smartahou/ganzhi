@@ -1,0 +1,16 @@
+{
+ "schema": "yuanhai-holdout-status/1",
+ "experiment": "R4 冻结 · 原典命例准留出",
+ "frozen_sha256": "7fbb41d766a8470200af0eea18a4b15ee76dfd895a2421874a2825b3103e1486",
+ "answers_sha256": "f9e8f3ea64c334167a0797086b2ff8e9d4bb60e8b54e550b0cd13d65e8f831b2",
+ "evaluation_sha256": "9bda616a2aebe4fcca6eb7f8fca7e42d8c8af71a1df9288de61dade882f0793b",
+ "evaluated_at": "2026-12-13",
+ "summary": {
+  "full_reproduction": 0,
+  "partial_reproduction": 2,
+  "material_conflict": 2,
+  "cases": 4
+ },
+ "scope": "本文件只保留聚合统计与指纹；逐例原断、推理要素与比对记录在共享仓库之外，不进入页面。",
+ "discipline": "准留出：相关篇目 modern_reading 曾摘要提及这些命例；未登记为 C-YH 命例、未用于测试与调参，不得表述为严格盲测。"
+}

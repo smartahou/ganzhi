@@ -11,6 +11,8 @@ import sys
 from collections import Counter
 from datetime import datetime
 
+sys.dont_write_bytecode = True
+
 FRONTEND = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(FRONTEND)
 SIBLING = os.environ.get("YUANHAI_SIBLING_ROOT",
@@ -85,15 +87,29 @@ def main():
     main_branch_rc, main_branch = git(["rev-parse", "--abbrev-ref", "HEAD"], REPO)
     main_dirty_rc, main_dirty = git(["status", "--porcelain"], REPO)
     main_head_rc, main_head = git(["rev-parse", "--short", "main"], REPO)
-    dirty_files = [line[3:] for line in main_dirty.splitlines() if len(line) > 3]
-    outside = [x for x in dirty_files
-               if not (x == "yuanhai" or x.startswith("yuanhai/"))]
+    tracked_outside, untracked_outside = [], []
+    for line in main_dirty.splitlines():
+        if len(line) <= 3:
+            continue
+        status, path = line[:2], line[3:]
+        if path == "yuanhai" or path.startswith("yuanhai/"):
+            continue
+        if status.strip() == "??":
+            untracked_outside.append(path)
+        else:
+            tracked_outside.append(path)
     check("isolation:branch", main_branch_rc == 0 and main_branch not in ("main", "master"),
           "工作分支 %s；main %s" % (main_branch, main_head),
           warn=main_branch_rc is None)
-    check("isolation:main_untouched", main_top_rc == 0 and not outside,
-          "main %s；范围外改动 %d" % (main_head, len(outside)),
+    check("isolation:main_untouched", main_top_rc == 0 and not tracked_outside,
+          "main %s；已跟踪范围外改动 %d%s" % (
+              main_head, len(tracked_outside),
+              ("（" + "、".join(tracked_outside[:5]) + "）") if tracked_outside else ""),
           warn=main_top_rc is None)
+    check("isolation:outside_untracked", not untracked_outside,
+          "未跟踪的范围外文件/目录（不纳入本模块提交）: " +
+          "、".join(untracked_outside[:5]) if untracked_outside else "无",
+          warn=True)
     tracked_rc, tracked = git(["ls-files", "--error-unmatch", "yuanhai/server.py"], REPO)
     check("isolation:module_tracked", tracked_rc == 0,
           "yuanhai/server.py 已纳入版本控制" if tracked_rc == 0 else "未被主仓跟踪",
@@ -195,11 +211,14 @@ def main():
           ", ".join(orphan_passages[:8]) if orphan_passages else f"{len(passages)} 条记录",
           warn=True)
 
-    # coverage.json 是研究进度的权威口径；chapters.json 状态不再用于统计。
-    status_counts = coverage.get("status_counts") or {}
+    # coverage.json 是研究进度的权威口径；兼容 R3/R4 两种结构。
+    status_counts = coverage.get("status_counts") or summary.get("status_counts") or {}
     studied = summary.get("unique_chapters_studied")
     if studied is None:
-        studied = sum(v for k, v in status_counts.items() if k != "未研究")
+        studied = summary.get("studied")
+    if studied is None:
+        studied = sum(v for k, v in status_counts.items()
+                      if k in ("已研究", "已算法化", "部分算法化"))
     status_sum = sum(status_counts.values())
     check("coverage:status_sum", status_counts and
           status_sum == summary.get("total_chapters", status_sum),
@@ -212,8 +231,10 @@ def main():
           f"实际 {len(algorithms)} / coverage {summary.get('algorithm_specs')}", warn=True)
     check("count:cases", len(cases) == summary.get("cases", len(cases)),
           f"实际 {len(cases)} / coverage {summary.get('cases')}", warn=True)
-    check("count:studied", studied == sum(v for k, v in status_counts.items() if k != "未研究"),
-          f"coverage 已研究 {studied} / 状态合计 {sum(v for k, v in status_counts.items() if k != '未研究')}",
+    check("count:studied", studied == sum(v for k, v in status_counts.items()
+                                          if k in ("已研究", "已算法化", "部分算法化")),
+          f"coverage 已研究 {studied} / 状态合计 "
+          f"{sum(v for k, v in status_counts.items() if k in ('已研究', '已算法化', '部分算法化'))}",
           warn=True)
 
     sample = load(os.path.join(protocol, "sample_report.json"), {})
@@ -230,19 +251,44 @@ def main():
 
     rule_ids_sample = {r.get("rule_id") for r in sample_rules}
     engine_rules = []
+    engine_algorithms = set()
+    engine_passages = set()
+    declared_algs = set()
     package_root = os.path.dirname(RESEARCH.rstrip("\\/"))
     if package_root not in sys.path:
         sys.path.insert(0, package_root)
     try:
         eng = importlib.import_module("yuanhai.engine.engine")
         rep = eng.analyze(1990, 5, 20, 14, 30, gender="M", name=None, liunian_year=2026)
+        cites = rep.get("citations") or {}
         engine_rules = [r.get("rule_id") for r in rep.get("rules", [])]
+        engine_algorithms = ({a for r in rep.get("rules", [])
+                              for a in (r.get("algorithm_ids") or [])} |
+                             set(cites.get("algorithms") or []))
+        engine_passages = ({p for r in rep.get("rules", [])
+                            for p in (r.get("passage_ids") or [])} |
+                           set(cites.get("passages") or []))
         missing_in_engine = rule_ids_sample - set(engine_rules)
         check("engine:rule_ids", set(engine_rules) == rule_ids_sample,
               f"引擎 {len(engine_rules)} / 样例 {len(rule_ids_sample)}；样例缺失引擎规则: "
               + ", ".join(sorted(missing_in_engine)) if missing_in_engine else
               f"引擎 {len(engine_rules)} / 样例 {len(rule_ids_sample)}",
               warn=not missing_in_engine)
+        declared_algs = {a.get("id") for a in algorithms
+                         if a.get("status") in ("已算法化", "部分算法化")}
+        unwired = sorted(declared_algs - engine_algorithms)
+        undeclared = sorted(engine_algorithms - {a.get("id") for a in algorithms})
+        unknown_passages = sorted(engine_passages - {p.get("id") for p in passages})
+        check("engine:algorithms_wired", not unwired,
+              "KB 标为已/部分算法化但引擎 trace 未引用: " + ", ".join(unwired)
+              if unwired else f"{len(declared_algs)} 个声明算法均可在 trace 中找到",
+              warn=True)
+        check("engine:algorithms_declared", not undeclared,
+              "引擎引用但 KB 无算法记录: " + ", ".join(undeclared) if undeclared else "无",
+              warn=True)
+        check("engine:passage_refs", not unknown_passages,
+              "引擎引文不在 KB: " + ", ".join(unknown_passages) if unknown_passages else "无",
+              warn=True)
     except Exception as exc:  # noqa: BLE001
         check("engine:import", False, repr(exc))
 
@@ -252,12 +298,27 @@ def main():
                  if ("C:\\" in line or "C:/" in line) and "http" not in line]
     check("server:no_abs_path", not abs_paths, "发现绝对路径: " + str(abs_paths[:3]))
 
+    audit = load(os.path.join(FRONTEND, "data", "engine_audit.json"), {}) or {}
+    audit_results = audit.get("results") or []
+    audit_failed = [r for r in audit_results if not r.get("ok")]
+    check("engine:independent_audit", bool(audit_results) and not audit_failed,
+          ("未运行 tools/audit_engine.py" if not audit_results else
+           "%d/%d 通过；失败: %s" % (len(audit_results) - len(audit_failed), len(audit_results),
+                                    ", ".join(r.get("id", "?") for r in audit_failed))),
+          warn=True)
+
     counts = {
         "chapters": len(chapters), "studied": studied,
         "passages": len(passages), "algorithms": len(algorithms),
         "cases": len(cases), "externals": len(externals),
         "divergences": len(divergences),
         "by_status": dict(status_counts),
+        "declared_cases": summary.get("cases"),
+        "declared_studied": studied,
+        "engine_algorithms": sorted(engine_algorithms),
+        "unwired_algorithms": sorted(declared_algs - engine_algorithms),
+        "undeclared_algorithms": sorted(engine_algorithms - {a.get("id") for a in algorithms}),
+        "audit_failed": [r.get("id") for r in audit_failed],
     }
     snap = load(os.path.join(FRONTEND, "research_snapshot", "SOURCE.json"), {}) or {}
     snap_counts = snap.get("counts") or {}

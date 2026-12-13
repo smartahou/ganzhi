@@ -31,6 +31,7 @@ const state = {
   algFilter: "all",
   report: null,
   reportSource: "",
+  reportStale: false,
   reportFilter: "all",
   reportLoading: false,
   reportError: null,
@@ -378,7 +379,10 @@ function dataHealthIssues(st = state.stats) {
     issues.push(`KB ${research.integrity.errors.length} 个文件未载入（${research.integrity.errors.join("、")}）`);
   }
   if (research.coverage && research.coverage.consistent === false) {
-    issues.push(`coverage 声明 ${research.coverage.declared_studied ?? "—"} 已研究 / ${research.coverage.declared_passages ?? "—"} 记录 / ${research.coverage.declared_algorithms ?? "—"} 算法，实际 ${research.studied ?? "—"} / ${research.passages ?? "—"} / ${research.algorithms ?? "—"}`);
+    issues.push(`coverage 声明 ${research.coverage.declared_studied ?? "—"} 已研究 / ${research.coverage.declared_passages ?? "—"} 记录 / ${research.coverage.declared_algorithms ?? "—"} 算法 / ${research.coverage.declared_cases ?? "—"} 命例，实际 ${research.coverage.actual_studied ?? "—"} / ${research.coverage.actual_passages ?? "—"} / ${research.coverage.actual_algorithms ?? "—"} / ${research.coverage.actual_cases ?? "—"}`);
+  }
+  if (st?.live?.dirty) {
+    issues.push(`研究侧工作区 ${st.live.branch || ""} ${st.live.commit || ""} 有 ${st.live.changed?.length || 0} 个未提交改动；当前 live 数据为开发态，不代表稳定提交`);
   }
   if (st?.snapshot?.stability === "dev") {
     issues.push(`快照为开发态：${st.snapshot.stability_reasons?.[0] || "未通过稳定门禁"}`);
@@ -1174,6 +1178,8 @@ function renderProgress() {
     st.snapshot ? `研究快照：${st.snapshot.stability === "stable" ? "稳定" : "开发态"} · ${st.snapshot.generated || "—"}` : "尚无研究快照",
   ];
   const researchPct = Math.round((researched / Math.max(1, research.chapters)) * 100);
+  const audit = st.engine?.audit || {};
+  const holdout = st.holdout || {};
   const chapters = DATA.coverage.chapters.filter((c) => c.paragraphs > 0);
   const kbChapters = Object.entries(state.kbIndex?.chapters || {})
     .filter(([, c]) => c.status !== "未研究")
@@ -1204,6 +1210,16 @@ function renderProgress() {
       </div>
     </div>
     <div class="panel" style="margin-top:18px;padding:0">
+      <div class="panel-head" style="padding:16px 16px 0"><div class="panel-title">引擎—KB 对账</div><span class="panel-note">${audit.available ? (audit.ok ? "一致" : `${(audit.unwired || []).length} 项声明未接线`) : "未接入"}</span></div>
+      ${audit.available ? `<div class="section-body small" style="padding:12px 16px 16px">
+        <p class="muted" style="margin:0 0 8px">运行时 trace 引用 ${(audit.runtime_algorithms || []).length} 个算法规格。KB 标为“已算法化/部分算法化”但引擎未引用者：</p>
+        <div class="stack small">${(audit.unwired || []).map((a) => `<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><button class="ref" data-kb-alg="${esc(a.id)}">${esc(a.id)}</button><span>${esc(a.name || "")}</span><span class="rs rs-indeterminate">${esc(a.status || "")}</span><span class="faint">${(a.chapter_ids || []).map(esc).join("、")}</span></div>`).join("") || `<div class="muted">无：所有声明算法均可在 trace 中找到。</div>`}</div>
+        ${(audit.undeclared || []).length ? `<p class="small" style="margin:8px 0 0;color:var(--gold)">引擎引用但 KB 无记录：${audit.undeclared.map((a) => esc(a.id)).join("、")}</p>` : ""}
+        ${(audit.unknown_passages || []).length ? `<p class="small" style="margin:8px 0 0;color:var(--gold)">引擎引文不在 KB：${audit.unknown_passages.map(esc).join("、")}</p>` : ""}
+        <p class="small muted" style="margin:8px 0 0">${esc(audit.note || "")}</p>
+      </div>` : `<p class="small muted" style="padding:0 16px 16px">引擎或 KB 未接入。</p>`}
+    </div>
+    <div class="panel" style="margin-top:18px;padding:0">
       <div class="panel-head" style="padding:16px 16px 0"><div class="panel-title">阅读层转录覆盖</div><span class="panel-note">${chapters.length} 篇有正文</span></div>
       <div style="max-height:360px;overflow:auto;margin-top:10px">
         <table class="cov-table"><thead><tr><th>ID</th><th>篇名</th><th>段落</th><th>原典</th><th>索引</th></tr></thead><tbody>
@@ -1214,7 +1230,19 @@ function renderProgress() {
     <div class="grid-3" style="margin-top:18px">
       <div class="panel"><div class="panel-title">待解决问题</div><div class="stack small muted" style="margin-top:10px">${openIssues.map((x) => `<div>· ${esc(x)}</div>`).join("")}</div></div>
       <div class="panel"><div class="panel-title">证据分层</div><div class="stack small" style="margin-top:10px"><div class="spread"><span>原典转录</span><span>${reading.chapters} 篇</span></div><div class="spread"><span>研究条目</span><span>${researched} 条</span></div><div class="spread"><span>争议解释</span><span>${byStatus["争议"] || 0} 条</span></div><div class="spread"><span>未研究</span><span>${byStatus["未研究"] || 0} 条</span></div></div></div>
-      <div class="panel"><div class="panel-title">下一步</div><div class="stack small muted" style="margin-top:10px"><div>· 接入 Claude 结构化对照数据（原文/算法/命盘）</div><div>· 将外部可运行引擎纳入统一对照运行器</div><div>· 为引擎与 KB 建立版本快照与差异视图</div><div>· 用真实命例并列原断、程序推演与外部结果</div></div></div>
+      <div class="panel"><div class="panel-title">命例留出检验</div>
+        ${holdout.available ? `<div class="stack small" style="margin-top:10px">
+          <p class="muted" style="margin:0 0 6px">${esc(holdout.title || "")}</p>
+          <div class="spread"><span>状态</span><span>${holdout.status === "frozen" ? "预测已冻结" : "待冻结"}</span></div>
+          <div class="spread"><span>命例</span><span>${(holdout.cases || []).length} 例</span></div>
+          <div class="spread"><span>冻结时间</span><span class="mono">${esc(holdout.frozen_at || "—")}</span></div>
+          <div class="spread"><span>引擎</span><span>${esc(holdout.engine?.version || "—")} · ${holdout.engine?.rules || "—"} 规则</span></div>
+          <div class="spread"><span>原断封存</span><span class="mono">${esc((holdout.answers_sha256 || "—").slice(0, 12))}</span></div>
+          ${holdout.evaluation_summary ? `<div class="spread"><span>评估（聚合）</span><span>全复现 ${holdout.evaluation_summary.full_reproduction ?? "—"} · 部分 ${holdout.evaluation_summary.partial_reproduction ?? "—"} · 冲突 ${holdout.evaluation_summary.material_conflict ?? "—"}</span></div>` : ""}
+          <p class="muted" style="margin:6px 0 0">${esc(holdout.answer_policy || "原断保存在共享仓库之外；页面只显示输入与冻结指纹，不显示答案。")}</p>
+          <details class="fold" style="margin-top:4px"><summary>留出命例输入 · ${(holdout.cases || []).length} 例</summary><div class="stack small" style="margin-top:6px">${(holdout.cases || []).map((c) => `<div><span class="mono">${esc((c.pillars || []).join(" "))}</span> <span class="faint">${esc(c.source_passage || "")} · ${esc(c.contamination || "")}</span></div>`).join("")}</div></details>
+        </div>` : `<p class="small muted" style="margin-top:10px">尚未建立留出检验。</p>`}
+      </div>
     </div>`;
   $$("#main tr[data-passage]").forEach((tr) => tr.addEventListener("click", () => openPassage(tr.dataset.passage)));
 }
@@ -1306,7 +1334,11 @@ async function loadReportSample(kind) {
         : "./data/protocol/sample_report.json");
     }
     state.report = rep;
-    state.reportSource = kind === "case" ? "协议样例 · 原典命例" : "协议样例 · 出生排盘";
+    const cur = state.stats?.engine?.rules;
+    const stale = !!(cur && rep?.rules?.length && rep.rules.length !== cur);
+    state.reportStale = stale;
+    state.reportSource = (kind === "case" ? "协议样例 · 原典命例" : "协议样例 · 出生排盘") +
+      (stale ? ` · 样例 ${rep.rules.length} 条 / 引擎 ${cur} 条` : "");
     state.reportFilter = "all";
   } catch (e) {
     state.reportError = "报告加载失败：" + e.message;
@@ -1333,6 +1365,7 @@ async function generateReportFromChart() {
     const obj = await res.json();
     if (!res.ok) throw new Error(obj.error || `API ${res.status}`);
     state.report = obj;
+    state.reportStale = false;
     state.reportSource = obj.platform?.kb?.source === "snapshot"
       ? "快照数据 · 当前引擎" : "实时引擎 · 当前排盘";
     state.reportFilter = "all";
@@ -1347,7 +1380,9 @@ async function generateReportFromChart() {
 function renderReport() {
   if (!state.report && !state.reportRequested && !state.reportError) {
     state.reportRequested = true;
-    loadReportSample("chart");
+    // 引擎已接入时默认用当前排盘实跑，避免把过期的协议样例当成当前引擎输出。
+    if (state.stats?.engine?.available) generateReportFromChart();
+    else loadReportSample("chart");
     return;
   }
   if (!state.reportMetaLoaded || !state.kbIndexLoaded) {
@@ -1379,6 +1414,7 @@ function renderReport() {
       ${state.reportSource ? `<span class="small muted">当前：${esc(state.reportSource)}</span>` : ""}
     </div>
     ${state.reportError ? `<div class="pending-box" style="margin-bottom:14px">${esc(state.reportError)}</div>` : ""}
+    ${state.reportStale ? `<div class="pending-box small" style="margin-bottom:14px"><strong>协议样例落后于当前引擎。</strong> 样例只用于协议字段演示；实际判断请用“由当前排盘生成”的实跑报告。</div>` : ""}
     ${state.reportLoading ? `<div class="pending-box">正在载入研究层报告…</div>` : ""}
     ${r ? renderReportBody(r) : (!state.reportLoading && !state.reportError ? `<div class="pending-box">尚未载入报告。</div>` : "")}
   `;
@@ -1389,6 +1425,7 @@ function renderReport() {
       const obj = JSON.parse(await file.text());
       if (!obj.rules || !obj.chart) throw new Error("缺少 rules/chart 字段");
       state.report = obj;
+      state.reportStale = false;
       state.reportSource = "导入报告 · " + file.name;
       state.reportError = null;
       state.reportFilter = "all";
@@ -1410,6 +1447,7 @@ function renderReport() {
     const item = (state.reportArchive || []).find((x) => x.id === b.dataset.reportArchive);
     if (!item || !item.report) return;
     state.report = item.report;
+    state.reportStale = false;
     state.reportSource = `本地档案 · ${item.saved_at}`;
     state.reportError = null;
     state.reportFilter = "all";
@@ -1534,14 +1572,16 @@ const STAGE_DEFS = [
   { name: "神煞", ids: ["R-SZ-01"] },
   { name: "月令提纲", ids: ["R-YL-01"] },
   { name: "月令司权", ids: ["R-AD-01"] },
+  { name: "会合", ids: ["R-HJ-01"] },
   { name: "岁运", ids: ["R-DY-01", "R-TS-01", "R-ZT-01"] },
   { name: "用神/制化", ids: ["R-YS-01"] },
-  { name: "从格", ids: ["R-CG-01"] },
+  { name: "从格/专旺", ids: ["R-CG-01"] },
+  { name: "化气", ids: ["R-HG-01"] },
   { name: "格局生死", ids: ["R-GJ-01"] },
   { name: "六亲", ids: ["R-LQ-01"] },
   { name: "疾病/性情", ids: ["R-BN-01"] },
   { name: "女命取象", ids: ["R-NV-01"], when: (r) => r.input?.gender === "F" },
-  { name: "旺衰", ids: null, note: "尚无独立旺衰规则；仅 R-BN-01 提供启发式倾向" },
+  { name: "旺衰", ids: null, note: "尚无独立旺衰规则；R-BN-01 仅提供启发式倾向，专旺由 R-CG-01 判定" },
 ];
 
 function combinedStatus(ids, ruleMap) {
@@ -1677,7 +1717,7 @@ function renderChainSteps(chain) {
   }).join("")}</div>`;
 }
 
-function renderChain(chain) {
+function renderChain(chain, report = null) {
   if (!chain) return "";
   if (chain.available === false) {
     return `<section class="panel" style="margin-top:16px"><div class="panel-head"><div class="panel-title">完整推演链</div><span class="panel-note">未接入</span></div><div class="pending-box small">${esc(chain.reason || "tuiyan 模块未返回结果")}</div></section>`;
@@ -1685,6 +1725,9 @@ function renderChain(chain) {
   const steps = chain.chain || [];
   if (!steps.length) return "";
   const cert = chain.certainty_summary || {};
+  const r4Missing = (report?.rules || []).filter((x) =>
+    ["R-HG-01", "R-CG-01"].includes(x.rule_id) && x.status === "triggered" &&
+    !steps.some((s) => (x.rule_id === "R-HG-01" ? s.step.includes("化气") : s.step.includes("从格") || s.step.includes("专旺"))));
   return `<section class="panel" style="margin-top:16px">
     <div class="panel-head"><div class="panel-title">完整推演链 · ${steps.length} 步</div><span class="panel-note">tuiyan.build_chain · 确定性原样显示</span></div>
     <div class="chain-legend">
@@ -1694,6 +1737,7 @@ function renderChain(chain) {
     <div class="row wrap" style="gap:6px;margin:8px 0">${Object.entries(cert).map(([k, v]) => `<span class="chip">${esc(k)} ${v}</span>`).join("")}</div>
     <p class="small muted" style="margin:0 0 6px">确定性标记沿用引擎原文：原文＝底本明示；括号内为欠定/并列/推导说明；竞争读法单独列出，不裁决。</p>
     ${renderChainSteps(chain)}
+    ${r4Missing.length ? `<p class="small" style="margin:8px 0 0;color:var(--gold)">推演链未含 ${r4Missing.map((x) => esc(x.rule_id)).join("、")} 的 R4 步骤（tuiyan 尚未并入）；对应结论见下方规则 trace，不在此处补写。</p>` : ""}
     ${chain.narrative ? `<details class="fold" style="margin-top:8px"><summary>文字摘要</summary><pre class="small" style="white-space:pre-wrap;margin:8px 0 0;font-family:var(--mono)">${esc(chain.narrative)}</pre></details>` : ""}
     <p class="small muted" style="margin-top:8px">链完整不等于判断能力完整：结构识别、实际作用、格局裁决与岁运应期分别标注；本链不输出最终吉凶断语，未定处并列，不强行裁决。${chain.disclaimer ? " " + esc(chain.disclaimer) : ""}</p>
   </section>`;
@@ -1728,7 +1772,11 @@ function renderReportBody(r) {
       ${renderPlatformLock(r.platform)}
     </section>
     ${renderReportStages(r)}
-    ${renderChain(r.chain)}
+    ${renderChain(r.chain, r)}
+    ${(r.platform_notes || []).length ? `<section class="panel" style="margin-top:14px">
+      <div class="panel-head"><div class="panel-title">平台注 · 并列不改判</div><span class="panel-note">${r.platform_notes.length} 条</span></div>
+      <div class="stack small">${r.platform_notes.map((n) => `<div><strong>${esc(n.item)}</strong>：${esc(n.note)}</div>`).join("")}</div>
+    </section>` : ""}
     <section class="panel" style="margin-top:14px">
       <div class="panel-head"><div class="panel-title">四柱 · 十神 · 藏干</div><span class="panel-note">日主 ${esc(r.chart?.day_master?.stem || "")} · ${esc(r.chart?.day_master?.element || "")}</span></div>
       ${renderReportPillars(r.chart || {})}
@@ -1775,13 +1823,25 @@ function renderPlatformLock(lock) {
 
 function renderReportInput(r) {
   const inp = r.input || {};
+  const pcal = r.platform_calendar;
+  const pcalLine = pcal?.available
+    ? `<div class="section-block"><div class="section-label">月令节气位置 · 平台历法</div>
+        <div class="kv-grid small">
+          <div><span>本月节</span><strong>${esc(pcal.month_jie?.name)} ${esc(pcal.month_jie?.datetime)}</strong></div>
+          <div><span>本月中气</span><strong>${esc(pcal.month_mid?.name)} ${esc(pcal.month_mid?.datetime)}</strong></div>
+          <div><span>中气前后</span><strong>${pcal.after_mid ? "中气之后" : "中气之前"} <span class="faint">${pcal.offset_days >= 0 ? "+" : ""}${esc(pcal.offset_days)} 日</span></strong></div>
+        </div>
+        <p class="small muted" style="margin:6px 0 0">${esc(pcal.note || "")}</p>
+      </div>`
+    : (pcal ? `<p class="small muted" style="margin-top:8px">月令节气位置：${esc(pcal.reason || "未提供出生时刻")}。</p>` : "");
   if (inp.pillars) {
     return `<div class="kv-grid" style="margin-top:12px">
       <div><span>四柱</span><strong class="mono">${(inp.pillars || []).map(esc).join(" ")}</strong></div>
       <div><span>性别</span><strong>${esc(inp.gender === "F" ? "女" : "男")}</strong></div>
       <div><span>流年</span><strong class="mono">${esc(inp.liunian || "未给")}</strong></div>
       <div><span>大运</span><strong class="mono">${esc(inp.dayun || "未给")}</strong></div>
-    </div>`;
+    </div>
+    <p class="small muted" style="margin-top:8px">四柱模式不含出生时刻，无法独立判节气深浅；月令只按本气当令呈现。</p>`;
   }
   const solar = inp.solar || {};
   const pad = (x) => String(x ?? 0).padStart(2, "0");
@@ -1791,6 +1851,7 @@ function renderReportInput(r) {
       <div><span>流年</span><strong class="mono">${esc(inp.liunian?.ganzhi || inp.liunian || "未给")}</strong></div>
       ${inp.jie_ctx?.prev_jie ? `<div><span>节令</span><strong class="small">${esc(inp.jie_ctx.prev_jie.name)} ${esc(inp.jie_ctx.prev_jie.datetime)} → ${esc(inp.jie_ctx.next_jie?.name || "")}</strong></div>` : ""}
     </div>
+    ${pcalLine}
     ${inp.conventions ? `<details class="fold" style="margin-top:10px"><summary>历法口径 · ${Object.keys(inp.conventions).length} 项</summary><div class="kv-grid small">${Object.entries(inp.conventions).map(([k, v]) => `<div><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("")}</div></details>` : ""}`;
 }
 
@@ -2074,8 +2135,8 @@ async function openEditions(chapterId) {
       ${(base.known_gaps || []).length ? `<details class="fold" style="margin-top:8px"><summary>已知缺篇/缺口 · ${base.known_gaps.length}</summary><div class="stack small" style="margin-top:6px">${base.known_gaps.map((x) => `<div>· ${esc(x)}</div>`).join("")}</div></details>` : ""}
     </div>` : ""}
     ${others.length ? `<div class="section-block"><div class="section-label">对校本候选</div><div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>ID</th><th>版本</th><th>状态</th></tr></thead><tbody>${others.map((e) => `<tr><td class="mono small">${esc(e.id)}</td><td class="small">${esc(e.title)}<div class="faint">${esc(e.source || "")} ${esc(e.ident || e.chapters || "")}</div></td><td class="small">${esc(e.status || "")}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
-    ${passageEditions.length ? `<div class="section-block"><div class="section-label">篇章所属底本</div><div class="stack small">${passageEditions.map((e) => `<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><span class="mono">${esc(e.id)}</span><span>${esc((e.books || []).join(" / ") || "—")}</span><span class="faint">${esc((e.volumes || []).join(" / "))}</span><span class="chip">${e.count} 条</span><span class="small faint">${e.registered ? "MANIFEST 已登记" : "按 passage locator 汇总"}</span>${e.id !== "A" ? (e.passages || []).slice(0, 4).map((p) => `<button class="ref" data-passage="${esc(p.id)}">${esc(p.id)}</button>`).join("") : ""}</div>`).join("")}</div><p class="small muted" style="margin:6px 0 0">底本 M 的原文位于 KB passage；阅读层 A 无对应段落时，以 passage 卡与 locator 锚点定位。</p></div>` : ""}
-    ${passageEditions.some((e) => e.id === "M") ? `<div class="section-block"><div class="section-label">明本补篇</div><div class="section-body small">明万历本《刻京台增补渊海子平大全》卷一提供「结成局」、六合、六冲、三刑、六害与支中所藏明文；底本 A 缺此节，已由 YH-A-025 算法化。</div><div class="row wrap" style="gap:6px;margin-top:6px">${passageEditions.filter((e) => e.id === "M").flatMap((e) => e.passages || []).slice(0, 6).map((p) => `<button class="ref" data-passage="${esc(p.id)}">${esc(p.id)}</button>`).join("")}</div></div>` : ""}
+    ${passageEditions.length ? `<div class="section-block"><div class="section-label">篇章所属底本</div><div class="stack small">${passageEditions.map((e) => `<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><span class="mono">${esc(e.id)}</span><span>${esc((e.books || []).join(" / ") || "—")}</span><span class="faint">${esc((e.volumes || []).join(" / "))}</span><span class="chip">${e.count} 条</span><span class="small faint">${e.registered ? "MANIFEST 已登记" : "按 passage locator 汇总"}</span>${e.id !== "A" ? (e.passages || []).map((p) => `<button class="ref" data-passage="${esc(p.id)}">${esc(p.id)}</button>`).join("") : ""}</div>`).join("")}</div><p class="small muted" style="margin:6px 0 0">底本 M 的原文位于 KB passage；阅读层 A 无对应段落时，以 passage 卡与 locator 锚点定位。</p></div>` : ""}
+    ${passageEditions.some((e) => e.id === "M") ? `<div class="section-block"><div class="section-label">明本补篇</div><div class="section-body small">明万历本《刻京台增补渊海子平大全》卷一提供「结成局」、六合、六冲、三刑、六害与支中所藏明文；卷三/卷五补入月令中气、化气、内/外十八格、大运与格局生死；底本 A 缺此节，已由 YH-A-025/028/029 等分项算法化。</div><div class="row wrap" style="gap:6px;margin-top:6px">${passageEditions.filter((e) => e.id === "M").flatMap((e) => e.passages || []).map((p) => `<button class="ref" data-passage="${esc(p.id)}">${esc(p.id)}</button>`).join("")}</div></div>` : ""}
     <div class="section-block"><div class="section-label">本篇已知异文/争议</div>
       ${issues.length ? `<div class="stack small">${issues.map((x) => `<div class="ambiguity"><strong>${esc(x.locator)}</strong><div>${esc(x.issue)}</div>${pids.filter((p) => String(x.locator).startsWith(p)).map((p) => `<button class="ref" data-passage="${esc(p)}">${esc(p)}</button>`).join(" ")}</div>`).join("")}</div>` : `<div class="small muted">本篇未登记具体异文。底本 A 的缺篇与讹字风险见上方质量标记。</div>`}
     </div>
