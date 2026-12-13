@@ -29,6 +29,15 @@ class TestSanhui(unittest.TestCase):
         target = [v for k, v in sanhe.items() if "申子辰" in k]
         self.assertTrue(target and target[0]["成局"] is False, "见午冲子应使水局成局受破")
 
+    def test_hui_broken_not_chengju(self):
+        # 乙日 巳酉丑金局（会官杀），但亥冲巳 -> 会官杀『存在』而『未成局』
+        hj = heju.heju_profile(ch(["乙亥", "己酉", "乙丑", "丁巳"]))
+        self.assertTrue(hj["会官杀"], "巳酉丑应判会官杀（存在）")
+        self.assertFalse(hj["会官杀_成局"], "巳被亥冲，会官杀不应判为成局")
+        # 会局关系项须携带成局标记
+        rels = [x for x in hj["会局关系"] if x["关系"] == "会官杀"]
+        self.assertTrue(rels and rels[0]["成局"] is False)
+
 
 class TestCong(unittest.TestCase):
     def test_cong_cai_not_needs_sanhe(self):
@@ -51,6 +60,18 @@ class TestCong(unittest.TestCase):
         r = congrong.cong_ge(ch(["庚子", "戊寅", "戊子", "丁巳"]))
         self.assertFalse(r["无根判定"]["无根"])
         self.assertTrue(any("命逢根气" in p["项"] for p in r["破格项"]))
+
+    def test_cong_sha_broken_huiju_labeled_chengshi(self):
+        # 乙日 巳酉丑(会官杀)受亥冲(巳)未成局；官杀3见成势、无透食伤/印。强制无根后，
+        # 从杀之力应标『官杀成势』而非『会局(成)』——受破之会局不被当作成局之力
+        # （跨模块语义：heju 成局标记传入 congrong）。
+        r = congrong.cong_ge(ch(["乙亥", "己巳", "乙酉", "己丑"]), day_root_counts=0)
+        self.assertTrue(r["无根判定"]["无根"])
+        self.assertFalse(r["会局"]["会官杀_成局"], "巳被亥冲，会官杀不应成局")
+        self.assertTrue(r["会局"]["会官杀存在"])
+        sha = [c for c in r["从格候选"] if c["格"] == "弃命从杀格"]
+        self.assertTrue(sha)
+        self.assertEqual(sha[0]["会杀"], "官杀成势")
 
     def test_zhuanwang_yan_shang(self):
         # 丙丁日寅午戌火局全无水
@@ -79,7 +100,10 @@ class TestRuleIntegration(unittest.TestCase):
         self.assertIn("R-HG-01", ids)
         self.assertIn("R-HJ-01", ids)
 
-
+    def test_engine_has_tege(self):
+        from engine import rules
+        c = ch(["壬辰", "甲辰", "壬辰", "丙午"])
+        self.assertEqual(rules.rule_tege(c)["rule_id"], "R-TG-01")
 
 if __name__ == "__main__":
     unittest.main()

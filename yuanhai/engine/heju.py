@@ -146,16 +146,22 @@ def heju_profile(chart, extra_zhi=None):
     hui = []
     for s in sanhe + sanhui:
         e = s["五行"]
+        item = {"局": s["局"], "五行": e, "成局": s.get("成局", True), "受破": s.get("受破", "")}
         if relations.KE[dm_elem] == e:      # 我克者为财
-            hui.append({"局": s["局"], "关系": "会财", "五行": e})
+            item["关系"] = "会财"
         elif relations.KE[e] == dm_elem:    # 克我者为官杀
-            hui.append({"局": s["局"], "关系": "会官杀", "五行": e})
+            item["关系"] = "会官杀"
         elif e == dm_elem:
-            hui.append({"局": s["局"], "关系": "会比（我党）", "五行": e})
+            item["关系"] = "会比（我党）"
         elif relations.SHENG[e] == dm_elem:
-            hui.append({"局": s["局"], "关系": "会印", "五行": e})
+            item["关系"] = "会印"
         else:
-            hui.append({"局": s["局"], "关系": "会食伤", "五行": e})
+            item["关系"] = "会食伤"
+        hui.append(item)
+
+    def _any(rel, chengju_only=False):
+        return any(x["关系"] == rel and (x["成局"] or not chengju_only) for x in hui)
+
     return {
         "三合": sanhe,
         "三会": sanhui,
@@ -165,7 +171,9 @@ def heju_profile(chart, extra_zhi=None):
         "三刑": detect_xing(chart, extra_zhi),
         "六害": detect_hai(chart, extra_zhi),
         "会局关系": hui,
-        "会财": any(x["关系"] == "会财" for x in hui),
-        "会官杀": any(x["关系"] == "会官杀" for x in hui),
-        "note": "三合/三会只认三字全；成局另判无冲；半合/拱合待考；六合化气为推导；据明本卷一、卷五。",
+        "会财": _any("会财"),                 # 存在会财局（不论成局）
+        "会财_成局": _any("会财", True),       # 会财局成局（未受破）
+        "会官杀": _any("会官杀"),
+        "会官杀_成局": _any("会官杀", True),
+        "note": "三合/三会只认三字全；成局另判无冲（受破）；半合/拱合待考；六合化气为推导；据明本卷一、卷五。",
     }

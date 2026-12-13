@@ -42,6 +42,26 @@ class TestTuiyan(unittest.TestCase):
         self.assertIn("依据", r["narrative"])
         self.assertTrue(r["certainty_summary"])
 
+    def test_qisha_alias_not_zero(self):
+        """回归：七杀（规范键『偏官』）不得因别名读取而恒为 0。
+
+        C-YH-020 辛丑 乙未 乙卯 丙子：乙日，辛为七杀两见。R4 修复别名时独漏推演链，
+        曾导致 S1 七杀=0、S3 官杀=0、S8『有杀先论杀』恒不触发。
+        """
+        from engine import shishen_profile, paipan
+        chart = paipan.build_chart_from_pillars(["辛丑", "乙未", "乙卯", "丙子"], "M")
+        prof = shishen_profile.build_profile(chart)
+        qisha_real = prof["counts"].get("偏官", {}).get("total", 0)
+        self.assertEqual(qisha_real, 2)
+
+        r = tuiyan.build_chain(["辛丑", "乙未", "乙卯", "丙子"], gender="M")
+        s1 = [s for s in r["chain"] if s["step"] == "排盘·十神"][0]
+        self.assertEqual(s1["finding"]["十神计数"]["七杀"], qisha_real)
+        s3 = [s for s in r["chain"] if s["step"] == "旺衰·强弱分层"][0]
+        self.assertEqual(s3["finding"]["受制"]["官杀"], qisha_real)
+        s8 = [s for s in r["chain"] if s["step"] == "用神·去留"][0]
+        self.assertIn("制杀", s8["finding"]["主导"])
+
 
 class TestHeju(unittest.TestCase):
     def test_sanhe_full(self):

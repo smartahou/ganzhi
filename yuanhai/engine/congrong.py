@@ -70,8 +70,10 @@ def cong_ge(chart, day_root_counts=None):
     can_root = len(root_branches) > 0
 
     hj = heju.heju_profile(chart)
-    hui_cai = hj["会财"]
-    hui_sha = hj["会官杀"]
+    hui_cai = hj.get("会财_成局", hj["会财"])          # 须为『成局』方作会局之力
+    hui_cai_present = hj["会财"]                        # 仅存在（含受破）
+    hui_sha = hj.get("会官杀_成局", hj["会官杀"])
+    hui_sha_present = hj["会官杀"]
 
     pillars = chart["pillars"]
     sheng_e = relations.SHENG[dm_elem]
@@ -89,7 +91,7 @@ def cong_ge(chart, day_root_counts=None):
         if (sha + guan) > 0:
             if sha_you and wuzhi_sha:
                 candidates.append({"格": "弃命从杀格",
-                                   "会杀": "会官杀局" if hui_sha else "官杀成势",
+                                   "会杀": "会官杀局(成)" if hui_sha else "官杀成势",
                                    "制杀": "无透干食伤/印制杀",
                                    "成立": True,
                                    "忌喜": "从杀喜财，忌日主有根及比肩",
@@ -97,18 +99,24 @@ def cong_ge(chart, day_root_counts=None):
             elif not wuzhi_sha:
                 unmet.append("从杀虽官杀旺，但透干有食伤/印制化，未入从格")
             elif not sha_you:
-                unmet.append("从杀须官杀会局或太盛，本命官杀势不足，未入从格")
+                if hui_sha_present:
+                    unmet.append("会官杀局受破（被冲）且官杀势不足，未入从格")
+                else:
+                    unmet.append("从杀须官杀会局或太盛，本命官杀势不足，未入从格")
         # 从财：财旺成势/会财，且无官杀会局（会杀则格归从杀）
         if cai > 0:
             if cai_you and not hui_sha:
                 candidates.append({"格": "弃命从财格",
-                                   "会财": "会财局" if hui_cai else "财旺成势",
+                                   "会财": "会财局(成)" if hui_cai else "财旺成势",
                                    "成立": True,
                                    "忌喜": "从财忌杀", "evidence": "YH-P-092 / YH-P-078"})
             elif hui_sha:
                 unmet.append("本命官杀会局，格归从杀，不入从财")
             elif not cai_you:
-                unmet.append("从财须财神极旺（会局或财旺成势），本命财势不足，未入从格")
+                if hui_cai_present:
+                    unmet.append("会财局受破（被冲）且财势不足，未入从格")
+                else:
+                    unmet.append("从财须财神极旺（会局或财旺成势），本命财势不足，未入从格")
         # 财杀两旺并列提示
         if len(candidates) >= 2:
             unmet.append("财杀两旺，从财/从杀并列候选，须以月令司权与制化再裁")
@@ -135,7 +143,9 @@ def cong_ge(chart, day_root_counts=None):
         "从格候选": candidates,        "专旺候选": zhuangwang,
         "专旺破格项": zw_popo,
         "未成会项": unmet,
-        "会局": {"三合": hj["三合"], "三会": hj["三会"], "会财": hui_cai, "会官杀": hui_sha},
+        "会局": {"三合": hj["三合"], "三会": hj["三会"],
+                 "会财_成局": hui_cai, "会官杀_成局": hui_sha,
+                 "会财存在": hui_cai_present, "会官杀存在": hui_sha_present},
         "破格项": popo,
         "背景": "五行贵在中和；过寒/太过为背景，不作独立规则（YH-P-080）",
         "note": "据 M 卷五：会财/会杀为充分非普遍必要（财旺/杀盛成势亦可从）；半合不判成局；结果为候选。",

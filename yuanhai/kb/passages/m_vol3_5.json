@@ -165,7 +165,7 @@
       ],
       "cross_references": [{"target": "YH-P-047", "relation": "互证（喜忌篇诸格）"}, {"target": "YH-A-025", "relation": "补充（会局/冲）"}, {"target": "YH-A-029", "relation": "补充（专旺）"}],
       "ambiguities": [],
-      "algorithm_ids": ["YH-A-025", "YH-A-029"],
+      "algorithm_ids": ["YH-A-025", "YH-A-029", "YH-A-031"],
       "case_ids": [],
       "status": "部分算法化"
     },
