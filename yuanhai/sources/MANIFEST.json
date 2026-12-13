@@ -23,7 +23,7 @@
       "local_snapshot": {
         "wikitext": "research/原典库/_raw/渊海子平.wikitext",
         "plaintext": "research/原典库/渊海子平.txt",
-        "repo": "主仓库 c:/projects/ganzhi（只读引用，不在本支线内修改）",
+        "repo": "同仓库根目录（只读引用）",
         "fetch_date": "2026-12-03",
         "raw_bytes": 173237
       },
@@ -39,6 +39,20 @@
         "缺卷四神煞大部（天乙贵人、三奇、天月二德、驿马、华盖、空亡、孤辰寡宿、亡神、劫煞、灾煞等）",
         "卷次与篇序未经底本核对，仅存转录序"
       ]
+    },
+    {
+      "id": "M",
+      "role": "明刻本电子转录对校，补 A 本缺篇",
+      "title": "刻京台增补渊海子平大全",
+      "source": "识典古籍",
+      "ident": "SDZJ0626",
+      "url": "https://www.shidianguji.com/zh/book/SDZJ0626/chapter/1lhnc3bvvh5bo",
+      "chapters": {
+        "卷一": "https://www.shidianguji.com/zh/book/SDZJ0626/chapter/1lhnc3bvvh5bo",
+        "卷三": "https://www.shidianguji.com/zh/book/SDZJ0626/chapter/1lctut1kn9cti",
+        "卷五": "https://www.shidianguji.com/book/SDZJ0626/chapter/1lctut7v2n3n7"
+      },
+      "quality_flags": ["R7 核对电子转录，未校影印。注意表格残缺、干支形近讹字、现代标点及简繁转换。"]
     },
     {
       "id": "B1",
@@ -87,6 +101,7 @@
     }
   ],
   "changelog": [
+    {"date": "2026-12-13", "note": "R7 补登记已有的 M 本及卷一、三、五的复查地址。"},
     {"date": "2026-12-10", "note": "P0：登记底本 A、对校本候选 B1-B3、比对计划与已知分歧。"}
   ]
 }

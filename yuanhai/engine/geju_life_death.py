@@ -19,7 +19,7 @@ from . import shishen_profile
 from . import shishen
 from . import canggan
 from . import heju
-from . import changsheng
+from . import changsheng, relations
 
 
 def _n(profile, name):
@@ -39,11 +39,12 @@ def _suiyun_ten_gods(chart, liunian_gz, dayun_gz):
         s, b = gz[0], gz[1]
         tg = shishen.ten_god(dm, s)["name"]
         names.add(tg)
-        detail.append({"源": src, "干": s, "十神": tg, "位": "干"})
+        detail.append({"源": src, "干支": gz, "干": s, "十神": tg, "位": "干"})
         for h in canggan.hidden_of(b):
             tg_h = shishen.ten_god(dm, h["stem"])["name"]
             names.add(tg_h)
-            detail.append({"源": src, "支": b, "藏": h["stem"], "十神": tg_h, "位": "支"})
+            detail.append({"源": src, "干支": gz, "支": b, "藏": h["stem"],
+                           "十神": tg_h, "位": h["qi"]})
     return names, detail
 
 
@@ -75,6 +76,27 @@ def _suiyun_sijue(chart, liunian_gz, dayun_gz):
     return out
 
 
+def _wealth_arrivals(chart, detail):
+    """YH-P-023 月令生身，财从岁运来。只标来处与可见性，不反写原局。"""
+    month = chart["pillars"][1]
+    if relations.SHENG[month["branch_element"]] != chart["day_master"]["element"]:
+        return []
+    arrivals = []
+    for src in ("大运", "流年"):
+        hits = [x for x in detail if x["源"] == src and x["十神"] in ("正财", "偏财")]
+        if not hits:
+            continue
+        visible = any(x["位"] in ("干", "本气") for x in hits)
+        arrivals.append({
+            "病根": "月令印綬，岁运财来破印（候选）", "源": src, "干支": hits[0]["干支"],
+            "印支": month["branch"], "财位": hits,
+            "引动岁运十神": sorted({x["十神"] for x in hits}), "附加": [],
+            "级别": "破印线索，旺衰待辨" if visible else "财仅藏中余气，破印欠定",
+            "救": "待辨", "basis": "YH-P-023（推导，岁运临财乡）",
+        })
+    return arrivals
+
+
 def geju_life_death(chart, liunian_gz=None, dayun_gz=None):
     profile = shishen_profile.build_profile(chart)
     yin = _n(profile, "正印") + _n(profile, "偏印")
@@ -83,13 +105,16 @@ def geju_life_death(chart, liunian_gz=None, dayun_gz=None):
     cai = _n(profile, "正财") + _n(profile, "偏财")
     shi = _n(profile, "食神")
     shang = _n(profile, "伤官")
+    has_bijian = _n(profile, "比肩") > 0
     bijie = _n(profile, "比肩") + _n(profile, "劫财")
+    cai_level = shishen_profile.visibility_level(
+        shishen_profile.star_presence(profile, "正财", "偏财"))
 
     roots = []  # 原局病根（(病根, 关键十神类别, 救))
-    if yin > 0 and cai > 0:
+    if yin > 0 and cai_level in ("tou", "ben"):
         roots.append({"病根": "印綬见财", "key": "财",
-                      "判": "破印", "救": "柱有比肩庶几有解" if bijie > 0 else "无救则凶",
-                      "evidence": "YH-P-083"})
+                      "判": "破印候选", "救": "柱有比肩庶几有解" if has_bijian else "未见比肩",
+                      "有比肩": has_bijian, "evidence": "YH-P-083"})
     if guan > 0 and sha > 0:
         roots.append({"病根": "正官见杀（官杀混杂）", "key": "官杀",
                       "判": "岁运相併必死候选", "救": "", "evidence": "YH-P-083"})
@@ -135,13 +160,25 @@ def geju_life_death(chart, liunian_gz=None, dayun_gz=None):
                 extra_hit.append("兼死绝")
             if chonghe["六冲"] or chonghe["六合"]:
                 extra_hit.append("逢岁运冲合")
-            if hit or extra_hit:
-                # 级别：病根×引动且无救=最高风险候选；有救=残伤/有解
-                lvl = "最高风险候选（必死/黄泉）" if (hit and not extra_hit and not r["救"]) else "残伤/反复候选"
-                if r["救"]:
-                    lvl = "有救（勉强有解）候选"
-                dong.append({"病根": r["病根"], "引动岁运十神": hit, "附加": extra_hit,
-                             "级别": lvl, "救": r["救"] or "—", "basis": "YH-P-083（推导映射）"})
+            # 原文各条有各自的并见条件，不能把任一冲合当成所有病根的触发器。
+            if r["key"] == "财":
+                years = [x for x in tg_detail if x["十神"] in need and x["位"] in ("干", "本气")]
+                if not years:
+                    continue
+                hit = sorted({x["十神"] for x in years})
+                # “行财运、又兼死绝”两项分开检查。流年见财不冒充大运。
+                combined = any(x["源"] == "大运" for x in years) and sijue_hit
+                lvl = "财运兼死绝候选" if combined else "见财，财运兼死绝条件不足"
+                if r["有比肩"]:
+                    lvl += "（比肩有救候选）"
+            elif hit or (r["key"] == "比劫" and extra_hit):
+                lvl = "结构重见，成格与救应待辨" if hit else "岁运冲合，分夺待辨"
+            else:
+                continue
+            dong.append({"病根": r["病根"], "引动岁运十神": hit, "附加": extra_hit,
+                         "级别": lvl, "救": r["救"] or "待辨", "basis": "YH-P-083（推导映射）"})
+        if cai_level in ("none", "zhong_yu"):
+            dong.extend(_wealth_arrivals(chart, tg_detail))
         trigger = {
             "状态": "已检查" + ("（含死绝）" if sijue_hit else ""),
             "岁运十神": sorted(tg_names),
@@ -156,11 +193,12 @@ def geju_life_death(chart, liunian_gz=None, dayun_gz=None):
         "调候用法": "格局生死引用",
         "原局病根": roots,
         "岁运触发": trigger,
-        "救应": {"柱有比肩": bijie > 0, "身轻有救提示": True},
+        "救应": {"柱有比肩": has_bijian, "身轻有救提示": "须另辨身强弱与救应"},
+        "财可见性": cai_level,
         "候选": [
             "最高风险级（必死候选）仅当：原局病根 + 岁运引动（同神再现/相併/冲合/死绝）+ 无救",
             "残伤候选：伤官之格岁运又见（活则残伤），或有救而病重",
-            "吉候选：印绶见财但柱有比肩（庶几有解）",
+            "比肩仅为印綬见财一条的救应候选，其他条文另考",
         ],
         "声明": "‘必死/必入黄泉’作古籍条件性最高风险级，不落现实生死或医学判断。",
         "note": "原局病根按十神分布识别；岁运引动已可计算（R5）但仍为推导映射。",

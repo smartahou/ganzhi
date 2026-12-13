@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-13 14:18:46",
+ "generated": "2026-12-13 15:35:11",
  "source": "yuanhai",
- "engine_version": "0.2.0",
+ "engine_version": "0.2.1",
  "summary": {
-  "passed": 31,
-  "failed": 16,
+  "passed": 47,
+  "failed": 0,
   "total": 47
  },
  "results": [
@@ -142,7 +142,7 @@
    "id": "heju_conclusion",
    "ok": true,
    "title": "受破局在结论层可见",
-   "detail": "结论：刑冲会合：申子辰局水·成局受破(被冲(子))；六冲：子午。",
+   "detail": "结论：刑冲会合：申子辰局水·成局受破(被冲(子))（无冲条件属推导，局的作用待考）；六冲：子午。",
    "repro": {
     "repro": [
      "甲申",
@@ -156,9 +156,9 @@
   },
   {
    "id": "cong_ge_normal",
-   "ok": false,
+   "ok": true,
    "title": "普通有根命不触发从格破格",
-   "detail": "状态=triggered；含破格主凶=False",
+   "detail": "状态=not_triggered；含破格主凶=False",
    "repro": {
     "repro": [
      "甲子",
@@ -166,7 +166,7 @@
      "甲辰",
      "丙寅"
     ],
-    "conclusion": "从格/专旺判断：有根。破格/忌项见下。"
+    "conclusion": "从格/专旺判断：有根。"
    },
    "source": "congrong.py:139-144; rules.py:533",
    "severity": "high"
@@ -175,7 +175,7 @@
    "id": "cong_ge_zhuanwang",
    "ok": true,
    "title": "专旺格不并列从格破格",
-   "detail": "炎上格 checks：有根（依据：地支藏干同我根计数；生扶8） 寅午戌局；成局=True 不成立（无官杀，无从杀可言） 不成立（财不旺且日主有根，普通命局） 专旺忌财（须辨护格）",
+   "detail": "炎上格 checks：有根（依据：同五行藏干（全藏口径，气位为推导）；生扶8） 本气根支=午午、中气根支=寅、余气根支=戌 寅午戌局；成局=True 不成立（无官杀） 未成局 不成立（财未见成局或成势线索） 未成局 专旺忌财（须辨护格）",
    "repro": {
     "repro": [
      "丙寅",
@@ -275,16 +275,11 @@
   },
   {
    "id": "engine_kb_wiring",
-   "ok": false,
+   "ok": true,
    "title": "KB 声明已/部分算法化均被引擎引用",
-   "detail": "未接线: YH-A-019, YH-A-023, YH-A-026, YH-A-030",
+   "detail": "全部接线",
    "repro": {
-    "unwired": [
-     "YH-A-019",
-     "YH-A-023",
-     "YH-A-026",
-     "YH-A-030"
-    ]
+    "unwired": []
    },
    "source": "kb/algorithms vs engine rules",
    "severity": "high"
@@ -318,23 +313,95 @@
   },
   {
    "id": "late_zi_qiyun",
-   "ok": false,
+   "ok": true,
    "title": "晚子交节不得改变起运锚点",
-   "detail": "阴年男逆行；实际距小寒 29.49 日→9.83 岁；引擎 0.00 岁",
+   "detail": "立春前庚寅、后辛卯，顺逆和节距 8/8",
    "repro": {
-    "repro": [
-     "1951-02-04 23:10 男"
-    ],
-    "engine_anchor": "距下一节（立春）"
+    "date": "1951-02-04",
+    "hour": 23,
+    "checks": [
+     {
+      "minute": 10,
+      "gender": "M",
+      "shift": true,
+      "term": "立春",
+      "expected": 0.001,
+      "actual": 0.001,
+      "ok": true
+     },
+     {
+      "minute": 10,
+      "gender": "M",
+      "shift": false,
+      "term": "立春",
+      "expected": 0.001,
+      "actual": 0.001,
+      "ok": true
+     },
+     {
+      "minute": 10,
+      "gender": "F",
+      "shift": true,
+      "term": "小寒",
+      "expected": 9.829,
+      "actual": 9.829,
+      "ok": true
+     },
+     {
+      "minute": 10,
+      "gender": "F",
+      "shift": false,
+      "term": "小寒",
+      "expected": 9.829,
+      "actual": 9.829,
+      "ok": true
+     },
+     {
+      "minute": 30,
+      "gender": "M",
+      "shift": true,
+      "term": "立春",
+      "expected": 0.004,
+      "actual": 0.004,
+      "ok": true
+     },
+     {
+      "minute": 30,
+      "gender": "M",
+      "shift": false,
+      "term": "立春",
+      "expected": 0.004,
+      "actual": 0.004,
+      "ok": true
+     },
+     {
+      "minute": 30,
+      "gender": "F",
+      "shift": true,
+      "term": "惊蛰",
+      "expected": 9.916,
+      "actual": 9.916,
+      "ok": true
+     },
+     {
+      "minute": 30,
+      "gender": "F",
+      "shift": false,
+      "term": "惊蛰",
+      "expected": 9.916,
+      "actual": 9.916,
+      "ok": true
+     }
+    ]
    },
-   "source": "calendar.py:163-173; dayun.py:34-50",
+   "source": "明本卷一·论起大运法 / dayun.start_age",
    "severity": "high"
   },
   {
    "id": "cong_normal_explicit",
-   "ok": false,
+   "ok": true,
    "title": "普通有根命不进入从格讨论",
-   "detail": "状态=triggered；含破格主凶=False",
+   "detail": "状态=not_triggered；含破格主凶=False",
    "repro": {
     "repro": [
      "甲子",
@@ -364,9 +431,9 @@
   },
   {
    "id": "cong_not_established",
-   "ok": false,
+   "ok": true,
    "title": "有根且财旺：从格不成立，不输出破格主凶",
-   "detail": "状态=triggered；含破格主凶=False",
+   "detail": "状态=not_triggered；含破格主凶=False",
    "repro": {
     "repro": [
      "甲寅",
@@ -380,9 +447,9 @@
   },
   {
    "id": "cong_hidden_yin",
-   "ok": false,
+   "ok": true,
    "title": "藏干有印时不得无条件判从格成立",
-   "detail": "藏印=['壬']；候选=[('弃命从杀格', True), ('弃命从财格', True)]",
+   "detail": "藏印=['壬']；候选=[('弃命从杀格', False), ('弃命从财格', False)]",
    "repro": {
     "repro": [
      "戊戌",
@@ -412,9 +479,9 @@
   },
   {
    "id": "hidden_break_reason",
-   "ok": false,
+   "ok": true,
    "title": "藏干伤官/官星破格须标明层次或欠定",
-   "detail": "正官=(False, ['见伤官（忌伤官破格）'])；归禄=(False, ['见官杀（归禄须没官星）'])",
+   "detail": "正官=(False, ['见伤官（含藏口径）日支藏丁（本气）'])；归禄=(False, ['见官杀（含藏口径）月支藏辛（本气）'])",
    "repro": {
     "repro": [
      "甲子",
@@ -428,9 +495,9 @@
   },
   {
    "id": "yuqi_root_label",
-   "ok": false,
-   "title": "乙见辰余气根须标欠定",
-   "detail": "根支=['辰']；说明=地支藏干同我根计数",
+   "ok": true,
+   "title": "乙见辰藏乙只记中气根，能否依托须标欠定",
+   "detail": "中气根支=['辰']；说明=同五行藏干（全藏口径，气位为推导），仅中余气能否作依托欠定",
    "repro": {
     "repro": [
      "乙丑",
@@ -476,9 +543,9 @@
   },
   {
    "id": "huagi_cong_conflict",
-   "ok": false,
+   "ok": true,
    "title": "化气与从格并列须有冲突/竞争标记",
-   "detail": "R-HG=triggered R-CG=triggered conflicts=[]",
+   "detail": "R-HG=triggered R-CG=indeterminate conflicts=[{'issue': '格局竞争：化气真化候选（甲己月干、甲己时干）与从格线索并见，条件分别审查，不叠加', 'adjudication': '并列待考', 'rule_id': 'R-CG-01'}, {'issue': '从财、从杀均有线索，须再辨月令与制化', 'adjudication': '并列待考', 'rule_id': 'R-CG-01'}]",
    "repro": {
     "repro": [
      "己巳",
@@ -494,7 +561,7 @@
    "id": "suiyun_h04_checked",
    "ok": true,
    "title": "H-04 岁运引动可计算并检出大运死绝",
-   "detail": "状态=已检查（含死绝）；死绝=[{'源': '大运', '支': '亥', '日主': '丙', '长生': '绝'}]；引动=[('正官见杀（官杀混杂）', '最高风险候选（必死/黄泉）'), ('伤官之格（财旺身弱/官杀重见/混杂冲刃）', '最高风险候选（必死/黄泉）')]",
+   "detail": "状态=已检查（含死绝）；死绝=[{'源': '大运', '支': '亥', '日主': '丙', '长生': '绝'}]；引动=[('正官见杀（官杀混杂）', '结构重见，成格与救应待辨'), ('伤官之格（财旺身弱/官杀重见/混杂冲刃）', '结构重见，成格与救应待辨'), ('月令印綬，岁运财来破印（候选）', '破印线索，旺衰待辨')]",
    "repro": {
     "repro": [
      "己卯",
@@ -510,9 +577,9 @@
   },
   {
    "id": "suiyun_h04_poyin_path",
-   "ok": false,
+   "ok": true,
    "title": "H-04 庚申破印须进入推理路径",
-   "detail": "原局病根=['正官见杀（官杀混杂）', '伤官之格（财旺身弱/官杀重见/混杂冲刃）']；引动=['正官见杀（官杀混杂）', '伤官之格（财旺身弱/官杀重见/混杂冲刃）']",
+   "detail": "原局病根=['正官见杀（官杀混杂）', '伤官之格（财旺身弱/官杀重见/混杂冲刃）']；引动=['正官见杀（官杀混杂）', '伤官之格（财旺身弱/官杀重见/混杂冲刃）', '月令印綬，岁运财来破印（候选）']",
    "repro": {
     "repro": [
      "己卯",
@@ -555,25 +622,43 @@
   },
   {
    "id": "tege_gonglu",
-   "ok": false,
-   "title": "拱禄拱贵应给出欠定条目",
-   "detail": "候选=None（模块文档/算法规格列拱禄拱贵，但 detect 无分支）",
+   "ok": true,
+   "title": "拱禄拱贵仅在有据的日时对标欠定",
+   "detail": "日时对命中 4/4，反例命中=False",
    "repro": {
-    "repro": [
+    "pairs": [
+     [
+      "甲寅",
+      "甲子"
+     ],
+     [
+      "戊申",
+      "戊午"
+     ],
+     [
+      "己未",
+      "己巳"
+     ],
+     [
+      "戊辰",
+      "戊午"
+     ]
+    ],
+    "negative": [
      "甲子",
      "丙寅",
      "甲子",
      "丙寅"
     ]
    },
-   "source": "tege.py:189-192; r5.json YH-A-031",
+   "source": "明本卷五·拱贵格、拱禄格 / YH-P-047、091",
    "severity": "medium"
   },
   {
    "id": "tege_yueshang_over_one",
-   "ok": false,
+   "ok": true,
    "title": "月上偏官『只要一位』：多杀不得判成立",
-   "detail": "月上偏官=(True, ['地支七杀2见（原文『只要一位』，多则另论）'])",
+   "detail": "月上偏官=(False, ['地支七杀2见（原文『只要一位』，多则另论）'])",
    "repro": {
     "repro": [
      "壬辰",
@@ -587,9 +672,9 @@
   },
   {
    "id": "tege_shishang_weak",
-   "ok": false,
+   "ok": true,
    "title": "时上一位贵须日主刚强：无根不得判成立",
-   "detail": "时上一位贵=(True, [])",
+   "detail": "时上一位贵=(False, ['日主要刚强，尚无足以确认身旺的统一判据', '地支未见同类根，尤其不能据一位即判身旺'])",
    "repro": {
     "repro": [
      "甲子",
@@ -603,9 +688,9 @@
   },
   {
    "id": "tege_jinglan_broken",
-   "ok": false,
+   "ok": true,
    "title": "井栏叉：申子辰受寅冲不得判成立",
-   "detail": "井栏叉=(True, [], [])",
+   "detail": "井栏叉=(False, ['申子辰受破（被冲(申)，YH-P-091）'], [])",
    "repro": {
     "repro": [
      "庚寅",
@@ -715,9 +800,9 @@
   },
   {
    "id": "r5_sample_sync",
-   "ok": false,
+   "ok": true,
    "title": "协议样例与引擎规则集同步",
-   "detail": "样例=14 / 引擎=17",
+   "detail": "样例=17 / 引擎=17",
    "repro": {
     "sample": [
      "R-AD-01",
@@ -728,6 +813,9 @@
      "R-SZ-01",
      "R-BN-01",
      "R-YL-01",
+     "R-HJ-01",
+     "R-HG-01",
+     "R-TG-01",
      "R-YS-01",
      "R-CG-01",
      "R-GJ-01",
@@ -743,16 +831,16 @@
    "id": "r5_version",
    "ok": true,
    "title": "规则集变更须更新版本/KB 批次指纹",
-   "detail": "VERSION=0.2.0；kb_batch=P0",
+   "detail": "VERSION=0.2.1；kb_batch=R7",
    "repro": {},
    "source": "engine.py:20,188-189",
    "severity": "medium"
   },
   {
    "id": "r5_citation_exact",
-   "ok": false,
+   "ok": true,
    "title": "YH-P-066 引文须为原文直引",
-   "detail": "引文=丙（艮生丙而遇酉死）……十干生死同断",
+   "detail": "引文=艮（寅）生丙而遇鸡（酉）死",
    "repro": {
     "passage": "YH-P-066"
    },

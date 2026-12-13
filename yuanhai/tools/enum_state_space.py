@@ -56,6 +56,24 @@ def ju_state(branches, juz, elem):
     return (True, broken)
 
 
+def root_sensitivity():
+    """只改变哪些气位算根。次序沿用本脚本 HIDDEN，按有序四支计数，每盘只计一次。"""
+    rows = {level: {"无根": 0, "受冲会局": 0, "受冲官杀局": 0}
+            for level in ("仅本气", "本中气", "全藏")}
+    for branches in itertools.product(ZHI, repeat=4):
+        broken = {e for triad, e in SANHE + SANHUI if ju_state(branches, triad, e)[1]}
+        roots = set()
+        for depth, row in enumerate(rows.values()):
+            roots.update(GAN_ELEM[HIDDEN[b][depth]] for b in branches if depth < len(HIDDEN[b]))
+            for dm in WUXING:
+                if dm in roots:
+                    continue
+                row["无根"] += 1
+                row["受冲会局"] += bool(broken)
+                row["受冲官杀局"] += any(KE[e] == dm for e in broken)
+    return rows
+
+
 def main():
     all_juz = SANHE + SANHUI
     total = 0
@@ -185,7 +203,10 @@ def main():
                 if ex is None:
                     ex = (dm_elem, branches)
     print("\n无根 ∧ 官杀计数≥3（成势）可达计数: {} ；示例 {}".format(reach_sha_chengshi, ex))
-    print("→ 从杀『会局受冲破』不可达，但『官杀成势』路径可达：从杀仍可由成势成立/破格。")
+    print("以上为全藏判根的结构统计。计数达标不能单独证明入从。")
+    print("R7 敏感性复算：每行后两项均以该口径无根为前提")
+    for level, counts in root_sensitivity().items():
+        print(level, counts)
 
 
 if __name__ == "__main__":

@@ -191,7 +191,7 @@
       "cross_references": [{"target": "YH-P-032", "relation": "引证"}, {"target": "YH-A-019", "relation": "定义来源"}, {"target": "YH-P-006", "relation": "补充"}],
       "ambiguities": [],
       "algorithm_ids": ["YH-A-019"],
-      "case_ids": [],
+      "case_ids": ["C-YH-018"],
       "status": "部分算法化"
     },
     {

@@ -17,7 +17,22 @@ from . import paipan
 from . import rules
 from . import shishen_profile
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
+
+
+def _mark_competing_readings(traces):
+    """只比较同一流年的两条关联路径，保留各自的对象和依据。"""
+    by_id = {t["rule_id"]: t for t in traces}
+    annual = by_id["R-TS-01"]
+    pattern = by_id["R-GJ-01"]
+    if not annual.get("rescue_candidates"):
+        return
+    for item in pattern.get("wealth_arrivals", []):
+        if item["源"] == "流年":
+            pattern["conflicts"].append({
+                "with": "R-TS-01", "issue": item["干支"] + "日犯岁君有救线索与岁财破印线索并见",
+                "adjudication": "前者论日干与岁干，后者论财与月印。分别保留，未定总断。",
+            })
 
 
 def analyze_pillars(year_gz, month_gz, day_gz, hour_gz, gender="M", name=None,
@@ -55,6 +70,7 @@ def analyze_pillars(year_gz, month_gz, day_gz, hour_gz, gender="M", name=None,
     else:
         traces.append(rules.rule_dayun(chart, None, liunian_ganzhi, None, None))
 
+    _mark_competing_readings(traces)
     conclusions = []
     conflicts = []
     for t in traces:
@@ -70,7 +86,7 @@ def analyze_pillars(year_gz, month_gz, day_gz, hour_gz, gender="M", name=None,
         "meta": {
             "engine": "yuanhai",
             "version": VERSION,
-            "kb_batch": "P0+P2",
+            "kb_batch": "R7",
             "mode": "given_pillars",
             "generated": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "disclaimers": [
@@ -93,7 +109,7 @@ def analyze_pillars(year_gz, month_gz, day_gz, hour_gz, gender="M", name=None,
         "conflicts": conflicts,
         "unresolved": [
             {"item": "月令司权（人元用事日数）", "reason": "底本文字疑讹，待对校本", "ref": "R-AD-01"},
-            {"item": "合局（三合/半合/拱合）判据", "reason": "维基A缺篇幅；明万历本M卷一有『结成局』与十二支相合/冲/三刑/六害明文，待据M算法化", "ref": "docs/keben_collation.md"},
+            {"item": "半合/拱合", "reason": "三合、三会已检查齐支与六冲，缺一支能否成局待考", "ref": "YH-A-025"},
             {"item": "神煞诸篇", "reason": "维基A缺卷一神煞全套；明本M卷一起例齐备，引擎已实现日贵/魁罡/金神/日德/日刃/阳刃/天乙等，余待补", "ref": "docs/keben_collation.md"},
         ],
         "citations": {
@@ -156,6 +172,7 @@ def analyze(y, m, d, hour, minute=0, gender="M", name=None, liunian_year=None,
         rules.rule_dayun(chart, dayun_data, liunian_gz, liunian_year, y),
     ]
 
+    _mark_competing_readings(traces)
     conclusions = []
     conflicts = []
     for t in traces:
@@ -173,7 +190,7 @@ def analyze(y, m, d, hour, minute=0, gender="M", name=None, liunian_year=None,
     unresolved = [
         {"item": "月令司权（人元用事日数）", "reason": "底本文字疑讹，待对校本", "ref": "R-AD-01 / YH-P-001"},
         {"item": "神煞诸篇（天乙贵人、驿马、空亡、桃花等）", "reason": "维基A缺卷一神煞全套；明本M卷一齐备，引擎已实现部分，余按M起例待补", "ref": "docs/keben_collation.md"},
-        {"item": "合局（三合/半合/拱合）判据", "reason": "维基A缺此篇；明万历本卷一「诸家起例」有『结成局』明文（寅午戌火局等），待据明本算法化", "ref": "docs/keben_collation.md"},
+        {"item": "半合/拱合", "reason": "三合、三会已检查齐支与六冲，缺一支能否成局待考", "ref": "YH-A-025"},
         {"item": "旺衰定量阈值", "reason": "原文未给量化；当前加权阈值为启发式（推导层）", "ref": "YH-A-003"},
         {"item": "岁运吉凶两说", "reason": "YH-P-008 内部矛盾，并列保存", "ref": "R-DY-01 conflicts"},
     ]
@@ -187,11 +204,11 @@ def analyze(y, m, d, hour, minute=0, gender="M", name=None, liunian_year=None,
         "meta": {
             "engine": "yuanhai",
             "version": VERSION,
-            "kb_batch": "P0",
+            "kb_batch": "R7",
             "generated": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "disclaimers": [
-                "本报告仅执行《渊海子平》底本 A（维基文库转录本）已研究并算法化的条文；未覆盖条文明确列为未决。",
-                "十神/藏干/五行关系为原文算法；旺衰阈值、起运方向等标记为‘通行/推导’者非原文规则。",
+                "本报告仅执行《渊海子平》底本 A 与明本 M 已接入的条文，规则见各项引证。",
+                "藏干气位、旺衰阈值及按年干定起运顺逆等计算约定与原文分列。",
                 "‘剋重者死’等极言仅作危急候选呈现，不作确定性生死判断。",
                 "原典命例复推只复现其推理要素，不复现其结论。",
             ],
@@ -235,6 +252,11 @@ def analyze(y, m, d, hour, minute=0, gender="M", name=None, liunian_year=None,
                 "kb/algorithms/p2.json",
                 "kb/algorithms/p3.json",
                 "kb/algorithms/p4.json",
+                "kb/passages/m_bu.json",
+                "kb/passages/m_vol3_5.json",
+                "kb/algorithms/m_bu.json",
+                "kb/algorithms/m_vol3_5.json",
+                "kb/algorithms/r5.json",
                 "kb/chapters.json",
             ],
         },

@@ -1,11 +1,11 @@
 {
   "meta": {
-    "description": "《渊海子平》全书篇目结构（以底本 A=维基文库转录本为准，转录序编号）",
-    "edition": "A (zh.wikisource oldid=2593607)",
+    "description": "《渊海子平》已登记目录。A 本转录序 000–084，M 本补录从 085 起。总数不代表完本篇数。",
+    "edition": "A (zh.wikisource oldid=2593607) + M (SDZJ0626)",
     "numbering": "YH-P-### 按底本文档出现顺序编号；ws_section 为维基文库节序号（inline=无独立节号之嵌入篇题）",
     "volume_policy": "卷次未经对校本核对，volume 一律为 null；禁止以通行本目录臆补",
     "status_vocabulary": ["未研究", "研究中", "已研究", "已算法化", "部分算法化", "争议", "暂不可算法化"],
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "chapters": [
     {"id": "YH-P-000", "order": 0, "title": "基础：五干属阳喜合 / 五干属阴喜冲（十神表）", "ws_section": 0, "group_label": "基础", "volume": null, "priority": "P0", "status": "已算法化", "algorithms": ["YH-A-001", "YH-A-005"], "passages": ["passages/vol00_foundation.json"], "notes": "以甲、乙为例给出 10×2 十神及别名表；十神命名的原典依据。"},
@@ -102,6 +102,7 @@
     {"id": "YH-P-091", "order": 91, "title": "〔明本M增〕内十八格（格之成立与破格）", "ws_section": null, "group_label": "明本M补篇", "volume": "卷五", "priority": "P4", "status": "部分算法化", "algorithms": ["YH-A-025", "YH-A-029"], "passages": ["m_vol3_5"], "notes": "正官格/杂气财官格/财官印绶格/月上偏官格/时上偏财格/时上一位贵格/飞天禄马/倒冲/六乙鼠贵/合禄/子遥巳/丑遥巳/壬骑龙背/井栏叉/归禄/六阴朝阳/刑合/拱贵拱禄/印绶/杂气印绶。"},
     {"id": "YH-P-092", "order": 92, "title": "〔明本M增〕外十八格（从格/专旺格）", "ws_section": null, "group_label": "明本M补篇", "volume": "卷五", "priority": "P4", "status": "部分算法化", "algorithms": ["YH-A-029"], "passages": ["m_vol3_5"], "notes": "弃命从财(财神极旺四柱无依)/弃命从杀(金局太盛无制身无气)/炎上/润下/从革/稼穑/曲直/日德秀气/福德/伤官生财/伤官带杀/岁德扶杀财/夹丘/两干不杂/天元一气。"},
     {"id": "YH-P-093", "order": 93, "title": "〔明本M增〕论大运（接木转角·干显支藏·岁运克冲）", "ws_section": null, "group_label": "明本M补篇", "volume": "卷三", "priority": "P4", "status": "部分算法化", "algorithms": ["YH-A-009"], "passages": ["m_vol3_5"], "notes": "『大運看支，歲運看干』『交運同接木』(干支接木/转角接木)；『大運不宜與太歲相尅，歲冲尅運者吉，運尅歲者凶』。"},
-    {"id": "YH-P-094", "order": 94, "title": "〔明本M增〕论格局生死引用（M卷三·与A卷末对校）", "ws_section": null, "group_label": "明本M补篇", "volume": "卷三", "priority": "P4", "status": "已算法化", "algorithms": ["YH-A-021"], "passages": ["m_vol3_5"], "notes": "M卷三『论格局生死引用』与A卷末『格局生死引用』文本大体一致，可对校确认为同文异置。"}
+    {"id": "YH-P-094", "order": 94, "title": "〔明本M增〕论格局生死引用（M卷三·与A卷末对校）", "ws_section": null, "group_label": "明本M补篇", "volume": "卷三", "priority": "P4", "status": "已算法化", "algorithms": ["YH-A-021"], "passages": ["m_vol3_5"], "notes": "M卷三『论格局生死引用』与A卷末『格局生死引用』文本大体一致，可对校确认为同文异置。"},
+    {"id": "YH-P-095", "order": 95, "title": "〔明本M增〕论刑合（节录）", "ws_section": null, "group_label": "明本M补篇", "volume": "卷三", "priority": "P4", "status": "研究中", "algorithms": [], "passages": ["m_vol3_5"], "notes": "区分明见刑合与卷五刑合格。二子冲午与五言独步异读，待考。"}
   ]
 }

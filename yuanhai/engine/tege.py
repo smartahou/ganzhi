@@ -20,12 +20,12 @@
     飞天禄马格「庚壬日用子字多冲午中丁己为官星，要四柱有寅并（巳/未），忌填实」。
 
 纪律：
-  · 只把原文字面能判者判「成立/破格」；原文未给足条件者标「欠定」并给并列读法（如拱禄拱贵之具体日时、
+  · 只把原文字面能判者判「成立/破格」；原文未给足条件者标「欠定」并给并列读法（如拱禄拱贵的残缺日时表、
     飞天禄马之『寅并(巳/未)』文字有讹、六阴朝阳戊子/丙官两说）。
   · 格局非唯一：一名可多格读法（命例并列候选），不落最终吉凶。
   · 本模块只做「结构识别＋成破条件」，吉凶取向仍归 tuiyan 病药/去留与岁运层。
 """
-from . import shishen, canggan, heju, relations, shensha
+from . import shishen, shishen_profile, heju, relations, shensha
 
 GAN = "甲乙丙丁戊己庚辛壬癸"
 ZHI = "子丑寅卯辰巳午未申酉戌亥"
@@ -51,12 +51,12 @@ def _pos_branch(chart):
     return {p["position"]: p["branch"] for p in chart["pillars"]}
 
 
-def _all_tg_names(chart):
-    """全部十神（透干＋藏干）名集合。"""
-    from . import shishen_profile
-    prof = shishen_profile.build_profile(chart)
-    names = set(prof["counts"].keys())
-    return names
+def _star_locations(prof, *names, position=None):
+    """忌神的出现位置须可回查。这里只说明载体，不能证明已发生作用。"""
+    return "、".join(p["position"] + ("干透" if p["where"] == "stem" else "支藏")
+                     + p["stem"] + ("（" + p["qi"] + "）" if p["qi"] else "")
+                     for name in names for p in prof["positions"].get(name, [])
+                     if position is None or p["position"] == position)
 
 
 def _cnt(branches, b):
@@ -66,7 +66,8 @@ def _cnt(branches, b):
 def _entry(name, klass, ok, passed, broken, pending, evidence, quote, note=""):
     return {
         "格": name, "类别": klass,
-        "成立": bool(ok), "满足": passed, "破格": broken, "欠定": pending,
+        "成立": bool(ok), "状态": "成立" if ok else ("破格" if broken else "欠定"),
+        "满足": passed, "破格": broken, "欠定": pending,
         "evidence": evidence, "quote": quote, "note": note,
     }
 
@@ -82,9 +83,9 @@ def detect(chart):
     day_gz = stems[2] + branches[2]
     hour_gz = stems[3] + branches[3]
     vis = _visible_stems(chart)
-    tg_all = _all_tg_names(chart)
+    prof = shishen_profile.build_profile(chart)
+    tg_all = set(prof["counts"])
     has_guan = ("正官" in tg_all) or ("偏官" in tg_all)
-    has_zheng = "正官" in tg_all
     has_sha = "偏官" in tg_all
     has_cai = ("正财" in tg_all) or ("偏财" in tg_all)
 
@@ -106,7 +107,6 @@ def detect(chart):
     m_e = relations.ELEM_OF_ZHI[month["branch"]]
     if relations.SHENG[m_e] == dm_e:  # 月令生我=印
         cai_stems = [s for _, s, tg in vis if tg in ("正财", "偏财")]
-        pending = [] if not cai_stems else []
         broken = ["透财{}（有财非印綬纯）".format("、".join(cai_stems))] if cai_stems else []
         cands.append(_entry("印綬格", "喜忌篇", not broken, ["月令{}生日干".format(month["branch"])],
                             broken, ["天财是否含支藏之财：原文『无天财』未明指透干或藏支"],
@@ -117,7 +117,7 @@ def detect(chart):
     if lu and lu == hour["branch"]:
         broken = []
         if has_guan:
-            broken.append("见官杀（归禄须没官星）")
+            broken.append("见官杀（含藏口径）" + _star_locations(prof, "正官", "偏官"))
         for a, b in heju.LIUCHONG:
             if ({a, b} <= set(branches)) and (lu in (a, b)):
                 broken.append("禄支{}被冲（{}）".format(lu, a + b))
@@ -140,9 +140,11 @@ def detect(chart):
     # 6) 井栏叉格：庚日申子辰全（润下）；忌壬癸巳午；时支子申福减半
     if dm == "庚":
         hj = heju.heju_profile(chart)
-        has_shenzi_chen = any("申子辰" in s["局"] for s in hj["三合"])
-        if has_shenzi_chen:
+        water = next((s for s in hj["三合"] if "申子辰" in s["局"]), None)
+        if water:
             broken = []
+            if not water["成局"]:
+                broken.append("申子辰受破（{}，YH-P-091）".format(water["受破"]))
             if any(s in ("壬", "癸") for s in stems):
                 broken.append("见壬癸（忌壬癸之方）")
             if ("巳" in branches) or ("午" in branches):
@@ -151,7 +153,7 @@ def detect(chart):
             if hour["branch"] in ("子", "申"):
                 pending.append("时遇子申，原文『其福减半』（减福不绝）")
             cands.append(_entry("井栏叉格", "喜忌篇", not broken, ["庚日申子辰全（润下）"],
-                                broken, pending, "YH-P-047",
+                                broken, pending, "YH-P-047 / YH-P-091",
                                 "庚日全逢润下，忌壬癸巳午之方；时遇子申，其福减半。"))
 
     # 7) 刑合格：六癸日时逢寅位；岁月怕戊己
@@ -164,7 +166,7 @@ def detect(chart):
                             "YH-P-047", "六癸日时逢寅位，岁月怕戊己二方。"))
 
     # 8) 子遥巳格：甲子日再逢子时；畏庚辛申酉丑午
-    if day_gz == "甲子" and _cnt(branches, "子") >= 2:
+    if day_gz == "甲子" and hour["branch"] == "子":
         broken = []
         for s in stems:
             if s in ("庚", "辛"):
@@ -172,7 +174,7 @@ def detect(chart):
         for b in branches:
             if b in ("申", "酉", "丑", "午"):
                 broken.append("见{}（畏申酉丑午）".format(b))
-        cands.append(_entry("子遥巳格", "喜忌篇", not broken, ["甲子日、子{}见（再逢子）".format(_cnt(branches, "子"))],
+        cands.append(_entry("子遥巳格", "喜忌篇", not broken, ["甲子日逢子时"],
                             broken, [], "YH-P-047", "甲子日再逢子时，畏庚辛申酉丑午。"))
 
     # 9) 丑遥巳格：辛癸日多逢丑地；不喜官星；岁时子巳虚名虚利
@@ -180,15 +182,23 @@ def detect(chart):
         broken = []
         pending = []
         if has_guan:
-            broken.append("见官星（不喜官星）")
+            broken.append("见官星（含藏口径）" + _star_locations(prof, "正官", "偏官"))
         if pb.get("年") in ("子", "巳") or pb.get("时") in ("子", "巳"):
             pending.append("岁时见子巳（原文：虚名虚利）")
         cands.append(_entry("丑遥巳格", "喜忌篇", not broken, ["{}日丑{}见（多逢丑）".format(dm, _cnt(branches, "丑"))],
                             broken, pending, "YH-P-047", "辛癸日多逢丑地，不喜官星；岁时逢子巳二宫，虚名虚利。"))
 
-    # 10) 拱禄拱贵：填实则凶（具体日时对原文未列 -> 欠定，仅记忌讳）
-    #     检测：若四柱存在 三合/三会 中间一字被两侧夹拱之势，且拱字逢填实（拱字现于他柱）
-    #     因原文未给具体拱禄/拱贵日时配对，整体标欠定，不判成立。
+    # 10) 卷五可辨的四组有方向的日时对。残缺处不补，配对仅供查考。
+    gong = {("甲寅", "甲子"): ("拱贵", "丑"), ("戊申", "戊午"): ("拱贵", "未"),
+            ("己未", "己巳"): ("拱禄", "午"), ("戊辰", "戊午"): ("拱禄", "巳")}
+    if (day_gz, hour_gz) in gong:
+        kind, target = gong[day_gz, hour_gz]
+        passed = ["{}日{}时（{}线索）".format(day_gz, hour_gz, kind)]
+        if target in branches[:2]:
+            passed.append("年月见{}，填实线索".format(target))
+        cands.append(_entry("拱禄拱贵", "内十八格", False, passed, [],
+                            ["日时表有讹脱，夹支取法属推导，暂不裁成破"],
+                            "YH-P-047 / YH-P-091", "拱禄拱贵，填实则凶。"))
 
     # 11) 时上偏财格：时上一位偏财，别宫忌见
     if shishen.ten_god(dm, hour["stem"])["name"] == "偏财":
@@ -201,14 +211,16 @@ def detect(chart):
                             broken, [], "YH-P-047", "时上偏财，别宫忌见。"))
 
     # 12) 六阴朝阳格：六辛日逢戊子（时支子）；嫌午未；忌丙丁午冲
-    if dm == "辛" and hour["branch"] == "子":
+    if dm == "辛" and hour_gz == "戊子":
         broken = []
-        pending = ["戊子/丙官两说、『子字要一位多则不中』（内十八格）与喜忌篇略有出入"]
+        pending = []
+        if _cnt(branches, "子") > 1:
+            broken.append("子字多见（卷五只取一位，YH-P-091）")
         if "午" in branches or "未" in branches:
             broken.append("见午未（嫌午未位）")
         if any(s in ("丙", "丁") for s in stems):
             broken.append("见丙丁（忌丙丁冲官）")
-        cands.append(_entry("六阴朝阳格", "喜忌篇/内十八格", not broken, ["辛日子时"], broken, pending,
+        cands.append(_entry("六阴朝阳格", "喜忌篇/内十八格", not broken, ["辛日戊子时"], broken, pending,
                             "YH-P-047", "六辛日逢戊子，嫌午未位，运喜西方。"))
 
     # 13) 正官格：月内有官星（月令本气/藏干透出为正官）；怕冲、忌伤官七杀；喜印身旺财
@@ -216,9 +228,9 @@ def detect(chart):
     if "正官" in month_tg:
         broken = []
         if "伤官" in tg_all:
-            broken.append("见伤官（忌伤官破格）")
+            broken.append("见伤官（含藏口径）" + _star_locations(prof, "伤官"))
         if has_sha:
-            broken.append("见七杀（忌杀混杂）")
+            broken.append("见七杀（含藏口径）" + _star_locations(prof, "偏官"))
         # 月支被冲
         for a, b in heju.LIUCHONG:
             if ({a, b} <= set(branches)) and (month["branch"] in (a, b)):
@@ -241,9 +253,7 @@ def detect(chart):
 
     # 15) 月上偏官格：月令为偏官（本气/透出七杀）且地支七杀一位；喜身旺、怕冲、喜阳刃
     if "偏官" in month_tg:
-        from . import shishen_profile
-        prof = shishen_profile.build_profile(chart)
-        sha_cnt = prof["counts"].get("偏官", {}).get("total", 0)
+        sha_cnt = prof["counts"]["偏官"]["hidden"]  # “用地支”，不再把透干也加一位
         passed = ["月令藏七杀"]
         broken = []
         pending = []
@@ -254,19 +264,21 @@ def detect(chart):
                 broken.append("月支被冲（怕冲）")
         if chart.get("yang_ren", {}).get("hits"):
             passed.append("见阳刃（喜）")
-        cands.append(_entry("月上偏官格", "内十八格", not broken, passed, broken, pending,
+        cands.append(_entry("月上偏官格", "内十八格", not broken and sha_cnt == 1, passed, broken, pending,
                             "YH-P-091", "月上偏官用地支只要一位，喜身旺、怕冲、喜见阳刃。"))
 
-    # 16) 时上一位贵格：时上七杀一位，日主要刚强
-    if shishen.ten_god(dm, hour["stem"])["name"] == "偏官":
-        from . import shishen_profile
-        prof = shishen_profile.build_profile(chart)
-        sha_cnt = prof["counts"].get("偏官", {}).get("total", 0)
-        pending = []
+    # 16) 时杀有“藏在支中”与时干读法。见一位并不能单独证明身旺。
+    hour_sha = _star_locations(prof, "偏官", position="时")
+    if hour_sha:
+        sha_cnt = prof["counts"]["偏官"]["total"]
+        pending = ["日主要刚强，尚无足以确认身旺的统一判据"]
         if sha_cnt > 1:
-            pending.append("七杀共{}见（原文要『一位』）".format(sha_cnt))
-        cands.append(_entry("时上一位贵格", "内十八格", sha_cnt == 1, ["时干{}为七杀".format(hour["stem"])],
-                            [], pending, "YH-P-091", "时上一位贵，藏在支中是；日主要刚强，名利方有气。"))
+            pending.append("七杀共{}见，透藏同计是否仍算一位待考".format(sha_cnt))
+        if not any(h["element"] == dm_e for p in pillars for h in p["hidden"]):
+            pending.append("地支未见同类根，尤其不能据一位即判身旺")
+        cands.append(_entry("时上一位贵格", "内十八格", False, ["时见七杀：" + hour_sha],
+                            [], pending, "YH-P-020 / YH-P-078 / YH-P-091",
+                            "时上一位贵，藏在支中是；日主要刚强，名利方有气。"))
 
     # 17) 飞天禄马格：庚/壬日子多（冲午中丁己官）；忌填实（午见）；要四柱有寅并/巳未（原文有讹）
     if dm in ("庚", "壬") and _cnt(branches, "子") >= 2:
@@ -292,10 +304,12 @@ def detect(chart):
 def tege_profile(chart):
     cands = detect(chart)
     passed = [c["格"] for c in cands if c["成立"]]
-    broken = [c["格"] for c in cands if not c["成立"]]
+    broken = [c["格"] for c in cands if c["状态"] == "破格"]
+    pending = [c["格"] for c in cands if c["状态"] == "欠定"]
     return {
         "候选": cands,
         "成立": passed,
         "破格": broken,
+        "欠定": pending,
         "note": "据喜忌篇(YH-P-047)与内十八格(YH-P-091)原文字面识别；欠定处并列；一名可多格读法；吉凶归推演链病药/岁运。",
     }

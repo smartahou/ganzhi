@@ -468,7 +468,7 @@
         }
       ],
       "algorithm_ids": ["YH-A-008"],
-      "case_ids": ["C-YH-002", "C-YH-006", "C-YH-007"],
+      "case_ids": ["C-YH-002", "C-YH-015", "C-YH-016", "C-YH-017"],
       "status": "已算法化"
     }
   ]

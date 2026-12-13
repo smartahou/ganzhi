@@ -374,33 +374,31 @@ def audit_late_zi_expanded():
         t.h, t.m, t.s = hh, mm, 0
         return float(sxtwl.toJD(t))
 
-    def prev_jie(y, m, d, hh, mm):
-        jd0 = civil_jd(y, m, d, hh, mm)
-        day = sxtwl.fromSolar(y, m, d)
-        for _ in range(45):
-            day = day.before(1)
-            if not day.hasJieQi():
-                continue
-            k = int(day.getJieQi())
-            if k not in cal.JIE_INDEX:
-                continue
-            jd = float(day.getJieQiJD())
-            if jd <= jd0:
-                return jd, cal.JQ_NAMES[k]
-        return None, None
-
-    jd0 = civil_jd(1951, 2, 4, 23, 10)
-    pj, pname = prev_jie(1951, 2, 4, 23, 10)
-    expected = (jd0 - pj) / 3.0
-    rep = engine.analyze(1951, 2, 4, 23, 10, gender="M")
-    sa = rep["dayun"]["start"]
-    got = sa.get("start_age_years")
-    ok = (sa.get("direction") == -1 and abs((got or 0) - expected) < 0.5)
-    record("late_zi_qiyun", ok, "晚子交节不得改变起运锚点",
-           "阴年男逆行；实际距%s %.2f 日→%.2f 岁；引擎 %.2f 岁" % (
-               pname, jd0 - pj, expected, got or 0),
-           {"repro": ["1951-02-04 23:10 男"], "engine_anchor": sa.get("anchor")},
-           "calendar.py:163-173; dayun.py:34-50", "high")
+    # 立春前庚寅，立春后辛卯。旧测试把 23:10 错当辛卯，只取上一节且漏查当天。
+    # 独立取相邻三节，直接校验男女两向、交节前后、两种换日口径。
+    terms = {}
+    day = sxtwl.fromSolar(1951, 1, 1)
+    for _ in range(75):
+        if day.hasJieQi() and int(day.getJieQi()) in (1, 3, 5):
+            terms[int(day.getJieQi())] = float(day.getJieQiJD())
+        day = day.after(1)
+    rows = []
+    for minute, sex, direction, index, name in (
+        (10, "M", 1, 3, "立春"), (10, "F", -1, 1, "小寒"),
+        (30, "M", -1, 3, "立春"), (30, "F", 1, 5, "惊蛰"),
+    ):
+        delta = (terms[index] - civil_jd(1951, 2, 4, 23, minute)) * direction
+        for shift in (True, False):
+            sa = engine.analyze(1951, 2, 4, 23, minute, gender=sex, late_zi_shift=shift)["dayun"]["start"]
+            rows.append({"minute": minute, "gender": sex, "shift": shift, "term": name,
+                         "expected": round(delta / 3, 3), "actual": sa.get("start_age_years"),
+                         "ok": (delta > 0 and sa["direction"] == direction and name in sa["anchor"]
+                                and abs(sa["days"] - delta) <= 0.00051
+                                and abs(sa["start_age_years"] - delta / 3) <= 0.00051)})
+    record("late_zi_qiyun", all(x["ok"] for x in rows), "晚子交节不得改变起运锚点",
+           "立春前庚寅、后辛卯，顺逆和节距 %d/8" % sum(x["ok"] for x in rows),
+           {"date": "1951-02-04", "hour": 23, "checks": rows},
+           "明本卷一·论起大运法 / dayun.start_age", "high")
 
 
 def audit_cong_distinctions():
@@ -471,10 +469,11 @@ def audit_hidden_layers():
            {"repro": ["甲子", "癸酉", "甲午", "丙寅"]}, "tege.py:214-258", "medium")
 
     res = congrong.cong_ge(chart_of(("乙丑", "庚辰", "乙酉", "丙子")))
-    txt = json.dumps(res, ensure_ascii=False)
-    ok = (not res["无根判定"].get("本气根支")) or ("余气" in txt) or ("欠定" in txt)
-    record("yuqi_root_label", ok, "乙见辰余气根须标欠定",
-           "根支=%s；说明=%s" % (res["无根判定"].get("本气根支"), res["无根判定"].get("依据")),
+    root = res["无根判定"]
+    ok = (root.get("本气根支") == [] and root.get("中气根支") == ["辰"]
+          and "欠定" in root.get("依据", ""))
+    record("yuqi_root_label", ok, "乙见辰藏乙只记中气根，能否依托须标欠定",
+           "中气根支=%s；说明=%s" % (root.get("中气根支"), root.get("依据")),
            {"repro": ["乙丑", "庚辰", "乙酉", "丙子"]}, "congrong.py:60-75", "medium")
 
 
@@ -499,8 +498,8 @@ def audit_state_propagation():
     rep = engine.analyze_pillars("己巳", "己巳", "甲子", "己巳")
     hg = rule_of(rep, "R-HG-01") or {}
     cg = rule_of(rep, "R-CG-01") or {}
-    ok = not (hg.get("status") == "triggered" and cg.get("status") == "triggered"
-              and not rep.get("conflicts"))
+    ok = (hg.get("status") == "triggered" and cg.get("status") in ("triggered", "indeterminate")
+          and any(c["rule_id"] == "R-CG-01" and "化气" in str(c) for c in rep["conflicts"]))
     record("huagi_cong_conflict", ok, "化气与从格并列须有冲突/竞争标记",
            "R-HG=%s R-CG=%s conflicts=%s" % (hg.get("status"), cg.get("status"),
                                             rep.get("conflicts")),
@@ -520,7 +519,11 @@ def audit_state_propagation():
 
     roots = [r["病根"] for r in res.get("原局病根", [])]
     dong = [d["病根"] for d in tr.get("引动病根", [])]
-    ok = any("印綬见财" in r for r in roots) or any("印" in d for d in dong)
+    before = geju_life_death.geju_life_death(ch3, None, "癸亥")
+    ok = (before["原局病根"] == res["原局病根"]
+          and not any("破印" in d["病根"] for d in before["岁运触发"]["引动病根"])
+          and any("破印" in d["病根"] and d.get("源") == "流年" and d.get("干支") == "庚申"
+                  and "偏财" in d["引动岁运十神"] for d in tr["引动病根"]))
     record("suiyun_h04_poyin_path", ok, "H-04 庚申破印须进入推理路径",
            "原局病根=%s；引动=%s" % (roots, dong),
            {"repro": ["己卯", "丁卯", "丙辰", "壬辰", "癸亥运", "庚申年"],
@@ -558,10 +561,16 @@ def audit_tege():
            "缺失=%s；正官/月上偏官缺失=%s" % (missing, extra),
            {"patterns": [p[0] for p in patterns]}, "tege.py:74-289", "high")
 
-    gong = _find_pattern(_tege(("甲子", "丙寅", "甲子", "丙寅")), "拱禄拱贵")
-    record("tege_gonglu", gong is not None, "拱禄拱贵应给出欠定条目",
-           "候选=%s（模块文档/算法规格列拱禄拱贵，但 detect 无分支）" % gong,
-           {"repro": ["甲子", "丙寅", "甲子", "丙寅"]}, "tege.py:189-192; r5.json YH-A-031", "medium")
+    # 卷五“拱贵格”“拱禄格”日时表残缺。原审计输入日时倒置，保留为反例。
+    positive = [("甲寅", "甲子"), ("戊申", "戊午"), ("己未", "己巳"), ("戊辰", "戊午")]
+    hits = [_find_pattern(_tege(("甲子", "辛丑", day, hour)), "拱禄拱贵")
+            for day, hour in positive]
+    negative = _find_pattern(_tege(("甲子", "丙寅", "甲子", "丙寅")), "拱禄拱贵")
+    ok = negative is None and all(x and x["欠定"] and not x["成立"] and not x["破格"] for x in hits)
+    record("tege_gonglu", ok, "拱禄拱贵仅在有据的日时对标欠定",
+           "日时对命中 %d/4，反例命中=%s" % (sum(bool(x) for x in hits), bool(negative)),
+           {"pairs": positive, "negative": ["甲子", "丙寅", "甲子", "丙寅"]},
+           "明本卷五·拱贵格、拱禄格 / YH-P-047、091", "medium")
 
     over = _find_pattern(_tege(("壬辰", "甲辰", "壬子", "庚子")), "月上偏官格")
     record("tege_yueshang_over_one", over is not None and not over.get("成立"),
@@ -621,7 +630,12 @@ def audit_r5_integration():
     sample_path = os.path.join(RESEARCH, "protocol", "sample_report.json")
     sample = json.load(open(sample_path, encoding="utf-8")) if os.path.exists(sample_path) else {}
     sample_rules = sample.get("rules", [])
-    record("r5_sample_sync", len(sample_rules) == len(names),
+    case_path = os.path.join(RESEARCH, "protocol", "sample_case_report.json")
+    with open(case_path, encoding="utf-8") as fh:
+        case_sample = json.load(fh)
+    synced = all([r["rule_id"] for r in ex["rules"]] == names
+                 and ex["meta"]["version"] == engine.VERSION for ex in (sample, case_sample))
+    record("r5_sample_sync", synced,
            "协议样例与引擎规则集同步",
            "样例=%d / 引擎=%d" % (len(sample_rules), len(names)),
            {"sample": [r.get("rule_id") for r in sample_rules]},
@@ -646,6 +660,7 @@ def audit_r5_integration():
 
 
 def main():
+    RESULTS.clear()
     audit_ten_god()
     audit_hidden()
     audit_late_zi_jie()

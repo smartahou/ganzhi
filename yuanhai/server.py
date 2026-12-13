@@ -103,7 +103,7 @@ def _jd_of_civil(y, m, d, hh, mm):
 def platform_calendar(y, m, d, hour, minute=0):
     """平台历法补充：该出生时刻在本月节气中的位置（节 → 中气 → 下节）。
 
-    只呈现天文位置，不据此判旺衰。研究引擎的 YH-A-026（节气深浅）尚未执行，
+    只呈现天文位置，不据此判旺衰。研究引擎也会独立计算中气前后，
     页面必须把“中气前后”与命理裁决分开显示。
     """
     if sxtwl is None:
@@ -153,7 +153,7 @@ def platform_calendar(y, m, d, hour, minute=0):
         "after_mid": bool(after_mid),
         "offset_days": round(offset_days, 2),
         "note": "平台历法：按北京时间计算该时刻在『节→中气』中的位置；"
-                "仅作天文位置呈现，不据此判旺衰。研究引擎 YH-A-026 节气深浅口径尚未执行。",
+                "仅作天文位置呈现，不据此判旺衰。YH-A-026 仅标位置，固定日数待考。",
     }
 
 
@@ -1041,13 +1041,14 @@ def attach_chain(rep):
             gender=inp.get("gender") or "M",
             dayun_ganzhi=dayun,
             liunian_ganzhi=liunian,
+            jie_ctx=inp.get("jie_ctx"),
         )
     except Exception as exc:  # noqa: BLE001
         traceback.print_exc()
         rep["chain"] = {"available": False, "reason": str(exc)}
     notes = []
     for item in rep.get("unresolved", []):
-        if "合局" in (item.get("item") or ""):
+        if "合局" in (item.get("item") or "") and "待据" in (item.get("reason") or ""):
             notes.append({
                 "item": "合局",
                 "note": "R4 已由 YH-A-025 实现三合/三会成局与受破（六冲）；半合/拱合仍标待考。引擎 unresolved 文案为 R2 遗留，未反映 R3/R4 已实现部分。",

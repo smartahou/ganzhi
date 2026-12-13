@@ -4,8 +4,8 @@
 依据分层：
 - 原文：大运从月令起（“运就月上起”，YH-P-008）；
        十年一运（“运行则一辰十载”，YH-P-081 珞琭子消息赋）；
-       起运折除“三日为年”（同上）。
-- 通行排盘法（非本书原文，报告中标注）：
+       起运折除“三日为年”（同上）。阳男阴女顺，阴男阳女逆，顺数未来节、逆数过去节（M 卷一论起大运法）。
+- 计算约定（用年干分阴阳，节距按连续时间折算，异说另考）：
        顺逆：阳年男/阴年女顺行，阴年男/阳年女逆行；
        起运年数 = 出生到下一节（顺）/上一节（逆）的天数 ÷ 3；
        余数折月：1 日 = 4 个月。
@@ -28,7 +28,7 @@ def direction(year_stem, gender):
         d = 1 if yang_year else -1
     else:
         d = -1 if yang_year else 1
-    return d, "通行排盘法：阳年男/阴年女顺行，阴年男/阳年女逆行（非本书原文）"
+    return d, "明本 M 卷一论起大运法，阳男阴女顺、阴男阳女逆（按年干定阴阳为计算约定）"
 
 
 def start_age(pillars_ctx, y, m, d, hour, minute, gender):
@@ -56,7 +56,7 @@ def start_age(pillars_ctx, y, m, d, hour, minute, gender):
         "days": round(delta, 4),
         "start_age_years": round(years, 3),
         "start_age_desc": "{}岁{}个月（按三日为年折算）".format(yy, mo),
-        "method_note": "起运折除：三日为年（原文）；方向为通行排盘法（非原文）",
+        "method_note": "明本 M 卷一论节、三日为年。按实际节距连续折算，同辰交节等又说另考",
     }
 
 

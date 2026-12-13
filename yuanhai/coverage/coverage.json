@@ -1,13 +1,14 @@
 {
   "meta": {
     "generated_by": "yuanhai/tools/verify_coverage.py",
-    "edition": "A (zh.wikisource oldid=2593607)",
-    "note": "按唯一篇章 ID 计算。研究记录数（passage_records）与唯一篇章数（total_chapters）分列，避免混计；篇章状态以其自有 passage 记录的 status 为准，无记录者为未研究。"
+    "edition": "A (zh.wikisource oldid=2593607) + M (SDZJ0626)",
+    "note": "按唯一篇章 ID 计算。研究记录数（passage_records）与唯一篇章数（total_chapters）分列，避免混计；篇章状态以其自有 passage 记录的 status 为准，无记录者为未研究。unique_chapters_studied 表示已有研究记录的篇目，含研究中，非全篇研究完成数。"
   },
   "summary": {
-    "total_chapters": 95,
-    "passage_records": 65,
-    "unique_chapters_studied": 65,
+    "total_chapters": 96,
+    "passage_records": 66,
+    "unique_chapters_studied": 66,
+    "in_progress_chapters": 1,
     "fully_algorithmized_chapters": 16,
     "partially_algorithmized_chapters": 43,
     "studied_not_algorithmized_chapters": 2,
@@ -18,10 +19,13 @@
     "algorithm_specs": 31,
     "algorithm_specs_counted_twice": 0,
     "cases": 24,
-    "passage_records_over_unique_chapters": "65/95",
-    "coverage_ratio_by_chapter": 0.684
+    "complete_cases": 23,
+    "distinct_complete_charts": 19,
+    "passage_records_over_unique_chapters": "66/96",
+    "coverage_ratio_by_chapter": 0.688
   },
   "status_counts": {
+    "研究中": 1,
     "已算法化": 16,
     "部分算法化": 43,
     "已研究": 2,
@@ -31,6 +35,9 @@
     "未研究": 30
   },
   "by_status": {
+    "研究中": [
+      "YH-P-095"
+    ],
     "已算法化": [
       "YH-P-000",
       "YH-P-002",
@@ -157,7 +164,7 @@
         "YH-A-001",
         "YH-A-005"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "kb/passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-001",
@@ -168,7 +175,7 @@
       "algorithms": [
         "YH-A-004"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "kb/passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-002",
@@ -179,7 +186,7 @@
       "algorithms": [
         "YH-A-002"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "kb/passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-003",
@@ -190,7 +197,7 @@
       "algorithms": [
         "YH-A-003"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "kb/passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-004",
@@ -202,7 +209,7 @@
         "YH-A-001",
         "YH-A-005"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "kb/passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-005",
@@ -213,7 +220,7 @@
       "algorithms": [
         "YH-A-005"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "kb/passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-006",
@@ -224,7 +231,7 @@
       "algorithms": [
         "YH-A-006"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "kb/passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-007",
@@ -235,7 +242,7 @@
       "algorithms": [
         "YH-A-007"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "kb/passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-008",
@@ -246,7 +253,7 @@
       "algorithms": [
         "YH-A-009"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "kb/passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-009",
@@ -257,7 +264,7 @@
       "algorithms": [
         "YH-A-016"
       ],
-      "passage_file": "kb\\passages\\p1_p3.json"
+      "passage_file": "kb/passages/p1_p3.json"
     },
     {
       "id": "YH-P-010",
@@ -268,7 +275,7 @@
       "algorithms": [
         "YH-A-017"
       ],
-      "passage_file": "kb\\passages\\p1_p3.json"
+      "passage_file": "kb/passages/p1_p3.json"
     },
     {
       "id": "YH-P-011",
@@ -277,7 +284,7 @@
       "status": "暂不可算法化",
       "has_passage": true,
       "algorithms": [],
-      "passage_file": "kb\\passages\\p1_p3.json"
+      "passage_file": "kb/passages/p1_p3.json"
     },
     {
       "id": "YH-P-012",
@@ -286,7 +293,7 @@
       "status": "暂不可算法化",
       "has_passage": true,
       "algorithms": [],
-      "passage_file": "kb\\passages\\p1_p3.json"
+      "passage_file": "kb/passages/p1_p3.json"
     },
     {
       "id": "YH-P-013",
@@ -298,7 +305,7 @@
         "YH-A-010",
         "YH-A-011"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-014",
@@ -309,7 +316,7 @@
       "algorithms": [
         "YH-A-013"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-015",
@@ -320,7 +327,7 @@
       "algorithms": [
         "YH-A-013"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-016",
@@ -331,7 +338,7 @@
       "algorithms": [
         "YH-A-013"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-017",
@@ -342,7 +349,7 @@
       "algorithms": [
         "YH-A-013"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-018",
@@ -354,7 +361,7 @@
         "YH-A-011",
         "YH-A-015"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-019",
@@ -365,7 +372,7 @@
       "algorithms": [
         "YH-A-012"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-020",
@@ -376,7 +383,7 @@
       "algorithms": [
         "YH-A-012"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-021",
@@ -387,7 +394,7 @@
       "algorithms": [
         "YH-A-014"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-022",
@@ -398,7 +405,7 @@
       "algorithms": [
         "YH-A-014"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-023",
@@ -409,7 +416,7 @@
       "algorithms": [
         "YH-A-013"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-024",
@@ -420,7 +427,7 @@
       "algorithms": [
         "YH-A-013"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-025",
@@ -431,7 +438,7 @@
       "algorithms": [
         "YH-A-001"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-026",
@@ -442,7 +449,7 @@
       "algorithms": [
         "YH-A-008"
       ],
-      "passage_file": "kb\\passages\\vol00_foundation.json"
+      "passage_file": "kb/passages/vol00_foundation.json"
     },
     {
       "id": "YH-P-027",
@@ -453,7 +460,7 @@
       "algorithms": [
         "YH-A-012"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-028",
@@ -464,7 +471,7 @@
       "algorithms": [
         "YH-A-012"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-029",
@@ -475,7 +482,7 @@
       "algorithms": [
         "YH-A-012"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-030",
@@ -486,7 +493,7 @@
       "algorithms": [
         "YH-A-012"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-031",
@@ -497,7 +504,7 @@
       "algorithms": [
         "YH-A-012"
       ],
-      "passage_file": "kb\\passages\\p2_tenshen.json"
+      "passage_file": "kb/passages/p2_tenshen.json"
     },
     {
       "id": "YH-P-032",
@@ -508,7 +515,7 @@
       "algorithms": [
         "YH-A-018"
       ],
-      "passage_file": "kb\\passages\\p1_p3.json"
+      "passage_file": "kb/passages/p1_p3.json"
     },
     {
       "id": "YH-P-033",
@@ -519,7 +526,7 @@
       "algorithms": [
         "YH-A-019"
       ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "passage_file": "kb/passages/p3_remainder.json"
     },
     {
       "id": "YH-P-034",
@@ -530,7 +537,7 @@
       "algorithms": [
         "YH-A-019"
       ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "passage_file": "kb/passages/p3_remainder.json"
     },
     {
       "id": "YH-P-035",
@@ -541,7 +548,7 @@
       "algorithms": [
         "YH-A-019"
       ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "passage_file": "kb/passages/p3_remainder.json"
     },
     {
       "id": "YH-P-036",
@@ -552,7 +559,7 @@
       "algorithms": [
         "YH-A-019"
       ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "passage_file": "kb/passages/p3_remainder.json"
     },
     {
       "id": "YH-P-037",
@@ -563,7 +570,7 @@
       "algorithms": [
         "YH-A-019"
       ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "passage_file": "kb/passages/p3_remainder.json"
     },
     {
       "id": "YH-P-038",
@@ -574,7 +581,7 @@
       "algorithms": [
         "YH-A-019"
       ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "passage_file": "kb/passages/p3_remainder.json"
     },
     {
       "id": "YH-P-039",
@@ -594,7 +601,7 @@
       "algorithms": [
         "YH-A-020"
       ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "passage_file": "kb/passages/p3_remainder.json"
     },
     {
       "id": "YH-P-041",
@@ -605,7 +612,7 @@
       "algorithms": [
         "YH-A-020"
       ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "passage_file": "kb/passages/p3_remainder.json"
     },
     {
       "id": "YH-P-042",
@@ -616,7 +623,7 @@
       "algorithms": [
         "YH-A-020"
       ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "passage_file": "kb/passages/p3_remainder.json"
     },
     {
       "id": "YH-P-043",
@@ -627,7 +634,7 @@
       "algorithms": [
         "YH-A-020"
       ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "passage_file": "kb/passages/p3_remainder.json"
     },
     {
       "id": "YH-P-044",
@@ -638,7 +645,7 @@
       "algorithms": [
         "YH-A-020"
       ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "passage_file": "kb/passages/p3_remainder.json"
     },
     {
       "id": "YH-P-045",
@@ -649,7 +656,7 @@
       "algorithms": [
         "YH-A-020"
       ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "passage_file": "kb/passages/p3_remainder.json"
     },
     {
       "id": "YH-P-046",
@@ -660,7 +667,7 @@
       "algorithms": [
         "YH-A-020"
       ],
-      "passage_file": "kb\\passages\\p3_remainder.json"
+      "passage_file": "kb/passages/p3_remainder.json"
     },
     {
       "id": "YH-P-047",
@@ -673,7 +680,7 @@
         "YH-A-022",
         "YH-A-031"
       ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-048",
@@ -847,7 +854,7 @@
         "YH-A-022",
         "YH-A-032"
       ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-067",
@@ -948,7 +955,7 @@
       "algorithms": [
         "YH-A-023"
       ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-078",
@@ -959,7 +966,7 @@
       "algorithms": [
         "YH-A-023"
       ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-079",
@@ -979,7 +986,7 @@
       "algorithms": [
         "YH-A-023"
       ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-081",
@@ -990,7 +997,7 @@
       "algorithms": [
         "YH-A-024"
       ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-082",
@@ -1001,7 +1008,7 @@
       "algorithms": [
         "YH-A-022"
       ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-083",
@@ -1013,7 +1020,7 @@
         "YH-A-021",
         "YH-A-032"
       ],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-084",
@@ -1022,7 +1029,7 @@
       "status": "未算法化",
       "has_passage": true,
       "algorithms": [],
-      "passage_file": "kb\\passages\\p4_head.json"
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-085",
@@ -1033,7 +1040,7 @@
       "algorithms": [
         "YH-A-025"
       ],
-      "passage_file": "kb\\passages\\m_bu.json"
+      "passage_file": "kb/passages/m_bu.json"
     },
     {
       "id": "YH-P-086",
@@ -1044,7 +1051,7 @@
       "algorithms": [
         "YH-A-026"
       ],
-      "passage_file": "kb\\passages\\m_vol3_5.json"
+      "passage_file": "kb/passages/m_vol3_5.json"
     },
     {
       "id": "YH-P-087",
@@ -1055,7 +1062,7 @@
       "algorithms": [
         "YH-A-030"
       ],
-      "passage_file": "kb\\passages\\m_vol3_5.json"
+      "passage_file": "kb/passages/m_vol3_5.json"
     },
     {
       "id": "YH-P-088",
@@ -1066,7 +1073,7 @@
       "algorithms": [
         "YH-A-030"
       ],
-      "passage_file": "kb\\passages\\m_vol3_5.json"
+      "passage_file": "kb/passages/m_vol3_5.json"
     },
     {
       "id": "YH-P-089",
@@ -1077,7 +1084,7 @@
       "algorithms": [
         "YH-A-030"
       ],
-      "passage_file": "kb\\passages\\m_vol3_5.json"
+      "passage_file": "kb/passages/m_vol3_5.json"
     },
     {
       "id": "YH-P-090",
@@ -1088,7 +1095,7 @@
       "algorithms": [
         "YH-A-028"
       ],
-      "passage_file": "kb\\passages\\m_vol3_5.json"
+      "passage_file": "kb/passages/m_vol3_5.json"
     },
     {
       "id": "YH-P-091",
@@ -1101,7 +1108,7 @@
         "YH-A-029",
         "YH-A-031"
       ],
-      "passage_file": "kb\\passages\\m_vol3_5.json"
+      "passage_file": "kb/passages/m_vol3_5.json"
     },
     {
       "id": "YH-P-092",
@@ -1112,7 +1119,7 @@
       "algorithms": [
         "YH-A-029"
       ],
-      "passage_file": "kb\\passages\\m_vol3_5.json"
+      "passage_file": "kb/passages/m_vol3_5.json"
     },
     {
       "id": "YH-P-093",
@@ -1123,7 +1130,7 @@
       "algorithms": [
         "YH-A-009"
       ],
-      "passage_file": "kb\\passages\\m_vol3_5.json"
+      "passage_file": "kb/passages/m_vol3_5.json"
     },
     {
       "id": "YH-P-094",
@@ -1134,7 +1141,16 @@
       "algorithms": [
         "YH-A-021"
       ],
-      "passage_file": "kb\\passages\\m_vol3_5.json"
+      "passage_file": "kb/passages/m_vol3_5.json"
+    },
+    {
+      "id": "YH-P-095",
+      "title": "〔明本M增〕论刑合（节录）",
+      "priority": "P4",
+      "status": "研究中",
+      "has_passage": true,
+      "algorithms": [],
+      "passage_file": "kb/passages/m_vol3_5.json"
     }
   ],
   "algorithm_to_chapters": {
@@ -1219,13 +1235,14 @@
       "YH-P-046"
     ],
     "YH-A-021": [
+      "YH-P-023",
       "YH-P-066",
       "YH-P-083"
     ],
     "YH-A-022": [
       "YH-P-047",
       "YH-P-066",
-      "YH-P-081"
+      "YH-P-082"
     ],
     "YH-A-023": [
       "YH-P-077",
@@ -1275,5 +1292,51 @@
       "YH-P-081"
     ]
   },
-  "case_to_passage": {}
+  "case_to_passage": {
+    "C-YH-001": "YH-P-007",
+    "C-YH-002": "YH-P-026",
+    "C-YH-003": "YH-P-013",
+    "C-YH-004": "YH-P-015",
+    "C-YH-005": "YH-P-015",
+    "C-YH-006": "YH-P-016",
+    "C-YH-007": "YH-P-016",
+    "C-YH-008": "YH-P-023",
+    "C-YH-009": "YH-P-020",
+    "C-YH-010": "YH-P-020",
+    "C-YH-011": "YH-P-020",
+    "C-YH-012": "YH-P-024",
+    "C-YH-013": "YH-P-024",
+    "C-YH-014": "YH-P-027",
+    "C-YH-015": "YH-P-026",
+    "C-YH-016": "YH-P-026",
+    "C-YH-017": "YH-P-026",
+    "C-YH-018": "YH-P-038",
+    "C-YH-019": "YH-P-089",
+    "C-YH-020": "YH-P-087",
+    "C-YH-021": "YH-P-095",
+    "C-YH-022": "YH-P-088",
+    "C-YH-023": "YH-P-088",
+    "C-YH-024": "YH-P-088"
+  },
+  "incomplete_cases": [
+    "C-YH-015"
+  ],
+  "same_chart_groups": [
+    [
+      "C-YH-008",
+      "C-YH-023"
+    ],
+    [
+      "C-YH-009",
+      "C-YH-020"
+    ],
+    [
+      "C-YH-012",
+      "C-YH-022"
+    ],
+    [
+      "C-YH-014",
+      "C-YH-019"
+    ]
+  ]
 }

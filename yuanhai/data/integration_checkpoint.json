@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-13 14:19:00",
+ "generated": "2026-12-13 15:36:58",
  "mode": "read-only integration checkpoint",
  "frontend_root": "yuanhai",
  "research_root": "yuanhai",
  "ok": true,
- "stability": "dev",
+ "stability": "stable",
  "checks": [
   {
    "check": "research_root",
@@ -27,59 +27,59 @@
   {
    "check": "isolation:local_research",
    "ok": true,
-   "detail": "研究引擎与平台同仓：C:/projects/ganzhi / main",
+   "detail": "研究引擎与平台同仓：. / main",
    "warn": false
   },
   {
    "check": "isolation:research_dirty",
-   "ok": false,
-   "detail": "1 个未提交文件",
-   "warn": true
+   "ok": true,
+   "detail": "工作区干净",
+   "warn": false
   },
   {
-   "check": "file:kb\\chapters.json",
+   "check": "file:kb/chapters.json",
    "ok": true,
    "detail": "",
    "warn": false
   },
   {
-   "check": "file:kb\\cases\\cases.json",
+   "check": "file:kb/cases/cases.json",
    "ok": true,
    "detail": "",
    "warn": false
   },
   {
-   "check": "file:protocol\\deepseek_interface.md",
+   "check": "file:protocol/deepseek_interface.md",
    "ok": true,
    "detail": "",
    "warn": false
   },
   {
-   "check": "file:protocol\\sample_report.json",
+   "check": "file:protocol/sample_report.json",
    "ok": true,
    "detail": "",
    "warn": false
   },
   {
-   "check": "file:protocol\\sample_case_report.json",
+   "check": "file:protocol/sample_case_report.json",
    "ok": true,
    "detail": "",
    "warn": false
   },
   {
-   "check": "file:comparison\\externals.json",
+   "check": "file:comparison/externals.json",
    "ok": true,
    "detail": "",
    "warn": false
   },
   {
-   "check": "file:comparison\\divergences.json",
+   "check": "file:comparison/divergences.json",
    "ok": true,
    "detail": "",
    "warn": false
   },
   {
-   "check": "file:engine\\engine.py",
+   "check": "file:engine/engine.py",
    "ok": true,
    "detail": "",
    "warn": false
@@ -93,7 +93,7 @@
   {
    "check": "unique_ids:passages",
    "ok": true,
-   "detail": "65 条",
+   "detail": "66 条",
    "warn": false
   },
   {
@@ -111,7 +111,7 @@
   {
    "check": "unique_ids:chapters",
    "ok": true,
-   "detail": "95 条",
+   "detail": "96 条",
    "warn": false
   },
   {
@@ -123,25 +123,25 @@
   {
    "check": "passage_chapter_refs",
    "ok": true,
-   "detail": "65 条记录",
+   "detail": "66 条记录",
    "warn": false
   },
   {
    "check": "coverage:status_sum",
    "ok": true,
-   "detail": "状态合计 95 / coverage 总篇 95",
+   "detail": "状态合计 96 / coverage 总篇 96",
    "warn": false
   },
   {
    "check": "count:chapters",
    "ok": true,
-   "detail": "实际 95 / coverage 95",
+   "detail": "实际 96 / coverage 96",
    "warn": false
   },
   {
    "check": "count:passages",
    "ok": true,
-   "detail": "实际 65 / coverage 65",
+   "detail": "实际 66 / coverage 66",
    "warn": false
   },
   {
@@ -159,7 +159,7 @@
   {
    "check": "count:studied",
    "ok": true,
-   "detail": "coverage 已研究 65 / 状态合计 65",
+   "detail": "coverage 已登记 66 / 状态合计 66",
    "warn": false
   },
   {
@@ -182,15 +182,15 @@
   },
   {
    "check": "engine:rule_ids",
-   "ok": false,
-   "detail": "引擎 17 / 样例 14",
-   "warn": true
+   "ok": true,
+   "detail": "引擎 17 / 样例 17",
+   "warn": false
   },
   {
    "check": "engine:algorithms_wired",
-   "ok": false,
-   "detail": "KB 标为已/部分算法化但引擎 trace 未引用: YH-A-019, YH-A-023, YH-A-026, YH-A-030",
-   "warn": true
+   "ok": true,
+   "detail": "30 个声明算法均可在 trace 中找到",
+   "warn": false
   },
   {
    "check": "engine:algorithms_declared",
@@ -212,9 +212,9 @@
   },
   {
    "check": "engine:independent_audit",
-   "ok": false,
-   "detail": "31/47 通过；失败: cong_ge_normal, engine_kb_wiring, late_zi_qiyun, cong_normal_explicit, cong_not_established, cong_hidden_yin, hidden_break_reason, yuqi_root_label, huagi_cong_conflict, suiyun_h04_poyin_path, tege_gonglu, tege_yueshang_over_one, tege_shishang_weak, tege_jinglan_broken, r5_sample_sync, r5_citation_exact",
-   "warn": true
+   "ok": true,
+   "detail": "47/47 通过；失败: ",
+   "warn": false
   },
   {
    "check": "holdout:frozen",
@@ -224,41 +224,17 @@
   }
  ],
  "failed": [],
- "warnings": [
-  {
-   "check": "isolation:research_dirty",
-   "ok": false,
-   "detail": "1 个未提交文件",
-   "warn": true
-  },
-  {
-   "check": "engine:rule_ids",
-   "ok": false,
-   "detail": "引擎 17 / 样例 14",
-   "warn": true
-  },
-  {
-   "check": "engine:algorithms_wired",
-   "ok": false,
-   "detail": "KB 标为已/部分算法化但引擎 trace 未引用: YH-A-019, YH-A-023, YH-A-026, YH-A-030",
-   "warn": true
-  },
-  {
-   "check": "engine:independent_audit",
-   "ok": false,
-   "detail": "31/47 通过；失败: cong_ge_normal, engine_kb_wiring, late_zi_qiyun, cong_normal_explicit, cong_not_established, cong_hidden_yin, hidden_break_reason, yuqi_root_label, huagi_cong_conflict, suiyun_h04_poyin_path, tege_gonglu, tege_yueshang_over_one, tege_shishang_weak, tege_jinglan_broken, r5_sample_sync, r5_citation_exact",
-   "warn": true
-  }
- ],
+ "warnings": [],
  "counts": {
-  "chapters": 95,
-  "studied": 65,
-  "passages": 65,
+  "chapters": 96,
+  "studied": 66,
+  "passages": 66,
   "algorithms": 31,
   "cases": 24,
   "externals": 7,
   "divergences": 12,
   "by_status": {
+   "研究中": 1,
    "已算法化": 16,
    "部分算法化": 43,
    "已研究": 2,
@@ -268,7 +244,7 @@
    "未研究": 30
   },
   "declared_cases": 24,
-  "declared_studied": 65,
+  "declared_studied": 66,
   "engine_algorithms": [
    "YH-A-001",
    "YH-A-002",
@@ -288,41 +264,23 @@
    "YH-A-016",
    "YH-A-017",
    "YH-A-018",
+   "YH-A-019",
    "YH-A-020",
    "YH-A-021",
    "YH-A-022",
+   "YH-A-023",
    "YH-A-024",
    "YH-A-025",
+   "YH-A-026",
    "YH-A-028",
    "YH-A-029",
+   "YH-A-030",
    "YH-A-031",
    "YH-A-032"
   ],
-  "unwired_algorithms": [
-   "YH-A-019",
-   "YH-A-023",
-   "YH-A-026",
-   "YH-A-030"
-  ],
+  "unwired_algorithms": [],
   "undeclared_algorithms": [],
-  "audit_failed": [
-   "cong_ge_normal",
-   "engine_kb_wiring",
-   "late_zi_qiyun",
-   "cong_normal_explicit",
-   "cong_not_established",
-   "cong_hidden_yin",
-   "hidden_break_reason",
-   "yuqi_root_label",
-   "huagi_cong_conflict",
-   "suiyun_h04_poyin_path",
-   "tege_gonglu",
-   "tege_yueshang_over_one",
-   "tege_shishang_weak",
-   "tege_jinglan_broken",
-   "r5_sample_sync",
-   "r5_citation_exact"
-  ],
+  "audit_failed": [],
   "holdout": {
    "round": "R5",
    "cases": 5,
@@ -331,11 +289,11 @@
   }
  },
  "hashes": {
-  "coverage": "fb7b3260322df232",
-  "chapters": "091699c9850e8aff",
-  "sample_report": "c0fa0450b420d40c",
+  "coverage": "200c5e0f447f7a50",
+  "chapters": "4d8084cd06bbb64e",
+  "sample_report": "87fe990cf7dc4a3f",
   "corpus": "4466a3b58c2f1325",
-  "server": "68e8d8bb592a1eb3",
-  "engine": "b10e1239523207d7"
+  "server": "67ad9f0d6c72c7bb",
+  "engine": "a2cefba1eb371fff"
  }
 }

@@ -20,9 +20,11 @@ class TestTuiyan(unittest.TestCase):
         # 每步都有依据与确定性
         for s in r["chain"]:
             self.assertTrue(s["basis"], s["step"])
-            self.assertIn(s["certainty"], ["原文", "原文（司权日数欠定）", "原文（强弱为分层，非计分）",
-                                            "原文（明本卷一）", "原文（多候选，具体格名归属并列）",
-                                            "原文/部分（断语为类比）", "原文（触发链）"], s["step"])
+            if s["step"] in ("旺衰·强弱分层", "取格候选"):
+                self.assertTrue(s["certainty"].startswith("推导"), s["step"])
+            self.assertIn(s["certainty"], ["原文", "原文（司权日数欠定）", "推导（藏干分层，能否为依待考）",
+                                            "推导（明本列冲对，遇冲是否失效待考）", "推导（多候选，具体格名归属并列）",
+                                            "原文/部分（断语为类比）", "推导（岁运触发条件）", "推导（结构线索，成破待辨）"], s["step"])
 
     def test_female_case(self):
         r = tuiyan.build_chain(["癸酉", "癸亥", "己丑", "乙亥"], gender="F")

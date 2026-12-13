@@ -97,8 +97,8 @@ def day_obj(y, m, d):
     return sxtwl.fromSolar(hy, hm, hd), jdn
 
 
-def jie_list(y0, m0, d0, back=40, fwd=80):
-    """以给定日为中心扫描 ±back/fwd 天，返回 [(jdn, jq_index, jd_instant)] 仅含十二节。"""
+def jie_list(y0, m0, d0, back=40, fwd=80, include_qi=False):
+    """以给定日为中心扫描 ±back/fwd 天，返回 [(jdn, jq_index, jd_instant)] 默认仅含十二节，include_qi 时同时取中气。"""
     d, jdn0 = day_obj(y0, m0, d0)
     out = []
     # 向前
@@ -109,12 +109,12 @@ def jie_list(y0, m0, d0, back=40, fwd=80):
         j -= 1
         if cur.hasJieQi():
             k = int(cur.getJieQi())
-            if k in JIE_INDEX:
+            if include_qi or k in JIE_INDEX:
                 out.append((j, k, float(cur.getJieQiJD())))
     # 中心日本身
     if d.hasJieQi():
         k = int(d.getJieQi())
-        if k in JIE_INDEX:
+        if include_qi or k in JIE_INDEX:
             out.append((jdn0, k, float(d.getJieQiJD())))
     cur = d
     j = jdn0
@@ -123,7 +123,7 @@ def jie_list(y0, m0, d0, back=40, fwd=80):
         j += 1
         if cur.hasJieQi():
             k = int(cur.getJieQi())
-            if k in JIE_INDEX:
+            if include_qi or k in JIE_INDEX:
                 out.append((j, k, float(cur.getJieQiJD())))
     out.sort(key=lambda t: t[2])
     return out
@@ -154,6 +154,8 @@ def _lichun_jd_of_year(year):
             return float(cur.getJieQiJD())
         cur = cur.after(1)
     raise ValueError("立春扫描失败: {}".format(year))
+
+
 def pillars_from_datetime(y, m, d, hour, minute=0, late_zi_shift=True):
     """四柱计算。年界按立春时刻、月界按节时刻、日界子初换日（可关）。
 
@@ -181,21 +183,16 @@ def pillars_from_datetime(y, m, d, hour, minute=0, late_zi_shift=True):
         jdn = jdn_from_gregorian(y, m, d)
 
     # 节气扫描围绕真实日期
-    jies = jie_list(y, m, d)
-    prev_jie = None
-    next_jie = None
-    for (j, k, jd) in jies:
-        if jd <= jd_birth:
-            prev_jie = (j, k, jd)
-        elif next_jie is None:
-            next_jie = (j, k, jd)
-    if prev_jie is None:  # 极端边界（扫描窗不足），再扩
-        jies = jie_list(y, m, d, back=80, fwd=160)
-        for (j, k, jd) in jies:
-            if jd <= jd_birth:
-                prev_jie = (j, k, jd)
-            elif next_jie is None:
-                next_jie = (j, k, jd)
+    terms = jie_list(y, m, d, include_qi=True)
+    jies = [t for t in terms if t[1] in JIE_INDEX]
+    prev_jie = next((t for t in reversed(jies) if t[2] <= jd_birth), None)
+    next_jie = next((t for t in jies if t[2] > jd_birth), None)
+    if prev_jie is None or next_jie is None:
+        raise ValueError("未找到相邻两个节")
+    # 先按节锁定月份，再取其中气。日柱换日与取整后的显示时间都不参与比较。
+    mid = next((t for t in terms if t[1] not in JIE_INDEX and prev_jie[2] < t[2] < next_jie[2]), None)
+    zhongqi = None if mid is None else {
+        "name": JQ_NAMES[mid[1]], "datetime": _jd_desc(mid[2]), "after": jd_birth >= mid[2]}
 
     # 年：以立春时刻为界（用真实 jd_birth）
     lc_this = _lichun_jd_of_year(y)
@@ -231,6 +228,7 @@ def pillars_from_datetime(y, m, d, hour, minute=0, late_zi_shift=True):
         "jdn": jdn,
         "jd_birth": jd_birth,
         "jie_ctx": {
+            "zhongqi": zhongqi,
             "prev_jie": {"name": JQ_NAMES[prev_jie[1]], "jd": prev_jie[2],
                          "datetime": _jd_desc(prev_jie[2])},
             "next_jie": None if next_jie is None else {
@@ -241,8 +239,8 @@ def pillars_from_datetime(y, m, d, hour, minute=0, late_zi_shift=True):
             "year_boundary": "立春（按节气时刻）",
             "month_boundary": "十二节（按节气时刻）",
             "day_boundary": "子初换日（23:00）" if late_zi_shift else "零时换日",
-            "month_stem": "五虎遁（通行排盘法，非本书原文）",
-            "hour_stem": "五鼠遁（通行排盘法，非本书原文）",
+            "month_stem": "五虎遁（算法见明本 M 卷一论年上起月法）",
+            "hour_stem": "五鼠遁（算法见明本 M 卷一论日上起时法）",
             "timezone": "北京时间（未作地方时差修正）",
         },
         "notes": notes,
