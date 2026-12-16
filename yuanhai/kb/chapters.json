@@ -716,12 +716,14 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "研究中",
-      "algorithms": [],
+      "status": "部分算法化",
+      "algorithms": [
+        "YH-A-006"
+      ],
       "passages": [
         "p4_head"
       ],
-      "notes": "嵌入篇题（底本作“继善篇》”）。 R8h1：A本全段录入，逐句判据与异文待核。"
+      "notes": "嵌入篇题（底本作“继善篇》”）。 R8h1：A本全段录入，逐句判据与异文待核。 R8h2：具体救应方向及载体已部分算法化。"
     },
     {
       "id": "YH-P-051",
