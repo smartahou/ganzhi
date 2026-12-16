@@ -8,9 +8,9 @@
     "total_chapters": 96,
     "passage_records": 88,
     "unique_chapters_studied": 88,
-    "in_progress_chapters": 12,
+    "in_progress_chapters": 11,
     "fully_algorithmized_chapters": 16,
-    "partially_algorithmized_chapters": 54,
+    "partially_algorithmized_chapters": 55,
     "studied_not_algorithmized_chapters": 2,
     "disputed_chapters": 1,
     "not_algorithmizable_chapters": 2,
@@ -25,9 +25,9 @@
     "coverage_ratio_by_chapter": 0.917
   },
   "status_counts": {
-    "研究中": 12,
+    "研究中": 11,
     "已算法化": 16,
-    "部分算法化": 54,
+    "部分算法化": 55,
     "已研究": 2,
     "争议": 1,
     "暂不可算法化": 2,
@@ -46,7 +46,6 @@
       "YH-P-068",
       "YH-P-069",
       "YH-P-070",
-      "YH-P-071",
       "YH-P-095"
     ],
     "已算法化": [
@@ -107,6 +106,7 @@
       "YH-P-062",
       "YH-P-064",
       "YH-P-066",
+      "YH-P-071",
       "YH-P-076",
       "YH-P-077",
       "YH-P-078",
@@ -917,9 +917,11 @@
       "id": "YH-P-071",
       "title": "爱憎赋",
       "priority": "P4",
-      "status": "研究中",
+      "status": "部分算法化",
       "has_passage": true,
-      "algorithms": [],
+      "algorithms": [
+        "YH-A-021"
+      ],
       "passage_file": "kb/passages/p4_head.json"
     },
     {
@@ -1271,6 +1273,7 @@
       "YH-P-055",
       "YH-P-059",
       "YH-P-066",
+      "YH-P-071",
       "YH-P-083"
     ],
     "YH-A-022": [
