@@ -851,10 +851,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": "嵌入篇题；署印净禅师。"
+      "passages": [
+        "p4_head"
+      ],
+      "notes": "嵌入篇题；署印净禅师。 R8m1：固定A本全文入库。"
     },
     {
       "id": "YH-P-059",
@@ -864,10 +866,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8m1：固定A本全文入库。"
     },
     {
       "id": "YH-P-060",
@@ -877,10 +881,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8m1：固定A本全文入库。"
     },
     {
       "id": "YH-P-061",
@@ -890,10 +896,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8m1：固定A本全文入库。"
     },
     {
       "id": "YH-P-062",

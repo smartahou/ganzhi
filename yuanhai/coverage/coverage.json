@@ -6,37 +6,41 @@
   },
   "summary": {
     "total_chapters": 96,
-    "passage_records": 75,
-    "unique_chapters_studied": 75,
-    "in_progress_chapters": 2,
+    "passage_records": 79,
+    "unique_chapters_studied": 79,
+    "in_progress_chapters": 6,
     "fully_algorithmized_chapters": 16,
     "partially_algorithmized_chapters": 51,
     "studied_not_algorithmized_chapters": 2,
     "disputed_chapters": 1,
     "not_algorithmizable_chapters": 2,
     "studied_but_not_algorithmized_chapters": 1,
-    "unstudied_chapters": 21,
+    "unstudied_chapters": 17,
     "algorithm_specs": 31,
     "algorithm_specs_counted_twice": 0,
     "cases": 24,
     "complete_cases": 23,
     "distinct_complete_charts": 19,
-    "passage_records_over_unique_chapters": "75/96",
-    "coverage_ratio_by_chapter": 0.781
+    "passage_records_over_unique_chapters": "79/96",
+    "coverage_ratio_by_chapter": 0.823
   },
   "status_counts": {
-    "研究中": 2,
+    "研究中": 6,
     "已算法化": 16,
     "部分算法化": 51,
     "已研究": 2,
     "争议": 1,
     "暂不可算法化": 2,
     "未算法化": 1,
-    "未研究": 21
+    "未研究": 17
   },
   "by_status": {
     "研究中": [
       "YH-P-053",
+      "YH-P-058",
+      "YH-P-059",
+      "YH-P-060",
+      "YH-P-061",
       "YH-P-095"
     ],
     "已算法化": [
@@ -128,10 +132,6 @@
       "YH-P-039",
       "YH-P-048",
       "YH-P-049",
-      "YH-P-058",
-      "YH-P-059",
-      "YH-P-060",
-      "YH-P-061",
       "YH-P-062",
       "YH-P-063",
       "YH-P-064",
@@ -791,37 +791,37 @@
       "id": "YH-P-058",
       "title": "寸金搜髓论",
       "priority": "P4",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-059",
       "title": "论命细法",
       "priority": "P4",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-060",
       "title": "心镜歌",
       "priority": "P4",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-061",
       "title": "妖祥赋",
       "priority": "P4",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-062",
