@@ -1,0 +1,74 @@
+# -*- coding: utf-8 -*-
+"""R9b: independent evidence dimensions, no numerical strength verdict."""
+from . import relations as rel, heju, changsheng, qi_tendency
+
+WUHE = {frozenset(x) for x in ("甲己", "乙庚", "丙辛", "丁壬", "戊癸")}
+
+
+def inspect(chart):
+    pillars = chart["pillars"]
+    dm = chart["day_master"]["stem"]
+    elem = rel.ELEM_OF_GAN[dm]
+    month = pillars[1]
+    hj = heju.heju_profile(chart)
+    nodes = []
+    for i, p in enumerate(pillars):
+        nodes.append({"id": p["position"]+"干", "柱": p["position"], "柱序": i,
+                      "干": p["stem"], "位": "透干", "支": p["branch"],
+                      "五行": p["stem_element"], "十神": p["stem_ten_god"]})
+        for j, x in enumerate(p["hidden"]):
+            nodes.append({"id": p["position"]+"藏"+str(j), "柱": p["position"], "柱序": i,
+                          "干": x["stem"], "位": x["qi"], "支": p["branch"],
+                          "五行": x["element"], "十神": x["ten_god"]})
+    body = next(n for n in nodes if n["柱序"] == 2 and n["位"] == "透干")
+    roots = []
+    for n in nodes:
+        if n["位"] == "透干" or n["五行"] != elem:
+            continue
+        p = n["柱序"]
+        clashes = [{"柱": other["position"], "支": other["branch"],
+                    "距离": abs(i-p)}
+                   for i, other in enumerate(pillars) if i != p and
+                   any({n["支"], other["branch"]} == set(pair) for pair in heju.LIUCHONG)]
+        groups = [{"局": g["局"], "五行": g["五行"],
+                   "对日主": rel.relation(g["五行"], elem), "旧无冲口径": g["成局"]}
+                  for g in hj["三合"]+hj["三会"] if n["支"] in g["支"]]
+        roots.append({**n, "同干": n["干"] == dm, "冲对象": clashes, "所属全字会局": groups,
+                      "依托效力": "欠定"})
+    # Keep physical occurrence IDs. A same-element neighbour is not a proof
+    # that qi is available, and a potential restrainer does not erase a node.
+    support = []
+    for n in nodes:
+        if n["id"] == body["id"] or rel.relation(n["五行"], elem) not in ("同", "生"):
+            continue
+        pressure = []
+        for other in nodes:
+            if other["id"] == n["id"] or other["id"] == body["id"]:
+                continue
+            ke = rel.relation(other["五行"], n["五行"]) == "克"
+            he = (other["位"] == n["位"] == "透干" and
+                  frozenset((other["干"], n["干"])) in WUHE)
+            if ke or he:
+                pressure.append({"对象": other["id"], "干": other["干"], "位": other["位"],
+                                 "柱距": abs(other["柱序"]-n["柱序"]),
+                                 "关系": (["克"] if ke else []) + (["干合"] if he else [])})
+        support.append({"载体": n, "对日主": rel.relation(n["五行"], elem),
+                        "柱距": abs(n["柱序"]-2), "竞争线索": pressure, "效力": "欠定"})
+    me = rel.relation(month["branch_element"], elem)
+    month_hidden = [{"干": x["stem"], "气位": x["qi"],
+                     "对日主": rel.relation(x["element"], elem)} for x in month["hidden"]]
+    return {"得时": {"月支": month["branch"], "月支五行对身": me,
+                     "月藏关系": month_hidden,
+                     "日干月支长生": changsheng.stage(dm, month["branch"])[0],
+                     "日干日支长生": changsheng.stage(dm, pillars[2]["branch"])[0],
+                     "月内时间": qi_tendency.month_depth(chart.get("calendar_ctx", {}).get("jie_ctx")),
+                     "四季趋势": qi_tendency.seasonal_hypothesis(dm, month["branch"], changsheng.stage),
+                     "得令效力": "欠定"},
+            "得地": {"根载体": roots, "全藏无根": not roots,
+                     "无本气根": not any(r["位"] == "本气" for r in roots),
+                     "注意": "冲或会局线索不自动删除根；同干和同五行不混同"},
+            "得助": {"生扶载体": support, "注意": "柱距是位置事实，不是衰减系数；克合共见不等于有效"},
+            "约束": ["YH-P-064 四柱无根，得时为旺；日干无气，遇劫为强。",
+                     "YH-P-080 固用不如固本，花繁岂若根深。",
+                     "YH-P-079 进气死不死，退气生不生。"],
+            "综合旺衰": "欠定"}
