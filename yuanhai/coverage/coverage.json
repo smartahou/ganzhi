@@ -8,9 +8,9 @@
     "total_chapters": 96,
     "passage_records": 75,
     "unique_chapters_studied": 75,
-    "in_progress_chapters": 6,
+    "in_progress_chapters": 4,
     "fully_algorithmized_chapters": 16,
-    "partially_algorithmized_chapters": 47,
+    "partially_algorithmized_chapters": 49,
     "studied_not_algorithmized_chapters": 2,
     "disputed_chapters": 1,
     "not_algorithmizable_chapters": 2,
@@ -25,9 +25,9 @@
     "coverage_ratio_by_chapter": 0.781
   },
   "status_counts": {
-    "研究中": 6,
+    "研究中": 4,
     "已算法化": 16,
-    "部分算法化": 47,
+    "部分算法化": 49,
     "已研究": 2,
     "争议": 1,
     "暂不可算法化": 2,
@@ -39,8 +39,6 @@
       "YH-P-053",
       "YH-P-054",
       "YH-P-055",
-      "YH-P-056",
-      "YH-P-057",
       "YH-P-095"
     ],
     "已算法化": [
@@ -93,6 +91,8 @@
       "YH-P-050",
       "YH-P-051",
       "YH-P-052",
+      "YH-P-056",
+      "YH-P-057",
       "YH-P-066",
       "YH-P-076",
       "YH-P-077",
@@ -765,18 +765,22 @@
       "id": "YH-P-056",
       "title": "宝法第一",
       "priority": "P4",
-      "status": "研究中",
+      "status": "部分算法化",
       "has_passage": true,
-      "algorithms": [],
+      "algorithms": [
+        "YH-A-024"
+      ],
       "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-057",
       "title": "宝法第二",
       "priority": "P4",
-      "status": "研究中",
+      "status": "部分算法化",
       "has_passage": true,
-      "algorithms": [],
+      "algorithms": [
+        "YH-A-024"
+      ],
       "passage_file": "kb/passages/p4_head.json"
     },
     {
@@ -1265,7 +1269,9 @@
       "YH-P-080"
     ],
     "YH-A-024": [
-      "YH-P-047"
+      "YH-P-047",
+      "YH-P-056",
+      "YH-P-057"
     ],
     "YH-A-031": [
       "YH-P-047",

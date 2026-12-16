@@ -813,8 +813,10 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "研究中",
-      "algorithms": [],
+      "status": "部分算法化",
+      "algorithms": [
+        "YH-A-024"
+      ],
       "passages": [
         "p4_head"
       ],
@@ -828,8 +830,10 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "研究中",
-      "algorithms": [],
+      "status": "部分算法化",
+      "algorithms": [
+        "YH-A-024"
+      ],
       "passages": [
         "p4_head"
       ],

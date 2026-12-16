@@ -136,7 +136,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         [_basis("YH-P-047", "官星要纯粹，正偏杂乱反无情；露官藏杀方为福，露杀藏官是祸胎。"),
          _basis("YH-P-066", "八字得局失垣，平生不遇；四柱归垣得令，早岁轩昂。"),
          _basis("YH-P-092", "乙木四柱無依，則捨而從之"),
-         _basis("YH-P-057", "逢官看财、逢财看杀、逢杀看印、逢印看官")],
+         _basis("YH-P-057", "六格法曰：『逢官看财』，『逢财看杀』，『逢杀看印』，『逢印看官』。")],
         {"格候选集": ge_cands, "说明": "多候选并列，非唯一格",
          "宝法后查": bao_selection.inspect(month, prof["positions"]),
          "从格条件": {name: item["因"] for name, item in cong["从格三态"].items()},
