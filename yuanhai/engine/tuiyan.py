@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence
+from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope
 
 
 def _basis(pid, quote):
@@ -168,6 +168,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         ["制伏太过反为凶", "官杀混杂反贱"], "岁运冲合可破已成之格", "推导（结构线索，成破待辨）"))
 
     # ---- S7 病药 ----
+    path_graph = effect_paths.analyze_paths(prof["positions"], day_stem=dm)
     meds = []
     if gj["救应"]["柱有比肩"] and any(r["病根"] == "印綬见财" for r in gj["原局病根"]):
         meds.append("比肩（印綬见财，庶几有解）")
@@ -180,10 +181,14 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         [_basis("YH-P-020", "乙合之，谓之『贪合忘杀』。"),
          _basis("YH-P-078", "有病方为贵，无伤不是奇；格中如去病，财禄两相随。"),
          _basis("YH-P-083", "如柱有比肩，庶几有解；身轻有救则吉，无救则凶。"),
-         _basis("YH-P-062", "财生官，官生印，印生身，富贵双全。")],
+         _basis("YH-P-062", "财生官，官生印，印生身，富贵双全。"),
+         _basis("YH-P-026", "却藉卯中乙木以配合，其杀有情"),
+         _basis("YH-P-019", "不可太甚，亦不可不及。"),
+         _basis("YH-P-074", "偏正会合，须知合正合偏。")],
         {"病": [r["病根"] for r in gj["原局病根"]] or "未见明显病根",
          "药/救应": meds or "未见明显救应",
-         "作用路径": effect_paths.analyze_paths(prof["positions"], day_stem=dm)},
+         "作用路径": path_graph,
+         "作用权限": action_scope.inspect(chart, path_graph)},
         "先识病→寻药→去病后论用；药与病均须核实具体作用对象和条件",
         ["病重药轻/药被破则救应可能失效；共存不等于作用生效"],
         "岁运新增药的载体仍须核实作用资格", "推导（原文病药原则，路径与优先级待辨）"))
