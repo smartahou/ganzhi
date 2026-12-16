@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import unittest
-from yuanhai.engine import heju, paipan
+from yuanhai.engine import heju, paipan, tuiyan
 
 
 class TestClashScope(unittest.TestCase):
@@ -35,7 +35,12 @@ class TestClashScope(unittest.TestCase):
         self.assertEqual(s["重复冲例外"], [])
 
     def test_unopposed_not_proof(self):
-        s = self.profile(["甲申","丙子","甲辰","甲寅"])["冲合权限"]
+        s = self.profile(["甲申","丙子","甲辰","丁卯"])["冲合权限"]
         g = next(x for x in s["会局竞争"] if x["局"] == "申子辰局")
-        self.assertFalse(g["旧无冲口径"])
+        self.assertTrue(g["旧无冲口径"])
         self.assertEqual(g["实际成局"], "欠定")
+
+    def test_chain(self):
+        r = tuiyan.build_chain(["辛丑","丁酉","丁巳","丁未"])
+        s = next(x for x in r["chain"] if x["step"] == "刑冲会合")
+        self.assertTrue(s["finding"]["冲合权限"]["会局竞争"])
