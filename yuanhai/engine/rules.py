@@ -560,7 +560,7 @@ def rule_cong_ge(chart):
                        "result": "{}；成立候选={}{}；{}".format(cond, c.get("成立"), extra, c["忌喜"]),
                        "evidence": c["evidence"]})
     for z in res.get("专旺候选", []):
-        checks.append({"desc": "专旺候选：" + z["格"], "result": "{}；成局={}".format(
+        checks.append({"desc": "专旺候选：" + z["格"], "result": "{}；结构条件={}".format(
             z["局"], z["成立"]), "evidence": z["evidence"]})
     for ge, st in res["从格三态"].items():
         status = "成局见根，先后欠定" if st["状态"] == "破格主凶" else st["状态"]
@@ -572,6 +572,10 @@ def rule_cong_ge(chart):
         checks.append({"desc": "破格：" + p.get("格", "") + "·" + p["项"], "result": p["判"], "evidence": p["evidence"]})
     for p in res.get("专旺破格项", []):
         checks.append({"desc": "专旺破格：" + p["格"] + "·" + p["项"], "result": p["判"], "evidence": p["evidence"]})
+    for field, label in (("专旺观察项", "专旺观察"), ("专旺待辨项", "专旺待辨")):
+        for p in res.get(field, []):
+            checks.append({"desc": label + "：" + p["格"] + "·" + p["项"],
+                           "result": p["判"], "evidence": p["evidence"]})
     established = [c["格"] for c in res["从格候选"] if c["成立"]]
     pending = [ge for ge, st in res["从格三态"].items()
                if st["状态"] in ("条件不足", "破格主凶")]
@@ -586,6 +590,8 @@ def rule_cong_ge(chart):
         concl += "专旺候选：" + "、".join(z["格"] for z in res["专旺候选"]) + "。"
     if res.get("专旺破格项"):
         concl += "破格/忌项见下。"
+    if res.get("专旺待辨项"):
+        concl += "专旺作用资格仍欠定，见待辨项。"
     return _trace(
         "R-CG-01", "从格弃命与专旺",
         ["YH-A-023", "YH-A-029"], ["YH-P-002", "YH-P-077", "YH-P-078", "YH-P-080", "YH-P-092"],

@@ -7,11 +7,11 @@
 - 弃命从杀：『官杀（金局）太盛、又无制杀、身主无气则从』，忌日主有根及比肩；
   会局(三合/三会)为充分形态之一，官杀太盛成势亦可。
 - 专旺五格：炎上(丙丁火局)、润下(壬癸水局)、从革(庚辛金局)、稼穑(戊己辰戌丑未全)、
-  曲直(甲乙木局)，以同类三合或三会全为成立、忌官杀财冲。
+  曲直(甲乙木局)，以同类局或四库全为结构候选；稼穑按本格原文另查，不套统一忌财。
 
 纪律：『会局』为充分非普遍必要；半合/拱合不判成局；结果均为候选，不落最终吉凶。
 """
-from . import shishen_profile, heju, relations, huagi
+from . import shishen_profile, heju, relations, huagi, zhuanwang
 
 
 def _n(profile, name):
@@ -151,9 +151,17 @@ def cong_ge(chart, day_root_counts=None):
         unmet.append("从财/从杀并列线索，须以月令司权与制化再裁")
 
     zhuangwang = _zhuangwang(chart, hj, profile)
-    zw_popo = []
+    zw_popo, zw_observations, zw_pending = [], [], []
     for z in zhuangwang:
-        # 忌官杀财冲：见官杀或财则破格
+        if z["格"] == "稼穑格":
+            wood = shishen_profile.star_presence(profile, "正官", "偏官")
+            water = shishen_profile.star_presence(profile, "正财", "偏财")
+            obs, pending = zhuanwang.jiase_checks(wood, water)
+            zw_observations.extend(obs)
+            zw_pending.extend(pending)
+            # 四库齐仅为结构资格；藏木不能直接断为克，原局水财不等于财运。
+            continue
+        # 其余四格保留旧启发式，待按各格原文分别核验。
         if (sha + guan) > 0:
             zw_popo.append({"格": z["格"], "项": "见官杀", "判": "破格（专旺忌官杀）", "evidence": "YH-P-092"})
         if cai > 0:
@@ -168,6 +176,8 @@ def cong_ge(chart, day_root_counts=None):
         "专旺候选": zhuangwang,
         "从格三态": states,           # 不成立 / 条件不足 / 成立 / 破格主凶
         "专旺破格项": zw_popo,
+        "专旺观察项": zw_observations,
+        "专旺待辨项": zw_pending,
         "未成会项": unmet,
         "会局": {"三合": hj["三合"], "三会": hj["三会"],
                  "会财_成局": hui_cai, "会官杀_成局": hui_sha,
