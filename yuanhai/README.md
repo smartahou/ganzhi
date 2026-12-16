@@ -74,6 +74,8 @@ yuanhai/
 
 **R8c（2026-12-16）**：[五种专旺格逐格拆解](docs/review_r8c.md)。撤除其余四格统一财官见即破；原局、岁运、原文不满足、作用欠定分层。纯函数5项（含128组抽象状态）本地通过；可用 `PYTHONPATH=yuanhai/engine python -B yuanhai/tests/r8c_pure_checks.py` 独立复跑（Windows PowerShell 设置 `$env:PYTHONPATH='yuanhai/engine'` 后运行）。实际引擎集成及平台同步未执行。
 
+**R8d（2026-12-16）**：[杂气月库与作用对象](docs/review_r8d.md)。修复全盘财官误作月库财官、无条件成格；登记透干具体柱位、原局/岁运冲对与月库对象。独立测试8项通过（含82,944种抽象支位组合），`PYTHONPATH=yuanhai/engine python -B yuanhai/tests/r8d_pure_checks.py`；完整引擎回归及平台同步仍待执行。
+
 - **P0 完成**：基础设施、底本登记、全篇目结构、KB Schema、卷一总纲 + 太岁/大运/阳刃、
   引擎 v0、测试、协议 v0、覆盖清单。
 - **P2 完成**：十神专论 13 篇 + 日柱/时柱神煞 5 章；算法 YH-A-010~015；引擎静态层；

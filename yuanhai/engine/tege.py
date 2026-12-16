@@ -25,7 +25,7 @@
   · 格局非唯一：一名可多格读法（命例并列候选），不落最终吉凶。
   · 本模块只做「结构识别＋成破条件」，吉凶取向仍归 tuiyan 病药/去留与岁运层。
 """
-from . import shishen, shishen_profile, heju, relations, shensha
+from . import shishen, shishen_profile, heju, relations, shensha, zhaqi
 
 GAN = "甲乙丙丁戊己庚辛壬癸"
 ZHI = "子丑寅卯辰巳午未申酉戌亥"
@@ -239,17 +239,26 @@ def detect(chart):
         cands.append(_entry("正官格", "内十八格", not broken, passing, broken, [],
                             "YH-P-091", "正官格：月内有官星是也；怕冲，忌见伤官七杀；喜印绶、身旺、财星。"))
 
-    # 14) 杂气财官格：辰戌丑未月生，且见财或官
-    if month["branch"] in ("辰", "戌", "丑", "未") and (has_cai or has_guan):
-        pending = []
-        passed = ["{}月生".format(month["branch"])]
-        if has_cai:
-            passed.append("见财")
-        if has_guan:
-            passed.append("见官杀")
-        cands.append(_entry("杂气财官格", "内十八格", True, passed, [],
-                            ["杀旺官少须制伏、多则损少则益（须岁运/制化再判）"],
-                            "YH-P-091", "杂气财官格：辰戌丑未月生；杀旺官少则要制伏。"))
+    # 14) 杂气：限定月库的具体藏干，透出、冲库与有效开库不可混同。
+    store = zhaqi.inspect_storehouse(pillars, heju.LIUCHONG)
+    if store is not None and store["范围"] != "无":
+        passed = ["{}月生".format(store["月支"])]
+        for item in store["月藏候选"]:
+            passed.append("月藏{}{}({})：{}".format(
+                item["干"], item["十神"], item["气位"],
+                "、".join(item["透出柱位"]) + "干透" if item["透出柱位"] else "未透"))
+        pairs = store["月库原局冲对"]
+        passed.append("月库六冲：" + ("、".join("".join(x["柱位"]) + x["支"] for x in pairs) or "未见"))
+        pending = ["透干与开库的关系、刑破害及有效开库欠定",
+                   "杀官轻重、身旺、其他格局与岁运须另辨"]
+        if store["原局冲对"] and not pairs:
+            pending.append("原局另有六冲，但非直接冲月库，不替代月库证据")
+        name = "杂气财官格" if store["范围"] == "财官" else "杂气印绶线索"
+        entry = _entry(name, "内十八格/论杂气", False, passed, [], pending,
+                       "YH-P-091", "杂气财官格：辰戌丑未月生；杀旺官少则要制伏。",
+                       "论杂气全文补充及异本出处见 docs/review_r8d.md；仅印另列线索，非新增已证格名。")
+        entry["月库证据"] = store
+        cands.append(entry)
 
     # 15) 月上偏官格：月令为偏官（本气/透出七杀）且地支七杀一位；喜身旺、怕冲、喜阳刃
     if "偏官" in month_tg:
