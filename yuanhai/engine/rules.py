@@ -641,15 +641,15 @@ def rule_yueling_tigang(chart):
     # 月令与日主关系
     rel_name = None
     if rel.ELEM_OF_GAN[dm] == m_elem:
-        rel_name = "得令（同我，比劫）"
+        rel_name = "月支五行同我（比劫；实际得令另辨）"
     elif rel.SHENG[m_elem] == dm_elem:
-        rel_name = "得令（生我，印）"
+        rel_name = "月支五行生我（印；实际得令另辨）"
     elif rel.KE[m_elem] == dm_elem:
-        rel_name = "月令为官杀（克我，日主强弱另辨）"
+        rel_name = "月支五行克我（官杀；实际得令另辨）"
     elif rel.KE[dm_elem] == m_elem:
-        rel_name = "失令（我克，财）"
+        rel_name = "月支五行为我所克（财；实际得令另辨）"
     elif rel.SHENG[dm_elem] == m_elem:
-        rel_name = "失令（我生，食伤）"
+        rel_name = "月支五行为我所生（食伤；实际得令另辨）"
     checks = [{"desc": "月令为提纲", "result": "月令{}，日主{}，关系：{}".format(m_branch, dm, rel_name),
                "evidence": "YH-P-047“天时月令号提纲”"}]
     # 月令藏干透出（元有/元无）

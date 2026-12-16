@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command
+from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers
 
 
 def _basis(pid, quote):
@@ -80,6 +80,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
          "节气深浅": next(c["result"] for c in r_yl["checks"] if c["desc"] == "节气深浅"),
          "月内时间": r_yl.get("month_depth", {}),
          "分日司权候选": month_command.reading(chart["pillars"][1]["branch"], dm, chart.get("calendar_ctx", {}).get("jie_ctx")),
+         "时间层次": temporal_layers.inspect(dm, chart["pillars"][1]["branch"], chart.get("calendar_ctx", {}).get("jie_ctx")),
          "进退气假说": r_yl.get("seasonal_tendency", []),
          "官星纯杂": r_yl["checks"][2]["result"] if len(r_yl["checks"]) > 2 else ""},
         "月令为提纲：分版本司权候选与实际得令分开，并据藏干透出检索取格锚点",
