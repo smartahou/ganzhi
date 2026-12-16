@@ -59,13 +59,13 @@ class TestJiaseIntegration(unittest.TestCase):
         self.assertIn("见木透干", result["专旺待辨项"][0]["判"])
         self.assertFalse(any(z["格"] == "稼穑格" for z in result["专旺破格项"]))
 
-    def test_other_pattern_legacy_path(self):
+    def test_other_pattern_independent_path(self):
         chart = paipan.build_chart_from_pillars(["丙寅", "甲午", "丙戌", "庚寅"])
         result = congrong.cong_ge(chart)
         self.assertTrue(any(z["格"] == "炎上格" for z in result["专旺候选"]))
-        self.assertTrue(any(z["格"] == "炎上格" and z["项"] == "见财" for z in result["专旺破格项"]))
-        self.assertFalse(result["专旺观察项"])
-        self.assertFalse(result["专旺待辨项"])
+        self.assertFalse(result["专旺破格项"])
+        self.assertTrue(any(z["项"] == "原局金" for z in result["专旺观察项"]))
+        self.assertTrue(any(z["项"] == "身旺成势" for z in result["专旺待辨项"]))
 
 
 if __name__ == "__main__":

@@ -571,7 +571,7 @@ def rule_cong_ge(chart):
     for p in res["破格项"]:
         checks.append({"desc": "破格：" + p.get("格", "") + "·" + p["项"], "result": p["判"], "evidence": p["evidence"]})
     for p in res.get("专旺破格项", []):
-        checks.append({"desc": "专旺破格：" + p["格"] + "·" + p["项"], "result": p["判"], "evidence": p["evidence"]})
+        checks.append({"desc": "专旺条件不满足：" + p["格"] + "·" + p["项"], "result": p["判"], "evidence": p["evidence"]})
     for field, label in (("专旺观察项", "专旺观察"), ("专旺待辨项", "专旺待辨")):
         for p in res.get(field, []):
             checks.append({"desc": label + "：" + p["格"] + "·" + p["项"],
@@ -589,7 +589,7 @@ def rule_cong_ge(chart):
     if res.get("专旺候选"):
         concl += "专旺候选：" + "、".join(z["格"] for z in res["专旺候选"]) + "。"
     if res.get("专旺破格项"):
-        concl += "破格/忌项见下。"
+        concl += "专旺原文条件不满足项见下（非最终破格）。"
     if res.get("专旺待辨项"):
         concl += "专旺作用资格仍欠定，见待辨项。"
     return _trace(

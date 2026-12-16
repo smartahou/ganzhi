@@ -7,11 +7,11 @@
 - 弃命从杀：『官杀（金局）太盛、又无制杀、身主无气则从』，忌日主有根及比肩；
   会局(三合/三会)为充分形态之一，官杀太盛成势亦可。
 - 专旺五格：炎上(丙丁火局)、润下(壬癸水局)、从革(庚辛金局)、稼穑(戊己辰戌丑未全)、
-  曲直(甲乙木局)，以同类局或四库全为结构候选；稼穑按本格原文另查，不套统一忌财。
+  曲直(甲乙木局)，以同类局或四库全为结构候选；五格按各自原文另查，不套统一忌财官。
 
 纪律：『会局』为充分非普遍必要；半合/拱合不判成局；结果均为候选，不落最终吉凶。
 """
-from . import shishen_profile, heju, relations, huagi, zhuanwang
+from . import shishen_profile, heju, relations, huagi, zhuanwang, special_patterns
 
 
 def _n(profile, name):
@@ -161,13 +161,13 @@ def cong_ge(chart, day_root_counts=None):
             zw_pending.extend(pending)
             # 四库齐仅为结构资格；藏木不能直接断为克，原局水财不等于财运。
             continue
-        # 其余四格保留旧启发式，待按各格原文分别核验。
-        if (sha + guan) > 0:
-            zw_popo.append({"格": z["格"], "项": "见官杀", "判": "破格（专旺忌官杀）", "evidence": "YH-P-092"})
-        if cai > 0:
-            zw_popo.append({"格": z["格"], "项": "见财", "判": "专旺忌财（须辨护格）", "evidence": "YH-P-092"})
-        if not z.get("成局", True):
-            zw_popo.append({"格": z["格"], "项": "局受冲破", "判": "成局受破", "evidence": "YH-P-092"})
+        officer = shishen_profile.star_presence(profile, "正官", "偏官")
+        wealth = shishen_profile.star_presence(profile, "正财", "偏财")
+        obs, pending, excluded = special_patterns.checks(z, officer, wealth)
+        zw_observations.extend(obs)
+        zw_pending.extend(pending)
+        # 兼容旧字段名：这里只记录明确原文条件不满足，不断最终破格。
+        zw_popo.extend(excluded)
 
     return {
         "日主": chart["day_master"]["stem"],
