@@ -573,10 +573,12 @@
       "group_label": "渊海子平六亲",
       "volume": null,
       "priority": "P3",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8p1：固定A本全文独立登记。"
     },
     {
       "id": "YH-P-040",
@@ -690,10 +692,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8p1：固定A本全文独立登记。 旧合录 YH-P-047 保留供历史引用。"
     },
     {
       "id": "YH-P-049",
@@ -703,10 +707,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": "含大量有名称格局（合禄、印綬、归禄、壬骑龙背、六乙鼠贵、井栏叉等），格名后括注疑为后人所加，需辨层。"
+      "passages": [
+        "p4_head"
+      ],
+      "notes": "含大量有名称格局（合禄、印綬、归禄、壬骑龙背、六乙鼠贵、井栏叉等），格名后括注疑为后人所加，需辨层。 R8p1：固定A本全文独立登记。 旧合录 YH-P-047 保留供历史引用。"
     },
     {
       "id": "YH-P-050",
@@ -1067,10 +1073,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8p1：固定A本全文独立登记。"
     },
     {
       "id": "YH-P-073",
@@ -1080,10 +1088,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8p1：固定A本全文独立登记。"
     },
     {
       "id": "YH-P-074",
@@ -1093,10 +1103,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8p1：固定A本全文独立登记。"
     },
     {
       "id": "YH-P-075",
@@ -1106,10 +1118,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8p1：固定A本全文独立登记。"
     },
     {
       "id": "YH-P-076",
@@ -1162,10 +1176,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8p1：固定A本全文独立登记。 旧合录 YH-P-078 保留供历史引用。"
     },
     {
       "id": "YH-P-080",

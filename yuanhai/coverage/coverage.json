@@ -6,36 +6,39 @@
   },
   "summary": {
     "total_chapters": 96,
-    "passage_records": 88,
-    "unique_chapters_studied": 88,
-    "in_progress_chapters": 11,
+    "passage_records": 96,
+    "unique_chapters_studied": 96,
+    "in_progress_chapters": 19,
     "fully_algorithmized_chapters": 16,
     "partially_algorithmized_chapters": 55,
     "studied_not_algorithmized_chapters": 2,
     "disputed_chapters": 1,
     "not_algorithmizable_chapters": 2,
     "studied_but_not_algorithmized_chapters": 1,
-    "unstudied_chapters": 8,
+    "unstudied_chapters": 0,
     "algorithm_specs": 31,
     "algorithm_specs_counted_twice": 0,
     "cases": 24,
     "complete_cases": 23,
     "distinct_complete_charts": 19,
-    "passage_records_over_unique_chapters": "88/96",
-    "coverage_ratio_by_chapter": 0.917
+    "passage_records_over_unique_chapters": "96/96",
+    "coverage_ratio_by_chapter": 1
   },
   "status_counts": {
-    "研究中": 11,
+    "研究中": 19,
     "已算法化": 16,
     "部分算法化": 55,
     "已研究": 2,
     "争议": 1,
     "暂不可算法化": 2,
     "未算法化": 1,
-    "未研究": 8
+    "未研究": 0
   },
   "by_status": {
     "研究中": [
+      "YH-P-039",
+      "YH-P-048",
+      "YH-P-049",
       "YH-P-053",
       "YH-P-058",
       "YH-P-060",
@@ -46,6 +49,11 @@
       "YH-P-068",
       "YH-P-069",
       "YH-P-070",
+      "YH-P-072",
+      "YH-P-073",
+      "YH-P-074",
+      "YH-P-075",
+      "YH-P-079",
       "YH-P-095"
     ],
     "已算法化": [
@@ -137,16 +145,7 @@
     "未算法化": [
       "YH-P-084"
     ],
-    "未研究": [
-      "YH-P-039",
-      "YH-P-048",
-      "YH-P-049",
-      "YH-P-072",
-      "YH-P-073",
-      "YH-P-074",
-      "YH-P-075",
-      "YH-P-079"
-    ]
+    "未研究": []
   },
   "consistency": {
     "problems": [],
@@ -587,10 +586,10 @@
       "id": "YH-P-039",
       "title": "论小儿关煞",
       "priority": "P3",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-040",
@@ -686,19 +685,19 @@
       "id": "YH-P-048",
       "title": "详解定真论",
       "priority": "P4",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-049",
       "title": "喜忌篇",
       "priority": "P4",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-050",
@@ -928,37 +927,37 @@
       "id": "YH-P-072",
       "title": "万金赋",
       "priority": "P4",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-073",
       "title": "挈要捷驰玄妙诀",
       "priority": "P4",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-074",
       "title": "渊源集说",
       "priority": "P4",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-075",
       "title": "子平百章论科甲歌",
       "priority": "P4",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-076",
@@ -997,10 +996,10 @@
       "id": "YH-P-079",
       "title": "五言独步",
       "priority": "P4",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-080",
