@@ -83,7 +83,7 @@
       "conflicts": [
         {"with": "YH-P-027 日刃", "issue": "日刃篇‘不喜兼受七杀’与七杀篇‘喜阳刃’相左", "adjudication": "日柱为日刃时并列输出两说"}
       ],
-      "uncertainty": "‘身旺/身弱’与‘制伏太过’阈值未量化；本层只给要素。",
+      "uncertainty": "‘身旺/身弱’与‘制伏太过’阈值未量化；本层只给要素。 R8f 在推演链另输出具体载体与竞争路径；偏印可同时成为杀生印的目标及夺食的来源。不能由制伏要素数量或路径数量确定实际制伏、太过与优先级。",
       "implementation": {"module": "engine/shishen_profile.py", "entry": "seven_killings(chart)"},
       "tests": [
         {"case": "C-YH-009 辛丑乙未乙卯丙子（乙日，辛杀，丙合辛）", "expect": "合杀要素命中（丙辛五合）"},
@@ -115,7 +115,7 @@
       "conflicts": [
         {"with": "自身体系", "issue": "财印并见：财篇喜印、印篇畏财", "adjudication": "并列输出，不裁唯一"}
       ],
-      "uncertainty": "元素级提示不等于格局成败判定。",
+      "uncertainty": "元素级提示不等于格局成败判定。 R8f 在病药推演层按同一个中间载体连接夺食-生财、夺食-制杀、财生杀-杀生印、财克偏印-夺食，均为条件路径，不判自动抵消。",
       "implementation": {"module": "engine/shishen_profile.py", "entry": "pattern_hints(chart)"},
       "tests": [
         {"case": "财星与印星俱见", "expect": "输出财印张力并引 YH-P-016/YH-P-023"},

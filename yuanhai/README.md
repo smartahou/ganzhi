@@ -78,6 +78,8 @@ yuanhai/
 
 **R8e（2026-12-16）**：[印绶死绝的作用对象与阶段](docs/review_r8e.md)。分离日主与具体印干、同运与运年并见，修正原有混合条件的推演表述。独立纯测试7项通过（含2,880组抽象状态），`PYTHONPATH=yuanhai/engine python -B yuanhai/tests/r8e_pure_checks.py`；集成测试与完整回归仍待执行。
 
+**R8f（2026-12-16）**：[病药作用对象与竞争路径](docs/review_r8f.md)。以具体透藏载体建关系图，区分相同十神的不同位置，记录4类竞争路径；接入S7病药推演，明确未裁实际作用。独立测试6项通过（含1024种存在组合），`PYTHONPATH=yuanhai/engine python -B yuanhai/tests/r8f_pure_checks.py`；完整回归及平台同步待执行。
+
 - **P0 完成**：基础设施、底本登记、全篇目结构、KB Schema、卷一总纲 + 太岁/大运/阳刃、
   引擎 v0、测试、协议 v0、覆盖清单。
 - **P2 完成**：十神专论 13 篇 + 日柱/时柱神煞 5 章；算法 YH-A-010~015；引擎静态层；

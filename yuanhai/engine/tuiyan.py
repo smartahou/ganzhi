@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules
+from . import rules, effect_paths
 
 
 def _basis(pid, quote):
@@ -175,9 +175,11 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
          _basis("YH-P-078", "有病方为贵，无伤不是奇；格中如去病，财禄两相随。"),
          _basis("YH-P-083", "如柱有比肩，庶几有解；身轻有救则吉，无救则凶。")],
         {"病": [r["病根"] for r in gj["原局病根"]] or "未见明显病根",
-         "药/救应": meds or "未见明显救应"},
-        "先识病→寻药→去病后论用；无救则凶、有救则残伤/吉",
-        ["病重药轻/药被破则救应失效"], "岁运补齐药（比肩/食神/合杀）可救", "原文"))
+         "药/救应": meds or "未见明显救应",
+         "作用路径": effect_paths.analyze_paths(prof["positions"])},
+        "先识病→寻药→去病后论用；药与病均须核实具体作用对象和条件",
+        ["病重药轻/药被破则救应可能失效；共存不等于作用生效"],
+        "岁运新增药的载体仍须核实作用资格", "推导（原文病药原则，路径与优先级待辨）"))
 
     # ---- S8 用神与去留 ----
     yousha = n("七杀") > 0
