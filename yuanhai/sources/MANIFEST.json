@@ -104,7 +104,8 @@
       "source": "识典古籍",
       "ident": "NGJ892411999032112149610",
       "chapters": {
-        "卷二": "https://www.shidianguji.com/zh/book/NGJ892411999032112149610/chapter/1mjq1695jytde"
+        "卷二": "https://www.shidianguji.com/zh/book/NGJ892411999032112149610/chapter/1mjq1695jytde",
+        "卷一": "https://www.shidianguji.com/zh/book/NGJ892411999032112149610/chapter/1mk49cmfhrhui"
       },
       "quality_flags": [
         "R9j抽查继善篇明示四柱；王/壬等转录疑字，未核影印。"
@@ -143,6 +144,10 @@
     {
       "date": "2026-12-17",
       "note": "R9j 定位M卷二、四、六及明刻评注本卷二，新增异本旺衰候选另列，未宣称完整校勘。"
+    },
+    {
+      "date": "2026-12-17",
+      "note": "R9m 评注本卷一L496–525及L613–615抽查，补登记另一分日歌与二至条件；台图扫描PDF截图不可访问，未校影印。"
     }
   ]
 }
