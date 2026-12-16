@@ -19,7 +19,7 @@ from . import shishen_profile
 from . import shishen
 from . import canggan
 from . import heju
-from . import changsheng, relations
+from . import changsheng, relations, print_effect
 
 
 def _n(profile, name):
@@ -132,12 +132,19 @@ def geju_life_death(chart, liunian_gz=None, dayun_gz=None):
                       "判": "险", "救": "", "evidence": "YH-P-082"})
 
     # ---- 岁运触发（可计算） ----
+    print_positions = [p for name in ("正印", "偏印")
+                       for p in profile["positions"].get(name, [])]
+    phases = [("大运", dayun_gz), ("流年", liunian_gz)]
     has_suiyun = bool(liunian_gz or dayun_gz)
     if not has_suiyun:
         trigger = {"状态": "无岁运数据（仅论原局）", "引动病根": [], "岁运冲合": {"六冲": [], "六合": []},
-                   "死绝": [], "note": "提供大运/流年干支方可检查岁运引动。"}
+                   "死绝": [], "印绶死绝对照": print_effect.death_scope(
+                       chart["day_master"]["stem"], print_positions, [], [], changsheng.stage),
+                   "note": "提供大运/流年干支方可检查岁运引动。"}
     else:
         tg_names, tg_detail = _suiyun_ten_gods(chart, liunian_gz, dayun_gz)
+        scope = print_effect.death_scope(chart["day_master"]["stem"], print_positions,
+                                         phases, tg_detail, changsheng.stage)
         chonghe = _suiyun_chonghe(chart, liunian_gz, dayun_gz)
         sijue = _suiyun_sijue(chart, liunian_gz, dayun_gz)
         sijue_hit = bool(sijue)
@@ -156,8 +163,11 @@ def geju_life_death(chart, liunian_gz=None, dayun_gz=None):
             hit = sorted(need & tg_names)
             # 死绝/冲合对『印綬见财』类破印之病另有加重
             extra_hit = []
-            if r["病根"] == "印綬见财" and sijue_hit:
-                extra_hit.append("兼死绝")
+            if r["病根"] == "印綬见财":
+                for label in ("日主口径", "印干口径"):
+                    for phase, matched in scope[label].items():
+                        if matched:
+                            extra_hit.append(label + "·" + phase + "死绝条件线索")
             if chonghe["六冲"] or chonghe["六合"]:
                 extra_hit.append("逢岁运冲合")
             # 原文各条有各自的并见条件，不能把任一冲合当成所有病根的触发器。
@@ -167,8 +177,10 @@ def geju_life_death(chart, liunian_gz=None, dayun_gz=None):
                     continue
                 hit = sorted({x["十神"] for x in years})
                 # “行财运、又兼死绝”两项分开检查。流年见财不冒充大运。
-                combined = any(x["源"] == "大运" for x in years) and sijue_hit
-                lvl = "财运兼死绝候选" if combined else "见财，财运兼死绝条件不足"
+                combined = any(v for label in ("日主口径", "印干口径")
+                               for v in scope[label].values())
+                lvl = ("见财；死绝对象与阶段分口径，实际破印待辨" if combined
+                       else "见财，财运兼死绝条件不足（当前检索口径）")
                 if r["有比肩"]:
                     lvl += "（比肩有救候选）"
             elif hit or (r["key"] == "比劫" and extra_hit):
@@ -184,7 +196,8 @@ def geju_life_death(chart, liunian_gz=None, dayun_gz=None):
             "岁运十神": sorted(tg_names),
             "引动病根": dong,
             "岁运冲合": chonghe,
-            "死绝": sijue,
+            "死绝": sijue,  # 兼容：仅日主口径
+            "印绶死绝对照": scope,
             "note": "病根→引动之对应为推导（据原文字面『行财运/岁运相併/又见岁运冲合/又见』）；"
                     "冲合据 OS 明本-YH-A-025；死绝据 YH-P-066/YH-A-032。",
         }

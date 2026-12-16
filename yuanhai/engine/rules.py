@@ -507,6 +507,17 @@ def rule_geju_life_death(chart, liunian_gz=None, dayun_gz=None):
         origin = d.get("源", "岁运") + d.get("干支", "")
         checks.append({"desc": "岁运引动：" + d["病根"], "result": "{}见{}；{}".format(
             origin, "、".join(d["引动岁运十神"]) or "冲合", d["级别"]), "evidence": d["basis"]})
+    scope = res["岁运触发"].get("印绶死绝对照", {})
+    if scope.get("阶段") and any(row["印干长生"] for row in scope["阶段"]):
+        for row in scope["阶段"]:
+            checks.append({"desc": "死绝对象对照：" + row["源"] + row["干支"],
+                           "result": "日主{}；印干{}".format(row["日主长生"], "、".join(
+                               p["干"] + p["长生"] for p in row["印干长生"])),
+                           "evidence": "YH-P-023/066/083（主语待辨）"})
+        checks.append({"desc": "财运与死绝并见", "result": "；".join(
+            label + "：" + ("、".join(k for k, v in scope[label].items() if v) or "未见")
+            for label in ("日主口径", "印干口径")) + "；取印、阶段及救应欠定",
+            "evidence": "YH-P-023/083（竞争读法）"})
     ch = res["岁运触发"].get("岁运冲合", {})
     if ch.get("六冲") or ch.get("六合"):
         checks.append({"desc": "岁运冲合", "result": "冲：{}；合：{}".format(
