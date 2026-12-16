@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength
+from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects
 
 
 def _basis(pid, quote):
@@ -94,8 +94,9 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
          _basis("YH-P-064", "四柱无根，得时为旺。日干无气，遇劫为强。"),
          _basis("YH-P-079", "进气死不死，退气生不生。"),
          _basis("YH-P-003", "金能剋木，木坚金缺；木能剋土，土重木折。"),
-         _basis("YH-P-069", "木柔金重，利则伤身。")],
-        {"旺衰证据": strength_evidence.inspect(chart), "相对力量": relative_strength.inspect(chart), "无根判定": cong["无根判定"], "阴阳维度": "日主{}（{}）".format(dm, "阳" if dm in "甲丙戊庚壬" else "阴"),
+         _basis("YH-P-069", "木柔金重，利则伤身。"),
+         _basis("YH-P-003", "木赖水生，水多木漂；水能生木，木盛水缩。")],
+        {"旺衰证据": strength_evidence.inspect(chart), "相对力量": relative_strength.inspect(chart), "生克条件": nonlinear_effects.inspect(chart), "无根判定": cong["无根判定"], "阴阳维度": "日主{}（{}）".format(dm, "阳" if dm in "甲丙戊庚壬" else "阴"),
          "生扶": {"印": n("正印") + n("偏印"), "比劫": n("比肩") + n("劫财")},
          "受制": {"官杀": n("正官") + n("七杀"), "财": n("正财") + n("偏财"), "食伤": n("食神") + n("伤官")}},
         "并列得时、根载体、助身载体及竞争关系；不以无根作身弱开关，不以计数决定强弱",
