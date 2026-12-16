@@ -790,7 +790,13 @@ def rule_huagi(chart):
     for c in res["化气候选"]:
         checks.append({"desc": "化合：" + c["合"], "result": "化{}；月令{}；得令={}；{}".format(
             c["化出五行"], c["月令五行"], c["得令"],
-            "真化候选" if c["真化候选"] else "假化候选"), "evidence": "YH-P-090"})
+            "真化候选" if c["真化候选"] else "假化候选"), "evidence": "YH-P-090/052"})
+        comp = c["竞争条件"]
+        if comp["原文排除线索"] or comp["其他竞争待辨"]:
+            checks.append({"desc": "化合竞争：" + c["合"],
+                           "result": "；".join(comp["原文排除线索"]) or
+                           "其他竞争载体待辨，非已确认真化",
+                           "evidence": "YH-P-052（化象示例）"})
     if not res["化气候选"]:
         checks.append({"desc": "化气", "result": "日干与月/时干无五合，不入化气格", "evidence": "YH-P-090"})
     triggered = bool(res["化气候选"])
@@ -799,7 +805,7 @@ def rule_huagi(chart):
         "、".join(c["合"] for c in res["化气候选"]) if triggered else "（无五合）")
     return _trace(
         "R-HG-01", "化气格（造化气）",
-        ["YH-A-028"], ["YH-P-090"],
+        ["YH-A-028"], ["YH-P-090", "YH-P-052"],
         "triggered" if triggered else "not_triggered",
         {"日主": chart["day_master"]["stem"]},
         checks, concl,

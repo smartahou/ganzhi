@@ -9,7 +9,7 @@
 纪律：化气为‘变格’；月令‘生旺養庫臨官’本书未给唯一表格，本模块以‘月令五行对化出五行之旺相休囚’
 近似（四时旺相），标‘近似/待考’；真/假化均为候选。
 """
-from . import relations
+from . import relations, hua_competition
 
 
 HUA_MAP = {
@@ -31,10 +31,10 @@ def huagi_profile(chart):
     pillars = chart["pillars"]
     day = pillars[2]["stem"]
     dm_elem = relations.ELEM_OF_GAN[day]
-    neigh = [("月干", pillars[1]["stem"]), ("时干", pillars[3]["stem"])]
+    neigh = [("月干", 1, pillars[1]["stem"]), ("时干", 3, pillars[3]["stem"])]
     me = _month_elem(chart)
     out = []
-    for pos, stem in neigh:
+    for pos, partner_index, stem in neigh:
         key = frozenset((day, stem))
         if key in HUA_MAP and day != stem:
             hua = HUA_MAP[key]
@@ -44,7 +44,10 @@ def huagi_profile(chart):
             tong = sum(1 for p in pillars if relations.ELEM_OF_GAN[p["stem"]] == hua)
             tong += sum(1 for p in pillars if relations.ELEM_OF_ZHI[p["branch"]] == hua)
             zhonghe = 1 <= tong <= 3
-            zhen = deling and zhonghe
+            baseline = deling and zhonghe
+            competition = hua_competition.inspect(
+                [p["stem"] for p in pillars], pillars[1]["branch"], partner_index)
+            zhen = baseline and not competition["原文排除线索"]
             out.append({
                 "合": day + stem + pos,
                 "化出五行": hua,
@@ -52,13 +55,15 @@ def huagi_profile(chart):
                 "得令": deling,
                 "化出计数": tong,
                 "中和": zhonghe,
+                "近似真化基线": bool(baseline),
+                "竞争条件": competition,
                 "真化候选": bool(zhen),
                 "假化候选": not zhen,
-                "evidence": "YH-P-090",
+                "evidence": "YH-P-090 / YH-P-052",
             })
     return {
         "日主": day,
         "日主五行": dm_elem,
         "化气候选": out,
-        "note": "月令生旺养库临官以五行四时旺相近似（标待考）；真/假化为候选，不落最终吉凶。",
+        "note": "月令旺相及中和计数为近似；甲日四库月另查争合妒合；其他竞争、藏合与伏象待辨。不落最终吉凶。",
     }
