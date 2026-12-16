@@ -9,6 +9,8 @@ RULES = (
     ('财生杀', ('正财', '偏财'), ('偏官',), 'YH-P-020'),
     ('财克印', ('正财', '偏财'), ('正印', '偏印'), 'YH-P-023'),
     ('杀生印', ('偏官',), ('正印', '偏印'), 'YH-P-019/023'),
+    ('财生官', ('正财', '偏财'), ('正官',), 'YH-P-062'),
+    ('官生印', ('正官',), ('正印', '偏印'), 'YH-P-062'),
 )
 HE = {frozenset(p) for p in ('甲己', '乙庚', '丙辛', '丁壬', '戊癸')}
 # The shared middle occurrence is required, not just the same ten-god name.
@@ -20,7 +22,7 @@ CHAINS = {
 }
 
 
-def analyze_paths(positions):
+def analyze_paths(positions, day_stem=None):
     """Input shishen_profile.positions; output only potential edges/chains.
 
     Each original carrier has a separate id. No effect is declared active,
@@ -30,6 +32,9 @@ def analyze_paths(positions):
     for god, carriers in positions.items():
         for p in carriers:
             nodes.append({'id': len(nodes), '十神': god, **p})
+    if day_stem is not None:
+        nodes.append({'id': len(nodes), '十神': '日主', 'stem': day_stem,
+                      'position': '日', 'where': 'stem', 'qi': None})
     edges = []
 
     def add(a, b, name, basis):
@@ -43,7 +48,12 @@ def analyze_paths(positions):
             for name, src, dst, basis in RULES:
                 if a['十神'] in src and b['十神'] in dst:
                     add(a, b, name, basis)
-            if (b['十神'] == '偏官' and a['where'] == b['where'] == 'stem'
+            if b['十神'] == '日主':
+                if a['十神'] in ('正印', '偏印'):
+                    add(a, b, '印生身', 'YH-P-062')
+                elif a['十神'] == '偏官':
+                    add(a, b, '杀攻身', 'YH-P-062')
+            if (b['十神'] == '偏官' and a['十神'] != '日主' and a['where'] == b['where'] == 'stem'
                     and frozenset((a['stem'], b['stem'])) in HE):
                 add(a, b, '合杀', 'YH-P-020')
     chains = []
@@ -53,5 +63,21 @@ def analyze_paths(positions):
             if name and a['目标'] == b['源'] and a['源'] != b['目标']:
                 chains.append({'类型': name, '路径': [a['源'], a['目标'], b['目标']],
                                '关系': [a['关系'], b['关系']], '作用': '欠定'})
+    # Follow exact node IDs, not merely an element or ten-god category.
+    transmission = []
+    templates = (('财生官', '官生印', '印生身'), ('财生杀', '杀攻身'))
+    def extend(path, sequence):
+        if not sequence:
+            transmission.append({'路径': path, '关系': list(template),
+                                 '依据': 'YH-P-062', '作用': '欠定'})
+            return
+        for edge in edges:
+            if edge['关系'] == sequence[0] and edge['源'] == path[-1] and edge['目标'] not in path:
+                extend(path + [edge['目标']], sequence[1:])
+    for template in templates:
+        for edge in edges:
+            if edge['关系'] == template[0]:
+                extend([edge['源'], edge['目标']], template[1:])
     return {'载体': nodes, '潜在关系': edges, '竞争路径': chains,
+            '传递路径': transmission,
             '限制': '未裁月令、旺衰、距离、合化、作用优先级；不以边或路径数量判成败'}

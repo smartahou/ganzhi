@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths, bao_selection, luck_change
+from . import rules, effect_paths, bao_selection, luck_change, conditional_use
 
 
 def _basis(pid, quote):
@@ -177,10 +177,11 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         "病药·救应", "原局之病有无药救？去病后何者为用？",
         [_basis("YH-P-020", "乙合之，谓之『贪合忘杀』。"),
          _basis("YH-P-078", "有病方为贵，无伤不是奇；格中如去病，财禄两相随。"),
-         _basis("YH-P-083", "如柱有比肩，庶几有解；身轻有救则吉，无救则凶。")],
+         _basis("YH-P-083", "如柱有比肩，庶几有解；身轻有救则吉，无救则凶。"),
+         _basis("YH-P-062", "财生官，官生印，印生身，富贵双全。")],
         {"病": [r["病根"] for r in gj["原局病根"]] or "未见明显病根",
          "药/救应": meds or "未见明显救应",
-         "作用路径": effect_paths.analyze_paths(prof["positions"])},
+         "作用路径": effect_paths.analyze_paths(prof["positions"], day_stem=dm)},
         "先识病→寻药→去病后论用；药与病均须核实具体作用对象和条件",
         ["病重药轻/药被破则救应可能失效；共存不等于作用生效"],
         "岁运新增药的载体仍须核实作用资格", "推导（原文病药原则，路径与优先级待辨）"))
@@ -193,9 +194,11 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
     steps.append(_step(
         "用神·去留", "有杀则先论杀、无杀方论用；官杀混杂如何去留？",
         [_basis("YH-P-078", "有杀只论杀，无杀方论用；只要去杀星，不怕提纲重。"),
-         _basis("YH-P-066", "去杀留官方论福，去官留杀有威权。")],
+         _basis("YH-P-066", "去杀留官方论福，去官留杀有威权。"),
+         _basis("YH-P-064", "身旺者用财，身弱者用印。用财去印，用印去财")],
         {"主导": "见七杀，先论制杀" if yousha else "无杀，论用",
-         "去留候选": qu or "无官杀混杂"},
+         "去留候选": qu or "无官杀混杂",
+         "伤官财印条件去留": conditional_use.inspect(prof["positions"])},
         "有杀先制杀，无杀再论用；混杂则去留",
         ["去留取向依身强弱与制化而定，未必唯一"], "岁运改变官杀力量→去留可反转", "原文"))
 
