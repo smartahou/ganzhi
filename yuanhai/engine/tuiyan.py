@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers, use_arbitration
+from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers, use_arbitration, use_candidates
 
 
 def _basis(pid, quote):
@@ -215,7 +215,8 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         {"主导": "见七杀，先审其作用与取用条件（非一律制杀）" if yousha else "无杀，论用",
          "去留候选": qu or "无官杀混杂",
          "伤官财印条件去留": conditional_use.inspect(prof["positions"]),
-         "局部取用裁决": use_arbitration.inspect(path_graph)},
+         "局部取用裁决": use_arbitration.inspect(path_graph),
+         "取用方案比较": use_candidates.compare(path_graph)},
         "有杀先审具体作用与取用条件；制、合、杀印相生、去留等分辨，不以藏杀存在否决财用",
         ["去留取向依身强弱与制化而定，未必唯一"], "岁运改变官杀力量→去留可反转", "原文原则 / 条件裁决（实际取用欠定）"))
 
