@@ -1,0 +1,72 @@
+{
+  "schema": "yuanhai-r9k-context-cases/1",
+  "baseline": "6071e08174b013afc4da1bd35d7ba03fa985a517",
+  "discipline": "明刻评注及歌释的补充证据；不合并为严格旺弱标签，不声称独立盲测。X004早期已在引擎测试使用其四柱，不能视作新未见样本；X005/006为语境限定反例候选。均未核影印。",
+  "cases": [
+    {
+      "id": "X-YH-004",
+      "pillars": [
+        "己巳",
+        "己巳",
+        "甲寅",
+        "己巳"
+      ],
+      "scope": "明确全局身旺；既有测试四柱",
+      "label": "旺",
+      "source": "论刑合",
+      "anchor": "此命身旺財旺，身入長生",
+      "primary": "https://www.shidianguji.com/zh/book/NGJ892411999032112149610/chapter/1mjq1695jytde",
+      "primary_locator": "卷二 L503",
+      "primary_reading": "己巳、巳巳、甲寅、己巳",
+      "collation": "第二柱巳巳不是干支；据对照转录补己，形式一致不能代替影印。",
+      "witnesses": [
+        "https://sajumania.com/ebook/to01-06/to01-06-02-15.htm",
+        "https://www.chenshupaipan.com/books/4/3598.html"
+      ],
+      "independence": "此前审计/测试已用此四柱，现补其原典标签。"
+    },
+    {
+      "id": "X-YH-005",
+      "pillars": [
+        "辛亥",
+        "庚子",
+        "甲申",
+        "乙丑"
+      ],
+      "scope": "水旺木弱的上下文；具体命例兼论丁酉运",
+      "label": "弱（语境）",
+      "source": "继善篇 注释/歌释",
+      "anchor": "水生木弱",
+      "primary": "https://www.shidianguji.com/zh/book/NGJ892411999032112149610/chapter/1mjq1695jytde",
+      "primary_locator": "卷二 L403–407",
+      "primary_reading": "辛亥年提庚子，甲乙時年逢丁酉",
+      "collation": "主转录在日时柱处残缺；完整四柱据两电子对照本，非主本直接可读。",
+      "witnesses": [
+        "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-002/",
+        "https://luckclub.cn/bazi/001/076/"
+      ],
+      "independence": "未入C-YH/R5/R9j；标签为语境，不作无条件原局弱。"
+    },
+    {
+      "id": "X-YH-006",
+      "pillars": [
+        "甲子",
+        "丁卯",
+        "己丑",
+        "乙亥"
+      ],
+      "scope": "土虚木旺歌释；不是明示此命全局身弱",
+      "label": "弱（语境）",
+      "source": "继善篇 歌释",
+      "anchor": "土虚逢木旺之乡",
+      "primary": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-002/",
+      "primary_locator": "段171（网页行795）",
+      "primary_reading": "甲子年提，丁卯己丑日时乙亥",
+      "collation": "另一个评注转录中有土虚命题，但未找到四柱歌释；两网络对照文本可能同源，未校影印。",
+      "witnesses": [
+        "https://luckclub.cn/bazi/001/076/"
+      ],
+      "independence": "未入C-YH/R5/R9j；相对压力语境候选，不是全局明确身弱。"
+    }
+  ]
+}
