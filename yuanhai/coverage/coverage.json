@@ -22,7 +22,7 @@
     "complete_cases": 23,
     "distinct_complete_charts": 19,
     "passage_records_over_unique_chapters": "96/96",
-    "coverage_ratio_by_chapter": 1
+    "coverage_ratio_by_chapter": 1.0
   },
   "status_counts": {
     "研究中": 18,
