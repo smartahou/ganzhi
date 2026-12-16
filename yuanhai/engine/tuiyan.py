@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope
+from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual
 
 
 def _basis(pid, quote):
@@ -165,11 +165,12 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         [_basis("YH-P-082", "用之为官，不可伤……七杀须要制，制伏太过反为凶。"),
          _basis("YH-P-047", "月令虽逢建禄，切忌会杀为凶。")],
         gj_finding,
-        "格神得用且不被伤=成；被冲刑克破/填实/会杀=破",
+        "格神实际得用且未受有效伤破方讨论成格；冲刑克合等仅作条件线索",
         ["制伏太过反为凶", "官杀混杂反贱"], "岁运冲合可破已成之格", "推导（结构线索，成破待辨）"))
 
     # ---- S7 病药 ----
     path_graph = effect_paths.analyze_paths(prof["positions"], day_stem=dm)
+    scope = action_scope.inspect(chart, path_graph)
     meds = []
     if gj["救应"]["柱有比肩"] and any(r["病根"] == "印綬见财" for r in gj["原局病根"]):
         meds.append("比肩（印綬见财，庶几有解）")
@@ -189,7 +190,8 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         {"病": [r["病根"] for r in gj["原局病根"]] or "未见明显病根",
          "药/救应": meds or "未见明显救应",
          "作用路径": path_graph,
-         "作用权限": action_scope.inspect(chart, path_graph)},
+         "作用权限": scope,
+         "作用反事实": effect_counterfactual.inspect(path_graph, scope)},
         "先识病→寻药→去病后论用；药与病均须核实具体作用对象和条件",
         ["病重药轻/药被破则救应可能失效；共存不等于作用生效"],
         "岁运新增药的载体仍须核实作用资格", "推导（原文病药原则，路径与优先级待辨）"))
