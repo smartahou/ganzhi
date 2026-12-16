@@ -990,10 +990,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": "嵌入篇题（底本作“金玉赋》”）。"
+      "passages": [
+        "p4_head"
+      ],
+      "notes": "嵌入篇题（底本作“金玉赋》”）。 R8o1：固定A本全文入库。"
     },
     {
       "id": "YH-P-068",
@@ -1003,10 +1005,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": "嵌入篇题；含曲直/炎上/从革/润下/稼穑五局格名。"
+      "passages": [
+        "p4_head"
+      ],
+      "notes": "嵌入篇题；含曲直/炎上/从革/润下/稼穑五局格名。 R8o1：固定A本全文入库。"
     },
     {
       "id": "YH-P-069",
@@ -1016,10 +1020,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8o1：固定A本全文入库。"
     },
     {
       "id": "YH-P-070",
@@ -1029,10 +1035,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8o1：固定A本全文入库。"
     },
     {
       "id": "YH-P-071",
@@ -1042,10 +1050,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8o1：固定A本全文入库。"
     },
     {
       "id": "YH-P-072",
