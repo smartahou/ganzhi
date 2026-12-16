@@ -44,3 +44,11 @@ class TestMonthCommand(unittest.TestCase):
         s=next(s for s in x["chain"] if s["step"]=="月令提纲")
         self.assertEqual(s["finding"]["分日司权候选"]["跨读法比较"],"冲突")
         self.assertEqual(s["finding"]["分日司权候选"]["实际得令"],"欠定")
+
+    def test_cached_after_flag_not_used(self):
+        c=ctx(8)
+        c["zhongqi"]["after"]=True
+        x=tuiyan.build_chain(["甲申","癸酉","甲寅","丙寅"],jie_ctx=c)
+        s=next(s for s in x["chain"] if s["step"]=="月令提纲")
+        self.assertIn("秋分前",s["finding"]["节气深浅"])
+        self.assertEqual(s["finding"]["月内时间"]["中气位置"],"前")

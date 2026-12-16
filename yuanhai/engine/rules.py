@@ -672,12 +672,15 @@ def rule_yueling_tigang(chart):
             chun.append("藏" + label)
     checks.append({"desc": "官星纯杂", "result": "正官{}、七杀{}：{}".format(
         guan, sha, "；".join(chun) or "无官杀"), "evidence": "YH-P-047"})
-    mid = chart["calendar_ctx"]["jie_ctx"].get("zhongqi")
-    position = (mid["name"] + ("后" if mid["after"] else "前")) if mid else "中气前后欠定"
+    ctx = chart["calendar_ctx"].get("jie_ctx") or {}
+    mid = ctx.get("zhongqi") or {}
+    depth = qi_tendency.month_depth(ctx)
+    # Use the exact JD comparison; a cached display flag may be absent or stale.
+    position = (mid["name"] + depth["中气位置"]
+                if mid.get("name") and depth.get("中气位置") in ("前", "后") else "中气前后欠定")
     qi = "、".join(h["qi"] + h["stem"] for h in month["hidden"])
     checks.append({"desc": "节气深浅", "result": "{}，{}。司权强弱另考".format(position, qi),
                    "evidence": "YH-P-086（酉月例），气位取 YH-A-002 推导"})
-    depth = qi_tendency.month_depth(chart["calendar_ctx"].get("jie_ctx"))
     # 日主与月藏干分别列季节趋势，不以一个日主趋势覆盖所有用神。
     stems = list(dict.fromkeys([dm] + [h["stem"] for h in month["hidden"]]))
     trends = [qi_tendency.seasonal_hypothesis(g, m_branch, changsheng.stage) for g in stems]
