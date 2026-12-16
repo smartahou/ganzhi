@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """R8l: conditional change paths in 群兴论 and 论兴亡, not predictions."""
-from . import shishen, canggan, bao_selection
+from . import shishen, canggan, bao_selection, hidden_reveal
 
 GROUPS = {"扶身": ("比肩", "劫财", "正印", "偏印"),
           "财": ("正财", "偏财"), "官": ("正官",), "杀": ("偏官",),
@@ -87,5 +87,6 @@ def inspect(chart, profile, dayun=None, year=None):
             "YH-P-054 中兴", {"阳刃例外": chart["yang_ren"].get("exception")})
 
     return {"原局月令候选": anchors, "阶段": sources, "变化路径": paths,
+            "藏干运透": hidden_reveal.inspect(positions, sources, anchors, dm),
             "时序限制": "大运与流年为当前并见层，不是前后两运；缺少前运及效力证据，不判形成、破坏或恢复",
             "说明": "新增来源指岁运载体，非必然原局没有；各路径仅条件线索，不作现实吉凶预测"}
