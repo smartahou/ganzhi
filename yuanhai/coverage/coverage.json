@@ -8,9 +8,9 @@
     "total_chapters": 96,
     "passage_records": 96,
     "unique_chapters_studied": 96,
-    "in_progress_chapters": 19,
+    "in_progress_chapters": 18,
     "fully_algorithmized_chapters": 16,
-    "partially_algorithmized_chapters": 55,
+    "partially_algorithmized_chapters": 56,
     "studied_not_algorithmized_chapters": 2,
     "disputed_chapters": 1,
     "not_algorithmizable_chapters": 2,
@@ -25,9 +25,9 @@
     "coverage_ratio_by_chapter": 1
   },
   "status_counts": {
-    "研究中": 19,
+    "研究中": 18,
     "已算法化": 16,
-    "部分算法化": 55,
+    "部分算法化": 56,
     "已研究": 2,
     "争议": 1,
     "暂不可算法化": 2,
@@ -49,7 +49,6 @@
       "YH-P-068",
       "YH-P-069",
       "YH-P-070",
-      "YH-P-072",
       "YH-P-073",
       "YH-P-074",
       "YH-P-075",
@@ -115,6 +114,7 @@
       "YH-P-064",
       "YH-P-066",
       "YH-P-071",
+      "YH-P-072",
       "YH-P-076",
       "YH-P-077",
       "YH-P-078",
@@ -927,9 +927,11 @@
       "id": "YH-P-072",
       "title": "万金赋",
       "priority": "P4",
-      "status": "研究中",
+      "status": "部分算法化",
       "has_passage": true,
-      "algorithms": [],
+      "algorithms": [
+        "YH-A-021"
+      ],
       "passage_file": "kb/passages/p4_head.json"
     },
     {
@@ -1273,6 +1275,7 @@
       "YH-P-059",
       "YH-P-066",
       "YH-P-071",
+      "YH-P-072",
       "YH-P-083"
     ],
     "YH-A-022": [
