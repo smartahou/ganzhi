@@ -768,10 +768,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8j1：固定A本全文入库，条件梳理。"
     },
     {
       "id": "YH-P-054",
@@ -781,10 +783,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": "当兴/崛起/聚兴/中兴/末兴五段。"
+      "passages": [
+        "p4_head"
+      ],
+      "notes": "当兴/崛起/聚兴/中兴/末兴五段。 R8j1：固定A本全文入库，条件梳理。"
     },
     {
       "id": "YH-P-055",
@@ -794,10 +798,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8j1：固定A本全文入库，条件梳理。"
     },
     {
       "id": "YH-P-056",
@@ -807,10 +813,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": "嵌入篇题。月令取格、六格（官印财杀食伤）与“逢官看财、逢杀看印、逢印看官”之法。"
+      "passages": [
+        "p4_head"
+      ],
+      "notes": "嵌入篇题。月令取格、六格（官印财杀食伤）与“逢官看财、逢杀看印、逢印看官”之法。 R8j1：固定A本全文入库，条件梳理。"
     },
     {
       "id": "YH-P-057",
@@ -820,10 +828,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": "嵌入篇题。"
+      "passages": [
+        "p4_head"
+      ],
+      "notes": "嵌入篇题。 R8j1：固定A本全文入库，条件梳理。"
     },
     {
       "id": "YH-P-058",
