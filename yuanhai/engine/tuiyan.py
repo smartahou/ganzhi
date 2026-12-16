@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths
+from . import rules, effect_paths, bao_selection
 
 
 def _basis(pid, quote):
@@ -135,8 +135,10 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         "取格候选", "月令与透干、会局给出哪些格局候选？",
         [_basis("YH-P-047", "官星要纯粹，正偏杂乱反无情；露官藏杀方为福，露杀藏官是祸胎。"),
          _basis("YH-P-066", "八字得局失垣，平生不遇；四柱归垣得令，早岁轩昂。"),
-         _basis("YH-P-092", "乙木四柱無依，則捨而從之")],
+         _basis("YH-P-092", "乙木四柱無依，則捨而從之"),
+         _basis("YH-P-057", "逢官看财、逢财看杀、逢杀看印、逢印看官")],
         {"格候选集": ge_cands, "说明": "多候选并列，非唯一格",
+         "宝法后查": bao_selection.inspect(month, prof["positions"]),
          "从格条件": {name: item["因"] for name, item in cong["从格三态"].items()},
          "格局竞争": ge_conflicts or "未见化气/从格正面冲突"},
         "月令本气 + 藏干透出（元有）+ 会局；得局与得垣分算",
