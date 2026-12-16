@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths, bao_selection
+from . import rules, effect_paths, bao_selection, luck_change
 
 
 def _basis(pid, quote):
@@ -225,11 +225,14 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
             "岁运引动", "大运/流年如何改变前述判断？",
             [_basis("YH-P-023", "最怕四柱中岁运临财乡，以伤其印。"),
              _basis("YH-P-083", "印綬见财，行财运、又兼死绝，必入黄泉；如柱有比肩，庶几有解。"),
-             _basis("YH-P-078", "得一分三格，财官印綬同；运中逢剋破，一命丧黄泉。")],
+             _basis("YH-P-078", "得一分三格，财官印綬同；运中逢剋破，一命丧黄泉。"),
+             _basis("YH-P-054", "惟待运来制伏，杀神则化为权"),
+             _basis("YH-P-055", "盖官星喜逢财旺以生之，印旺以护之")],
             {"大运": dayun_ganzhi, "流年": liunian_ganzhi, "岁运触发": gj.get("岁运触发", {}),
              "并入岁运后会局": heju_mod.heju_profile(chart, extra_zhi)["会局关系"],
-             "说明": "区分原局重见和岁运新来的财，取用与救应另辨"},
-            "原局定基调→大运引动（十年/上下五年分）→流年触发→救应覆盖",
+             "兴亡条件": luck_change.inspect(chart, prof, dayun_ganzhi, liunian_ganzhi),
+             "说明": "区分原局重见与岁运新入载体，实际取用与救应另辨"},
+            "原局候选→大运/流年分别检查→同阶段竞争与救应待裁；前后运不可由并见推出",
             ["比肩的救应限于印绶见财条，其他条文另辨"], "—（岁运本身即此步）", "推导（岁运触发条件）"))
 
     narrative = _narrate(steps, gender)
