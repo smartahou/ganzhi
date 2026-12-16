@@ -127,3 +127,6 @@ python -B yuanhai/tools/check_integration.py                   # 重建集成检
   `protocol/deepseek_interface.md` 协议；
 - DeepSeek（可视化/页面交互）：只消费协议输出，不回写 KB；
 - 协议先行：每次引擎/数据结构变更同步更新 `protocol/` 与示例数据。
+
+
+**R8g1（2026-12-17）**：[神趣八法原典研究](docs/review_r8g1.md)。固定 A 本八段完整录入，YH-P-052 研究中；登记96篇、研究记录67条，暂未改引擎。
