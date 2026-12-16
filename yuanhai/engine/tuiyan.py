@@ -78,10 +78,12 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         {"月令关系": r_yl["checks"][0]["result"] if r_yl["checks"] else "",
          "元有/元无": r_yl["checks"][1]["result"] if len(r_yl["checks"]) > 1 else "",
          "节气深浅": next(c["result"] for c in r_yl["checks"] if c["desc"] == "节气深浅"),
+         "月内时间": r_yl.get("month_depth", {}),
+         "进退气假说": r_yl.get("seasonal_tendency", []),
          "官星纯杂": r_yl["checks"][2]["result"] if len(r_yl["checks"]) > 2 else ""},
         "月令为提纲：定得令/失令，并据藏干透出（元有）定取格锚点",
         ["月令建禄会杀为凶（特殊约束）", "月令司权（人元用事日数）底本未决，不输出"],
-        "岁运与原局月令会合可改其势", "原文（司权日数欠定）"))
+        "岁运与原局月令会合可改其势", "原文原则 / 历法事实 / 进退气假说（司权日数欠定）"))
 
     # ---- S3 旺衰分层 ----
     cong = congrong.cong_ge(chart)

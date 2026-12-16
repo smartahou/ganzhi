@@ -192,7 +192,7 @@ def pillars_from_datetime(y, m, d, hour, minute=0, late_zi_shift=True):
     # 先按节锁定月份，再取其中气。日柱换日与取整后的显示时间都不参与比较。
     mid = next((t for t in terms if t[1] not in JIE_INDEX and prev_jie[2] < t[2] < next_jie[2]), None)
     zhongqi = None if mid is None else {
-        "name": JQ_NAMES[mid[1]], "datetime": _jd_desc(mid[2]), "after": jd_birth >= mid[2]}
+        "name": JQ_NAMES[mid[1]], "datetime": _jd_desc(mid[2]), "after": jd_birth >= mid[2], "jd": mid[2]}
 
     # 年：以立春时刻为界（用真实 jd_birth）
     lc_this = _lichun_jd_of_year(y)
@@ -228,6 +228,7 @@ def pillars_from_datetime(y, m, d, hour, minute=0, late_zi_shift=True):
         "jdn": jdn,
         "jd_birth": jd_birth,
         "jie_ctx": {
+            "birth_jd": jd_birth,
             "zhongqi": zhongqi,
             "prev_jie": {"name": JQ_NAMES[prev_jie[1]], "jd": prev_jie[2],
                          "datetime": _jd_desc(prev_jie[2])},

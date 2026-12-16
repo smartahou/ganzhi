@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import congrong
 from . import heju
 from . import huagi, rescue_paths
-from . import tege
+from . import tege, qi_tendency, changsheng
 
 ZHI = cal.ZHI
 GAN = cal.GAN
@@ -677,17 +677,33 @@ def rule_yueling_tigang(chart):
     qi = "、".join(h["qi"] + h["stem"] for h in month["hidden"])
     checks.append({"desc": "节气深浅", "result": "{}，{}。司权强弱另考".format(position, qi),
                    "evidence": "YH-P-086（酉月例），气位取 YH-A-002 推导"})
+    depth = qi_tendency.month_depth(chart["calendar_ctx"].get("jie_ctx"))
+    # 日主与月藏干分别列季节趋势，不以一个日主趋势覆盖所有用神。
+    stems = list(dict.fromkeys([dm] + [h["stem"] for h in month["hidden"]]))
+    trends = [qi_tendency.seasonal_hypothesis(g, m_branch, changsheng.stage) for g in stems]
+    checks.append({"desc": "月内实际时间", "result": (
+        "节后{:.4f}日，距下节{:.4f}日；进度{:.2%}（时间比例，非气强度）".format(
+            depth["节后日数"], depth["距下节日数"], depth["月内进度"])
+        if depth["状态"] == "已计算" else "出生时刻或节界欠定"),
+        "evidence": "YH-P-050/051/076（浅深；精确时间为历法事实）"})
+    checks.append({"desc": "进退气竞争读法", "result": "；".join(
+        "{}：{}、{}".format(x["干"], x["长生"], x["四季趋势"]) for x in trends),
+        "evidence": "YH-P-081/076（原文原则；四季映射为假说，非旺衰）"})
     concl = "月令提纲：{}；{}。".format(rel_name, "；".join(chun) or "无官杀")
-    return _trace(
+    trace = _trace(
         "R-YL-01", "月令与提纲（原典口径）",
-        ["YH-A-024", "YH-A-026"], ["YH-P-047", "YH-P-086"],
+        ["YH-A-024", "YH-A-026"], ["YH-P-047", "YH-P-086", "YH-P-050", "YH-P-051", "YH-P-076", "YH-P-081"],
         "triggered",
         {"日主": dm, "月令": m_branch},
         checks, concl,
         [{"passage_id": "YH-P-047", "quote": "天时月令号提纲，元有元无旺重举。"},
          {"passage_id": "YH-P-047", "quote": "月令虽逢建禄，切忌会杀为凶。"}],
-        notes="YH-A-026 只判中气前后。跨月通则与固定用事日数均待考。",
+        notes="月内时间比例不是司权强度；四季趋势是竞争假说，不作取格或强弱裁决。固定用事日数待考。",
     )
+    trace["month_depth"] = depth
+    trace["seasonal_tendency"] = trends
+    return trace
+
 
 
 def rule_yongshen_guard(chart):
