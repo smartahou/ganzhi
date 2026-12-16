@@ -18,7 +18,7 @@ from . import nvming
 from . import geju_life_death
 from . import congrong
 from . import heju
-from . import huagi
+from . import huagi, rescue_paths
 from . import tege
 
 ZHI = cal.ZHI
@@ -127,6 +127,11 @@ def rule_taisui(chart, liunian_gz, dayun_step):
     conclusion_parts = []
 
     rescue = []
+    scoped_rescue = rescue_paths.inspect(day_stem, year_stem, chart["pillars"])
+    for item in scoped_rescue:
+        if item.get("机制") == "合施克干":
+            for hit in item["原局透干"]:
+                rescue.append("{}柱天干{}合{}".format(hit["柱位"], hit["干"], day_stem))
     if _ke(day_stem, year_stem):
         triggered = True
         checks.append({"desc": "日犯岁君", "result": "日干{}剋岁干{}".format(day_stem, year_stem),
@@ -144,9 +149,9 @@ def rule_taisui(chart, liunian_gz, dayun_step):
         if _is_wuhe(day_stem, year_stem):
             rescue.append("日干{}与岁干{}五合".format(day_stem, year_stem))
         if rescue:
-            checks.append({"desc": "救助检索", "result": "有救：" + "；".join(rescue),
+            checks.append({"desc": "救助检索", "result": "有救线索（效力待辨）：" + "；".join(rescue),
                            "evidence": "YH-P-006“五行有救，其年反必招财”"})
-            conclusion_parts.append("日犯岁君，然五行有救（{}），原文断其年反必招财（候选中性/吉）。".format("；".join(rescue)))
+            conclusion_parts.append("日犯岁君，检出救应线索（{}）；原文有救则可改其取向，实际救应效力待辨。".format("；".join(rescue)))
         else:
             checks.append({"desc": "救助检索", "result": "未见明确救助",
                            "evidence": "YH-P-006“剋重者死”为极言，须合身强弱与全篇救应再议"})
@@ -162,7 +167,7 @@ def rule_taisui(chart, liunian_gz, dayun_step):
         conclusion_parts.append("运剋岁君（原文列为凶象）。")
 
     trace = _trace(
-        "R-TS-01", "太岁吉凶（日犯岁君）", ["YH-A-006"], ["YH-P-006"],
+        "R-TS-01", "太岁吉凶（日犯岁君）", ["YH-A-006"], ["YH-P-006", "YH-P-050"],
         "triggered" if triggered else "not_triggered",
         {"日干": day_stem, "岁干": year_stem},
         checks,
@@ -171,6 +176,15 @@ def rule_taisui(chart, liunian_gz, dayun_step):
         notes="“剋重者死”的量级判断未量化，本规则只输出救护结构，不落生死结论。",
     )
     trace["rescue_candidates"] = rescue
+    trace["scoped_rescue"] = scoped_rescue
+    for item in scoped_rescue:
+        detail = ["{}柱{}({})".format(x["柱位"], x["干"], x["载体"])
+                  for x in item["原局透干"] + item["原局藏干"]]
+        trace["checks"].append({"desc": "定向救应：" + item["方向"],
+                                "result": "{}克{}；候选{}；载体{}；效力待辨".format(
+                                    item["施克干"], item["受克干"], "、".join(item["原文制敌干"]),
+                                    "、".join(detail) or "未见"),
+                                "evidence": item["依据"]})
     return trace
 
 
