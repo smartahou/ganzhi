@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual
+from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance
 
 
 def _basis(pid, quote):
@@ -191,7 +191,8 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
          "药/救应": meds or "未见明显救应",
          "作用路径": path_graph,
          "作用权限": scope,
-         "作用反事实": effect_counterfactual.inspect(path_graph, scope)},
+         "作用反事实": effect_counterfactual.inspect(path_graph, scope),
+         "制伏轻重": control_balance.inspect(path_graph, scope)},
         "先识病→寻药→去病后论用；药与病均须核实具体作用对象和条件",
         ["病重药轻/药被破则救应可能失效；共存不等于作用生效"],
         "岁运新增药的载体仍须核实作用资格", "推导（原文病药原则，路径与优先级待辨）"))

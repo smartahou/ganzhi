@@ -219,8 +219,9 @@ def seven_killings(chart, profile):
         "制伏数": len(elements),
         "忌神": bad,
         "合杀明细": he_sha,
-        "制伏过度提示": len(elements) >= 3,
-        "note": "要素级输出，不落身旺衰与生死；‘制伏复行制伏运’之过度判断待岁运层。",
+        "制伏过度提示": None,  # unknown, not False or a count-derived verdict
+        "旧要素计数线索": len(elements) >= 3,
+        "note": "要素仅结构检索；旧计数线索非实际制伏数或太过判据；实际制伏轻重欠定。",
     }
 
 
