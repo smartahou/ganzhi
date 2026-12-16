@@ -6,36 +6,39 @@
   },
   "summary": {
     "total_chapters": 96,
-    "passage_records": 67,
-    "unique_chapters_studied": 67,
-    "in_progress_chapters": 1,
+    "passage_records": 70,
+    "unique_chapters_studied": 70,
+    "in_progress_chapters": 4,
     "fully_algorithmized_chapters": 16,
     "partially_algorithmized_chapters": 44,
     "studied_not_algorithmized_chapters": 2,
     "disputed_chapters": 1,
     "not_algorithmizable_chapters": 2,
     "studied_but_not_algorithmized_chapters": 1,
-    "unstudied_chapters": 29,
+    "unstudied_chapters": 26,
     "algorithm_specs": 31,
     "algorithm_specs_counted_twice": 0,
     "cases": 24,
     "complete_cases": 23,
     "distinct_complete_charts": 19,
-    "passage_records_over_unique_chapters": "67/96",
-    "coverage_ratio_by_chapter": 0.698
+    "passage_records_over_unique_chapters": "70/96",
+    "coverage_ratio_by_chapter": 0.729
   },
   "status_counts": {
-    "研究中": 1,
+    "研究中": 4,
     "已算法化": 16,
     "部分算法化": 44,
     "已研究": 2,
     "争议": 1,
     "暂不可算法化": 2,
     "未算法化": 1,
-    "未研究": 29
+    "未研究": 26
   },
   "by_status": {
     "研究中": [
+      "YH-P-050",
+      "YH-P-051",
+      "YH-P-076",
       "YH-P-095"
     ],
     "已算法化": [
@@ -120,8 +123,6 @@
       "YH-P-039",
       "YH-P-048",
       "YH-P-049",
-      "YH-P-050",
-      "YH-P-051",
       "YH-P-053",
       "YH-P-054",
       "YH-P-055",
@@ -144,7 +145,6 @@
       "YH-P-073",
       "YH-P-074",
       "YH-P-075",
-      "YH-P-076",
       "YH-P-079"
     ]
   },
@@ -704,19 +704,19 @@
       "id": "YH-P-050",
       "title": "继善篇",
       "priority": "P4",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-051",
       "title": "看命入式",
       "priority": "P4",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-052",
@@ -943,10 +943,10 @@
       "id": "YH-P-076",
       "title": "四言独步",
       "priority": "P4",
-      "status": "未研究",
-      "has_passage": false,
+      "status": "研究中",
+      "has_passage": true,
       "algorithms": [],
-      "passage_file": null
+      "passage_file": "kb/passages/p4_head.json"
     },
     {
       "id": "YH-P-077",

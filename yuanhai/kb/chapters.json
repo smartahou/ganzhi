@@ -716,10 +716,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": "嵌入篇题（底本作“继善篇》”）。"
+      "passages": [
+        "p4_head"
+      ],
+      "notes": "嵌入篇题（底本作“继善篇》”）。 R8h1：A本全段录入，逐句判据与异文待核。"
     },
     {
       "id": "YH-P-051",
@@ -729,10 +731,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": ""
+      "passages": [
+        "p4_head"
+      ],
+      "notes": " R8h1：A本全段录入，逐句判据与异文待核。"
     },
     {
       "id": "YH-P-052",
@@ -1058,10 +1062,12 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "未研究",
+      "status": "研究中",
       "algorithms": [],
-      "passages": [],
-      "notes": "含子节“先看月令，次看浅深”（ws 64.1）及大段四言诀。"
+      "passages": [
+        "p4_head"
+      ],
+      "notes": "含子节“先看月令，次看浅深”（ws 64.1）及大段四言诀。 R8h1：A本全段录入，逐句判据与异文待核。"
     },
     {
       "id": "YH-P-077",
