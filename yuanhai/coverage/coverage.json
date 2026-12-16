@@ -8,9 +8,9 @@
     "total_chapters": 96,
     "passage_records": 83,
     "unique_chapters_studied": 83,
-    "in_progress_chapters": 9,
+    "in_progress_chapters": 7,
     "fully_algorithmized_chapters": 16,
-    "partially_algorithmized_chapters": 52,
+    "partially_algorithmized_chapters": 54,
     "studied_not_algorithmized_chapters": 2,
     "disputed_chapters": 1,
     "not_algorithmizable_chapters": 2,
@@ -25,9 +25,9 @@
     "coverage_ratio_by_chapter": 0.865
   },
   "status_counts": {
-    "研究中": 9,
+    "研究中": 7,
     "已算法化": 16,
-    "部分算法化": 52,
+    "部分算法化": 54,
     "已研究": 2,
     "争议": 1,
     "暂不可算法化": 2,
@@ -40,9 +40,7 @@
       "YH-P-058",
       "YH-P-060",
       "YH-P-061",
-      "YH-P-062",
       "YH-P-063",
-      "YH-P-064",
       "YH-P-065",
       "YH-P-095"
     ],
@@ -101,6 +99,8 @@
       "YH-P-056",
       "YH-P-057",
       "YH-P-059",
+      "YH-P-062",
+      "YH-P-064",
       "YH-P-066",
       "YH-P-076",
       "YH-P-077",
@@ -829,9 +829,11 @@
       "id": "YH-P-062",
       "title": "络绎赋",
       "priority": "P4",
-      "status": "研究中",
+      "status": "部分算法化",
       "has_passage": true,
-      "algorithms": [],
+      "algorithms": [
+        "YH-A-013"
+      ],
       "passage_file": "kb/passages/p4_head.json"
     },
     {
@@ -847,9 +849,11 @@
       "id": "YH-P-064",
       "title": "玄机赋",
       "priority": "P4",
-      "status": "研究中",
+      "status": "部分算法化",
       "has_passage": true,
-      "algorithms": [],
+      "algorithms": [
+        "YH-A-010"
+      ],
       "passage_file": "kb/passages/p4_head.json"
     },
     {
@@ -1200,7 +1204,8 @@
       "YH-P-089"
     ],
     "YH-A-010": [
-      "YH-P-013"
+      "YH-P-013",
+      "YH-P-064"
     ],
     "YH-A-011": [
       "YH-P-013",
@@ -1216,7 +1221,8 @@
       "YH-P-016",
       "YH-P-017",
       "YH-P-023",
-      "YH-P-024"
+      "YH-P-024",
+      "YH-P-062"
     ],
     "YH-A-014": [
       "YH-P-020",
