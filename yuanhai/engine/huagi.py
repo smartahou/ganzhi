@@ -7,7 +7,7 @@
 - 『化之真者，名公巨卿；化之假者，孤兒異姓』。
 
 纪律：化气为‘变格’；月令‘生旺養庫臨官’本书未给唯一表格，本模块以‘月令五行对化出五行之旺相休囚’
-近似（四时旺相），标‘近似/待考’；真/假化均为候选。
+近似（四时旺相），标‘近似/待考’；真化仅为近似候选；假化不可由近似不满足反推。
 """
 from . import relations, hua_competition
 
@@ -47,7 +47,16 @@ def huagi_profile(chart):
             baseline = deling and zhonghe
             competition = hua_competition.inspect(
                 [p["stem"] for p in pillars], pillars[1]["branch"], partner_index)
-            zhen = baseline and not competition["原文排除线索"]
+            # These are distinct epistemic states, not complementary truth values.
+            if competition["原文排除线索"]:
+                state = "原文排除线索"
+            elif competition["其他竞争待辨"]:
+                state = "竞争待辨"
+            elif baseline:
+                state = "近似真化候选"
+            else:
+                state = "近似条件不足"
+            zhen = state == "近似真化候选"
             out.append({
                 "合": day + stem + pos,
                 "化出五行": hua,
@@ -58,12 +67,15 @@ def huagi_profile(chart):
                 "近似真化基线": bool(baseline),
                 "竞争条件": competition,
                 "真化候选": bool(zhen),
-                "假化候选": not zhen,
+                "假化候选": False,  # no independent criterion established
+                "化合状态": state,
+                "实际合化": "欠定",
+                "原日干读法": "保留（论命细法：如化不成者，可只用本日干断）",
                 "evidence": "YH-P-090 / YH-P-052",
             })
     return {
         "日主": day,
         "日主五行": dm_elem,
         "化气候选": out,
-        "note": "月令旺相及中和计数为近似；甲日四库月另查争合妒合；其他竞争、藏合与伏象待辨。不落最终吉凶。",
+        "note": "月令旺相及中和计数为近似；甲日四库月另查争合妒合；其他竞争、藏合与伏象待辨；近似不足不等于假化。不落最终吉凶。",
     }

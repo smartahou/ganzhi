@@ -820,7 +820,7 @@ def rule_huagi(chart):
     for c in res["化气候选"]:
         checks.append({"desc": "化合：" + c["合"], "result": "化{}；月令{}；得令={}；{}".format(
             c["化出五行"], c["月令五行"], c["得令"],
-            "真化候选" if c["真化候选"] else "假化候选"), "evidence": "YH-P-090/052"})
+            c["化合状态"]), "evidence": "YH-P-090/052"})
         comp = c["竞争条件"]
         if comp["原文排除线索"] or comp["其他竞争待辨"]:
             checks.append({"desc": "化合竞争：" + c["合"],
@@ -835,12 +835,12 @@ def rule_huagi(chart):
         "、".join(c["合"] for c in res["化气候选"]) if triggered else "（无五合）")
     return _trace(
         "R-HG-01", "化气格（造化气）",
-        ["YH-A-028"], ["YH-P-090", "YH-P-052"],
+        ["YH-A-028"], ["YH-P-090", "YH-P-052", "YH-P-059"],
         "triggered" if triggered else "not_triggered",
         {"日主": chart["day_master"]["stem"]},
         checks, concl,
         [{"passage_id": "YH-P-090", "quote": "月令生旺、養庫、臨官之地，方化……太過不及，皆不能化。"}],
-        notes="月令生旺养库临官以五行四时旺相近似（待考）；真/假化为候选，不落最终吉凶。",
+        notes="近似真化、竞争待辨、原文排除和近似不足分列；假化独立判据欠定；实际合化未裁，保留原日干读法。",
     )
 
 

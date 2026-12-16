@@ -99,7 +99,9 @@ class TestHuaqi(unittest.TestCase):
         r = huagi.huagi_profile(ch(["甲子", "己巳", "甲辰", "丙寅"]))
         cand = r["化气候选"]
         self.assertTrue(any(c["合"].startswith("甲己") for c in cand))
-        self.assertTrue(any(c["真化候选"] for c in cand if c["合"].startswith("甲己")))
+        self.assertTrue(any(c["近似真化基线"] for c in cand if c["合"].startswith("甲己")))
+        self.assertTrue(all(c["化合状态"] == "竞争待辨" for c in cand))
+        self.assertTrue(all(not c["真化候选"] and not c["假化候选"] for c in cand))
 
     def test_no_he(self):
         r = huagi.huagi_profile(ch(["甲子", "丙寅", "甲辰", "庚午"]))

@@ -193,10 +193,11 @@ def pattern_conflicts(chart, result):
     candidates = result["从格候选"]
     if not candidates and not result["破格项"]:
         return []
-    true_hua = [c["合"] for c in huagi.huagi_profile(chart)["化气候选"] if c["真化候选"]]
+    true_hua = [c["合"] for c in huagi.huagi_profile(chart)["化气候选"]
+                if c["近似真化基线"] and not c["竞争条件"]["原文排除线索"]]
     conflicts = []
     if true_hua:
-        conflicts.append("格局竞争：化气真化候选（{}）与从格线索并见，条件分别审查，不叠加".format(
+        conflicts.append("格局竞争：化气近似线索（{}）与从格线索并见，条件分别审查，不叠加".format(
             "、".join(true_hua)))
     if len(candidates) > 1:
         conflicts.append("从财、从杀均有线索，须再辨月令与制化")

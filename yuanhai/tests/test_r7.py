@@ -65,7 +65,7 @@ class TestRootAndSupport(unittest.TestCase):
                             for c in rep["conflicts"]))
         competition = step(tuiyan.build_chain(p), "取格候选")["格局竞争"]
         self.assertIsInstance(competition, list)
-        self.assertTrue(any("化气真化候选" in item for item in competition))
+        self.assertTrue(any("化气近似线索" in item for item in competition))
         plain = engine.analyze_pillars("甲子", "丙寅", "甲辰", "丙寅")
         self.assertFalse(any(c["rule_id"] == "R-CG-01" for c in plain["conflicts"]))
 

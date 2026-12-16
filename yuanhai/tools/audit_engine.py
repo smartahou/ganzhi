@@ -257,9 +257,10 @@ def audit_huagi():
     rep = engine.analyze_pillars("己巳", "己巳", "甲子", "己巳", gender="M")
     t = rule_of(rep, "R-HG-01") or {}
     txt = " ".join(c.get("result", "") for c in t.get("checks") or [])
-    ok = t.get("status") == "triggered" and "真化候选" in txt
+    ok = (t.get("status") == "triggered" and "竞争待辨" in txt
+          and "；近似真化候选" not in txt and "；假化候选" not in txt)
     record("huagi_jiaji", ok, "甲己化土（巳月）候选",
-           "状态=%s；真化=%s" % (t.get("status"), "真化候选" in txt),
+           "状态=%s；竞争待辨=%s" % (t.get("status"), "竞争待辨" in txt),
            {"repro": ["己巳", "己巳", "甲子", "己巳"]}, "huagi.py:31-64", "medium")
 
 
