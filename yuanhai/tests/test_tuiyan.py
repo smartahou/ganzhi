@@ -24,7 +24,9 @@ class TestTuiyan(unittest.TestCase):
                 self.assertTrue(s["certainty"].startswith("推导"), s["step"])
             self.assertIn(s["certainty"], ["原文", "原文（司权日数欠定）", "推导（藏干分层，能否为依待考）",
                                             "推导（明本列冲对，遇冲是否失效待考）", "推导（多候选，具体格名归属并列）",
-                                            "原文/部分（断语为类比）", "推导（岁运触发条件）", "推导（结构线索，成破待辨）"], s["step"])
+                                            "原文/部分（断语为类比）", "推导（岁运触发条件）", "推导（结构线索，成破待辨）",
+                                            "原文原则 / 历法事实 / 进退气假说（司权日数欠定）",
+                                            "推导（原文病药原则，路径与优先级待辨）"], s["step"])
 
     def test_female_case(self):
         r = tuiyan.build_chain(["癸酉", "癸亥", "己丑", "乙亥"], gender="F")

@@ -37,8 +37,8 @@ def checks(candidate, officer, wealth):
         exclusions.append(item("庚辛明透", "不满足曲直不见庚辛条件（透干读法）；非吉凶结论"))
     elif officer["合计"]:
         pending.append(item(control + "之作用", ctrl + "；实际克制、制化及原文范围欠定"))
-    if name == "曲直格" and ctrl == "仅中余气":
-        pending.append(item("全藏读法冲突", "寅卯辰本含寅中庚；全藏皆禁与原文列此局冲突"))
+    if name == "曲直格" and ctrl in ("仅中余气", "支本气"):
+        pending.append(item("藏金适用范围", "藏庚辛是否属于原文不见庚辛的范围欠定；木局本身不必含金"))
     if name == "炎上格":
         obs.append(item("无水严格读法", "不满足全藏无水" if officer["合计"] else "满足全藏无水"))
         pending.append(item("身旺成势", "须另证身旺及火势；三字齐不等于最终成格"))

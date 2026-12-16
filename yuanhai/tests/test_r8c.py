@@ -27,7 +27,11 @@ class TestR8cIntegration(unittest.TestCase):
 
     def test_quzhi_hidden_vs_exposed(self):
         _, r = self.result(["甲寅", "丁卯", "甲辰", "乙亥"], "曲直格")
-        self.assertTrue(any(x["项"] == "全藏读法冲突" for x in r["专旺待辨项"]))
+        self.assertTrue(any(x["项"] == "原局金" and x["判"] == "未见" for x in r["专旺观察项"]))
+        self.assertFalse(any(x["项"] == "藏金适用范围" for x in r["专旺待辨项"]))
+        self.assertFalse(r["专旺破格项"])
+        _, r = self.result(["甲寅", "丁卯", "甲辰", "己巳"], "曲直格")
+        self.assertTrue(any(x["项"] == "藏金适用范围" for x in r["专旺待辨项"]))
         self.assertFalse(r["专旺破格项"])
         chart, r = self.result(["庚寅", "己卯", "甲辰", "乙亥"], "曲直格")
         self.assertEqual(r["专旺破格项"][0]["项"], "庚辛明透")

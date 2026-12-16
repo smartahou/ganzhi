@@ -25,7 +25,7 @@ class TestSpecialPatterns(unittest.TestCase):
 
     def test_quzhi_literal_scope(self):
         _, pending, excluded = self.evaluate("曲直格", presence(other=1))
-        self.assertTrue(any(x["项"] == "全藏读法冲突" for x in pending))
+        self.assertTrue(any(x["项"] == "藏金适用范围" for x in pending))
         self.assertFalse(excluded)
         _, _, excluded = self.evaluate("曲直格", presence(stem=1))
         self.assertEqual(excluded[0]["项"], "庚辛明透")
