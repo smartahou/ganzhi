@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers
+from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers, use_arbitration
 
 
 def _basis(pid, quote):
@@ -209,14 +209,15 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         qu.append("官杀混杂→去留：去杀留官（论福）/去官留杀（威权）二读并列")
     steps.append(_step(
         "用神·去留", "有杀则先论杀、无杀方论用；官杀混杂如何去留？",
-        [_basis("YH-P-078", "有杀只论杀，无杀方论用；只要去杀星，不怕提纲重。"),
+        [_basis("YH-P-079", "有杀只论杀，无杀方论用；只要去杀星，不怕提纲重。"),
          _basis("YH-P-066", "去杀留官方论福，去官留杀有威权。"),
          _basis("YH-P-064", "身旺者用财，身弱者用印。用财去印，用印去财")],
-        {"主导": "见七杀，先论制杀" if yousha else "无杀，论用",
+        {"主导": "见七杀，先审其作用与取用条件（非一律制杀）" if yousha else "无杀，论用",
          "去留候选": qu or "无官杀混杂",
-         "伤官财印条件去留": conditional_use.inspect(prof["positions"])},
-        "有杀先制杀，无杀再论用；混杂则去留",
-        ["去留取向依身强弱与制化而定，未必唯一"], "岁运改变官杀力量→去留可反转", "原文"))
+         "伤官财印条件去留": conditional_use.inspect(prof["positions"]),
+         "局部取用裁决": use_arbitration.inspect(path_graph)},
+        "有杀先审具体作用与取用条件；制、合、杀印相生、去留等分辨，不以藏杀存在否决财用",
+        ["去留取向依身强弱与制化而定，未必唯一"], "岁运改变官杀力量→去留可反转", "原文原则 / 条件裁决（实际取用欠定）"))
 
     # ---- S9 十神位置作用 ----
     steps.append(_step(
