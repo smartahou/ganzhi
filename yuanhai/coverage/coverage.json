@@ -8,9 +8,9 @@
     "total_chapters": 96,
     "passage_records": 70,
     "unique_chapters_studied": 70,
-    "in_progress_chapters": 3,
+    "in_progress_chapters": 1,
     "fully_algorithmized_chapters": 16,
-    "partially_algorithmized_chapters": 45,
+    "partially_algorithmized_chapters": 47,
     "studied_not_algorithmized_chapters": 2,
     "disputed_chapters": 1,
     "not_algorithmizable_chapters": 2,
@@ -25,9 +25,9 @@
     "coverage_ratio_by_chapter": 0.729
   },
   "status_counts": {
-    "研究中": 3,
+    "研究中": 1,
     "已算法化": 16,
-    "部分算法化": 45,
+    "部分算法化": 47,
     "已研究": 2,
     "争议": 1,
     "暂不可算法化": 2,
@@ -36,8 +36,6 @@
   },
   "by_status": {
     "研究中": [
-      "YH-P-051",
-      "YH-P-076",
       "YH-P-095"
     ],
     "已算法化": [
@@ -88,8 +86,10 @@
       "YH-P-046",
       "YH-P-047",
       "YH-P-050",
+      "YH-P-051",
       "YH-P-052",
       "YH-P-066",
+      "YH-P-076",
       "YH-P-077",
       "YH-P-078",
       "YH-P-080",
@@ -707,7 +707,8 @@
       "status": "部分算法化",
       "has_passage": true,
       "algorithms": [
-        "YH-A-006"
+        "YH-A-006",
+        "YH-A-026"
       ],
       "passage_file": "kb/passages/p4_head.json"
     },
@@ -715,9 +716,11 @@
       "id": "YH-P-051",
       "title": "看命入式",
       "priority": "P4",
-      "status": "研究中",
+      "status": "部分算法化",
       "has_passage": true,
-      "algorithms": [],
+      "algorithms": [
+        "YH-A-026"
+      ],
       "passage_file": "kb/passages/p4_head.json"
     },
     {
@@ -945,9 +948,11 @@
       "id": "YH-P-076",
       "title": "四言独步",
       "priority": "P4",
-      "status": "研究中",
+      "status": "部分算法化",
       "has_passage": true,
-      "algorithms": [],
+      "algorithms": [
+        "YH-A-026"
+      ],
       "passage_file": "kb/passages/p4_head.json"
     },
     {
@@ -999,7 +1004,8 @@
       "status": "部分算法化",
       "has_passage": true,
       "algorithms": [
-        "YH-A-024"
+        "YH-A-024",
+        "YH-A-026"
       ],
       "passage_file": "kb/passages/p4_head.json"
     },
@@ -1163,6 +1169,10 @@
     ],
     "YH-A-026": [
       "YH-P-047",
+      "YH-P-050",
+      "YH-P-051",
+      "YH-P-076",
+      "YH-P-081",
       "YH-P-086"
     ],
     "YH-A-028": [

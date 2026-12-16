@@ -718,7 +718,8 @@
       "priority": "P4",
       "status": "部分算法化",
       "algorithms": [
-        "YH-A-006"
+        "YH-A-006",
+        "YH-A-026"
       ],
       "passages": [
         "p4_head"
@@ -733,8 +734,10 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "研究中",
-      "algorithms": [],
+      "status": "部分算法化",
+      "algorithms": [
+        "YH-A-026"
+      ],
       "passages": [
         "p4_head"
       ],
@@ -1064,8 +1067,10 @@
       "group_label": "渊海子平赋论",
       "volume": null,
       "priority": "P4",
-      "status": "研究中",
-      "algorithms": [],
+      "status": "部分算法化",
+      "algorithms": [
+        "YH-A-026"
+      ],
       "passages": [
         "p4_head"
       ],
@@ -1132,7 +1137,9 @@
       "volume": null,
       "priority": "P4",
       "status": "未研究",
-      "algorithms": [],
+      "algorithms": [
+        "YH-A-026"
+      ],
       "passages": [],
       "notes": "“运行则一辰十载，折除乃三日为年”为大运十年与起运折算法之原典依据。"
     },
