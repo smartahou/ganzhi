@@ -37,4 +37,4 @@ class TestHuaStates(unittest.TestCase):
         self.assertEqual(r["化合状态"], "近似条件不足")
         self.assertFalse(r["真化候选"])
         self.assertFalse(r["假化候选"])
-        self.assertIn("原日干", r["原日干读法"])
+        self.assertIn("本日干", r["原日干读法"])

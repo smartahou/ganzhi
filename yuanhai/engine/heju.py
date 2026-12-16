@@ -137,6 +137,44 @@ def detect_hai(chart, extra_zhi=None):
     return [{"害": a + b} for a, b in LIUHAI if a in zhi and b in zhi]
 
 
+def inspect_clash_scope(chart, extra_zhi=None):
+    """Occurrence-level clash/group overlap. Do not decide effectiveness.
+
+    Extra branches have distinct ordinal IDs; this API does not know whether
+    they represent 大运 or 流年, and cannot infer chronological succession.
+    """
+    nodes = [{"id": i, "柱": p.get("position", ("年", "月", "日", "时")[i]),
+              "支": p["branch"]} for i, p in enumerate(chart["pillars"])]
+    nodes += [{"id": len(chart["pillars"]) + i, "柱": "外加支" + str(i+1), "支": b}
+              for i, b in enumerate(extra_zhi or [])]
+    clashes = []
+    for i, a in enumerate(nodes):
+        for b in nodes[i+1:]:
+            if any({a["支"], b["支"]} == set(pair) for pair in LIUCHONG):
+                clashes.append({"两载体": [a["id"], b["id"]], "冲": a["支"]+b["支"],
+                                "实际冲效力": "欠定"})
+    repeated = []
+    for pair in (("子", "午"), ("寅", "申")):
+        left = [n["id"] for n in nodes if n["支"] == pair[0]]
+        right = [n["id"] for n in nodes if n["支"] == pair[1]]
+        if len(left) == 2 and len(right) == 1:
+            repeated.append({"两同支": left, "一对支": right, "冲对": "".join(pair),
+                             "依据": "YH-P-079", "原文例外线索": "二同支不冲一对支",
+                             "竞争": "子午另有二子冲午例（YH-P-095）；不删除结构冲对" if pair[0] == "子"
+                             else "具体有效条件待辨，不删除结构冲对"})
+    groups = []
+    for g in detect_sanhe(chart, extra_zhi) + detect_sanhui(chart, extra_zhi):
+        ids = [n["id"] for n in nodes if n["支"] in g["支"]]
+        hits = [c for c in clashes if any(i in ids for i in c["两载体"])]
+        groups.append({"局": g["局"], "成员载体": ids, "五行": g["五行"],
+                       "全字齐": True, "冲对": hits, "旧无冲口径": g["成局"],
+                       "实际成局": "欠定", "实际破局": "欠定"})
+    return {"载体": nodes, "结构冲对": clashes, "重复冲例外": repeated,
+            "会局竞争": groups,
+            "依据": ["YH-P-085", "YH-P-016", "YH-P-079", "YH-P-095"],
+            "限制": "结构冲对、旧无冲口径与实际冲破分开；不覆盖旧兼容字段，不以重复数决定效力"}
+
+
 def heju_profile(chart, extra_zhi=None):
     """汇总会局/合/冲/刑/害，并据日主给出「会财/会官杀/会比」判据（供从格/变局使用）。"""
     dm = chart["day_master"]["stem"]
@@ -171,6 +209,7 @@ def heju_profile(chart, extra_zhi=None):
         "三刑": detect_xing(chart, extra_zhi),
         "六害": detect_hai(chart, extra_zhi),
         "会局关系": hui,
+        "冲合权限": inspect_clash_scope(chart, extra_zhi),
         "会财": _any("会财"),                 # 存在会财局（不论成局）
         "会财_成局": _any("会财", True),       # 会财局成局（未受破）
         "会官杀": _any("会官杀"),
