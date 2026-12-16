@@ -1,0 +1,68 @@
+{
+  "schema": "yuanhai-external-strength-candidates/1",
+  "baseline": "8996eba097e909d888412454462a3d27d408b13e",
+  "discipline": "首次纳入此专项旺衰比较的异本候选。检索者已见标签，非严格盲测；原文为电子转录，多网站可能共享来源，未校影印。不修改旧R4/R5冻结资料或24条开发命例。",
+  "cases": [
+    {
+      "id": "X-YH-001",
+      "passage": "详解定真论",
+      "pillars": [
+        "己未",
+        "戊辰",
+        "甲寅",
+        "癸酉"
+      ],
+      "label": "旺",
+      "anchor": "財多身旺者",
+      "primary": "https://www.shidianguji.com/zh/book/SDZJ0626/chapter/1lctusy1u8lcr",
+      "primary_locator": "卷二，干與支同，L78（网页文本行，非叶码）",
+      "primary_reading": "巳未年戊辰月甲寅日癸酉時",
+      "collation": "巳未→己未：巳不是天干；据对照转录补正，未看影印。",
+      "witnesses": [
+        "https://huamuchengxi.com/chapter/12821.html",
+        "https://www.btko.net/Show-33"
+      ]
+    },
+    {
+      "id": "X-YH-002",
+      "passage": "详解定真论",
+      "pillars": [
+        "乙酉",
+        "壬午",
+        "壬午",
+        "癸卯"
+      ],
+      "label": "弱",
+      "anchor": "爲身弱",
+      "primary": "https://www.shidianguji.com/zh/book/SDZJ0626/chapter/1lctusy1u8lcr",
+      "primary_locator": "卷二，干與支同，L78（网页文本行，非叶码）",
+      "primary_reading": "酉年壬午月壬午日癸卯時",
+      "collation": "酉年前缺天干；据对照转录补乙，未看影印。",
+      "witnesses": [
+        "https://huamuchengxi.com/chapter/12821.html",
+        "https://www.btko.net/Show-33",
+        "https://cialloshushu.com/hant/library/SDZJ0626/2.html"
+      ]
+    },
+    {
+      "id": "X-YH-003",
+      "passage": "继善篇",
+      "pillars": [
+        "甲申",
+        "壬申",
+        "丙申",
+        "辛卯"
+      ],
+      "label": "弱",
+      "anchor": "身弱之甚",
+      "primary": "https://www.shidianguji.com/zh/book/NGJ892411999032112149610/chapter/1mjq1695jytde",
+      "primary_locator": "《新刊合併官板音義評注淵海子平》卷二，L95（网页文本行，非叶码）",
+      "primary_reading": "甲申年王申月丙申日辛卯時",
+      "collation": "王申→壬申：王不是天干；据对照转录补正，未看影印。",
+      "witnesses": [
+        "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-002/",
+        "https://luckclub.cn/bazi/001/076/"
+      ]
+    }
+  ]
+}

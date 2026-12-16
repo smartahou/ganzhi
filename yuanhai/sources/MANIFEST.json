@@ -6,8 +6,16 @@
     "备注": "成书与层累过程学界有争议（宋人名义、明人增删）。本专项按底本实际文字研究，不预设作者归属。"
   },
   "rule_scope": {
-    "allowed": ["《渊海子平》本文", "历法公共基础（主项目 tools/ganzhi.py 与 sxtwl）"],
-    "forbidden": ["《三命通会》", "《子平真诠》", "《滴天髓》", "其他典籍的判断规则"],
+    "allowed": [
+      "《渊海子平》本文",
+      "历法公共基础（主项目 tools/ganzhi.py 与 sxtwl）"
+    ],
+    "forbidden": [
+      "《三命通会》",
+      "《子平真诠》",
+      "《滴天髓》",
+      "其他典籍的判断规则"
+    ],
     "modern_use_policy": "现代命理知识仅可进入“现代解读”栏并须标注，不作为规则来源或用于补全原文。"
   },
   "editions": [
@@ -50,9 +58,15 @@
       "chapters": {
         "卷一": "https://www.shidianguji.com/zh/book/SDZJ0626/chapter/1lhnc3bvvh5bo",
         "卷三": "https://www.shidianguji.com/zh/book/SDZJ0626/chapter/1lctut1kn9cti",
-        "卷五": "https://www.shidianguji.com/book/SDZJ0626/chapter/1lctut7v2n3n7"
+        "卷五": "https://www.shidianguji.com/book/SDZJ0626/chapter/1lctut7v2n3n7",
+        "卷二": "https://www.shidianguji.com/zh/book/SDZJ0626/chapter/1lctusy1u8lcr",
+        "卷四": "https://www.shidianguji.com/zh/book/SDZJ0626/chapter/1lctut4t92tri",
+        "卷六": "https://www.shidianguji.com/book/SDZJ0626/chapter/1lctuta2hsnq2"
       },
-      "quality_flags": ["R7 核对电子转录，未校影印。注意表格残缺、干支形近讹字、现代标点及简繁转换。"]
+      "quality_flags": [
+        "R7 核对电子转录，未校影印。注意表格残缺、干支形近讹字、现代标点及简繁转换。",
+        "R9j 补定位全部六卷电子入口；非完整逐页校勘，卷五命例表格错序，卷六抽查批命套语。"
+      ]
     },
     {
       "id": "B1",
@@ -60,7 +74,11 @@
       "title": "淵海子平（ctext 维基文字版，题宋·徐子平）",
       "source": "ctext.org",
       "ident": "wb727782",
-      "chapters": ["296619", "524726", "901791"],
+      "chapters": [
+        "296619",
+        "524726",
+        "901791"
+      ],
       "status": "仅登记书目；ctext 明令禁止批量下载，后续以人工抽样对校或放弃"
     },
     {
@@ -78,6 +96,19 @@
       "source": "ctext.org 图书馆",
       "ident": "res=114256",
       "status": "待获取；优先寻找《新刊合并官板音义评注渊海子平》五卷明刻本系统的影印/点校本作正式对校本"
+    },
+    {
+      "id": "M2-ANNOTATED",
+      "role": "明刻评注本电子转录对校候选",
+      "title": "新刊合併官板音義評注淵海子平",
+      "source": "识典古籍",
+      "ident": "NGJ892411999032112149610",
+      "chapters": {
+        "卷二": "https://www.shidianguji.com/zh/book/NGJ892411999032112149610/chapter/1mjq1695jytde"
+      },
+      "quality_flags": [
+        "R9j抽查继善篇明示四柱；王/壬等转录疑字，未核影印。"
+      ]
     }
   ],
   "collation_plan": {
@@ -101,7 +132,17 @@
     }
   ],
   "changelog": [
-    {"date": "2026-12-13", "note": "R7 补登记已有的 M 本及卷一、三、五的复查地址。"},
-    {"date": "2026-12-10", "note": "P0：登记底本 A、对校本候选 B1-B3、比对计划与已知分歧。"}
+    {
+      "date": "2026-12-13",
+      "note": "R7 补登记已有的 M 本及卷一、三、五的复查地址。"
+    },
+    {
+      "date": "2026-12-10",
+      "note": "P0：登记底本 A、对校本候选 B1-B3、比对计划与已知分歧。"
+    },
+    {
+      "date": "2026-12-17",
+      "note": "R9j 定位M卷二、四、六及明刻评注本卷二，新增异本旺衰候选另列，未宣称完整校勘。"
+    }
   ]
 }
