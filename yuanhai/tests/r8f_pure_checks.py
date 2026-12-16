@@ -36,7 +36,14 @@ class TestEffectPaths(unittest.TestCase):
 
     def test_not_confuse_officer_or_print(self):
         r=analyze_paths({'正印':[pos('癸')], '食神':[pos('丙')], '正官':[pos('辛')]})
-        self.assertFalse(r['潜在关系'])
+        nodes = r['载体']
+        actual = {(nodes[e['源']]['十神'], nodes[e['目标']]['十神'], e['关系'])
+                  for e in r['潜在关系']}
+        # R8n adds the explicitly attested 官生印 relation; neither 正印
+        # nor 正官 is interchangeable with 偏印 or 偏官.
+        self.assertEqual(actual, {('正官', '正印', '官生印')})
+        self.assertFalse(r['竞争路径'])
+        self.assertFalse(r['传递路径'])
 
     def test_all_presence_subsets(self):
         # 10 ten-god presence bits. Arbitrary stem labels prevent five-combination edges.
