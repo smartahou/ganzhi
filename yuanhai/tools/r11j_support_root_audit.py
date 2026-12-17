@@ -44,7 +44,13 @@ def run():
                    "吻合":sum(r["预测"][m]==r["标签"] for r in rs),
                    "反例":[r["id"] for r in rs if r["预测"][m]=="旺" and r["标签"]=="弱"],
                    "弃权":sum(r["预测"][m]=="弃权" for r in rs)} for m in MODELS}
-    return {"主比较":score(main),"A语境":score([r for r in rows if r["分组"]=="A语境限定"]),
+    # Historical R9/R11 grouping used label scope, not actual edition for C021.
+    # P095 is expressly M volume 3 in kb/passages/m_vol3_5.json.
+    fixed_a=[r for r in main if r["id"]!="C-YH-021" and r["分组"].startswith("A")]
+    m=[r for r in main if r["id"]=="C-YH-021"]
+    other=[r for r in main if r["分组"]=="异本明确（暂校读）"]
+    return {"主比较":score(main),"按真实来源":{"固定A":score(fixed_a),"M卷三C021":score(m),"异本暂校读":score(other)},
+            "A语境":score([r for r in rows if r["分组"]=="A语境限定"]),
             "待校眉批":score([r for r in rows if r["id"]=="R10S-03"]),"命例":rows,
             "限制":"正向充分条件假说，未作答不等于弱；他根为独立藏干结构，不证明根实际有效。克合线索不是实际制约。已见文本样本，不接生产。"}
 if __name__=="__main__":
