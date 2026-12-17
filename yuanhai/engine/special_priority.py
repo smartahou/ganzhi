@@ -8,6 +8,35 @@ from . import shensha, heju, bao_selection
 from itertools import combinations
 
 SOURCE="常先电子渊海子平（待影印）"
+M_SOURCE="识典 SDZJ0626 卷五 L104-184（电子转录，待影印）"
+
+def textual_choices(pillars):
+    """R11w: narrowly scoped Ming-text routing, not a global selector."""
+    y,m,d,h=pillars
+    branches=[p[1] for p in pillars]
+    day=d[0]
+    rows=[]
+    if day=="庚" and set("申子辰") <= set(branches):
+        target="偏官" if h=="丙子" else "归禄格" if h[1]=="申" else None
+        rows.append({"原格":"井栏叉格","条件":"庚日申子辰全",
+                     "时柱":h,"条文改取":target,"原格条文资格":"该条改取" if target else "未触发改取",
+                     "依据":M_SOURCE+" L162",
+                     "限制":"喜忌篇时遇子申仅称减福，故并存异读；改取不等于目标格实际成立",
+                     "实际成破":"欠定"})
+    if day=="癸" and h=="庚申":
+        visible=[pos+"干"+p[0] for pos,p in zip("年月日时",pillars) if p[0]=="戊"]
+        taboo=[pos+"干"+p[0] for pos,p in zip("年月日时",pillars) if p[0] in "戊丙"]+[
+            pos+"支巳" for pos,p in zip("年月日时",pillars) if p[1]=="巳"]
+        rows.append({"原格":"合禄格","条件":"癸日庚申时",
+                     "时柱":h,"条文改取":None,
+                     "原格条文资格":"正官透出忌项" if visible else "入口符合",
+                     "透正官":visible,"减分结构候选":taboo,
+                     "全藏无官读法":"与庚申时必藏戊正官矛盾",
+                     "依据":M_SOURCE+" L127-131",
+                     "限制":"申藏戊使全藏无官读法不可满足；不据此选定仅透口径或实际破格",
+                     "实际成破":"欠定"})
+    return rows
+
 def inspect(chart):
     y,m,d,h=chart["pillars"]
     ps=chart["pillars"]
@@ -75,5 +104,5 @@ def inspect(chart):
         p["position"]+p["branch"] for p in (y,m) if p["branch"] in "卯寅"]
     row("合禄格",helv,"A年月明文忌项",taboo,"固定A L1403",hard=True,
         limit="仅排该条明示的合禄字面资格；不裁其他格")
-    return {"逐读法":rows,"月藏六格类别":month_types,"月藏同干透出":revealed_month,
+    return {"逐读法":rows,"明本局部取舍":textual_choices([p["ganzhi"] for p in ps]),"月藏六格类别":month_types,"月藏同干透出":revealed_month,
             "实际唯一格":"欠定","限制":"各读法并列，未经独立验证不得统一排除；结构排除仅属限定文本读法。"}
