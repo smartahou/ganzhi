@@ -11,10 +11,13 @@ SOURCES=(
  ("补充制伏","kb/supplemental/control_evidence_r10s.json"),
  ("补充挑战","kb/supplemental/control_challenge_r10u.json"),
 )
-def run():
+EXPANDED=SOURCES+(("旧R5留出","holdout/r5/manifest.json"),
+                  ("异本候选","holdout/r9j_candidates.json"))
+
+def run(sources=SOURCES):
     seen=set()
     rows=[]
-    for group,path in SOURCES:
+    for group,path in sources:
         for c in json.loads((ROOT/path).read_text(encoding="utf-8"))["cases"]:
             p=c["pillars"]
             if not all(p) or tuple(p) in seen:
@@ -39,7 +42,7 @@ def run():
                 "自主成破有裁决":sum(r["实际成破"]!="欠定" for r in rs),
                 "自主用神有裁决":sum(r["实际用神"]!="欠定" for r in rs),
                 "至少一条完整局部路线通过":sum(r["满足路线数"]>0 for r in rs)}
-    return {"总体":stats(rows),"分组":{g:stats([r for r in rows if r["来源组"]==g]) for g,_ in SOURCES},
+    return {"总体":stats(rows),"分组":{g:stats([r for r in rows if r["来源组"]==g]) for g,_ in sources},
             "命例":rows,"性质":"既有开发及补充样本的无标签输入覆盖审计，非独立盲测、非正确率。"}
 
 if __name__=="__main__":
