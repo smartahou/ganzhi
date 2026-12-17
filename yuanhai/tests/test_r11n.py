@@ -39,7 +39,7 @@ class TestR11n(unittest.TestCase):
         self.assertFalse(any(r["规则"]=="Q03" for r in q.inspect(c,g)))
 
     def test_thermal_suggestion_conflict(self):
-        c,g=fixture("丙午 甲午 庚午 壬午")
+        c,g=fixture("丙午 甲午 庚午 戊寅")
         r=q.remedy_compare(c,facts=["火炎","无水","支火炎炎"])
         self.assertEqual(r["同五行建议冲突"],["水"])
         self.assertEqual(r["实际用神"],"欠定")
