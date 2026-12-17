@@ -1,0 +1,125 @@
+{
+  "schema": "yuanhai-r10s-control-evidence/1",
+  "baseline": "536eeaa2c806c9e7020abba7abe5365a2b56b284",
+  "discipline": "补充来源分层案例，不并入旧冻结C-YH或盲测；标签是传统文献叙述非现实验证；网络转录可能同源，未核影印。",
+  "cases": [
+    {
+      "id": "R10S-01",
+      "pillars": [
+        "己未",
+        "乙亥",
+        "丙寅",
+        "辛卯"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "喜忌篇 L267",
+      "layer": "电子整理本释例，明刻原页未核",
+      "label": "明确年上制月杀",
+      "context": {
+        "dayun": "壬申"
+      },
+      "anchor": "月偏官制伏在年上",
+      "interpretation": "年己伤官对亥藏壬杀；未卯亥木局及寅长生同时存在，不能孤立归因。",
+      "witnesses": [
+        "https://huamuchengxi.com/chapter/12822.html",
+        "https://www.ichingtrilogy.com/post/yuan-hai-zi-ping-02-xi-ji-pian/"
+      ]
+    },
+    {
+      "id": "R10S-02",
+      "pillars": [
+        "乙酉",
+        "辛巳",
+        "乙卯",
+        "辛巳"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "喜忌篇 L275",
+      "layer": "电子整理本释例",
+      "label": "岁运会局杀重",
+      "context": {
+        "dayun": "丁丑",
+        "liunian": "壬戌"
+      },
+      "anchor": "乃杀重",
+      "interpretation": "丁丑运补丑形成金局字齐；运丁也有食神制杀资格，不等于实制。眉批一般制杀规则不作该例有效标签。"
+    },
+    {
+      "id": "R10S-03",
+      "pillars": [
+        "己未",
+        "丁卯",
+        "戊申",
+        "癸亥"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "喜忌篇 L297",
+      "layer": "眉批",
+      "label": "官旺主弱",
+      "context": {},
+      "anchor": "官旺主弱",
+      "interpretation": "卯藏乙正官、亥藏甲杀；未藏己同类根，原文明确弱，但不提供具体制伏判词。"
+    },
+    {
+      "id": "R10S-04",
+      "pillars": [
+        "甲辰",
+        "壬申",
+        "丙子",
+        "己丑"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "喜忌篇 L398",
+      "layer": "电子整理本释例",
+      "label": "喜生扶及制约",
+      "context": {
+        "dayun": "甲戌",
+        "liunian": "甲子"
+      },
+      "anchor": "喜甲木生之，己土制之",
+      "interpretation": "申子辰水局字齐；己伤官制壬杀和甲偏印生身并存；不明确称每一杀已受有效制伏。",
+      "witnesses": [
+        "https://huamuchengxi.com/chapter/12822.html"
+      ]
+    },
+    {
+      "id": "R10S-05",
+      "pillars": [
+        "甲申",
+        "壬申",
+        "丙申",
+        "辛卯"
+      ],
+      "source": "https://www.shidianguji.com/book/NGJ892411999032112149610/chapter/1mjq1695jytde",
+      "locator": "明刻评注卷二 L95",
+      "layer": "明刻评注电子转录（疑字校读）",
+      "label": "暗藏七杀制日、身弱甚",
+      "context": {},
+      "anchor": "七杀制日，主身弱之甚也",
+      "raw_reading": "甲申年王申月丙申日辛卯时",
+      "interpretation": "王不是天干，按甲年申月应为壬申；对照电子索引也作壬申，暂校读非影印定本。透壬与申藏壬同时存在，不能定具体哪一枚制日。",
+      "witnesses": [
+        "https://wenku.baidu.com/aggs/e3fb2454ad02de80d4d840b3.html"
+      ]
+    },
+    {
+      "id": "R10S-06",
+      "pillars": [
+        "甲申",
+        "丙寅",
+        "乙卯",
+        "辛巳"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "喜忌篇 L64及后续释例",
+      "layer": "电子整理本释例",
+      "label": "月上制时杀、日干旺",
+      "context": {},
+      "anchor": "月上制伏",
+      "interpretation": "月丙伤官对时辛杀，同时具丙辛合资格；不可仅据制伏措辞区分克与合。",
+      "witnesses": [
+        "https://www.cafengshuinet.com/m/show_detail.php?id=536"
+      ]
+    }
+  ]
+}
