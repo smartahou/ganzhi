@@ -70,6 +70,14 @@ class TestEfficacyLimits(unittest.TestCase):
         self.assertEqual(r["模型正例命中"]["结构全有效"],3)
         self.assertTrue(next(x for x in r["逐例"] if x["ID"]=="N-A02")["全藏财载体"])
 
+    def test_frozen_library_coverage(self):
+        r=audit.library()
+        print("R12N_LIBRARY",json.dumps(r,ensure_ascii=False))
+        self.assertEqual(r["盘数"],89)
+        self.assertGreater(r["命中盘"],0)
+        self.assertEqual(r["规则实例"],sum(r["分规则实例"].values()))
+        self.assertEqual(set(r["分规则实例"]),{r[0] for r in lim.RULES})
+
     def test_production_integration(self):
         from yuanhai.engine import tuiyan
         p="甲子 丙子 戊辰 壬子".split()
