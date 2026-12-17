@@ -45,6 +45,32 @@ class TestMingTextualChoices(unittest.TestCase):
         self.assertIn("日支巳", row["减分结构候选"])
         self.assertEqual(row["实际成破"], "欠定")
 
+    def test_exhaustive_legal_pillar_structure(self):
+        from collections import Counter
+        stems="甲乙丙丁戊己庚辛壬癸"
+        branches="子丑寅卯辰巳午未申酉戌亥"
+        cycle=[stems[i%10]+branches[i%12] for i in range(60)]
+        counts=Counter()
+        for y in cycle:
+            for m in range(12):
+                mp=stems[(2*(stems.index(y[0])%5)+2+m)%10]+branches[(m+2)%12]
+                for d in cycle:
+                    if d[0] not in "庚癸":
+                        continue
+                    for h in range(12):
+                        hp=stems[(2*(stems.index(d[0])%5)+h)%10]+branches[h]
+                        counts["all"]+=1
+                        for row in textual_choices((y,mp,d,hp)):
+                            self.assertEqual(row["实际成破"],"欠定")
+                            if row["原格"]=="井栏叉格":
+                                counts[row["条文改取"] or "未改取"]+=1
+                            else:
+                                counts["癸合禄"]+=1
+                                counts["透戊" if row["透正官"] else "未透戊"]+=1
+        self.assertEqual(counts, {"all":103680, "偏官":270, "归禄格":270,
+                                  "未改取":540, "癸合禄":4320,
+                                  "透戊":828, "未透戊":3492})
+
     def test_gui_helu_does_not_apply_to_wu(self):
         self.assertEqual(textual_choices("己未 壬申 戊子 庚申".split()), [])
 
