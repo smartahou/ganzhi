@@ -112,3 +112,43 @@ def classify_route(graph,claims,route_clauses):
         if satisfiable(cs+[frozenset(((v,not val),)) for v,val in clause]):
             return "尚缺条件"
     return "所检路线由文本条件支持"
+
+def classify_alternatives(graph,claims,routes):
+    """Classify existence of at least one complete *modeled* local route.
+
+    This tests whether the evidence entails a disjunction of complete routes,
+    even when no single route is entailed. For the countermodel, each route
+    must have at least one false clause. Auxiliary witnesses encode that
+    failure without enumerating all choices or conflating the routes.
+    """
+    cs,_=compile_claims(graph,claims)
+    if not satisfiable(cs):
+        return "文本条件互斥"
+    routes=[r for r in routes if classify_route(graph,claims,r)!="所检路线与文本条件互斥"]
+    if not routes:
+        return "所检路线均与文本条件互斥"
+    if any(classify_route(graph,claims,r)=="所检路线由文本条件支持" for r in routes):
+        return "至少一路由文本条件支持"
+    failure=list(cs)
+    predicates={}
+    for i,route in enumerate(routes):
+        witnesses=[]
+        for j,clause in enumerate(route):
+            witness=("路线失败子句",i,j)
+            witnesses.append((witness,True))
+            for atom in clause:
+                if atom[0]=="边":
+                    v,val=tuple(atom[1:-1]),atom[-1]=="有效"
+                else:
+                    k=tuple(atom[:-1])
+                    v,val=("前提",*k,atom[-1]),True
+                    predicates.setdefault(k,set()).add(v)
+                failure.append(frozenset(((witness,False),(v,not val))))
+        failure.append(frozenset(witnesses))
+    # Equality values of one non-edge premise cannot simultaneously hold.
+    # No totality assumption: an unlisted alternative value may exist.
+    from itertools import combinations
+    for variants in predicates.values():
+        for a,b in combinations(variants,2):
+            failure.append(frozenset(((a,False),(b,False))))
+    return "至少一路由文本条件支持（未定位唯一路线）" if not satisfiable(failure) else "尚缺条件"
