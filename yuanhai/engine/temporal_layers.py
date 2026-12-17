@@ -83,7 +83,7 @@ def officer_timing(day_stem, branch, positions, ctx=None):
         g=r["候选十神"]
         readings.append({"读法":r["读法"],"候选干":r["候选干"],"状态":r["状态"],
                          "官杀类别":g if g in gods else None,
-                         "原局同干存在":None if r["候选干"] is None else any(
+                         "原局同干官杀存在":None if r["候选干"] is None else any(
                              q["干"]==r["候选干"] and q["原局载体"] for q in rows),
                          "实际司令":"欠定"})
     labels=[r["官杀类别"] for r in readings]
