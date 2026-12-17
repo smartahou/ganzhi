@@ -63,6 +63,20 @@ class TestEffectImplications(unittest.TestCase):
         self.assertIn("E05",r["推论"]["最小支持"])
         self.assertNotIn("E06",r["推论"]["最小支持"])
 
+    def test_phase_comparison_does_not_invent_prior_effect(self):
+        groups=old.build_groups()
+        before=groups[("C-YH-024",None,None)]
+        after=groups[("C-YH-024","壬戌",None)]
+        fact=next(x for x in after["主张"] if x["ID"]=="E05")
+        target=next(x for x in after["强读"] if x["ID"]=="E06")["边"][0]
+        rule=next(x for x in imp.inspect(after["图"]) if x["规则"]=="P024" and x["前件"] in fact["边"] and x["后件"]==target)
+        r=imp.compare_phases(before["图"],after["图"],before_claims=before["主张"],after_claims=[fact],after_enabled=[rule["ID"]])
+        row=next(x for x in r["逐边"] if x["稳定边"][2]=="食神生财")
+        self.assertEqual(row["前状态"],"欠定")
+        self.assertEqual(row["后状态"],"失效")
+        self.assertEqual(row["变化"],"后阶段首次有条件结论")
+        self.assertIn("E05",row["后证据"])
+
     def test_frozen_audit(self):
         r=audit.run()
         print("R12K_IMPLICATION",json.dumps({k:v for k,v in r.items() if k!="逐盘"},ensure_ascii=False))
