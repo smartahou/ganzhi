@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers, use_arbitration, use_candidates
+from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers, use_arbitration, use_candidates, phase_effects, rescue_constraints
 
 
 def _basis(pid, quote):
@@ -254,6 +254,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
             {"大运": dayun_ganzhi, "流年": liunian_ganzhi, "岁运触发": gj.get("岁运触发", {}),
              "并入岁运后会局": heju_mod.heju_profile(chart, extra_zhi)["会局关系"],
              "兴亡条件": luck_change.inspect(chart, prof, dayun_ganzhi, liunian_ganzhi),
+             "救应作用路径": rescue_constraints.inspect(phase_effects.phase_graph(chart, prof, dayun_ganzhi, liunian_ganzhi)),
              "说明": "区分原局重见与岁运新入载体，实际取用与救应另辨"},
             "原局候选→大运/流年分别检查→同阶段竞争与救应待裁；前后运不可由并见推出",
             ["比肩的救应限于印绶见财条，其他条文另辨"], "—（岁运本身即此步）", "推导（岁运触发条件）"))
