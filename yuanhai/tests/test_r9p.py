@@ -25,14 +25,18 @@ class TestUseCandidates(unittest.TestCase):
         food=node(g,"时","丙","stem")
         guards=[a(e["源"],e["目标"],"财生杀","失效") for e in g["潜在关系"]
                 if e["源"]==w and e["关系"]=="财生杀"]
+        # This is an explicit intact-route scenario, not a claim that the
+        # original case's peer edges were actually disabled.
+        guards += [a(e["源"],e["目标"],"比劫分财","失效") for e in g["潜在关系"]
+                   if e["目标"]==w and e["关系"]=="比劫分财"]
         r=u.compare(g,strength="身旺",assumptions=guards+[a(sh,w,"伤官生财"),a(food,w,"食神生财","失效")])
         wr=row(r,w)
         self.assertEqual(wr["局部汇总"],"至少一条所检条件满足")
         paths={x["方案"]:x["状态"] for x in wr["所检路线"] if any(
             c["边"][0][0] in (sh,food) and c["要求"]=="全部有效"
             for c in x["已满足条件"]+x["冲突条件"]+x["未决条件"])}
-        self.assertEqual(paths["伤官生财且所检党杀路径不贯通"],"所检条件满足")
-        self.assertEqual(paths["食神生财且所检党杀路径不贯通"],"局部受阻")
+        self.assertEqual(paths["伤官生财且所检党杀路径不贯通及此财未受分夺"],"所检条件满足")
+        self.assertEqual(paths["食神生财且所检党杀路径不贯通及此财未受分夺"],"局部受阻")
         self.assertEqual(r["实际用神"],"欠定")
         raw=(Path(__file__).resolve().parents[2]/"research/原典库/渊海子平.txt").read_text(encoding="utf-8")
         self.assertIn("如丁火旺，能生土财",raw)

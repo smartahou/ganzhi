@@ -69,7 +69,11 @@ def compare(graph, *, strength=None, manifested=None, assumptions=(), adequacy=N
                     paths.append(route("印生身且所检财不破此印",
                                        [clause([e],True,"此印有效生身","YH-P-062/064")]+guards))
         elif god in WEALTH:
-            guards=[]
+            # P082 "用之为财，不可劫": a wealth-use intact route must
+            # separately test division of this exact wealth occurrence.
+            # Presence is not division; an unassigned edge is unknown.
+            guards=[clause([e],False,"此财不受有效比劫分夺","YH-P-016/017/082")
+                    for e in edges if e["目标"]==i and e["关系"]=="比劫分财"]
             for e in edges:
                 if e["源"]!=i or e["关系"]!="财生杀":
                     continue
@@ -78,7 +82,7 @@ def compare(graph, *, strength=None, manifested=None, assumptions=(), adequacy=N
                         guards.append(clause([e,a],False,"此财不形成党杀攻身路径","YH-P-057/062"))
             for e in edges:
                 if e["目标"]==i and e["关系"] in ("食神生财","伤官生财"):
-                    paths.append(route(e["关系"]+"且所检党杀路径不贯通",
+                    paths.append(route(e["关系"]+"且所检党杀路径不贯通及此财未受分夺",
                                        [clause([e],True,"该来源有效生此财",e["依据"])]+guards))
         elif god=="正官":
             guards=[clause([e],False,"此官不受有效伤官之伤","YH-P-013/082")
