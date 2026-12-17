@@ -5,7 +5,7 @@ from . import shishen, canggan, bao_selection, hidden_reveal, luck_direction, of
 GROUPS = {"扶身": ("比肩", "劫财", "正印", "偏印"),
           "财": ("正财", "偏财"), "官": ("正官",), "杀": ("偏官",),
           "印": ("正印", "偏印"), "食伤": ("食神", "伤官"),
-          "伤官": ("伤官",), "比劫": ("比肩", "劫财"), "偏印": ("偏印",)}
+          "伤官": ("伤官",), "比劫": ("比肩", "劫财"), "劫财": ("劫财",), "偏印": ("偏印",)}
 
 
 def inspect(chart, profile, dayun=None, year=None):
@@ -70,6 +70,11 @@ def inspect(chart, profile, dayun=None, year=None):
         elif group == "食神":
             add("偏印临食用", [a], "偏印", ["食神实际为用", "偏印夺食是否有效"],
                 "YH-P-054/024")
+
+        if group == "食神":
+            add("食神用逢劫财乡", [a], "劫财",
+                ["食神实际为用", "劫财乡的实际资格", "扶身与分财分别核实"],
+                "YH-P-068", {"原局财载体": natal("财")})
 
     if natal("杀"):
         # Existing 印、阳刃、合杀 may also participate; no 食伤 does not prove no 制.
