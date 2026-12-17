@@ -46,6 +46,25 @@ def _zhuangwang(chart, hj, profile):
     return uniq
 
 
+def yin_follow_reading(chart):
+    """R12f: retain the annotated Yin-stem following reading alongside old gates."""
+    pillars=chart["pillars"]
+    d=pillars[2]["stem"]
+    if d not in "乙丁己辛癸":
+        return {"入口":False,"实际成从":"欠定"}
+    elem=pillars[2]["stem_element"]
+    killer=[p["position"]+"支"+p["branch"] for p in pillars
+            if any(h["qi"]=="本气" and h["ten_god"]=="偏官" for h in p["hidden"])]
+    group=[g["局"] for g in heju.heju_profile(chart)["三合"]
+           if relations.KE[g["五行"]]==elem]
+    support=[p["position"]+"干"+p["stem"] for p in pillars if p["position"]!="日"
+             and p["stem_ten_god"] in ("比肩","劫财","正印","偏印")]
+    roots=[p["position"]+"藏"+h["stem"] for p in pillars for h in p["hidden"] if h["element"]==elem]
+    return {"入口":len(killer)>=3 or bool(group),"三支本气偏官":killer,"官杀三合全字":group,
+            "透扶身":support,"结构根":roots,"依据":"评注五行元理消息赋 L577–581、L906",
+            "限制":"三支偏官或官杀三合为两种检索代理，不等于纯杀或无依已证；阴干适用范围为评注，不能直接否决阳干从格。原局扶身存在不等于有效依托。",
+            "实际成从":"欠定"}
+
 def cong_ge(chart, day_root_counts=None):
     """day_root_counts: 可选，外部日主根气计数；未提供时以『地支藏干同我之根』自动判定。"""
     profile = shishen_profile.build_profile(chart)
@@ -178,6 +197,7 @@ def cong_ge(chart, day_root_counts=None):
         "日主": chart["day_master"]["stem"],
         "无根判定": root_info,
         "从格候选": candidates,
+        "阴干从杀评注读法": yin_follow_reading(chart),
         "专旺候选": zhuangwang,
         "从格三态": states,           # 兼容检索状态，非实际成从
         "根局并见": root_conflicts,
