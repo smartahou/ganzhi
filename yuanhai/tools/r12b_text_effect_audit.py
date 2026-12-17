@@ -76,19 +76,24 @@ def run():
         rs=joint_use.routes(use_candidates.compare(g),alternative_use.inspect(g))
         result=ev.analyze(g,claims)
         scores=Counter(ev.classify_route(g,claims,x["clauses"]) for x in rs)
+        families={family:ev.classify_alternatives(g,claims,[x["clauses"] for x in rs if x["族"]==family])
+                  for family in sorted({x["族"] for x in rs})}
         sensitivity=None
         if r["强读"]:
             sc=claims+r["强读"]
             sensitivity={"效力":ev.analyze(g,sc),"路线":dict(Counter(ev.classify_route(g,sc,x["clauses"]) for x in rs))}
         rows.append({"命例":cid,"岁运":[dy,yr],"主张数":len(claims),"主张":claims,
-                     "效力":result,"路线数":len(rs),"路线分类":dict(scores),"强读敏感性":sensitivity})
+                     "效力":result,"路线数":len(rs),"路线分类":dict(scores),"分族至少一路":families,"强读敏感性":sensitivity})
     totals=Counter()
+    family_totals=Counter()
     for r in rows:
         totals.update(r["路线分类"])
+        family_totals.update(r["分族至少一路"].values())
     return {"阶段盘":len(rows),"原文主张":sum(r["主张数"] for r in rows),
             "必然边":sum(len(r["效力"]["必然边"]) for r in rows),
             "仍不确定边":sum(len(r["效力"]["仍不确定边"]) for r in rows),
-            "路线":sum(r["路线数"] for r in rows),"路线分类":dict(totals),
+            "路线":sum(r["路线数"] for r in rows),"路线分类":dict(totals),"分族至少一路统计":dict(family_totals),
+            "分族支持明细":[{"命例":r["命例"],"岁运":r["岁运"],"族":k,"结论":v} for r in rows for k,v in r["分族至少一路"].items() if "由文本条件支持" in v],
             "逐盘":rows,"限制":"原文条件输入后的复现覆盖，不是无标签自主预测。强读不计主统计，整体制伏与未明确逐边的语句不转成边事实。"}
 
 def incomplete_blade():
