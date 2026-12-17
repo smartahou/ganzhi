@@ -111,7 +111,7 @@
         "辛巳"
       ],
       "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
-      "locator": "喜忌篇 L64及后续释例",
+      "locator": "喜忌篇 L64–67",
       "layer": "电子整理本释例",
       "label": "月上制时杀、日干旺",
       "context": {},
@@ -120,6 +120,22 @@
       "witnesses": [
         "https://www.cafengshuinet.com/m/show_detail.php?id=536"
       ]
+    },
+    {
+      "id": "R10S-07",
+      "pillars": [
+        "庚子",
+        "戊子",
+        "戊寅",
+        "甲寅"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "喜忌篇 L71",
+      "layer": "电子整理本释例",
+      "label": "年上制时杀",
+      "context": {},
+      "anchor": "时上偏官，年上制伏",
+      "interpretation": "年庚食神制时甲杀，不构成庚甲五合；月子财旺及日时寅藏甲亦存在，不能从全局制伏推全部杀边失效。"
     }
   ]
 }
