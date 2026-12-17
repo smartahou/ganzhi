@@ -1,0 +1,274 @@
+{
+  "description": "R11u 新增冻结文本挑战集；用于原典复现，不是现实命理验证。电子来源可能同源，未影印；不训练正式规则，不把标签输入引擎。",
+  "cases": [
+    {
+      "id": "R11U-01",
+      "pillars": [
+        "丙戌",
+        "戊戌",
+        "甲午",
+        "己巳"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "L79",
+      "witness": "https://luckclub.cn/bazi/001/075/",
+      "witness_locator": "L29",
+      "anchor": "戊己土财旺生官",
+      "relation": "财生官",
+      "label": "集合正例",
+      "note": "戊己财至年/月戌藏辛；未指明逐边。",
+      "layer": "评注/电子整理本（待影印）",
+      "context": {}
+    },
+    {
+      "id": "R11U-02",
+      "pillars": [
+        "辛亥",
+        "庚寅",
+        "丙子",
+        "丁酉"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "locator": "L113",
+      "witness": "https://taoly.app/library/bazi/yuan-hai-zi-ping/189/",
+      "witness_locator": "五行元理消息赋 对应四柱",
+      "anchor": "自坐生官",
+      "relation": "财生官",
+      "label": "集合正例",
+      "note": "庚辛及酉金财至日子藏癸；原文另有丁亥运丙戌年，不强定其为作用唯一时点。",
+      "layer": "评注/电子整理本（待影印）",
+      "context": {}
+    },
+    {
+      "id": "R11U-03",
+      "pillars": [
+        "甲寅",
+        "己巳",
+        "癸巳",
+        "癸丑"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "locator": "L160",
+      "witness": "https://taoly.app/library/bazi/yuan-hai-zi-ping/189/",
+      "witness_locator": "五行元理消息赋 对应四柱",
+      "anchor": "官星得生",
+      "relation": "财生官",
+      "label": "集合正例",
+      "note": "寅丙财至巳戊官，按至少一边的窄读；不将寅木本身作财。",
+      "layer": "评注/电子整理本（待影印）",
+      "context": {}
+    },
+    {
+      "id": "R11U-04",
+      "pillars": [
+        "辛亥",
+        "庚子",
+        "甲辰",
+        "乙亥"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "locator": "L145",
+      "witness": "https://taoly.app/library/bazi/yuan-hai-zi-ping/189/",
+      "witness_locator": "五行元理消息赋 对应四柱",
+      "anchor": "水局生身",
+      "relation": "印生身",
+      "label": "集合正例",
+      "note": "亥辰水印，未称申子辰全；原文另论申酉运，不补确切运柱。",
+      "layer": "评注/电子整理本（待影印）",
+      "context": {}
+    },
+    {
+      "id": "R11U-05",
+      "pillars": [
+        "丙戌",
+        "丙申",
+        "甲午",
+        "丙寅"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "locator": "L261",
+      "witness": "https://taoly.app/library/bazi/yuan-hai-zi-ping/189/",
+      "witness_locator": "五行元理消息赋 对应四柱",
+      "anchor": "制伏七然太过",
+      "relation": "食伤制杀",
+      "label": "整体轻重",
+      "note": "七然疑七煞；太过不等于每条边有效。",
+      "layer": "评注/电子整理本（待影印）",
+      "context": {}
+    },
+    {
+      "id": "R11U-06",
+      "pillars": [
+        "丁亥",
+        "戊申",
+        "壬申",
+        "丙午"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "locator": "L566",
+      "witness": "https://taoly.app/library/bazi/yuan-hai-zi-ping/189/",
+      "witness_locator": "五行元理消息赋 对应四柱",
+      "anchor": "弃印就财而贵",
+      "relation": "取用",
+      "label": "阶段取财",
+      "note": "原文明确印身旺及南方运，不能精确到运柱；印为偏印月申，财丙丁两透。",
+      "layer": "评注/电子整理本（待影印）",
+      "context": {}
+    },
+    {
+      "id": "R11U-07",
+      "pillars": [
+        "辛未",
+        "辛丑",
+        "庚戌",
+        "庚辰"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "L86",
+      "witness": "https://luckclub.cn/bazi/001/075/",
+      "witness_locator": "L33",
+      "anchor": "土重金埋",
+      "relation": "性质",
+      "label": "整体性质",
+      "note": "原文酉运身旺，非原局身弱；土重金埋非逐边失效。",
+      "layer": "评注/电子整理本（待影印）",
+      "context": {}
+    },
+    {
+      "id": "R11U-08",
+      "pillars": [
+        "壬寅",
+        "乙巳",
+        "癸亥",
+        "庚申"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "L102",
+      "witness": "https://luckclub.cn/bazi/001/075/",
+      "witness_locator": "L41",
+      "anchor": "用神损伤",
+      "relation": "岁运",
+      "label": "阶段损伤",
+      "note": "巳中丙戊财官，酉戌方位，非确切运柱。",
+      "layer": "评注/电子整理本（待影印）",
+      "context": {}
+    },
+    {
+      "id": "R11U-09",
+      "pillars": [
+        "壬申",
+        "辛亥",
+        "己巳",
+        "丙寅"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "L98",
+      "witness": "https://luckclub.cn/bazi/001/075/",
+      "witness_locator": "L39",
+      "anchor": "先荣后辱",
+      "relation": "岁运",
+      "label": "阶段结果",
+      "note": "亥甲、申壬、寅丙各长生；未具体说明哪一步作用失效。",
+      "layer": "评注/电子整理本（待影印）",
+      "context": {}
+    },
+    {
+      "id": "R11U-10",
+      "pillars": [
+        "甲子",
+        "丁丑",
+        "乙丑",
+        "己卯"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "归禄段",
+      "witness": "https://luckclub.cn/bazi/001/075/",
+      "witness_locator": "L57",
+      "anchor": "此非日禄归时",
+      "relation": "取格",
+      "label": "明确否定格",
+      "note": "乙日卯时，原文否定归禄；不可把结果归因于任一未证忌项。",
+      "layer": "评注/电子整理本（待影印）",
+      "context": {}
+    },
+    {
+      "id": "R11U-11",
+      "pillars": [
+        "丙子",
+        "甲午",
+        "壬辰",
+        "甲辰"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "壬骑龙背段",
+      "witness": "https://luckclub.cn/bazi/001/075/",
+      "witness_locator": "L60",
+      "anchor": "余独以财格看",
+      "relation": "取格",
+      "label": "明确取舍",
+      "note": "原文否定当作壬骑龙背的判断，明确财格读法。",
+      "layer": "评注/电子整理本（待影印）",
+      "context": {}
+    },
+    {
+      "id": "R11U-12",
+      "pillars": [
+        "丁卯",
+        "壬子",
+        "乙巳",
+        "丙子"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "六乙鼠贵段",
+      "witness": "https://luckclub.cn/bazi/001/075/",
+      "witness_locator": "L64",
+      "anchor": "此只好作印看",
+      "relation": "取格",
+      "label": "明确取舍",
+      "note": "鼠贵入口成立但原文取印；不将此推广为所有乙巳日子时。",
+      "layer": "评注/电子整理本（待影印）",
+      "context": {}
+    },
+    {
+      "id": "R11U-13",
+      "pillars": [
+        "癸未",
+        "癸亥",
+        "辛未",
+        "癸巳"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "四柱伤官段",
+      "witness": "https://luckclub.cn/bazi/001/075/",
+      "witness_locator": "L178",
+      "anchor": "见癸水则破其官星矣",
+      "relation": "伤官伤官星",
+      "label": "术语异文",
+      "note": "按现代项目十神癸为食神（辛日），原文明确癸水破巳丙官；不得强归伤官，保留五行克和十神命名冲突。",
+      "layer": "评注/电子整理本（待影印）",
+      "context": {}
+    },
+    {
+      "id": "R11U-14",
+      "pillars": [
+        "丙辰",
+        "甲午",
+        "己未",
+        "丁卯"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "印绶段",
+      "witness": "https://luckclub.cn/bazi/001/075/",
+      "witness_locator": "L50",
+      "anchor": "壬来破印",
+      "relation": "财克印",
+      "label": "集合正例",
+      "note": "明确丁酉运壬午年；壬财克原局火印，具体载体未逐点。",
+      "layer": "评注/电子整理本（待影印）",
+      "context": {
+        "dayun": "丁酉",
+        "liunian": "壬午"
+      }
+    }
+  ]
+}
