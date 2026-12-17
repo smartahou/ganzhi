@@ -40,6 +40,7 @@ def solve(graph, claims=(), *, enabled=(), query_edges=()):
     """Combine text facts and selected implication instances in one CNF.
     Return deletion-minimal evidence certificates, not causal proof."""
     claims=list(claims)
+    enabled=tuple(enabled)
     clauses,owners=sat.compile_claims(graph,claims)
     rules={r["ID"]:r for r in inspect(graph)}
     if len(set(enabled))!=len(enabled) or any(i not in rules for i in enabled):
@@ -80,3 +81,32 @@ def summary(graph):
     rows=inspect(graph)
     return {"候选规则":rows,"分规则":dict(Counter(r["规则"] for r in rows)),
             "已启用":[],"实际效力":"欠定","限制":"生产仅输出范围；不自动启用强读或输入历史标签。"}
+
+
+def compare_phases(before,after,*,before_claims=(),after_claims=(),before_enabled=(),after_enabled=()):
+    """Two separately scoped evidence sets, joined only by stable edge identity."""
+    from .phase_effects import stable_edges
+    b=solve(before,before_claims,enabled=before_enabled)
+    a=solve(after,after_claims,enabled=after_enabled)
+    if b["状态"]!="条件相容" or a["状态"]!="条件相容":
+        return {"状态":"阶段条件互斥","前":b,"后":a,"逐边":[]}
+    be,ae=stable_edges(before),stable_edges(after)
+    bf={tuple(r["边"]):r for r in b["必然边"]}
+    af={tuple(r["边"]):r for r in a["必然边"]}
+    rows=[]
+    for stable in dict.fromkeys([*be,*ae]):
+        old=bf.get(be.get(stable)); new=af.get(ae.get(stable))
+        if old is None and new is None:
+            continue
+        x=old["状态"] if old else "欠定" if stable in be else "无结构边"
+        y=new["状态"] if new else "欠定" if stable in ae else "无结构边"
+        change=("两阶段条件状态反转" if (x,y) in (("有效","失效"),("失效","有效")) else
+                "后阶段首次有条件结论" if x=="欠定" and new else
+                "前阶段结论不可直接沿用" if old and y=="欠定" else
+                "后阶段新增结构且有条件结论" if x=="无结构边" else
+                "原结构离开" if y=="无结构边" else "两阶段条件同态")
+        rows.append({"稳定边":[list(stable[0]),list(stable[1]),stable[2]],
+                     "前状态":x,"后状态":y,"变化":change,
+                     "前证据":old["最小支持"] if old else [],"后证据":new["最小支持"] if new else []})
+    return {"状态":"分阶段条件相容","前":b,"后":a,"逐边":rows,
+            "限制":"两阶段各自推理，不继承效力或强读；后阶段首次确定失效不等于证明原先有效，更不证明岁运因果。"}
