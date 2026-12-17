@@ -23,6 +23,15 @@ class TestEfficacyHypotheses(unittest.TestCase):
         self.assertTrue(all(set(es)<=set(r["结构全有效"]) for es in r.values()))
         self.assertEqual(before,json.dumps(g,ensure_ascii=False,sort_keys=True))
 
+    def test_missing_hour_sensitivity(self):
+        r=audit.blade_sensitivity()
+        print("R12M_BLADE",json.dumps(r,ensure_ascii=False))
+        self.assertEqual(r["原典命例数"],1)
+        self.assertEqual(r["时柱敏感性数"],12)
+        self.assertEqual(r["模型"]["合杀窄域"]["正例命中"],12)
+        self.assertEqual(r["模型"]["合杀窄域"]["强读推得负例"],12)
+        self.assertEqual(r["模型"]["结构全有效"]["负例冲突"],12)
+
     def test_missing_root_is_abstention_not_negative(self):
         p="庚申 己卯 甲寅 甲子".split()
         g=old.graph(p)
