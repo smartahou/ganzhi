@@ -34,7 +34,7 @@ def inspect(graph, *, timely_wealth=None, wealth_capacity=None, selected_officer
         vals=[states.get(key(e),"欠定") for e in es]
         status=("受阻" if "失效" in vals else "满足" if all(v=="有效" for v in vals) else "欠定") if want else (
                 "受阻" if all(v=="有效" for v in vals) else "满足" if "失效" in vals else "欠定")
-        return {"条件":name,"边":[list(key(e)) for e in es],"逐边":vals,"状态":status,"依据":basis}
+        return {"条件":name,"边":[list(key(e)) for e in es],"逐边状态":vals,"要求":"全部有效" if want else "不得全部有效","逐边":vals,"状态":status,"依据":basis}
     def route(name,cs,**extra):
         vals={c["状态"] for c in cs}
         return {"路线":name,"状态":"局部受阻" if "受阻" in vals else "待证" if "欠定" in vals else "所检条件满足",
