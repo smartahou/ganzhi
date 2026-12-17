@@ -253,6 +253,8 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
              _basis("YH-P-072", "留官去杀莫逢杀，留杀去官官莫逢。")],
             {"大运": dayun_ganzhi, "流年": liunian_ganzhi, "岁运触发": gj.get("岁运触发", {}),
              "并入岁运后会局": heju_mod.heju_profile(chart, extra_zhi)["会局关系"],
+             "并入岁运后冲合权限": heju_mod.inspect_clash_scope(chart, extra_zhi),
+             "外加支来源": [name for name, gz in (("大运", dayun_ganzhi), ("流年", liunian_ganzhi)) if gz],
              "兴亡条件": luck_change.inspect(chart, prof, dayun_ganzhi, liunian_ganzhi),
              "救应作用路径": rescue_constraints.inspect(phase_effects.phase_graph(chart, prof, dayun_ganzhi, liunian_ganzhi)),
              "天干合对变化": phase_effects.combination_changes(phase_effects.phase_graph(chart, prof),
