@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers, use_arbitration, use_candidates, phase_effects, rescue_constraints, print_rescue, blade_control, killer_remedies, print_tradeoff, body_phase_direction, combination_block, quality_conditions, textual_patterns, month_family, use_roles, alternative_use, special_priority, indirect_officer, formation_scope, pattern_ledger, joint_use, effect_role_semantics, polarity_strength
+from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers, use_arbitration, use_candidates, phase_effects, rescue_constraints, print_rescue, blade_control, killer_remedies, print_tradeoff, body_phase_direction, combination_block, quality_conditions, textual_patterns, month_family, use_roles, alternative_use, special_priority, indirect_officer, formation_scope, pattern_ledger, joint_use, effect_role_semantics, polarity_strength, command_scan
 
 
 def _basis(pid, quote):
@@ -99,7 +99,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
          _basis("YH-P-003", "金能剋木，木坚金缺；木能剋土，土重木折。"),
          _basis("YH-P-069", "木柔金重，利则伤身。"),
          _basis("YH-P-003", "木赖水生，水多木漂；水能生木，木盛水缩。")],
-        {"旺衰证据": strength_evidence.inspect(chart), "阴阳分月持势": polarity_strength.inspect(chart), "生旺死绝反例": temporal_layers.stage_counterexamples(chart), "相对力量": relative_strength.inspect(chart), "生克条件": nonlinear_effects.inspect(chart), "寒暖条件建议": quality_conditions.remedy_compare(chart), "无根判定": cong["无根判定"], "阴阳维度": "日主{}（{}）".format(dm, "阳" if dm in "甲丙戊庚壬" else "阴"),
+        {"旺衰证据": strength_evidence.inspect(chart), "阴阳分月持势": polarity_strength.inspect(chart), "影印月令分日": command_scan.for_chart(chart), "生旺死绝反例": temporal_layers.stage_counterexamples(chart), "相对力量": relative_strength.inspect(chart), "生克条件": nonlinear_effects.inspect(chart), "寒暖条件建议": quality_conditions.remedy_compare(chart), "无根判定": cong["无根判定"], "阴阳维度": "日主{}（{}）".format(dm, "阳" if dm in "甲丙戊庚壬" else "阴"),
          "生扶": {"印": n("正印") + n("偏印"), "比劫": n("比肩") + n("劫财")},
          "受制": {"官杀": n("正官") + n("七杀"), "财": n("正财") + n("偏财"), "食伤": n("食神") + n("伤官")}},
         "并列得时、根载体、助身载体及竞争关系；不以无根作身弱开关，不以计数决定强弱",
@@ -149,7 +149,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
          _basis("YH-P-066", "八字得局失垣，平生不遇；四柱归垣得令，早岁轩昂。"),
          _basis("YH-P-092", "乙木四柱無依，則捨而從之"),
          _basis("YH-P-057", "六格法曰：『逢官看财』，『逢财看杀』，『逢杀看印』，『逢印看官』。")],
-        {"格候选集": ge_cands, "统一格局证据": pattern_ledger.inspect(chart), "原典格名入口裁决": textual_patterns.inspect(chart), "特格排除读法": special_priority.inspect(chart), "虚邀官星路线": indirect_officer.inspect(chart), "专旺局内藏干必然性": formation_scope.inspect(chart), "月令类别跨读法": month_family.inspect(chart), "月官纯杂字面条件": month_family.officer_purity(chart), "说明": "多候选并列，非唯一格",
+        {"格候选集": ge_cands, "统一格局证据": pattern_ledger.inspect(chart), "原典格名入口裁决": textual_patterns.inspect(chart), "特格排除读法": special_priority.inspect(chart), "虚邀官星路线": indirect_officer.inspect(chart), "专旺局内藏干必然性": formation_scope.inspect(chart), "月令类别跨读法": month_family.inspect(chart), "影印分日类别": command_scan.for_chart(chart), "月官纯杂字面条件": month_family.officer_purity(chart), "说明": "多候选并列，非唯一格",
          "宝法后查": bao_selection.inspect(month, prof["positions"]),
          "从格条件": {name: item["因"] for name, item in cong["从格三态"].items()},
          "从格检索状态": cong["从格三态"], "阴干从杀评注读法": cong["阴干从杀评注读法"], "根局并见": cong["根局并见"],
