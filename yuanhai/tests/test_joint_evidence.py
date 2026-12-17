@@ -103,6 +103,35 @@ class TestJointUse(unittest.TestCase):
         self.assertEqual(r["实际用神"],"欠定")
         self.assertIn("统一格局证据",s["取格候选"])
 
+    def test_pairwise_compatible_but_jointly_impossible(self):
+        rs=[{"ID":"A","clauses":[(edge(1,"有效"),)]},
+            {"ID":"B","clauses":[(edge(2,"有效"),)]},
+            {"ID":"C","clauses":[(edge(1,"失效"),edge(2,"失效"))]}]
+        for a,b in itertools.combinations(rs,2):
+            self.assertEqual(joint_use.joint(a["clauses"]+b["clauses"])["状态"],"存在相容假设")
+        result=joint_use.triple_conflicts(rs,set())
+        self.assertEqual(result["最小三路线互斥数"],1)
+        self.assertEqual(result["样例"][0]["路线"],["A","B","C"])
+        self.assertEqual(joint_use.joint(sum((r["clauses"] for r in rs),[]))["状态"],"所检条件互斥")
+
+    def test_no_duplicate_nonminimal_triple(self):
+        rs=[{"ID":"A","clauses":[(edge(1,"有效"),)]},
+            {"ID":"B","clauses":[(edge(2,"有效"),)]},
+            {"ID":"C","clauses":[(edge(1,"失效"),edge(2,"失效"))]}]
+        self.assertEqual(joint_use.triple_conflicts(rs,{(0,1)})["最小三路线互斥数"],0)
+
+    def test_triple_index_matches_exhaustive_combinations(self):
+        pool=[{"ID":str(i),"clauses":cs} for i,cs in enumerate([
+              [(edge(0,"有效"),)],[(edge(1,"有效"),)],[(edge(2,"有效"),)],
+              [(edge(0,"失效"),edge(1,"失效"))],[(edge(1,"失效"),edge(2,"失效"))],
+              [(edge(0,"失效"),)],[(edge(0,"有效"),),(edge(2,"有效"),)]])]
+        incompatible={(i,j) for i,j in itertools.combinations(range(len(pool)),2)
+                      if joint_use.joint(pool[i]["clauses"]+pool[j]["clauses"])["状态"]=="所检条件互斥"}
+        expected=[ids for ids in itertools.combinations(range(len(pool)),3)
+                  if not any(p in incompatible for p in itertools.combinations(ids,2))
+                  and joint_use.joint(sum((pool[i]["clauses"] for i in ids),[]))["状态"]=="所检条件互斥"]
+        self.assertEqual(joint_use.triple_conflicts(pool,incompatible)["最小三路线互斥数"],len(expected))
+
     def test_frozen_case_audit(self):
         r=r12a_joint_audit.run()
         print("R12A_JOINT",json.dumps({k:v for k,v in r.items() if k!="逐盘"},ensure_ascii=False))
