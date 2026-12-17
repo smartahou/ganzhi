@@ -148,6 +148,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         {"格候选集": ge_cands, "说明": "多候选并列，非唯一格",
          "宝法后查": bao_selection.inspect(month, prof["positions"]),
          "从格条件": {name: item["因"] for name, item in cong["从格三态"].items()},
+         "从格检索状态": cong["从格三态"], "根局并见": cong["根局并见"],
          "格局竞争": ge_conflicts or "未见化气/从格正面冲突"},
         "月令本气 + 藏干透出（元有）+ 会局；得局与得垣分算",
         ["格可去留变通（去杀留官/去官留杀）", "成局≠得令（得局失垣）",

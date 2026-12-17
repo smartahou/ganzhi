@@ -46,7 +46,9 @@ class TestCong(unittest.TestCase):
         self.assertTrue(r["无根判定"]["无根"])
         cai = [c for c in r["从格候选"] if c["格"] == "弃命从财格"]
         self.assertTrue(cai, "财旺成势应成从财候选")
-        self.assertEqual(cai[0]["会财"], "财旺成势")
+        self.assertEqual(cai[0]["会财"], "财计数线索（成势未证）")
+        self.assertFalse(cai[0]["成立"])
+        self.assertEqual(cai[0]["实际成从"], "欠定")
 
     def test_cong_sha_huiju_no_zhisha(self):
         # 乙日，巳酉丑金局(官杀)、无透干食伤/印、无根 -> 从杀
@@ -65,15 +67,16 @@ class TestCong(unittest.TestCase):
                          "普通有根命盘不应输出从格破格主凶")
         self.assertEqual(r["从格三态"]["从杀"]["状态"], "不成立")
 
-    def test_siha_cong_with_root_is_popo(self):
+    def test_siha_cong_with_root_is_pending(self):
         # 似从而有根：乙日 巳酉丑会官杀成局、无冲，时支辰藏乙为日主根 ->
-        # 官杀旺而日主有根，方为原文「命逢根气，命殞无猜」之破格主凶候。
+        # 静态根局并见不能证明先从后破。
         r = congrong.cong_ge(ch(["乙巳", "己酉", "乙丑", "庚辰"]))
         self.assertTrue(r["会局"]["会官杀_成局"], "巳酉丑应成会官杀局")
         self.assertFalse(r["无根判定"]["无根"], "辰藏乙应为日主之根")
-        self.assertTrue(any("命逢根气" in p["项"] for p in r["破格项"]),
-                        "似从而有根应输出破格主凶")
-        self.assertEqual(r["从格三态"]["从杀"]["状态"], "破格主凶")
+        self.assertFalse(r["破格项"])
+        self.assertTrue(any(p["格"] == "弃命从杀格" for p in r["根局并见"]))
+        self.assertEqual(r["从格三态"]["从杀"]["状态"], "条件不足")
+        self.assertEqual(r["从格三态"]["从杀"]["实际破格"], "欠定")
 
     def test_cong_sha_broken_huiju_labeled_chengshi(self):
         # 乙日 巳酉丑(会官杀)受亥冲(巳)未成局；官杀3见成势、无透食伤/印。强制无根后，
@@ -85,7 +88,8 @@ class TestCong(unittest.TestCase):
         self.assertTrue(r["会局"]["会官杀存在"])
         sha = [c for c in r["从格候选"] if c["格"] == "弃命从杀格"]
         self.assertTrue(sha)
-        self.assertEqual(sha[0]["会杀"], "官杀成势")
+        self.assertEqual(sha[0]["会杀"], "官杀计数线索（成势未证）")
+        self.assertFalse(sha[0]["成立"])
 
     def test_zhuanwang_yan_shang(self):
         # 丙丁日寅午戌火局全无水

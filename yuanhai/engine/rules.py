@@ -582,17 +582,19 @@ def rule_cong_ge(chart):
         if "制杀" in c:
             extra = "；" + c["制杀"]
         checks.append({"desc": "从格候选：" + c["格"],
-                       "result": "{}；成立候选={}{}；{}".format(cond, c.get("成立"), extra, c["忌喜"]),
+                       "result": "{}；旧结构门槛通过={}{}；实际成从欠定；{}".format(cond, c.get("成立"), extra, c["忌喜"]),
                        "evidence": c["evidence"]})
     for z in res.get("专旺候选", []):
         checks.append({"desc": "专旺候选：" + z["格"], "result": "{}；结构条件={}".format(
             z["局"], z["成立"]), "evidence": z["evidence"]})
     for ge, st in res["从格三态"].items():
-        status = "成局见根，先后欠定" if st["状态"] == "破格主凶" else st["状态"]
+        status = {"成立": "旧结构门槛通过", "不成立": "旧检索门槛未通过"}.get(st["状态"], st["状态"])
         checks.append({"desc": "从格：" + ge, "result": "{}（{}）".format(status, st["因"]),
                        "evidence": "YH-P-078/092（推导）"})
         checks.append({"desc": "会局必要读法：" + ge, "result": st["会局必要读法"],
                        "evidence": "YH-A-023（与 YH-A-029 成势读法对照）"})
+    for p in res.get("根局并见", []):
+        checks.append({"desc": "从格待辨：" + p["格"] + "·" + p["项"], "result": p["判"], "evidence": p["evidence"]})
     for p in res["破格项"]:
         checks.append({"desc": "破格：" + p.get("格", "") + "·" + p["项"], "result": p["判"], "evidence": p["evidence"]})
     for p in res.get("专旺破格项", []):
@@ -606,9 +608,12 @@ def rule_cong_ge(chart):
                if st["状态"] in ("条件不足", "破格主凶")]
     status = ("triggered" if established or res["专旺候选"] else
               "indeterminate" if pending else "not_triggered")
-    concl = "从格/专旺判断：{}。".format("无根" if root["无根"] else "有根")
+    concl = "从格/专旺结构检索：{}；实际成从欠定。".format("无根" if root["无根"] else "有根")
     if established:
         concl += "从格候选：" + "、".join(established) + "。"
+    pending_names = [c["格"] for c in res["从格候选"] if not c["成立"]]
+    if pending_names:
+        concl += "从格候选（待证）：" + "、".join(pending_names) + "。"
     if pending:
         concl += "欠定：" + "、".join(pending) + "。"
     if res.get("专旺候选"):
