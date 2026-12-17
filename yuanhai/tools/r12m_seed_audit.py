@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """R12m: score frozen hypotheses without labels in candidate generation."""
 from collections import Counter
-from yuanhai.engine import paipan, efficacy_hypotheses as hyp, effect_implications as imp
+from yuanhai.engine import paipan, efficacy_hypotheses as hyp, effect_implications as imp, text_effect_evidence as sat
 from yuanhai.tools import r12b_text_effect_audit as old
 
 def evaluate_group(chart,g,claims,negative=()):
@@ -16,14 +16,15 @@ def evaluate_group(chart,g,claims,negative=()):
         misses=[c["ID"] for c in positives if c["ID"] not in hits]
         negative_hits=[c["ID"] for c in negative if selected&set(map(tuple,c["边"]))]
         seeds=hyp.assumptions(g,edges)
-        result=imp.solve(g,seeds,enabled=enabled)
+        clauses,_=sat.compile_claims(g,seeds)
+        clauses.extend(frozenset(((tuple(r["前件"]),False),(tuple(r["后件"]),False))) for r in rules)
+        consistent=sat.satisfiable(clauses)
         # A positive-only seed not hitting a known positive is abstention.
         # A seed that hits a negative projection directly contradicts it.
-        derived={tuple(r["边"]):r["状态"] for r in result["必然边"]}
-        derived_negative=[c["ID"] for c in negative if all(derived.get(tuple(e))=="失效" for e in c["边"])]
+        derived_negative=[c["ID"] for c in negative if consistent and all(not sat.satisfiable(clauses,{tuple(e):True}) for e in c["边"])]
         rows[name]={"种子数":len(edges),"正例命中":hits,"正例未命中":misses,
-                    "负例冲突":negative_hits,"联合强读互斥":result["状态"]=="条件互斥",
-                    "冲突证据":result["冲突证据"],"强读推得负例":derived_negative}
+                    "负例冲突":negative_hits,"联合强读互斥":not consistent,
+                    "强读推得负例":derived_negative}
     return rows
 
 def run():
