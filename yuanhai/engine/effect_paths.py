@@ -74,9 +74,30 @@ def analyze_paths(positions, day_stem=None):
                 elif a['十神'] in ('食神', '伤官'):
                     # Effect on the producer, NOT 食伤 generating the body.
                     add(a, b, '食伤泄身', 'YH-P-013/015 A L279/387/407')
-            if (b['十神'] == '偏官' and a['十神'] != '日主' and a['where'] == b['where'] == 'stem'
+            if (b['十神'] == '偏官' and a['十神'] != '日主'
                     and frozenset((a['stem'], b['stem'])) in HE):
-                add(a, b, '合杀', 'YH-P-020')
+                if a['where'] == b['where'] == 'stem':
+                    add(a, b, '合杀', 'YH-P-020')
+                elif a['where'] == 'hidden' and b['where'] == 'stem':
+                    # Only the three already documented natal scopes.
+                    # The hidden-stem identity alone is not enough: 卯 contains
+                    # only 乙, 子 only 癸; recover the branch from the set of
+                    # hidden stems at that original position (not from qi).
+                    natal = ('年', '月', '日', '时')
+                    members = {n['stem'] for n in nodes
+                               if n['position'] == a['position'] and n['where'] == 'hidden'}
+                    basis = None
+                    if (day_stem == '甲' and a['stem'] == '乙' and b['stem'] == '庚'
+                            and members == {'乙'} and b['position'] in natal):
+                        if a['position'] == '月':
+                            basis = 'YH-P-026 卯月藏乙合庚（限定候选）'
+                        elif a['position'] == '时':
+                            basis = 'YH-P-049 卯时藏乙合庚（评注待校）'
+                    elif (day_stem == '壬' and a['stem'] == '癸' and b['stem'] == '戊'
+                          and a['position'] == '日' and members == {'癸'} and b['position'] in natal):
+                        basis = 'YH-P-020 壬日坐子藏癸合戊（限定候选）'
+                    if basis:
+                        add(a, b, '合杀', basis)
     chains = []
     for a in edges:
         for b in edges:
