@@ -9,7 +9,9 @@ class TestR11u(unittest.TestCase):
         g=phase_effects.phase_graph(c,shishen_profile.build_profile(c))
         es=[e for e in g["潜在关系"] if e["关系"]=="食神克官候选"]
         self.assertEqual(len(es),3)
-        self.assertFalse(any(e["关系"]=="伤官伤官星" for e in g["潜在关系"]))
+        ns={n["id"]:n for n in g["载体"]}
+        self.assertFalse(any(e["关系"]=="伤官伤官星" and ns[e["源"]]["stem"]=="癸" for e in g["潜在关系"]))
+        self.assertTrue(any(e["关系"]=="伤官伤官星" and ns[e["源"]]["stem"]=="壬" for e in g["潜在关系"]))
         self.assertTrue(all(e["作用"]=="待辨" for e in es))
         r=use_roles.inspect(g)
         self.assertEqual(len(r["食神克官异名候选"]),3)
