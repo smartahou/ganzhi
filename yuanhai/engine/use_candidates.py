@@ -158,7 +158,19 @@ def compare(graph, *, strength=None, manifested=None, assumptions=(), adequacy=N
                        "任财条件受阻（假设）" if wealth_capacity == "不能任财" else
                        "局部路径及任财条件均满足（假设）" if local_supported and wealth_capacity == "能任财" else
                        "局部路径满足但任财未证" if local_supported else "欠定")
+    peer_review = []
+    for t in graph.get("比劫扶身分财竞争", []):
+        assist, divide = state(t["扶身边"]), state(t["分财边"])
+        peer_review.append({"比劫载体":t["比劫载体"],
+                            "扶身边":list(key(t["扶身边"])), "分财边":list(key(t["分财边"])),
+                            "扶身状态":assist, "分财状态":divide,
+                            "条件结论":"扶身与分财同时有效（假设）" if assist == divide == "有效" else
+                            "仅扶身有效（假设）" if assist == "有效" and divide == "失效" else
+                            "仅分财有效（假设）" if assist == "失效" and divide == "有效" else
+                            "两边均失效（假设）" if assist == divide == "失效" else "欠定",
+                            "依据":t["依据"]})
     return {"共享假设":actual["假设"],"强弱假设":strength,"俱彰假设":manifested,
+            "比劫双重作用审查":peer_review,
             "任财审查":{"财载体ID":[r["载体"]["id"] for r in wealth_rows],
                        "外部任财假设":wealth_capacity,"任财条件":capacity_state,
                        "局部生财路线支持":local_supported,"综合所检条件":wealth_endpoint,
