@@ -9,6 +9,8 @@ class TestR11v(unittest.TestCase):
         self.assertEqual(r["新增"],7)
         self.assertEqual(r["二值对照"],9)
         self.assertEqual(r["全局覆盖"]["样本"],60)
+        self.assertEqual(r["龙背探索"]["仅正官全藏试读"],{"吻合":3,"样本":3})
+        self.assertEqual(r["龙背探索"]["官杀全藏试读"],{"吻合":1,"样本":3})
         x={v["id"]:v for v in r["逐例"]}
         self.assertFalse(x["R11V-04"]["旧入口命中"])
         self.assertTrue(x["R11V-04"]["新入口命中"])

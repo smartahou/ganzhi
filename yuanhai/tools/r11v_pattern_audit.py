@@ -42,8 +42,11 @@ def run():
             "月藏有六格一律废特格":score(lambda r:r["新入口命中"] and not r["月藏类别"]),
             "月藏同干透六格一律废特格":score(lambda r:r["新入口命中"] and not r["月藏同干透"]),
             "任一读法排除即废特格":score(lambda r:r["新入口命中"] and "该读法排除" not in r["逐读法"].values())}
+    dragon=[r for r in strict if r["格"]=="壬骑龙背格"]
+    dragon_score={k:{"吻合":sum((r["逐读法"][k]!="该读法排除")== (r["标签"]=="取此格") for r in dragon),
+                     "样本":len(dragon)} for k in ("仅正官全藏试读","官杀全藏试读")}
     expanded=a.run(BASE+(("R11v特格对照",PATH),))
-    return {"新增":len(new),"二值对照":len(strict),"模型":models,"逐例":rows,
+    return {"新增":len(new),"二值对照":len(strict),"模型":models,"龙背探索":dragon_score,"逐例":rows,
             "全局覆盖":expanded["总体"],
             "限制":"既见原文的正反例，非盲测。普通格优先为待证假说，不能把格名选择等同吉凶。"}
 if __name__=="__main__":

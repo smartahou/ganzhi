@@ -58,6 +58,8 @@ def inspect(chart):
     dragon=d["ganzhi"]=="壬辰" and (branches.count("辰")>=2 or all(p["branch"]=="寅" for p in other))
     row("壬骑龙背格",dragon,"专篇辰多或年月时皆寅",visible_off,
         SOURCE+" 壬骑龙背格L59/74/82",limit="另有壬日寅等异读；官星忌项不自动定实际破格")
+    row("壬骑龙背格",dragon,"仅正官全藏试读",all_off,SOURCE+" 壬骑龙背格L82/86",
+        hard=True,limit="探索性读法：官星来破是否包括原局藏正官待辨；不将戊杀当正官")
     row("壬骑龙背格",dragon,"官杀全藏试读",all_both,SOURCE+" 壬骑龙背格L82/92",
         hard=True,limit="正例透戊杀，故该宽读仅供反例检验")
     mouse=day=="乙" and h["branch"]=="子"
