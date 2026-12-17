@@ -53,6 +53,10 @@ def inspect(graph, *, strength=None, selected_use=None, assumptions=()):
                 verdict=("护所选印：处理此财克印（条件裁决）" if state(e)=="有效" else
                          "此边不构成伤印（假设）" if state(e)=="失效" else "欠定")
                 guards.append({"作用边":list(key(e)),"状态":state(e),"裁决":verdict,"依据":"YH-P-023/082"})
+            if god in ("正财","偏财") and e["目标"]==selected_use and e["关系"]=="比劫分财":
+                verdict=("护所选财：处理此比劫分夺（条件裁决）" if state(e)=="有效" else
+                         "此边不构成分夺（假设）" if state(e)=="失效" else "欠定")
+                guards.append({"作用边":list(key(e)),"状态":state(e),"裁决":verdict,"依据":"YH-P-016/017/082"})
             if god in ("正财","偏财") and e["源"]==selected_use and e["关系"]=="财生杀":
                 attack=next(a for a in edges if a["源"]==e["目标"] and a["目标"]==body and a["关系"]=="杀攻身")
                 vals=[state(e),state(attack)]
