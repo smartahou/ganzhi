@@ -56,6 +56,23 @@ def run():
             "可确认完整失效标签":0,
             "模型正例命中":{m:sum(r["模型命中"][m] for r in positive) for m in hyp.MODELS},
             "逐例":rows,"限制":"固定A既有电子文本；有旧库重复，非新独立历史命例。正向集合与功能不足单列，不把未标注边当负例。"}
+def library():
+    import json
+    from collections import Counter
+    from yuanhai.tools import r12a_joint_audit as prior,r12d_quality_audit as q,r12e_strength_audit as s
+    from yuanhai.engine import efficacy_limits as lim
+    seen=set(); counts=Counter(); hits=Counter(); total=0; any_hit=0
+    for _,path in prior.BASE+(("R11x",prior.EXTRA),("R12d",q.PATH),("R12e",s.PATH)):
+        for c in json.loads((ROOT/path).read_text(encoding="utf8"))["cases"]:
+            p=c["pillars"]
+            if not all(p) or tuple(p) in seen or (path==q.PATH and not calendar_consistent(p)):
+                continue
+            seen.add(tuple(p)); chart=paipan.build_chart_from_pillars(p);g=old.graph(p)
+            rows=lim.inspect(chart,g); total+=len(rows); any_hit+=bool(rows)
+            counts.update(r["规则"] for r in rows);hits.update({r["规则"] for r in rows})
+    return {"盘数":len(seen),"命中盘":any_hit,"规则实例":total,"分规则实例":dict(counts),"分规则命中盘":dict(hits),
+            "限制":"仅结构适用范围，不输入形象条件，不宣称任何实际效力。"}
+
 if __name__=="__main__":
     import json
-    print(json.dumps(run(),ensure_ascii=False,indent=2))
+    print(json.dumps({"文本":run(),"全库":library()},ensure_ascii=False,indent=2))
