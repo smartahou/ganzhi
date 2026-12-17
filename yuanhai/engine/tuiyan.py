@@ -81,6 +81,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
          "月内时间": r_yl.get("month_depth", {}),
          "分日司权候选": month_command.reading(chart["pillars"][1]["branch"], dm, chart.get("calendar_ctx", {}).get("jie_ctx")),
          "时间层次": temporal_layers.inspect(dm, chart["pillars"][1]["branch"], chart.get("calendar_ctx", {}).get("jie_ctx")),
+         "正官中气例外": temporal_layers.officer_midterm_routes(chart),
          "进退气假说": r_yl.get("seasonal_tendency", []),
          "官星纯杂": r_yl["checks"][2]["result"] if len(r_yl["checks"]) > 2 else ""},
         "月令为提纲：分版本司权候选与实际得令分开，并据藏干透出检索取格锚点",

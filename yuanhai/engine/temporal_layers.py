@@ -94,3 +94,36 @@ def officer_timing(day_stem, branch, positions, ctx=None):
             "实际官杀强弱":"欠定","实际去留":"欠定",
             "依据":"YH-P-049评注（节气深浅与轻重）/ YH-P-001 分日异文",
             "限制":"同干命名匹配不等于载体实际得令；未出现的司令候选不增造十神；十二长生不是力量排序。"}
+
+
+def officer_midterm_routes(chart):
+    """P018/P086: narrow 甲日辛官 example; alternative entry routes.
+    These are textual entry conditions only, not a final 正官格 verdict.
+    """
+    if chart["day_master"]["stem"] != "甲":
+        return {"范围":"不适用（仅甲日辛官原例）","路线":[],"实际成格":"欠定"}
+    pillars=chart["pillars"]
+    month=pillars[1]["branch"]
+    ctx=chart.get("calendar_ctx",{}).get("jie_ctx") or {}
+    depth=month_command.reading(month,"甲",ctx)["月内时间"]
+    mid=ctx.get("zhongqi") or {}
+    after=None
+    if month=="酉" and mid.get("name")=="秋分" and depth.get("状态")=="已计算" and "距中气日数" in depth:
+        delta=depth["距中气日数"]
+        after=True if delta>0 else False if delta<0 else None
+    exposed=[p["position"] for p in pillars if p["position"]!="日" and p["stem"]=="辛"]
+    branches={p["branch"] for p in pillars}
+    hidden=[p["position"] for p in pillars if any(h["stem"]=="辛" for h in p["hidden"])]
+    def row(name,status,conditions):
+        return {"路线":name,"结构条件":status,"仍须核实":conditions}
+    return {"范围":"甲日辛官原例","月支":month,"秋分后":after,
+            "辛透柱":exposed,"辛藏柱":hidden,"巳酉丑全字":set("巳酉丑")<=branches,
+            "路线":[
+                row("酉月秋分后","不匹配" if month!="酉" or after is False else
+                    "结构匹配" if after is True else "时刻欠定",["官实际得令及成格","身旺及护用"]),
+                row("辛未透而巳酉丑全字","结构匹配" if not exposed and set("巳酉丑")<=branches else "不匹配",
+                    ["金局实际成局","官实际可用","身旺及护用"]),
+                row("年时透辛且地支有官格","待证地支官格" if any(x in exposed for x in ("年","时")) else "不匹配",
+                    ["地支实际官格（不能仅以藏辛代替）","身旺及护用"])
+            ],"实际成格":"欠定","依据":"YH-P-018/086 A L513/515；M卷三 L16–23",
+            "限制":"后两路线不以秋分后为必要条件；结构匹配并不证明官格已成立；秋分交点原文未明。"}
