@@ -29,7 +29,7 @@ class TestR11q(unittest.TestCase):
         x=next(v for v in r.inspect(g,selected_use=o["载体"]["id"],assumptions=assumptions)["逐载体"] if v["是否指定为用"])
         self.assertEqual(x["护用结论"],"所检伤害未成立（条件范围）")
         self.assertEqual(x["实际可用"],"欠定")
-        g=graph("辛丑 丁酉 丁巳 丁未")
+        g=graph("辛酉 丁酉 甲子 己巳")
         x=next(v for v in r.inspect(g)["逐载体"] if v["局部证据"]=="无所检结构伤害边")
         self.assertEqual(x["护用结论"],"未选用，不裁护用")
 
