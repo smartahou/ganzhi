@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 """R12m: score frozen hypotheses without labels in candidate generation."""
-from collections import Counter
 from yuanhai.engine import paipan, efficacy_hypotheses as hyp, effect_implications as imp, text_effect_evidence as sat
 from yuanhai.tools import r12b_text_effect_audit as old
 
@@ -9,7 +8,8 @@ def evaluate_group(chart,g,claims,negative=()):
     positives=[c for c in claims if c["量词"]=="至少一边有效"]
     rows={}
     rules=imp.inspect(g)
-    enabled=[r["ID"] for r in rules]
+    observed,_=sat.compile_claims(g,claims)
+    negative_cs,_=sat.compile_claims(g,negative)
     for name,edges in predictions.items():
         selected=set(edges)
         hits=[c["ID"] for c in positives if selected&set(map(tuple,c["边"]))]
@@ -24,7 +24,9 @@ def evaluate_group(chart,g,claims,negative=()):
         derived_negative=[c["ID"] for c in negative if consistent and all(not sat.satisfiable(clauses,{tuple(e):True}) for e in c["边"])]
         rows[name]={"种子数":len(edges),"正例命中":hits,"正例未命中":misses,
                     "负例冲突":negative_hits,"联合强读互斥":not consistent,
-                    "强读推得负例":derived_negative}
+                    "强读推得负例":derived_negative,
+                    "与正例不相容":not sat.satisfiable(clauses+observed),
+                    "与含强读负例不相容":not sat.satisfiable(clauses+observed+negative_cs)}
     return rows
 
 def run():
@@ -52,6 +54,8 @@ def run():
                    "负例冲突":sum(len(r["负例冲突"]) for r in rs),
                    "强读互斥盘":sum(r["联合强读互斥"] for r in rs),
                    "强读推得负例":sum(len(r["强读推得负例"]) for r in rs),
+                   "与正例不相容盘":sum(r["与正例不相容"] for r in rs),
+                   "与含强读负例不相容盘":sum(r["与含强读负例不相容"] for r in rs),
                    "未命中ID":[i for r in rs for i in r["正例未命中"]]}
     return {"阶段盘":len(rows),"模型":scores,"逐盘":rows,
             "限制":"开发文本正例召回与单个强读负例敏感性；未标注种子不算正确，不能计算精确率。规则先冻结再执行，不是独立盲测。"}
