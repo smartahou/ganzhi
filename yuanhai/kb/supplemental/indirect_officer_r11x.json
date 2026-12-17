@@ -1,0 +1,229 @@
+{
+  "description": "R11x 专篇电子本开发对照，不是盲测。14组形式合法，尚未与旧60例完整去重；1组专篇日干冲突保留待校。不得把命名格、路径效力、贵贱混为标签。",
+  "cases": [
+    {
+      "id": "R11X-01",
+      "name": "乔丞相",
+      "pillars": [
+        "丙子",
+        "丁酉",
+        "庚午",
+        "丙子"
+      ],
+      "route": "FT-G",
+      "locator": "飞天L67",
+      "note": "专篇明取；明透丁且原局午，反证遇填实一律否格；不反证条件减分。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-029/",
+      "line": 67,
+      "layer": "电子转录及原有评注，待影印"
+    },
+    {
+      "id": "R11X-02",
+      "name": "蔡贵妃",
+      "pillars": [
+        "己未",
+        "丙子",
+        "庚子",
+        "丙子"
+      ],
+      "route": "FT-G",
+      "locator": "飞天L74",
+      "note": "专篇例；未为有利字。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-029/",
+      "line": 74,
+      "layer": "电子转录及原有评注，待影印"
+    },
+    {
+      "id": "R11X-03",
+      "name": "正使",
+      "pillars": [
+        "壬子",
+        "壬子",
+        "壬子",
+        "壬寅"
+      ],
+      "route": "FT-R",
+      "locator": "飞天L82",
+      "note": "专篇明取；有寅。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-029/",
+      "line": 82,
+      "layer": "电子转录及原有评注，待影印"
+    },
+    {
+      "id": "R11X-04",
+      "name": "气贫",
+      "pillars": [
+        "壬子",
+        "壬子",
+        "壬子",
+        "丙午"
+      ],
+      "route": "FT-R",
+      "locator": "飞天L90",
+      "note": "专篇负向例，实际评价指午时重官；不是否定入口。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-029/",
+      "line": 90,
+      "layer": "电子转录及原有评注，待影印"
+    },
+    {
+      "id": "R11X-05",
+      "name": "梁丞相",
+      "pillars": [
+        "丁未",
+        "癸卯",
+        "癸亥",
+        "癸亥"
+      ],
+      "route": "FT-Q",
+      "locator": "飞天L112",
+      "note": "专篇明取，无申酉丑；反证有利字普遍必要。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-029/",
+      "line": 112,
+      "layer": "电子转录及原有评注，待影印"
+    },
+    {
+      "id": "R11X-06",
+      "name": "曹郎中",
+      "pillars": [
+        "壬申",
+        "辛亥",
+        "癸亥",
+        "壬子"
+      ],
+      "route": "FT-Q",
+      "locator": "飞天L119",
+      "note": "专篇明取，有申。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-029/",
+      "line": 119,
+      "layer": "电子转录及原有评注，待影印"
+    },
+    {
+      "id": "R11X-07",
+      "name": "施判院",
+      "pillars": [
+        "辛酉",
+        "癸巳",
+        "乙巳",
+        "辛巳"
+      ],
+      "route": null,
+      "locator": "倒冲L100",
+      "note": "四柱形式合法但乙日与专篇丁日相冲突；不擅改，不作为入口正例。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-030/",
+      "line": 100,
+      "layer": "电子转录及原有评注，待影印"
+    },
+    {
+      "id": "R11X-08",
+      "name": "岳总管",
+      "pillars": [
+        "辛巳",
+        "甲午",
+        "丁未",
+        "乙巳"
+      ],
+      "route": "DC-D",
+      "locator": "倒冲L108",
+      "note": "专篇明取。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-030/",
+      "line": 108,
+      "layer": "电子转录及原有评注，待影印"
+    },
+    {
+      "id": "R11X-09",
+      "name": "赵知府",
+      "pillars": [
+        "丙寅",
+        "壬辰",
+        "甲子",
+        "甲子"
+      ],
+      "route": "YY-J",
+      "locator": "子遥L67",
+      "note": "专篇正例。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-034/",
+      "line": 67,
+      "layer": "电子转录及原有评注，待影印"
+    },
+    {
+      "id": "R11X-10",
+      "name": "平常人",
+      "pillars": [
+        "己丑",
+        "甲戌",
+        "甲子",
+        "甲子"
+      ],
+      "route": "YY-J",
+      "locator": "子遥L75/78",
+      "note": "专篇明确子丑绊住，路径负例。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-034/",
+      "line": 75,
+      "layer": "电子转录及原有评注，待影印"
+    },
+    {
+      "id": "R11X-11",
+      "name": "章统制",
+      "pillars": [
+        "辛丑",
+        "辛丑",
+        "辛丑",
+        "庚寅"
+      ],
+      "route": "YY-X",
+      "locator": "丑遥L67",
+      "note": "专篇明取，无申酉；反证有利字普遍必要。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-035/",
+      "line": 67,
+      "layer": "电子转录及原有评注，待影印"
+    },
+    {
+      "id": "R11X-12",
+      "name": "叶侍郎",
+      "pillars": [
+        "乙丑",
+        "己丑",
+        "癸丑",
+        "乙卯"
+      ],
+      "route": "YY-Q",
+      "locator": "丑遥L74",
+      "note": "专篇明取，有己透，明本忌己；非一律否格。无申酉。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-035/",
+      "line": 74,
+      "layer": "电子转录及原有评注，待影印"
+    },
+    {
+      "id": "R11X-13",
+      "name": "节度使",
+      "pillars": [
+        "己未",
+        "辛未",
+        "癸亥",
+        "甲寅"
+      ],
+      "route": "XH-Q",
+      "locator": "刑合L67",
+      "note": "专篇例，年干己，喜忌篇岁月忌己；并列读法。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-040/",
+      "line": 67,
+      "layer": "电子转录及原有评注，待影印"
+    },
+    {
+      "id": "R11X-14",
+      "name": "陈侍郎",
+      "pillars": [
+        "甲戌",
+        "甲戌",
+        "癸酉",
+        "甲寅"
+      ],
+      "route": "XH-Q",
+      "locator": "刑合L75",
+      "note": "专篇例；寅本位藏戊。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-040/",
+      "line": 75,
+      "layer": "电子转录及原有评注，待影印"
+    }
+  ]
+}
