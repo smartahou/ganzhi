@@ -99,7 +99,7 @@ def run():
 def incomplete_blade():
     """A L752: missing hour, exact named natal 庚 and 卯藏乙; no fabricated hour."""
     raw=(ROOT.parent/"research/原典库/渊海子平.txt").read_text(encoding="utf8").splitlines()
-    assert "其杀不能伤身" in raw[751]
+    assert "则杀不能伤身" in raw[751]
     stems="甲乙丙丁戊己庚辛壬癸"
     branches="子丑寅卯辰巳午未申酉戌亥"
     rows=[]
@@ -111,7 +111,7 @@ def incomplete_blade():
         attack=select(g,"杀攻身",lambda s,t:s["position"]=="年" and s["stem"]=="庚" and s["where"]=="stem"
                       and t["十神"]=="日主")
         claims=[claim("L752-合","固定A L752 卯中乙木配合",comb),
-                claim("L752-攻","固定A L752 其杀不能伤身（限定年庚读法）",attack,"全部边失效")]
+                claim("L752-攻","固定A L752 则杀不能伤身（限定年庚读法）",attack,"全部边失效")]
         result=ev.analyze(g,claims)
         rows.append({"假设时柱":h,"效力":result})
     return {"假设时柱数":len(rows),"两条限定边均可复现":sum(len(r["效力"]["必然边"])==2 for r in rows),
