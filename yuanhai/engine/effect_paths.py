@@ -13,6 +13,7 @@ RULES = (
     ('杀生印', ('偏官',), ('正印', '偏印'), 'YH-P-019/023'),
     ('财生官', ('正财', '偏财'), ('正官',), 'YH-P-062'),
     ('官生印', ('正官',), ('正印', '偏印'), 'YH-P-062'),
+    ('比劫分财', ('比肩', '劫财'), ('正财', '偏财'), 'YH-P-016/017/025'),
 )
 HE = {frozenset(p) for p in ('甲己', '乙庚', '丙辛', '丁壬', '戊癸')}
 # The shared middle occurrence is required, not just the same ten-god name.
@@ -53,6 +54,8 @@ def analyze_paths(positions, day_stem=None):
             if b['十神'] == '日主':
                 if a['十神'] in ('正印', '偏印'):
                     add(a, b, '印生身', 'YH-P-062')
+                elif a['十神'] in ('比肩', '劫财'):
+                    add(a, b, '比劫助身', 'YH-P-064/068')
                 elif a['十神'] == '偏官':
                     add(a, b, '杀攻身', 'YH-P-062')
             if (b['十神'] == '偏官' and a['十神'] != '日主' and a['where'] == b['where'] == 'stem'
@@ -80,6 +83,16 @@ def analyze_paths(positions, day_stem=None):
         for edge in edges:
             if edge['关系'] == template[0]:
                 extend([edge['源'], edge['目标']], template[1:])
+    # Two functions of the same peer occurrence; neither cancels the other.
+    peer_tradeoffs = []
+    for a in edges:
+        if a['关系'] != '比劫助身':
+            continue
+        for b in edges:
+            if b['关系'] == '比劫分财' and b['源'] == a['源']:
+                peer_tradeoffs.append({'比劫载体': a['源'], '扶身边': a, '分财边': b,
+                                      '作用': '欠定', '依据': 'YH-P-016/025/064/068'})
     return {'载体': nodes, '潜在关系': edges, '竞争路径': chains,
+            '比劫扶身分财竞争': peer_tradeoffs,
             '传递路径': transmission,
             '限制': '未裁月令、旺衰、距离、合化、作用优先级；不以边或路径数量判成败'}
