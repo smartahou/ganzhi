@@ -19,7 +19,7 @@ def find(g,rel,a,b):
 
 class TestR10s(unittest.TestCase):
     def test_source_layer_and_unique_inputs(self):
-        cases=load("kb/cases/control_evidence_r10s.json")
+        cases=load("kb/supplemental/control_evidence_r10s.json")
         old={tuple(c["pillars"]) for c in load("kb/cases/cases.json")+load("holdout/r9k_context_cases.json")}
         self.assertEqual(len(cases),7)
         self.assertEqual(len({tuple(c["pillars"]) for c in cases}),7)
@@ -29,7 +29,7 @@ class TestR10s(unittest.TestCase):
             self.assertTrue(build(c["pillars"])["载体"])
 
     def test_three_control_contexts(self):
-        c={x["id"]:x for x in load("kb/cases/control_evidence_r10s.json")}
+        c={x["id"]:x for x in load("kb/supplemental/control_evidence_r10s.json")}
         for i,a,b in [("01",("年","己"),("月","壬")),
                       ("06",("月","丙"),("时","辛")),
                       ("07",("年","庚"),("时","甲"))]:
