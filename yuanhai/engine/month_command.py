@@ -10,6 +10,8 @@ A = {"酉": (("庚",7),("辛",8))}
 # repairs for other months, no stretching to astronomical month length.
 B = {
     "寅": (("戊",7),("丙",7),("甲",16)),
+    # M2 L512–514: 阳木初旬、阴木中下两旬；旬按名义十日。
+    "卯": (("甲",10),("乙",20)),
     "辰": (("乙",9),("癸",3),("戊",18)),
     "巳": (("庚",9),("丙",16),("戊",5)),
     "未": (("丁",9),("乙",3),("己",18)),
@@ -83,3 +85,24 @@ def reading(branch, day_stem, ctx=None):
             "跨读法比较":"冲突" if len(candidates)>1 else "候选一致（非定论）" if len(candidates)==1 and all(x["候选干"] for x in rows) else "证据不足",
             "二至条件":solstice,"实际司令":"欠定","实际得令":"欠定",
             "限制":"以真实节后连续日数、半开区间作研究假设；余日按名义30日补足，不拉伸、不跨节补齐。未编全表，不因非藏干删除候选，不以候选改取格或旺衰。"}
+
+
+def membership_audit():
+    """Compare names in the two implemented nominal readings to branch members.
+    Durations are table coverage, not physical strength or empirical frequencies.
+    """
+    rows=[]
+    for name,table in (("A",A),("B",B)):
+        for branch,seq in table.items():
+            members=set(canggan.members_of(branch))
+            named={g for g,d in seq}
+            rows.append({"读法":name,"月支":branch,"藏干":sorted(members),
+                         "分日干":sorted(named),
+                         "分日有而月藏无":sorted(named-members),
+                         "月藏有而分日未列":sorted(members-named),
+                         "名义总日数":sum(d for g,d in seq),
+                         "分日非藏名义日数":sum(d for g,d in seq if g not in members)})
+    return {"逐月读法":rows,"含非藏干的月读法数":sum(bool(x["分日有而月藏无"]) for x in rows),
+            "性质":"已实现的分日读法对照，不代表全书十二月定本或实际气的比例",
+            "同一时段多气用事":"欠定",
+            "依据":"M2卷一L496–535；A本L66/83；M2 L579"}
