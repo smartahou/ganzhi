@@ -42,7 +42,7 @@ class TestR10n(unittest.TestCase):
     def test_print_restraint_has_distinct_output_consequences(self):
         g,s=fixture()
         rows=[r for r in s["上游制约"] if effect_counterfactual.key(r["上游关系"])==(0,3,"印制伤官")]
-        self.assertEqual({r["下游关系"]["关系"] for r in rows},{"伤官伤官星","伤官生财"})
+        self.assertEqual({r["下游关系"]["关系"] for r in rows},{"伤官伤官星","伤官生财","食伤泄身"})
         self.assertTrue(all("不证明" in r["限制"] for r in rows))
 
     def test_single_edge_scenario_never_disables_print(self):
