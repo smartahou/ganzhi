@@ -5,6 +5,7 @@ These are deliberately narrow route tests, not all possible uses of a god.
 A failed guard excludes the specified intact route, not a carrier or a whole chart.
 """
 from .effect_counterfactual import evaluate, key
+from . import print_rescue
 
 WEALTH = ("正财","偏财")
 PRINT = ("正印","偏印")
@@ -209,6 +210,7 @@ def compare(graph, *, strength=None, manifested=None, assumptions=(), adequacy=N
                                    "限制":"须另证此官为用；两边状态独立，不推断因果、轻重或全局成格"})
     return {"共享假设":actual["假设"],"强弱假设":strength,"俱彰假设":manifested,
             "官护用路径":officer_guards,
+            "比劫护印":print_rescue.inspect(graph,assumptions),
             "比劫双重作用审查":peer_review,
             "任财审查":{"财载体ID":[r["载体"]["id"] for r in wealth_rows],
                        "外部任财假设":wealth_capacity,"任财条件":capacity_state,
