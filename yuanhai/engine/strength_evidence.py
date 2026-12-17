@@ -35,6 +35,20 @@ def inspect(chart):
                   for g in hj["三合"]+hj["三会"] if n["支"] in g["支"]]
         roots.append({**n, "同干": n["干"] == dm, "冲对象": clashes, "所属全字会局": groups,
                       "依托效力": "欠定"})
+    # R10f: alternative root definitions are explicitly diagnostic, not
+    # competing production verdicts. A clash flag is not a failed root.
+    root_views = []
+    for exact in (False, True):
+        for omit_clashed in (False, True):
+            selected = [r["id"] for r in roots if (not exact or r["同干"])
+                        and (not omit_clashed or not r["冲对象"])]
+            root_views.append({"认根范围": "仅同干" if exact else "同五行全藏",
+                               "冲处理": "假设排除有结构冲对的根" if omit_clashed else "保留结构根",
+                               "根载体ID": selected, "计数": len(selected),
+                               "性质": "反事实口径，不裁实际依托"})
+    for r in roots:
+        r["日干在该支长生"] = changsheng.stage(dm, r["支"])[0]
+        r["根干在该支长生"] = changsheng.stage(r["干"], r["支"])[0]
     # Keep physical occurrence IDs. A same-element neighbour is not a proof
     # that qi is available, and a potential restrainer does not erase a node.
     support = []
@@ -66,6 +80,7 @@ def inspect(chart):
                      "得令效力": "欠定"},
             "得地": {"根载体": roots, "全藏无根": not roots,
                      "无本气根": not any(r["位"] == "本气" for r in roots),
+                     "认根口径对照": root_views,
                      "注意": "冲或会局线索不自动删除根；同干和同五行不混同"},
             "得助": {"生扶载体": support, "注意": "柱距是位置事实，不是衰减系数；克合共见不等于有效"},
             "约束": ["YH-P-064 四柱无根，得时为旺；日干无气，遇劫为强。",
