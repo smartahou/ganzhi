@@ -5,6 +5,8 @@ These are textual mechanisms, never additional natal stems or ordinary
 effective interaction edges. Thresholds for 多 are explicit trial readings.
 """
 from collections import Counter
+from itertools import combinations
+from . import canggan
 
 M = "识典 SDZJ0626 卷五"
 E = "常先电子本卷二"
@@ -45,8 +47,9 @@ def inspect_pillars(pillars, dayun=None, liunian=None):
                     pos+"支"+p[1] for pos,p in items if p[1] in zhi]
             real_target=both("",target or "")
             real_off=both(off,"")
+            hidden_off=[pos+"藏"+off for pos,p in items if off in canggan.members_of(p[1])]
             return {"条文阻碍":both("",block), "忌项结构":both(ts,tb),
-                    "明见目标支":real_target, "明透目标官":real_off,
+                    "明见目标支":real_target, "明透目标官":real_off, "实藏目标官":hidden_off,
                     "有利字结构":both("",fav), "同柱干支并见": [
                         pos+p for pos,p in items if p[0] in ts and p[1] in tb],
                     "目标官及目标支均见":bool(real_target and real_off)}
@@ -65,7 +68,14 @@ def inspect_pillars(pillars, dayun=None, liunian=None):
                     "原局":initial,"岁运":phases,"依据":evidence,
                     "条文路径状态":"该读法有明示阻碍" if initial["条文阻碍"] else "未检出所列阻碍",
                     "实际成破":"欠定","实际作用":"欠定","虚目标不入原局":True})
-    return {"路线":out,"实际唯一格":"欠定",
+    competition=[]
+    for a,b in combinations(out,2):
+        shared=sorted(set(a["来源支"]) & set(b["来源支"]))
+        same=a["目标正官干"]==b["目标正官干"]
+        competition.append({"路线":[a["规则"],b["规则"]],"共用真实来源":shared,
+                            "同目标官":same,"目标官计数不可叠加":same,
+                            "实际取舍":"欠定"})
+    return {"路线":out,"路线并见":competition,"实际唯一格":"欠定",
             "限制":"虚位不生成真实藏干、根气或生克边；忌项只定位，不由单字断减分，未见阻碍不等于有效。岁运不改变原局入口。"}
 
 def inspect(chart, dayun=None, liunian=None):
