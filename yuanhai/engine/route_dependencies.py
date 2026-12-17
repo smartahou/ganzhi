@@ -52,8 +52,7 @@ def minimum(clauses):
     """Exact shortest certificate for conjunction of disjunctions.
     
     Each atom has variable identity a[:-1] and a required value a[-1].
-    Deduplicate and detect contradictory requirements. Ties choose stable
-    repr order, not a preferred theory. No cutoff or assumed probabilities.
+    Deduplicate and detect contradictory requirements. Deterministic traversal chooses one shortest certificate, not a preferred theory. No cutoff or assumed probabilities.
     """
     if clauses is None:
         return None
