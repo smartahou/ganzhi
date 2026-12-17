@@ -10,13 +10,17 @@ WEALTH = ("正财","偏财")
 PRINT = ("正印","偏印")
 
 
-def compare(graph, *, strength=None, manifested=None, assumptions=()):
+def compare(graph, *, strength=None, manifested=None, assumptions=(), adequacy=None):
     if strength not in (None,"身旺","身弱"):
         raise ValueError("invalid strength")
     if manifested is not None and type(manifested) is not bool:
         raise ValueError("manifested must be bool or None")
     nodes={n["id"]:n for n in graph["载体"]}
     edges=graph["潜在关系"]
+    adequacy={} if adequacy is None else dict(adequacy)
+    for i,s in adequacy.items():
+        if type(i) is not int or i not in nodes or nodes[i]["十神"]!="偏官" or s not in ("无有效制伏","有制但不足","得宜","太过"):
+            raise ValueError("invalid per-killer adequacy assumption")
     body=next(n["id"] for n in nodes.values() if n["十神"]=="日主")
     assumptions=list(assumptions)
     actual=evaluate(graph,assumptions)
@@ -33,6 +37,10 @@ def compare(graph, *, strength=None, manifested=None, assumptions=()):
             result="受阻" if all(v=="有效" for v in vals) else "满足" if "失效" in vals else "欠定"
         return {"条件":name,"边":[list(key(e)) for e in es],"逐边状态":vals,
                 "要求":"全部有效" if expect else "不得全部有效","状态":result,"依据":basis}
+
+    def predicate(name, actual, expected, basis):
+        return {"条件":name,"边":[],"逐边状态":[],"要求":expected,"假设":actual,
+                "状态":"欠定" if actual is None else "满足" if actual==expected else "受阻", "依据":basis}
 
     def route(name, clauses):
         failed=[c for c in clauses if c["状态"]=="受阻"]
@@ -69,17 +77,73 @@ def compare(graph, *, strength=None, manifested=None, assumptions=()):
                 if e["目标"]==i and e["关系"] in ("食神生财","伤官生财"):
                     paths.append(route(e["关系"]+"且所检党杀路径不贯通",
                                        [clause([e],True,"该来源有效生此财",e["依据"])]+guards))
+        elif god=="正官":
+            guards=[clause([e],False,"此官不受有效伤官之伤","YH-P-013/082")
+                    for e in edges if e["目标"]==i and e["关系"]=="伤官伤官星"]
+            for e in edges:
+                if e["目标"]==i and e["关系"]=="财生官":
+                    paths.append(route("财生官且此官不受伤",
+                                       [clause([e],True,"该财有效生此官","YH-P-057")]+guards))
+                if e["源"]==i and e["关系"]=="官生印":
+                    for b in edges:
+                        if b["源"]==e["目标"] and b["目标"]==body and b["关系"]=="印生身":
+                            protect=[clause([f],False,"此印不受有效财克","YH-P-023/082")
+                                     for f in edges if f["目标"]==e["目标"] and f["关系"]=="财克印"]
+                            paths.append(route("官印生身且官印所检无伤",
+                                [clause([e,b],True,"官印生身贯通","YH-P-062")]+guards+protect))
+        elif god=="偏官":
+            controls=[e for e in edges if e["目标"]==i and e["关系"]=="食伤制杀"]
+            # Adequacy is aggregate for this killer, not attributed to a single food edge.
+            for e in controls:
+                paths.append(route("食伤制杀且此杀制伏得宜",
+                    [clause([e],True,"该食伤有效制此杀","YH-P-020"),
+                     predicate("此杀制伏总轻重",adequacy.get(i),"得宜","YH-P-019/020")]))
+            for e in edges:
+                if e["目标"]==i and e["关系"]=="合杀":
+                    attack=next(a for a in edges if a["源"]==i and a["目标"]==body and a["关系"]=="杀攻身")
+                    paths.append(route("身旺合杀且该杀不攻身",
+                        [predicate("身旺假设",strength,"身旺","YH-P-020"),
+                         clause([e],True,"具体合杀有效","YH-P-020"),
+                         clause([attack],False,"该杀不攻身","YH-P-026")]))
+                if e["源"]==i and e["关系"]=="杀生印":
+                    for b in edges:
+                        if b["源"]==e["目标"] and b["目标"]==body and b["关系"]=="印生身":
+                            protect=[clause([f],False,"此印不受有效财克","YH-P-023/082")
+                                     for f in edges if f["目标"]==e["目标"] and f["关系"]=="财克印"]
+                            paths.append(route("杀印生身且所检印不破",
+                                [clause([e,b],True,"杀印生身贯通","YH-P-057/064")]+protect))
+        elif god in ("食神","伤官"):
+            relation="食神生财" if god=="食神" else "伤官生财"
+            guards=([clause([e],False,"此食不受有效夺食","YH-P-015/024/082")
+                     for e in edges if e["目标"]==i and e["关系"]=="偏印夺食"]
+                    if god=="食神" else
+                    [clause([e],False,"此伤官不形成有效伤官星","YH-P-013/016")
+                     for e in edges if e["源"]==i and e["关系"]=="伤官伤官星"])
+            for e in edges:
+                if e["源"]==i and e["关系"]==relation:
+                    paths.append(route(relation+"（所检无伤）",
+                        [predicate("身旺假设",strength,"身旺","YH-P-015" if god=="食神" else "YH-P-013"),
+                         clause([e],True,"此食伤有效生该财",e["依据"])]+guards))
+            # This is only the narrow intact-route reading; food/伤官 may
+            # have other functions (including control) and alternate text readings.
         else:
             continue
         states_in=[p["状态"] for p in paths]
         summary=("未涵盖其取用方式" if not paths else
                  "至少一条所检条件满足" if "所检条件满足" in states_in else
                  "全部所检路线受阻" if all(x=="局部受阻" for x in states_in) else "待证")
-        family="财" if god in WEALTH else "印"
+        family="财" if god in WEALTH else "印" if god in PRINT else {"正官":"官","偏官":"杀","食神":"食神","伤官":"伤官"}[god]
         rows.append({"载体":n,"族":family,"所检路线":paths,"局部汇总":summary,
                      "玄机赋取舍":("符合该分支" if family==selected else "不符合该分支")
-                                      if selected else "未裁"})
+                                      if selected and family in ("财","印") else "未裁"})
+    families={f:{"载体ID":[r["载体"]["id"] for r in rows if r["族"]==f],
+                 "月令锚点ID":[r["载体"]["id"] for r in rows if r["族"]==f and r["载体"]["position"]=="月" and r["载体"]["where"]=="hidden"],
+                 "满足路线数":sum(p["状态"]=="所检条件满足" for r in rows if r["族"]==f for p in r["所检路线"]),
+                 "待证路线数":sum(p["状态"]=="待证" for r in rows if r["族"]==f for p in r["所检路线"]),
+                 "受阻路线数":sum(p["状态"]=="局部受阻" for r in rows if r["族"]==f for p in r["所检路线"])}
+              for f in ("官","杀","财","印","食神","伤官")}
     return {"共享假设":actual["假设"],"强弱假设":strength,"俱彰假设":manifested,
+            "逐杀轻重假设":adequacy,"六格路线汇总":families,
             "三类结构俱见":has_triad,"玄机赋限定取舍":selected,"逐载体比较":rows,
             "实际用神":"欠定",
-            "限制":"只检印生身/食伤生财及已建模的财破印、财党杀；未覆盖财劫、其他格局、控制轻重及救应。全部所检路线受阻不是该载体无用；玄机赋取舍仅限俱彰外部假设，不推广为身旺皆用财。"}
+            "限制":"六格均有窄域路线检索，未覆盖全部取法、财劫及救应；七杀轻重须独立假设。月令锚点仅结构，路线计数非力量或排序；全部所检路线受阻不是该载体无用。玄机赋仅比较财印，不排除其他格。"}
