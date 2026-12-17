@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """R11d: fixed intact-route guard audit, not autonomous case prediction."""
 import unittest
-from yuanhai.engine import effect_paths, use_candidates, paipan, shishen_profile, phase_effects
+from yuanhai.engine import effect_paths, use_candidates, use_arbitration, paipan, shishen_profile, phase_effects
 from yuanhai.tests.test_r9p import a, row, node
 
 def graph(p,dayun=None,year=None):
@@ -25,6 +25,10 @@ class TestR11d(unittest.TestCase):
             self.assertEqual(row(r,0)["局部汇总"],expected)
             self.assertEqual(row(r,1)["局部汇总"],"待证")
             self.assertEqual(r["实际用神"],"欠定")
+            g0=use_arbitration.inspect(g,selected_use=0,assumptions=aa)
+            self.assertEqual(len(g0["护用局部裁决"]),1)
+            self.assertEqual(g0["护用局部裁决"][0]["作用边"],[3,0,"比劫分财"])
+            self.assertEqual(g0["护用局部裁决"][0]["状态"],state or "欠定")
     
     def test_c013_food_damage_guard(self):
         g=graph("甲戌 丙寅 甲戌 壬申")
