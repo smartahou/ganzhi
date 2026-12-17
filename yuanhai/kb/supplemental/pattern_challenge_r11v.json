@@ -1,0 +1,117 @@
+{
+  "description": "R11v 冻结对照；电子评注本及内十八格专篇。喜忌篇增注与神峰通考共享文字，非独立见证，未校刻本。仅评估渊海电子版本内的文本复现，不引入神峰外部规则。",
+  "cases": [
+    {
+      "id": "R11V-01",
+      "pillars": [
+        "甲子",
+        "丙子",
+        "癸丑",
+        "壬子"
+      ],
+      "pattern": "归禄格",
+      "label": "取此格",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "L132",
+      "anchor": "聚福归禄",
+      "note": "张都统例；日丑藏己偏官，且子丑六合。",
+      "layer": "评注层（来源待定）"
+    },
+    {
+      "id": "R11V-02",
+      "pillars": [
+        "丙午",
+        "癸巳",
+        "甲子",
+        "丙寅"
+      ],
+      "pattern": "归禄格",
+      "label": "取此格",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-038/",
+      "locator": "L67",
+      "anchor": "王参政",
+      "note": "专篇例；巳藏庚偏官，子午冲。",
+      "layer": "内十八格专篇电子转录（待影印）"
+    },
+    {
+      "id": "R11V-03",
+      "pillars": [
+        "戊寅",
+        "庚申",
+        "壬辰",
+        "甲辰"
+      ],
+      "pattern": "壬骑龙背格",
+      "label": "取此格",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-036/",
+      "locator": "L67",
+      "anchor": "诸葛判院",
+      "note": "专篇例；透戊偏官。",
+      "layer": "内十八格专篇电子转录（待影印）"
+    },
+    {
+      "id": "R11V-04",
+      "pillars": [
+        "壬寅",
+        "壬寅",
+        "壬辰",
+        "壬寅"
+      ],
+      "pattern": "壬骑龙背格",
+      "label": "取此格",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-036/",
+      "locator": "L74",
+      "anchor": "寅多",
+      "note": "专篇明确寅多财例，仅一辰；旧两辰入口遗漏。",
+      "layer": "内十八格专篇电子转录（待影印）"
+    },
+    {
+      "id": "R11V-05",
+      "pillars": [
+        "己未",
+        "壬申",
+        "戊子",
+        "庚申"
+      ],
+      "pattern": "合禄格",
+      "label": "取此格",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "L109",
+      "anchor": "谢丞相",
+      "note": "在戊日庚申时条下的正例，格名按该条标注。",
+      "layer": "评注层（来源待定）"
+    },
+    {
+      "id": "R11V-06",
+      "pillars": [
+        "丙子",
+        "己亥",
+        "戊辰",
+        "庚申"
+      ],
+      "pattern": "合禄格",
+      "label": "有忌未明确否格",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "L113",
+      "anchor": "露了丙字",
+      "note": "受忌语境，不能当明确排除标签。",
+      "layer": "评注层（来源待定）"
+    },
+    {
+      "id": "R11V-07",
+      "pillars": [
+        "己卯",
+        "癸酉",
+        "戊寅",
+        "庚申"
+      ],
+      "pattern": "合禄格",
+      "label": "明确否格",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "L169",
+      "anchor": "作戊日庚申时格不得",
+      "note": "原文另取伤官，指出支冲；年月卯也命中A L1403。",
+      "layer": "评注层（来源待定）"
+    }
+  ]
+}
