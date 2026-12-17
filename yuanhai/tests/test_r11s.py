@@ -34,6 +34,8 @@ class TestR11s(unittest.TestCase):
         self.assertEqual(r["盘数"],39)
         self.assertEqual(sum(r["路线最小缺失分布"].values()),r["路线数"])
         self.assertNotIn("0",r["路线最小缺失分布"])
+        self.assertEqual(sum(r["单事实路线依赖"].values()),r["路线最小缺失分布"]["1"])
+        self.assertEqual(r["按盘最小缺失分布"],{"1":13,"2":24,"3":2})
         self.assertEqual(sum(r["按盘最小缺失分布"].values()),39)
         print("R11S_DEP "+json.dumps({k:v for k,v in r.items() if k!="命例"},ensure_ascii=False))
         print("R11S_CASE "+json.dumps([{"id":v["id"],"最小":v["最小"],"族":v["最短路线族"]} for v in r["命例"]],ensure_ascii=False))
