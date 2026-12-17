@@ -25,7 +25,7 @@ class TestR10w(unittest.TestCase):
         r=t.officer_timing("甲","酉",{"正官":[{"stem":"辛","position":"月","where":"hidden"}]},ctx(8))
         self.assertFalse(r["原局官杀俱见"])
         self.assertEqual([len(x["原局载体"]) for x in r["逐干"]],[0,1])
-        self.assertEqual([x["原局同干存在"] for x in r["版本候选"]],[True,False])
+        self.assertEqual([x["原局同干官杀存在"] for x in r["版本候选"]],[True,False])
     def test_chain(self):
         r=tuiyan.build_chain(["庚申","乙酉","甲子","辛未"],jie_ctx=ctx(8))
         s=next(x["finding"] for x in r["chain"] if x["step"]=="用神·去留")
