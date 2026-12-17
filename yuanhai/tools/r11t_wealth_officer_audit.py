@@ -16,6 +16,10 @@ def features(chart,g,e):
     return {"源透":s["where"]=="stem","目标透":t["where"]=="stem",
             "同柱或相邻":abs(pos[s["position"]]-pos[t["position"]])<=1,
             "源同类藏根":bool(roots(s)),"目标同类藏根":bool(roots(t)),
+            "源另有同类藏根":any(x["id"]!=s["id"] for x in roots(s)),
+            "目标另有同类藏根":any(x["id"]!=t["id"] for x in roots(t)),
+            "源另有同干藏根":any(x["id"]!=s["id"] and x["stem"]==s["stem"] for x in roots(s)),
+            "目标另有同干藏根":any(x["id"]!=t["id"] and x["stem"]==t["stem"] for x in roots(t)),
             "源月支生同":support(s),"目标月支生同":support(t),
             "目标月藏":t["position"]=="月" and t["where"]=="hidden",
             "源无结构分财":not any(x["关系"]=="比劫分财" and x["目标"]==s["id"] for x in g["潜在关系"]),
@@ -48,7 +52,13 @@ def run():
     coverage={k:{"边数":sum(x["特征"][k] for x in rows),
                   "盘数":len({x["id"] for x in rows if x["特征"][k]})}
               for k in rows[0]["特征"]}
-    return {"单事实路线":sum(x["同一事实路线数"] for x in rows),"去重边数":len(rows),
+    scopes={"C-YH-005":"固定A L401 会局印及食伤变化", "C-YH-008":"固定A L661 官印两全",
+            "C-YH-012":"固定A L710 杀印与南方运", "C-YH-014":"固定A L791 官制日刃",
+            "C-YH-021":"M卷三P095 刑合及身弱", "H5-05":"固定A L1024 财重",
+            "R10S-03":"待校眉批 官旺主弱", "R11G-01":"待校评注 春生弱及刃扶身",
+            "X-YH-005":"待校异本 水生木弱语境", "X-YH-006":"待校异本 土虚木旺语境"}
+    assert {x["id"] for x in rows}==set(scopes)
+    return {"文本范围":scopes,"单事实路线":sum(x["同一事实路线数"] for x in rows),"去重边数":len(rows),
             "命例数":len({x["id"] for x in rows}),"特征覆盖":coverage,"逐边":rows,
             "原文角色反例":named,"严格逐边标签数":0,"自主新裁决":0,
             "全局覆盖":baseline["总体"],
