@@ -20,7 +20,7 @@ class TestR10x(unittest.TestCase):
             self.assertEqual(r["实际成格"],"欠定")
 
     def test_full_group_is_alternative_not_actual_formation(self):
-        r=get("己巳 癸酉 甲丑 甲子",ctx(8))
+        r=get("己巳 癸酉 甲子 乙丑",ctx(8))
         self.assertTrue(r["巳酉丑全字"])
         self.assertFalse(r["辛透柱"])
         self.assertEqual(r["路线"][1]["结构条件"],"结构匹配")
