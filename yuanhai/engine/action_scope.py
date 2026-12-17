@@ -73,11 +73,15 @@ def inspect(chart, graph):
     # Distinguish the affected functions of one exact carrier. A structural
     # control edge neither removes its target nor suppresses every outgoing edge.
     downstream = {
-        "偏印夺食": {"食伤制杀": "YH-P-024", "食神生财": "YH-P-024"},
+        "偏印夺食": {"食伤制杀": "YH-P-024", "食神生财": "YH-P-024",
+                    "食伤泄身": "YH-P-015/024（竞争推导）"},
+        "伤官伤官星": {"官克身": "YH-P-013/017（竞争推导）",
+                       "官生印": "YH-P-013/062（竞争推导）"},
         "财克印": {"印生身": "YH-P-023/062", "偏印夺食": "YH-P-023/024/050",
                    "印制伤官": "YH-P-023/055"},
         "印制伤官": {"伤官伤官星": "YH-P-055", "伤官生财": "YH-P-013/055（竞争推导）",
-                     "食伤制杀": "YH-P-020/055（竞争推导）"},
+                     "食伤制杀": "YH-P-020/055（竞争推导）",
+                   "食伤泄身": "YH-P-013/055（竞争推导）"},
     }
     conflicts = []
     for a in edges:

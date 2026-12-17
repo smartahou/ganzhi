@@ -59,6 +59,14 @@ def analyze_paths(positions, day_stem=None):
                     add(a, b, '比劫助身', 'YH-P-064/068')
                 elif a['十神'] == '偏官':
                     add(a, b, '杀攻身', 'YH-P-062')
+                elif a['十神'] == '正官':
+                    add(a, b, '官克身', 'YH-P-017 A L482')
+                elif a['十神'] in ('正财', '偏财'):
+                    # Effect on the body, NOT a reversal of elemental control.
+                    add(a, b, '财耗身', 'YH-P-016/017 A L436/482')
+                elif a['十神'] in ('食神', '伤官'):
+                    # Effect on the producer, NOT 食伤 generating the body.
+                    add(a, b, '食伤泄身', 'YH-P-013/015 A L279/387/407')
             if (b['十神'] == '偏官' and a['十神'] != '日主' and a['where'] == b['where'] == 'stem'
                     and frozenset((a['stem'], b['stem'])) in HE):
                 add(a, b, '合杀', 'YH-P-020')
@@ -71,11 +79,11 @@ def analyze_paths(positions, day_stem=None):
                                '关系': [a['关系'], b['关系']], '作用': '欠定'})
     # Follow exact node IDs, not merely an element or ten-god category.
     transmission = []
-    templates = (('财生官', '官生印', '印生身'), ('财生杀', '杀攻身'))
+    templates = (('财生官', '官生印', '印生身'), ('财生杀', '杀攻身'), ('财生官', '官克身'))
     def extend(path, sequence):
         if not sequence:
             transmission.append({'路径': path, '关系': list(template),
-                                 '依据': 'YH-P-062', '作用': '欠定'})
+                                 '依据': 'YH-P-017 A L482（财官压力路径推导）' if template == ('财生官','官克身') else 'YH-P-062', '作用': '欠定'})
             return
         for edge in edges:
             if edge['关系'] == sequence[0] and edge['源'] == path[-1] and edge['目标'] not in path:
@@ -96,4 +104,4 @@ def analyze_paths(positions, day_stem=None):
     return {'载体': nodes, '潜在关系': edges, '竞争路径': chains,
             '比劫扶身分财竞争': peer_tradeoffs,
             '传递路径': transmission,
-            '限制': '未裁月令、旺衰、距离、合化、作用优先级；不以边或路径数量判成败'}
+            '限制': '未裁月令、旺衰、距离、合化、作用优先级；不以边或路径数量判成败；财耗身、食伤泄身指对日主的作用方向而非五行生克箭头；有效不等于有害'}
