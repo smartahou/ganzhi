@@ -64,8 +64,8 @@ def inspect(chart):
         ("印綬格",rel.SHENG[m["branch_element"]]==d["stem_element"],wealth,"A L1405 无天财")):
         vis=[p["position"]+"干"+p["stem"] for p in others if pred(p["stem_ten_god"])]
         hidden=[p["position"]+"藏"+n["stem"] for p in (y,m,d,h) for n in p["hidden"] if pred(n["ten_god"])]
-        add(name,source+"（透干读法）",entry,vis,["是否兼藏仍待辨"],True)
-        add(name,source+"（全藏读法）",entry,vis+hidden,["官杀是否同论／天财是否兼藏待辨"],True)
+        add(name,source+"（透干读法）",entry,vis,["是否兼藏仍待辨"])
+        add(name,source+"（全藏读法）",entry,vis+hidden,["官杀是否同论／天财是否兼藏待辨"])
     by={}
     for r in rows:
         by.setdefault(r["格"],[]).append(r)
@@ -77,6 +77,7 @@ def inspect(chart):
                         "读法竞争":len(states)>1 or 0<len(active)<len(rs),
                         "有明确字面通过":"所列字面条件通过" in states,
                         "有字面忌项":"入口字面有忌" in states,
+                        "所列读法一致通过":bool(active) and len(active)==len(rs) and states=={"所列字面条件通过"},
                         "实际成破":"欠定"})
     return {"逐条裁决":rows,"格名入口汇总":summary,"实际唯一格":"欠定",
             "限制":"入口及列出的忌项是文本可判条件，不等于实际成格；未命中某句不排除其他原典读法。"}

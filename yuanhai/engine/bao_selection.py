@@ -54,6 +54,22 @@ def inspect(month, positions):
                 a["财的竞争对象"] = {"同一财载体": wealth, "官载体": officers,
                                      "杀载体": killers, "作用": "待辨"}
         anchors.append(a)
+    # Closed-set inference within the literal monthly hidden-stem reading:
+    # if every possible hidden stem maps to the same family, no choice of
+    # hidden stem can change that family. This is not a choice of the stem.
+    categories=sorted({a["六格类别"] for a in anchors})
+    determined=categories[0] if len(categories)==1 and not unclassified else None
+    if determined:
+        verdict="月藏六格类别唯一"
+    elif not categories:
+        verdict="月藏无六格类别"
+    else:
+        verdict="月藏类别不唯一或兼非六格"
+    adjudication={"状态":verdict,"唯一类别":determined,"六格类别集":categories,
+                  "非六格藏干":[a["干"] for a in unclassified],
+                  "实际取格":"欠定","依据":"A L1878/1880/1884/1888",
+                  "限制":"仅封闭的月藏六格分类；不定司令、取用或外格，不排除月藏以外司令异文。"}
     return {"月令六格候选": anchors, "月藏非六格": unclassified,
+            "月藏类别裁决":adjudication,
             "范围": "仅宝法月令读法；不排除外格、会局、从化等其他原文读法",
             "限制": "后查不是取格裁决，不递归循环，不以共存断成格或力量"}
