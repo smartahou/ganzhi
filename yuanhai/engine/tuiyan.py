@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers, use_arbitration, use_candidates, phase_effects, rescue_constraints, print_rescue, blade_control, killer_remedies, print_tradeoff, body_phase_direction, combination_block
+from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers, use_arbitration, use_candidates, phase_effects, rescue_constraints, print_rescue, blade_control, killer_remedies, print_tradeoff, body_phase_direction, combination_block, quality_conditions
 
 
 def _basis(pid, quote):
@@ -132,8 +132,11 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         if hid["stem"] in visible:
             ge_cands.append({"格候选": "月令透干：" + hid["ten_god"], "源": "元有（藏干透出）"})
     for rel in hj["会局关系"]:
-        if rel["成局"]:
-            ge_cands.append({"格候选": "会局：{}（{}，旧无冲口径）".format(rel["关系"], rel["局"]), "源": "三合/三会", "实际成格": "欠定"})
+        if rel["全字齐"]:
+            ge_cands.append({"格候选": "会局：{}（{}，{}）".format(rel["关系"], rel["局"],
+                             "旧无冲口径" if rel["旧无冲口径"] else "有冲竞争待辨"),
+                             "源": "三合/三会", "旧无冲口径": rel["旧无冲口径"],
+                             "实际成格": "欠定"})
     for c in tege.tege_profile(chart)["候选"]:
         ge_cands.append({"格候选": "特格：{}（{}）".format(c["格"], c["结构检索状态"]), "源": c["evidence"], "实际成格": "欠定", "实际破格": "欠定"})
     for c in cong["从格候选"]:
@@ -200,6 +203,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
          "作用路径": path_graph,
          "作用权限": scope,
          "卯刃合杀阻断条件": combination_block.inspect(chart, path_graph, scope),
+         "五行性质阻断候选": quality_conditions.inspect(chart, path_graph),
          "官制日刃": blade_control.inspect(chart, path_graph),
          "作用反事实": effect_counterfactual.inspect(path_graph, scope),
          "制伏轻重": control_balance.inspect(path_graph, scope),

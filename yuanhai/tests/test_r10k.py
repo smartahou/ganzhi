@@ -45,7 +45,10 @@ class TestR10k(unittest.TestCase):
         s=next(x["finding"] for x in tuiyan.build_chain(p.split())["chain"] if x["step"]=="取格候选")
         self.assertTrue(any("申子辰" in x["局"] and not x["旧无冲口径"] for x in s["会局全字候选"]))
         self.assertEqual(s["实际成破"],"欠定")
-        self.assertFalse(any(x["格候选"].startswith("会局：") for x in s["格候选集"]))
+        g=next(x for x in s["格候选集"] if x["格候选"].startswith("会局："))
+        self.assertIn("有冲竞争待辨",g["格候选"])
+        self.assertFalse(g["旧无冲口径"])
+        self.assertEqual(g["实际成格"],"欠定")
 
 if __name__=="__main__":
     unittest.main()
