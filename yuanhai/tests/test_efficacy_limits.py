@@ -70,6 +70,13 @@ class TestEfficacyLimits(unittest.TestCase):
         self.assertEqual(r["模型正例命中"]["结构全有效"],3)
         self.assertTrue(next(x for x in r["逐例"] if x["ID"]=="N-A02")["全藏财载体"])
 
+    def test_negative_projection_sensitivity(self):
+        r=audit.sensitivity()
+        print("R12N_SENSITIVITY",json.dumps({k:v for k,v in r.items() if k!="逐例"},ensure_ascii=False))
+        self.assertEqual(r["强读投影数"],3)
+        self.assertEqual(r["模型冲突"]["结构全有效"],3)
+        self.assertTrue(all(x["类别"]=="假设全部指定边失效（非严格标签）" for x in r["逐例"]))
+
     def test_frozen_library_coverage(self):
         r=audit.library()
         print("R12N_LIBRARY",json.dumps(r,ensure_ascii=False))
