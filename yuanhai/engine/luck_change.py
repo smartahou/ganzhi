@@ -48,8 +48,16 @@ def inspect(chart, profile, dayun=None, year=None):
     for a in anchors:
         group = a["六格类别"]
         if group in ("财", "官", "印", "食神"):
-            add("扶身任用", [a], "扶身", ["原局身弱", "原用得位且旺", "扶身实际有效"],
+            add("扶身任用", [a], "扶身", ["原局身弱", "原用得位且旺", "原用实际合格",
+                "原局不能胜任原用", "扶身实际有效", "后运身健且能任同一原用"],
                 "YH-P-054 崛起", {"原局扶身载体": natal("扶身")})
+        if group in ("财", "官"):
+            # 末兴 describes originally usable 财官 lacking qi, not a
+            # second instance of the weak-body 崛起 mechanism.
+            add("原财官无气逢运", [a], group,
+                ["原局实际以该财官为用", "原用无气", "岁运确实补益原用",
+                 "后运原用具备成用条件"], "YH-P-054 末兴",
+                {"原局同类载体": natal(group), "原局能否任用": "欠定"})
         if group == "官":
             add("财生官", [a], "财", ["正官实际为用", "财生有效且未党杀"],
                 "YH-P-055", {"原局七杀": natal("杀")})
