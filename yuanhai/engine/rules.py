@@ -797,7 +797,7 @@ def rule_heju(chart, extra_zhi=None):
     parts = []
     for s in hj["三合"] + hj["三会"]:
         tail = "旧无冲门槛通过" if s["成局"] else "旧无冲门槛未通过（受破仅旧口径：{}）".format(s["受破"])
-        tail += "；实际成破欠定"
+        tail += "（无冲门槛属推导）；实际成破欠定"
         parts.append("{}{}·{}".format(s["局"], s["五行"], tail))
     if hj["六合"]:
         parts.append("六合：" + "、".join(x["合"] for x in hj["六合"]))
