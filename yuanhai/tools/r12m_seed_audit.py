@@ -19,12 +19,14 @@ def evaluate_group(chart,g,claims,negative=()):
         clauses,_=sat.compile_claims(g,seeds)
         clauses.extend(frozenset(((tuple(r["前件"]),False),(tuple(r["后件"]),False))) for r in rules)
         consistent=sat.satisfiable(clauses)
+        witnesses=[{"规则":r["ID"],"前件":r["前件"],"后件":r["后件"]} for r in rules
+                   if tuple(r["前件"]) in selected and tuple(r["后件"]) in selected]
         # A positive-only seed not hitting a known positive is abstention.
         # A seed that hits a negative projection directly contradicts it.
         derived_negative=[c["ID"] for c in negative if consistent and all(not sat.satisfiable(clauses,{tuple(e):True}) for e in c["边"])]
         rows[name]={"种子数":len(edges),"正例命中":hits,"正例未命中":misses,
                     "负例冲突":negative_hits,"联合强读互斥":not consistent,
-                    "强读推得负例":derived_negative,
+                    "强读推得负例":derived_negative,"强读直接冲突见证":witnesses,
                     "与正例不相容":not sat.satisfiable(clauses+observed),
                     "与含强读负例不相容":not sat.satisfiable(clauses+observed+negative_cs)}
     return rows
@@ -60,6 +62,27 @@ def run():
     return {"阶段盘":len(rows),"模型":scores,"逐盘":rows,
             "限制":"开发文本正例召回与单个强读负例敏感性；未标注种子不算正确，不能计算精确率。规则先冻结再执行，不是独立盲测。"}
 
+def blade_sensitivity():
+    """The one incomplete P026 source case, not twelve independent examples."""
+    stems="甲乙丙丁戊己庚辛壬癸"; branches="子丑寅卯辰巳午未申酉戌亥"
+    rows=[]
+    for i,b in enumerate(branches):
+        p=["庚申","己卯","甲寅",stems[i%10]+b]
+        chart=paipan.build_chart_from_pillars(p); g=old.graph(p)
+        rule=next(r for r in imp.inspect(g) if r["规则"]=="P026" and
+                  next(n for n in g["载体"] if n["id"]==r["前件"][1])["position"]=="年")
+        claim=old.claim("L752-合","固定A L752",[rule["前件"]])
+        neg=old.claim("L752-攻","固定A L752 指定年庚",[rule["后件"]],"全部边失效")
+        rs=evaluate_group(chart,g,[claim],[neg])
+        rows.append({"假设时柱":p[-1],"模型":rs})
+    return {"原典命例数":1,"时柱敏感性数":len(rows),
+            "模型":{m:{"正例命中":sum(bool(r["模型"][m]["正例命中"]) for r in rows),
+                        "负例冲突":sum(bool(r["模型"][m]["负例冲突"]) for r in rows),
+                        "强读推得负例":sum(bool(r["模型"][m]["强读推得负例"]) for r in rows),
+                        "强读互斥":sum(r["模型"][m]["联合强读互斥"] for r in rows)}
+                    for m in hyp.MODELS},
+            "限制":"P026窄域模型由同一原文设计；此为缺时敏感性及同源复现，不是留出验证。"}
+
 if __name__=="__main__":
     import json
-    print(json.dumps(run(),ensure_ascii=False,indent=2))
+    print(json.dumps({"主审计":run(),"缺时敏感性":blade_sensitivity()},ensure_ascii=False,indent=2))
