@@ -514,8 +514,8 @@ def rule_geju_life_death(chart, liunian_gz=None, dayun_gz=None):
     res = geju_life_death.geju_life_death(chart, liunian_gz, dayun_gz)
     checks = []
     for r in res["原局病根"]:
-        checks.append({"desc": "原局病根：" + r["病根"], "result": "{}；救：{}".format(
-            r["判"], r["救"] or "—"), "evidence": r["evidence"]})
+        checks.append({"desc": "原局条件线索：" + r["病根"], "result": "{}；救应线索：{}；待证：{}".format(
+            r["判"], r["救"] or "—", "、".join(r["待证条件"])), "evidence": r["evidence"]})
     checks.append({"desc": "岁运触发", "result": res["岁运触发"]["状态"], "evidence": "YH-P-083/YH-A-032"})
     for d in res["岁运触发"].get("引动病根", []):
         origin = d.get("源", "岁运") + d.get("干支", "")
@@ -538,14 +538,14 @@ def rule_geju_life_death(chart, liunian_gz=None, dayun_gz=None):
             "、".join(ch.get("六冲", [])) or "—", "、".join(ch.get("六合", [])) or "—"),
             "evidence": "YH-A-025"})
     if not res["原局病根"]:
-        checks.append({"desc": "原局病根", "result": "未见明显病根（按十神分布）", "evidence": "YH-P-083"})
+        checks.append({"desc": "原局病根", "result": "本组结构检索未命中，不代表无病根", "evidence": "YH-P-083"})
     triggered = bool(res["原局病根"]) or bool(res["岁运触发"].get("引动病根"))
-    concl = "格局生死引用：病根{}项。".format(len(res["原局病根"]))
+    concl = "格局生死引用：原典结构线索{}项，非实际病根。".format(len(res["原局病根"]))
     if res["原局病根"]:
         concl += "；".join(r["病根"] for r in res["原局病根"]) + "。"
     dong = res["岁运触发"].get("引动病根", [])
     if dong:
-        concl += "岁运引动{}项（{}）。".format(len(dong), "、".join(d["级别"] for d in dong))
+        concl += "岁运结构匹配{}项（{}），实际引动待证。".format(len(dong), "、".join(d["级别"] for d in dong))
     else:
         concl += "岁运未检出引动。" if liunian_gz or dayun_gz else "未提供岁运。"
     arrivals = [d for d in dong if d.get("财位")]
@@ -560,7 +560,7 @@ def rule_geju_life_death(chart, liunian_gz=None, dayun_gz=None):
         [{"passage_id": "YH-P-083", "quote": "印綬见财，行财运、又兼死绝，必入黄泉；如柱有比肩，庶几有解。"},
          {"passage_id": "YH-P-066", "quote": "艮（寅）生丙而遇鸡（酉）死"},
          {"passage_id": "YH-P-023", "quote": "最怕四柱中岁运临财乡，以伤其印。"}],
-        notes="仅复核古籍的组合条件，岁运引动为推导。未确立格局与救应前不作结局判断。",
+        notes="仅复核古籍的组合条件，岁运引动为推导，不输出个人风险等级或生死疾病预测。",
     )
     trace["wealth_arrivals"] = arrivals
     return trace
