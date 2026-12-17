@@ -1,0 +1,41 @@
+{
+  "schema": "yuanhai-r10u-control-challenge/1",
+  "baseline": "b397c53ae867ea3451f3471a6cf9f9263bee2f0b",
+  "discipline": "扩展评注文献挑战，不入主命例库；不以性别、婚姻、贫富或疾病叙述作现实标签。未校影印。",
+  "cases": [
+    {
+      "id": "R10U-01",
+      "pillars": [
+        "壬辰",
+        "辛亥",
+        "己卯",
+        "己巳"
+      ],
+      "source": "https://luckclub.cn/bazi/001/298/",
+      "locator": "女命大义-1，卷七，和，原文L32–34",
+      "witness": "https://www.8bei8.com/book/yuanhaiziping_298.html",
+      "layer": "扩展七卷评注系统，未核入M六卷原文",
+      "anchor": "有巳中庚制，为去煞留官之论",
+      "label": "明确藏庚制卯藏乙；去杀留官",
+      "scope": "日己，巳中庚伤官未透，卯中乙为偏官，亥藏甲为正官。辛食神透干也在局中，但原文明确点名庚，不可替换为辛。辰中另藏乙，不能推定亦被去。",
+      "status": "补充证据，待核底本归属"
+    },
+    {
+      "id": "R10U-02",
+      "pillars": [
+        "丙午",
+        "甲午",
+        "癸亥",
+        "乙卯"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "喜忌篇 L383–386",
+      "witness": "https://taoly.app/library/bazi/yuan-hai-zi-ping/075/",
+      "layer": "电子整理本释例",
+      "anchor": "制伏太过乃是贫儒",
+      "label": "过制主题下的例证，非逐边轻重明示",
+      "scope": "正文题述时偏官，释例却说月上偏官；午中两己杀，甲伤官、乙食神透，亥藏甲、卯藏乙。另一点校本据检索摘录称原注仅六字，甲午补读及庚辰日异读待影印；暂不进入严格过制标签或统计。",
+      "status": "异文与解释待核"
+    }
+  ]
+}
