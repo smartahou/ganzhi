@@ -4,7 +4,7 @@
 The scan confirms the printed wording, not the calendar or efficacy model.
 Nominal consecutive elapsed-day intervals are a declared interpretation.
 """
-from . import month_command, canggan, relations, shishen, month_family
+from . import month_command, canggan, relations, shishen, month_family, bao_selection, shishen_profile
 
 SOURCE="NLC416-15jh007754-99036《评注渊海子平》卷一，纸页35–36，PDF页53–54"
 URL="https://upload.wikimedia.org/wikipedia/commons/1/11/NLC416-15jh007754-99036_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf"
@@ -72,8 +72,28 @@ def inspect(branch,day,ctx=None):
             "限制":"只涵盖月藏、旧A/B已编和影印B；固定A其余含混月份未完整形式化。影印B与旧B不算独立版本票数。分日命名不生成真实藏干；时点候选不等于实际司权。"}
 
 def for_chart(chart):
-    return inspect(chart["pillars"][1]["branch"],chart["day_master"]["stem"],
-                   chart.get("calendar_ctx",{}).get("jie_ctx"))
+    r=inspect(chart["pillars"][1]["branch"],chart["day_master"]["stem"],
+              chart.get("calendar_ctx",{}).get("jie_ctx"))
+    profile=shishen_profile.build_profile(chart)
+    ps=profile["positions"]
+    rows=[]
+    for stem in r["已列命名并集"]:
+        god=shishen.ten_god(chart["day_master"]["stem"],stem)["name"]
+        family=month_family.family(chart["day_master"]["stem"],stem)
+        exact=[dict(p) for p in ps.get(god,[]) if p["stem"]==stem]
+        month=[p for p in exact if p["position"]=="月" and p["where"]=="hidden"]
+        outside=[p for p in exact if not (p["position"]=="月" and p["where"]=="hidden")]
+        peers=[{"十神":g,**p} for g,items in ps.items() for p in items
+               if p["stem"]!=stem and relations.ELEM_OF_GAN[p["stem"]]==relations.ELEM_OF_GAN[stem]]
+        follow=bao_selection.FOLLOW.get(family)
+        rows.append({"命名干":stem,"十神":god,"六格类别":family,
+                     "月藏同干":month,"其他同干载体":outside,"同五行异干载体":peers,
+                     "日主自身同干":stem==chart["day_master"]["stem"],
+                     "宝法后查":None if not follow else {"类别":follow[0],"关系":follow[1],"依据":follow[2],
+                         "载体":[{"十神":g,**p} for g in bao_selection.GROUPS[follow[0]] for p in ps.get(g,[])]},
+                     "实际获得司权":"欠定"})
+    r["命名与真实载体"]=rows
+    return r
 
 def audit():
     rows=[inspect(b,d) for b in TABLE for d in relations.GAN]
