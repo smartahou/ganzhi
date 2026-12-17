@@ -52,6 +52,13 @@ def analyze_paths(positions, day_stem=None):
             for name, src, dst, basis in RULES:
                 if a['十神'] in src and b['十神'] in dst:
                     add(a, b, name, basis)
+            # R11u: the annotated 喜忌篇 辛日/癸丙 example explicitly
+            # describes 癸 water damaging 丙 officer. The project's taxonomy
+            # names 癸 食神 here, so keep a separate elemental candidate.
+            # Do not generalize to other day stems or silently rename 食神.
+            if (day_stem == '辛' and a['stem'] == '癸' and a['十神'] == '食神'
+                    and b['stem'] == '丙' and b['十神'] == '正官'):
+                add(a, b, '食神克官候选', 'R11U-13 评注喜忌篇 癸水破丙官（待影印）')
             if b['十神'] == '日主':
                 if a['十神'] in ('正印', '偏印'):
                     add(a, b, '印生身', 'YH-P-062')

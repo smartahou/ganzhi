@@ -41,5 +41,11 @@ def inspect(graph, *, selected_use=None, assumptions=()):
                       "所检伤害未成立（条件范围）" if result in ("所检边均失效（假设）","无所检结构伤害边") else "欠定")
                      if selected_use==i else "未选用，不裁护用",
                      "依据":basis,"实际可用":"欠定"})
-    return {"逐载体":rows,"指定用":nodes.get(selected_use),"实际用神":"欠定",
+    # Distinct elemental candidate; do not call this classical 伤官伤官星
+    # or modify the historical four-guard route coverage.
+    extra=[{"边":list(key(e)), "状态":states.get(key(e),"欠定"),
+            "官已指定":selected_use==e["目标"],
+            "依据":e["依据"],"实际护用":"欠定"}
+           for e in graph["潜在关系"] if e["关系"]=="食神克官候选"]
+    return {"逐载体":rows,"食神克官异名候选":extra,"指定用":nodes.get(selected_use),"实际用神":"欠定",
             "限制":"仅撮要法四类的指定作用；不将未见伤害边当作成格，不将有效伤害当作该神必不可用；不涵盖禄冲、制杀轻重及其他作用。"}

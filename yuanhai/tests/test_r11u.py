@@ -3,6 +3,26 @@ import unittest,json
 from yuanhai.tools import r11u_source_challenge as audit
 
 class TestR11u(unittest.TestCase):
+    def test_elemental_officer_damage_separate_taxonomy(self):
+        from yuanhai.engine import paipan,shishen_profile,phase_effects,use_roles,effect_counterfactual
+        c=paipan.build_chart_from_pillars(["癸未","癸亥","辛未","癸巳"])
+        g=phase_effects.phase_graph(c,shishen_profile.build_profile(c))
+        es=[e for e in g["潜在关系"] if e["关系"]=="食神克官候选"]
+        self.assertEqual(len(es),3)
+        self.assertFalse(any(e["关系"]=="伤官伤官星" for e in g["潜在关系"]))
+        self.assertTrue(all(e["作用"]=="待辨" for e in es))
+        r=use_roles.inspect(g)
+        self.assertEqual(len(r["食神克官异名候选"]),3)
+        self.assertTrue(all(x["状态"]=="欠定" for x in r["食神克官异名候选"]))
+        e=es[0]
+        a={"边":list(effect_counterfactual.key(e)),"状态":"有效","理由":"反事实，不是自主结论"}
+        r=use_roles.inspect(g,selected_use=e["目标"],assumptions=[a])
+        self.assertEqual(sum(x["状态"]=="有效" for x in r["食神克官异名候选"]),1)
+        self.assertEqual(r["实际用神"],"欠定")
+        c=paipan.build_chart_from_pillars(["戊申","辛酉","甲寅","丁卯"])
+        g=phase_effects.phase_graph(c,shishen_profile.build_profile(c))
+        self.assertFalse(any(e["关系"]=="食神克官候选" for e in g["潜在关系"]))
+
     def test_expanded_source_challenges(self):
         r=audit.run()
         self.assertEqual(r["新增数"],14)
