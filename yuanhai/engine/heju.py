@@ -162,6 +162,36 @@ def inspect_clash_scope(chart, extra_zhi=None):
                              "依据": "YH-P-079", "原文例外线索": "二同支不冲一对支",
                              "竞争": "子午另有二子冲午例（YH-P-095）；不删除结构冲对" if pair[0] == "子"
                              else "具体有效条件待辨，不删除结构冲对"})
+    # R10e: physical branch occurrences, separate from the two exact
+    # repeated-clash lines in P079. Never extend that exception by symmetry.
+    repeated_structure = []
+    for pair in LIUCHONG:
+        for x, y in (pair, pair[::-1]):
+            left = [n["id"] for n in nodes if n["支"] == x]
+            right = [n["id"] for n in nodes if n["支"] == y]
+            if len(left) < 2 or not right:
+                continue
+            exact = len(left) == 2 and len(right) == 1 and (x, y) in (("子", "午"), ("寅", "申"))
+            repeated_structure.append({
+                "重支": x, "对支": y, "重支载体": left, "对支载体": right,
+                "结构冲对数": len(left) * len(right),
+                "底本例外适用范围": "P079字面线索（非有效裁决）" if exact else "无对应字面例外",
+                "阶段": "原局" if all(i < len(chart["pillars"]) for i in left+right) else "含外加支",
+                "实际冲效力": "欠定"})
+    combinations = []
+    for i, a in enumerate(nodes):
+        for b in nodes[i+1:]:
+            if any({a["支"], b["支"]} == set(pair) for pair in LIUHE):
+                combinations.append({"两载体": [a["id"], b["id"]],
+                                     "合": a["支"]+b["支"], "实际合效力": "欠定"})
+    overlap = []
+    for c in clashes:
+        for h in combinations:
+            shared = sorted(set(c["两载体"]) & set(h["两载体"]))
+            if shared:
+                overlap.append({"共享载体": shared, "冲对": c["两载体"], "合对": h["两载体"],
+                                "优先级": "欠定"})
+    month_clashes = [c for c in clashes if 1 in c["两载体"]]
     groups = []
     for g in detect_sanhe(chart, extra_zhi) + detect_sanhui(chart, extra_zhi):
         ids = [n["id"] for n in nodes if n["支"] in g["支"]]
@@ -170,6 +200,9 @@ def inspect_clash_scope(chart, extra_zhi=None):
                        "全字齐": True, "冲对": hits, "旧无冲口径": g["成局"],
                        "实际成局": "欠定", "实际破局": "欠定"})
     return {"载体": nodes, "结构冲对": clashes, "重复冲例外": repeated,
+            "重支冲结构": repeated_structure, "结构六合对": combinations,
+            "冲合共享载体": overlap,
+            "月支冲审查": {"结构冲对": month_clashes, "出生月令不变": True, "提纲取用受损": "欠定"},
             "会局竞争": groups,
             "依据": ["YH-P-085", "YH-P-016", "YH-P-079", "YH-P-095"],
             "限制": "结构冲对、旧无冲口径与实际冲破分开；不覆盖旧兼容字段，不以重复数决定效力"}
