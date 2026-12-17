@@ -104,3 +104,47 @@ def inspect(chart, graph=None, *, month_use=None, strength=None, assumptions=(),
             "前提":{"月令有用":month_use,"身旺弱":strength,"指定月藏":selected_month},
             "实际取格":"欠定","实际用神":"欠定",
             "限制":"宝法取格入口与其他篇取用载体不等同。条件匹配仅对指定文本规则；不证实际得令、制伏、成格或吉凶。"}
+
+
+# A L108: one reading of 制之/益之 takes the antecedent as the
+# actual damaging object, rather than the month-use itself. Keep it scoped.
+MONTH_GUARDS={
+    "正官":"伤官伤官星","正财":"比劫分财","偏财":"比劫分财",
+    "正印":"财克印","偏印":"财克印","食神":"偏印夺食",
+}
+CONTROL={"印制伤官","比劫分财","财克印","食伤制杀","合杀"}
+FEED={"食神生财","伤官生财","官生印","杀生印","财生官","财生杀"}
+
+def protect_month(graph, *, selected_month=None, assumptions=()):
+    """Scoped A L108 guard, with the pronoun antecedent declared as a reading.
+
+    Conditional preferences do not turn a rescue into an effective blockage.
+    No other occurrence of the same stem inherits a guard.
+    """
+    ns={n["id"]:n for n in graph["载体"]}
+    if selected_month is not None and (type(selected_month) is not int or selected_month not in ns or
+       ns[selected_month]["position"]!="月" or ns[selected_month]["where"]!="hidden" or
+       ns[selected_month]["十神"] not in MONTH_GUARDS):
+        raise ValueError("expected a real scoped monthly use carrier")
+    states={key(e):e["条件状态"] for e in evaluate(graph,list(assumptions))["改变的边"]}
+    rows=[]
+    edges=graph["潜在关系"]
+    def describe(e):
+        return {"边":list(key(e)),"源":ns[e["源"]],"目标":ns[e["目标"]],
+                "状态":states.get(key(e),"欠定")}
+    for target in ns.values():
+        if target["position"]!="月" or target["where"]!="hidden" or target["十神"] not in MONTH_GUARDS:
+            continue
+        for attack in edges:
+            if attack["目标"]!=target["id"] or attack["关系"]!=MONTH_GUARDS[target["十神"]]:
+                continue
+            selected=selected_month==target["id"]
+            harmful=states.get(key(attack))=="有效"
+            control=[describe(e) for e in edges if e["目标"]==attack["源"] and e["关系"] in CONTROL]
+            feed=[describe(e) for e in edges if e["目标"]==attack["源"] and e["关系"] in FEED]
+            rows.append({"月神":target,"坏月神边":describe(attack),"制其坏神候选":control,"益其坏神候选":feed,
+                         "条文取向":"宜制坏神、不宜益坏神（条件读法）" if selected and harmful else "待证所选月神及伤害",
+                         "制益并见":bool(control and feed),"有效制益并见":any(x["状态"]=="有效" for x in control) and any(x["状态"]=="有效" for x in feed),
+                         "实际恢复":"欠定","依据":"固定A L108；L4837–4843指定用的护用条文",
+                         "限制":"制之、益之以坏神为指代的试读；有效控制不等于阻断坏月神，益坏神不等于其力量已足；不跨载体传递。"})
+    return {"逐月神":rows,"指定月神":ns.get(selected_month),"实际取用":"欠定"}
