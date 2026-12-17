@@ -169,7 +169,46 @@ def compare(graph, *, strength=None, manifested=None, assumptions=(), adequacy=N
                             "仅分财有效（假设）" if assist == "失效" and divide == "有效" else
                             "两边均失效（假设）" if assist == divide == "失效" else "欠定",
                             "依据":t["依据"]})
+    # P055 officer-use context: the same print restrains the same attacker
+    # and the same wealth can nourish the officer while attacking that print.
+    # Do not infer suppression or causation merely from one effective edge.
+    officer_guards = []
+    restraint = {}
+    damage = {}
+    funding = {}
+    for e in edges:
+        if e["关系"] == "印制伤官":
+            restraint.setdefault(e["目标"], []).append(e)
+        elif e["关系"] == "财克印":
+            damage.setdefault(e["目标"], []).append(e)
+        elif e["关系"] == "财生官":
+            funding[(e["源"],e["目标"])] = e
+    for h in edges:
+        if h["关系"] != "伤官伤官星":
+            continue
+        for r in restraint.get(h["源"], []):
+            rv,hv = state(r),state(h)
+            outcome = ("护官所检条件满足（假设）" if rv=="有效" and hv=="失效" else
+                       "指定伤官伤官星仍有效（假设）" if hv=="有效" else
+                       "此印制伤官路线受阻（假设）" if rv=="失效" else "欠定")
+            wealth = []
+            for d in damage.get(r["源"], []):
+                f = funding.get((d["源"],h["目标"]))
+                if f is None:
+                    continue
+                wealth.append({"财载体":d["源"], "生官边":list(key(f)), "克印边":list(key(d)),
+                               "生官状态":state(f), "克印状态":state(d),
+                               "条件结论":"同一财生官且克护官之印（假设）"
+                                 if state(f)==state(d)=="有效" else "未证两作用同时有效",
+                               "是否阻断印制伤官":"欠定"})
+            officer_guards.append({"官载体":h["目标"],"印载体":r["源"],"伤官载体":h["源"],
+                                   "制伤边":list(key(r)), "伤官星边":list(key(h)),
+                                   "制伤状态":rv,"伤官星状态":hv,"条件结论":outcome,
+                                   "财的双重作用":wealth,"实际护官":"欠定",
+                                   "依据":"YH-P-055/023/082",
+                                   "限制":"须另证此官为用；两边状态独立，不推断因果、轻重或全局成格"})
     return {"共享假设":actual["假设"],"强弱假设":strength,"俱彰假设":manifested,
+            "官护用路径":officer_guards,
             "比劫双重作用审查":peer_review,
             "任财审查":{"财载体ID":[r["载体"]["id"] for r in wealth_rows],
                        "外部任财假设":wealth_capacity,"任财条件":capacity_state,
