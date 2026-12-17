@@ -51,3 +51,46 @@ def inspect(stem, branch, ctx=None):
             "月支五行对身":rel.relation(rel.ELEM_OF_ZHI[branch],element),
             "实际得令":"欠定","实际旺衰":"欠定",
             "限制":"四时主行、十干阶段、分日用事对象不同；不以任何一项自动覆盖另一项，不推出力量排序。"}
+
+
+def officer_timing(day_stem, branch, positions, ctx=None):
+    """Compare the two stems of the officer element without ranking efficacy.
+
+    Command names are stem-level textual candidates, not additional physical
+    carriers. A match to a stem never selects one of its repeated occurrences.
+    """
+    from . import shishen
+    if day_stem not in rel.GAN or branch not in SEASON_MONTHS:
+        raise ValueError("invalid stem or branch")
+    cmd=month_command.reading(branch,day_stem,ctx)
+    gods=("正官","偏官")
+    rows=[]
+    for stem in rel.GAN:
+        god=shishen.ten_god(day_stem,stem)["name"]
+        if god not in gods:
+            continue
+        t=inspect(stem,branch,ctx)
+        rows.append({"干":stem,"十神":god,"原局载体":[dict(p) for p in positions.get(god,[]) if p["stem"]==stem],
+                     "四时":t["四时"],"十二长生":t["十二长生"],
+                     "分日命名匹配":[{"读法":r["读法"],"候选干":r["候选干"],
+                                    "是否同干":None if r["候选干"] is None else r["候选干"]==stem,
+                                    "是否同五行":None if r["候选干"] is None else
+                                    rel.ELEM_OF_GAN[r["候选干"]]==rel.ELEM_OF_GAN[stem],
+                                    "状态":r["状态"]} for r in cmd["分版本候选"]],
+                     "实际力量":"欠定"})
+    readings=[]
+    for r in cmd["分版本候选"]:
+        g=r["候选十神"]
+        readings.append({"读法":r["读法"],"候选干":r["候选干"],"状态":r["状态"],
+                         "官杀类别":g if g in gods else None,
+                         "原局同干存在":None if r["候选干"] is None else any(
+                             q["干"]==r["候选干"] and q["原局载体"] for q in rows),
+                         "实际司令":"欠定"})
+    labels=[r["官杀类别"] for r in readings]
+    conflict=len(set(labels)-{None})>1
+    return {"原局官杀俱见":all(bool(positions.get(g)) for g in gods),"月支":branch,
+            "月内时间":cmd["月内时间"],"逐干":rows,"版本候选":readings,
+            "官杀司令候选冲突":conflict,
+            "实际官杀强弱":"欠定","实际去留":"欠定",
+            "依据":"YH-P-049评注（节气深浅与轻重）/ YH-P-001 分日异文",
+            "限制":"同干命名匹配不等于载体实际得令；未出现的司令候选不增造十神；十二长生不是力量排序。"}
