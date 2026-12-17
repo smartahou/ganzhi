@@ -47,6 +47,22 @@ class TestEffectImplications(unittest.TestCase):
         self.assertEqual(imp.summary(self.g)["已启用"],[])
         with self.assertRaises(ValueError):
             imp.solve(self.g,enabled=["no such rule"])
+    def test_all_development_charts_no_unfounded_conclusions(self):
+        r=audit.library()
+        print("R12K_LIBRARY",json.dumps({k:v for k,v in r.items() if k!="逐盘"},ensure_ascii=False))
+        self.assertEqual(r["盘数"],89)
+        self.assertGreater(r["实例总数"],0)
+        self.assertEqual(r["仅强读自主必然边"],0)
+        self.assertEqual(r["互斥盘"],0)
+
+    def test_held_out_negative_projection(self):
+        r=audit.held_out_projection()
+        print("R12K_HELD_OUT",json.dumps(r,ensure_ascii=False))
+        self.assertTrue(r["基线欠定"])
+        self.assertEqual(r["推论"]["状态"],"失效")
+        self.assertIn("E05",r["推论"]["最小支持"])
+        self.assertNotIn("E06",r["推论"]["最小支持"])
+
     def test_frozen_audit(self):
         r=audit.run()
         print("R12K_IMPLICATION",json.dumps({k:v for k,v in r.items() if k!="逐盘"},ensure_ascii=False))
