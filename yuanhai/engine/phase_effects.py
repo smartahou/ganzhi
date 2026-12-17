@@ -103,8 +103,20 @@ def combination_changes(before, after):
                     "合官候选" if "正官" in gods else "一般五合")
             ids = {a["id"], b["id"]}
             related = [e for e in graph["潜在关系"] if e["源"] in ids or e["目标"] in ids]
+            # All five stem pairings also have a nominal elemental control
+            # direction. Do not confuse this with an actual ten-god action.
+            from . import relations
+            src, dst = (a, b) if relations.KE[relations.ELEM_OF_GAN[a["stem"]]] == relations.ELEM_OF_GAN[b["stem"]] else (b, a)
+            assert relations.KE[relations.ELEM_OF_GAN[src["stem"]]] == relations.ELEM_OF_GAN[dst["stem"]]
+            internal = [e for e in related if e["源"] in ids and e["目标"] in ids]
+            outgoing = [e for e in related if e["源"] in ids and e["目标"] not in ids]
+            incoming = [e for e in related if e["源"] not in ids and e["目标"] in ids]
             pairs[stable] = {"载体": [list(x) for x in stable], "类型": kind,
-                             "相关潜在边": related, "实际效力": "欠定", "合化": "欠定"}
+                             "相关潜在边": related, "实际效力": "欠定", "合化": "欠定",
+                             "同对五行克向": {"源": list(src["稳定标识"]), "目标": list(dst["稳定标识"]),
+                                             "实际克制": "欠定"},
+                             "同对内部边": internal, "参与者对外边": outgoing, "外部对参与者边": incoming,
+                             "合后作用变化": "欠定（不自动忘克、忘生或丢失载体）"}
         return pairs
 
     prior, current = collect(before), collect(after)
