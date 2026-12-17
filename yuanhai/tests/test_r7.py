@@ -109,7 +109,10 @@ class TestNamedPatterns(unittest.TestCase):
             p = first + " 甲申 庚子 庚辰"
             self.assertTrue(patterns(p)["井栏叉格"]["破格"])
             s5 = step(tuiyan.build_chain(p.split()), "取格候选")
-            self.assertFalse(any(g["格候选"].startswith("会局：") for g in s5["格候选集"]))
+            candidates=[g for g in s5["格候选集"] if g["格候选"].startswith("会局：")]
+        self.assertTrue(candidates)
+        self.assertTrue(all(g["旧无冲口径"] is False and g["实际成格"]=="欠定"
+                            and "有冲竞争待辨" in g["格候选"] for g in candidates))
         self.assertTrue(patterns("庚辰 甲申 庚子 庚辰")["井栏叉格"]["成立"])
 
     def test_hui_sha_does_not_imply_he_sha(self):
