@@ -29,20 +29,27 @@ def inspect(chart, graph):
         zi_kill = (dm == "壬" and chart["pillars"][2]["branch"] == "子"
                    and any(n["stem"] == "癸" and n["position"] == "日" and n["where"] == "hidden" for n in pair)
                    and any(n["stem"] == "戊" and n["十神"] == "偏官" and n["where"] == "stem" for n in pair))
-        if not visible and not blade and not zi_kill:
+        # P049 annotated Xiji: explicitly 甲日卯时藏乙合庚.
+        # Separate this witness from P026's month-blade example.
+        hour_blade = (dm == "甲" and chart["pillars"][3]["branch"] == "卯"
+                      and any(n["stem"] == "乙" and n["position"] == "时" and n["where"] == "hidden" for n in pair)
+                      and any(n["stem"] == "庚" and n["十神"] == "偏官" and n["where"] == "stem" for n in pair))
+        if not visible and not blade and not zi_kill and not hour_blade:
             continue
         target = next((n for n in pair if n["十神"] in ("正官", "偏官")), None)
         actor = next((n for n in pair if target and n["id"] != target["id"]), None)
         basis = "YH-P-026" if blade else "YH-P-090"
-        scope = ("阳刃藏乙合庚特例" if blade else "壬日坐子藏癸合戊特例" if zi_kill else "透干五合")
+        scope = ("阳刃藏乙合庚特例" if blade else "甲日卯时藏乙合庚释例" if hour_blade else "壬日坐子藏癸合戊特例" if zi_kill else "透干五合")
         kind = "一般五合"
         requirements = ["实际合的成立条件"]
         affected = []
         if target and actor and actor["id"] != body["id"]:
             if target["十神"] == "偏官":
                 kind = "合杀候选"
-                basis = "YH-P-026" if blade else "YH-P-020/061"
+                basis = "YH-P-026" if blade else "YH-P-049（评注，待影印校核）" if hour_blade else "YH-P-020/061"
                 requirements += ["身旺条件另证", "是否合去而非合来（YH-P-053）"]
+                if hour_blade:
+                    requirements += ["评注版本归属及实际取清另证"]
                 affected = [e for e in edges if e["源"] == target["id"] and e["关系"] == "杀攻身"]
             else:
                 kind = "合官候选"
