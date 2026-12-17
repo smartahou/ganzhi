@@ -23,12 +23,18 @@ def inspect(chart, graph):
         blade = (dm == "甲" and chart["pillars"][1]["branch"] == "卯"
                  and any(n["stem"] == "乙" and n["position"] == "月" and n["where"] == "hidden" for n in pair)
                  and any(n["stem"] == "庚" and n["十神"] == "偏官" and n["where"] == "stem" for n in pair))
-        if not visible and not blade:
+        # C-YH-011 (YH-P-020): 壬日坐子, 戊与癸合; the text does not
+        # identify which of the two visible 戊 or the concealed 戊 is involved.
+        # Search only the visible-killer reading; no automatic effect assignment.
+        zi_kill = (dm == "壬" and chart["pillars"][2]["branch"] == "子"
+                   and any(n["stem"] == "癸" and n["position"] == "日" and n["where"] == "hidden" for n in pair)
+                   and any(n["stem"] == "戊" and n["十神"] == "偏官" and n["where"] == "stem" for n in pair))
+        if not visible and not blade and not zi_kill:
             continue
         target = next((n for n in pair if n["十神"] in ("正官", "偏官")), None)
         actor = next((n for n in pair if target and n["id"] != target["id"]), None)
         basis = "YH-P-026" if blade else "YH-P-090"
-        scope = "阳刃藏乙合庚特例" if blade else "透干五合"
+        scope = ("阳刃藏乙合庚特例" if blade else "壬日坐子藏癸合戊特例" if zi_kill else "透干五合")
         kind = "一般五合"
         requirements = ["实际合的成立条件"]
         affected = []
