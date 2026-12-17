@@ -76,6 +76,35 @@ class TestTextEvidence(unittest.TestCase):
         cs=[claim("a",[e(i) for i in range(25)])]
         self.assertEqual(len(ev.analyze(g,cs)["仍不确定边"]),25)
 
+    def test_alternatives_without_single_entailed_route(self):
+        g=graph(); cs=[claim("a",[e(0),e(1)])]
+        rs=[route(((0,True),)),route(((1,True),))]
+        self.assertTrue(all(ev.classify_route(g,cs,r)=="尚缺条件" for r in rs))
+        self.assertEqual(ev.classify_alternatives(g,cs,rs),"至少一路由文本条件支持（未定位唯一路线）")
+
+    def test_alternatives_need_shared_guard(self):
+        g=graph(); cs=[claim("a",[e(0),e(1)])]
+        rs=[route(((0,True),),((2,False),)),route(((1,True),),((2,False),))]
+        self.assertEqual(ev.classify_alternatives(g,cs,rs),"尚缺条件")
+        cs.append(claim("b",[e(2)],"全部边失效"))
+        self.assertEqual(ev.classify_alternatives(g,cs,rs),"至少一路由文本条件支持（未定位唯一路线）")
+
+    def test_alternatives_all_excluded(self):
+        g=graph(); cs=[claim("a",[e(0),e(1)],"全部边失效")]
+        self.assertEqual(ev.classify_alternatives(g,cs,[route(((0,True),)),route(((1,True),))]),"所检路线均与文本条件互斥")
+
+    def test_alternatives_match_truth_table(self):
+        g=graph(); a=claim("a",[e(0),e(1)])
+        pool=[route(((0,True),)),route(((1,True),)),route(((2,False),)),
+              route(((0,False),(2,True))),route(((0,True),),((1,False),))]
+        for k in range(1,len(pool)+1):
+            for rs in itertools.combinations(pool,k):
+                models=[bits for bits in itertools.product((False,True),repeat=3) if bits[0] or bits[1]]
+                def holds(r,bits):
+                    return all(any(bits[x[1]]==(x[-1]=="有效") for x in c) for c in r)
+                expected=all(any(holds(r,bits) for r in rs) for bits in models)
+                self.assertEqual("由文本条件支持" in ev.classify_alternatives(g,[a],rs),expected)
+
     def test_source_reconstruction(self):
         r=audit.run()
         print("R12B_TEXT",json.dumps({k:v for k,v in r.items() if k!="逐盘"},ensure_ascii=False))
