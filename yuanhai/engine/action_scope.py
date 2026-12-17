@@ -63,15 +63,24 @@ def inspect(chart, graph):
         if common:
             shared.append({"共享载体": common, "合对": [a["两载体"], b["两载体"]],
                            "排他性": "欠定"})
+    # Distinguish the affected functions of one exact carrier. A structural
+    # control edge neither removes its target nor suppresses every outgoing edge.
+    downstream = {
+        "偏印夺食": {"食伤制杀": "YH-P-024", "食神生财": "YH-P-024"},
+        "财克印": {"印生身": "YH-P-023/062", "偏印夺食": "YH-P-023/024/050",
+                   "印制伤官": "YH-P-023/055"},
+        "印制伤官": {"伤官伤官星": "YH-P-055", "伤官生财": "YH-P-013/055（竞争推导）",
+                     "食伤制杀": "YH-P-020/055（竞争推导）"},
+    }
     conflicts = []
     for a in edges:
-        if a["关系"] not in ("偏印夺食", "财克印"):
-            continue
+        eligible = downstream.get(a["关系"], {})
         for b in edges:
-            if a["目标"] == b["源"] and b["关系"] in ("食伤制杀", "食神生财", "印生身", "偏印夺食"):
+            if a["目标"] == b["源"] and b["关系"] in eligible:
                 conflicts.append({"受制载体": a["目标"], "上游关系": a,
                                   "下游关系": b, "优先级": "欠定",
-                                  "依据": "YH-P-023/024"})
+                                  "依据": eligible[b["关系"]],
+                                  "限制": "共享载体的潜在制约；不证明下游减弱或失效"})
     # Count positions for each individual killer, never types of remedy.
     killers = []
     for n in nodes:
