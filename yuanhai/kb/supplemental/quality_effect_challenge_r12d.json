@@ -1,0 +1,200 @@
+{
+  "description": "R12d 评注《五行元理消息赋》冻结补充挑战；原文电子转录，未校影印。逐案区分真实缺字、有效性不足、取格、化成和阶段解释，不作为无标签生产答案。",
+  "cases": [
+    {
+      "id": "R12D-01",
+      "pillars": [
+        "戊辰",
+        "戊午",
+        "庚辰",
+        "丁丑"
+      ],
+      "locator": "L315/L1122",
+      "anchor": "无一点财星，官无生意",
+      "label": "财的有效性或取用缺失",
+      "note": "两辰均藏乙正财；不能把无财星等同透藏绝对不存在。官无生意到逐财生官全失效仅为强读投影。另有土重、枭掩火，不直接赋逐边效力。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "评注电子转录（待影印）"
+    },
+    {
+      "id": "R12D-02",
+      "pillars": [
+        "丁丑",
+        "壬子",
+        "壬申",
+        "辛丑"
+      ],
+      "locator": "L428",
+      "anchor": "丑中金土，俱金水象，而无土止",
+      "label": "制水不足",
+      "note": "两丑均藏己正官、申藏戊偏官，不能把无土止等同无土；原文说俱金水象，实际土化或有效性另辨。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "评注电子转录（待影印）"
+    },
+    {
+      "id": "R12D-03",
+      "pillars": [
+        "庚子",
+        "戊寅",
+        "壬子",
+        "壬寅"
+      ],
+      "locator": "L1010",
+      "anchor": "赖庚金生身",
+      "label": "指定生身正例",
+      "note": "年干庚偏印至日主壬，具体载体唯一；不从此推出任财或全局用神。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "评注电子转录（待影印）"
+    },
+    {
+      "id": "R12D-04",
+      "pillars": [
+        "己酉",
+        "丙子",
+        "丙寅",
+        "辛卯"
+      ],
+      "locator": "L1232",
+      "anchor": "子癸生乙木，盗官之气",
+      "label": "官生印正例兼泄官",
+      "note": "月子藏癸正官至时卯藏乙正印，两端明确；原文指出泄官，不将官生印一律视为有利。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "评注电子转录（待影印）"
+    },
+    {
+      "id": "R12D-05",
+      "pillars": [
+        "甲午",
+        "丁卯",
+        "壬申",
+        "乙巳"
+      ],
+      "locator": "L1153",
+      "anchor": "化木不成",
+      "label": "明示不化",
+      "note": "丁壬、卯月、壬坐申长生持势、巳申金象竞争。巳申不等于三合金局齐。不得由单例推导普遍排除。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "评注电子转录（待影印）"
+    },
+    {
+      "id": "R12D-06",
+      "pillars": [
+        "辛亥",
+        "辛丑",
+        "丙子",
+        "己亥"
+      ],
+      "locator": "L1157",
+      "anchor": "亥子丑，类成水局而化有所贵",
+      "label": "水局化象语境",
+      "note": "丙辛月邻合而亥子丑全，月土；正向化象读法不等于逐干明确真化。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "评注电子转录（待影印）"
+    },
+    {
+      "id": "R12D-07",
+      "pillars": [
+        "癸丑",
+        "甲寅",
+        "乙卯",
+        "己卯"
+      ],
+      "locator": "L370",
+      "anchor": "阴木反弱",
+      "label": "原局身弱",
+      "note": "乙坐卯禄但月寅甲持势；辛亥运扶身为另阶段。若与已有根气挑战重复不增加规模。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "评注电子转录（待影印）"
+    },
+    {
+      "id": "R12D-08",
+      "pillars": [
+        "癸卯",
+        "庚申",
+        "庚戌",
+        "甲申"
+      ],
+      "locator": "L354",
+      "anchor": "再行丁巳运火乡再锻，反为太过",
+      "label": "阶段过制或过炼",
+      "note": "原局戌火库已有锻炼语境，丁巳运再炼为太过；非所有火边失效或全局身弱。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "评注电子转录（待影印）"
+    },
+    {
+      "id": "R12D-09",
+      "pillars": [
+        "辛亥",
+        "庚子",
+        "乙未",
+        "甲申"
+      ],
+      "locator": "L304",
+      "anchor": "甲木配辛，日主乙与庚合",
+      "label": "同局不同角色合",
+      "note": "甲辛不是五合而为原文配辛之义；乙庚为日主自合，不能自动把两个关系都称合杀。甲辰运丁亥年水盛是另阶段。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "评注电子转录（待影印）"
+    },
+    {
+      "id": "R12D-10",
+      "pillars": [
+        "戊戌",
+        "乙卯",
+        "丙午",
+        "己亥"
+      ],
+      "locator": "L276",
+      "anchor": "亥生卯，火明木秀",
+      "label": "地支生向语境",
+      "note": "亥卯二字可作印局线索，但无未；不据枝层生向赋各藏干边效力。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "评注电子转录（待影印）"
+    },
+    {
+      "id": "R12D-11",
+      "pillars": [
+        "癸未",
+        "己未",
+        "丙戌",
+        "己丑"
+      ],
+      "locator": "L385",
+      "anchor": "无木成其火",
+      "label": "有效木生火缺失",
+      "note": "两个未均藏乙；反证无木生火等同原局全藏无木，逐边完全无效仍需强读。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "评注电子转录（待影印）"
+    },
+    {
+      "id": "R12D-12",
+      "pillars": [
+        "甲寅",
+        "乙亥",
+        "甲子",
+        "甲子"
+      ],
+      "locator": "L397",
+      "anchor": "无土止水",
+      "label": "制水不足",
+      "note": "寅藏戊，不能将无土止水等同全藏无土。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "评注电子转录（待影印）"
+    },
+    {
+      "id": "R12D-X",
+      "pillars": [
+        "辛亥",
+        "戊戌",
+        "壬辰",
+        "甲子"
+      ],
+      "locator": "L413",
+      "anchor": "月令干支纯土止水",
+      "label": "形式不合待校",
+      "note": "壬日子时五鼠应庚子，保留原文甲子，不纳入完整命例测试。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "评注电子转录（待影印）"
+    }
+  ]
+}
