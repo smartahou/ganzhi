@@ -56,6 +56,26 @@ def run():
             "可确认完整失效标签":0,
             "模型正例命中":{m:sum(r["模型命中"][m] for r in positive) for m in hyp.MODELS},
             "逐例":rows,"限制":"固定A既有电子文本；有旧库重复，非新独立历史命例。正向集合与功能不足单列，不把未标注边当负例。"}
+def sensitivity():
+    """Revisit R12d qualitative negatives as explicitly stronger projections.
+    They do not belong to the strict negative label denominator."""
+    specs=(
+        ("R12D-01","戊辰 戊午 庚辰 丁丑","财生官","乙","丁","L315 官无生意"),
+        ("R12D-11","癸未 己未 丙戌 己丑","印生身","乙","丙","L385 无木成其火"),
+        ("R12D-02","丁丑 壬子 壬申 辛丑","官克身","己","壬","L428 无土止"),
+    )
+    rows=[]
+    for ident,p,relation,src,dst,anchor in specs:
+        p=p.split();chart=paipan.build_chart_from_pillars(p);g=old.graph(p)
+        es=old.select(g,relation,lambda a,b:a["stem"]==src and b["stem"]==dst)
+        assert es,ident
+        predictions=hyp.inspect(chart,g)
+        rows.append({"ID":ident,"原文定位":"评注五行元理消息赋 "+anchor,
+                     "强读范围":es,"类别":"假设全部指定边失效（非严格标签）",
+                     "结构模型冲突":{m:bool(set(edges)&set(map(tuple,es))) for m,edges in predictions.items()}})
+    return {"强读投影数":len(rows),"模型冲突":{m:sum(r["结构模型冲突"][m] for r in rows) for m in hyp.MODELS},
+            "逐例":rows,"限制":"非全藏无财、无木、无土；不足以推出逐边全失效。此处仅检验额外强读的敏感性，第三例只投影己官，不穷尽土的制水作用。"}
+
 def library():
     import json
     from collections import Counter
@@ -75,4 +95,4 @@ def library():
 
 if __name__=="__main__":
     import json
-    print(json.dumps({"文本":run(),"全库":library()},ensure_ascii=False,indent=2))
+    print(json.dumps({"文本":run(),"全库":library(),"强读敏感性":sensitivity()},ensure_ascii=False,indent=2))
