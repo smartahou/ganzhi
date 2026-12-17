@@ -152,7 +152,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         {"格候选集": ge_cands, "统一格局证据": pattern_ledger.inspect(chart), "原典格名入口裁决": textual_patterns.inspect(chart), "特格排除读法": special_priority.inspect(chart), "虚邀官星路线": indirect_officer.inspect(chart), "专旺局内藏干必然性": formation_scope.inspect(chart), "月令类别跨读法": month_family.inspect(chart), "月官纯杂字面条件": month_family.officer_purity(chart), "说明": "多候选并列，非唯一格",
          "宝法后查": bao_selection.inspect(month, prof["positions"]),
          "从格条件": {name: item["因"] for name, item in cong["从格三态"].items()},
-         "从格检索状态": cong["从格三态"], "根局并见": cong["根局并见"],
+         "从格检索状态": cong["从格三态"], "阴干从杀评注读法": cong["阴干从杀评注读法"], "根局并见": cong["根局并见"],
          "会局全字候选": hj["会局关系"], "实际成破": "欠定",
          "格局竞争": ge_conflicts or "未见化气/从格正面冲突"},
         "月令本气 + 藏干透出（元有）+ 会局；得局与得垣分算",
