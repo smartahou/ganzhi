@@ -10,9 +10,11 @@ WEALTH = ("正财","偏财")
 PRINT = ("正印","偏印")
 
 
-def compare(graph, *, strength=None, manifested=None, assumptions=(), adequacy=None):
+def compare(graph, *, strength=None, manifested=None, assumptions=(), adequacy=None, wealth_capacity=None):
     if strength not in (None,"身旺","身弱"):
         raise ValueError("invalid strength")
+    if wealth_capacity not in (None, "能任财", "不能任财"):
+        raise ValueError("wealth_capacity must be an independent aggregate assumption")
     if manifested is not None and type(manifested) is not bool:
         raise ValueError("manifested must be bool or None")
     nodes={n["id"]:n for n in graph["载体"]}
@@ -142,7 +144,26 @@ def compare(graph, *, strength=None, manifested=None, assumptions=(), adequacy=N
                  "待证路线数":sum(p["状态"]=="待证" for r in rows if r["族"]==f for p in r["所检路线"]),
                  "受阻路线数":sum(p["状态"]=="局部受阻" for r in rows if r["族"]==f for p in r["所检路线"])}
               for f in ("官","杀","财","印","食神","伤官")}
+    # P016 explicitly distinguishes wealth existing/being旺 from the body's
+    # ability to bear it; P017 compares wealth and body rather than counts.
+    # The endpoint is family-level, not a separate ability for every 财 node.
+    wealth_rows = [r for r in rows if r["族"] == "财"]
+    if wealth_capacity is not None and not wealth_rows:
+        raise ValueError("wealth_capacity requires structural wealth")
+    local_supported = any(r["局部汇总"] == "至少一条所检条件满足" for r in wealth_rows)
+    capacity_state = ("不适用（无财载体）" if not wealth_rows else
+                      "任财条件不满足（假设）" if wealth_capacity == "不能任财" else
+                      "任财条件满足（假设）" if wealth_capacity == "能任财" else "欠定")
+    wealth_endpoint = ("不适用" if not wealth_rows else
+                       "任财条件受阻（假设）" if wealth_capacity == "不能任财" else
+                       "局部路径及任财条件均满足（假设）" if local_supported and wealth_capacity == "能任财" else
+                       "局部路径满足但任财未证" if local_supported else "欠定")
     return {"共享假设":actual["假设"],"强弱假设":strength,"俱彰假设":manifested,
+            "任财审查":{"财载体ID":[r["载体"]["id"] for r in wealth_rows],
+                       "外部任财假设":wealth_capacity,"任财条件":capacity_state,
+                       "局部生财路线支持":local_supported,"综合所检条件":wealth_endpoint,
+                       "依据":"YH-P-016/017（能当其财、不能胜其财、财与日干强弱相等）",
+                       "限制":"不由身旺或生财边推出能任财，不由不能任财删除生财边；非最终财用或吉凶裁决"},
             "逐杀轻重假设":adequacy,"六格路线汇总":families,
             "三类结构俱见":has_triad,"玄机赋限定取舍":selected,"逐载体比较":rows,
             "实际用神":"欠定",
