@@ -194,3 +194,5 @@ python -B yuanhai/tools/check_integration.py                   # 重建集成检
 **R9u**：[闭环自洽与更新顺序敏感性](docs/review_r9u.md)。窄域三边布尔假说穷举固定点、同步周期、异步终端SCC和六种扫描次序；不改生产裁决。
 
 **R9v**：[旺衰命例原文因果复审](docs/review_r9v.md)；[未决争议登记](docs/unresolved_issues.md)。停止未证数学扩展，分离原文因果、解释候选与未知，保留未决项及关闭条件。
+
+**R9w**：[旺衰与强弱语义复审](docs/review_r9w.md)。固定A本19条锚点，严格词义二分不支持，时地助与任事仍分开研究；更新U01/U03。
