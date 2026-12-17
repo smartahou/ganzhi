@@ -99,7 +99,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
          _basis("YH-P-003", "金能剋木，木坚金缺；木能剋土，土重木折。"),
          _basis("YH-P-069", "木柔金重，利则伤身。"),
          _basis("YH-P-003", "木赖水生，水多木漂；水能生木，木盛水缩。")],
-        {"旺衰证据": strength_evidence.inspect(chart), "相对力量": relative_strength.inspect(chart), "生克条件": nonlinear_effects.inspect(chart), "无根判定": cong["无根判定"], "阴阳维度": "日主{}（{}）".format(dm, "阳" if dm in "甲丙戊庚壬" else "阴"),
+        {"旺衰证据": strength_evidence.inspect(chart), "生旺死绝反例": temporal_layers.stage_counterexamples(chart), "相对力量": relative_strength.inspect(chart), "生克条件": nonlinear_effects.inspect(chart), "无根判定": cong["无根判定"], "阴阳维度": "日主{}（{}）".format(dm, "阳" if dm in "甲丙戊庚壬" else "阴"),
          "生扶": {"印": n("正印") + n("偏印"), "比劫": n("比肩") + n("劫财")},
          "受制": {"官杀": n("正官") + n("七杀"), "财": n("正财") + n("偏财"), "食伤": n("食神") + n("伤官")}},
         "并列得时、根载体、助身载体及竞争关系；不以无根作身弱开关，不以计数决定强弱",
