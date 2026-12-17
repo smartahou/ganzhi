@@ -53,6 +53,42 @@ def routes(old,new):
         add(route,"官",route["官载体"]["id"],"印护官")
     return out
 
+def triple_conflicts(rs, incompatible_pairs, limit=12):
+    """Find all minimal triple conflicts for the current <=2-literal schema.
+
+    A unit clash always has a single or pair witness. A two-literal negative
+    clause can be falsified by two positive units from two other routes.
+    Index those units instead of enumerating all triples. For a clause of
+    length >2, fail closed: the current completeness claim no longer holds.
+    """
+    units={}
+    for i,r in enumerate(rs):
+        for c in r["clauses"]:
+            if len(c)==1:
+                units.setdefault(c[0],set()).add(i)
+            elif len(c)>2:
+                raise ValueError("triple audit requires clauses of arity <= 2")
+    found={}
+    for i,r in enumerate(rs):
+        for c in r["clauses"]:
+            if len(c)!=2:
+                continue
+            if not all(a[0]=="边" and a[-1]=="失效" for a in c):
+                raise ValueError("unsupported triple clause")
+            a,b=(a[:-1]+("有效",) for a in c)
+            for j in units.get(a,()):
+                for k in units.get(b,()):
+                    indices=tuple(sorted((i,j,k)))
+                    if len(set(indices))!=3 or any(p in incompatible_pairs for p in combinations(indices,2)):
+                        continue
+                    found.setdefault(indices,{"路线":[rs[x]["ID"] for x in indices],
+                                              "禁止路径所属路线":r["ID"],
+                                              "受阻子句":[list(x) for x in c],
+                                              "要求有效的路线":[rs[j]["ID"],rs[k]["ID"]]})
+    return {"最小三路线互斥数":len(found),
+            "样例":[found[k] for k in sorted(found)[:limit]],
+            "范围":"当前每条负路径最多两边；排除已互斥的路线对，不声明实际格局互斥。"}
+
 def inspect(graph, old=None, new=None, *, example_limit=12):
     if old is None:
         old=use_candidates.compare(graph)
@@ -62,6 +98,8 @@ def inspect(graph, old=None, new=None, *, example_limit=12):
     pairs=Counter()
     groups={}
     examples=[]
+    incompatible_pairs=set()
+    index={r['ID']:i for i,r in enumerate(rs)}
     # Aggregate all pairs, retain only a bounded number of detailed examples.
     # Exact duplicate conditions are not independent evidence or votes.
     for a,b in combinations(rs,2):
@@ -73,6 +111,7 @@ def inspect(graph, old=None, new=None, *, example_limit=12):
         pairs[state]+=1
         if state=="所检条件互斥":
             record["互斥"]+=1
+            incompatible_pairs.add((index[a["ID"]],index[b["ID"]]))
             if len(examples)<example_limit:
                 examples.append({"路线A":a["ID"],"路线B":b["ID"],**result})
         else:
@@ -83,4 +122,5 @@ def inspect(graph, old=None, new=None, *, example_limit=12):
             "所检条件互斥对数":pairs["所检条件互斥"],
             "存在相容假设对数":pairs["存在相容假设"],
             "分族配对":groups,"冲突样例":examples,
+            "高阶冲突":triple_conflicts(rs,incompatible_pairs,example_limit),
             "实际用神":"欠定","限制":"相容是存在一组未证的共同假设，不证明两路实际有效或可兼取；互斥只针对两条指定完整局部路线。路线数不作为投票或力量。"}
