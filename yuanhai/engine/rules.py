@@ -770,12 +770,12 @@ def rule_heju(chart, extra_zhi=None):
     hj = heju.heju_profile(chart, extra_zhi)
     checks = []
     if hj["三合"]:
-        checks.append({"desc": "三合结成局", "result": "；".join(
-            "{}{}{}".format(s["局"], s["五行"], "" if s["成局"] else "·成局受破:" + s["受破"])
+        checks.append({"desc": "三合全字结构", "result": "；".join(
+            "{}{}·{}；实际成破欠定".format(s["局"], s["五行"], "旧无冲门槛通过" if s["成局"] else "旧无冲门槛未通过:" + s["受破"])
             for s in hj["三合"]), "evidence": "YH-P-085"})
     if hj["三会"]:
         checks.append({"desc": "三会方局", "result": "；".join(
-            "{}{}{}".format(s["局"], s["五行"], "" if s["成局"] else "·成局受破:" + s["受破"])
+            "{}{}·{}；实际成破欠定".format(s["局"], s["五行"], "旧无冲门槛通过" if s["成局"] else "旧无冲门槛未通过:" + s["受破"])
             for s in hj["三会"]), "evidence": "YH-P-092"})
     if hj["半合待考"]:
         checks.append({"desc": "半合/拱合", "result": "；".join(x["近似"] for x in hj["半合待考"]) + "（待考）",
@@ -796,9 +796,8 @@ def rule_heju(chart, extra_zhi=None):
     # 结论须反映「成局/受破」真实状态，不可仅列 desc（旧版把受破局笼统称『结成局』，属状态传递缺陷）
     parts = []
     for s in hj["三合"] + hj["三会"]:
-        tail = "成局" if s.get("成局", True) else "成局受破({})".format(s.get("受破", "被冲"))
-        if not s["成局"]:
-            tail += "（无冲条件属推导，局的作用待考）"
+        tail = "旧无冲门槛通过" if s["成局"] else "旧无冲门槛未通过（受破仅旧口径：{}）".format(s["受破"])
+        tail += "；实际成破欠定"
         parts.append("{}{}·{}".format(s["局"], s["五行"], tail))
     if hj["六合"]:
         parts.append("六合：" + "、".join(x["合"] for x in hj["六合"]))
@@ -857,18 +856,18 @@ def rule_tege(chart):
     res = tege.tege_profile(chart)
     checks = []
     for c in res["候选"]:
-        st = c["状态"]
+        st = "欠定" if c["状态"] == "欠定" else c["结构检索状态"]
         pen = []
         if c["欠定"]:
             pen.append("欠定：{}".format("；".join(c["欠定"])))
         checks.append({"desc": "特格：" + c["格"],
-                       "result": "{}；满足：{}；破：{}。{}".format(
+                       "result": "{}；满足：{}；结构冲突：{}。{}；实际成破欠定".format(
                            st, "、".join(c["满足"]) or "—", "、".join(c["破格"]) or "—",
                            "；".join(pen)),
                        "evidence": c["evidence"]})
     if not res["候选"]:
         checks.append({"desc": "特格检索", "result": "未命中喜忌篇/内十八格之可判特格", "evidence": "YH-P-047/091"})
-    concl = "命名格候选{}项：成立【{}】；破格【{}】；欠定【{}】。".format(
+    concl = "命名格候选{}项：旧门槛通过【{}】；旧门槛冲突【{}】；欠定【{}】。实际成破欠定。".format(
         len(res["候选"]), "、".join(res["成立"]) or "无", "、".join(res["破格"]) or "无",
         "、".join(res["欠定"]) or "无")
     return _trace(

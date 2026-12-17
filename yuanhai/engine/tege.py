@@ -68,6 +68,9 @@ def _entry(name, klass, ok, passed, broken, pending, evidence, quote, note=""):
         "格": name, "类别": klass,
         "成立": bool(ok), "状态": "成立" if ok else ("破格" if broken else "欠定"),
         "满足": passed, "破格": broken, "欠定": pending,
+        "结构检索状态": "旧门槛通过" if ok else ("旧门槛存在冲突" if broken else "待证"),
+        "实际成格": "欠定", "实际破格": "欠定",
+        "字段口径": "成立、状态及破格为旧字面检索字段，不等于实际成破",
         "evidence": evidence, "quote": quote, "note": note,
     }
 
@@ -320,5 +323,6 @@ def tege_profile(chart):
         "成立": passed,
         "破格": broken,
         "欠定": pending,
-        "note": "据喜忌篇(YH-P-047)与内十八格(YH-P-091)原文字面识别；欠定处并列；一名可多格读法；吉凶归推演链病药/岁运。",
+        "实际成破": "欠定",
+        "note": "成立/破格列表为旧字面检索汇总；原文条件与实际成破分开；一名可多格读法。",
     }

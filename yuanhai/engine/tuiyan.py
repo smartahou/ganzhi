@@ -116,7 +116,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         {"三合": hj["三合"], "三会": hj["三会"], "半合待考": hj["半合待考"], "六合": hj["六合"],
          "六冲": hj["六冲"], "三刑": hj["三刑"], "六害": hj["六害"], "会局关系": hj["会局关系"],
          "冲合权限": hj["冲合权限"]},
-        "三字全为结成局；六合/六冲/三刑/六害按配对",
+        "三字全为会局结构候选，旧无冲口径不裁实际成破；六合/六冲/三刑/六害按配对",
         ["半合/拱合只标待考", "六合化气为推导", "三刑原文有讹取通行"], "岁运地支并入则重算会合",
         "推导（明本列冲对，遇冲是否失效待考）"))
 
@@ -132,9 +132,9 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
             ge_cands.append({"格候选": "月令透干：" + hid["ten_god"], "源": "元有（藏干透出）"})
     for rel in hj["会局关系"]:
         if rel["成局"]:
-            ge_cands.append({"格候选": "会局：{}（{}）".format(rel["关系"], rel["局"]), "源": "三合/三会"})
+            ge_cands.append({"格候选": "会局：{}（{}，旧无冲口径）".format(rel["关系"], rel["局"]), "源": "三合/三会", "实际成格": "欠定"})
     for c in tege.tege_profile(chart)["候选"]:
-        ge_cands.append({"格候选": "特格：{}（{}）".format(c["格"], c["状态"]), "源": c["evidence"]})
+        ge_cands.append({"格候选": "特格：{}（{}）".format(c["格"], c["结构检索状态"]), "源": c["evidence"], "实际成格": "欠定", "实际破格": "欠定"})
     for c in cong["从格候选"]:
         ge_cands.append({"格候选": c["格"] + ("（候选）" if c["成立"] else "（欠定）"),
                          "源": c["evidence"]})
@@ -149,6 +149,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
          "宝法后查": bao_selection.inspect(month, prof["positions"]),
          "从格条件": {name: item["因"] for name, item in cong["从格三态"].items()},
          "从格检索状态": cong["从格三态"], "根局并见": cong["根局并见"],
+         "会局全字候选": hj["会局关系"], "实际成破": "欠定",
          "格局竞争": ge_conflicts or "未见化气/从格正面冲突"},
         "月令本气 + 藏干透出（元有）+ 会局；得局与得垣分算",
         ["格可去留变通（去杀留官/去官留杀）", "成局≠得令（得局失垣）",

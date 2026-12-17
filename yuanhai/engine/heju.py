@@ -67,7 +67,9 @@ def detect_sanhe(chart, extra_zhi=None):
             broken = [b for b in triad if b in chong_branches]
             out.append({"局": "".join(triad) + "局", "五行": elem,
                         "支": [b for b in triad if zhi.count(b) > 0], "成立": True,
-                        "成局": not broken, "受破": ("被冲(" + "、".join(broken) + ")") if broken else ""})
+                        "成局": not broken, "受破": ("被冲(" + "、".join(broken) + ")") if broken else "",
+                        "全字齐": True, "旧无冲口径": not broken, "结构受冲支": broken,
+                        "实际成局": "欠定", "实际破局": "欠定", "实际化气": "欠定"})
     return out
 
 
@@ -85,7 +87,9 @@ def detect_sanhui(chart, extra_zhi=None):
             broken = [b for b in triad if b in chong_branches]
             out.append({"局": "".join(triad) + "会", "五行": elem,
                         "支": [b for b in triad if zhi.count(b) > 0], "成立": True,
-                        "成局": not broken, "受破": ("被冲(" + "、".join(broken) + ")") if broken else ""})
+                        "成局": not broken, "受破": ("被冲(" + "、".join(broken) + ")") if broken else "",
+                        "全字齐": True, "旧无冲口径": not broken, "结构受冲支": broken,
+                        "实际成局": "欠定", "实际破局": "欠定", "实际化气": "欠定"})
     return out
 
 
@@ -217,7 +221,8 @@ def heju_profile(chart, extra_zhi=None):
     hui = []
     for s in sanhe + sanhui:
         e = s["五行"]
-        item = {"局": s["局"], "五行": e, "成局": s.get("成局", True), "受破": s.get("受破", "")}
+        item = {"局": s["局"], "五行": e, "成局": s["成局"], "受破": s["受破"],
+                **{k: s[k] for k in ("全字齐", "旧无冲口径", "结构受冲支", "实际成局", "实际破局", "实际化气")}}
         if relations.KE[dm_elem] == e:      # 我克者为财
             item["关系"] = "会财"
         elif relations.KE[e] == dm_elem:    # 克我者为官杀
@@ -247,5 +252,5 @@ def heju_profile(chart, extra_zhi=None):
         "会财_成局": _any("会财", True),       # 会财局成局（未受破）
         "会官杀": _any("会官杀"),
         "会官杀_成局": _any("会官杀", True),
-        "note": "三合/三会只认三字全；成局另判无冲（受破）；半合/拱合待考；六合化气为推导；据明本卷一、卷五。",
+        "note": "成局/受破为旧无冲结构口径；三字齐不等于实际成局，见冲不等于实际破局；半合/拱合待考；六合化气为推导。",
     }
