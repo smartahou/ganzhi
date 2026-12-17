@@ -84,6 +84,33 @@ class TestAuthorityScope(unittest.TestCase):
         self.assertEqual(r["实际取格数"],0)
         self.assertEqual(r["实际用神数"],0)
 
+    def test_month_damage_tracks_same_attacker(self):
+        c=chart("甲子 丙子 甲辰 戊辰")
+        g=graph(c)
+        rows=a.protect_month(g)["逐月神"]
+        row=next(r for r in rows if r["坏月神边"]["源"]["position"]=="时" and r["坏月神边"]["源"]["where"]=="stem")
+        attacker=row["坏月神边"]["源"]["id"]
+        self.assertTrue(row["制其坏神候选"])
+        self.assertTrue(row["益其坏神候选"])
+        self.assertTrue(all(x["目标"]["id"]==attacker for x in row["制其坏神候选"]+row["益其坏神候选"]))
+        self.assertTrue(all(r["月神"]["position"]=="月" for r in rows))
+        self.assertEqual(row["条文取向"],"待证所选月神及伤害")
+
+    def test_conditioned_month_guard_does_not_restore_automatically(self):
+        c=chart("甲子 丙子 甲辰 戊辰")
+        g=graph(c)
+        row=next(r for r in a.protect_month(g)["逐月神"] if r["制益并见"])
+        facts=[{"边":v["边"],"状态":"有效","理由":"合成条件"} for v in
+               [row["坏月神边"],row["制其坏神候选"][0],row["益其坏神候选"][0]]]
+        r=next(x for x in a.protect_month(g,selected_month=row["月神"]["id"],assumptions=facts)["逐月神"]
+               if x["坏月神边"]["边"]==row["坏月神边"]["边"])
+        self.assertEqual(r["条文取向"],"宜制坏神、不宜益坏神（条件读法）")
+        self.assertTrue(r["有效制益并见"])
+        self.assertEqual(r["实际恢复"],"欠定")
+        self.assertEqual(r["坏月神边"]["状态"],"有效")
+        with self.assertRaises(ValueError):
+            a.protect_month(g,selected_month=next(n["id"] for n in g["载体"] if n["position"]=="年"))
+
     def test_chain_integration(self):
         r=next(x["finding"] for x in tuiyan.build_chain("甲子 丙寅 甲辰 庚午".split())["chain"] if x["step"]=="取格候选")
         self.assertTrue(r["柱位取格取用权限"]["时杀月制"])
