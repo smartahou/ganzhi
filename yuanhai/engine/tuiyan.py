@@ -200,7 +200,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
          _basis("YH-P-074", "偏正会合，须知合正合偏。")],
         {"病": [r["病根"] for r in gj["原局病根"]] or "未见明显病根",
          "药/救应": meds or "未见明显救应",
-         "作用路径": path_graph,
+         "作用路径": path_graph, "月神受损制益权限": authority_scope.protect_month(path_graph),
          "作用权限": scope,
          "卯刃合杀阻断条件": combination_block.inspect(chart, path_graph, scope),
          "五行性质阻断候选": quality_conditions.inspect(chart, path_graph),
