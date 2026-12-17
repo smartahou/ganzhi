@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers, use_arbitration, use_candidates, phase_effects, rescue_constraints, print_rescue, blade_control, killer_remedies, print_tradeoff, body_phase_direction, combination_block, quality_conditions, textual_patterns, month_family, use_roles, alternative_use, special_priority, indirect_officer, formation_scope, pattern_ledger, joint_use
+from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers, use_arbitration, use_candidates, phase_effects, rescue_constraints, print_rescue, blade_control, killer_remedies, print_tradeoff, body_phase_direction, combination_block, quality_conditions, textual_patterns, month_family, use_roles, alternative_use, special_priority, indirect_officer, formation_scope, pattern_ledger, joint_use, effect_role_semantics
 
 
 def _basis(pid, quote):
@@ -230,7 +230,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
          "官杀节气深浅": temporal_layers.officer_timing(dm, chart["pillars"][1]["branch"], prof["positions"], chart.get("calendar_ctx", {}).get("jie_ctx")),
          "伤官财印条件去留": conditional_use.inspect(prof["positions"]),
          "局部取用裁决": use_arbitration.inspect(path_graph), "撮要护用对象审查": use_roles.inspect(path_graph), "非必经取用路线": extra_use,
-         "取用方案比较": base_use, "取用路线相容审计": joint_use.inspect(path_graph, base_use, extra_use)},
+         "取用方案比较": base_use, "取用路线相容审计": joint_use.inspect(path_graph, base_use, extra_use), "生出与生入双端语义": effect_role_semantics.inspect(path_graph)},
         "有杀先审具体作用与取用条件；制、合、杀印相生、去留等分辨，不以藏杀存在否决财用",
         ["去留取向依身强弱与制化而定，未必唯一"], "岁运改变官杀力量→去留可反转", "原文原则 / 条件裁决（实际取用欠定）"))
 
