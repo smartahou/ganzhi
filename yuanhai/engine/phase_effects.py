@@ -78,3 +78,52 @@ def obstruction(graph, upstream, downstream, assumptions=(), *, strong_read=Fals
             "强读":strong_read,"结论":result,"新增条件假设":extra,
             "依据":"YH-P-024 然壬剋丙火，丙火不能生甲木之土财",
             "限制":"仅选定共享丙载体的一条生财边；强读仍需验证，未证明完全阻断，不关闭其他食伤、财或杀；去掉上游不自动恢复。"}
+
+def combination_changes(before, after):
+    """Compare visible stem pairing candidates by stable carrier IDs, not by element.
+
+    The five-combination table gives structural eligibility only. Scope deliberately
+    excludes concealed combinations here: R9c/R10b evidence concerns natal cases.
+    No effective combination, transformation, cancellation or allocation is inferred.
+    """
+    from itertools import combinations
+    he = {frozenset(x) for x in ("甲己", "乙庚", "丙辛", "丁壬", "戊癸")}
+
+    def collect(graph):
+        nodes = [n for n in graph["载体"] if n["where"] == "stem"]
+        pairs = {}
+        for a, b in combinations(nodes, 2):
+            if frozenset((a["stem"], b["stem"])) not in he:
+                continue
+            stable = tuple(sorted((tuple(a["稳定标识"]), tuple(b["稳定标识"])),
+                                  key=lambda x: (x[0], x[1])))
+            gods = {a["十神"], b["十神"]}
+            kind = ("日主自合" if "日主" in gods else
+                    "合杀候选" if "偏官" in gods else
+                    "合官候选" if "正官" in gods else "一般五合")
+            ids = {a["id"], b["id"]}
+            related = [e for e in graph["潜在关系"] if e["源"] in ids or e["目标"] in ids]
+            pairs[stable] = {"载体": [list(x) for x in stable], "类型": kind,
+                             "相关潜在边": related, "实际效力": "欠定", "合化": "欠定"}
+        return pairs
+
+    prior, current = collect(before), collect(after)
+    rows = []
+    for k in dict.fromkeys([*prior, *current]):
+        rec = dict(current[k] if k in current else prior[k])
+        rec["变化"] = ("原局已见" if k in prior and k in current else
+                       "岁运新入" if k in current else "离开结构")
+        rec["相关边所在阶段"] = "当前" if k in current else "原局"
+        rows.append(rec)
+    shared = []
+    for a, b in combinations(current, 2):
+        common = set(a) & set(b)
+        if common:
+            shared.append({"共享载体": [list(x) for x in sorted(common, key=lambda x:(x[0],x[1]))],
+                           "合对": [[list(x) for x in a], [list(x) for x in b]],
+                           "涉及新增合对": a not in prior or b not in prior,
+                           "排他性": "欠定"})
+    return {"合对变化": rows, "共享竞争": shared,
+            "当前载体": after["载体"], "原局载体": before["载体"],
+            "依据": "YH-P-090 五合；YH-P-052 争合妒合（特定化象）；YH-P-053 合来合去",
+            "限制": "仅透干五合结构；相关边不等于受阻；日主自合不等于第三方合官杀；不从共享推出一对一或一对多；不倒填原局，不自动断化。"}
