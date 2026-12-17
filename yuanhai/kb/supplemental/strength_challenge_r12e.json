@@ -1,0 +1,47 @@
+{
+  "description": "R12e: 冻结新增旺衰挑战，标签范围独立。电子评注非独立底本。",
+  "cases": [
+    {
+      "id": "R12E-01",
+      "pillars": [
+        "癸丑",
+        "辛酉",
+        "乙卯",
+        "癸未"
+      ],
+      "label": "旺",
+      "scope": "相对杀势的身强，不并入严格全局",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "locator": "L795",
+      "anchor": "坐卯而身强敌杀"
+    },
+    {
+      "id": "R12E-02",
+      "pillars": [
+        "甲寅",
+        "癸酉",
+        "乙酉",
+        "乙酉"
+      ],
+      "label": "弱",
+      "scope": "明确原局身弱；另论从杀",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "locator": "L906",
+      "anchor": "此造乙木身弱"
+    },
+    {
+      "id": "R12E-03",
+      "pillars": [
+        "戊寅",
+        "壬戌",
+        "壬戌",
+        "己酉"
+      ],
+      "label": "弱",
+      "scope": "杀重身轻相对语境；不并严格全局",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-002/",
+      "locator": "杀重身轻段",
+      "anchor": "杀重身轻"
+    }
+  ]
+}
