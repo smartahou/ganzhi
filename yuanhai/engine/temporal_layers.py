@@ -127,3 +127,25 @@ def officer_midterm_routes(chart):
                     ["地支实际官格（不能仅以藏辛代替）","身旺及护用"])
             ],"实际成格":"欠定","依据":"YH-P-018/086 A L513/515；M卷三 L16–23",
             "限制":"后两路线不以秋分后为必要条件；结构匹配并不证明官格已成立；秋分交点原文未明。"}
+
+
+def stage_counterexamples(chart):
+    """M2 vol.1 L589–590: specific hour contexts limiting stage-only inference."""
+    dm=chart["day_master"]["stem"]
+    hour=chart["pillars"][3]
+    if (dm,hour["branch"]) not in (("丙","亥"),("戊","巳")):
+        return {"原典局部反例":[],"实际旺衰":"欠定","实际取格":"欠定"}
+    from . import shishen
+    hidden=[{"干":h["stem"],"气位":h["qi"],"十神":shishen.ten_god(dm,h["stem"])["name"]}
+            for h in hour["hidden"]]
+    fire=dm=="丙"
+    named=[h for h in hidden if h["干"]==("甲" if fire else "庚")]
+    return {"原典局部反例":[{"范围":"丙日亥时" if fire else "戊日巳时",
+             "日干时支长生":changsheng.stage(dm,hour["branch"])[0],
+             "原典点名藏干":named,
+             "结构说明":"亥藏甲印生丙" if fire else "巳藏庚食神；巳为庚长生",
+             "其他作用待证":"印实际生身及全局取用" if fire else
+                         "金伤官星的具体对象及效力；不改庚的食神身份",
+             "限制":"死绝不必不利" if fire else "建禄不必有利",
+             "出处":"M2 卷一《又论五行生旺衰絶吉凶》L589–590（未校影印）"}],
+             "实际旺衰":"欠定","实际取格":"欠定"}
