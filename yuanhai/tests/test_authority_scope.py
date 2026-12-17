@@ -73,6 +73,17 @@ class TestAuthorityScope(unittest.TestCase):
         self.assertTrue(r["印载体"])
         self.assertEqual(r["实际取印"],"欠定")
 
+    def test_frozen_library(self):
+        import json
+        from yuanhai.tools import r12i_authority_audit
+        r=r12i_authority_audit.run()
+        print("R12I_AUTHORITY",json.dumps({k:v for k,v in r.items() if k!="逐盘"},ensure_ascii=False))
+        self.assertEqual(r["盘数"],89)
+        self.assertGreater(r["结构命中盘"]["年时透财官"],0)
+        self.assertGreater(r["结构命中盘"]["月制时杀边"],0)
+        self.assertEqual(r["实际取格数"],0)
+        self.assertEqual(r["实际用神数"],0)
+
     def test_chain_integration(self):
         r=next(x["finding"] for x in tuiyan.build_chain("甲子 丙寅 甲辰 庚午".split())["chain"] if x["step"]=="取格候选")
         self.assertTrue(r["柱位取格取用权限"]["时杀月制"])
