@@ -1,0 +1,51 @@
+{
+  "schema": "yuanhai-r11g-root-challenge/1",
+  "discipline": "电子转录交叉核对，未校影印；新命例语境标签不并入严格旺弱主比较。",
+  "cases": [
+    {
+      "id": "R11G-01",
+      "pillars": [
+        "甲午",
+        "丁卯",
+        "戊子",
+        "戊午"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "喜忌篇 L345",
+      "witness": "https://huamuchengxi.com/chapter/12822.html",
+      "anchor": "戊土春生则弱也，喜午时为刃，以帮其身",
+      "label": "弱（时令及扶身语境）",
+      "note": "日干戊，午中己为同类藏根；午非土本气；原文时刃助身不等于全局旺弱已确定。"
+    }
+  ],
+  "collation": [
+    {
+      "id": "R10S-03",
+      "readings": [
+        {
+          "pillars": [
+            "己未",
+            "丁卯",
+            "戊申",
+            "癸亥"
+          ],
+          "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+          "locator": "L297",
+          "anchor": "官旺主弱"
+        },
+        {
+          "pillars": [
+            "乙未",
+            "丁卯",
+            "戊申",
+            "癸亥"
+          ],
+          "source": "https://huamuchengxi.com/chapter/12822.html",
+          "locator": "搜索索引原句，正文打开失败",
+          "anchor": "官旺主弱"
+        }
+      ],
+      "decision": "己未与丁卯符合五虎遁，乙未与丁卯不符；保留己未为暂校读，不声称已定字。"
+    }
+  ]
+}
