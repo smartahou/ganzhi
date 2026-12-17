@@ -19,7 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import liuqin
 from . import tege
-from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers, use_arbitration, use_candidates, phase_effects, rescue_constraints, print_rescue, blade_control, killer_remedies, print_tradeoff, body_phase_direction, combination_block, quality_conditions, textual_patterns, month_family, use_roles, alternative_use, special_priority, indirect_officer, formation_scope, pattern_ledger, joint_use, effect_role_semantics, polarity_strength, command_scan, authority_scope, effect_implications
+from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers, use_arbitration, use_candidates, phase_effects, rescue_constraints, print_rescue, blade_control, killer_remedies, print_tradeoff, body_phase_direction, combination_block, quality_conditions, textual_patterns, month_family, use_roles, alternative_use, special_priority, indirect_officer, formation_scope, pattern_ledger, joint_use, effect_role_semantics, polarity_strength, command_scan, authority_scope, effect_implications, efficacy_limits
 
 
 def _basis(pid, quote):
@@ -203,7 +203,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
          "作用路径": path_graph, "月神受损制益权限": authority_scope.protect_month(path_graph), "统一阻断救应约束": effect_implications.summary(path_graph),
          "作用权限": scope,
          "卯刃合杀阻断条件": combination_block.inspect(chart, path_graph, scope),
-         "五行性质阻断候选": quality_conditions.inspect(chart, path_graph),
+         "五行性质阻断候选": quality_conditions.inspect(chart, path_graph), "五行效力与充分性": efficacy_limits.summary(chart, path_graph),
          "官制日刃": blade_control.inspect(chart, path_graph),
          "作用反事实": effect_counterfactual.inspect(path_graph, scope),
          "制伏轻重": control_balance.inspect(path_graph, scope),
