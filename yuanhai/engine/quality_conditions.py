@@ -63,3 +63,40 @@ def compare(chart,graph,edge,*,facts=(),denied=(),strong_read=False,assumptions=
             "新增假设":[{"边":list(e),"状态":"失效","理由":"；".join(r["依据"] for r in matched)+"（额外逐边强读）"}]
                          if infer and not conflict and prior!="失效" else [],
             "实际效力":"欠定","限制":"不推断其他同类木火作用、状态恢复或全局旺衰；前提不满足不能反推生效。"}
+
+
+# Advice is a textual contextual role, not edge efficacy or global selection.
+REMEDIES=(
+ ("R01",None,None,("火炎","无水"),"水","宜","YH-P-058 A L1940","火势炎炎如无水，运行水乡亦是美"),
+ ("R02",None,None,("水盛","无火"),"火","宜","YH-P-058 A L1942","水势滔滔若无火，运入火乡亦为奇"),
+ ("R03",None,None,("三冬","水冷","金寒"),"火","宜","YH-P-058 A L1938","生居三冬，水冷金寒；得火相扶"),
+ ("R04","庚","午",("支火炎炎",),"土","宜","YH-P-077 A L4510","庚午日主，支火炎炎；见土取贵"),
+ ("R05","庚","午",("支火炎炎",),"水","忌","YH-P-077 A L4510","见水为嫌"),
+ ("R06","庚",None,("水重","水冷","金寒"),"火","宜","固定A L3305","庚逢水重，水冷金寒喜炎热"),
+)
+def remedy_compare(chart, *, facts=(), denied=()):
+    """Preserve overlapping textual suggestions; do not prioritize by specificity."""
+    facts,denied=set(facts),set(denied)
+    allowed={p for r in REMEDIES for p in r[3]}
+    if facts&denied or (facts|denied)-allowed:
+        raise ValueError("contradictory or unknown qualitative predicate")
+    d=chart["pillars"][2]
+    month=chart["pillars"][1]["branch"]
+    rows=[]
+    for rid,stem,branch,prem,elem,direction,basis,quote in REMEDIES:
+        if (stem and d["stem"]!=stem) or (branch and d["branch"]!=branch):
+            continue
+        if rid=="R03" and month not in "亥子丑":
+            continue
+        # Only the calendrical three-winter context is derived, not actual cold.
+        known=facts|({"三冬"} if month in "亥子丑" else set())
+        if "三冬" in denied and month in "亥子丑" or "三冬" in facts and month not in "亥子丑":
+            raise ValueError("three-winter predicate conflicts with natal month")
+        ps=set(prem)
+        state="不满足" if ps&denied else "满足（假设）" if ps<=known else "欠定"
+        rows.append({"规则":rid,"前提":list(prem),"五行":elem,"原文建议":direction,
+                     "状态":state,"依据":basis,"原文":quote})
+    conflicts=[e for e in rel.WUXING if {r["原文建议"] for r in rows if r["五行"]==e and r["状态"]=="满足（假设）"}=={"宜","忌"}]
+    return {"月支":month,"原文条件":rows,"同五行建议冲突":conflicts,
+            "实际调节":"欠定","实际用神":"欠定",
+            "限制":"原文建议的重叠不证明同一物理状态下的实质矛盾；火炎与支火炎炎不自动互推，具体语境与优先级待辨。"}
