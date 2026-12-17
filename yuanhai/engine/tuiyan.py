@@ -217,6 +217,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
          _basis("YH-P-064", "身旺者用财，身弱者用印。用财去印，用印去财")],
         {"主导": "见七杀，先审其作用与取用条件（非一律制杀）" if yousha else "无杀，论用",
          "去留候选": qu or "无官杀混杂",
+         "官杀节气深浅": temporal_layers.officer_timing(dm, chart["pillars"][1]["branch"], prof["positions"], chart.get("calendar_ctx", {}).get("jie_ctx")),
          "伤官财印条件去留": conditional_use.inspect(prof["positions"]),
          "局部取用裁决": use_arbitration.inspect(path_graph),
          "取用方案比较": use_candidates.compare(path_graph)},
