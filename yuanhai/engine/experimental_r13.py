@@ -297,6 +297,139 @@ def scoped_positive_projection(graph, model, claimed_edges):
     return "未作该组正断"
 
 
+
+# R13e. Explicit experimental possible-world mechanics, not strict facts.
+# A function is (source occurrence, outgoing relation type), not an element.
+DIRECTIONAL_BLOCK = dict()
+for _a,_b in INTERFERENCE + (
+    ("财克印","偏印夺食"), ("财克印","印制伤官"),
+    ("比劫分财","财克印"), ("印制伤官","食伤制杀"),
+    ("食神克官候选","官克身"), ("食神克官候选","官生印"),
+):
+    DIRECTIONAL_BLOCK.setdefault(_a,set()).add(_b)
+
+WORLD_MODELS=("H8","H9","H10")
+WORLD_TYPES = {"财生官","财生杀","财克印","印生身","食神生财","伤官生财",
+               "食伤制杀","官克身","杀攻身","官生印","杀生印","比劫分财","比劫助身",
+               "偏印夺食","伤官伤官星","印制伤官","食神克官候选","财耗身","食伤泄身"}
+
+def grounded_functions(eligible, attacks):
+    """Grounded labelling: no arbitrary winner in a mutually dependent cycle."""
+    eligible=set(eligible)
+    attackers={f:set() for f in eligible}
+    for a,b in attacks:
+        if a in eligible and b in eligible:
+            attackers[b].add(a)
+    yes,no=set(),set()
+    while True:
+        y={f for f in eligible-yes-no if attackers[f]<=no}
+        n={f for f in eligible-yes-no if attackers[f]&yes}
+        if not y and not n:
+            break
+        assert not y&n
+        yes.update(y); no.update(n)
+    return yes,no,eligible-yes-no
+
+def function_worlds(graph, pred):
+    """Three competing strong hypotheses about causal interference.
+    H8: full source-pool activation baseline; H9: one initial synchronous
+    attack round with lasting suppression; H10: grounded counterattack/rescue.
+    All three assume every edge of an active source function is effective.
+    No anchor -> inactive is also a strong assumption, not an original rule.
+    Other relations (notably 合杀) remain unknown. No facts enter strict model.
+    """
+    ns={n["id"]:n for n in graph["载体"]}
+    edges=[e for e in graph["潜在关系"] if e["关系"] in WORLD_TYPES]
+    funcs={(e["源"],e["关系"]) for e in edges}
+    anchored=set(pred["五行锚定"])
+    eligible={f for f in funcs if element(ns[f[0]]) in anchored}
+    attacks=set()
+    for e in edges:
+        for fn in DIRECTIONAL_BLOCK.get(e["关系"],()):
+            a,b=(e["源"],e["关系"]),(e["目标"],fn)
+            if a in eligible and b in eligible:
+                attacks.add((a,b))
+    blocked={b for _,b in attacks}
+    y,n,u=grounded_functions(eligible,attacks)
+    worlds={"H8":(eligible,set(),set()),"H9":(eligible-blocked,blocked,set()),"H10":(y,n,u)}
+    out={}
+    for m,(yes,no,unknown) in worlds.items():
+        no=no|(funcs-eligible)
+        assumptions=[{"边":[e["源"],e["目标"],e["关系"]],
+                      "状态":"有效" if (e["源"],e["关系"]) in yes else "失效",
+                      "理由":m+" 实验功能世界（非原典事实）"}
+                     for e in edges if (e["源"],e["关系"]) in yes|no]
+        out[m]={"边假设":assumptions,"有效功能":[list(x) for x in sorted(yes)],
+                "失效功能":[list(x) for x in sorted(no)],"循环未决":[list(x) for x in sorted(unknown)],
+                "无锚功能":[list(x) for x in sorted(funcs-eligible)],
+                "攻击对数":len(attacks),"一次受压后恢复":[list(x) for x in sorted(yes&blocked)],
+                "依据":"H8源池全边；H9一次攻击；H10逐轮反制、无根据循环弃权"}
+    return out
+
+def body_from_world(graph,world):
+    """X6: unopposed functional support/pressure, not net strength score."""
+    a={tuple(x["边"]):x["状态"] for x in world["边假设"]}
+    support={"印生身","比劫助身"}
+    pressure={"官克身","杀攻身","财耗身","食伤泄身"}
+    states={k:[a.get((e["源"],e["目标"],e["关系"]),UNKNOWN)
+               for e in graph["潜在关系"] if e["关系"] in ts]
+            for k,ts in (("扶",support),("压",pressure))}
+    y,z=states["扶"],states["压"]
+    result=("实验旺" if "有效" in y and all(x=="失效" for x in z) else
+            "实验弱" if "有效" in z and all(x=="失效" for x in y) else UNKNOWN)
+    return {"结果":result,"扶压状态":states,"依据":"X6单向实际功能假说；未涉及根的独立效力"}
+
+# Only direction relative to a chosen experimental use, not total elemental 喜忌.
+USE_DIRECTION={
+    "财":({"食神生财","伤官生财"},{"比劫分财"}),
+    "印":({"印生身"},{"财克印"}),
+    "官":({"财生官"},{"伤官伤官星","食神克官候选"}),
+    "食神":({"食神生财"},{"偏印夺食"}),
+}
+
+def world_use(chart,graph,pred,world):
+    """Run existing route checks with explicit experimental facts.
+    X4a: monthly family with at least one intact tested route.
+    X4b: exactly one intact tested family, including non-month ones.
+    Neither treats route completeness as exhaustive global 成破.
+    """
+    from . import use_candidates, alternative_use
+    body=body_from_world(graph,world)
+    strength={"实验旺":"身旺","实验弱":"身弱"}.get(body["结果"])
+    old=use_candidates.compare(graph,strength=strength,assumptions=world["边假设"])
+    new=alternative_use.inspect(graph,assumptions=world["边假设"])
+    families={f:dict(v) for f,v in old["六格路线汇总"].items()}
+    for family,key in (("财","直接任财路线"),("官","印护官路线")):
+        for route in new[key]:
+            status=route["状态"]
+            field={"所检条件满足":"满足路线数","待证":"待证路线数","局部受阻":"受阻路线数"}[status]
+            families[family][field]+=1
+    intact=sorted(f for f,v in families.items() if v["满足路线数"])
+    monthly=FAMILY.get(pred["格局"]["试选"])
+    x4a=monthly if monthly in intact else UNKNOWN
+    x4b=intact[0] if len(intact)==1 else UNKNOWN
+    m=families.get(monthly,{})
+    state=("实验局部成立" if monthly in intact else
+           "实验所检路线均受阻" if m.get("受阻路线数") and not m.get("待证路线数") else UNKNOWN)
+    # An optional, narrow trial of 财/印 choice from A L2585; '俱彰' is a
+    # visible three-role assumption, not just arbitrary hidden coexistence.
+    shown={n["十神"] for n in graph["载体"] if n["where"]=="stem"}
+    triad=bool(shown&{"正财","偏财"} and shown&{"正印","偏印"} and "伤官" in shown)
+    x7=("财" if strength=="身旺" else "印") if triad and strength else UNKNOWN
+    directions={}
+    for name,use in (("X4a",x4a),("X4b",x4b),("X7",x7)):
+        if use not in USE_DIRECTION:
+            continue
+        good,bad=USE_DIRECTION[use]
+        directions[name]={"取用":use,"喜功能":sorted(good),"忌功能":sorted(bad),
+                          "依据":"A L4837–4847及各格生扶语境；仅相对所选功能，非全局五行喜忌"}
+    return {"旺衰":body,"完整所检路线族":intact,"逐族":families,
+            "月令族":monthly,"月令局部成破":state,"X4a月令取用试选":x4a,
+            "X4b唯一取用试选":x4b,"X7俱彰取舍":x7,"相对喜忌":directions,
+            "全局成破":UNKNOWN,"全局喜忌":UNKNOWN,
+            "限制":"世界假说强投影；任财、得时、制杀轻重和合杀未补；所检路线非全体取法"}
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -322,12 +455,15 @@ def build_experiment(pillars, dayun=None, year=None):
         combined={**pred,"模型":{**pred["模型"],"H5":competition["H5"]}}
         local=local_route_projection(graph,old,new,combined)
         joint=joint_route_projection(graph,old,new,combined,local)
+        worlds=function_worlds(graph,pred)
+        world_results={m:world_use(chart,graph,pred,w) for m,w in worlds.items()}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
                      "自主推演":pred,"局部取用":local,
                      "竞争实验":competition,"联合局部取用":joint,
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
+                     "功能世界":worlds,"功能世界取用":world_results,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
