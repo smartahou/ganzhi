@@ -1733,10 +1733,103 @@ def mediation_goal(chart,graph,purpose,mediated):
     return {"目标":targets,"逐族":by,
             "模型":{"U1":decide(a,u,False,False),"U2":decide(b,v,support,damage),
                     "U3":decide(a,u,support,damage),"U4":decide(c,w,support,damage)},
-            "相对方向":{"喜":["官生印","杀生印"] if "印" in targets and support else [],
+            "相对方向":{"喜":[rel for fam,rel in (("官","官生印"),("杀","杀生印")) if "印" in targets and by[fam]["有中介"]],
                         "忌":["财克印"] if "印" in targets and (support or damage) else []},
             "实际化杀":UNKNOWN,"全局成破":UNKNOWN,"全局用神":UNKNOWN,
             "限制":"U1忽略印作对照；U2硬撤攻；U3保留并存；U4撤正断为未决；只针对P3含印目标，不将功能好坏等同吉凶"}
+
+
+
+# R13x: purpose selection is not the same problem as intact realization.
+def purpose_adjudication(chart,graph,world,purpose,cap,mediation,wealth_dep,killer_mode):
+    """Compare the monthly authority hypothesis with the previous P3 and
+    actual, independently supported rival purposes. A damaged intended use
+    can persist. A rescue dependency is not automatically a new main use.
+    """
+    from . import use_candidates,alternative_use
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    states={tuple(a["边"]):a["状态"] for a in world["边假设"]}
+    def state(e):return states.get((e["源"],e["目标"],e["关系"]),UNKNOWN)
+    def active(e):return state(e)=="有效"
+    base=list(purpose["目标"]["P3"])
+    month=purpose["月令本气族"]
+    monthprint={e["源"] for e in es if e["关系"]=="印生身" and ns[e["源"]]["position"]=="月"
+                and ns[e["源"]]["where"]=="hidden"}
+    month_official=any(e["关系"]=="官生印" and e["目标"] in monthprint and active(e)
+                       and any(f["关系"]=="印生身" and f["源"]==e["目标"] and active(f) for f in es) for e in es)
+    # The monthly print authority is an intended-use hypothesis even when
+    # damaged. Do not let monthly exposed output automatically displace it.
+    p5=(["印","官"] if month_official else ["印"]) if month=="印" and monthprint else base
+    # Rival is nominated only when the earlier output-to-wealth reading has
+    # an actual generating function and independently estimated capacity.
+    rival=(p5!=base and base==["财"] and purpose["月令食伤实际生财"] and cap["结果"]=="能任财")
+    p6=[p5,base] if rival else [p5] if p5 else []
+    # Dependency: independent axis, even for a chart whose intended goal
+    # is not 印. The graph records support and damage; neither proves a
+    # complete switch of use or that the print is the sole necessary cause.
+    support=[e for e in es if e["关系"]=="印生身" and active(e)]
+    damaged=[e for e in es if e["关系"]=="财克印" and active(e)]
+    dependency=[]
+    for e in support:
+        i=e["源"]
+        attacks=[d for d in damaged if d["目标"]==i]
+        incoming=[f for f in es if f["目标"]==i and f["关系"] in ("官生印","杀生印") and active(f)]
+        dependency.append({"印":ns[i]["稳定标识"],"月令":i in monthprint,
+                           "受扰":bool(attacks),"财克印":[d["源"] for d in attacks],
+                           "官杀来源":[f["源"] for f in incoming]})
+    # Reuse old conditional tests, rather than inventing an intact route
+    # from target counts or from absence of a label.
+    capacity=cap["结果"] if cap["结果"] in ("能任财","不能任财") else None
+    routes=use_candidates.compare(graph,assumptions=world["边假设"],wealth_capacity=capacity)
+    direct=alternative_use.inspect(graph,assumptions=world["边假设"],wealth_capacity=capacity,
+                                  timely_wealth=True if month=="财" else None)
+    summary=routes["六格路线汇总"]
+    intact={f for f,v in summary.items() if v["满足路线数"]}
+    if any(x["状态"]=="所检条件满足" for x in direct["直接任财路线"]):intact.add("财")
+    # Do not let an unrelated print or officer support a joint monthly
+    # target. Require same exact monthly print and uninjured officer.
+    ms=mediation["逐官杀"]
+    clean_month_officer=False
+    for row in ms:
+        if row["攻身边"][2]!="官克身":continue
+        officer=row["攻身边"][0]
+        harms=[e for e in es if e["目标"]==officer and e["关系"] in ("伤官伤官星","食神克官候选")]
+        if any(state(e)!="失效" for e in harms):continue
+        if any(p["状态"]=="所检完整" and p["边"][0][1] in monthprint for p in row["印路径"]):
+            clean_month_officer=True
+    active_month=[e for e in support if e["源"] in monthprint]
+    clean_month=[e for e in active_month if all(state(d)=="失效" for d in es
+                  if d["关系"]=="财克印" and d["目标"]==e["源"])]
+    hurt_month=any(d["目标"] in monthprint for d in damaged)
+    ordinary=UNKNOWN
+    if p5==["财"] and capacity=="能任财" and "财" in intact:
+        ordinary="财"
+    elif p5==["印"] and clean_month:
+        ordinary="印"
+    elif set(p5)=={"印","官"} and clean_month_officer:
+        ordinary="印官"
+    # Limited experimental main-use selection. Do not equate with complete
+    # global 成格. A special/ordinary competition or unresolved rival is
+    # an explicit abstention, not a priority selected by the engine.
+    special=[]
+    if wealth_dep["模型"]["W4"]["全局从格试断"]=="从财":special.append("从财")
+    if killer_mode["模式"]["G2"]["全局从格试断"]=="从杀":special.append("从杀")
+    if len(special)==1 and ordinary==UNKNOWN and not rival:
+        selected={"从财":"财","从杀":"杀"}[special[0]]
+        basis=special[0]+"实验模式"
+    elif not special and ordinary!=UNKNOWN and not rival:
+        selected=ordinary;basis="所检月令用途与完整路线"
+    else:selected=UNKNOWN;basis="竞争或条件不足"
+    function_state=("印支持与受扰并存" if clean_month and hurt_month else
+                    "印所检完整" if clean_month else
+                    "印目的保留、现受扰" if hurt_month else UNKNOWN) if "印" in p5 else UNKNOWN
+    return {"P3":base,"P5月令目的":p5,"P6竞争目的":p6,"印支持依赖":dependency,
+            "月印功能":function_state,"完整所检族":sorted(intact),
+            "月印完整数":len(clean_month),"同月印官路径完整":clean_month_officer,
+            "普通用途试断":ordinary,"特格竞争":special,
+            "P7实验主用":selected,"P7依据":basis,"全局成破":UNKNOWN,"全局实际用神":UNKNOWN,
+            "限制":"月令本气不是实证司权；财得时代理、局部路线及特格均实验；P7为明确可反驳的限定主用试断，非全局验收；依赖不是唯一用神"}
 
 
 def build_experiment(pillars, dayun=None, year=None):
@@ -1795,6 +1888,7 @@ def build_experiment(pillars, dayun=None, year=None):
         pressure_chain={m:wealth_pressure_chain(chart,graph,worlds[m]) for m in purposes}
         mediation={m:mediated_worlds(chart,graph,worlds[m]) for m in purposes}
         mediation_use={m:mediation_goal(chart,graph,purposes[m],mediation[m]) for m in purposes}
+        adjudicated={m:purpose_adjudication(chart,graph,worlds[m],purposes[m],caps[m],mediation[m],wealth_dep[m],modes[m]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -1803,7 +1897,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
