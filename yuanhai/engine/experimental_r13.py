@@ -1325,6 +1325,88 @@ def following_experiment(chart,graph,world,kill):
             "限制":"F1–F3为竞争性全局从杀试断；不把非从杀等同普通格已成；F2/F3依据评注，未独立验收"}
 
 
+
+# R13q: distinguish participation in a group from independently acting remedy.
+def formation_control(chart,graph,world):
+    """V1 keep A3; V2 group participation removes only unexposed incompatible
+    hidden controller's independent control function; V3 withholds that
+    inference. Full, old-unclashed natal group in its own season required.
+    No stem or branch removed, no actual transformation asserted.
+    """
+    from . import heju
+    ns={n["id"]:n for n in graph["载体"]}
+    dm=chart["day_master"]["element"]
+    officer=next(k for k,v in relations.KE.items() if v==dm)
+    month=chart["pillars"][1]["branch_element"]
+    groups=[g for g in heju.detect_sanhe(chart)+heju.detect_sanhui(chart)
+            if g["五行"]==officer and g["旧无冲口径"] and month==officer]
+    members={p["position"] for p in chart["pillars"] if any(p["branch"] in g["支"] for g in groups)}
+    visible={element(n) for n in ns.values() if n["where"]=="stem" and n["十神"]!="日主"}
+    a=control_access(chart,graph,world)["A3"]
+    def qualified(x):
+        n=ns[x["边"][0]]
+        return (x["边"][2]=="食伤制杀" and x["状态"]=="有效" and
+                n["where"]=="hidden" and n["position"] in members and element(n)!=officer and
+                element(n) not in visible)
+    out={}
+    for m,replacement in (("V1","有效"),("V2","失效"),("V3",UNKNOWN)):
+        changed=[];ass=[]
+        for x in a["边假设"]:
+            if qualified(x) and replacement!="有效":
+                ass.append({**x,"状态":replacement,"理由":"实验会局成员功能竞争 "+m})
+                changed.append(x["边"])
+            else:ass.append(x)
+        out[m]={"边假设":ass,"变更控制边":changed}
+    return {"模型":out,"局":[g["局"] for g in groups],"成员柱":sorted(members),
+            "限制":"旧无冲且得月令为试验入口，不证明会局真实化气；只对未透的局内食伤制杀分歧，不改其他生克"}
+
+def mode_experiment(chart,graph,world,kill,follow):
+    """F4/F5: formation competition in the F3 control predicate.
+    G1/2 select global experimental *mode* only when follow and ordinary
+    support evidence do not conflict. Print-mediated relief remains a
+    separate functional hypothesis, never inferred solely from element count.
+    """
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    ev=follow["证据"]; f2=follow["模型"]["F2"]
+    v=formation_control(chart,graph,world)
+    fs={}
+    for name,vm in (("F4","V2"),("F5","V3")):
+        a={tuple(x["边"]):x["状态"] for x in v["模型"][vm]["边假设"]}
+        cs=[a.get((x["源"],x["目标"],x["关系"]),UNKNOWN) for x in es if x["关系"]=="食伤制杀"]
+        yes=f2=="从杀" and not ev["独立印本气"] and not ev["有根印生身"] and all(x=="失效" for x in cs)
+        fs[name]="从杀" if yes else "非从杀" if f2=="非从杀" else UNKNOWN
+    st={tuple(x["边"]):x["状态"] for x in world["边假设"]}
+    def active(e):return st.get((e["源"],e["目标"],e["关系"]))=="有效"
+    print_root={element(n) for n in ns.values() if n["where"]=="hidden" and n["qi"]=="本气" and n["十神"] in I}
+    supported={e["源"] for e in es if e["关系"]=="印生身" and active(e) and element(ns[e["源"]]) in print_root}
+    paths=[e for e in es if e["关系"]=="杀生印" and active(e) and e["目标"] in supported]
+    # In a following hypothesis the same generation path may exist, but
+    # without independent rooted print it is not evidence of resisting.
+    ordinary=ev["普通任杀或合杀"]
+    modes={}
+    for m,f in (("G1",f2),("G2",fs["F4"]),("G3",fs["F5"])):
+        if f=="从杀" and (ordinary or paths):
+            mode=UNKNOWN
+        elif f=="从杀":
+            mode="从杀"
+        elif ordinary and not paths:
+            mode="任杀或合杀"
+        elif paths and not ordinary:
+            mode="杀印功能"
+        elif paths and ordinary:
+            mode="普通杀印并存"
+        else:
+            mode=UNKNOWN
+        modes[m]={"模式":mode,"全局从格试断":"从杀" if mode=="从杀" else UNKNOWN,
+                  "功能取用":["杀"] if mode=="从杀" else [],
+                  "方向喜":["财生杀"] if mode=="从杀" else [],
+                  "方向忌":["食伤制杀","比劫助身"] if mode=="从杀" else [],
+                  "全局成破":UNKNOWN,
+                  "限制":"从杀喜财忌根比为条件方向；非从杀模式仍不作全局选格"}
+    return {"F4/F5":fs,"会局制杀竞争":v,"独立杀印路径":[[e["源"],e["目标"],e["关系"]] for e in paths],
+            "模式":modes,"依据":"A L4545–4547、消息赋注L129/L145；原创会局功能参与假说"}
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -1371,6 +1453,7 @@ def build_experiment(pillars, dayun=None, year=None):
         killer_group={m:killer_goal_projection(chart,graph,pred,worlds[m],killer_use[m],combos) for m in purposes}
         cumulative={m:repeated_damage(dynamics[m]["目标存续"]) for m in purposes}
         following={m:following_experiment(chart,graph,worlds[m],killer_group[m]) for m in purposes}
+        modes={m:mode_experiment(chart,graph,worlds[m],killer_group[m],following[m]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -1379,7 +1462,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
