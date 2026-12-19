@@ -247,3 +247,24 @@ def purpose_damage_conditions(*, family, positive_function=None, sufficient_dama
     return {"族":family,"文本条件":status,"实际成破":"欠定",
             "依据":"A L4837–4847；L1870；L418–482",
             "限制":"独立前提：充分损伤非攻击有效的同义词，实际护用非救神存在的同义词；不把条件代入当严格自主裁决"}
+
+
+def officer_food_conditions(*, monthly_officer=None, officer_source=None, body_capacity=None,
+                            sufficient_officer_damage=None, mixed_killer_resolved=None,
+                            food_special_structure=None, food_special_objection=None,
+                            actual_food_function=None):
+    """Two source-scoped conditional routes. No new chart facts inferred.
+    The special food condition is not a general rule for all 食神.
+    """
+    vals=(monthly_officer,officer_source,body_capacity,sufficient_officer_damage,mixed_killer_resolved,
+          food_special_structure,food_special_objection,actual_food_function)
+    if any(v is not None and type(v) is not bool for v in vals):raise ValueError("expected bool or None")
+    def match(*v):return "前提不符" if False in v else "条件支持" if all(x is True for x in v) else "欠定"
+    clean=None if sufficient_officer_damage is None else not sufficient_officer_damage
+    food_clean=None if food_special_objection is None else not food_special_objection
+    return {"正官局部条件":match(monthly_officer,officer_source,body_capacity,clean,mixed_killer_resolved),
+            "食神专旺字面条件":match(food_special_structure,food_clean),
+            "食神专旺功能条件":match(food_special_structure,food_clean,actual_food_function),
+            "实际全局成破":"欠定","实际用神":"欠定",
+            "依据":"M 卷二正官论、内十八格正官格；喜忌篇庚申时逢戊日；固定A L1870",
+            "限制":"条件支持非自主证明；月内官与正气司权分开；专旺不自动推出独占主用"}

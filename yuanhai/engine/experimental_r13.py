@@ -2003,6 +2003,103 @@ def reserve_guard_experiment(chart,graph,guard,adjudicated):
             "依据":"A L452 巳酉丑金局且能任财；A L418–482；原局冲不自动破局",
             "限制":"L6为结构储备抗分夺假说，不能证明财未损；全字齐不是实际成局；新增冲只为风险；L7撤回正断不等于判破"}
 
+
+# R13ac: a monthly officer need not be subordinated to a wealth purpose.
+# The earlier L1–L7 functions remain byte-for-byte unchanged.
+def officer_food_experiment(chart,graph,world,purpose,mediation,adjudicated,reserve):
+    from . import heju,use_candidates
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    st={tuple(a["边"]):a["状态"] for a in world["边假设"]}
+    def key(e):return (e["源"],e["目标"],e["关系"])
+    def state(e):return st.get(key(e),UNKNOWN)
+    def active(e):return state(e)=="有效"
+    def possible(e):return state(e)!="失效"
+    def rec(e):return {"边":list(key(e)),"状态":state(e)}
+    dm=chart["day_master"]["element"]
+    roots={element(n) for n in ns.values() if n["where"]=="hidden" and n["qi"]=="本气"}
+    self_root=dm in roots
+    body=next(n["id"] for n in ns.values() if n["十神"]=="日主")
+    clean_print={n["id"] for n in ns.values() if n["十神"] in I and element(n) in roots
+                 and any(e["源"]==n["id"] and e["目标"]==body and e["关系"]=="印生身" and active(e) for e in es)
+                 and all(state(e)=="失效" for e in es if e["目标"]==n["id"] and e["关系"]=="财克印")}
+    # Capacity proxy independent of C4 wealth; compare own root vs actual
+    # intact print reserve. Not a proof that the body is strong.
+    reserve_ok=self_root or bool(clean_print)
+    monthly=[n for n in ns.values() if n["position"]=="月" and n["where"]=="hidden" and n["十神"]=="正官"]
+    natal_bs=[p["branch"] for p in chart["pillars"]]
+    month_clash=any(natal_bs[1] in (a,b) and {a,b}<=set(natal_bs) for a,b in heju.LIUCHONG)
+    phase_bs=[n["phase_gz"][1] for n in ns.values() if n.get("phase_gz")]
+    new_month_clash=any({a,b}=={natal_bs[1],z} for a,b in heju.LIUCHONG for z in phase_bs)
+    killer_edges=[e for e in es if e["关系"]=="杀攻身" and possible(e)]
+    exposed_killers=[e for e in killer_edges if ns[e["源"]]["where"]=="stem"]
+    rows=[]
+    for n in monthly:
+        i=n["id"]
+        wealth=[e for e in es if e["目标"]==i and e["关系"]=="财生官" and active(e)]
+        print_chain=[e for e in es if e["源"]==i and e["关系"]=="官生印" and e["目标"] in clean_print and active(e)]
+        harms=[e for e in es if e["目标"]==i and e["关系"] in ("伤官伤官星","食神克官候选")]
+        unprotected=[];protection=[]
+        for a in harms:
+            shields=[e for e in es if e["源"] in clean_print and e["目标"]==a["源"] and e["关系"]=="印制伤官" and active(e)]
+            protection.append({"攻击":rec(a),"同攻击源救应":[rec(e) for e in shields]})
+            if possible(a) and not shields:unprotected.append(a)
+        strong_unprotected=[e for e in unprotected if e["关系"]=="伤官伤官星" and
+                            ns[e["源"]]["where"]=="stem" and element(ns[e["源"]]) in roots]
+        positive=bool(wealth or print_chain)
+        # O1 is a stricter contrast: every possible attack/kill blocks.
+        # O2 requires principal monthly officer but permits protected or
+        # weaker concurrent opposition. O3 expands to all monthly qi.
+        o1=n["qi"]=="本气" and positive and reserve_ok and not unprotected and not killer_edges and not month_clash and not new_month_clash
+        o2=n["qi"]=="本气" and positive and reserve_ok and not strong_unprotected and not exposed_killers and not new_month_clash
+        o3=positive and reserve_ok and not strong_unprotected and not exposed_killers and not new_month_clash
+        rows.append({"官":n["稳定标识"],"本气":n["qi"]=="本气",
+                     "生官":[rec(e) for e in wealth],"官印":[rec(e) for e in print_chain],
+                     "护官":protection,"未护攻击":[rec(e) for e in unprotected],
+                     "强未护攻击":[rec(e) for e in strong_unprotected],
+                     "支持":{"O1":o1,"O2":o2,"O3":o3}})
+    officials={k:"官" if any(x["支持"][k] for x in rows) else UNKNOWN for k in ("O1","O2","O3")}
+    # Existing named pattern already recognizes the exact textual entry.
+    # Reuse the condition (戊日庚申时, 岁月甲丙卯寅) without invoking
+    # any source-labelled case or treating it as global 成格.
+    hour=chart["pillars"][3]["ganzhi"]
+    entry=chart["day_master"]["stem"]=="戊" and hour=="庚申"
+    objections=[p["position"]+p["ganzhi"] for p in chart["pillars"][:2]
+                if p["stem"] in "甲丙" or p["branch"] in "卯寅"] if entry else []
+    food=[n["id"] for n in ns.values() if n["position"]=="时" and n["where"]=="stem" and n["十神"]=="食神"] if entry else []
+    food_gen=[e for e in es if e["源"] in food and e["关系"]=="食神生财" and active(e)]
+    food_harms=[e for e in es if e["目标"] in food and e["关系"]=="偏印夺食" and possible(e)]
+    exposed_food_harms=[e for e in food_harms if ns[e["源"]]["where"]=="stem"]
+    fd={"FD1":"食神" if entry and not objections else UNKNOWN,
+        "FD2":"食神" if entry and not objections and food_gen and not food_harms else UNKNOWN,
+        "FD3":"食神" if entry and not objections and food_gen and not exposed_food_harms else UNKNOWN}
+    old=reserve["模型"]["L7"]
+    purpose5=adjudicated["P5月令目的"]
+    rival=len(adjudicated["P6竞争目的"])>1
+    special=adjudicated["特格竞争"]
+    def select(o,f):
+        choices={x for x in (old,officials[o],fd[f]) if x!=UNKNOWN}
+        if rival or len(choices)>1:return UNKNOWN
+        if special and (officials[o]!=UNKNOWN or fd[f]!=UNKNOWN):return UNKNOWN
+        # A damaged named food route is not equivalent to a global loss,
+        # but a competing old wealth judgment must not erase its objection.
+        if entry and objections and old=="财":return UNKNOWN
+        return next(iter(choices)) if choices else UNKNOWN
+    return {"官提名":{"主气":bool(any(x["本气"] for x in rows)),"月内":bool(rows)},
+            "官路线":rows,"官竞争":officials,"官容量代理":{"自根":self_root,"完整印":len(clean_print),
+                  "可能杀攻":len(killer_edges),"透杀可能":len(exposed_killers),
+                  "原月支冲":month_clash,"阶段新增月冲":new_month_clash},
+            "食神专旺":{"入口":entry,"岁月字面异议":objections,
+                       "实际生财":[rec(e) for e in food_gen],"可能夺食":[rec(e) for e in food_harms],
+                       "模型":fd},
+            "模型":{"L7":old,"L8":select("O1","FD2"),"L9":select("O2","FD3"),"L10":select("O3","FD3")},
+            "旧目的":purpose5,"实际成破":UNKNOWN,"实际用神":UNKNOWN,
+            "严格条件":use_candidates.officer_food_conditions(
+                monthly_officer=bool(monthly),food_special_structure=entry,food_special_objection=bool(objections) if entry else None),
+            "依据":"M正官论、内十八格正官格、喜忌篇专旺；A L1870；独立承受/护官为原创试验",
+            "限制":"O1/2/3比较官月令范围与保护；FD1字面、FD2/3实际食神功能；L8–10是竞争试断，不以特殊食神受扰等同全局破格；无独立验证"}
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -2062,6 +2159,7 @@ def build_experiment(pillars, dayun=None, year=None):
         adjudicated={m:purpose_adjudication(chart,graph,worlds[m],purposes[m],caps[m],mediation[m],wealth_dep[m],modes[m]) for m in purposes}
         use_guards={m:use_guard_experiment(chart,graph,worlds[m],purposes[m],caps[m],adjudicated[m],mediation[m],dynamics[m]["目标存续"]) for m in purposes}
         reserve_guards={m:reserve_guard_experiment(chart,graph,use_guards[m],adjudicated[m]) for m in purposes}
+        officer_food={m:officer_food_experiment(chart,graph,worlds[m],purposes[m],mediation[m],adjudicated[m],reserve_guards[m]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -2070,7 +2168,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,"财局储备护用实验":reserve_guards,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,"财局储备护用实验":reserve_guards,"官食主用竞争":officer_food,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
