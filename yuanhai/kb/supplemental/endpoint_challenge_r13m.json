@@ -1,0 +1,229 @@
+{
+  "schema": "yuanhai-r13m-endpoints/1",
+  "baseline": "d522af68c3f987dc53f259b477c1672ef3699f40",
+  "discipline": "新端点在固定旧引擎上先行后置测试；电子转录/释例/眉批不得混为固定A；已见原命例及新四柱区分，不称真正独立盲测；仅存短锚点及出处；不将古籍吉凶当现代事实。",
+  "cases": [
+    {
+      "id": "R13M-01",
+      "pillars": [
+        "甲申",
+        "丙寅",
+        "乙卯",
+        "辛巳"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "L64–67",
+      "anchor": "得其中和",
+      "layer": "电子整理本释例，非影印",
+      "claims": [
+        {
+          "kind": "局部制伏结果",
+          "value": "得宜",
+          "scope": "月丙对时透辛，克合未分；不是全局食伤克杀比例标签"
+        },
+        {
+          "kind": "旺衰",
+          "value": "旺",
+          "scope": "日干旺"
+        }
+      ]
+    },
+    {
+      "id": "R13M-02",
+      "pillars": [
+        "戊寅",
+        "癸亥",
+        "丙申",
+        "戊子"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-026/",
+      "locator": "L90–94",
+      "anchor": "杀神太重",
+      "layer": "专篇释例，非影印",
+      "claims": [
+        {
+          "kind": "旺衰",
+          "value": "弱",
+          "scope": "身衰"
+        },
+        {
+          "kind": "杀负荷",
+          "value": "太重",
+          "scope": "杀神太重，非明确制伏不足"
+        }
+      ]
+    },
+    {
+      "id": "R13M-03",
+      "pillars": [
+        "壬午",
+        "庚戌",
+        "甲午",
+        "庚午"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-028/",
+      "locator": "L70/115",
+      "anchor": "日主又弱",
+      "layer": "眉批，非影印",
+      "claims": [
+        {
+          "kind": "旺衰",
+          "value": "弱",
+          "scope": "原局；后行北方及东方为另阶段"
+        },
+        {
+          "kind": "用杀语境",
+          "value": "杀",
+          "scope": "庚金为贵；不等于原局已成格"
+        }
+      ]
+    },
+    {
+      "id": "R13M-04",
+      "pillars": [
+        "辛未",
+        "辛丑",
+        "庚戌",
+        "庚辰"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "L86",
+      "anchor": "土重金埋",
+      "layer": "电子整理本释例，非影印",
+      "claims": [
+        {
+          "kind": "印负面",
+          "value": "土重金埋",
+          "scope": "全局负面支持关系，不等于全印生身失效"
+        }
+      ]
+    },
+    {
+      "id": "R13M-05",
+      "pillars": [
+        "癸丑",
+        "辛酉",
+        "乙卯",
+        "癸未"
+      ],
+      "source": "https://www.zhaosir.online/Books/BookChapterDetail.aspx?did=379",
+      "locator": "L585–589",
+      "anchor": "身强敌杀",
+      "layer": "赋论注释本，非影印",
+      "claims": [
+        {
+          "kind": "任杀",
+          "value": "能任杀",
+          "scope": "坐卯而身强敌杀；不是格局成功"
+        },
+        {
+          "kind": "旺衰",
+          "value": "旺",
+          "scope": "身强"
+        },
+        {
+          "kind": "食神控制",
+          "value": "无有效食神制杀",
+          "scope": "无食神以制杀；不得扩到伤官或全部克边"
+        }
+      ]
+    },
+    {
+      "id": "R13M-06",
+      "pillars": [
+        "甲午",
+        "丁卯",
+        "戊子",
+        "戊午"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "L345",
+      "anchor": "戊土春生则弱也",
+      "layer": "电子整理本释例，非影印",
+      "claims": [
+        {
+          "kind": "旺衰",
+          "value": "弱",
+          "scope": "原局，喜午时为刃扶身"
+        }
+      ]
+    },
+    {
+      "id": "R13M-07",
+      "pillars": [
+        "壬寅",
+        "乙巳",
+        "癸亥",
+        "庚申"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "L102",
+      "anchor": "巳中丙戊财官死于酉",
+      "layer": "电子整理本释例，非影印",
+      "claims": [
+        {
+          "kind": "取用",
+          "value": [
+            "财",
+            "官"
+          ],
+          "scope": "巳中丙戊财官是损伤对象，非排他唯一用神；仅语境比较"
+        },
+        {
+          "kind": "阶段损伤",
+          "value": "受损",
+          "scope": "酉运；未给天干，五个合法酉柱仅方向敏感性"
+        }
+      ]
+    },
+    {
+      "id": "R13M-08",
+      "pillars": [
+        "甲寅",
+        "癸酉",
+        "乙酉",
+        "乙酉"
+      ],
+      "source": "https://www.zhaosir.online/Books/BookChapterDetail.aspx?did=379",
+      "locator": "L621–625",
+      "anchor": "只作得从煞看",
+      "layer": "赋论注释本，非影印",
+      "claims": [
+        {
+          "kind": "格局",
+          "value": "从杀",
+          "scope": "明确从杀取格，不等于所有扶身边无效"
+        },
+        {
+          "kind": "旺衰",
+          "value": "弱",
+          "scope": "乙木身弱"
+        }
+      ]
+    },
+    {
+      "id": "R13M-09",
+      "pillars": [
+        "庚戌",
+        "甲申",
+        "癸丑",
+        "丁巳"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "locator": "L308–312",
+      "anchor": "原有伤印之财",
+      "layer": "电子整理本释例，非影印",
+      "context": {
+        "dayun": "己丑",
+        "liunian": "丙寅"
+      },
+      "claims": [
+        {
+          "kind": "阶段损伤",
+          "value": "受损",
+          "scope": "原局贪财坏印，后岁运又行伤运气；非全部印失效"
+        }
+      ]
+    }
+  ]
+}
