@@ -1462,6 +1462,69 @@ def follow_phase(chart,graph,world,natal_mode,current_mode):
             "严格文本条件":cond,"实际破从":UNKNOWN,"实际吉凶":UNKNOWN,
             "限制":"T1/T3仅实验方向；T2重算并非实际改格；根、财乡、会局冲为结构代理；不将冲直接断破或将顺势支持当实际发福"}
 
+
+# R13s: contrast carrying wealth with following it.
+def wealth_modes(chart,graph,world,purpose,cap,killer_mode=None):
+    from . import congrong,heju
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    st={tuple(a["边"]):a["状态"] for a in world["边假设"]}
+    def active(e):return st.get((e["源"],e["目标"],e["关系"]))=="有效"
+    dm=chart["day_master"]["element"]
+    wealth=relations.KE[dm]
+    month=chart["pillars"][1]["branch_element"]
+    natal=[n for n in ns.values() if n["position"] in ("年","月","日","时")]
+    main=[n for n in natal if n["where"]=="hidden" and n["qi"]=="本气"]
+    roots=[n for n in natal if n["where"]=="hidden" and element(n)==dm]
+    principal=any(n["qi"]=="本气" for n in roots)
+    visible_support=[n for n in natal if n["where"]=="stem" and n["十神"] in I|{"比肩","劫财"}]
+    print_root=any(n["十神"] in I for n in main)
+    formed=heju.heju_profile(chart)["会财_成局"]
+    count=sum(n["十神"] in W for n in main)
+    dominant=bool(formed or count>=3 and month==wealth)
+    wealth_present=any(n["十神"] in W for n in natal)
+    killer_feed=[e for e in es if e["关系"]=="财生杀" and active(e)]
+    attack_ids={e["源"] for e in es if e["关系"]=="杀攻身" and active(e)}
+    active_killer_load=[e for e in killer_feed if e["目标"] in attack_ids]
+    support=[e for e in es if e["关系"] in ("印生身","比劫助身")]
+    # W1 extends the literal no-root/no-support baseline.
+    # W2 follows seasonal dominance without principal self root.
+    # W3 adds independent or exposed resistance; no universal veto
+    # from mere hidden secondary support is inferred.
+    w1=dominant and not roots and not any(st.get((e["源"],e["目标"],e["关系"]),UNKNOWN)!="失效" for e in support)
+    w2=dominant and not principal
+    w3=w2 and not visible_support and not print_root
+    carry=cap["结果"]
+    targets=purpose["目标"]["P3"]
+    follows={}
+    for key,flag in (("W1",w1),("W2",w2),("W3",w3)):
+        if flag and carry=="能任财":v=UNKNOWN
+        elif flag:v="从财"
+        elif carry=="能任财" or not wealth_present:v="非从财"
+        else:v=UNKNOWN
+        follows[key]=v
+    modes={}
+    for key,f in follows.items():
+        # Lack of capacity alone does not imply either following or failure.
+        # Only select the latter when the following hypothesis has an
+        # independent structural blocker and an active wealth-to-killer load.
+        blocker=principal or bool(visible_support) or print_root
+        competing_killer=bool(killer_mode and killer_mode["模式"]["G2"]["全局从格试断"]=="从杀")
+        if f=="从财" and competing_killer:mode=UNKNOWN
+        elif f=="从财":mode="从财"
+        elif carry=="能任财" and targets==["财"]:mode="任财"
+        elif carry=="不能任财" and dominant and blocker and active_killer_load:mode="财旺承受受阻"
+        else:mode=UNKNOWN
+        modes[key]={"模式":mode,"目标":["财"] if mode in ("从财","任财","财旺承受受阻") else [],
+                    "全局从格试断":"从财" if mode=="从财" else UNKNOWN,
+                    "全局成破":UNKNOWN}
+    return {"从财":follows,"模式":modes,"证据":{"财本气支数":count,"财局旧无冲":formed,"财主势假说":dominant,
+             "同类根数":len(roots),"本气根":principal,"原局透印比":[n["稳定标识"] for n in visible_support],
+             "独立印本气":print_root,"财生杀攻身路径数":len(active_killer_load),"C4":carry,"P3":targets},
+             "严格条件":congrong.wealth_follow_conditions(),
+             "限制":"W1–3为实验；财旺不等于成从，透印比阻从是假说；原局与行运评价分开"}
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -1513,6 +1576,7 @@ def build_experiment(pillars, dayun=None, year=None):
         if natal_modes is None:
             natal_modes=modes
         phase_following={m:follow_phase(chart,graph,worlds[m],natal_modes[m],modes[m]) for m in purposes}
+        wealth={m:wealth_modes(chart,graph,worlds[m],purposes[m],caps[m],modes[m]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -1521,7 +1585,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 

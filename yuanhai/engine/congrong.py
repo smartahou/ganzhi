@@ -261,3 +261,20 @@ def following_directions(*, following=None, phase_wealth=None, phase_killer=None
                     "专诀":"弃命从杀格附诗：六乙生人巳酉丑，局中切忌财星守（电子转录，待影印）"},
             "实际喜忌":"欠定","实际成破":"欠定",
             "限制":"财乡非原局财星；忌项非充分破格；不得以通论覆盖专诀，亦不得以专诀反断财运必忌"}
+
+
+def wealth_follow_conditions(*, wealth_dominant=None, no_support=None, formed_group=None,
+                             following=None, added_support=None, added_wealth=None,
+                             added_officer=None, added_killer=None):
+    """Conditional original readings, not a self-sufficient chart classifier."""
+    vals=(wealth_dominant,no_support,formed_group,following,added_support,added_wealth,added_officer,added_killer)
+    if any(v is not None and type(v) is not bool for v in vals):raise ValueError("expected bool or None")
+    def match(*xs):return "前提不符" if False in xs else "条件支持" if all(x is True for x in xs) else "欠定"
+    return {"成势读法":match(wealth_dominant,no_support),
+            "会财必要读法":match(wealth_dominant,no_support,formed_group),
+            "普通财弱喜扶":match(False if following is True else True if following is False else None,added_support),
+            "从财忌扶":match(following,added_support),"从财喜财":match(following,added_wealth),
+            "从财官运诗诀":match(following,added_officer),"从财忌杀通论":match(following,added_killer),
+            "实际成从":"欠定","实际喜忌":"欠定",
+            "依据":"M外十八格弃命从财；A L4543–4547；论正财及弃命从财诗诀电子整理本",
+            "限制":"普通财弱喜扶另须实际身弱；诗诀官与通论杀分列；不把无根等同无依"}

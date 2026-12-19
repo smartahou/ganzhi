@@ -1,0 +1,80 @@
+{
+  "baseline": "e76cf0dac8bcc8fe5786bf387673ad2beda722c3",
+  "cases": [
+    {
+      "id": "R13S01",
+      "pillars": [
+        "庚申",
+        "己酉",
+        "丙申",
+        "己丑"
+      ],
+      "source": "https://www.8bei8.com/book/yuanhaiziping_254.html",
+      "locator": "L40",
+      "anchor": "弃命从之",
+      "layer": "电子眉批待影印",
+      "label": "从财",
+      "scope": "明确取格"
+    },
+    {
+      "id": "R13S02",
+      "pillars": [
+        "庚申",
+        "乙酉",
+        "丙申",
+        "丙申"
+      ],
+      "source": "固定A L456；https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-008/",
+      "locator": "L101",
+      "anchor": "不能胜其财",
+      "layer": "固定A",
+      "label": "财旺承受受阻",
+      "scope": "西方运语境，非原局明确否从"
+    },
+    {
+      "id": "R13S03",
+      "pillars": [
+        "辛丑",
+        "丁酉",
+        "丁巳",
+        "丁未"
+      ],
+      "source": "固定A L452",
+      "locator": "L452",
+      "anchor": "能当其财",
+      "layer": "固定A",
+      "label": "任财",
+      "scope": "明确任财；不等于独立成格标签"
+    },
+    {
+      "id": "R13S04",
+      "pillars": [
+        "乙卯",
+        "癸未",
+        "辛酉",
+        "戊子"
+      ],
+      "source": "固定A L458",
+      "locator": "L458",
+      "anchor": "身与财俱旺",
+      "layer": "固定A",
+      "label": "任财",
+      "scope": "身财俱旺语境，非明示任财"
+    },
+    {
+      "id": "R13S05",
+      "pillars": [
+        "戊子",
+        "丁巳",
+        "甲辰",
+        "丙寅"
+      ],
+      "source": "固定A L460",
+      "locator": "L460",
+      "anchor": "取戊土为财",
+      "layer": "固定A",
+      "label": "任财",
+      "scope": "原局旺及戊午己未取财语境"
+    }
+  ]
+}
