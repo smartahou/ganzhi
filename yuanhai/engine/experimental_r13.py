@@ -660,6 +660,53 @@ def capacity_uncertainty(chart,graph,world,capacity):
     return {"结果":UNKNOWN if unresolved else v,"未决有根生扶":unresolved,
             "依据":"C4：未知有根扶身不能作为扶身失效"}
 
+def capacity_grounding(chart,graph,world,cap4):
+    """R14d C5/C6, appended beside frozen C4 (C4 itself not edited).
+    C5a withdraws a positive 能任财 to 欠定 when there is no principal-qi
+    self-root, some independently anchored direct attack is active and every
+    possibly independent 印生身 source faces an active anchored 财克印.
+    C5b states the same precondition as a negative 不能任财 trial; the two can
+    disagree and are reported separately. C6: month-branch principal hidden is
+    wealth (财), day stem in the month branch is at 病/死/墓/绝/胎 and there is
+    no principal-qi self-root -> 不能任财 (A L456 无气; 定真论 财多身弱).
+    Neither function feeds back into G6-G11 or into L16.
+    """
+    from . import changsheng
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    states={tuple(x["边"]):x["状态"] for x in world["边假设"]}
+    def state(e):return states.get((e["源"],e["目标"],e["关系"]),UNKNOWN)
+    def active(e):return state(e)=="有效"
+    def possible(e):return state(e)!="失效"
+    dm=chart["day_master"]["element"];stem=chart["day_master"]["stem"]
+    root_elems={element(n) for n in ns.values() if n["where"]=="hidden" and n["qi"]=="本气"}
+    def independent(n):return anchor(n) and element(n) in root_elems
+    body=next(n["id"] for n in ns.values() if n["十神"]=="日主")
+    principal_roots=[n for n in ns.values() if n["where"]=="hidden" and n["qi"]=="本气" and element(n)==dm]
+    strong_active=[e for e in es if e["目标"]==body and e["关系"] in ("官克身","杀攻身")
+                   and active(e) and independent(ns[e["源"]])]
+    print_rows=[]
+    for p in es:
+        if p["目标"]==body and p["关系"]=="印生身" and possible(p) and independent(ns[p["源"]]):
+            attacks=[e for e in es if e["目标"]==p["源"] and e["关系"]=="财克印" and active(e) and anchor(ns[e["源"]])]
+            print_rows.append({"印生身":[p["源"],p["目标"],"印生身"],"锚定财克印":len(attacks)})
+    cond5=not principal_roots and bool(strong_active) and bool(print_rows) and all(x["锚定财克印"] for x in print_rows)
+    c4=cap4["结果"]
+    month=chart["pillars"][1]["branch"]
+    wealth=relations.KE[dm]
+    month_wealth=any(n["position"]=="月" and n["where"]=="hidden" and n["qi"]=="本气" and element(n)==wealth for n in ns.values())
+    stage=changsheng.stage(stem,month)[0]
+    cond6=month_wealth and stage in ("病","死","墓","绝","胎") and not principal_roots
+    return {"C4":c4,
+            "C5a":UNKNOWN if cond5 and c4=="能任财" else c4,
+            "C5b":"不能任财" if cond5 and c4=="能任财" else c4,
+            "C6":"不能任财" if cond6 else c4,
+            "C5接地条件":cond5,"C6无气财旺条件":cond6,
+            "无本气自根":not principal_roots,"独立强攻有效数":len(strong_active),
+            "独立印生身":print_rows,"日干月十二运":stage,"月支本气为财":month_wealth,
+            "依据":"R14d C5/C6；A L456 无气/财旺生鬼、L1022；定真论评注（未核影印）",
+            "限制":"C5a/C5b/C6为实验假说，只从C4正断分叉；不把C4正断当充分；不改C1-C4与严格模型。"}
+
 def integrity_rules(current, prior_attacks, current_attacks):
     """current: core stable source -> (relation, state).
     Attacks: sets of (stable attacker, stable core source, relation).

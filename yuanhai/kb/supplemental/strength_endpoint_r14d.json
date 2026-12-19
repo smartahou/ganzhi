@@ -1,0 +1,68 @@
+{
+  "frozen_engine_ref": "f864fdd",
+  "layer": "R14d 得地/有根/得时端点面板：固定A原典 + 电子评注（识典定真论、常先易古籍消息赋注）；未核影印，非独立盲测，不进入严格模型",
+  "cases": [
+    {
+      "id": "R14D-01",
+      "pillars": ["己未", "己巳", "丁未", "辛丑"],
+      "label": "非弱",
+      "kind": "A明确非弱",
+      "scope": "固定A L399 又喜身不弱；只否定弱，不断言旺；不并入严格旺弱二值",
+      "source": "固定A",
+      "locator": "L399",
+      "anchor": "又喜身不弱，所以有官亦有寿也"
+    },
+    {
+      "id": "R14D-02",
+      "pillars": ["丁亥", "戊申", "壬申", "丙午"],
+      "label": "旺",
+      "kind": "评注明确（相对印身旺）",
+      "scope": "印与身俱旺的评注断语，非纯日主独旺；同条另有弃印就财取用端点",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "locator": "消息赋注 丁亥戊申壬申丙午条",
+      "anchor": "壬生七月，坐长生禄于亥，印身旺也"
+    },
+    {
+      "id": "R14D-03",
+      "pillars": ["戊午", "戊午", "乙丑", "辛巳"],
+      "label": "旺",
+      "kind": "评注相对语境",
+      "scope": "身杀两停的相对强弱，不并入严格全局旺弱主标签",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "locator": "消息赋注 戊午戊午乙丑辛巳条",
+      "anchor": "身杀两停，财权兼备"
+    },
+    {
+      "id": "R14D-04",
+      "pillars": ["辛丑", "庚子", "壬申", "辛亥"],
+      "label": "语境",
+      "kind": "评注语境",
+      "scope": "金水太旺语境，不作全局强弱标签",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "locator": "消息赋注 金水太旺段",
+      "anchor": "金水太旺"
+    }
+  ],
+  "capacity_endpoints": [
+    {
+      "id": "X-YH-002-任财",
+      "pillars": ["乙酉", "壬午", "壬午", "癸卯"],
+      "label": "不能任财",
+      "scope": "财多干弱，为身弱不能任癸财；第三条明确任财端点（前两条 A452 能任财、A456 不能胜财）",
+      "source": "识典古籍 SDZJ0626 卷二 详解定真论",
+      "locator": "详解定真论 财多身弱例",
+      "anchor": "为身弱不能任癸财"
+    }
+  ],
+  "use_endpoints": [
+    {
+      "id": "R14D-02-弃印就财",
+      "pillars": ["丁亥", "戊申", "壬申", "丙午"],
+      "label": "弃印就财",
+      "scope": "取用转换候选端点；本轮不判成格，仅登记供R15检验",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "locator": "消息赋注 丁亥戊申壬申丙午条",
+      "anchor": "印身旺也。弃印就财而贵？"
+    }
+  ]
+}

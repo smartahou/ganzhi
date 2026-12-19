@@ -199,3 +199,49 @@ def independent_reserve(chart,graph,world,matching):
             "实际旺衰":UNKNOWN,"实际任财":UNKNOWN,
             "依据":"A L2555/2557/4683、L452/460；原创近身依托与直接克制资格竞争",
             "限制":"G1全可能直接克拒绝，G2近身根且无独立强克，G3扩任柱本气根，G4乙寅限定线索撤正断为欠定；G5与V6竞争。冲/根不判实际效力，强攻代理不证明充分伤身；不以身有依托判任财。"}
+
+def grounded_strength(chart,graph,world,matching):
+    """R14d: competing grounding readings, G1-G5 frozen.
+    G6 removes only the structural-clash veto on a near-body grounded root
+    (fixed A L458 辛坐酉/乙坐卯 under 卯酉冲 yet 身与财俱旺).
+    G7 removes only the independent direct-attack veto on the same root
+    (待校读异本定真论 财多身旺 example).
+    G8 is the union of both relaxations; polarity (乙寅) withdrawal kept.
+    G9/G10 are position controls: any pillar root, with/without direct veto.
+    G11 changes only the negative reserve clause from "no hidden root at all"
+    to "no principal-qi root"; residual-qi roots no longer block a weak trial
+    (fixed A L456 无气, L1022 身弱难敌). All are hypotheses without output labels.
+    """
+    res=independent_reserve(chart,graph,world,matching)
+    rows=res["独立根"]
+    strong_possible=any(r["状态"]!="失效" for r in res["可能直接强攻"])
+    strong_active=any(r["状态"]=="有效" for r in res["可能直接强攻"])
+    possible_direct=any(r["状态"]!="失效" for r in res["所有直接克身"])
+    prints=res["印储备竞争"]
+    no_reserve=res["无独立储备试验"]
+    no_principal=not any(r["本气"] for r in rows)
+    no_reserve_principal=no_principal and strong_active and all(p["锚定财克印"] for p in prints)
+    polarity=bool(res["甲乙司势竞争"])
+    def qual(r):
+        return (r["本气"] and r["日干在根支"] in ("临官","帝旺","长生")
+                and r["助身边"] is not None and r["助身边"]["状态"]=="有效")
+    near_grounded=any(qual(r) and r["载体"][0] in ("日","时") for r in rows)
+    any_grounded=any(qual(r) for r in rows)
+    root_near=any(r["所检近身储备"] for r in rows)
+    root_any=any(qual(r) and not r["结构冲"] for r in rows)
+    def choose(pos,neg=no_reserve):
+        if pos and not neg:
+            return UNKNOWN if polarity else "旺"
+        return "弱" if neg and not pos else UNKNOWN
+    vals={"G6":choose((root_any or near_grounded) and not strong_possible),
+          "G7":choose(root_near),
+          "G8":choose(near_grounded or (root_any and not strong_possible)),
+          "G9":choose(any_grounded and not strong_possible),
+          "G10":choose(any_grounded),
+          "G11":choose(root_any and not strong_possible,no_reserve_principal)}
+    return {"模型":vals,"近身得地根":near_grounded,"任柱得地根":any_grounded,
+            "可能直接克":{"有":possible_direct,"独立强攻可能":strong_possible,"独立强攻有效":strong_active},
+            "无本气根":no_principal,"无本气储备试验":no_reserve_principal,
+            "旧无独立储备试验":no_reserve,"甲乙司势竞争":polarity,
+            "依据":"A L456/458/1022；异本定真论（未核影印）；R14d G6-G11为原创操作化",
+            "限制":"G6仅去结构冲否决；G7仅去独立强攻否决；G8合并二者；G9/G10为位置对照，预期R12E-02会被G10误判旺；G11仅改负向储备口径。单一近身本气根不等于充分身旺，得地仍非原典可加总分；无标签输入。"}
