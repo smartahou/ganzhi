@@ -362,7 +362,7 @@ def function_worlds(graph, pred):
         out[m]={"边假设":assumptions,"有效功能":[list(x) for x in sorted(yes)],
                 "失效功能":[list(x) for x in sorted(no)],"循环未决":[list(x) for x in sorted(unknown)],
                 "无锚功能":[list(x) for x in sorted(funcs-eligible)],
-                "攻击对数":len(attacks),"一次受压后恢复":[list(x) for x in sorted(yes&blocked)],
+                "攻击对数":len(attacks),"一次受压后恢复":[list(x) for x in sorted(yes&blocked)] if m=="H10" else [],
                 "依据":"H8源池全边；H9一次攻击；H10逐轮反制、无根据循环弃权"}
     return out
 
@@ -430,6 +430,77 @@ def world_use(chart,graph,pred,world):
             "限制":"世界假说强投影；任财、得时、制杀轻重和合杀未补；所检路线非全体取法"}
 
 
+
+# R13f: distinguish text-scoped hard blocking from generic interference.
+SCOPED_MODELS=("H11","H12","H13")
+GENERATIVE_FUNCTIONS={"财生官","财生杀","食神生财","伤官生财","印生身",
+                      "官生印","杀生印","比劫助身"}
+
+def scoped_worlds(chart,graph,pred,baseline):
+    """H11: strict-scope blocking hypothesis, no automatic rescue.
+    H12: rival automatic rescue by any initially active 戊 attacking the
+    *same* 壬 occurrence (A L1577 tested against L460).
+    H13: recognize uncertain rescue and generic soft interference;
+    occurrence of attack does not imply sufficient downstream destruction.
+    H8 source activation is reused only as experimental starting assumption.
+    """
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    initial={tuple(a["边"]):a["状态"] for a in baseline["边假设"]}
+    def active(e):
+        return initial.get((e["源"],e["目标"],e["关系"]))=="有效"
+    hard={}
+    rescue={}
+    if chart["day_master"]["stem"]=="甲":
+        for e in es:
+            if e["关系"]!="偏印夺食" or not active(e):
+                continue
+            a,b=ns[e["源"]],ns[e["目标"]]
+            if (a["stem"],b["stem"])!=("壬","丙"):
+                continue
+            f=(b["id"],"食神生财")
+            hard.setdefault(f,set()).add(a["id"])
+            for k in es:
+                if k["关系"]=="财克印" and k["目标"]==a["id"] and ns[k["源"]]["stem"]=="戊" and active(k):
+                    rescue.setdefault(a["id"],set()).add(k["源"])
+    soft=set()
+    for e in es:
+        if active(e):
+            soft.update((e["目标"],fn) for fn in DIRECTIONAL_BLOCK.get(e["关系"],())
+                        if fn in GENERATIVE_FUNCTIONS)
+    out={}
+    for m in SCOPED_MODELS:
+        assumptions=[]
+        decisions={}
+        for a in baseline["边假设"]:
+            f=(a["边"][0],a["边"][2])
+            v=a["状态"]
+            if v=="有效":
+                attackers=hard.get(f,set())
+                if attackers:
+                    all_rescued=all(rescue.get(i) for i in attackers)
+                    if m=="H11":
+                        v="失效"
+                    elif m=="H12":
+                        v="有效" if all_rescued else "失效"
+                    else:
+                        v=UNKNOWN if all_rescued else "失效"
+                elif m=="H13" and f in soft:
+                    v=UNKNOWN
+            decisions[f]=v
+            if v!=UNKNOWN:
+                assumptions.append({**a,"状态":v,"理由":m+"：限定功能阻断/救援假说"})
+        out[m]={"边假设":assumptions,"有效功能":[list(f) for f,v in sorted(decisions.items()) if v=="有效"],
+                "失效功能":[list(f) for f,v in sorted(decisions.items()) if v=="失效"],
+                "循环未决":[],"功能受扰未决":[list(f) for f,v in sorted(decisions.items()) if v==UNKNOWN],
+                "硬阻断候选":[{"功能":list(f),"攻击源":sorted(v),
+                               "可救援":{i:sorted(rescue.get(i,[])) for i in sorted(v)}}
+                              for f,v in sorted(hard.items())],
+                "一次受压后恢复":[],"依据":"H11 A L704；H12 A L1577自动救援强读；H13竞争欠定；均实验",
+                "限制":"不把财克印/比劫分财/制杀普遍转成下游失效；未解制伏轻重、合杀；H8全边激活仍为强假设"}
+    return out
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -456,6 +527,7 @@ def build_experiment(pillars, dayun=None, year=None):
         local=local_route_projection(graph,old,new,combined)
         joint=joint_route_projection(graph,old,new,combined,local)
         worlds=function_worlds(graph,pred)
+        worlds.update(scoped_worlds(chart,graph,pred,worlds["H8"]))
         world_results={m:world_use(chart,graph,pred,w) for m,w in worlds.items()}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
