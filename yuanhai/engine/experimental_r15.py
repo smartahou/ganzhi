@@ -49,6 +49,52 @@ def use_switch(chart,graph,world,purpose,grounded):
             "依据":"L2845 弃印就财明偏正；L2585 身旺者用财；L340/346 伤官用财；印本气根收紧另参L669/671印綬诗诀惧财运",
             "限制":"偏正未分（L2845 要求明偏正，本轮未实现）；S1b只加印本气根收紧；不断唯一用神、不删印功能、非成格。"}
 
+def switch_refined(chart,graph,world,purpose,grounded):
+    """R15c: scoped readings of 印/财 choice grounded in the 印绶格 corpus.
+    S2 positive (弃印就财条件化): monthly principal print AND 印重 (principal
+    print carriers plus exposed print stems >= 2) AND body grounded-strong (G8)
+    AND anchored wealth AND no plural principal official/killer (L689 除非元命
+    多官杀 restricts the 身太旺 reading). L699 印綬干头重见比…运入财乡福禄真,
+    L693 木逢壬癸水漂流…财旺运返凶为吉.
+    S2 negative (印绶诗诀惧财运 band): monthly principal print + anchored wealth
+    + body not grounded-strong (L657 用印綬为妙，最怕财运伤印; L669/L671 死绝
+    并财地; L683 逢财运来伤印).
+    S3 (L693 drift): wood day master, no principal self-root, 印重 water-laden
+    (principal print carriers >=2) and anchored wealth -> wealth-returning trial
+    even when G8 is not 旺. Nomination only; polarity 偏正 remains unresolved.
+    """
+    ns={n["id"]:n for n in graph["载体"]}
+    dm=chart["day_master"]["element"];stem=chart["day_master"]["stem"]
+    principal=[n for n in ns.values() if n["position"]=="月" and n["where"]=="hidden" and n["qi"]=="本气"]
+    monthly=principal[0]["十神"] if len(principal)==1 else None
+    print_elem=next(x for x,v in relations.SHENG.items() if v==dm)
+    kill_elem=next(x for x,v in relations.KE.items() if v==dm)
+    wealth=relations.KE[dm]
+    print_roots=[n for n in ns.values() if n["where"]=="hidden" and n["qi"]=="本气" and element(n)==print_elem]
+    print_stems=[n for n in ns.values() if n["where"]=="stem" and element(n)==print_elem]
+    kill_roots=[n for n in ns.values() if n["where"]=="hidden" and n["qi"]=="本气" and element(n)==kill_elem]
+    wealth_anchored=[n for n in ns.values() if element(n)==wealth and (n["where"]=="stem" or n["qi"]=="本气")]
+    self_roots=[n for n in ns.values() if n["where"]=="hidden" and n["qi"]=="本气" and element(n)==dm]
+    strong=grounded["模型"]["G8"]=="旺"
+    p3=list((purpose.get("目标") or {}).get("P3") or [])
+    heavy=len(print_roots)+len(print_stems)>=2
+    base={"月令本气十神":monthly,"印本气数":len(print_roots),"透印数":len(print_stems),
+          "印重":heavy,"官杀本气数":len(kill_roots),"财锚数":len(wealth_anchored),
+          "实验身旺":strong,"本气自根数":len(self_roots),"P3原目标":p3}
+    if monthly not in PRINT:
+        return {**base,"S2":"不适用","S2负":"不适用","S3":"不适用","候选目标":p3}
+    s2=heavy and strong and bool(wealth_anchored) and len(kill_roots)<2
+    s2n=bool(wealth_anchored) and not strong
+    s3=(dm=="木" and not self_roots and len(print_roots)>=2 and bool(wealth_anchored))
+    cand=sorted(set(p3)|({"财"} if (s2 or s3) else set()))
+    return {**base,
+            "S2":"实验提名财竞争" if s2 else "实验不提名（印轻/身非旺/财无锚/多官杀）",
+            "S2负":"实验忌财候选（身非旺月印有财）" if s2n else "不适用",
+            "S3":"财返吉试验（水多木漂）" if s3 else "不适用",
+            "候选目标":cand,
+            "依据":"L689 印綬不宜身太旺…除非元命多官杀；L699 印綬干头重见比…运入财乡福禄真；L693 木逢壬癸水漂流…财旺运返凶为吉；L657/669/671/683 印格惧财运",
+            "限制":"S2/S2负/S3均提名/忌候选，不断吉凶；偏正未分；印重阈值2为实验操作化；不改P1–P7与S1。"}
+
 def killer_over_print(chart,graph):
     """R15b K6: 杀重身轻 skeleton, counting principal-qi carriers only.
     Structural, world-independent. No self principal root, at least one
