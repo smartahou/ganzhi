@@ -2100,6 +2100,89 @@ def officer_food_experiment(chart,graph,world,purpose,mediation,adjudicated,rese
             "限制":"O1/2/3比较官月令范围与保护；FD1字面、FD2/3实际食神功能；L8–10是竞争试断，不以特殊食神受扰等同全局破格；无独立验证"}
 
 
+
+# R13ad: original-frame wealth vs a transformed/output-dominant frame.
+def frame_family(body,other):
+    if body==other:return "比劫"
+    if relations.SHENG[body]==other:return "食伤"
+    if relations.KE[body]==other:return "财"
+    if relations.KE[other]==body:return "官杀"
+    if relations.SHENG[other]==body:return "印"
+    raise ValueError("unknown element relation")
+
+def transformed_use_experiment(chart,graph,world,purpose,cap,adjudicated,officer_food):
+    """Compare a new functional mechanism, not a new strength threshold.
+    Original and hypothetical transformed reference frames are kept
+    separate; no invented replacement day pillar or sexagenary chart.
+    """
+    from . import heju,huagi
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    st={tuple(a["边"]):a["状态"] for a in world["边假设"]}
+    def active(e):return st.get((e["源"],e["目标"],e["关系"]))=="有效"
+    dm=chart["day_master"]["element"]
+    output=relations.SHENG[dm];wealth=relations.KE[dm]
+    month=chart["pillars"][1]["branch_element"]
+    natal_groups=[g for g in heju.detect_sanhe(chart)+heju.detect_sanhui(chart) if g["五行"]==output]
+    clean_group=any(g["旧无冲口径"] for g in natal_groups)
+    phase=[]
+    for pos in ("大运","流年"):
+        gz=next((n.get("phase_gz") for n in ns.values() if n["position"]==pos and n.get("phase_gz")),None)
+        if gz:phase.append(gz)
+    added_clashes=[(g["局"],gz) for g in natal_groups for gz in phase
+                   if any(gz[1] in (a,b) and (b if gz[1]==a else a) in g["支"] for a,b in heju.LIUCHONG)]
+    roots={element(n) for n in ns.values() if n["where"]=="hidden" and n["qi"]=="本气"}
+    visible_opposition=[n["稳定标识"] for n in ns.values() if n["where"]=="stem" and
+                        n["十神"] in I|{"比肩","劫财","正官","偏官"}]
+    rooted_support=[e for e in es if e["关系"] in ("印生身","比劫助身") and element(ns[e["源"]]) in roots
+                    and st.get((e["源"],e["目标"],e["关系"]),UNKNOWN)!="失效"]
+    core=[e for e in es if e["关系"] in ("食神生财","伤官生财") and active(e) and
+          ns[e["源"]]["position"] in ("年","月","日","时") and
+          element(ns[e["源"]])==output and ns[e["目标"]]["where"]=="stem" and
+          ns[e["目标"]]["position"] in ("年","月","时")]
+    hua=huagi.huagi_profile(chart)["化气候选"]
+    frames=[]
+    for x in hua:
+        transformed=x["化出五行"]
+        frames.append({"合":x["合"],"化出":transformed,"旧近似状态":x["化合状态"],
+                       "月令得令代理":x["得令"],"竞争条件":x["竞争条件"],
+                       "原财五行":wealth,"原财在化出坐标":frame_family(transformed,wealth),
+                       "原食伤在化出坐标":frame_family(transformed,output),
+                       "实际合化":UNKNOWN,
+                       "限制":"只重标未参与化合的元素类别；若合干本身转化则其旧标签也不再可直接套用；非真化裁决"})
+    partner=any(x["化出五行"]==output and x["得令"] and not x["竞争条件"]["原文排除线索"]
+                and not x["竞争条件"]["其他竞争待辨"] for x in hua)
+    entry=month==output and bool(natal_groups) and dm not in roots and not visible_opposition and not rooted_support and bool(core) and not added_clashes
+    # QF1 demands the old no-clash group, QF2 allows a natal clash but
+    # still demands the independently matched output transformation, QF3
+    # tests whether matching is necessary at all. All retain original 财
+    # as the goal of the output chain, never as transformed-frame 财.
+    eligible={"QF1":entry and partner and clean_group,"QF2":entry and partner,"QF3":entry}
+    q={k:"原财顺势支持" if v else UNKNOWN for k,v in eligible.items()}
+    old=officer_food["模型"]["L10"]
+    # Family compatibility is set inclusion, not string inequality.
+    # A joint 印官 route and a separate 官 route are compatible but do
+    # not by themselves prove the joint route in the reverse direction.
+    prior=officer_food["模型"]["L7"]
+    compatible=prior=="印官" and officer_food["官竞争"]["O3"]=="官" and officer_food["食神专旺"]["模型"]["FD3"]==UNKNOWN
+    joint=prior if compatible and old==UNKNOWN else old
+    def select(v):
+        if len(adjudicated["P6竞争目的"])>1 or adjudicated["特格竞争"]:return joint
+        if v==UNKNOWN:return joint
+        if joint not in (UNKNOWN,"财"):return UNKNOWN
+        return "财"
+    return {"原日干五行":dm,"化出坐标":frames,"原局食伤全局":[g["局"] for g in natal_groups],
+            "旧无冲":clean_group,"新增冲":added_clashes,"有化合方向线索":partner,
+            "原财生财路径":[[e["源"],e["目标"],e["关系"]] for e in core],
+            "原日主本气根":dm in roots,"透逆势":[list(x) for x in visible_opposition],
+            "可能有根生扶":[[e["源"],e["目标"],e["关系"]] for e in rooted_support],
+            "原承受":cap["结果"],"模式":q,"同族兼容修复":compatible and old==UNKNOWN,
+            "模型":{"L10":old,"L11":joint,"L12":select(q["QF2"]),"L13":select(q["QF3"])},
+            "实际合化":UNKNOWN,"实际全局成破":UNKNOWN,
+            "依据":"A L1669/1671/2081；M消息赋 L444 化像得令、伤官用财；五行坐标为数学推导",
+            "限制":"QF1–3是食伤主势顺势用原财假说，非原文已证从儿格；不把C4不能任财改为能任财；L12/13允许不同机制的原财用途试断；未证实际吉凶"}
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -2160,6 +2243,7 @@ def build_experiment(pillars, dayun=None, year=None):
         use_guards={m:use_guard_experiment(chart,graph,worlds[m],purposes[m],caps[m],adjudicated[m],mediation[m],dynamics[m]["目标存续"]) for m in purposes}
         reserve_guards={m:reserve_guard_experiment(chart,graph,use_guards[m],adjudicated[m]) for m in purposes}
         officer_food={m:officer_food_experiment(chart,graph,worlds[m],purposes[m],mediation[m],adjudicated[m],reserve_guards[m]) for m in purposes}
+        frames={m:transformed_use_experiment(chart,graph,worlds[m],purposes[m],caps[m],adjudicated[m],officer_food[m]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -2168,7 +2252,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,"财局储备护用实验":reserve_guards,"官食主用竞争":officer_food,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,"财局储备护用实验":reserve_guards,"官食主用竞争":officer_food,"化象坐标取用竞争":frames,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
