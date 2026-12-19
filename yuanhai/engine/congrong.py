@@ -228,3 +228,15 @@ def pattern_conflicts(chart, result):
     if len(candidates) > 1:
         conflicts.append("从财、从杀均有线索，须再辨月令与制化")
     return conflicts
+
+
+def following_conditions(*,pressure_dominant=None,no_support=None,no_control=None,formed_group=None):
+    """Original conditional distinctions; no chart labels inferred.
+    M 卷五 从杀格 vs A L4545 会杀必要 reading.
+    """
+    vals=(pressure_dominant,no_support,no_control,formed_group)
+    if any(v is not None and type(v) is not bool for v in vals):raise ValueError("expected bool or None")
+    def match(xs):return "前提不符" if False in xs else "条件支持" if all(x is True for x in xs) else "欠定"
+    return {"成势读法":match(vals[:3]),"会杀必要读法":match(vals),"实际成从":"欠定",
+            "依据":"M卷五弃命从杀格；A L4545–4547",
+            "限制":"根/印比的结构存在不等同有效依托；不以假设前提作为自主严格事实"}

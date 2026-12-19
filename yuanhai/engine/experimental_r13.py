@@ -1268,6 +1268,63 @@ def repeated_damage(integrity):
             "限制":"新增有效攻击按实验世界计算；不自动证明全部功能失效或全局凶"}
 
 
+
+# R13p: following as a competing global mode, not a synonym for weak.
+def following_experiment(chart,graph,world,kill):
+    from . import congrong
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    dm=chart["day_master"]["element"]
+    st={tuple(a["边"]):a["状态"] for a in world["边假设"]}
+    def state(e):return st.get((e["源"],e["目标"],e["关系"]),UNKNOWN)
+    natal=[n for n in ns.values() if n["position"] in ("年","月","日","时")]
+    roots=[n for n in natal if n["where"]=="hidden" and element(n)==dm]
+    support=[e for e in es if e["关系"] in ("印生身","比劫助身")]
+    ctrl=[e for e in es if e["关系"]=="食伤制杀"]
+    a=control_access(chart,graph,world)["A3"]
+    ac={tuple(x["边"]):x["状态"] for x in a["边假设"]}
+    cstate=[ac.get((e["源"],e["目标"],e["关系"]),UNKNOWN) for e in ctrl]
+    main=[n for n in natal if n["where"]=="hidden" and n["qi"]=="本气"]
+    pressure={"正官","偏官"}
+    p=sum(n["十神"] in pressure for n in main)
+    k=sum(n["十神"]=="偏官" for n in main)
+    entry=congrong.cong_ge(chart)
+    formation=entry["会局"]["会官杀_成局"]
+    season=chart["pillars"][1]["branch_element"]
+    officer=next(x for x,y in relations.KE.items() if y==dm)
+    own_root=any(n["qi"]=="本气" and n["position"]=="日" for n in roots)
+    principal_root=any(n["qi"]=="本气" for n in roots)
+    yin=chart["day_master"]["stem"] in "乙丁己辛癸"
+    # Distinguish independent print reservoir from an apparent stem support.
+    print_root=any(n["十神"] in I for n in main)
+    print_path=any(e["关系"]=="印生身" and ns[e["源"]]["十神"] in I and
+                   any(element(t)==element(ns[e["源"]]) and t["十神"] in I for t in main) and state(e)=="有效" for e in support)
+    ordinary=(kill["承载"]["K4"]=="能任杀" or kill["组级支持"])
+    dominant=bool(formation or (p>=3 and season==officer))
+    has_killer=any(n["十神"]=="偏官" for n in natal)
+    all_no_control=all(v=="失效" for v in cstate)
+    # F1 literal all-hidden root baseline. F2 prioritizes seasonal branch
+    # pressure over unrooted/remote support, only in yin-stem reading.
+    # F3 adds independent print reserve and actual control veto.
+    f1=dominant and has_killer and not roots and not any(state(e) in ("有效",UNKNOWN) for e in support) and all_no_control
+    f2=dominant and has_killer and yin and not own_root
+    f3=f2 and not print_root and not print_path and all_no_control
+    # Explicitly reject only within each experimental model, not strict.
+    models={}
+    for m,v in (("F1",f1),("F2",f2),("F3",f3)):
+        models[m]="从杀" if v else "非从杀" if ordinary or not has_killer else UNKNOWN
+    # Ordinary vs print path can coexist as functions. No global formation
+    # claim from an isolated route; only the special mode is hypothesized.
+    return {"模型":models,"证据":{"本气官杀支数":p,"本气杀支数":k,"官杀会局旧口径":formation,
+                "月令官杀元素":season==officer,"日支本气自根":own_root,"全部同类根":len(roots),
+                "原局本气同类根":principal_root,"独立印本气":print_root,"有根印生身":print_path,
+                "A3制杀状态":cstate,"阴日干":yin,"普通任杀或合杀":ordinary},
+            "严格旧检索":entry["从格三态"]["从杀"]["状态"],
+            "严格条件":congrong.following_conditions(pressure_dominant=True if dominant else None,
+                 no_support=None,no_control=True if not ctrl else None),
+            "限制":"F1–F3为竞争性全局从杀试断；不把非从杀等同普通格已成；F2/F3依据评注，未独立验收"}
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -1313,6 +1370,7 @@ def build_experiment(pillars, dayun=None, year=None):
         killer_use={m:scoped_killer_use(chart,graph,pred,worlds[m]) for m in purposes}
         killer_group={m:killer_goal_projection(chart,graph,pred,worlds[m],killer_use[m],combos) for m in purposes}
         cumulative={m:repeated_damage(dynamics[m]["目标存续"]) for m in purposes}
+        following={m:following_experiment(chart,graph,worlds[m],killer_group[m]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -1321,7 +1379,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 

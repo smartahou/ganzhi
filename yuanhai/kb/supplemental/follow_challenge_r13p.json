@@ -1,0 +1,103 @@
+{
+  "baseline": "6aaf20b09289ed8bfcc868716c3fb8f86a78ede7",
+  "cases": [
+    {
+      "id": "R13P01",
+      "pillars": [
+        "乙酉",
+        "乙酉",
+        "乙酉",
+        "甲申"
+      ],
+      "label": "从杀",
+      "locator": "L98",
+      "scope": "明确从煞",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "电子转录注释，待影印"
+    },
+    {
+      "id": "R13P02",
+      "pillars": [
+        "己巳",
+        "癸酉",
+        "乙丑",
+        "甲申"
+      ],
+      "label": "从杀",
+      "locator": "L129",
+      "scope": "明确从煞",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "电子转录注释，待影印"
+    },
+    {
+      "id": "R13P03",
+      "pillars": [
+        "甲寅",
+        "癸酉",
+        "乙酉",
+        "乙酉"
+      ],
+      "label": "从杀",
+      "locator": "L906",
+      "scope": "明确从杀",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "电子转录注释，待影印"
+    },
+    {
+      "id": "R13P04",
+      "pillars": [
+        "癸丑",
+        "辛酉",
+        "乙卯",
+        "癸未"
+      ],
+      "label": "非从杀",
+      "locator": "L795",
+      "scope": "身强敌杀，机制对照非明示否格",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "电子转录注释，待影印"
+    },
+    {
+      "id": "R13P05",
+      "pillars": [
+        "辛亥",
+        "庚子",
+        "甲辰",
+        "乙亥"
+      ],
+      "label": "非从杀",
+      "locator": "L145",
+      "scope": "印赖杀生，机制对照非明示否格",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "电子转录注释，待影印"
+    },
+    {
+      "id": "R13P06",
+      "pillars": [
+        "己亥",
+        "癸酉",
+        "庚午",
+        "戊寅"
+      ],
+      "label": "非从杀",
+      "locator": "L82",
+      "scope": "权刃双显，机制对照非明示否格",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "电子转录注释，待影印"
+    },
+    {
+      "id": "R13P07",
+      "pillars": [
+        "戊午",
+        "戊午",
+        "乙丑",
+        "辛巳"
+      ],
+      "label": "非从杀",
+      "locator": "L176",
+      "scope": "身杀两停，机制对照非明示否格",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "layer": "电子转录注释，待影印"
+    }
+  ]
+}
