@@ -8,7 +8,7 @@ from collections import Counter
 UNKNOWN="欠定"
 SUPPORT={"印生身","比劫助身"}
 PRESSURE={"财耗身","食伤泄身","官克身","杀攻身"}
-STRENGTH_MODELS=("B1","B2","B3","V1","V2","V3","V4","V5")
+STRENGTH_MODELS=("B1","B2","B3","V1","V2","V3","V4","V5","V6")
 def element(n):return relations.ELEM_OF_GAN[n["stem"]]
 def anchor(n):return n["where"]=="stem" or n["qi"]=="本气"
 
@@ -129,3 +129,73 @@ def concentration(chart,graph):
             "依据":"固定A L87–97/2803–2821；四季聚集及制者资格为实验假说",
             "限制":"N5不以目标数量判断过量，N6增加制者独立资格；同季不保证得令；全字不是真成局；风险非充分损伤。"}
 
+
+
+def independent_reserve(chart,graph,world,matching):
+    """R14c: distinguish standing reserve from simultaneous load.
+    An unopposed root is not consumed merely because several wealth
+    recipients exist. Compare actual direct control with an independent
+    strong direct-control proxy; record every load in both alternatives.
+    """
+    from . import strength_evidence
+    nodes={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    st={tuple(a["边"]):a["状态"] for a in world["边假设"]}
+    def key(e):return (e["源"],e["目标"],e["关系"])
+    def state(e):return st.get(key(e),UNKNOWN)
+    def rec(e):return {"边":list(key(e)),"状态":state(e)}
+    def possible(e):return state(e)!="失效"
+    def active(e):return state(e)=="有效"
+    dm=chart["day_master"]["element"]; stem=chart["day_master"]["stem"]
+    bs={p["position"]:p["branch"] for p in chart["pillars"]}
+    body=next(n["id"] for n in nodes.values() if n["十神"]=="日主")
+    root_elements={element(n) for n in nodes.values() if n["where"]=="hidden" and n["qi"]=="本气"}
+    natal_roots=[n for n in nodes.values() if n["position"] in bs and n["where"]=="hidden" and element(n)==dm]
+    extra=[n["phase_gz"][1] for n in nodes.values() if n["where"]=="stem" and n.get("phase_gz")]
+    scope=heju.inspect_clash_scope(chart,extra)
+    clashed={i for a in scope["结构冲对"] for i in a["两载体"]}
+    posindex={p["position"]:i for i,p in enumerate(chart["pillars"])}
+    root_rows=[]
+    for n in natal_roots:
+        i=n["id"];p=n["position"];stage=changsheng.stage(stem,bs[p])[0]
+        edge=next((e for e in es if e["源"]==i and e["目标"]==body and e["关系"]=="比劫助身"),None)
+        root_rows.append({"载体":n["稳定标识"],"日干在根支":stage,"本气":n["qi"]=="本气",
+                          "本气根局部阶段":n["qi"]=="本气" and stage in ("临官","帝旺","长生"),
+                          "结构冲":posindex[p] in clashed,"助身边":rec(edge) if edge else None,
+                          "所检近身储备":p in ("日","时") and n["qi"]=="本气" and stage in ("临官","帝旺","长生") and posindex[p] not in clashed and edge is not None and active(edge)})
+    direct=[e for e in es if e["目标"]==body and e["关系"] in ("官克身","杀攻身")]
+    other=[e for e in es if e["目标"]==body and e["关系"] in ("财耗身","食伤泄身")]
+    independent=lambda n:anchor(n) and element(n) in root_elements
+    strong_direct=[e for e in direct if possible(e) and independent(nodes[e["源"]])]
+    root_near=any(x["所检近身储备"] for x in root_rows)
+    root_any=any(x["本气根局部阶段"] and not x["结构冲"] and x["助身边"] is not None
+                 and x["助身边"]["状态"]=="有效" for x in root_rows)
+    prints=[e for e in es if e["目标"]==body and e["关系"]=="印生身" and possible(e) and independent(nodes[e["源"]])]
+    print_rows=[]
+    for p in prints:
+        attacks=[e for e in es if e["目标"]==p["源"] and e["关系"]=="财克印" and active(e) and anchor(nodes[e["源"]])]
+        print_rows.append({"印生身":rec(p),"锚定财克印":[rec(e) for e in attacks]})
+    # Negative trial requires no structural self-root even in residual
+    # qi, actual independent attack and every possibly independent
+    # resource print under actual anchored wealth attack.
+    no_reserve=not natal_roots and any(active(e) for e in strong_direct) and all(x["锚定财克印"] for x in print_rows)
+    # Do not extrapolate the polarity-specific 乙/寅 case to all stems.
+    polarity=polarity_strength.inspect(chart)["月令持势结构"]
+    def choose(positive):
+        return "旺" if positive and not no_reserve else "弱" if no_reserve and not positive else UNKNOWN
+    vals={"G1":choose(root_near and not any(possible(e) for e in direct)),
+          "G2":choose(root_near and not strong_direct),
+          "G3":choose(root_any and not strong_direct)}
+    vals["G4"]=UNKNOWN if polarity and vals["G3"]=="旺" else vals["G3"]
+    # Preserve disagreement instead of overriding with a post-hoc label.
+    # G5 uses reserve only if the old matching is inconclusive, or agrees.
+    prior=matching["模型"]["V6"]; candidate=vals["G4"]
+    vals["G5"]=candidate if prior in (UNKNOWN,candidate) else prior if candidate==UNKNOWN else UNKNOWN
+    return {"模型":vals,"原匹配V6":prior,"独立根":root_rows,"可能直接强攻":[rec(e) for e in strong_direct],
+            "所有直接克身":[rec(e) for e in direct],"耗泄另列":[rec(e) for e in other],
+            "印储备竞争":print_rows,"无独立储备试验":no_reserve,
+            "甲乙司势竞争":polarity,
+            "原典条件":strength_evidence.independent_strength_conditions(rootless=not natal_roots),
+            "实际旺衰":UNKNOWN,"实际任财":UNKNOWN,
+            "依据":"A L2555/2557/4683、L452/460；原创近身依托与直接克制资格竞争",
+            "限制":"G1全可能直接克拒绝，G2近身根且无独立强克，G3扩任柱本气根，G4乙寅限定线索撤正断为欠定；G5与V6竞争。冲/根不判实际效力，强攻代理不证明充分伤身；不以身有依托判任财。"}

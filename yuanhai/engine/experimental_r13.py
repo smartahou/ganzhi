@@ -2437,6 +2437,7 @@ def build_experiment(pillars, dayun=None, year=None):
         overload_use={m:overload_use_trial(accumulation,v) for m,v in direct_officer.items()}
         r14strength={m:experimental_r14.strength(chart,graph,w) for m,w in {"H11":worlds["H11"],**selective["世界"]}.items()}
         r14risk=experimental_r14.concentration(chart,graph)
+        r14reserve={m:experimental_r14.independent_reserve(chart,graph,w,r14strength[m]) for m,w in {"H11":worlds["H11"],**selective["世界"]}.items()}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -2445,7 +2446,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,"财局储备护用实验":reserve_guards,"官食主用竞争":officer_food,"化象坐标取用竞争":frames,"限定软干扰实验":selective,"限定软干扰官用":selective_officer,"直接官用竞争":direct_officer,"积聚双向风险":accumulation,"积聚用途竞争":overload_use,"R14承载匹配":r14strength,"R14季节积聚":r14risk,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,"财局储备护用实验":reserve_guards,"官食主用竞争":officer_food,"化象坐标取用竞争":frames,"限定软干扰实验":selective,"限定软干扰官用":selective_officer,"直接官用竞争":direct_officer,"积聚双向风险":accumulation,"积聚用途竞争":overload_use,"R14承载匹配":r14strength,"R14季节积聚":r14risk,"R14独立依托":r14reserve,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 

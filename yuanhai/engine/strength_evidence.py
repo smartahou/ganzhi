@@ -87,3 +87,19 @@ def inspect(chart):
                      "YH-P-080 固用不如固本，花繁岂若根深。",
                      "YH-P-079 进气死不死，退气生不生。"],
             "综合旺衰": "欠定"}
+
+
+def independent_strength_conditions(*, rootless=None, timely=None, no_qi=None, effective_peer=None,
+                                    root_retained=None, root_deep=None):
+    """Fixed A L2555/2557 and L4683: explicit conditional readings only.
+    No chart-derived certainty of 得时, 无气, 劫 strength or actual root.
+    """
+    vals=(rootless,timely,no_qi,effective_peer,root_retained,root_deep)
+    if any(v is not None and type(v) is not bool for v in vals):
+        raise ValueError("expected bool or None")
+    def match(*xs):return "前提不符" if False in xs else "条件支持" if all(x is True for x in xs) else "欠定"
+    return {"无根得时旺":match(rootless,timely),"无气遇劫强":match(no_qi,effective_peer),
+            "根深固本线索":match(root_retained,root_deep),
+            "实际旺衰":"欠定","实际承受":"欠定",
+            "依据":"固定A L2555/2557/4683",
+            "限制":"旺、强、根深为不同原文命题；得时和实际劫助不能用存在直接代入；根深非全局旺的充分条件"}
