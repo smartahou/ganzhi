@@ -1,0 +1,189 @@
+{
+  "schema": "yuanhai-r13n-pattern-panel/1",
+  "baseline": "629fb25e63aeac70d2700364195ffad20ecb0cf7",
+  "discipline": "电子本专篇列例只作为取格范围证据，不计实际吉凶或成格；注释冲突单列；不把题名当逐边标签。未核影印。",
+  "cases": [
+    {
+      "id": "R13N-M1",
+      "pillars": [
+        "丙子",
+        "甲午",
+        "辛亥",
+        "辛卯"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-026/",
+      "locator": "L67",
+      "anchor": "丁偏官",
+      "scope": "月上偏官格",
+      "status": "专篇列例，不等于已成格"
+    },
+    {
+      "id": "R13N-M2",
+      "pillars": [
+        "丙寅",
+        "戊戌",
+        "壬戌",
+        "辛丑"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-026/",
+      "locator": "L75",
+      "anchor": "戊偏官",
+      "scope": "月上偏官格",
+      "status": "专篇列例，不等于已成格"
+    },
+    {
+      "id": "R13N-M3",
+      "pillars": [
+        "癸卯",
+        "丁巳",
+        "壬寅",
+        "甲辰"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-026/",
+      "locator": "L82",
+      "anchor": "戊偏官",
+      "scope": "月上偏官格",
+      "status": "专篇列例，不等于已成格"
+    },
+    {
+      "id": "R13N-M4",
+      "pillars": [
+        "戊寅",
+        "癸亥",
+        "丙申",
+        "戊子"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-026/",
+      "locator": "L90",
+      "anchor": "壬偏官",
+      "scope": "月上偏官格",
+      "status": "专篇列例，不等于已成格"
+    },
+    {
+      "id": "R13N-M5",
+      "pillars": [
+        "戊申",
+        "辛酉",
+        "丙申",
+        "庚寅"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-026/",
+      "locator": "L102",
+      "anchor": "辛金偏官",
+      "scope": "月上偏官格",
+      "status": "注释十神与排盘可能冲突，单列"
+    },
+    {
+      "id": "R13N-M6",
+      "pillars": [
+        "丁亥",
+        "辛亥",
+        "丙申",
+        "庚寅"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-026/",
+      "locator": "L110",
+      "anchor": "壬偏官",
+      "scope": "月上偏官格",
+      "status": "专篇列例，不等于已成格"
+    },
+    {
+      "id": "R13N-M7",
+      "pillars": [
+        "甲寅",
+        "乙亥",
+        "甲戌",
+        "丙寅"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-026/",
+      "locator": "L118",
+      "anchor": "壬水偏官",
+      "scope": "月上偏官格",
+      "status": "注释十神与排盘可能冲突，单列"
+    },
+    {
+      "id": "R13N-H1",
+      "pillars": [
+        "壬午",
+        "庚戌",
+        "甲午",
+        "庚午"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-028/",
+      "locator": "L70",
+      "anchor": "庚金为贵",
+      "scope": "时上一位贵格",
+      "status": "专篇列例，不等于已成格"
+    },
+    {
+      "id": "R13N-H2",
+      "pillars": [
+        "甲申",
+        "丙寅",
+        "乙卯",
+        "辛巳"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-028/",
+      "locator": "L78",
+      "anchor": "辛金为贵",
+      "scope": "时上一位贵格",
+      "status": "专篇列例，不等于已成格"
+    },
+    {
+      "id": "R13N-H3",
+      "pillars": [
+        "己巳",
+        "丁卯",
+        "丙午",
+        "壬辰"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-028/",
+      "locator": "L86",
+      "anchor": "壬水为贵",
+      "scope": "时上一位贵格",
+      "status": "专篇列例，不等于已成格"
+    },
+    {
+      "id": "R13N-H4",
+      "pillars": [
+        "庚寅",
+        "壬午",
+        "戊寅",
+        "甲寅"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-028/",
+      "locator": "L94",
+      "anchor": "壬水为贵",
+      "scope": "时上一位贵格",
+      "status": "贵神文字非时甲，单列"
+    },
+    {
+      "id": "R13N-H5",
+      "pillars": [
+        "庚辰",
+        "丙戌",
+        "戊戌",
+        "甲寅"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-028/",
+      "locator": "L102",
+      "anchor": "专篇列例",
+      "scope": "时上一位贵格",
+      "status": "专篇列例，不等于已成格"
+    },
+    {
+      "id": "R13N-H6",
+      "pillars": [
+        "辛巳",
+        "辛丑",
+        "己卯",
+        "乙亥"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-028/",
+      "locator": "L110",
+      "anchor": "乙木为贵",
+      "scope": "时上一位贵格",
+      "status": "专篇列例，不等于已成格"
+    }
+  ]
+}

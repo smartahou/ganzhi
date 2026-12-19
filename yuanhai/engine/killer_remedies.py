@@ -58,3 +58,27 @@ def inspect(graph, *, assumptions=(), strength=None):
                     "YH-P-064 L2557/2559/2577 遇劫为强、身弱喜印、身弱有印杀旺无伤",
                     "YH-P-023/024 财破印及偏印夺食"],
             "限制":"只比较同一杀及同一印、食伤载体；扶身不等于杀不攻身，印路径贯通不等于化杀成功，制杀边有效不等于得宜。未设互斥或必然优先。"}
+
+
+def textual_remedy(*, strength=None, combination=None, control=None, adequacy=None, body_attack=None):
+    """Two conditional source endpoints, independent of attack cessation.
+    A L580/586/608 supports 身旺合杀 as a desirable *remedy*.
+    A L563 supports 身强制伏贵中和, not universal global pattern success.
+    All premises must be established independently. No converse asserted.
+    """
+    if strength not in (None,"身旺","身弱"):
+        raise ValueError("invalid strength")
+    if adequacy not in (None,"无有效制伏","有制但不足","得宜","太过"):
+        raise ValueError("invalid adequacy")
+    for v in (combination,control,body_attack):
+        if v is not None and type(v) is not bool:raise ValueError("invalid truth value")
+    body=None if strength is None else strength=="身旺"
+    degree=None if adequacy is None else adequacy=="得宜"
+    def state(xs):
+        return "前提不符" if False in xs else "条件支持" if all(v is True for v in xs) else "欠定"
+    return {"身旺合杀":{"状态":state([body,combination]),"依据":"固定A L580/586/608",
+                       "文本性质":"合杀可用的局部条件；未要求先证明攻身完全停止"},
+            "身强制伏中和":{"状态":state([body,control,degree]),"依据":"固定A L563",
+                         "文本性质":"制伏中和的局部条件"},
+            "攻身另断":body_attack,"全局成破":"欠定","实际用神":"欠定",
+            "限制":"条件支持不证明前提成立、全局贵贱或其他杀无害；L752仅特定合对可作额外阻断强读"}

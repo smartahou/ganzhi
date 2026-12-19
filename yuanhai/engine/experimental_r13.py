@@ -1090,6 +1090,93 @@ def combination_routes(chart,graph,worlds,base_world):
     return r
 
 
+
+# R13n: targeted killer remedies, not a second complete pattern engine.
+def killer_capacity(chart,graph,world):
+    """K1 all natal/principal roots, K2 direct natal reserve or season,
+    K3 numerical robust body proxy. K2 is a hypothesis about independent
+    carrying reserve (not global 旺衰). A direct day root is not invalidated
+    merely by branch clash; its actual strength remains an open question.
+    """
+    ns=graph["载体"]
+    killers=[n for n in ns if n["十神"]=="偏官"]
+    if not killers:return {"适用":False,"模型":{m:"不适用" for m in ("K1","K2","K3")},"依据":""}
+    dm=chart["day_master"]["element"]
+    roots=[n for n in ns if n["where"]=="hidden" and n["qi"]=="本气" and element(n)==dm]
+    natal_roots=[n for n in roots if n["position"] in ("年","月","日","时")]
+    direct=any(n["position"]=="日" for n in natal_roots)
+    month=chart["pillars"][1]["branch_element"]
+    states={tuple(x["边"]):x["状态"] for x in world["边假设"]}
+    attacks=[states.get((e["源"],e["目标"],e["关系"]),UNKNOWN) for e in graph["潜在关系"] if e["关系"]=="杀攻身"]
+    supports=[states.get((e["源"],e["目标"],e["关系"]),UNKNOWN) for e in graph["潜在关系"] if e["关系"] in ("印生身","比劫助身")]
+    k1="能任杀" if roots else "不能任杀"
+    k2=("能任杀" if direct or month==dm and natal_roots else
+        "不能任杀" if not roots and "有效" in attacks and not any(v in ("有效",UNKNOWN) for v in supports) else UNKNOWN)
+    b=burden_experiment(chart,graph,world)["模型"]["B3"]["旺衰"]
+    k3={"旺":"能任杀","弱":"不能任杀"}.get(b,UNKNOWN)
+    return {"适用":True,"模型":{"K1":k1,"K2":k2,"K3":k3},
+            "证据":{"自根":[n["稳定标识"] for n in roots],"原局日支同类本气":direct,"月支同类":month==dm,
+                    "杀攻身状态":attacks,"扶身状态":supports},
+            "依据":"A L553/559/608/610/612/1022；K1/K2/K3是实验性承受代理，非旺衰等价"}
+
+def scoped_killer_use(chart,graph,pred,world):
+    """Separate explicit scope, remedy, capacity, and ultimate purpose.
+
+    R1 = previous P3 target.
+    R2 = monthly branch killer or hour visible killer with a nominated
+         monthly controller or actual matching (candidate authority).
+    R3 = R2 with an independent capacity proxy and textual remedy condition.
+    A nominated hour killer is not automatically the sole chart-wide goal.
+    """
+    from . import killer_remedies
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    cap=killer_capacity(chart,graph,world)
+    pairs=combination_worlds(graph)["J2"]
+    ps={tuple(a["边"]):a["状态"] for a in pairs["边假设"]}
+    a3=control_access(chart,graph,world)["A3"]
+    a={tuple(x["边"]):x["状态"] for x in a3["边假设"]}
+    degree=killer_degree(chart,graph,a3)
+    q=degree.get("逐杀投影",{}).get("Q3",{})
+    rows=[]
+    for i,n in ns.items():
+        if n["十神"]!="偏官":continue
+        controls=[e for e in es if e["关系"]=="食伤制杀" and e["目标"]==i]
+        combines=[e for e in es if e["关系"]=="合杀" and e["目标"]==i]
+        def aggregate(vals):
+            return True if "有效" in vals else None if UNKNOWN in vals else False
+        ctrl=aggregate([a.get((e["源"],i,e["关系"]),UNKNOWN) for e in controls])
+        cmb=aggregate([ps.get((e["源"],i,e["关系"]),UNKNOWN) for e in combines])
+        month_ctrl=aggregate([a.get((e["源"],i,e["关系"]),UNKNOWN) for e in controls if ns[e["源"]]["position"]=="月"])
+        month_combo=aggregate([ps.get((e["源"],i,e["关系"]),UNKNOWN) for e in combines if ns[e["源"]]["position"]=="月"])
+        attack=aggregate([a.get((i,e["目标"],e["关系"]),UNKNOWN) for e in es if e["源"]==i and e["关系"]=="杀攻身"])
+        monthly=n["position"]=="月" and n["where"]=="hidden"
+        hour=n["position"]=="时" and n["where"]=="stem"
+        nominated=monthly or (hour and (month_ctrl is True or month_combo is True))
+        judgments={}
+        for k,v in cap["模型"].items():
+            strength={"能任杀":"身旺","不能任杀":"身弱"}.get(v)
+            # Explicit proxy substitution, not a strict body verdict.
+            judgments[k]=killer_remedies.textual_remedy(strength=strength,combination=cmb,
+                          control=ctrl,adequacy=q.get(i),body_attack=attack)
+        rows.append({"载体":n["稳定标识"],"月支杀":monthly,"时透杀":hour,"月制":month_ctrl,"月合":month_combo,
+                     "整体制":ctrl,"合":cmb,"Q3投影":q.get(i,UNKNOWN),"候选提名":nominated,"条件裁决":judgments})
+    u=purpose_experiment(chart,graph,pred,world)
+    base=u["目标"]["P3"]
+    nominated=[x for x in rows if x["候选提名"]]
+    # A second hypothesis preserves rival intended targets rather than silently
+    # overriding monthly authority. The narrower R3 requires at least one
+    # text-based remedy with the K2 body proxy.
+    supported=[x for x in rows if any(x["条件裁决"]["K2"][k]["状态"]=="条件支持"
+                                     for k in ("身旺合杀","身强制伏中和"))]
+    r2=sorted(set(base)|({"杀"} if nominated else set()))
+    r3=sorted(set(base)|({"杀"} if supported else set()))
+    return {"承载":cap,"逐杀":rows,"目标竞争":{"R1":base,"R2":r2,"R3":r3},
+            "有文本条件支持的杀": [x["载体"] for x in supported],
+            "依据":"固定A L580/608/563；L602、喜忌篇时杀月制；局部原文条件与竞争目标分离",
+            "限制":"K2代入身旺只是实验假说；Q3组投影非真实局部程度；合成立不等于杀不攻身；不以R2/R3多目标为全局裁决"}
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -1132,6 +1219,7 @@ def build_experiment(pillars, dayun=None, year=None):
         burden={m:burden_experiment(chart,graph,worlds[m]) for m in purposes}
         combos=combination_worlds(graph)
         combo_routes=combination_routes(chart,graph,combos,worlds["H11"])
+        killer_use={m:scoped_killer_use(chart,graph,pred,worlds[m]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -1140,7 +1228,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
