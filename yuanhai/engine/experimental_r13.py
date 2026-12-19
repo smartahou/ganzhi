@@ -127,6 +127,114 @@ def local_route_projection(graph, old, new, inference):
     return result
 
 
+
+# R13c: independent occurrence/competition hypotheses; no strict verdict changes.
+CONTROL = {"财克印", "食伤制杀", "比劫分财", "官克身", "杀攻身",
+           "偏印夺食", "伤官伤官星", "印制伤官", "食神克官候选"}
+
+def context_competition(chart, graph, prediction):
+    """H5: resource vulnerability; H6: partial-order control sufficiency.
+    Coordinates are independent qualitative evidence, NOT quantities of qi.
+    H5 abstention is not a claim that a relation failed.
+    H6 predicts relative dominance, not all-edge failure or full pattern success.
+    """
+    nodes = graph["载体"]
+    ns = {n["id"]: n for n in nodes}
+    elems = relations.WUXING
+    month = chart["pillars"][1]["branch_element"]
+    present = set(map(element,nodes))
+    vec = {e: (int(month == e), int(relations.SHENG[month] == e),
+               int(any(element(n)==e and n["where"]=="stem" and n["十神"]!="日主" for n in nodes)),
+               int(any(element(n)==e and n.get("qi")=="本气" for n in nodes)),
+               int(any(element(n)==e and n.get("qi")=="本气" and n["position"]=="日" for n in nodes)))
+           for e in elems}
+    def dominates(a,b):
+        return all(x>=y for x,y in zip(vec[a],vec[b])) and vec[a]!=vec[b]
+    controller = {v:k for k,v in relations.KE.items()}
+    producer = {v:k for k,v in relations.SHENG.items()}
+    # A supply channel with an anchor that is not itself dominated is a
+    # competing explanation of continued availability; no transitive closure.
+    anchors = set(prediction["五行锚定"])
+    vulnerable = {}
+    for e in elems:
+        c,p = controller[e],producer[e]
+        rescued = p in anchors and not (controller[p] in present and dominates(controller[p],p))
+        vulnerable[e] = c in anchors and dominates(c,e) and not rescued
+    model = dict(prediction["模型"]["H1"])
+    by_type = {}
+    for edge in graph["潜在关系"]:
+        by_type.setdefault(edge["关系"],[]).append(edge)
+    net = {}
+    for t,edges in by_type.items():
+        a,b = element(ns[edges[0]["源"]]),element(ns[edges[0]["目标"]])
+        if model[t] == EFFECTIVE and vulnerable[a]:
+            model[t] = UNKNOWN
+        if t in CONTROL:
+            # No equation between control sufficiency and occurrence.
+            if a not in anchors:
+                result = "源无锚"
+            elif dominates(a,b):
+                result = "实验压制占优"
+            elif dominates(b,a):
+                result = "实验抗制占优"
+            else:
+                result = "竞争未决"
+            net[t] = {"结果":result,"源":a,"目标":b,
+                      "源证据":list(vec[a]),"目标证据":list(vec[b])}
+    return {"H5":model,"H6":net,"五行证据":{e:list(v) for e,v in vec.items()},
+            "证据顺序":["月本气同类","月本气生","外部透干","支本气","日支本气"],
+            "受压且无救援锚":vulnerable,
+            "依据":"原创假说：H5控制源的支配与独立救援；H6相对偏序，不比较任意分数",
+            "限制":"仅为实验；占优非完全失效，不能代替制伏得宜，未计冲合或司权。"}
+
+def joint_route_projection(graph, old, new, prediction, previous):
+    """Exact joint existential implication over edge-only route alternatives.
+    Reuse R12b SAT. Non-edge premises are not invented. Any unknown non-edge
+    premise can be false, so routes needing one cannot establish a guarantee.
+    A positive group clause with a witness outside the relevant variables can
+    always be satisfied independently; eliminate it before solving.
+    """
+    from . import text_effect_evidence as solver
+    routes={}
+    def add(family,route,carrier):
+        cs=dep.normalize(route,carrier)
+        if cs is not None and all(a[0]=="边" for c in cs for a in c):
+            routes.setdefault(family,[]).append(cs)
+    for r in old["逐载体比较"]:
+        for route in r["所检路线"]:
+            add(r["族"],route,r["载体"]["id"])
+    for route in new["直接任财路线"]:
+        add("财",route,route["载体"]["id"])
+    for route in new["印护官路线"]:
+        add("官",route,route["官载体"]["id"])
+    grouped={}
+    for e in graph["潜在关系"]:
+        grouped.setdefault(e["关系"],set()).add((e["源"],e["目标"],e["关系"]))
+    result={}
+    for name,model in prediction["模型"].items():
+        prior={p["族"] for p in previous[name]["局部族证明"]}
+        proved=set(prior)
+        added=[]
+        for family,rs in routes.items():
+            if family in prior:
+                continue
+            # Drop clauses with a group witness outside this family's variables.
+            relevant={tuple(a[1:-1]) for route in rs for c in route for a in c}
+            claims=[{"ID":t,"量词":"至少一边有效","边":sorted(es),"依据":"实验"+name}
+                    for t,es in grouped.items() if model.get(t)==EFFECTIVE and es<=relevant]
+            if not claims and not any(not route for route in rs):
+                continue
+            verdict=solver.classify_alternatives(graph,claims,rs)
+            if verdict.startswith("至少一路"):
+                proved.add(family)
+                added.append(family)
+        month=FAMILY.get(prediction["格局"]["试选"])
+        use=next(iter(proved)) if len(proved)==1 and month in proved else UNKNOWN
+        result[name]={"族":sorted(proved),"新增族":sorted(added),"实验用神试选":use,
+                      "限制":"仅无未知非边前提的所检局部路线；组存在假说联合蕴含，非全局成破"}
+    return result
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -147,12 +255,16 @@ def build_experiment(pillars, dayun=None, year=None):
     for dy,yr in phases:
         graph=phase_effects.phase_graph(chart,profile,dy,yr)
         pred=infer(chart,graph)
-        local=local_route_projection(graph,use_candidates.compare(graph),
-                                     alternative_use.inspect(graph),pred)
+        old,new=use_candidates.compare(graph),alternative_use.inspect(graph)
+        competition=context_competition(chart,graph,pred)
+        combined={**pred,"模型":{**pred["模型"],"H5":competition["H5"]}}
+        local=local_route_projection(graph,old,new,combined)
+        joint=joint_route_projection(graph,old,new,combined,local)
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
                      "自主推演":pred,"局部取用":local,
+                     "竞争实验":competition,"联合局部取用":joint,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
