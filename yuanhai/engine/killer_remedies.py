@@ -82,3 +82,19 @@ def textual_remedy(*, strength=None, combination=None, control=None, adequacy=No
                          "文本性质":"制伏中和的局部条件"},
             "攻身另断":body_attack,"全局成破":"欠定","实际用神":"欠定",
             "限制":"条件支持不证明前提成立、全局贵贱或其他杀无害；L752仅特定合对可作额外阻断强读"}
+
+
+def mediation_text(*, uses_print=None, weak_body=None, strong_killer=None, print_available=None,
+                   killer_to_print=None, print_to_body=None, print_damaged=None, attack_active=None):
+    """A L1892 and L2577 are conditional historical functional judgments.
+    Do not equate '无伤' with an individual attack edge being inactive.
+    """
+    vals=(uses_print,weak_body,strong_killer,print_available,killer_to_print,print_to_body,print_damaged,attack_active)
+    if any(v is not None and type(v) is not bool for v in vals):raise ValueError("expected bool or None")
+    def match(*xs):return "前提不符" if False in xs else "条件支持" if all(x is True for x in xs) else "欠定"
+    return {"宝法杀印取用":match(uses_print,killer_to_print,print_to_body),
+            "玄机赋杀旺无伤":match(weak_body,strong_killer,print_available),
+            "印受损另断":print_damaged,"攻身另断":attack_active,
+            "实际攻身停止":"欠定","实际无伤":"欠定","实际成破":"欠定",
+            "依据":"固定A L1892、2577、629、637",
+            "限制":"原文无伤为功能结果，不是逐边消失；印有无与可用性不同；不把条件支持当实际裁决"}

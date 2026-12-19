@@ -1645,6 +1645,100 @@ def wealth_pressure_chain(chart,graph,world):
             "限制":"Z2/Z3是接入假说；不复活明确被克功能、不递归、不将有攻身链等同身弱或凶；Z3未决制化不判完全失效"}
 
 
+
+# R13v: competing mediation mechanics on exact shared intermediaries.
+def mediated_worlds(chart,graph,world):
+    """Y1 parallel attack/generation. Y2 hard attack suppression through
+    an intact rooted print path. Y3 cautious withdrawal of a positive attack
+    when a clean path exists. The suppression hypotheses are *not* textual
+    entailments. Never turn a damaged print into an automatically intact one.
+    """
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    st={tuple(x["边"]):x["状态"] for x in world["边假设"]}
+    def key(e):return (e["源"],e["目标"],e["关系"])
+    def state(e):return st.get(key(e),UNKNOWN)
+    def active(e):return state(e)=="有效"
+    roots={element(n) for n in ns.values() if n["where"]=="hidden" and n["qi"]=="本气"}
+    body=next(n["id"] for n in ns.values() if n["十神"]=="日主")
+    rows=[]; clean=set()
+    for a in es:
+        if a["目标"]!=body or a["关系"] not in ("杀攻身","官克身"):continue
+        relation={"杀攻身":"杀生印","官克身":"官生印"}[a["关系"]]
+        paths=[]
+        for f in es:
+            if f["源"]!=a["源"] or f["关系"]!=relation:continue
+            for g in es:
+                if g["源"]!=f["目标"] or g["目标"]!=body or g["关系"]!="印生身":continue
+                damage=[d for d in es if d["目标"]==g["源"] and d["关系"]=="财克印"]
+                rooted=element(ns[g["源"]]) in roots
+                v=(state(f),state(g))
+                status=("受阻" if "失效" in v else UNKNOWN if UNKNOWN in v else
+                        "实际攻击并见" if any(active(d) for d in damage) else
+                        "损伤未决" if any(state(d)==UNKNOWN for d in damage) else
+                        "所检完整" if rooted else "无独立本气印根")
+                if status=="所检完整":clean.add(key(a))
+                paths.append({"边":[list(key(f)),list(key(g))],"状态":status,"印有本气同类":rooted,
+                              "财伤印边":[{"边":list(key(d)),"状态":state(d)} for d in damage]})
+        rows.append({"攻身边":list(key(a)),"原状态":state(a),"印路径":paths})
+    out={}
+    for m in ("Y1","Y2","Y3"):
+        a=dict(st);changed=[]
+        for key_ in sorted(clean):
+            if m!="Y1" and a.get(key_)=="有效":
+                a[key_]="失效" if m=="Y2" else UNKNOWN
+                changed.append(list(key_))
+        out[m]={"边假设":[{"边":list(k),"状态":v,"理由":m+" 印路径中介假说"} for k,v in sorted(a.items()) if v!=UNKNOWN],
+                "撤回攻击":changed,
+                "有效攻击数":sum(v=="有效" and k[2] in ("杀攻身","官克身") for k,v in a.items())}
+    return {"模型":out,"逐官杀":rows,"完整印中介数":len(clean),
+            "依据":"固定A L1892、2577、629/637、667、1022；原创同载体路径与竞争",
+            "限制":"所检完整只限已知财伤印、同类本气印根及两边有效，不证实际轻重；Y2/Y3不可当严格事实"}
+
+# R13w: use-relative polarity, preserving coexistence and source identity.
+def mediation_goal(chart,graph,purpose,mediated):
+    """Compare attack-only, hard-redirection and dual-axis assessments.
+    All use the same observed/hypothetical paths. No counting of duplicated
+    paths as a scalar strength; use existential groups and explicit unknowns.
+    """
+    rows=mediated["逐官杀"]
+    targets=purpose["目标"]["P3"]
+    # 官 and 杀 are not interchangeable; the exact path may belong to
+    # the other family, even when both have the same element.
+    by={}
+    for family,rel in (("官","官克身"),("杀","杀攻身")):
+        subset=[r for r in rows if r["攻身边"][2]==rel]
+        by[family]={"有中介":any(p["状态"]=="所检完整" for r in subset for p in r["印路径"]),
+                    "有受扰中介":any(p["状态"]=="实际攻击并见" for r in subset for p in r["印路径"]),
+                    "有未决中介":any(p["状态"] in (UNKNOWN,"损伤未决","无独立本气印根") for r in subset for p in r["印路径"])}
+    def summarize(m):
+        st={tuple(x["边"]):x["状态"] for x in mediated["模型"][m]["边假设"]}
+        active=any(st.get(tuple(r["攻身边"]))=="有效" for r in rows)
+        unknown=any(st.get(tuple(r["攻身边"]),UNKNOWN)==UNKNOWN for r in rows)
+        return active,unknown
+    # Attack-only = Y1, redirected = Y2, preserved parallel Y1 plus
+    # actual intact print group; no claim of global success/failure.
+    support=any(v["有中介"] for v in by.values())
+    damage=any(v["有受扰中介"] for v in by.values())
+    def decide(a,u,s,d):
+        if "印" not in targets:return UNKNOWN
+        if s and (a or d):return "支持与压力并存"
+        if s and u:return "支持存在，压力未决"
+        if s:return "所检中介支持"
+        if a and d:return "受损中介与攻身并存"
+        if a:return "攻身压力存在"
+        if d:return "中介受扰"
+        return UNKNOWN
+    a,u=summarize("Y1");b,v=summarize("Y2");c,w=summarize("Y3")
+    return {"目标":targets,"逐族":by,
+            "模型":{"U1":decide(a,u,False,False),"U2":decide(b,v,support,damage),
+                    "U3":decide(a,u,support,damage),"U4":decide(c,w,support,damage)},
+            "相对方向":{"喜":["官生印","杀生印"] if "印" in targets and support else [],
+                        "忌":["财克印"] if "印" in targets and (support or damage) else []},
+            "实际化杀":UNKNOWN,"全局成破":UNKNOWN,"全局用神":UNKNOWN,
+            "限制":"U1忽略印作对照；U2硬撤攻；U3保留并存；U4撤正断为未决；只针对P3含印目标，不将功能好坏等同吉凶"}
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -1699,6 +1793,8 @@ def build_experiment(pillars, dayun=None, year=None):
         wealth={m:wealth_modes(chart,graph,worlds[m],purposes[m],caps[m],modes[m]) for m in purposes}
         wealth_dep={m:wealth_dependence(chart,graph,worlds[m],wealth[m],modes[m]) for m in purposes}
         pressure_chain={m:wealth_pressure_chain(chart,graph,worlds[m]) for m in purposes}
+        mediation={m:mediated_worlds(chart,graph,worlds[m]) for m in purposes}
+        mediation_use={m:mediation_goal(chart,graph,purposes[m],mediation[m]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -1707,7 +1803,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
