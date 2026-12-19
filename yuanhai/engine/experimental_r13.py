@@ -235,6 +235,68 @@ def joint_route_projection(graph, old, new, prediction, previous):
     return result
 
 
+
+# R13d: function-level interference rather than total elemental dominance.
+INTERFERENCE = (
+    ("财克印","印生身"), ("偏印夺食","食神生财"), ("偏印夺食","食伤制杀"),
+    ("食伤制杀","杀攻身"), ("比劫分财","财生官"), ("比劫分财","财生杀"),
+    ("印制伤官","伤官生财"), ("印制伤官","伤官伤官星"),
+    ("伤官伤官星","官克身"), ("伤官伤官星","官生印"),
+)
+def functional_interference(graph,model):
+    """H7a: exact witness overlap; H7b: shared functional pool hypothesis.
+
+    Both group occurrences are existential. A necessary shared witness is
+    identifiable only if every possible pair shares its middle occurrence.
+    H7b instead predicts disturbance when at least one shared role-carrier is
+    possible, on the hypothesis that the role pool is coupled. It deliberately
+    does NOT infer total cessation, target destruction or final adversity.
+    """
+    groups={}
+    for e in graph["潜在关系"]:
+        groups.setdefault(e["关系"],[]).append(e)
+    rows=[]
+    for attack,fn in INTERFERENCE:
+        a,b=groups.get(attack,[]),groups.get(fn,[])
+        targets={e["目标"] for e in a}
+        sources={e["源"] for e in b}
+        shared=targets & sources
+        if not shared:
+            state="无共享功能结构"
+        elif model.get(attack)!=EFFECTIVE or model.get(fn)!=EFFECTIVE:
+            state=UNKNOWN
+        elif len(targets)==len(sources)==len(shared)==1:
+            state="共享载体必然"
+        else:
+            state="共享载体可能非必然"
+        pool=("实验功能受扰" if state in ("共享载体必然","共享载体可能非必然") else
+              "无共享功能结构" if state=="无共享功能结构" else UNKNOWN)
+        rows.append({"攻击":attack,"功能":fn,"H7a":state,"H7b":pool,
+                     "攻击目标数":len(targets),"功能源数":len(sources),"共享载体数":len(shared),
+                     "完全阻断":UNKNOWN,"全局喜忌":UNKNOWN,
+                     "依据":"H7a存在量词逻辑；H7b原创共享功能池；A印绶、倒食篇"})
+    return rows
+
+def scoped_positive_projection(graph, model, claimed_edges):
+    """Post-hoc comparison only: full group existence vs a narrower label.
+    If every witness of any asserted group is in the claimed union, the
+    existential label follows. Otherwise it may be compatible but not proved.
+    No negative edge claim is made by an insufficient/unknown group.
+    """
+    wanted={tuple(e) for e in claimed_edges}
+    groups={}
+    for e in graph["潜在关系"]:
+        groups.setdefault(e["关系"],set()).add((e["源"],e["目标"],e["关系"]))
+    if not wanted or not wanted <= set().union(*groups.values()):
+        raise ValueError("invalid scoped positive label")
+    active=[es for t,es in groups.items() if model.get(t)==EFFECTIVE]
+    if any(es<=wanted for es in active):
+        return "蕴含"
+    if any(es & wanted for es in active):
+        return "仅相容未蕴含"
+    return "未作该组正断"
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -265,6 +327,7 @@ def build_experiment(pillars, dayun=None, year=None):
                              "依据":"YH-A-001/002 与共享排盘"},
                      "自主推演":pred,"局部取用":local,
                      "竞争实验":competition,"联合局部取用":joint,
+                     "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
