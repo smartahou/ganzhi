@@ -1407,6 +1407,61 @@ def mode_experiment(chart,graph,world,kill,follow):
     return {"F4/F5":fs,"会局制杀竞争":v,"独立杀印路径":[[e["源"],e["目标"],e["关系"]] for e in paths],
             "模式":modes,"依据":"A L4545–4547、消息赋注L129/L145；原创会局功能参与假说"}
 
+
+# R13r: conditional phase directions are not natal pattern recomputation.
+def follow_phase(chart,graph,world,natal_mode,current_mode):
+    from . import congrong,heju
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    dm=chart["day_master"]["element"]
+    following=natal_mode["模式"]["G2"]["全局从格试断"]=="从杀"
+    cur=current_mode["模式"]["G2"]["全局从格试断"]
+    natal=[n for n in ns.values() if n["position"] in ("年","月","日","时")]
+    phase=[n for n in ns.values() if n["position"] in ("大运","流年")]
+    phase_ids={n["id"] for n in phase}
+    phase_main=[n for n in phase if n["where"]=="hidden" and n["qi"]=="本气"]
+    phase_vis=[n for n in phase if n["where"]=="stem"]
+    # Directional names are structural proxies, not actual phase efficacy.
+    wealth=any(n["十神"] in W for n in phase_main)
+    killer=any(n["十神"]=="偏官" for n in phase_main)
+    root=any(element(n)==dm for n in phase_main)
+    peer=any(n["十神"]=="比肩" for n in phase_vis)
+    yi=chart["day_master"]["stem"]=="乙" and set("巳酉丑")<={p["branch"] for p in chart["pillars"]}
+    natal_wealth=any(n["十神"] in W and n["where"]=="stem" for n in natal)
+    cond=congrong.following_directions(following=True if following else None,
+             phase_wealth=True if wealth else None,phase_killer=True if killer else None,
+             phase_root=True if root else None,phase_peer=True if peer else None,
+             natal_yi_metal=True if yi else None,natal_wealth=True if natal_wealth else None)
+    state={tuple(a["边"]):a["状态"] for a in world["边假设"]}
+    a3={tuple(a["边"]):a["状态"] for a in control_access(chart,graph,world)["A3"]["边假设"]}
+    def active(e,a):return a.get((e["源"],e["目标"],e["关系"]))=="有效"
+    feed=[e for e in es if e["源"] in phase_ids and e["关系"]=="财生杀" and active(e,state)]
+    control=[e for e in es if e["源"] in phase_ids and e["关系"]=="食伤制杀" and active(e,a3)]
+    print_support=[e for e in es if e["源"] in phase_ids and e["关系"]=="印生身" and active(e,state)]
+    phase_print_root=any(n["十神"] in I for n in phase_main)
+    extra=list({n["phase_gz"][1] for n in phase if n.get("phase_gz")})
+    before=heju.inspect_clash_scope(chart)
+    after=heju.inspect_clash_scope(chart,extra)
+    prior_groups={g["局"]:g for g in before["会局竞争"] if g["旧无冲口径"] and relations.KE[g["五行"]]==dm}
+    new_clash=any(g["局"] in prior_groups and not g["旧无冲口径"] for g in after["会局竞争"])
+    supportive=wealth or killer or bool(feed)
+    adverse=root or peer or bool(control) or bool(phase_print_root and print_support) or new_clash
+    # T1 always preserves natal mode. T2 naive recomputation. T3 preserves
+    # natal mode as identity and only judges stage compatibility/conflict.
+    simple="顺势" if wealth or killer else "逆势" if root or peer else UNKNOWN
+    bounded=("双向竞争" if supportive and adverse else "逆势风险" if adverse else
+             "顺势支持" if supportive and cur=="从杀" else UNKNOWN)
+    if not following or not phase:
+        simple=bounded=UNKNOWN
+    return {"原局模式":natal_mode["模式"]["G2"]["模式"],"当前重算从杀":cur,
+            "T1静态方向":simple,"T3阶段方向":bounded,
+            "证据":{"阶段财本气":wealth,"阶段杀本气":killer,"阶段本气根":root,"阶段透比肩":peer,
+                    "阶段财生杀":len(feed),"阶段食伤制杀":len(control),
+                    "阶段有根印支持":bool(phase_print_root and print_support),"原局官杀局新增冲":new_clash,
+                    "乙金局原局透财":yi and natal_wealth},
+            "严格文本条件":cond,"实际破从":UNKNOWN,"实际吉凶":UNKNOWN,
+            "限制":"T1/T3仅实验方向；T2重算并非实际改格；根、财乡、会局冲为结构代理；不将冲直接断破或将顺势支持当实际发福"}
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -1425,6 +1480,7 @@ def build_experiment(pillars, dayun=None, year=None):
         phases.append((dayun,year))
     rows=[]
     natal=None
+    natal_modes=None
     for dy,yr in phases:
         graph=phase_effects.phase_graph(chart,profile,dy,yr)
         pred=infer(chart,graph)
@@ -1454,6 +1510,9 @@ def build_experiment(pillars, dayun=None, year=None):
         cumulative={m:repeated_damage(dynamics[m]["目标存续"]) for m in purposes}
         following={m:following_experiment(chart,graph,worlds[m],killer_group[m]) for m in purposes}
         modes={m:mode_experiment(chart,graph,worlds[m],killer_group[m],following[m]) for m in purposes}
+        if natal_modes is None:
+            natal_modes=modes
+        phase_following={m:follow_phase(chart,graph,worlds[m],natal_modes[m],modes[m]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -1462,7 +1521,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 

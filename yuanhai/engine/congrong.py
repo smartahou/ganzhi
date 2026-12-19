@@ -240,3 +240,24 @@ def following_conditions(*,pressure_dominant=None,no_support=None,no_control=Non
     return {"成势读法":match(vals[:3]),"会杀必要读法":match(vals),"实际成从":"欠定",
             "依据":"M卷五弃命从杀格；A L4545–4547",
             "限制":"根/印比的结构存在不等同有效依托；不以假设前提作为自主严格事实"}
+
+
+def following_directions(*, following=None, phase_wealth=None, phase_killer=None,
+                         phase_root=None, phase_peer=None, natal_yi_metal=None, natal_wealth=None):
+    """Scoped source predicates, not an actual phase judgment.
+
+    Distinguish natal wealth from luck wealth; the special 乙金局 verse is
+    retained as a separate source condition, not a sufficient exclusion.
+    """
+    vals=(following,phase_wealth,phase_killer,phase_root,phase_peer,natal_yi_metal,natal_wealth)
+    if any(v is not None and type(v) is not bool for v in vals):
+        raise ValueError("expected bool or None")
+    def match(*xs):
+        return "前提不符" if False in xs else "条件支持" if all(x is True for x in xs) else "欠定"
+    return {"岁运财乡":match(following,phase_wealth),"岁运杀乡":match(following,phase_killer),
+            "岁运根气忌":match(following,phase_root),"岁运比肩忌":match(following,phase_peer),
+            "乙金局原局财忌":match(following,natal_yi_metal,natal_wealth),
+            "依据":{"通论":"固定A L4547；M外十八格弃命从杀格",
+                    "专诀":"弃命从杀格附诗：六乙生人巳酉丑，局中切忌财星守（电子转录，待影印）"},
+            "实际喜忌":"欠定","实际成破":"欠定",
+            "限制":"财乡非原局财星；忌项非充分破格；不得以通论覆盖专诀，亦不得以专诀反断财运必忌"}
