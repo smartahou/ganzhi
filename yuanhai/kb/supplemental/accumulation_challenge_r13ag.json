@@ -19,7 +19,8 @@
       "kind": "明确过量语境",
       "dy": null,
       "yr": null,
-      "note": "新取证，是否旧库由程序去重；火土两支主气各二，不能直接用三支阈值。"
+      "note": "新取证，是否旧库由程序去重；火土两支主气各二，不能直接用三支阈值。",
+      "source": "https://www.8bei8.com/book/yuanhaiziping_189.html"
     },
     {
       "id": "R12D-01",
@@ -38,7 +39,8 @@
       "kind": "同一积聚双向损伤",
       "dy": null,
       "yr": null,
-      "note": "原文正官格、用丁为官而名利俱无，后者有西北运语境；不把官格目的与实现混同。"
+      "note": "原文正官格、用丁为官而名利俱无，后者有西北运语境；不把官格目的与实现混同。",
+      "source": "https://www.8bei8.com/book/yuanhaiziping_189.html"
     },
     {
       "id": "R11U-07",
@@ -49,14 +51,15 @@
         "庚辰"
       ],
       "anchor": "土重金埋",
-      "locator": "既有R11U-07",
+      "locator": "L86",
       "labels": [
         "土多金埋"
       ],
       "kind": "明确过量语境",
       "dy": null,
       "yr": null,
-      "note": "原文酉运身旺非原局明确弱；同四柱不增独立数据。"
+      "note": "原文酉运身旺非原局明确弱；同四柱不增独立数据。",
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/"
     },
     {
       "id": "R12D-11",
@@ -73,7 +76,8 @@
       ],
       "kind": "明确过量语境",
       "dy": null,
-      "yr": null
+      "yr": null,
+      "source": "https://www.8bei8.com/book/yuanhaiziping_189.html"
     },
     {
       "id": "R12D-09-stage",
@@ -92,7 +96,8 @@
       "kind": "明确阶段过量",
       "dy": "甲辰",
       "yr": "丁亥",
-      "note": "两病象共享水积聚，非两个独立命例。"
+      "note": "两病象共享水积聚，非两个独立命例。",
+      "source": "https://www.8bei8.com/book/yuanhaiziping_189.html"
     },
     {
       "id": "R12D-12",
@@ -109,7 +114,8 @@
       ],
       "kind": "明确过量语境",
       "dy": null,
-      "yr": null
+      "yr": null,
+      "source": "https://www.8bei8.com/book/yuanhaiziping_189.html"
     },
     {
       "id": "A661",
@@ -125,7 +131,8 @@
       "kind": "明确官印支持对照",
       "dy": null,
       "yr": null,
-      "note": "原文未明示无积聚，不把风险本身算冲突；硬否决会丢正例。"
+      "note": "原文未明示无积聚，不把风险本身算冲突；硬否决会丢正例。",
+      "source": "research/原典库/渊海子平.txt"
     },
     {
       "id": "R12D-10",
@@ -141,7 +148,8 @@
       "kind": "生扶支持对照",
       "dy": null,
       "yr": null,
-      "note": "非明示所有病象不存在。"
+      "note": "非明示所有病象不存在。",
+      "source": "https://www.8bei8.com/book/yuanhaiziping_189.html"
     }
   ]
 }
