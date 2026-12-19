@@ -2303,6 +2303,72 @@ def direct_officer_experiment(chart,graph,world,officer_food,prior,adjudicated):
             "依据":"A L491/513–517、1427/1567/1782/2291；直接官用及组合储备是实验推导",
             "限制":"O4–7直接作用不是官为福的证明；O7允许有根印受扰及次藏自根，仅竞争对照。L14–16不推全局吉凶；朝阳字面候选不是实际成格"}
 
+
+# R13ag: non-monotone accumulation of a resource may harm both neighbours.
+def accumulation_experiment(chart,graph):
+    """A L89 (supplier overload) and L91 (recipient accumulation).
+    Compare structural proxies without reducing the five sickness names
+    to the same total functional failure. Direct-anchor count is not qi.
+    """
+    from collections import Counter
+    from . import relations
+    nodes=graph["载体"]
+    visible=Counter(element(n) for n in nodes if n["where"]=="stem")
+    main=Counter(element(n) for n in nodes if n["where"]=="hidden" and n["qi"]=="本气")
+    hidden=Counter(element(n) for n in nodes if n["where"]=="hidden")
+    total={e:visible[e]+main[e] for e in relations.WUXING}
+    dm=chart["day_master"]["element"]
+    order=[dm,relations.SHENG[dm],relations.KE[dm],
+           next(x for x in relations.WUXING if relations.KE[x]==dm),
+           next(x for x in relations.WUXING if relations.SHENG[x]==dm)]
+    roles=("身","食伤","财","官杀","印")
+    vector={r:{"透":visible[e],"本气":main[e],"全藏":hidden[e],"锚":total[e]} for r,e in zip(roles,order)}
+    rows=[]
+    for source in relations.WUXING:
+        control=next(x for x in relations.WUXING if relations.KE[x]==source)
+        after=relations.SHENG[source]
+        before=next(x for x in relations.WUXING if relations.SHENG[x]==source)
+        for template,victim in (("T2",after),("T3",before)):
+            # The two directions use distinct original sickness phrases.
+            textkey=(template,victim,source)
+            phrase=relations.SICKNESS[textkey]
+            greater=total[source]>total[victim]
+            tied=total[source]==total[victim] and main[source]>main[victim]
+            n1=main[source]>=3 and main[victim]==0
+            n2=main[source]>=2 and greater and total[control]==0
+            n3=main[source]>=2 and (greater or tied) and total[control]==0
+            n4=main[source]>=2 and (greater or tied)
+            rows.append({"病象":phrase,"模板":template,"积聚":source,"受影响":victim,"制积聚者":control,
+                         "源锚":total[source],"源本气":main[source],"目标锚":total[victim],
+                         "目标本气":main[victim],"制积聚锚":total[control],
+                         "模型":{"N1":n1,"N2":n2,"N3":n3,"N4":n4},
+                         "实际程度":UNKNOWN})
+    # If print accumulates, it may bury the body (T2) and obscure/drain
+    # the officer supplying that print (T3). This is an independent risk
+    # dimension; the two effects cannot be inferred as factual from counts.
+    print_elem=order[-1]
+    ds=[x for x in rows if x["积聚"]==print_elem]
+    dual={k:all(x["模型"][k] for x in ds) for k in ("N1","N2","N3","N4")}
+    return {"角色五行":dict(zip(roles,order)),"角色锚向量":{r:[v["透"],v["本气"]] for r,v in vector.items()},
+            "角色全藏向量":vector,"逐病象":rows,"印积聚双向风险":dual,
+            "实际病象":UNKNOWN,"依据":"A L89/91/4685；原创结构风险代理；相同角色锚向量不可由其本身区分",
+            "限制":"N1–4只试结构过量风险；不以此判实际病象、身弱、破格、现实健康；N2–3以克源无锚作为限定代理，N4去该守卫"}
+
+def overload_use_trial(accumulation,direct):
+    """Deliberate falsification of a generic negative veto.
+    Positive route and negative structural risk may both be present.
+    """
+    prior=direct["模型"]["L16"]
+    dual=accumulation["印积聚双向风险"]
+    trial=UNKNOWN if prior in ("官","印官") and dual["N3"] else prior
+    return {"原用途":prior,"N3双风险":dual["N3"],
+            "L17硬风险否决对照":trial,
+            "支持损伤双轴":"官用支持与印积聚风险并存" if prior in ("官","印官") and dual["N3"] else
+                "官用途支持" if prior in ("官","印官") else "印积聚风险" if dual["N3"] else UNKNOWN,
+            "实际成破":UNKNOWN,
+            "限制":"L17为刻意强否决反证对照，非推荐算法；双风险与官印用途支持并存不等于实际损伤"}
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -2367,6 +2433,8 @@ def build_experiment(pillars, dayun=None, year=None):
         selective=selective_soft_worlds(graph,worlds["H11"],worlds["H13"])
         selective_officer={m:officer_food_experiment(chart,graph,w,purposes["H13"],mediation["H13"],adjudicated["H13"],reserve_guards["H13"]) for m,w in selective["世界"].items()}
         direct_officer={m:direct_officer_experiment(chart,graph,w,officer_food[m] if m=="H11" else selective_officer[m],frames["H11" if m=="H11" else "H13"],adjudicated["H11" if m=="H11" else "H13"]) for m,w in {"H11":worlds["H11"],**selective["世界"]}.items()}
+        accumulation=accumulation_experiment(chart,graph)
+        overload_use={m:overload_use_trial(accumulation,v) for m,v in direct_officer.items()}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -2375,7 +2443,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,"财局储备护用实验":reserve_guards,"官食主用竞争":officer_food,"化象坐标取用竞争":frames,"限定软干扰实验":selective,"限定软干扰官用":selective_officer,"直接官用竞争":direct_officer,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,"财局储备护用实验":reserve_guards,"官食主用竞争":officer_food,"化象坐标取用竞争":frames,"限定软干扰实验":selective,"限定软干扰官用":selective_officer,"直接官用竞争":direct_officer,"积聚双向风险":accumulation,"积聚用途竞争":overload_use,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
