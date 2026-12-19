@@ -1177,6 +1177,97 @@ def scoped_killer_use(chart,graph,pred,world):
             "限制":"K2代入身旺只是实验假说；Q3组投影非真实局部程度；合成立不等于杀不攻身；不以R2/R3多目标为全局裁决"}
 
 
+
+# R13o: existential group remedies and load coupled to damage of support.
+def coupled_killer_capacity(chart,graph,world,capacity):
+    """K4 preserves K2 except for an explicit compound failure hypothesis.
+    A wealth source which attacks a rooted print and feeds a killer that
+    attacks the body is a coupled failure, not just two unrelated counts.
+    Unrooted peers are not an independent reserve under this hypothesis.
+    """
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    st={tuple(x["边"]):x["状态"] for x in world["边假设"]}
+    def active(e):return st.get((e["源"],e["目标"],e["关系"]))=="有效"
+    def possible(e):return st.get((e["源"],e["目标"],e["关系"]),UNKNOWN)!="失效"
+    base=capacity["模型"]["K2"]
+    if not capacity["适用"]:
+        return {"K4":base,"联合损伤":[],"所有可用有根印受压":False}
+    roots={element(n) for n in ns.values() if n["where"]=="hidden" and n["qi"]=="本气"}
+    own=chart["day_master"]["element"] in roots
+    print_possible={e["源"] for e in es if e["关系"]=="印生身" and possible(e) and element(ns[e["源"]]) in roots}
+    print_active={e["源"] for e in es if e["关系"]=="印生身" and active(e) and element(ns[e["源"]]) in roots}
+    attack_k={e["源"] for e in es if e["关系"]=="杀攻身" and active(e)}
+    feeds={(e["源"],e["目标"]) for e in es if e["关系"]=="财生杀" and active(e) and e["目标"] in attack_k}
+    damage={(e["源"],e["目标"]) for e in es if e["关系"]=="财克印" and active(e) and e["目标"] in print_possible}
+    coupled=[(f,p,k) for f,p in damage for ff,k in feeds if f==ff]
+    threatened={p for f,p,k in coupled}
+    all_threatened=bool(print_active) and print_possible<=threatened
+    # Strong experimental failure rule; does not negate all support edges.
+    v="不能任杀" if base==UNKNOWN and not own and all_threatened and attack_k else base
+    return {"K4":v,"联合损伤":[[list(ns[i]["稳定标识"]) for i in t] for t in sorted(coupled)],
+            "所有可用有根印受压":all_threatened,"独立本气自根":own,
+            "依据":"A L1022 同一财源伤印、生杀、杀攻身；K4原创承载失败假说",
+            "限制":"有根印受压不等于全部失效；无独立本气根不等于无其他根；本规则为已见重建，非严格结论"}
+
+def group_killer_remedy(graph,capacity,combos=None):
+    """Group-level conditions from every optimal J2 matching, without naming
+    a particular controlled killer. A disjunctive witness remains disjunctive.
+    """
+    from . import killer_remedies
+    ns={n["id"]:n for n in graph["载体"]}
+    if combos is None:combos=combination_worlds(graph)
+    es=[e for e in graph["潜在关系"] if e["关系"]=="合杀"]
+    scopes={"全部七杀":lambda n:True,"透干七杀":lambda n:n["where"]=="stem",
+            "月支七杀":lambda n:n["position"]=="月" and n["where"]=="hidden",
+            "时透七杀":lambda n:n["position"]=="时" and n["where"]=="stem"}
+    out={}
+    for name,pred in scopes.items():
+        keys=[[e["源"],e["目标"],e["关系"]] for e in es if pred(ns[e["目标"]])]
+        by={}
+        for m in COMBINATION_MODELS:
+            v=combination_claim(combos[m],keys,m) if keys else "无结构"
+            proof=v=="蕴含"
+            comb=True if proof else False if v in ("无结构","冲突") else None
+            strength={"能任杀":"身旺","不能任杀":"身弱"}.get(capacity)
+            res=killer_remedies.textual_remedy(strength=strength,combination=comb)
+            by[m]={"组配对":v,"身旺合杀条件":res["身旺合杀"]["状态"]}
+        out[name]={"范围边数":len(keys),"模型":by}
+    return {"逐组":out,"依据":"R13l 最大匹配组蕴含＋固定A L580/608 条件",
+            "限制":"组内至少一杀合成立，非每杀均合或具体边确定；承载代理代身旺仅实验"}
+
+def killer_goal_projection(chart,graph,pred,world,scoped,combos=None):
+    cap=coupled_killer_capacity(chart,graph,world,scoped["承载"])
+    groups=group_killer_remedy(graph,cap["K4"],combos)
+    use_group=groups["逐组"]["全部七杀"]["模型"]["J2"]["身旺合杀条件"]=="条件支持"
+    # Intended goal is separate from present realization. Do not erase a
+    # natal candidate when its currently measured capacity is insufficient.
+    r3=scoped["目标竞争"]["R3"]
+    r4=sorted(set(r3)|({"杀"} if use_group else set()))
+    ns=graph["载体"]
+    # A visible hour killer is a named-pattern authority candidate even if
+    # not currently controlled. R5 is wider *nomination*, not a use verdict.
+    hour=any(n["position"]=="时" and n["where"]=="stem" and n["十神"]=="偏官" for n in ns)
+    r5=sorted(set(scoped["目标竞争"]["R2"])|({"杀"} if hour else set()))
+    return {"承载":cap,"组级救应":groups,"R4组级取用竞争":r4,"R5格局目的提名":r5,
+            "组级新增支持":use_group and not scoped["有文本条件支持的杀"],
+            "组级支持":use_group,"全局成破":UNKNOWN,"全局用神":UNKNOWN,
+            "依据":"A L612 二戊一癸；时上一位贵原有与后运制伏分离",
+            "限制":"R4是已有功能候选扩展，R5只是目标提名；无唯一全局裁决"}
+
+def repeated_damage(integrity):
+    ds=integrity["模型"]
+    additions=integrity.get("新增攻击",[])
+    lost=[x for x in integrity.get("原核心状态",[]) if x["状态"]=="失效"]
+    # D2 may be more sensitive than D3 in same-type repetition; distinguish
+    # observed (hypothetical) additional attacks from sufficient destruction.
+    risk=ds["D2"]=="受损" and ds["D3"]=="存续" and bool(additions)
+    return {"同类新增攻击风险":risk,"新增攻击数":len(additions),"指定功能失效数":len(lost),
+            "阶段补充":"实验重复损伤风险" if risk else "实验指定功能失效" if lost else UNKNOWN,
+            "依据":"R13M09 原有伤印之财、岁运再伤；D2/D3差异",
+            "限制":"新增有效攻击按实验世界计算；不自动证明全部功能失效或全局凶"}
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -1220,6 +1311,8 @@ def build_experiment(pillars, dayun=None, year=None):
         combos=combination_worlds(graph)
         combo_routes=combination_routes(chart,graph,combos,worlds["H11"])
         killer_use={m:scoped_killer_use(chart,graph,pred,worlds[m]) for m in purposes}
+        killer_group={m:killer_goal_projection(chart,graph,pred,worlds[m],killer_use[m],combos) for m in purposes}
+        cumulative={m:repeated_damage(dynamics[m]["目标存续"]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -1228,7 +1321,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
