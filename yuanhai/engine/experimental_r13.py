@@ -2183,6 +2183,44 @@ def transformed_use_experiment(chart,graph,world,purpose,cap,adjudicated,officer
             "限制":"QF1–3是食伤主势顺势用原财假说，非原文已证从儿格；不把C4不能任财改为能任财；L12/13允许不同机制的原财用途试断；未证实际吉凶"}
 
 
+
+# R13ae: distinguish shared attack from a source's independent supply.
+def selective_soft_worlds(graph,h11,h13):
+    """Only restore previously soft-unknown generation hypotheses.
+    H14: exact carrier anchored and all actual attackers non-anchored.
+    H15: alternatively, an independently anchored, already effective
+    incoming supplier in H13. No recursion, no inference of no injury.
+    """
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    def state(w):return {tuple(a["边"]):a["状态"] for a in w["边假设"]}
+    a,b=state(h11),state(h13)
+    def key(e):return (e["源"],e["目标"],e["关系"])
+    supply={"财生官":{"食神生财","伤官生财"},"官生印":{"财生官"}}
+    rows=[]
+    for e in es:
+        k=key(e);fn=e["关系"];src=e["源"]
+        if fn not in supply or a.get(k)!="有效" or b.get(k,UNKNOWN)!=UNKNOWN:continue
+        attacks=[f for f in es if f["目标"]==src and fn in DIRECTIONAL_BLOCK.get(f["关系"],())
+                 and a.get(key(f))=="有效"]
+        feeds=[f for f in es if f["目标"]==src and f["关系"] in supply[fn]
+               and b.get(key(f))=="有效" and anchor(ns[f["源"]])]
+        # Hard losses never qualify. A soft conflict remains recorded.
+        independent=anchor(ns[src])
+        weak=bool(attacks) and all(not anchor(ns[f["源"]]) for f in attacks)
+        h14=independent and weak
+        h15=independent and bool(attacks) and (weak or bool(feeds))
+        rows.append({"边":list(k),"源独立锚代理":independent,"攻击":[list(key(f)) for f in attacks],
+                     "独立锚攻击":[list(key(f)) for f in attacks if anchor(ns[f["源"]])],
+                     "既有效补给":[list(key(f)) for f in feeds],"H14":h14,"H15":h15})
+    out={"H13":h13}
+    for m in ("H14","H15"):
+        restored=[x["边"] for x in rows if x[m]]
+        out[m]={**h13,"边假设":[*h13["边假设"],*[{"边":k,"状态":"有效","理由":m+" 独立锚/非递归供给竞争"} for k in restored]],
+                "恢复边":restored,
+                "限制":"仅财生官、官生印的软未决竞争；不覆盖其他功能，不证明充分护官"}
+    return {"世界":out,"逐软未决":rows,"依据":"固定A L434/446/493/1870；原创载体独立锚与补给假说"}
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -2244,6 +2282,8 @@ def build_experiment(pillars, dayun=None, year=None):
         reserve_guards={m:reserve_guard_experiment(chart,graph,use_guards[m],adjudicated[m]) for m in purposes}
         officer_food={m:officer_food_experiment(chart,graph,worlds[m],purposes[m],mediation[m],adjudicated[m],reserve_guards[m]) for m in purposes}
         frames={m:transformed_use_experiment(chart,graph,worlds[m],purposes[m],caps[m],adjudicated[m],officer_food[m]) for m in purposes}
+        selective=selective_soft_worlds(graph,worlds["H11"],worlds["H13"])
+        selective_officer={m:officer_food_experiment(chart,graph,w,purposes["H13"],mediation["H13"],adjudicated["H13"],reserve_guards["H13"]) for m,w in selective["世界"].items()}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -2252,7 +2292,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,"财局储备护用实验":reserve_guards,"官食主用竞争":officer_food,"化象坐标取用竞争":frames,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,"财局储备护用实验":reserve_guards,"官食主用竞争":officer_food,"化象坐标取用竞争":frames,"限定软干扰实验":selective,"限定软干扰官用":selective_officer,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
