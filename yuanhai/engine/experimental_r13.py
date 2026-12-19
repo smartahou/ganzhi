@@ -755,6 +755,56 @@ def reselect_purpose(natal_purpose,graph,purpose,cap4):
             "限制":"是否主用转换仍待验证，不以财富吉凶代替原文取用"}
 
 
+
+# R13i: compose the separate predictions without replacing their provenance.
+def integrate_goal(purpose,cap4,integrity,reselection):
+    """Single auditable stage endpoint, retaining separate axes.
+    D1 is continuity, not a competing proof of absence of damage.
+    D2/D3 concurrence is model agreement, not independent textual proof.
+    A new goal must not inherit integrity or preference evidence of an old one.
+    """
+    target=list(reselection["目标"])
+    alternatives=list(purpose["目标"]["P3"])
+    ds=integrity["模型"]
+    continuity=ds["D1"]
+    damage=("受损" if ds["D2"]==ds["D3"]=="受损" else
+            "未见新增损伤" if ds["D2"]==ds["D3"]=="存续" else UNKNOWN)
+    capacity=cap4["结果"] if "财" in target else "未评价该目标承受"
+    original_state=purpose["P3功能状态"]
+    if not target:
+        result=UNKNOWN
+    elif reselection["切换"]:
+        result="实验改取待证"
+    elif damage=="受损":
+        result="实验原功能受损"
+    elif target==["财"] and capacity=="不能任财":
+        result="实验承受受阻"
+    elif target==["财"] and original_state=="实验承受受阻" and capacity==UNKNOWN:
+        result="承受未决"
+    elif original_state=="实验可尝试实现" and damage=="未见新增损伤" and capacity=="能任财":
+        result="实验可用候选"
+    elif original_state=="实验可尝试实现":
+        result="实验功能候选，完整性未证"
+    else:
+        result=original_state
+    # Do not emit the former target's relative directions after a switch
+    # or after the two target readings disagree.
+    same=target==alternatives and not reselection["切换"]
+    directions={"喜功能":purpose["相对喜功能"],"忌功能":purpose["相对忌功能"],
+                "相反功能":purpose["相反功能"]} if same else {
+                    "喜功能":[],"忌功能":[],"相反功能":[]}
+    if same and target==["财"] and capacity==UNKNOWN and purpose["承受"]["模型"]["C3"]=="不能任财":
+        # C4 explicitly withdrew the negative premise used for adding
+        # these two directional preferences in P3.
+        directions["喜功能"]=[f for f in directions["喜功能"] if f not in ("印生身","比劫助身")]
+    return {"目标试选":target,"当前重新试选":alternatives,"目标分歧":target!=alternatives,
+            "承受":capacity,"原功能存续":continuity,"原功能损伤":damage,
+            "原始P3状态":original_state,"阶段功能结论":result,"相对功能方向":directions,
+            "全局成破":UNKNOWN,"全局用神":UNKNOWN,"全局喜忌":UNKNOWN,
+            "依据":"R13g/h各独立实验维度合成；D1存续不等于完好；C4修正未知；P4切换不继承旧功能",
+            "限制":"仍为已见构造的实验端点，不是全局裁决或现实预测"}
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -790,6 +840,7 @@ def build_experiment(pillars, dayun=None, year=None):
             natal=(graph,worlds,purposes)
         dynamics={m:{"C4":caps[m],"目标存续":goal_integrity(natal[0],natal[1][m],natal[2][m],graph,worlds[m]),
                      "P4":reselect_purpose(natal[2][m],graph,purposes[m],caps[m])} for m in purposes}
+        integrated={m:integrate_goal(purposes[m],caps[m],dynamics[m]["目标存续"],dynamics[m]["P4"]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -798,6 +849,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
+                     "阶段综合功能":integrated,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
