@@ -868,7 +868,7 @@ def killer_degree(chart,graph,world):
     return {"适用":True,"模型":models,"逐杀投影":per,"杀载体数":len(ks),
             "确定制神数":len(cmin),"可能制神数":len(cmax),"确定生杀源数":len(fmin),"可能生杀源数":len(fmax),
             "Q3比例区间":[min(x[0] for x in ranges),max(x[1] for x in ranges)],"Q3可能程度":sorted(bins),
-            "参数组合":len(DEGREE_GRID),"依据":"A L543/547/588/594；原创无重复资源配额与区间敏感性",
+            "Q3逐参数区间":[list(x) for x in ranges],"参数组合":len(DEGREE_GRID),"依据":"A L543/547/588/594；原创无重复资源配额与区间敏感性",
             "限制":"Q1/Q2任意未拟合阈值为对照；Q3只在设定参数族内稳健；食伤克制不含合杀/化杀/刃；比例非全局成破"}
 
 def degree_routes(chart,graph,pred,world,degree,capacity):
@@ -887,6 +887,105 @@ def degree_routes(chart,graph,pred,world,degree,capacity):
     for m in DEGREE_MODELS:
         out[m]=run(degree.get("逐杀投影",{}).get(m),cap)
     return out
+
+
+
+# R13k: separate access to a remedy from the magnitude after access.
+ACCESS_MODELS=("A1","A2","A3")
+def control_access(chart,graph,world):
+    """Only modifies experimental 食伤制杀 states.
+    A1 retains pooled H11/H13 activation.
+    A2 requires source access: visible channel, monthly main controller,
+       or same-element visible carrier.
+    A3 adds independent principal/visible source generating the controller;
+       the day master alone is excluded from this independent supply.
+    These are strong hypotheses, not strict effects. Hidden-only remedies
+    with visible same-element carriers remain possible. No control gate
+    is applied to other types, and 合杀 remains independent.
+    """
+    ns={n["id"]:n for n in graph["载体"]}
+    vis={element(n) for n in ns.values() if n["where"]=="stem" and n["十神"]!="日主"}
+    indep={element(n) for n in ns.values() if anchor(n) and n["十神"]!="日主"}
+    supplied={relations.SHENG[x] for x in indep}
+    monthly=chart["pillars"][1]["branch_element"]
+    rows={}
+    for m in ACCESS_MODELS:
+        assumptions=[]; withheld=[]
+        for a in world["边假设"]:
+            if a["边"][2]=="食伤制杀" and a["状态"]=="有效":
+                n=ns[a["边"][0]]
+                accessible=element(n) in vis or element(n)==monthly or (m=="A3" and element(n) in supplied)
+                if m!="A1" and not accessible:
+                    assumptions.append({**a,"状态":"失效","理由":m+"：实验制神未获接入"})
+                    withheld.append(a["边"])
+                    continue
+            assumptions.append(a)
+        rows[m]={"边假设":assumptions,"未接入制杀边":withheld,
+                 "依据":"A1原世界；A2可接入通道；A3独立生源；均属假说"}
+    return rows
+
+def burden_experiment(chart,graph,world):
+    """Compare whole-body reserve against distinct demands without assuming
+    that the same supportive resource can separately pay every demand.
+    B1 simultaneous sum, B2 largest load only, B3 interval agreement.
+    Separate whole-body strength proxy and financial capacity output.
+    """
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    a={tuple(x["边"]):x["状态"] for x in world["边假设"]}
+    month=chart["pillars"][1]["branch_element"]
+    body=next(n["id"] for n in ns.values() if n["十神"]=="日主")
+    support=("印生身","比劫助身")
+    types=("财耗身","食伤泄身","官克身","杀攻身")
+    def sources(ts,possible):
+        return {e["源"] for e in es if e["目标"]==body and e["关系"] in ts and
+                (a.get((e["源"],e["目标"],e["关系"]),UNKNOWN) in ("有效",UNKNOWN) if possible else
+                 a.get((e["源"],e["目标"],e["关系"]))=="有效")}
+    s0,s1=sources(support,False),sources(support,True)
+    p0,p1={t:sources((t,),False) for t in types},{t:sources((t,),True) for t in types}
+    wealth_exists=any(e["关系"]=="财耗身" for e in es)
+    def measures(ss,ps,hidden,season,independent,mode):
+        def mass(i):
+            n=ns[i]; e=element(n)
+            v=1.0 if anchor(n) else hidden
+            return v*(season if e==month else 1+(season-1)/2 if relations.SHENG[month]==e else 1)
+        reserve=mass(body)+sum(mass(i)*(independent if ns[i]["十神"] in I else 1) for i in ss)
+        # The pressure groups are disjoint by ten-god role.
+        costs={t:sum(mass(i) for i in v) for t,v in ps.items()}
+        demand=sum(costs.values()) if mode=="sum" else max(costs.values())
+        other=sum(v for t,v in costs.items() if t!="财耗身") if mode=="sum" else max(v for t,v in costs.items() if t!="财耗身")
+        return reserve,demand,costs["财耗身"],other
+    # Body ratio is a numerical proxy. Wealth capacity after other load
+    # is a separate prediction, even when outputs happen to agree.
+    def classify(res,load,wealth,other,slack):
+        strong="旺" if res>load*(1+slack) else "弱" if res*(1+slack)<load else UNKNOWN
+        cap=("不适用" if not wealth_exists else UNKNOWN if wealth==0 else
+             "能任财" if res-other>=wealth*(1+slack) else "不能任财" if res-other<wealth/(1+slack) else UNKNOWN)
+        return strong,cap
+    def fixed(mode):
+        if s0!=s1 or p0!=p1:return UNKNOWN,UNKNOWN if wealth_exists else "不适用"
+        return classify(*measures(s0,p0,.5,1.5,.5,mode),.25)
+    b1,b2=fixed("sum"),fixed("max")
+    poss=set(); capset=set()
+    # Bound reserve/demand separately, evaluate threshold inequalities
+    # on extremal combinations; no unknown edge assumed inactive.
+    for hidden in (.25,.5,1):
+        for season in (1,1.5,2):
+            for independent in (.5,1):
+                for mode in ("sum","max"):
+                    a0=measures(s0,p0,hidden,season,independent,mode)
+                    a1=measures(s1,p1,hidden,season,independent,mode)
+                    for reserve in (a0[0],a1[0]):
+                        for load in (a0[1],a1[1]):
+                            for wealth in (a0[2],a1[2]):
+                                for other in (a0[3],a1[3]):
+                                    q,c=classify(reserve,load,wealth,other,.25)
+                                    poss.add(q);capset.add(c)
+    b3=(next(iter(poss)) if len(poss)==1 else UNKNOWN,next(iter(capset)) if len(capset)==1 else UNKNOWN)
+    return {"模型":{m:{"旺衰":x[0],"任财":x[1]} for m,x in zip(("B1","B2","B3"),(b1,b2,b3))},
+            "B3可能旺衰":sorted(poss),"B3可能任财":sorted(capset),
+            "依据":"A L420/434/482/1855；原创共享承载、总需求与最大需求模型",
+            "限制":"数值是假说单位；不是实际气量；B3保守端点测试，未证明中间状态独立可达；未包含合化/司权"}
 
 
 def build_experiment(pillars, dayun=None, year=None):
@@ -927,6 +1026,8 @@ def build_experiment(pillars, dayun=None, year=None):
         integrated={m:integrate_goal(purposes[m],caps[m],dynamics[m]["目标存续"],dynamics[m]["P4"]) for m in purposes}
         degrees={m:killer_degree(chart,graph,worlds[m]) for m in purposes}
         degree_use={m:degree_routes(chart,graph,pred,worlds[m],degrees[m],caps[m]) for m in purposes}
+        access={m:{a:killer_degree(chart,graph,w) for a,w in control_access(chart,graph,worlds[m]).items()} for m in purposes}
+        burden={m:burden_experiment(chart,graph,worlds[m]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -935,7 +1036,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
