@@ -125,3 +125,43 @@ def local_route_projection(graph, old, new, inference):
                       "依据":"X3：唯一获局部证明的取用族同时匹配月令本气试选",
                       "全局成破":UNKNOWN,"喜忌":UNKNOWN}
     return result
+
+
+def build_experiment(pillars, dayun=None, year=None):
+    """Runnable four-pillar entry point; each phase is a new coexisting graph.
+
+    All outputs are experimental. Phase recomputation is not yet a dynamic law.
+    No source labels or strict verdicts are read by the experimental functions.
+    """
+    from . import paipan, shishen_profile, phase_effects, use_candidates, alternative_use
+    if len(pillars) != 4:
+        raise ValueError("expected four pillars")
+    chart=paipan.build_chart_from_pillars(pillars)
+    profile=shishen_profile.build_profile(chart)
+    phases=[(None,None)]
+    if dayun:
+        phases.append((dayun,None))
+    if year:
+        phases.append((dayun,year))
+    rows=[]
+    for dy,yr in phases:
+        graph=phase_effects.phase_graph(chart,profile,dy,yr)
+        pred=infer(chart,graph)
+        local=local_route_projection(graph,use_candidates.compare(graph),
+                                     alternative_use.inspect(graph),pred)
+        rows.append({"阶段":{"大运":dy,"流年":yr},
+                     "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
+                             "依据":"YH-A-001/002 与共享排盘"},
+                     "自主推演":pred,"局部取用":local,
+                     "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
+    return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
+
+if __name__=="__main__":
+    import argparse
+    import json
+    parser=argparse.ArgumentParser(description="R13 experimental four-pillar model")
+    parser.add_argument("pillars",nargs=4)
+    parser.add_argument("--dayun")
+    parser.add_argument("--year")
+    args=parser.parse_args()
+    print(json.dumps(build_experiment(args.pillars,args.dayun,args.year),ensure_ascii=False,indent=2))

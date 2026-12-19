@@ -23,3 +23,8 @@ class TestR13b(unittest.TestCase):
         for m in ("H1","H2","H3","H4"):
             self.assertEqual([x["财克印"][m] for x in r["阶段"]],
                              ["结构缺失","结构缺失","实验有效"])
+
+        from yuanhai.engine import experimental_r13 as exp
+        phases=exp.build_experiment("己卯 丁卯 丙辰 壬辰".split(),"癸亥","庚申")["阶段"]
+        self.assertEqual([p["自主推演"]["模型"]["H1"]["财克印"] for p in phases],
+                         ["结构缺失","结构缺失","实验有效"])
