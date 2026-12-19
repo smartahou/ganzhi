@@ -1939,6 +1939,70 @@ def use_guard_experiment(chart,graph,world,purpose,cap,adjudicated,mediation,int
             "限制":"L2只看正路径及承受，是刻意宽松对照；L3/L4强攻击代理不是原典已证充分损伤，未透/食神候选仍记录；不删除任何实际边。旧P7保留仅供比较；阶段风险不是充分破格。全局成破仍欠定"}
 
 
+
+# R13aa: group reserve competing with division, and independent stage damage.
+def reserve_guard_experiment(chart,graph,guard,adjudicated):
+    """L5: only old-unclashed complete seasonal wealth group.
+    L6: complete seasonal group may supply reserve despite natal clash.
+    L7: like L6, but no inherited positive judgment through an observed
+    stage damage/core-loss signal (abstention, not a global negative).
+    The group is structural evidence, not an asserted transformation.
+    """
+    from . import heju
+    dm=chart["day_master"]["element"]
+    wealth=relations.KE[dm]
+    month=chart["pillars"][1]["branch_element"]
+    base=guard["模型"]["L4"]
+    extra=[]
+    for pos in ("大运","流年"):
+        gz=next((n.get("phase_gz") for n in graph["载体"] if n["position"]==pos and n.get("phase_gz")),None)
+        if gz:extra.append(gz[1])
+    natal=heju.inspect_clash_scope(chart)
+    phase=heju.inspect_clash_scope(chart,extra)
+    ng={g["局"]:g for g in natal["会局竞争"] if g["五行"]==wealth}
+    pg={g["局"]:g for g in phase["会局竞争"] if g["五行"]==wealth}
+    full=month==wealth and bool(ng)
+    clean=full and any(g["旧无冲口径"] for g in ng.values())
+    # Compare occurrence-level clash pairs, not just a binary clash flag.
+    new_clashes=[]
+    for name,g in ng.items():
+        if name not in pg:continue
+        before={tuple(sorted(c["两载体"])) for c in g["冲对"]}
+        new_clashes.extend({"局":name,"冲":c["冲"],"两载体":c["两载体"]}
+            for c in pg[name]["冲对"] if tuple(sorted(c["两载体"])) not in before)
+    # Only a direct monthly wealth route rejected by peer competition.
+    # Do not rescue source loss, active or possible party-killer attack,
+    # weak capacity or a different goal.
+    candidates=[]
+    if guard["目标"]==["财"] and not adjudicated["特格竞争"] and len(adjudicated["P6竞争目的"])==1:
+        for row in guard["逐路线"]:
+            if row["族"]!="财" or row["正路径"] is not None or row["任财"]!="能任财" or not row["独立自根"]:continue
+            if row["限定支持"] or not row["强攻击未决代理"]:continue
+            if any(f["状态"]!="失效" and a["状态"]!="失效" for f,a in row["党杀链"]):continue
+            if row["源受制"]:continue
+            # The only remaining reason for rejection is the rooted
+            # exposed peer objection in the previous algorithm.
+            candidates.append(row["载体"])
+    stage_damage=guard["阶段风险"] or guard["原核心失效"]
+    def trial(group):
+        if base!=UNKNOWN:return base
+        return "财" if group and candidates and not new_clashes and not stage_damage else UNKNOWN
+    l5=trial(clean)
+    l6=trial(full)
+    l7=UNKNOWN if stage_damage else l6
+    # Support and impairment are separate truth coordinates; neither
+    # absence of support nor absence of a signal proves its negation.
+    evidence_damage=stage_damage or bool(new_clashes) or any(x["强攻击代理"] for x in guard["逐路线"])
+    support=(l6!=UNKNOWN)
+    pair=("支持与损伤风险并存" if support and evidence_damage else
+          "所检支持，损伤未证" if support else "损伤风险，支持未证" if evidence_damage else UNKNOWN)
+    return {"模型":{"L4":base,"L5":l5,"L6":l6,"L7":l7},
+            "财局":{"原局全字齐":full,"旧无冲":clean,"原局局":list(ng),"新增局冲":new_clashes},
+            "仅分财拒绝的候选":candidates,"阶段损伤风险":stage_damage,
+            "支持损伤双轴":pair,"全局成破":UNKNOWN,
+            "依据":"A L452 巳酉丑金局且能任财；A L418–482；原局冲不自动破局",
+            "限制":"L6为结构储备抗分夺假说，不能证明财未损；全字齐不是实际成局；新增冲只为风险；L7撤回正断不等于判破"}
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -1997,6 +2061,7 @@ def build_experiment(pillars, dayun=None, year=None):
         mediation_use={m:mediation_goal(chart,graph,purposes[m],mediation[m]) for m in purposes}
         adjudicated={m:purpose_adjudication(chart,graph,worlds[m],purposes[m],caps[m],mediation[m],wealth_dep[m],modes[m]) for m in purposes}
         use_guards={m:use_guard_experiment(chart,graph,worlds[m],purposes[m],caps[m],adjudicated[m],mediation[m],dynamics[m]["目标存续"]) for m in purposes}
+        reserve_guards={m:reserve_guard_experiment(chart,graph,use_guards[m],adjudicated[m]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -2005,7 +2070,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,"财局储备护用实验":reserve_guards,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
