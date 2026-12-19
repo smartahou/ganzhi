@@ -1,0 +1,298 @@
+{
+  "frozen_engine_ref": "7ab9f83599f95617dd8c2c2c2d8712f656066462",
+  "cases": [
+    {
+      "id": "R13AB-O1",
+      "pillars": [
+        "乙未",
+        "乙酉",
+        "甲子",
+        "丙寅"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-024/",
+      "line": 67,
+      "kind": "正官专篇范围",
+      "target": "官",
+      "note": "辛官；眉批L128明确官星",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-O2",
+      "pillars": [
+        "乙卯",
+        "戊子",
+        "丙子",
+        "庚寅"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-024/",
+      "line": 74,
+      "kind": "正官专篇范围",
+      "target": "官",
+      "note": "癸官",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-O3",
+      "pillars": [
+        "甲子",
+        "壬申",
+        "乙巳",
+        "戊寅"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-024/",
+      "line": 82,
+      "kind": "正官专篇范围",
+      "target": "官",
+      "note": "庚官",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-O4",
+      "pillars": [
+        "丁丑",
+        "壬寅",
+        "己巳",
+        "丙寅"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-024/",
+      "line": 90,
+      "kind": "正官专篇范围",
+      "target": "官",
+      "note": "甲官",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-O5",
+      "pillars": [
+        "乙卯",
+        "乙酉",
+        "甲辰",
+        "丙寅"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-024/",
+      "line": 98,
+      "kind": "正官专篇范围",
+      "target": "官",
+      "note": "辛官",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-O8",
+      "pillars": [
+        "癸未",
+        "乙卯",
+        "戊寅",
+        "壬子"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-024/",
+      "line": 122,
+      "kind": "正官专篇范围",
+      "target": "官",
+      "note": "乙官",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-O6",
+      "pillars": [
+        "乙酉",
+        "辛巳",
+        "辛未",
+        "戊子"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-024/",
+      "line": 106,
+      "kind": "异读对照",
+      "target": null,
+      "note": "列例标丁官，辛日丁为偏官；眉批另取六阴朝阳，不计正官标签",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-O7",
+      "pillars": [
+        "丁酉",
+        "丙午",
+        "壬寅",
+        "甲辰"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-024/",
+      "line": 114,
+      "kind": "正官专篇范围",
+      "target": "官",
+      "note": "辛印、己官；月本气丁财，月中己官非本气，单列",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-M1",
+      "pillars": [
+        "甲戌",
+        "丁卯",
+        "壬寅",
+        "甲辰"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "line": 444,
+      "kind": "明确取格",
+      "target": "财",
+      "note": "注释明确伤官用财格",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-M2",
+      "pillars": [
+        "己酉",
+        "庚午",
+        "己卯",
+        "乙丑"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "line": 597,
+      "kind": "无财明确负条件",
+      "target": null,
+      "note": "注释以无财为不遂原因；不是全部用途否定",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-M3",
+      "pillars": [
+        "戊寅",
+        "丙辰",
+        "戊申",
+        "丙申"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v3-048/",
+      "line": 612,
+      "kind": "食神受制语境",
+      "target": null,
+      "note": "注释两丙枭夺食；时干不合五鼠遁疑文，保留",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-X1",
+      "pillars": [
+        "己未",
+        "壬申",
+        "戊子",
+        "庚申"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "line": 109,
+      "kind": "食神专篇范围",
+      "target": "食神",
+      "note": "时食神专旺例；非明示唯一主用",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-X2",
+      "pillars": [
+        "丙子",
+        "己亥",
+        "戊辰",
+        "庚申"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "line": 113,
+      "kind": "食神专篇受扰",
+      "target": null,
+      "note": "丙透坏食神贵气，后甲辰用神入墓；原断未言财不能任",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-X3",
+      "pillars": [
+        "丙子",
+        "己亥",
+        "戊辰",
+        "庚申"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "line": 113,
+      "kind": "阶段入墓",
+      "target": null,
+      "note": "甲辰运用神入墓；不从死亡事项反推实际吉凶",
+      "dayun": "甲辰",
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-X4",
+      "pillars": [
+        "甲寅",
+        "甲戌",
+        "辛卯",
+        "戊子"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "line": 260,
+      "kind": "明确破印",
+      "target": null,
+      "note": "东方运贪财破印，精确运柱未给",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    },
+    {
+      "id": "R13AB-X5",
+      "pillars": [
+        "壬申",
+        "辛亥",
+        "己巳",
+        "丙寅"
+      ],
+      "source": "https://changxianyi.com/guji/yuanhai/wz-five-20260915/v2-001/",
+      "line": 98,
+      "kind": "财官印共现语境",
+      "target": null,
+      "note": "四孟凶局，先荣后辱；非三者共同主用或全局否格",
+      "dayun": null,
+      "year": null,
+      "layer": "电子整理本，原文与注释分层，未核影印"
+    }
+  ],
+  "variants": [
+    {
+      "id": "V1",
+      "fixed": "A L323 附近：身弱逢财运发福",
+      "readings": [
+        {
+          "reading": "身若",
+          "url": "https://www.shidianguji.com/zh/book/NGJ892411999032112149610/chapter/1mjq1695jytde"
+        },
+        {
+          "reading": "身若",
+          "url": "https://www.shidianguji.com/zh/book/SDZJ0626/chapter/1lctut1kn9cti"
+        },
+        {
+          "reading": "身若",
+          "url": "https://www.shidianguji.com/zh/book/NGJ8922642210287/chapter/1lnh0qpidcm57"
+        }
+      ],
+      "decision": "保留原底本，若优先校勘候选；不得依据弱字扩大财运适用范围；未核影印，不计三个独立文本系。"
+    }
+  ]
+}
