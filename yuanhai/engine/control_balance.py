@@ -74,3 +74,26 @@ def inspect(graph, scope):
             "条件转换示例": [compare(s, change="增强", fixed_context=True) for s in STATES],
             "全局制伏裁决": "欠定",
             "限制": "原局、当前大运、流年不自动视为前后时序；净制伏变化及固定条件均须独立证明。"}
+
+
+def repeated_control_text(*, killer_count=None, effective_control_count=None, control_luck=None, control_in_place=None):
+    """Strict conditional extraction of A L543 and L547, not a chart verdict.
+
+    Counts refer to independently established actual units, not potential
+    edges. L543 and L547 are retained side by side; no priority is invented.
+    """
+    for v in (killer_count,effective_control_count):
+        if v is not None and (type(v) is not int or v<0):
+            raise ValueError("counts must be nonnegative integers or None")
+    for v in (control_luck,control_in_place):
+        if v is not None and type(v) is not bool:
+            raise ValueError("predicates must be boolean or None")
+    def match(conditions):
+        return "前提不满足" if False in conditions else "条件支持" if all(v is True for v in conditions) else "欠定"
+    a=match([control_in_place,control_luck])
+    b=match([None if killer_count is None else killer_count==1,
+             None if effective_control_count is None else effective_control_count in (2,3),control_luck])
+    return {"L543":{"状态":a,"文本结论":"大贵（历史原断）"},
+            "L547":{"状态":b,"文本结论":"反不作福（历史原断）"},
+            "竞争":a==b=="条件支持","实际轻重":"欠定","实际吉凶":"欠定",
+            "限制":"不得将得位等同得宜；一杀、实际二三制、行制伏运均须独立证实；两段若共满足不擅定优先。"}

@@ -805,6 +805,90 @@ def integrate_goal(purpose,cap4,integrity,reselection):
             "限制":"仍为已见构造的实验端点，不是全局裁决或现实预测"}
 
 
+
+# R13j: a shared control budget, not one full resource copy per edge.
+DEGREE_MODELS=("Q1","Q2","Q3")
+# Fixed a priori sensitivity grid, not fitted to classical outcomes.
+DEGREE_GRID=tuple((hidden,season,feed,lower,upper) for hidden in (0.25,0.5,1.0)
+                  for season in (1.0,1.5,2.0) for feed in (0.0,0.5)
+                  for lower,upper in ((0.5,2.0),(0.75,1.5)))
+def degree_bin(ratio,lower,upper):
+    if ratio==0: return "无有效制伏"
+    if ratio<lower: return "有制但不足"
+    if ratio>upper: return "太过"
+    return "得宜"
+
+def killer_degree(chart,graph,world):
+    """Q1 occurrence-count baseline, Q2 seasonal/feed weighted ratio,
+    Q3 robust agreement across 36 predeclared settings + unknown-edge bounds.
+    Shared controllers and feeding sources are counted once, not once per edge.
+    Both quantities are hypothesis units, never actual qi measurement.
+    """
+    ns={n["id"]:n for n in graph["载体"]}
+    state={tuple(a["边"]):a["状态"] for a in world["边假设"]}
+    es=graph["潜在关系"]
+    ks={i for i,n in ns.items() if n["十神"]=="偏官"}
+    if not ks:
+        return {"适用":False,"模型":{m:"不适用" for m in DEGREE_MODELS},"逐杀投影":{}}
+    month=chart["pillars"][1]["branch_element"]
+    def ids(t,possible):
+        return {e["源"] for e in es if e["关系"]==t and e["目标"] in ks and
+                (state.get((e["源"],e["目标"],t),UNKNOWN) in ("有效",UNKNOWN) if possible else
+                 state.get((e["源"],e["目标"],t))=="有效")}
+    cmin,cmax=ids("食伤制杀",False),ids("食伤制杀",True)
+    fmin,fmax=ids("财生杀",False),ids("财生杀",True)
+    def mass(i,hidden,season):
+        n=ns[i]; e=element(n)
+        v=1.0 if anchor(n) else hidden
+        return v*(season if e==month else (1+(season-1)/2) if relations.SHENG[month]==e else 1)
+    def ratio(cs,fs,hidden,season,feed):
+        m=lambda ss:sum(mass(i,hidden,season) for i in ss)
+        return m(cs)/(m(ks)+feed*m(fs))
+    q1=degree_bin(len(cmin)/len(ks),0.5,2.0) if cmin==cmax else UNKNOWN
+    q2=degree_bin(ratio(cmin,fmin,0.5,1.5,0.5),0.5,2.0) if cmin==cmax and fmin==fmax else UNKNOWN
+    ranges=[]; bins=set()
+    for hidden,season,feed,lo,hi in DEGREE_GRID:
+        low=ratio(cmin,fmax,hidden,season,feed)
+        high=ratio(cmax,fmin,hidden,season,feed)
+        ranges.append((low,high))
+        # Map a continuous interval to every touched ordinal bin.
+        for x in (low,high):
+            bins.add(degree_bin(x,lo,hi))
+        if low==0<high: bins.add("有制但不足")
+        if high>=lo and low<=hi: bins.add("得宜")
+    q3=next(iter(bins)) if len(bins)==1 else UNKNOWN
+    models={"Q1":q1,"Q2":q2,"Q3":q3}
+    # Experimental allocation convention: proportional target capacity.
+    # A pooled value is NEVER a strict per-killer inference. Positive
+    # allocation requires direct active control for the particular carrier.
+    per={}
+    for m,v in models.items():
+        per[m]={i:v for i in sorted(ks) if v not in (UNKNOWN,"无有效制伏") and any(
+             e["目标"]==i and e["关系"]=="食伤制杀" and state.get((e["源"],i,e["关系"]))=="有效" for e in es)}
+    return {"适用":True,"模型":models,"逐杀投影":per,"杀载体数":len(ks),
+            "确定制神数":len(cmin),"可能制神数":len(cmax),"确定生杀源数":len(fmin),"可能生杀源数":len(fmax),
+            "Q3比例区间":[min(x[0] for x in ranges),max(x[1] for x in ranges)],"Q3可能程度":sorted(bins),
+            "参数组合":len(DEGREE_GRID),"依据":"A L543/547/588/594；原创无重复资源配额与区间敏感性",
+            "限制":"Q1/Q2任意未拟合阈值为对照；Q3只在设定参数族内稳健；食伤克制不含合杀/化杀/刃；比例非全局成破"}
+
+def degree_routes(chart,graph,pred,world,degree,capacity):
+    """Pass new experimental predicates to the existing conditional checker.
+    Isolate adequacy contribution from independently estimated wealth capacity.
+    """
+    from . import use_candidates
+    strength={"实验旺":"身旺","实验弱":"身弱"}.get(body_from_world(graph,world)["结果"])
+    cap=capacity["结果"]
+    cap=cap if cap in ("能任财","不能任财") else None
+    def run(adequacy=None,wealth=None):
+        return use_candidates.compare(graph,strength=strength,assumptions=world["边假设"],
+                                      adequacy=adequacy,wealth_capacity=wealth)["六格路线汇总"]
+    baseline=run()
+    out={"原路线":baseline,"任财传入":run(wealth=cap)}
+    for m in DEGREE_MODELS:
+        out[m]=run(degree.get("逐杀投影",{}).get(m),cap)
+    return out
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -841,6 +925,8 @@ def build_experiment(pillars, dayun=None, year=None):
         dynamics={m:{"C4":caps[m],"目标存续":goal_integrity(natal[0],natal[1][m],natal[2][m],graph,worlds[m]),
                      "P4":reselect_purpose(natal[2][m],graph,purposes[m],caps[m])} for m in purposes}
         integrated={m:integrate_goal(purposes[m],caps[m],dynamics[m]["目标存续"],dynamics[m]["P4"]) for m in purposes}
+        degrees={m:killer_degree(chart,graph,worlds[m]) for m in purposes}
+        degree_use={m:degree_routes(chart,graph,pred,worlds[m],degrees[m],caps[m]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -849,7 +935,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
