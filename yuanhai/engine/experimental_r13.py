@@ -1587,6 +1587,64 @@ def wealth_dependence(chart,graph,world,wealth,killer_mode=None):
              "透食伤生财边数":len(output),"财势入口":entry,"承受":ev["C4"]},
             "限制":"W4合而失独立依托与W6生财主势是竞争假说；W5不从配对推出印失效；不能任财且透比劫的受阻是试断，非历史事项"}
 
+
+# R13u: exact recipient continuation rather than element-pool closure.
+def wealth_pressure_chain(chart,graph,world):
+    """Z1 original H11/H13; Z2 one-hop continuation of seasonal wealth
+    reaching a specific unanchored officer/killer; Z3 withhold the newly
+    proposed continuation if a remedy may act on that recipient.
+    Does not activate other outgoing functions or recursively close the graph.
+    """
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    original={tuple(a["边"]):a["状态"] for a in world["边假设"]}
+    month=chart["pillars"][1]["branch_element"]
+    dm=chart["day_master"]["element"]
+    wealth=relations.KE[dm]
+    anchor_elements={element(n) for n in ns.values() if anchor(n)}
+    feeds={"财生杀":"杀攻身","财生官":"官克身"}
+    controls={"杀攻身":{"食伤制杀","合杀"},"官克身":{"伤官伤官星","食神克官候选"}}
+    def key(e):return (e["源"],e["目标"],e["关系"])
+    def active(e,st):return st.get(key(e))=="有效"
+    # The feed must itself be effective, not merely a potential incoming edge.
+    nominated={}
+    if month==wealth:
+        for f in es:
+            if f["关系"] not in feeds or not active(f,original):continue
+            if element(ns[f["目标"]]) in anchor_elements:continue
+            for a in es:
+                if a["源"]==f["目标"] and a["关系"]==feeds[f["关系"]] and original.get(key(a))=="失效":
+                    nominated.setdefault(key(a),[]).append(key(f))
+    a3={tuple(a["边"]):a["状态"] for a in control_access(chart,graph,world)["A3"]["边假设"]}
+    pairs={tuple(a["边"]):a["状态"] for a in combination_worlds(graph)["J2"]["边假设"]}
+    def possible_control(k):
+        for a in es:
+            if a["目标"]!=k[0] or a["关系"] not in controls[k[2]]:continue
+            st=pairs if a["关系"]=="合杀" else a3
+            if st.get(key(a),UNKNOWN)!="失效":return True
+        return False
+    worlds={}
+    for name in ("Z1","Z2","Z3"):
+        st=dict(original);changed=[]
+        if name!="Z1":
+            for k,ff in nominated.items():
+                v=UNKNOWN if name=="Z3" and possible_control(k) else "有效"
+                st[k]=v
+                changed.append({"续接":list(k),"前段":[list(f) for f in ff],"状态":v})
+        paths=[]
+        for f in es:
+            if f["关系"] not in feeds or not active(f,st):continue
+            for a in es:
+                if a["源"]==f["目标"] and a["关系"]==feeds[f["关系"]] and active(a,st):
+                    paths.append([list(key(f)),list(key(a))])
+        assumptions=[{"边":list(k),"状态":v,"理由":name+" 财生官杀限定续接实验"} for k,v in sorted(st.items()) if v!=UNKNOWN]
+        worlds[name]={"边假设":assumptions,"实际链假说":paths,"新增续接":changed,
+                      "杀攻身链数":sum(p[1][2]=="杀攻身" for p in paths),
+                      "官克身链数":sum(p[1][2]=="官克身" for p in paths)}
+    return {"模型":worlds,"依据":"固定A L456 财旺生鬼败克身、L1022财生杀攻身；仅当令财与同一受生对象续接",
+            "限制":"Z2/Z3是接入假说；不复活明确被克功能、不递归、不将有攻身链等同身弱或凶；Z3未决制化不判完全失效"}
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -1640,6 +1698,7 @@ def build_experiment(pillars, dayun=None, year=None):
         phase_following={m:follow_phase(chart,graph,worlds[m],natal_modes[m],modes[m]) for m in purposes}
         wealth={m:wealth_modes(chart,graph,worlds[m],purposes[m],caps[m],modes[m]) for m in purposes}
         wealth_dep={m:wealth_dependence(chart,graph,worlds[m],wealth[m],modes[m]) for m in purposes}
+        pressure_chain={m:wealth_pressure_chain(chart,graph,worlds[m]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -1648,7 +1707,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
