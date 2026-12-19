@@ -988,6 +988,108 @@ def burden_experiment(chart,graph,world):
             "限制":"数值是假说单位；不是实际气量；B3保守端点测试，未证明中间状态独立可达；未包含合化/司权"}
 
 
+
+# R13l: exact matching competition, distinct from quantitative 制伏.
+COMBINATION_MODELS=("J1","J2","J3")
+def matching_size(edges):
+    """Cardinality of a maximum matching in a small five-combination graph.
+    General undirected matching by exact vertex recursion; four natal stems
+    plus at most two phase stems and existing scoped hidden carriers.
+    No graph-order tie breaker is used as a prediction.
+    """
+    from functools import lru_cache
+    from collections import defaultdict
+    adj=defaultdict(set)
+    for a,b in edges:
+        if a==b:raise ValueError("self pair")
+        adj[a].add(b);adj[b].add(a)
+    @lru_cache(None)
+    def f(vs):
+        if not vs:return 0
+        a=min(vs);remaining=vs-{a}
+        return max([f(remaining)]+[1+f(remaining-{b}) for b in adj[a]&remaining])
+    return f(frozenset(adj))
+
+def matching_status(edges):
+    pairs={tuple(sorted(e)) for e in edges}
+    optimum=matching_size(pairs)
+    out={}
+    for a,b in sorted(pairs):
+        p=(a,b)
+        forced=matching_size(pairs-{p})<optimum
+        possible=1+matching_size({e for e in pairs if a not in e and b not in e})==optimum
+        out[p]="有效" if forced else UNKNOWN if possible else "失效"
+    return optimum,out
+
+def combination_worlds(graph):
+    """J1 every scoped combination active; J2 exclusive maximum matching
+    among scoped 合杀; J3 competition with all visible five-combinations.
+    All three are strong counterfactual models, not classical facts.
+    Pair state is independent of attack, transformation and useful function.
+    """
+    from itertools import combinations
+    ns={n["id"]:n for n in graph["载体"]}
+    edges=[e for e in graph["潜在关系"] if e["关系"]=="合杀"]
+    pairs={tuple(sorted((e["源"],e["目标"]))) for e in edges}
+    visible=[n for n in ns.values() if n["where"]=="stem"]
+    legal={frozenset(s) for s in ("甲己","乙庚","丙辛","丁壬","戊癸")}
+    all_pairs=pairs|{tuple(sorted((a["id"],b["id"]))) for a,b in combinations(visible,2)
+                     if frozenset((a["stem"],b["stem"])) in legal}
+    results={}
+    for m,ps in (("J1",pairs),("J2",pairs),("J3",all_pairs)):
+        size,states=matching_status(ps)
+        if m=="J1":states={p:"有效" for p in ps}
+        claims=[]
+        for e in edges:
+            key=tuple(sorted((e["源"],e["目标"])))
+            v=states[key]
+            if v!=UNKNOWN:
+                claims.append({"边":[e["源"],e["目标"],"合杀"],"状态":v,
+                               "理由":m+" 实验配对假说"})
+        results[m]={"边假设":claims,"所有配对":[list(p) for p in sorted(ps)],
+                    "配对状态":[{"载体":list(p),"状态":v} for p,v in sorted(states.items())],
+                    "最大配对数":size,"合杀候选数":len(edges),
+                    "有效合杀数":sum(a["状态"]=="有效" for a in claims),
+                    "未决合杀数":len(edges)-len(claims),
+                    "限制":"最大匹配偏好是原创强假说；配对不推出合化、攻身消失或全局成格"}
+    return results
+
+def combination_claim(world,edges,mode):
+    """Post-hoc existential claim across all maximum matchings, not merely
+    any one arbitrarily selected optimal assignment."""
+    ps={tuple(p) for p in world["所有配对"]}
+    wanted={tuple(sorted(e[:2])) for e in edges}
+    if not wanted or not wanted<=ps:raise ValueError("invalid claim")
+    if mode=="J1":return "蕴含"
+    if matching_size(ps-wanted)<world["最大配对数"]:return "蕴含"
+    states={tuple(x["载体"]):x["状态"] for x in world["配对状态"]}
+    return "仅相容" if any(states[p]!="失效" for p in wanted) else "冲突"
+
+def combination_routes(chart,graph,worlds,base_world):
+    """Do not auto-negate all killer attacks.
+    Only apply P026 to an actually predicted named pair, as an optional
+    extra strong reading. Use X1/X6 body hypotheses only when available.
+    """
+    from . import effect_implications,use_candidates
+    r={}
+    base=[a for a in base_world["边假设"] if a["边"][2]!="合杀"]
+    for m,w in worlds.items():
+        yes={tuple(a["边"]) for a in w["边假设"] if a["状态"]=="有效"}
+        implied={tuple(x["后件"]) for x in effect_implications.inspect(graph)
+                 if x["规则"]=="P026" and tuple(x["前件"]) in yes}
+        both=base+w["边假设"]
+        opt=[a for a in both if tuple(a["边"]) not in implied]+[
+            {"边":list(k),"状态":"失效","理由":"P026限定强读实验"} for k in sorted(implied)]
+        strength={"实验旺":"身旺","实验弱":"身弱"}.get(body_from_world(graph,base_world)["结果"])
+        def run(a):
+            rows=use_candidates.compare(graph,strength=strength,assumptions=a)
+            return {"杀族路线":rows["六格路线汇总"]["杀"],
+                    "合杀路线成立":sum(t["状态"]=="所检条件满足" and t["方案"]=="身旺合杀且该杀不攻身"
+                       for x in rows["逐载体比较"] for t in x["所检路线"])}
+        r[m]={"仅合":run(both),"P026强读":run(opt),"限定阻断边":[list(k) for k in sorted(implied)]}
+    return r
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -1028,6 +1130,8 @@ def build_experiment(pillars, dayun=None, year=None):
         degree_use={m:degree_routes(chart,graph,pred,worlds[m],degrees[m],caps[m]) for m in purposes}
         access={m:{a:killer_degree(chart,graph,w) for a,w in control_access(chart,graph,worlds[m]).items()} for m in purposes}
         burden={m:burden_experiment(chart,graph,worlds[m]) for m in purposes}
+        combos=combination_worlds(graph)
+        combo_routes=combination_routes(chart,graph,combos,worlds["H11"])
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -1036,7 +1140,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
