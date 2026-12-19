@@ -2216,10 +2216,92 @@ def selective_soft_worlds(graph,h11,h13):
     out={"H13":h13}
     for m in ("H14","H15"):
         restored=[x["边"] for x in rows if x[m]]
+        funcs={tuple(k[:1]+k[2:]) for k in restored}
         out[m]={**h13,"边假设":[*h13["边假设"],*[{"边":k,"状态":"有效","理由":m+" 独立锚/非递归供给竞争"} for k in restored]],
+                "有效功能":sorted([*h13["有效功能"],*[list(f) for f in funcs]]),
+                "功能受扰未决":[f for f in h13["功能受扰未决"] if tuple(f) not in funcs],
                 "恢复边":restored,
                 "限制":"仅财生官、官生印的软未决竞争；不覆盖其他功能，不证明充分护官"}
     return {"世界":out,"逐软未决":rows,"依据":"固定A L434/446/493/1870；原创载体独立锚与补给假说"}
+
+
+# R13af: authority as an independent function, not mandatory generation.
+def direct_officer_experiment(chart,graph,world,officer_food,prior,adjudicated):
+    """O4 strict direct gate; O5 risk-tolerant principal monthly officer;
+    O6 admits independently anchored secondary monthly officer; O7 permits
+    all monthly officers and a weaker combined reserve proxy. O7 is a
+    deliberately broad competitor, not a claim of actual capacity.
+    """
+    from . import use_candidates
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    states={tuple(a["边"]):a["状态"] for a in world["边假设"]}
+    def key(e):return (e["源"],e["目标"],e["关系"])
+    def state(e):return states.get(key(e),UNKNOWN)
+    def active(e):return state(e)=="有效"
+    dm=chart["day_master"]["element"]
+    roots={element(n) for n in ns.values() if n["where"]=="hidden" and n["qi"]=="本气"}
+    allroots={element(n) for n in ns.values() if n["where"]=="hidden"}
+    exact={n["stem"] for n in ns.values() if anchor(n)}
+    cap=officer_food["官容量代理"]
+    reserve=cap["自根"] or cap["完整印"]>0
+    # Actual rooted print may still be subject to attack. This deliberately
+    # permissive proxy is kept apart from a clean reserve.
+    rooted_prints=[e for e in es if e["关系"]=="印生身" and active(e) and
+                   element(ns[e["源"]]) in roots]
+    mixed=dm in allroots and bool(rooted_prints)
+    damage=[e for e in es if e["关系"]=="财克印" and active(e) and
+            e["目标"] in {p["源"] for p in rooted_prints}]
+    rows=[]
+    bystable={tuple(n["稳定标识"]):n for n in ns.values()}
+    for row in officer_food["官路线"]:
+        n=bystable[tuple(row["官"])];i=n["id"]
+        direct=[e for e in es if e["源"]==i and e["关系"]=="官克身" and active(e)]
+        intact=not row["强未护攻击"] and not cap["透杀可能"] and not cap["阶段新增月冲"]
+        strict=intact and not row["未护攻击"] and not cap["可能杀攻"] and not cap["原月支冲"]
+        qualified=bool(direct)
+        o4=qualified and row["本气"] and reserve and strict
+        o5=qualified and row["本气"] and reserve and intact
+        o6=qualified and (row["本气"] or n["stem"] in exact) and reserve and intact
+        o7=qualified and (reserve or mixed) and intact
+        rows.append({"官":row["官"],"直接官作用":[list(key(e)) for e in direct],
+                     "同干锚":n["stem"] in exact,"直接守卫":intact,"全守卫":strict,
+                     "支持":{"O4":o4,"O5":o5,"O6":o6,"O7":o7},
+                     "仍有官伤风险":bool(row["未护攻击"]),"另有杀压力":bool(cap["可能杀攻"]),
+                     "原局月冲风险":cap["原月支冲"]})
+    models={k:"官" if any(x["支持"][k] for x in rows) else UNKNOWN for k in ("O4","O5","O6","O7")}
+    # Six-yin special mode has explicit scope variants. A text objection
+    # to one mode does not negate the presence of ordinary monthly officer.
+    hour=chart["pillars"][3]["ganzhi"]
+    entry=chart["day_master"]["stem"]=="辛" and hour=="戊子"
+    bs=[p["branch"] for p in chart["pillars"]]
+    objections=[]
+    if entry:
+        if any(z in "午未" for z in bs):objections.append("午未")
+        if bs.count("子")>1:objections.append("子多")
+        if any(p["stem"] in "丙丁" for p in chart["pillars"]):objections.append("丙丁透")
+    seasonal=entry and bs[1] in "辰戌丑未"
+    special={"入口":entry,"字面异议":objections,"季月印读":seasonal,
+             "S1":"朝阳条件候选" if entry and not objections and not seasonal else UNKNOWN,
+             "S2":"朝阳读法待辨" if entry and not seasonal else UNKNOWN,
+             "依据":"A L1427、1567、1782、2291；季月只作印看为独立异读"}
+    old=prior["模型"]["L12"]
+    def choose(k,broad=False):
+        if models[k]==UNKNOWN:return old
+        if len(adjudicated["P6竞争目的"])>1 or adjudicated["特格竞争"]:return old
+        if officer_food["食神专旺"]["模型"]["FD3"]!=UNKNOWN:return old
+        if old not in (UNKNOWN,"官","印官"):return UNKNOWN
+        if broad and special["S2"]!=UNKNOWN:return UNKNOWN
+        if not broad and special["S1"]!=UNKNOWN:return UNKNOWN
+        return "印官" if old=="印官" else "官"
+    return {"官直接路线":rows,"官竞争":models,"承载":{"旧独立储备":reserve,"全藏自根":dm in allroots,
+              "组合储备试验":mixed,"有根印生身":[list(key(e)) for e in rooted_prints],
+              "印受扰":[list(key(e)) for e in damage]},"六阴朝阳竞争":special,
+            "模型":{"L12":old,"L14":choose("O5"),"L15":choose("O6",True),"L16":choose("O7",True)},
+            "原文条件":use_candidates.direct_officer_conditions(monthly_officer=bool(rows)),
+            "实际全局成破":UNKNOWN,"实际主用":UNKNOWN,
+            "依据":"A L491/513–517、1427/1567/1782/2291；直接官用及组合储备是实验推导",
+            "限制":"O4–7直接作用不是官为福的证明；O7允许有根印受扰及次藏自根，仅竞争对照。L14–16不推全局吉凶；朝阳字面候选不是实际成格"}
 
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
@@ -2284,6 +2366,7 @@ def build_experiment(pillars, dayun=None, year=None):
         frames={m:transformed_use_experiment(chart,graph,worlds[m],purposes[m],caps[m],adjudicated[m],officer_food[m]) for m in purposes}
         selective=selective_soft_worlds(graph,worlds["H11"],worlds["H13"])
         selective_officer={m:officer_food_experiment(chart,graph,w,purposes["H13"],mediation["H13"],adjudicated["H13"],reserve_guards["H13"]) for m,w in selective["世界"].items()}
+        direct_officer={m:direct_officer_experiment(chart,graph,w,officer_food[m] if m=="H11" else selective_officer[m],frames["H11" if m=="H11" else "H13"],adjudicated["H11" if m=="H11" else "H13"]) for m,w in {"H11":worlds["H11"],**selective["世界"]}.items()}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -2292,7 +2375,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,"财局储备护用实验":reserve_guards,"官食主用竞争":officer_food,"化象坐标取用竞争":frames,"限定软干扰实验":selective,"限定软干扰官用":selective_officer,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,"财局储备护用实验":reserve_guards,"官食主用竞争":officer_food,"化象坐标取用竞争":frames,"限定软干扰实验":selective,"限定软干扰官用":selective_officer,"直接官用竞争":direct_officer,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 

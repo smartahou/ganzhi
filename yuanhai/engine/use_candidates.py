@@ -268,3 +268,20 @@ def officer_food_conditions(*, monthly_officer=None, officer_source=None, body_c
             "实际全局成破":"欠定","实际用神":"欠定",
             "依据":"M 卷二正官论、内十八格正官格；喜忌篇庚申时逢戊日；固定A L1870",
             "限制":"条件支持非自主证明；月内官与正气司权分开；专旺不自动推出独占主用"}
+
+
+def direct_officer_conditions(*, monthly_officer=None, officer_has_place=None, body_not_weak=None,
+                              sufficient_damage=None, mixed_killer_resolved=None,
+                              wealth_generation=None):
+    """A L491/513–517 and 1870: distinguish officer qualification,
+    independently established body capacity and the optional wealth route.
+    A direct-office reading is not a proof that 财 is unnecessary in all cases.
+    """
+    vals=(monthly_officer,officer_has_place,body_not_weak,sufficient_damage,mixed_killer_resolved,wealth_generation)
+    if any(v is not None and type(v) is not bool for v in vals):raise ValueError("expected bool or None")
+    clean=None if sufficient_damage is None else not sufficient_damage
+    def match(*a):return "前提不符" if False in a else "条件支持" if all(v is True for v in a) else "欠定"
+    return {"月官直接条件":match(monthly_officer,officer_has_place,body_not_weak,clean,mixed_killer_resolved),
+            "财生官另断":wealth_generation,"实际官用":"欠定","全局成破":"欠定",
+            "依据":"固定A L491、513–517、1870",
+            "限制":"不由官在月即推出得地或身不弱；财生官并非此段字面唯一前提；官用竞争另证"}
