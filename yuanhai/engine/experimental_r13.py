@@ -1833,6 +1833,112 @@ def purpose_adjudication(chart,graph,world,purpose,cap,mediation,wealth_dep,kill
             "限制":"月令本气不是实证司权；财得时代理、局部路线及特格均实验；P7为明确可反驳的限定主用试断，非全局验收；依赖不是唯一用神"}
 
 
+
+# R13y: compare route occurrence with sufficient impairment; do not modify
+# the previously frozen actual-edge worlds or strict intact-route tests.
+def use_guard_experiment(chart,graph,world,purpose,cap,adjudicated,mediation,integrity=None):
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    states={tuple(a["边"]):a["状态"] for a in world["边假设"]}
+    def key(e):return (e["源"],e["目标"],e["关系"])
+    def state(e):return states.get(key(e),UNKNOWN)
+    def active(e):return state(e)=="有效"
+    def record(e):return {"边":list(key(e)),"状态":state(e),"源":ns[e["源"]]["稳定标识"]}
+    def roots(n):
+        return any(x["where"]=="hidden" and x["qi"]=="本气" and element(x)==element(n)
+                   for x in ns.values())
+    def exposed_rooted(e):
+        n=ns[e["源"]]
+        return n["where"]=="stem" and roots(n)
+    def possible(e):return state(e)!="失效"
+    target=adjudicated["P5月令目的"]
+    body=next(n["id"] for n in ns.values() if n["十神"]=="日主")
+    dm=chart["day_master"]["element"]
+    self_reserve=any(n["position"] in ("年","月","日","时") and n["where"]=="hidden"
+                      and n["qi"]=="本气" and element(n)==dm for n in ns.values())
+    month=purpose["月令本气族"]
+    old=adjudicated["P7实验主用"]
+    special=adjudicated["特格竞争"]
+    rival=len(adjudicated["P6竞争目的"])>1
+    # A positive route may be examined even if an opponent is effective;
+    # exact source and recipient are kept, no hidden attack deleted.
+    rows=[]
+    if target==["财"]:
+        month_output=bool({month,purpose["月干族"]}&{"食神","伤官"})
+        for i,n in ns.items():
+            if n["十神"] not in W:continue
+            gen=[e for e in es if e["目标"]==i and e["关系"] in ("食神生财","伤官生财") and
+                 (ns[e["源"]]["position"]=="月" or month in ("食神","伤官") and ns[e["源"]]["position"] in ("年","时") and ns[e["源"]]["where"]=="stem")]
+            timely=month=="财" and n["position"]=="月" and n["where"]=="hidden" and n["qi"]=="本气"
+            peer=[e for e in es if e["目标"]==i and e["关系"]=="比劫分财"]
+            feed=[e for e in es if e["源"]==i and e["关系"]=="财生杀"]
+            attacks=[(f,a) for f in feed for a in es if a["源"]==f["目标"] and a["目标"]==body and a["关系"]=="杀攻身"]
+            # Independent reserve is a contextual premise, not an edge
+            # negation. An exposed rooted peer is a stronger objection.
+            strong_peer=any(active(e) and exposed_rooted(e) for e in peer)
+            possible_strong_peer=any(possible(e) and exposed_rooted(e) for e in peer)
+            pressure=any(active(f) and active(a) for f,a in attacks)
+            possible_pressure=any(possible(f) and possible(a) for f,a in attacks)
+            for g in ([e for e in gen if active(e)] if month_output else ([None] if timely else [])):
+                source_harms=[] if g is None else [e for e in es if e["目标"]==g["源"] and
+                        e["关系"] in ("偏印夺食","印制伤官")]
+                # Do not mistake an active hidden peer for a demonstrated
+                # sufficient loss; do not excuse an independent exposed
+                # threat or an active wealth-to-killer attack.
+                severe=strong_peer or pressure or any(active(e) and exposed_rooted(e) for e in source_harms)
+                unresolved=possible_strong_peer or possible_pressure or any(possible(e) and exposed_rooted(e) for e in source_harms)
+                qualified=(self_reserve and cap["结果"]=="能任财" and not severe and not unresolved)
+                rows.append({"族":"财","载体":n["稳定标识"],"正路径":None if g is None else list(key(g)),
+                             "任财":cap["结果"],"独立自根":self_reserve,"比劫":[record(e) for e in peer],
+                             "源受制":[record(e) for e in source_harms],"党杀链":[[record(f),record(a)] for f,a in attacks],
+                             "强攻击代理":severe,"强攻击未决代理":unresolved,"限定支持":qualified,
+                             "功能发生":True})
+    elif "印" in target:
+        # Joint officer-print purpose: exact same monthly print. Food
+        # candidate is not the explicit 伤官 predicate in A L1870.
+        for row in mediation["逐官杀"]:
+            if row["攻身边"][2]!="官克身" or set(target)!={"印","官"}:continue
+            i=row["攻身边"][0]
+            harms=[e for e in es if e["目标"]==i and e["关系"] in ("伤官伤官星","食神克官候选")]
+            for p in row["印路径"]:
+                a,b=p["边"]
+                if ns[a[1]]["position"]!="月" or ns[a[1]]["where"]!="hidden":continue
+                if p["状态"]!="所检完整":continue
+                observations=[]
+                for harm in harms:
+                    protect=[e for e in es if e["源"]==a[1] and e["目标"]==harm["源"] and e["关系"]=="印制伤官"]
+                    protected=any(active(e) for e in protect)
+                    # A L1870 specifically concerns 伤官. The food
+                    # candidate remains recorded, not treated as proven
+                    # sufficient damage unless independently supported.
+                    severe=harm["关系"]=="伤官伤官星" and active(harm) and not protected and exposed_rooted(harm)
+                    unresolved=harm["关系"]=="伤官伤官星" and possible(harm) and not protected and exposed_rooted(harm)
+                    observations.append({"攻击":record(harm),"同印救应":[record(e) for e in protect],
+                                         "有救应假说":protected,"强攻击代理":severe,"强攻击未决代理":unresolved})
+                rows.append({"族":"印官","载体":ns[i]["稳定标识"],"正路径":p["边"],"官伤审查":observations,
+                             "强攻击代理":any(x["强攻击代理"] for x in observations),
+                             "强攻击未决代理":any(x["强攻击未决代理"] for x in observations),
+                             "限定支持":not any(x["强攻击未决代理"] for x in observations),
+                             "功能发生":True})
+    # The stage guard is deliberately separate: continuity alone is not
+    # absence of damage; D2 is a risk signal, not sufficient destruction.
+    damage=bool(integrity and integrity["模型"]["D2"]=="受损")
+    core_lost=bool(integrity and any(x["状态"]=="失效" for x in integrity.get("原核心状态",[])))
+    positive=[x for x in rows if x["功能发生"] and (x["族"]!="财" or x["任财"]=="能任财")]
+    bounded=[x for x in positive if x["限定支持"]]
+    def choose(candidates,stage_guard):
+        if old!=UNKNOWN:return old
+        if rival or special or not candidates or stage_guard:return UNKNOWN
+        f={x["族"] for x in candidates}
+        return next(iter(f)) if len(f)==1 else UNKNOWN
+    return {"目标":target,"逐路线":rows,"正路径数":len(positive),"有限护用路径数":len(bounded),
+            "模型":{"L1":old,"L2":choose(positive,False),"L3":choose(bounded,False),
+                    "L4":choose(bounded,damage or core_lost)},
+            "阶段风险":damage,"原核心失效":core_lost,
+            "依据":"A L418–482、1870、4837–4847；原创强攻击代理和局部救应",
+            "限制":"L2只看正路径及承受，是刻意宽松对照；L3/L4强攻击代理不是原典已证充分损伤，未透/食神候选仍记录；不删除任何实际边。旧P7保留仅供比较；阶段风险不是充分破格。全局成破仍欠定"}
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -1890,6 +1996,7 @@ def build_experiment(pillars, dayun=None, year=None):
         mediation={m:mediated_worlds(chart,graph,worlds[m]) for m in purposes}
         mediation_use={m:mediation_goal(chart,graph,purposes[m],mediation[m]) for m in purposes}
         adjudicated={m:purpose_adjudication(chart,graph,worlds[m],purposes[m],caps[m],mediation[m],wealth_dep[m],modes[m]) for m in purposes}
+        use_guards={m:use_guard_experiment(chart,graph,worlds[m],purposes[m],caps[m],adjudicated[m],mediation[m],dynamics[m]["目标存续"]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -1898,7 +2005,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,"财生官杀续接实验":pressure_chain,"印中介竞争实验":mediation,"印目标中介实验":mediation_use,"主用竞争试断":adjudicated,"护用竞争实验":use_guards,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 

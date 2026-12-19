@@ -225,3 +225,25 @@ def compare(graph, *, strength=None, manifested=None, assumptions=(), adequacy=N
             "三类结构俱见":has_triad,"玄机赋限定取舍":selected,"逐载体比较":rows,
             "实际用神":"欠定",
             "限制":"六格均有窄域路线检索，未覆盖全部取法、财劫及救应；七杀轻重须独立假设。月令锚点仅结构，路线计数非力量或排序；全部所检路线受阻不是该载体无用。玄机赋仅比较财印，不排除其他格。"}
+
+
+def purpose_damage_conditions(*, family, positive_function=None, sufficient_damage=None,
+                              actual_protection=None):
+    """Textual guard, independent of individual effect edges.
+    A L4837–4847 states prohibitions; A L1870 specifies effective protection.
+    A L418–482 distinguishes capacity and degrees of impairment.
+    No implication from any effective attack to sufficient damage.
+    """
+    if family not in ("财","官","印","食神"):raise ValueError("unsupported family")
+    if any(v is not None and type(v) is not bool for v in (positive_function,sufficient_damage,actual_protection)):
+        raise ValueError("expected bool or None")
+    if sufficient_damage is True and actual_protection is True:
+        # They may coexist for different attacks, but not be asserted as
+        # a resolved sufficient protection of the same specified function.
+        status="同一功能条件冲突待辨"
+    elif sufficient_damage is True:status="所指用途受损条件支持"
+    elif positive_function is True and sufficient_damage is False:status="所检用途支持条件成立"
+    else:status="欠定"
+    return {"族":family,"文本条件":status,"实际成破":"欠定",
+            "依据":"A L4837–4847；L1870；L418–482",
+            "限制":"独立前提：充分损伤非攻击有效的同义词，实际护用非救神存在的同义词；不把条件代入当严格自主裁决"}
