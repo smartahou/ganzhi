@@ -1782,8 +1782,9 @@ def purpose_adjudication(chart,graph,world,purpose,cap,mediation,wealth_dep,kill
     # from target counts or from absence of a label.
     capacity=cap["结果"] if cap["结果"] in ("能任财","不能任财") else None
     routes=use_candidates.compare(graph,assumptions=world["边假设"],wealth_capacity=capacity)
+    timely={i:True for i,n in ns.items() if month=="财" and n["position"]=="月" and n["where"]=="hidden" and n["qi"]=="本气" and n["十神"] in W}
     direct=alternative_use.inspect(graph,assumptions=world["边假设"],wealth_capacity=capacity,
-                                  timely_wealth=True if month=="财" else None)
+                                  timely_wealth=timely)
     summary=routes["六格路线汇总"]
     intact={f for f,v in summary.items() if v["满足路线数"]}
     if any(x["状态"]=="所检条件满足" for x in direct["直接任财路线"]):intact.add("财")
