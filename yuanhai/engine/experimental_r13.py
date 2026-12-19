@@ -641,6 +641,120 @@ def purpose_experiment(chart,graph,pred,world):
             "限制":"P1–P3目标试选，P3不是已证成格或实际享用；不排除特殊格及其他读法；不把官印共用当普遍规则"}
 
 
+
+# R13h: uncertainty-aware reserve and phase-specific preservation of purpose.
+def capacity_uncertainty(chart,graph,world,capacity):
+    """C4 repairs C3's negative inference from absence of active support.
+    Unknown rooted support is not known ineffective. Positive C3 preserved
+    only as a competing experimental assertion; no promotion to strict facts.
+    """
+    v=capacity["模型"]["C3"]
+    if v!="不能任财":
+        return {"结果":v,"未决有根生扶":[]}
+    ns={n["id"]:n for n in graph["载体"]}
+    root_elems={element(n) for n in ns.values() if n["where"]=="hidden" and n["qi"]=="本气"}
+    state={tuple(a["边"]):a["状态"] for a in world["边假设"]}
+    unresolved=[[e["源"],e["目标"],e["关系"]] for e in graph["潜在关系"]
+                if e["关系"] in ("印生身","比劫助身") and element(ns[e["源"]]) in root_elems
+                and state.get((e["源"],e["目标"],e["关系"]),UNKNOWN)==UNKNOWN]
+    return {"结果":UNKNOWN if unresolved else v,"未决有根生扶":unresolved,
+            "依据":"C4：未知有根扶身不能作为扶身失效"}
+
+def integrity_rules(current, prior_attacks, current_attacks):
+    """current: core stable source -> (relation, state).
+    Attacks: sets of (stable attacker, stable core source, relation).
+    D1 any core survives; D2 any known core loss or new active attacker;
+    D3 role substitution and new attack-type test (copies not sufficient).
+    Returns damage/continuity/unknown relative to the original core, not luck.
+    """
+    if not current:
+        return {m:UNKNOWN for m in ("D1","D2","D3")}
+    values=[v for _,v in current.values()]
+    new=current_attacks-prior_attacks
+    old_types={(current[s][0],t) for _,s,t in prior_attacks if s in current}
+    new_types={(current[s][0],t) for _,s,t in current_attacks if s in current}-old_types
+    groups={}
+    for role,v in current.values():
+        groups.setdefault(role,[]).append(v)
+    d1="存续" if "有效" in values else "受损" if all(v=="失效" for v in values) else UNKNOWN
+    d2="受损" if "失效" in values or new else "存续" if all(v=="有效" for v in values) else UNKNOWN
+    d3=("受损" if new_types or any(all(v=="失效" for v in vs) for vs in groups.values()) else
+        "存续" if all("有效" in vs for vs in groups.values()) else UNKNOWN)
+    return {"D1":d1,"D2":d2,"D3":d3}
+
+def goal_integrity(natal_graph,natal_world,natal_purpose,graph,world):
+    """Compare original active source functions, not unstable graph IDs.
+    Only food/output->wealth and monthly print->body are covered.
+    The same source may generate a different target of its relation in a
+    later phase; D1 and D3 hypothesize different replacement permissions.
+    Attacks on unrelated carriers are not treated as damage to this core.
+    """
+    targets=natal_purpose["目标"]["P3"]
+    if targets==["财"] and natal_purpose["月令食伤生财结构"]:
+        roles={"食神生财","伤官生财"}
+        attacks={"偏印夺食","印制伤官"}
+        def eligible(n):
+            return n["position"]=="月" or (natal_purpose["月令本气族"] in ("食神","伤官")
+                    and n["position"] in ("年","时") and n["where"]=="stem")
+    elif "印" in targets and natal_purpose["月令本气族"]=="印":
+        roles={"印生身"}
+        attacks={"财克印"}
+        def eligible(n):
+            return n["position"]=="月"
+    else:
+        return {"目标":targets,"模型":{m:UNKNOWN for m in ("D1","D2","D3")},"适用":False}
+    def extract(g,w):
+        ns={n["id"]:n for n in g["载体"]}
+        stable={i:tuple(n["稳定标识"]) for i,n in ns.items()}
+        state={tuple(a["边"]):a["状态"] for a in w["边假设"]}
+        functions={}
+        incoming=set()
+        for e in g["潜在关系"]:
+            v=state.get((e["源"],e["目标"],e["关系"]),UNKNOWN)
+            src,dst=stable[e["源"]],stable[e["目标"]]
+            if e["关系"] in roles:
+                functions.setdefault((src,e["关系"]),[]).append(v)
+            if e["关系"] in attacks and v=="有效":
+                incoming.add((src,dst,e["关系"]))
+        return ns,functions,incoming
+    ns,before,ba=extract(natal_graph,natal_world)
+    _,after,aa=extract(graph,world)
+    core={(tuple(n["稳定标识"]),role) for n in ns.values() if eligible(n)
+          for role in roles if "有效" in before.get((tuple(n["稳定标识"]),role),[])}
+    current={}
+    for src,role in core:
+        vs=after.get((src,role),[])
+        state="有效" if "有效" in vs else "失效" if vs and all(v=="失效" for v in vs) else UNKNOWN
+        # For these two supported function families each source has exactly one role.
+        if src in current and current[src][0]!=role:
+            raise ValueError("ambiguous source role")
+        current[src]=(role,state)
+    ba={a for a in ba if a[1] in current}
+    aa={a for a in aa if a[1] in current}
+    return {"目标":targets,"适用":True,"模型":integrity_rules(current,ba,aa),
+            "原核心状态":[{"载体":list(src),"功能":role,"状态":v} for src,(role,v) in sorted(current.items(),key=str)],
+            "新增攻击":[[list(a),list(b),t] for a,b,t in sorted(aa-ba,key=str)],
+            "依据":"A L460/667/756；D1可替代、D2关键源及新增攻击、D3同类功能可替代",
+            "限制":"攻击发生仅预测受损风险，不代表完全阻断；D1存续不等于无损；不判最终吉凶"}
+
+def reselect_purpose(natal_purpose,graph,purpose,cap4):
+    """P4 trial: natal print goal can switch toward wealth during wealth
+    principal luck only with an independent same-element natal reserve.
+    This is a strong scoped hypothesis, not a universal original rule.
+    """
+    target=list(natal_purpose["目标"]["P3"])
+    if "印" not in target or natal_purpose["月令本气族"]!="印":
+        return {"目标":target,"切换":False}
+    luck_wealth=any(n["position"]=="大运" and n["where"]=="hidden" and n["qi"]=="本气"
+                    and n["十神"] in W for n in graph["载体"])
+    natal_root=any(x[0] in ("年","月","日","时") for x in purpose["承受"]["证据"].get("自根",[]))
+    switch=luck_wealth and natal_root and cap4["结果"]=="能任财"
+    return {"目标":["财"] if switch else target,"切换":switch,
+            "证据":{"财乡大运":luck_wealth,"原局自根":natal_root,"任财C4":cap4["结果"]},
+            "依据":"A L699 印重财乡福；R11U-06弃印就财；原创限定切换假说",
+            "限制":"是否主用转换仍待验证，不以财富吉凶代替原文取用"}
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -658,6 +772,7 @@ def build_experiment(pillars, dayun=None, year=None):
     if year:
         phases.append((dayun,year))
     rows=[]
+    natal=None
     for dy,yr in phases:
         graph=phase_effects.phase_graph(chart,profile,dy,yr)
         pred=infer(chart,graph)
@@ -669,6 +784,12 @@ def build_experiment(pillars, dayun=None, year=None):
         worlds=function_worlds(graph,pred)
         worlds.update(scoped_worlds(chart,graph,pred,worlds["H8"]))
         world_results={m:world_use(chart,graph,pred,w) for m,w in worlds.items()}
+        purposes={m:purpose_experiment(chart,graph,pred,worlds[m]) for m in ("H11","H13")}
+        caps={m:capacity_uncertainty(chart,graph,worlds[m],p["承受"]) for m,p in purposes.items()}
+        if natal is None:
+            natal=(graph,worlds,purposes)
+        dynamics={m:{"C4":caps[m],"目标存续":goal_integrity(natal[0],natal[1][m],natal[2][m],graph,worlds[m]),
+                     "P4":reselect_purpose(natal[2][m],graph,purposes[m],caps[m])} for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -676,7 +797,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "竞争实验":competition,"联合局部取用":joint,
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
-                     "目的与承受实验":{m:purpose_experiment(chart,graph,pred,worlds[m]) for m in ("H11","H13")},
+                     "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
