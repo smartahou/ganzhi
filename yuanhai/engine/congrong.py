@@ -265,14 +265,14 @@ def following_directions(*, following=None, phase_wealth=None, phase_killer=None
 
 def wealth_follow_conditions(*, wealth_dominant=None, no_support=None, formed_group=None,
                              following=None, added_support=None, added_wealth=None,
-                             added_officer=None, added_killer=None):
+                             added_officer=None, added_killer=None, body_weak=None):
     """Conditional original readings, not a self-sufficient chart classifier."""
-    vals=(wealth_dominant,no_support,formed_group,following,added_support,added_wealth,added_officer,added_killer)
+    vals=(wealth_dominant,no_support,formed_group,following,added_support,added_wealth,added_officer,added_killer,body_weak)
     if any(v is not None and type(v) is not bool for v in vals):raise ValueError("expected bool or None")
     def match(*xs):return "前提不符" if False in xs else "条件支持" if all(x is True for x in xs) else "欠定"
     return {"成势读法":match(wealth_dominant,no_support),
             "会财必要读法":match(wealth_dominant,no_support,formed_group),
-            "普通财弱喜扶":match(False if following is True else True if following is False else None,added_support),
+            "普通财弱喜扶":match(False if following is True else True if following is False else None,body_weak,added_support),
             "从财忌扶":match(following,added_support),"从财喜财":match(following,added_wealth),
             "从财官运诗诀":match(following,added_officer),"从财忌杀通论":match(following,added_killer),
             "实际成从":"欠定","实际喜忌":"欠定",

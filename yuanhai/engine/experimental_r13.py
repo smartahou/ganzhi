@@ -1525,6 +1525,68 @@ def wealth_modes(chart,graph,world,purpose,cap,killer_mode=None):
              "限制":"W1–3为实验；财旺不等于成从，透印比阻从是假说；原局与行运评价分开"}
 
 
+
+# R13t: independent support can differ from a nominal 印.
+def wealth_dependence(chart,graph,world,wealth,killer_mode=None):
+    """Competing mechanisms for the same seasonal wealth pressure.
+    W4: a visible unrooted print paired with wealth loses independent
+    supporting permission under a strong matching hypothesis.
+    W5: pairing merely creates doubt, never removes support.
+    W6: a competing exposed output-to-wealth route and no visible peers,
+    without requiring a completed print combination.
+    These are not transformations of stems or observed facts.
+    """
+    from itertools import combinations
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    natal=[n for n in ns.values() if n["position"] in ("年","月","日","时")]
+    vis=[n for n in natal if n["where"]=="stem"]
+    st={tuple(x["边"]):x["状态"] for x in world["边假设"]}
+    def active(e):return st.get((e["源"],e["目标"],e["关系"]))=="有效"
+    legal={frozenset(x) for x in ("甲己","乙庚","丙辛","丁壬","戊癸")}
+    pairs={tuple(sorted((a["id"],b["id"]))) for a,b in combinations(vis,2)
+           if frozenset((a["stem"],b["stem"])) in legal}
+    size,states=matching_status(pairs)
+    root_elements={element(n) for n in natal if n["where"]=="hidden" and n["qi"]=="本气"}
+    prints=[n for n in vis if n["十神"] in I]
+    peers=[n for n in vis if n["十神"] in ("比肩","劫财")]
+    bound=[]
+    for n in prints:
+        if element(n) in root_elements:continue
+        for a,b in pairs:
+            if n["id"] not in (a,b):continue
+            other=ns[b if a==n["id"] else a]
+            if other["十神"] in W and states[(a,b)]=="有效":
+                bound.append(n["id"]);break
+    unbound=[n["id"] for n in prints if n["id"] not in bound]
+    output=[e for e in es if e["关系"] in ("食神生财","伤官生财") and
+            ns[e["源"]]["position"] in ("年","月","时") and ns[e["源"]]["where"]=="stem" and active(e)]
+    ev=wealth["证据"]
+    entry=ev["财主势假说"] and not ev["本气根"] and not ev["独立印本气"]
+    no_peer=not peers
+    flags={"W4":entry and no_peer and not unbound,
+           "W5":entry and no_peer and not prints,
+           "W6":entry and no_peer and bool(output)}
+    competing=bool(killer_mode and killer_mode["模式"]["G2"]["全局从格试断"]=="从杀")
+    result={}
+    for m,flag in flags.items():
+        if flag and ev["C4"]!="能任财" and not competing:
+            mode="从财"
+        elif ev["C4"]=="能任财" and ev["P3"]==["财"]:
+            mode="任财"
+        elif ev["C4"]=="不能任财" and entry and peers:
+            # The resistance hypothesis is model-specific. This is not
+            # evidence of a particular harmful mechanism or actual poverty.
+            mode="财旺承受受阻"
+        else:mode=UNKNOWN
+        result[m]={"模式":mode,"全局从格试断":"从财" if mode=="从财" else UNKNOWN,
+                   "目标":["财"] if mode!=UNKNOWN else [],"全局成破":UNKNOWN}
+    return {"模型":result,"证据":{"配对数":size,"印与财强读配对":[ns[i]["稳定标识"] for i in bound],
+             "未被该假说撤回的透印":[ns[i]["稳定标识"] for i in unbound],
+             "独立透比劫":[n["稳定标识"] for n in peers],
+             "透食伤生财边数":len(output),"财势入口":entry,"承受":ev["C4"]},
+            "限制":"W4合而失独立依托与W6生财主势是竞争假说；W5不从配对推出印失效；不能任财且透比劫的受阻是试断，非历史事项"}
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -1577,6 +1639,7 @@ def build_experiment(pillars, dayun=None, year=None):
             natal_modes=modes
         phase_following={m:follow_phase(chart,graph,worlds[m],natal_modes[m],modes[m]) for m in purposes}
         wealth={m:wealth_modes(chart,graph,worlds[m],purposes[m],caps[m],modes[m]) for m in purposes}
+        wealth_dep={m:wealth_dependence(chart,graph,worlds[m],wealth[m],modes[m]) for m in purposes}
         rows.append({"阶段":{"大运":dy,"流年":yr},
                      "基础":{"日主":chart["day_master"],"月令":chart["pillars"][1],
                              "依据":"YH-A-001/002 与共享排盘"},
@@ -1585,7 +1648,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
                      "目的与承受实验":purposes,"岁运目的变化实验":dynamics,
-                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,
+                     "阶段综合功能":integrated,"制杀程度实验":degrees,"程度取用实验":degree_use,"制神接入实验":access,"共享承载实验":burden,"合杀竞争实验":combos,"合杀取用实验":combo_routes,"限定杀用实验":killer_use,"组级杀用实验":killer_group,"重复损伤审查":cumulative,"从杀竞争实验":following,"杀格模式实验":modes,"从杀岁运方向实验":phase_following,"财格模式实验":wealth,"从财依托竞争":wealth_dep,
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 

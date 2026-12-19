@@ -75,6 +75,27 @@
       "layer": "固定A",
       "label": "任财",
       "scope": "原局旺及戊午己未取财语境"
+    },
+    {
+      "id": "R13S06",
+      "pillars": [
+        "庚申",
+        "乙酉",
+        "丙申",
+        "己丑"
+      ],
+      "source": "https://www.shidianguji.com/book/NGJ892411999032112149610/chapter/1lqbsmnendvkq",
+      "locator": "L634",
+      "anchor": "以金为财，弃命从之",
+      "layer": "识典古籍《新刊合并官板音义评注渊海子平》卷五电子转录",
+      "label": "从财",
+      "scope": "明确取格；R13S01同一命例异文，非新增独立证据",
+      "collation": {
+        "variant_id": "R13S01",
+        "variant": "己酉",
+        "accepted": "乙酉",
+        "reason": "另本明确乙酉，且庚年酉月依五虎遁为乙酉；尚未逐字核影印"
+      }
     }
   ]
 }
