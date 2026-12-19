@@ -501,6 +501,146 @@ def scoped_worlds(chart,graph,pred,baseline):
     return out
 
 
+
+# R13g: intended use and ability to realize it are separate endpoints.
+CAPACITY_MODELS=("C1","C2","C3")
+PURPOSE_MODELS=("P1","P2","P3")
+def capacity_experiment(chart, graph, world):
+    """Qualitative competing operational reserve hypotheses, not global strength.
+    C1: principal same-element branch root (naive binary comparator).
+    C2: actual support from rooted source plus own rooted reserve; no-root
+        and active load with no rooted support -> cannot. Remaining cases unknown.
+    C3: C2 plus context: direct official/killer load in monthly principal role
+        calls for independent print support before claiming capacity; a monthly
+        support role with rooted support may substitute for own root.
+    All operate on H11/H13 world assumptions, not text labels.
+    """
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    states={tuple(a["边"]):a["状态"] for a in world["边假设"]}
+    def active(e):
+        return states.get((e["源"],e["目标"],e["关系"]))=="有效"
+    dm=chart["day_master"]["element"]
+    month=chart["pillars"][1]["branch_element"]
+    wealth=relations.KE[dm]
+    officer=next(k for k,v in relations.KE.items() if v==dm)
+    if not any(element(n)==wealth for n in ns.values()):
+        return {"适用":False,"模型":{m:"不适用" for m in CAPACITY_MODELS},"证据":{}}
+    # Birth roots vs added luck roots are explicitly distinguishable.
+    roots=[n for n in ns.values() if n["where"]=="hidden" and n["qi"]=="本气" and element(n)==dm]
+    root_elems={element(n) for n in ns.values() if n["where"]=="hidden" and n["qi"]=="本气"}
+    supporting=[e for e in es if e["关系"] in ("印生身","比劫助身") and active(e)]
+    rooted=[e for e in supporting if element(ns[e["源"]]) in root_elems]
+    prints=[e for e in rooted if e["关系"]=="印生身"]
+    # Only a direct load actually hypothesized active, not raw counts.
+    loads=[e for e in es if e["关系"] in ("财耗身","官克身","杀攻身","食伤泄身") and active(e)]
+    active_wealth=any(e["关系"]=="财耗身" for e in loads)
+    monthly_pressure=month==officer and any(e["关系"] in ("官克身","杀攻身") for e in loads)
+    seasonal_support=month==dm or relations.SHENG[month]==dm
+    c1="能任财" if roots else "不能任财"
+    c2=("能任财" if roots and rooted and active_wealth else
+        "不能任财" if not roots and not rooted and active_wealth else UNKNOWN)
+    c3=(UNKNOWN if c2=="能任财" and monthly_pressure and not prints else
+        "能任财" if seasonal_support and prints and active_wealth else c2)
+    return {"适用":True,"模型":{"C1":c1,"C2":c2,"C3":c3},
+            "证据":{"自根":[n["稳定标识"] for n in roots],"有根实际生扶":[[e["源"],e["关系"]] for e in rooted],
+                    "有根印生身":bool(prints),"月令生同":seasonal_support,
+                    "月令官杀压力":monthly_pressure,"财耗有效":active_wealth},
+            "依据":"A L418–426、452/456、480/482、1855；C1–C3均原创操作化假说",
+            "限制":"不是身旺弱标签；无根/有根不自动证充分，月令不等于司权；印过旺及会局未处理"}
+
+def purpose_experiment(chart,graph,pred,world):
+    """P1: monthly principal role target (control).
+    P2: purpose of output structure can be wealth; 官印/杀印 coupling possible.
+    P3: same purposes with context-specific permission and distinct impairment.
+    No number of edges/routes determines which goal is selected.
+    """
+    ns={n["id"]:n for n in graph["载体"]}
+    es=graph["潜在关系"]
+    a={tuple(x["边"]):x["状态"] for x in world["边假设"]}
+    def active(e):
+        return a.get((e["源"],e["目标"],e["关系"]))=="有效"
+    def selected(t, pred=lambda e:True):
+        return [e for e in es if e["关系"]==t and active(e) and pred(e)]
+    def group(t):
+        return [e for e in es if e["关系"]==t]
+    monthly=FAMILY.get(pred["格局"]["试选"])
+    monthstem=FAMILY.get(chart["pillars"][1]["stem_ten_god"])
+    # Monthly authority is natal only. Current phases may activate/deactivate
+    # intended functions; no automatic transfer of pattern to luck pillar.
+    output={"食神","伤官"}
+    month_output=bool({monthly,monthstem}&output)
+    gen=selected("食神生财")+selected("伤官生财")
+    potential_gen=group("食神生财")+group("伤官生财")
+    # Require actual source from natal monthly role, or natal exposed same
+    # output type when the monthly principal is output; do not use case ID.
+    monthly_gen=[e for e in gen if ns[e["源"]]["position"]=="月" or
+                 (monthly in output and ns[e["源"]]["position"] in ("年","时")
+                  and ns[e["源"]]["where"]=="stem")]
+    monthly_potential=[e for e in potential_gen if ns[e["源"]]["position"]=="月" or
+                 (monthly in output and ns[e["源"]]["position"] in ("年","时")
+                  and ns[e["源"]]["where"]=="stem")]
+    cap=capacity_experiment(chart,graph,world)
+    targets={m:[] for m in PURPOSE_MODELS}
+    if monthly:
+        targets["P1"]=[monthly]
+    targets["P2"]=list(targets["P1"])
+    targets["P3"]=list(targets["P1"])
+    if month_output and monthly_potential:
+        targets["P2"]=["财"]
+        targets["P3"]=["财"] # intended use persists even during damage
+    # A L1892: named directional dependency. Only make a joint prediction
+    # when an exact same印 occurrence actually receives 官 and supports 身.
+    print_sources={e["源"] for e in selected("印生身")}
+    office_print=selected("官生印",lambda e:e["目标"] in print_sources)
+    killer_print=selected("杀生印",lambda e:e["目标"] in print_sources)
+    if monthly=="印":
+        if office_print:
+            targets["P2"]=["印","官"]
+            targets["P3"]=["印","官"]
+    # P3: if only killer-to-print chain exists, retain 印 as goal; killer
+    # remains a supporting function, not automatically a second 用神.
+    p3=targets["P3"]
+    actual=UNKNOWN
+    guard=[]
+    if p3==["财"]:
+        if cap["模型"]["C3"]=="不能任财":
+            actual="实验承受受阻"
+        elif month_output and not monthly_gen and monthly_potential and all(
+                a.get((e["源"],e["目标"],e["关系"]))=="失效" for e in monthly_potential):
+            actual="实验生成受阻"
+        elif cap["模型"]["C3"]=="能任财" and (monthly_gen if month_output else selected("财耗身")):
+            actual="实验可尝试实现"
+        guard=["财分夺","党杀攻身","官伤冲突","实际得时"] # residual, not asserted absent
+    elif p3 and p3[0]=="印":
+        if selected("印生身"):
+            actual="实验功能存在"
+        if selected("财克印"):
+            actual="实验功能受威胁"
+        guard=["印损伤程度","救应实际效力","官杀混杂"]
+    elif p3==["官"] and selected("财生官"):
+        actual="实验功能存在"
+        guard=["官伤","官杀竞争","承受能力"]
+    # Direction relative to intended target even when capacity is absent.
+    # This is a prospective local preference, not a global 喜忌 verdict.
+    good,bad=set(),set()
+    for f in p3:
+        if f in USE_DIRECTION:
+            g,b=USE_DIRECTION[f];good.update(g);bad.update(b)
+    if p3==["财"] and month_output:
+        bad.update(("偏印夺食","印制伤官"))
+    if cap["模型"].get("C3")=="不能任财" and p3==["财"]:
+        good.update(("印生身","比劫助身"))
+    contested=good&bad
+    return {"目标":targets,"承受":cap,"P3功能状态":actual,"待证全局条件":guard,
+            "相对喜功能":sorted(good-contested),"相对忌功能":sorted(bad-contested),
+            "相反功能":sorted(contested),"月令本气族":monthly,"月干族":monthstem,
+            "月令食伤实际生财":bool(monthly_gen),"月令食伤生财结构":bool(monthly_potential),
+            "官印生身路径":bool(office_print),"杀印生身路径":bool(killer_print),
+            "依据":"A L1493/1882–1898 月令提纲；L295/460 食伤用财；L1855–1865 目标与实现分离",
+            "限制":"P1–P3目标试选，P3不是已证成格或实际享用；不排除特殊格及其他读法；不把官印共用当普遍规则"}
+
+
 def build_experiment(pillars, dayun=None, year=None):
     """Runnable four-pillar entry point; each phase is a new coexisting graph.
 
@@ -536,6 +676,7 @@ def build_experiment(pillars, dayun=None, year=None):
                      "竞争实验":competition,"联合局部取用":joint,
                      "功能竞争":{m:functional_interference(graph,v) for m,v in combined["模型"].items()},
                      "功能世界":worlds,"功能世界取用":world_results,
+                     "目的与承受实验":{m:purpose_experiment(chart,graph,pred,worlds[m]) for m in ("H11","H13")},
                      "未解决":["全局格局成破","用神全局裁决","喜忌","作用程度","事项与应期"]})
     return {"性质":"R13实验模型；非严格原典结论","四柱":list(pillars),"阶段":rows}
 
