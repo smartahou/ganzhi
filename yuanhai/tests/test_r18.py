@@ -29,7 +29,7 @@ class TestR18(unittest.TestCase):
         d = m.run()
         row = next(r for r in d["端点"] if r["id"] == "R18-05")
         self.assertEqual(row["分族"], "木火")
-        self.assertEqual(row["M2合杀"], [["辛", [["时", "丙"]]]])
+        self.assertEqual(row["M2合杀"], [["辛", [("时", "丙")]]])
 
 
 if __name__ == "__main__":
