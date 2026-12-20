@@ -53,7 +53,8 @@ def load_anchors():
                       "r31_audit.py", "nvming_rule_map.json", "r31_results.json",
                       "r32_audit.py", "liuqin_rule_map.json", "r32_results.json",
                       "r33_audit.py", "kejia_rule_map.json", "r33_results.json",
-                      "r34_audit.py", "zalun_rule_map.json", "r34_results.json"):
+                      "r34_audit.py", "zalun_rule_map.json", "r34_results.json",
+                      "r35_audit.py", "qunxing_rule_map.json", "r35_results.json"):
                 continue  # 避免台账/派生队列/映射表被自扫描为已建模锚点
             p = os.path.join(dirpath, fn)
             try:
@@ -88,7 +89,7 @@ CHAP_BUCKETS = {
     "YH-022": ("论说层（定真论，待拆分）", "论说性文字；异本定真论曾作 G 系旁证（A L456/458）"),
     "YH-024": ("格论层（R30 已映射）", "神趣八法，R30 已逐条映射（见 docs/geju_rule_map.json）"),
     "YH-025": ("杂论口诀层（R34 已映射）", "杂论口诀，R34 已逐条映射"),
-    "YH-026": ("论说层（群兴论，待拆分）", "论说性文字"),
+    "YH-026": ("群兴论层（R35 已映射）", "群兴论（含宝法第一/第二、寸金搜髓论），R35 已逐条映射"),
     "YH-027": ("论说层（论命细法，待拆分）", "细法条文，待逐条转端点"),
     "YH-028": ("赋歌层（心镜歌，语义待逐句解析）", "韵文"),
     "YH-029": ("赋歌层（妖祥赋，语义待逐句解析）", "韵文"),
@@ -146,6 +147,10 @@ def classify(ch, p):
     # 4d. 杂论口诀层（YH-025 论说层，R34 已逐条映射；先于神煞关键词命中）
     if chap_id == "YH-025":
         return "杂论口诀层（R34 已映射）", "杂论口诀条文，R34 已逐条分类映射（见 docs/zalun_rule_map.json）"
+
+    # 4e. 群兴论层（YH-026 论说层，R35 已逐条映射；先于神煞关键词命中）
+    if chap_id == "YH-026":
+        return "群兴论层（R35 已映射）", "群兴论（含宝法、寸金搜髓论）条文，R35 已逐条分类映射（见 docs/qunxing_rule_map.json）"
 
     # 5. 神煞层（SHENSHA 关键词命中）
     if SHENSHA_EXACT.search(text):
