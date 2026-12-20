@@ -188,17 +188,7 @@ SHADOW_RULES = (
 )
 
 
-def shadow_edges(chart):
-    """R16b: candidate 十神克向 edges missing from the frozen taxonomy.
-
-    Separate layer: never added to the production graph. 食伤→正官 has a
-    direct anchor (YH-007-P008); 官杀→比劫 has none and is flagged. Pairs
-    already produced by production RULES (伤官伤官星 / 食神克官候选 R11U
-    special) are excluded so the shadow layer only counts new coverage.
-    """
-    from . import phase_effects, shishen_profile
-    prof = shishen_profile.build_profile(chart)
-    g = phase_effects.phase_graph(chart, prof)
+def _shadow_from_graph(g):
     ns = {n["id"]: n for n in g["载体"]}
     real = {(tuple(ns[e["源"]]["稳定标识"]), tuple(ns[e["目标"]]["稳定标识"]), e["关系"])
             for e in g["潜在关系"]}
@@ -217,5 +207,41 @@ def shadow_edges(chart):
                     continue
                 out.append({"边": name, "源": a["稳定标识"], "目标": b["稳定标识"],
                             "锚": anchor, "锚状态": anchor_state})
-    return {"影子边": out,
+    return out
+
+
+def shadow_edges(chart):
+    """R16b: candidate 十神克向 edges missing from the frozen taxonomy.
+
+    Separate layer: never added to the production graph. 食伤→正官 has a
+    direct anchor (YH-007-P008); 官杀→比劫 has none and is flagged. Pairs
+    already produced by production RULES (伤官伤官星 / 食神克官候选 R11U
+    special) are excluded so the shadow layer only counts new coverage.
+    """
+    from . import phase_effects, shishen_profile
+    prof = shishen_profile.build_profile(chart)
+    g = phase_effects.phase_graph(chart, prof)
+    return {"影子边": _shadow_from_graph(g),
             "限制": "影子层不入生产图、不判效力、不迭代传递；食神克官已有R11U辛日特例时排除重复；官杀克比劫无文本锚，只计数。"}
+
+
+def luck_shadow_scan(chart, dayun=None, year=None):
+    """R16d: shadow pairs per phase, with explicit 'phase-entered' tagging.
+
+    Coexisting layers only (no sequence); a pair is 新生 iff at least one
+    carrier belongs to the 大运/流年 injection. No efficacy, no verdict.
+    """
+    from . import phase_effects, shishen_profile
+    prof = shishen_profile.build_profile(chart)
+    base_g = phase_effects.phase_graph(chart, prof)
+    ph_g = phase_effects.phase_graph(chart, prof, dayun=dayun, year=year)
+    base_pairs = {tuple(map(tuple, (e["源"], e["目标"]))) for e in _shadow_from_graph(base_g)}
+    out = []
+    for e in _shadow_from_graph(ph_g):
+        s_pos, t_pos = e["源"][0], e["目标"][0]
+        fresh = any(p in ("大运", "流年") for p in (s_pos, t_pos))
+        out.append({**e, "新入": fresh,
+                    "原局对": tuple(map(tuple, (e["源"], e["目标"]))) in base_pairs})
+    return {"大运": dayun, "流年": year,
+            "剋官对": [x for x in out if x["边"] == "食伤克官候选(影子)"],
+            "限制": "阶段并见，不构成先后；新入边只是候选，不判效力或官星受损程度。"}
