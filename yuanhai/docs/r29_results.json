@@ -1,0 +1,615 @@
+{
+ "全库实算": {
+  "大运扫描样本": {
+   "R-SS-10": {
+    "detail": "伤官伤尽（原局无官）而岁运见正官，合「伤官若伤尽，却喜见官星」。",
+    "verdict": "吉候选",
+    "四柱": [
+     "乙酉",
+     "辛巳",
+     "乙卯",
+     "辛巳"
+    ],
+    "大运": "庚午"
+   },
+   "R-SS-11": {
+    "detail": "伤官用财而大运见印（运干丙(偏印)），合「伤官用财，不宜印乡」；外部《三命通会·论伤官》另有「用财者不论印亦主亨通」之说，存异不并断。",
+    "verdict": "凶候选",
+    "四柱": [
+     "己卯",
+     "癸酉",
+     "戊寅",
+     "庚申"
+    ],
+    "大运": "丙寅"
+   },
+   "R-SS-12": {
+    "detail": "伤官见官而大运见印（运干丙(偏印)），合「伤官见官，印运不妨」。",
+    "verdict": "有救（中性）",
+    "四柱": [
+     "己卯",
+     "癸酉",
+     "戊寅",
+     "庚申"
+    ],
+    "大运": "丙寅"
+   },
+   "R-SS-13": {
+    "detail": "印綬与比肩并见而大运见财（运干丙(偏财)），合「印綬比肩，不忌财乡」；此条为原典单证，与 R19「印格财运破印凶」口径不同，呈现时并列不合并。",
+    "verdict": "不忌（中性）",
+    "四柱": [
+     "丁丑",
+     "壬子",
+     "壬申",
+     "辛丑"
+    ],
+    "大运": "丙寅"
+   },
+   "R-SS-25": {
+    "detail": "元无制伏而大运行制伏（运干甲(食神)），合「元无制伏，可行制伏之运」。",
+    "verdict": "吉候选",
+    "四柱": [
+     "丁亥",
+     "戊申",
+     "壬申",
+     "丙午"
+    ],
+    "大运": "甲子"
+   },
+   "R-SS-28": {
+    "detail": "大运甲子临印綬死地，合「最怕行印綬死绝之运」。",
+    "verdict": "凶候选",
+    "四柱": [
+     "丁丑",
+     "壬子",
+     "壬申",
+     "辛丑"
+    ],
+    "大运": "甲子"
+   }
+  },
+  "大运扫描触发计数": {
+   "R-SS-10:吉候选": 59,
+   "R-SS-11:凶候选": 80,
+   "R-SS-12:有救（中性）": 88,
+   "R-SS-13:不忌（中性）": 544,
+   "R-SS-25:凶候选": 278,
+   "R-SS-25:吉候选": 1404,
+   "R-SS-28:凶候选": 860
+  },
+  "盘数": 118,
+  "规则状态计数": {
+   "R-SS-10:indeterminate": 5,
+   "R-SS-10:not_applicable": 109,
+   "R-SS-10:not_triggered": 4,
+   "R-SS-11:indeterminate": 4,
+   "R-SS-11:not_applicable": 114,
+   "R-SS-12:indeterminate": 4,
+   "R-SS-12:not_applicable": 114,
+   "R-SS-13:indeterminate": 24,
+   "R-SS-13:not_applicable": 94,
+   "R-SS-14:indeterminate": 11,
+   "R-SS-14:not_applicable": 104,
+   "R-SS-14:triggered": 3,
+   "R-SS-15:not_triggered": 90,
+   "R-SS-15:triggered": 28,
+   "R-SS-16:not_applicable": 113,
+   "R-SS-16:not_triggered": 3,
+   "R-SS-16:triggered": 2,
+   "R-SS-17:indeterminate": 3,
+   "R-SS-17:not_applicable": 109,
+   "R-SS-17:triggered": 6,
+   "R-SS-18:not_applicable": 54,
+   "R-SS-18:not_triggered": 41,
+   "R-SS-18:triggered": 23,
+   "R-SS-19:indeterminate": 13,
+   "R-SS-19:not_applicable": 91,
+   "R-SS-19:not_triggered": 9,
+   "R-SS-19:triggered": 5,
+   "R-SS-20:not_applicable": 61,
+   "R-SS-20:not_triggered": 42,
+   "R-SS-20:triggered": 15,
+   "R-SS-21:indeterminate": 60,
+   "R-SS-21:not_triggered": 54,
+   "R-SS-21:triggered": 4,
+   "R-SS-22:indeterminate": 7,
+   "R-SS-22:not_applicable": 106,
+   "R-SS-22:not_triggered": 1,
+   "R-SS-22:triggered": 4,
+   "R-SS-23:not_applicable": 81,
+   "R-SS-23:not_triggered": 22,
+   "R-SS-23:triggered": 15,
+   "R-SS-24:indeterminate": 27,
+   "R-SS-24:not_applicable": 55,
+   "R-SS-24:not_triggered": 26,
+   "R-SS-24:triggered": 10,
+   "R-SS-25:indeterminate": 63,
+   "R-SS-25:not_applicable": 55,
+   "R-SS-26:not_applicable": 55,
+   "R-SS-26:not_triggered": 21,
+   "R-SS-26:triggered": 42,
+   "R-SS-27:not_applicable": 32,
+   "R-SS-27:not_triggered": 55,
+   "R-SS-27:triggered": 31,
+   "R-SS-28:indeterminate": 86,
+   "R-SS-28:not_applicable": 32,
+   "R-SS-29:not_applicable": 106,
+   "R-SS-29:triggered": 12,
+   "R-SS-30(F):not_triggered": 105,
+   "R-SS-30(F):triggered": 13,
+   "R-SS-30:not_triggered": 78,
+   "R-SS-30:triggered": 40,
+   "R-SS-31:not_triggered": 33,
+   "R-SS-31:triggered": 85
+  },
+  "首触发样本": {
+   "R-SS-14": {
+    "detail": "印綬多根（3柱）而身旺，合「印綬多根，身旺必贫」。",
+    "verdict": "凶候选",
+    "四柱": [
+     "丙寅",
+     "壬辰",
+     "甲子",
+     "甲子"
+    ]
+   },
+   "R-SS-15": {
+    "detail": "日柱壬子干支同五行，合「干与支同剋妻」（男命婚姻候选）。",
+    "verdict": "凶候选",
+    "四柱": [
+     "丁巳",
+     "戊申",
+     "壬子",
+     "戊申"
+    ]
+   },
+   "R-SS-16": {
+    "detail": "日柱戊寅而七杀载体2柱，原典特例「辛卯、戊寅不怕杀多」。",
+    "verdict": "不惧（例外）",
+    "四柱": [
+     "庚子",
+     "戊子",
+     "戊寅",
+     "甲寅"
+    ]
+   },
+   "R-SS-17": {
+    "detail": "食神格无印而身旺，合「却喜身旺」。",
+    "verdict": "吉候选",
+    "四柱": [
+     "丁未",
+     "癸卯",
+     "癸亥",
+     "癸亥"
+    ]
+   },
+   "R-SS-18": {
+    "detail": "食神与偏印并见，偏印剋食（倒食/吞啗煞），原文主福浅寿薄。",
+    "verdict": "凶候选",
+    "四柱": [
+     "丁卯",
+     "壬子",
+     "乙巳",
+     "丙子"
+    ]
+   },
+   "R-SS-19": {
+    "detail": "财格身弱见印，合「财不论偏正，皆喜印綬，必能发福」。",
+    "verdict": "吉候选",
+    "四柱": [
+     "庚申",
+     "乙酉",
+     "丙申",
+     "丙申"
+    ]
+   },
+   "R-SS-20": {
+    "detail": "偏财而比劫载体3柱，合「兄弟姊妹有夺之，则福不全」。",
+    "verdict": "凶候选",
+    "四柱": [
+     "丁未",
+     "癸卯",
+     "癸亥",
+     "癸亥"
+    ]
+   },
+   "R-SS-21": {
+    "detail": "官星绝于月令（背禄）而财被比劫分夺（逐马），合「背禄逐马，守穷途而悽惶也」。",
+    "verdict": "凶候选",
+    "四柱": [
+     "己未",
+     "壬申",
+     "戊子",
+     "庚申"
+    ]
+   },
+   "R-SS-22": {
+    "detail": "正官格无伤官而印綬、身旺兼备，合「官星须得印綬、身旺则发」。",
+    "verdict": "吉候选",
+    "四柱": [
+     "乙未",
+     "乙酉",
+     "甲子",
+     "丙寅"
+    ]
+   },
+   "R-SS-23": {
+    "detail": "一杀而制伏要素2项，合「制伏有二三，复行制伏之运，反不作福」。",
+    "verdict": "凶候选",
+    "四柱": [
+     "丁酉",
+     "丙午",
+     "壬寅",
+     "甲辰"
+    ]
+   },
+   "R-SS-24": {
+    "detail": "七杀一位而身旺，合「身强杀浅，假杀为权」。",
+    "verdict": "吉候选",
+    "四柱": [
+     "丁亥",
+     "戊申",
+     "壬申",
+     "丙午"
+    ]
+   },
+   "R-SS-26": {
+    "detail": "七杀与财并见，财能生杀，合「忌见财，生忌无制」。",
+    "verdict": "凶候选",
+    "四柱": [
+     "丁亥",
+     "戊申",
+     "壬申",
+     "丙午"
+    ]
+   },
+   "R-SS-27": {
+    "detail": "印綬与正官并见，合「官印两全，必为贵命」。",
+    "verdict": "吉候选",
+    "四柱": [
+     "丁丑",
+     "壬子",
+     "壬申",
+     "辛丑"
+    ]
+   },
+   "R-SS-29": {
+    "detail": "日柱乙酉为七日主杀之一：性急伶俐、心巧聪明（原文性情描述）。",
+    "verdict": "性情（非吉凶）",
+    "四柱": [
+     "乙酉",
+     "乙酉",
+     "乙酉",
+     "甲申"
+    ]
+   },
+   "R-SS-30": {
+    "detail": "男命劫财载体2柱，合「男命见劫财多剋妻」。",
+    "verdict": "凶候选",
+    "四柱": [
+     "丁未",
+     "丁未",
+     "己亥",
+     "丁卯"
+    ]
+   },
+   "R-SS-30(F)": {
+    "detail": "女命伤官载体2柱，合「女命见伤官多剋夫」。",
+    "verdict": "凶候选",
+    "四柱": [
+     "丁卯",
+     "壬子",
+     "乙巳",
+     "丙子"
+    ]
+   },
+   "R-SS-31": {
+    "detail": "阳日干见劫财载体1柱，原文「五阳见五阴为败财，主剋妻害子」。",
+    "verdict": "凶候选",
+    "四柱": [
+     "丁丑",
+     "壬子",
+     "壬申",
+     "辛丑"
+    ]
+   }
+  }
+ },
+ "判读": "十神论层 136 段全部完成逐条分类与映射：22 条由 R29 新谓词 R-SS-10..31 承接，其余归入严格引擎已覆盖、实验层覆盖、部分覆盖、待建模与非断语；外部文献（三命通会）仅用于「背禄逐马」操作化与「伤官用财」异说记录，不并入原典。",
+ "原文引句校验": [
+  {
+   "paragraph_id": "YH-006-P001",
+   "quote": "伤官若伤尽，却喜见官星。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-10"
+  },
+  {
+   "paragraph_id": "YH-006-P005",
+   "quote": "伤官用财，不宜印乡。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-11"
+  },
+  {
+   "paragraph_id": "YH-006-P006",
+   "quote": "伤官见官，印运不妨。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-12"
+  },
+  {
+   "paragraph_id": "YH-006-P010",
+   "quote": "印綬比肩，不忌财乡。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-13"
+  },
+  {
+   "paragraph_id": "YH-006-P011",
+   "quote": "印綬多根，身旺必贫。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-14"
+  },
+  {
+   "paragraph_id": "YH-006-P015",
+   "quote": "干与支同剋妻。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-15"
+  },
+  {
+   "paragraph_id": "YH-006-P016",
+   "quote": "辛卯、戊寅不怕杀多。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-16"
+  },
+  {
+   "paragraph_id": "YH-007-P005",
+   "quote": "却喜身旺，不喜印綬，亦恐伤其食神也。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-17"
+  },
+  {
+   "paragraph_id": "YH-009-P066",
+   "quote": "凡命中带此二者，主福浅寿薄。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-18"
+  },
+  {
+   "paragraph_id": "YH-007-P033",
+   "quote": "大抵财不论偏正，皆喜印綬，必能发福。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-19"
+  },
+  {
+   "paragraph_id": "YH-007-P040",
+   "quote": "只恐兄弟姊妹有夺之，则福不全",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-20"
+  },
+  {
+   "paragraph_id": "YH-007-P042",
+   "quote": "背禄逐马，守穷途而悽惶也。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-21"
+  },
+  {
+   "paragraph_id": "YH-008-P015",
+   "quote": "大率官星须得印綬、身旺则发；若无伤官破印，身不弱者便为贵命。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-22"
+  },
+  {
+   "paragraph_id": "YH-008-P030",
+   "quote": "如有一杀，而制伏有二三，复行制伏之运，反不作福。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-23"
+  },
+  {
+   "paragraph_id": "YH-008-P036",
+   "quote": "如身强杀浅，则是假杀为权刃。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-24"
+  },
+  {
+   "paragraph_id": "YH-008-P033",
+   "quote": "元有制伏，可行杀旺之方；元无制伏，可行制伏之运。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-25"
+  },
+  {
+   "paragraph_id": "YH-009-P001",
+   "quote": "忌身弱、忌见财，生忌无制",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-26"
+  },
+  {
+   "paragraph_id": "YH-009-P040",
+   "quote": "如带印綬，须带官星，谓之官印两全，必为贵命。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-27"
+  },
+  {
+   "paragraph_id": "YH-009-P032",
+   "quote": "最怕行印綬死绝之运",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-28"
+  },
+  {
+   "paragraph_id": "YH-009-P010",
+   "quote": "甲申、乙酉、丁丑、戊寅、己卯、辛未、癸未，此七日生主杀，性急伶俐、心巧聪明。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-29"
+  },
+  {
+   "paragraph_id": "YH-009-P079",
+   "quote": "男命见劫财多剋妻，女命见伤官多剋夫。此极论也。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-30"
+  },
+  {
+   "paragraph_id": "YH-009-P073",
+   "quote": "五阳见五阴为败财，主剋妻害子。",
+   "quote_in_corpus": true,
+   "rule_id": "R-SS-31"
+  }
+ ],
+ "多余": [],
+ "待拆分总数": 136,
+ "新规则": {
+  "R-SS-10": {
+   "level": "原文（条件操作化为推导）",
+   "name": "伤官伤尽喜见官星",
+   "paragraph_id": "YH-006-P001",
+   "quote": "伤官若伤尽，却喜见官星。"
+  },
+  "R-SS-11": {
+   "level": "原文（条件操作化为推导）",
+   "name": "伤官用财忌印乡",
+   "paragraph_id": "YH-006-P005",
+   "quote": "伤官用财，不宜印乡。"
+  },
+  "R-SS-12": {
+   "level": "原文（条件操作化为推导）",
+   "name": "伤官见官印运不妨",
+   "paragraph_id": "YH-006-P006",
+   "quote": "伤官见官，印运不妨。"
+  },
+  "R-SS-13": {
+   "level": "原文（条件操作化为推导）",
+   "name": "印綬比肩不忌财乡",
+   "paragraph_id": "YH-006-P010",
+   "quote": "印綬比肩，不忌财乡。"
+  },
+  "R-SS-14": {
+   "level": "原文（条件操作化为推导）",
+   "name": "印綬多根身旺必贫",
+   "paragraph_id": "YH-006-P011",
+   "quote": "印綬多根，身旺必贫。"
+  },
+  "R-SS-15": {
+   "level": "原文（条件操作化为推导）",
+   "name": "干与支同剋妻",
+   "paragraph_id": "YH-006-P015",
+   "quote": "干与支同剋妻。"
+  },
+  "R-SS-16": {
+   "level": "原文（条件操作化为推导）",
+   "name": "辛卯戊寅不怕杀多",
+   "paragraph_id": "YH-006-P016",
+   "quote": "辛卯、戊寅不怕杀多。"
+  },
+  "R-SS-17": {
+   "level": "原文（条件操作化为推导）",
+   "name": "食神喜身旺不喜印",
+   "paragraph_id": "YH-007-P005",
+   "quote": "却喜身旺，不喜印綬，亦恐伤其食神也。"
+  },
+  "R-SS-18": {
+   "level": "原文（条件操作化为推导）",
+   "name": "倒食（枭神夺食）",
+   "paragraph_id": "YH-009-P066",
+   "quote": "凡命中带此二者，主福浅寿薄。"
+  },
+  "R-SS-19": {
+   "level": "原文（条件操作化为推导）",
+   "name": "财格喜印",
+   "paragraph_id": "YH-007-P033",
+   "quote": "大抵财不论偏正，皆喜印綬，必能发福。"
+  },
+  "R-SS-20": {
+   "level": "原文（条件操作化为推导）",
+   "name": "偏财怕兄弟分夺",
+   "paragraph_id": "YH-007-P040",
+   "quote": "只恐兄弟姊妹有夺之，则福不全"
+  },
+  "R-SS-21": {
+   "level": "原文（引句）+ 外部文献（三命通会·卷六·背禄逐马）定义操作化",
+   "name": "背禄逐马",
+   "paragraph_id": "YH-007-P042",
+   "quote": "背禄逐马，守穷途而悽惶也。"
+  },
+  "R-SS-22": {
+   "level": "原文（条件操作化为推导）",
+   "name": "正官格喜印身旺忌伤官",
+   "paragraph_id": "YH-008-P015",
+   "quote": "大率官星须得印綬、身旺则发；若无伤官破印，身不弱者便为贵命。"
+  },
+  "R-SS-23": {
+   "level": "原文（条件操作化为推导）",
+   "name": "一杀制伏二三反不作福",
+   "paragraph_id": "YH-008-P030",
+   "quote": "如有一杀，而制伏有二三，复行制伏之运，反不作福。"
+  },
+  "R-SS-24": {
+   "level": "原文（条件操作化为推导）",
+   "name": "身旺杀浅假杀为权",
+   "paragraph_id": "YH-008-P036",
+   "quote": "如身强杀浅，则是假杀为权刃。"
+  },
+  "R-SS-25": {
+   "level": "原文（条件操作化为推导）",
+   "name": "七杀岁运喜忌",
+   "paragraph_id": "YH-008-P033",
+   "quote": "元有制伏，可行杀旺之方；元无制伏，可行制伏之运。"
+  },
+  "R-SS-26": {
+   "level": "原文（条件操作化为推导）",
+   "name": "七杀忌财生",
+   "paragraph_id": "YH-009-P001",
+   "quote": "忌身弱、忌见财，生忌无制"
+  },
+  "R-SS-27": {
+   "level": "原文（条件操作化为推导）",
+   "name": "官印两全",
+   "paragraph_id": "YH-009-P040",
+   "quote": "如带印綬，须带官星，谓之官印两全，必为贵命。"
+  },
+  "R-SS-28": {
+   "level": "原文（条件操作化为推导）",
+   "name": "印綬死绝之运",
+   "paragraph_id": "YH-009-P032",
+   "quote": "最怕行印綬死绝之运"
+  },
+  "R-SS-29": {
+   "level": "原文（日柱清单，非吉凶）",
+   "name": "七日主杀性情",
+   "paragraph_id": "YH-009-P010",
+   "quote": "甲申、乙酉、丁丑、戊寅、己卯、辛未、癸未，此七日生主杀，性急伶俐、心巧聪明。"
+  },
+  "R-SS-30": {
+   "level": "原文（条件操作化为推导）",
+   "name": "劫财多剋妻 / 伤官多剋夫",
+   "paragraph_id": "YH-009-P079",
+   "quote": "男命见劫财多剋妻，女命见伤官多剋夫。此极论也。"
+  },
+  "R-SS-31": {
+   "level": "原文（条件操作化为推导）",
+   "name": "阳干败财 / 阴干劫财",
+   "paragraph_id": "YH-009-P073",
+   "quote": "五阳见五阴为败财，主剋妻害子。"
+  }
+ },
+ "映射": {
+  "分类统计": {
+   "例外": 3,
+   "修辞": 2,
+   "元原则": 16,
+   "口诀": 1,
+   "定义": 9,
+   "性情": 5,
+   "描述": 3,
+   "条件断": 86,
+   "格局定义": 3,
+   "篇题": 8
+  },
+  "总数": 136,
+  "覆盖状态统计": {
+   "R29 新规则": 28,
+   "实验覆盖": 8,
+   "已覆盖": 15,
+   "待建模": 13,
+   "部分覆盖": 54,
+   "非断语": 18
+  },
+  "限制": "分类/映射为研究者读法（非原文）；「已覆盖」不等于整句语义已精确实现；映射表本身不参与台账锚点扫描（r23 已排除）。"
+ },
+ "未映射": [],
+ "限制": "新规则为实验层（118 盘已见扫描，无独立留出）；载体只取透干与地支本气；「背禄」「死绝运」「制伏太过」等为推导操作化；G17 为 R15 实验层；不进入严格引擎与协议报告；部分吉凶候选（剋妻剋夫、夭寿）仅作原文呈现，不作现实预测。"
+}

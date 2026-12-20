@@ -47,7 +47,8 @@ def load_anchors():
             if not fn.endswith((".py", ".md", ".json")):
                 continue
             if fn in ("corpus_audit_ledger.json", "xiji_endpoint_queue.json",
-                      "r28_audit.py", "xiji_rule_map.json", "r28_results.json"):
+                      "r28_audit.py", "xiji_rule_map.json", "r28_results.json",
+                      "r29_audit.py", "shishen_rule_map.json", "r29_results.json"):
                 continue  # 避免台账/派生队列/映射表被自扫描为已建模锚点
             p = os.path.join(dirpath, fn)
             try:
@@ -149,9 +150,9 @@ def classify(ch, p):
     if chap_id in ("YH-013", "YH-014", "YH-015", "YH-016", "YH-017", "YH-018", "YH-019"):
         return "专题语义层（女命/小儿/关煞）", "属专题性叙事，待专用审计模块"
 
-    # 8b. 十神论层（六/七/八/九章未锚段落）
+    # 8b. 十神论层（六/七/八/九章未锚段落，R29 已逐条映射）
     if chap_id in TEN_GOD_CHAPS:
-        return "十神论层（断语待拆分）", "十神论章节剩余条文，待逐条拆分端点"
+        return "十神论层（R29 已映射）", "十神论章节剩余条文，R29 已逐条分类映射（见 docs/shishen_rule_map.json）"
 
     # 8c. 章节级分层（赋歌/论说/格论/专题/文献）
     if chap_id in CHAP_BUCKETS:

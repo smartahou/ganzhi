@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 from collections import Counter, OrderedDict
 
-from yuanhai.engine import paipan, experimental_r25 as r25, experimental_r17 as r17, xiji_rules
+from yuanhai.engine import paipan, experimental_r25 as r25, experimental_r17 as r17, xiji_rules, shishen_rules
 from yuanhai.engine import experimental_r14 as r14, experimental_r15 as r15
 from yuanhai.tools import r13f_audit as f13f
 
@@ -30,6 +30,8 @@ LAYERS = [
      "note": "阳刃/日刃/魁罡/日贵/日德五格；其余神煞条目多待建模。"},
     {"id": "strength", "name": "旺衰（得地 · 冲合）", "state": "实验层（R15）",
      "note": "G17：禄刃抗冲 / 剋身全字局废根 / 月日死绝无气；欠定保留，非严格引擎。"},
+    {"id": "shishen", "name": "十神论断语", "state": "实验层（R29）",
+     "note": "伤官/食神/正财/正官/七杀/印綬/倒食/劫财 22 条谓词（R-SS-10..31）；136 段逐条映射。"},
     {"id": "xiji", "name": "喜忌篇断语", "state": "实验层（R28）",
      "note": "七条明示断语谓词；99 条候选已逐条映射分类与覆盖状态。"},
     {"id": "luck", "name": "大运 · 流年", "state": "实验层（R17）",
@@ -70,7 +72,8 @@ _BOOK = {"key": None, "ctx": None}
 def _load_book():
     """加载语料/知识库/台账的只读索引（按文件 mtime 缓存）。"""
     files = [ROOT / "data/corpus.json", ROOT / "kb/chapters.json",
-             ROOT / "docs/corpus_audit_ledger.json", ROOT / "docs/xiji_rule_map.json"]
+             ROOT / "docs/corpus_audit_ledger.json", ROOT / "docs/xiji_rule_map.json",
+             ROOT / "docs/shishen_rule_map.json"]
     key = tuple((str(f), f.stat().st_mtime if f.exists() else 0) for f in files)
     if _BOOK["key"] == key:
         return _BOOK["ctx"]
@@ -92,8 +95,11 @@ def _load_book():
     ledger = json.loads(ledger_path.read_text(encoding="utf8")) if ledger_path.exists() else {}
     map_path = ROOT / "docs/xiji_rule_map.json"
     xiji_map = json.loads(map_path.read_text(encoding="utf8")) if map_path.exists() else {}
+    smap_path = ROOT / "docs/shishen_rule_map.json"
+    shishen_map = json.loads(smap_path.read_text(encoding="utf8")) if smap_path.exists() else {}
     ctx = {"para_chapter": para_chapter, "chapter_title": chapter_title,
-           "kb_passage_chapter": kb_passage_chapter, "ledger": ledger, "xiji_map": xiji_map}
+           "kb_passage_chapter": kb_passage_chapter, "ledger": ledger, "xiji_map": xiji_map,
+           "shishen_map": shishen_map}
     _BOOK.update(key=key, ctx=ctx)
     return ctx
 
@@ -244,6 +250,17 @@ def _xiji_findings(chart, dayun_gz, gender, ctx):
     return out
 
 
+def _shishen_findings(chart, dayun_gz, year_gz, gender, ctx):
+    out = []
+    for r in shishen_rules.evaluate_all(chart, dayun=dayun_gz, year=year_gz, gender=gender):
+        out.append(_finding(
+            r["rule_id"], "shishen", r["name"], r["status"], r["detail"],
+            level=r["level"], verdict=r["verdict"], quote=r["quote"],
+            passage_id=r["paragraph_id"], rule_id=r["rule_id"], source="实验层 R29",
+            checks=[_split_check(c) for c in r["checks"]], ctx=ctx))
+    return out
+
+
 def _luck_findings(pillars, dayun_gz, year_gz, ctx):
     if not dayun_gz and not year_gz:
         return []
@@ -328,6 +345,9 @@ def _coverage(findings, ctx, gender):
             "modeled_ratio": round(100.0 * modeled / total, 2) if total else 0,
             "top_pending": [{"bucket": k, "paragraphs": v} for k, v in top_pending],
             "xiji_map": {k: xm.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in xm},
+            "shishen_map": {k: (ctx.get("shishen_map") or {}).get(k)
+                            for k in ("总数", "分类统计", "覆盖状态统计")
+                            if k in (ctx.get("shishen_map") or {})},
             "note": "已建模＝被规则/审计引用的断语锚点；内置＝五行/十神/藏干/排盘等定义与历法层；"
                     "其余为按体裁登记的待建模段落（赋歌/论说/十神论/喜忌等）。",
         },
@@ -363,12 +383,14 @@ def book_summary():
         ((k, v) for k, v in stats.items() if k not in builtin_keys and k != "已建模（规则锚点已引用）"),
         key=lambda kv: (-kv[1], kv[0]))
     xm = ctx.get("xiji_map") or {}
+    sm = ctx.get("shishen_map") or {}
     return {
         "chapters": 47, "paragraphs": total, "disposed": cov.get("已处置段落数", 0),
         "modeled_paragraphs": modeled, "builtin_paragraphs": builtin, "pending_paragraphs": pending,
         "modeled_ratio": round(100.0 * modeled / total, 2) if total else 0,
         "top_pending": [{"bucket": k, "paragraphs": v} for k, v in top_pending],
         "xiji_map": {k: xm.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in xm},
+        "shishen_map": {k: sm.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in sm},
         "layers": LAYERS,
         "note": "已建模＝被规则/审计引用的断语锚点；内置＝五行/十神/藏干/排盘等定义与历法层；"
                 "其余为按体裁登记的待建模段落（赋歌/论说/十神论/喜忌等）。",
@@ -384,6 +406,7 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None):
     findings.extend(_shensha_findings(chart, dayun_gz, ctx))
     findings.append(_strength_finding(pillars, ctx))
     findings.extend(_xiji_findings(chart, dayun_gz, gender, ctx))
+    findings.extend(_shishen_findings(chart, dayun_gz, year_gz, gender, ctx))
     findings.extend(_luck_findings(pillars, dayun_gz, year_gz, ctx))
     coverage = _coverage(findings, ctx, gender)
     return {

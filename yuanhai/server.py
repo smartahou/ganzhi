@@ -723,6 +723,14 @@ def xiji_map_data():
             "queue_total": queue.get("候选端点数")}
 
 
+def shishen_map_data():
+    path = os.path.join(ROOT, "docs", "shishen_rule_map.json")
+    if not os.path.exists(path):
+        return {"available": False}
+    data = load_json(path, {}) or {}
+    return {"available": True, "map": data}
+
+
 def study_meta():
     """研习页数据：全书覆盖摘要、分层地图、严格引擎规则清单、喜忌篇映射。"""
     try:
@@ -743,7 +751,7 @@ def study_meta():
         except Exception:
             traceback.print_exc()
     return {"available": True, "book": book, "rules": rules,
-            "xiji": xiji_map_data()}
+            "xiji": xiji_map_data(), "shishen": shishen_map_data()}
 
 
 def sample_path(kind):

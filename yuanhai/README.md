@@ -4,7 +4,9 @@
 >
 > **可选字体方案（2026-12-21）**：顶栏「字体 · 宋体 / 刻本」可切换古籍刻本字形（Qiji，来源 https://github.com/LingDong-/qiji-font ，`assets/fonts/qiji.woff2`，按需加载，选择记入 localStorage）；默认仍为系统宋体。
 >
-> **R25–R28 最新（2026-12-21）**：完成度与自检见 [COMPLETION_REPORT.md](docs/COMPLETION_REPORT.md) 与 [review_r27.md](docs/review_r27.md)（语料处置 100%，已建模锚点 72/2436 段，非全部算法化）；[review_r28.md](docs/review_r28.md) 完成喜忌篇 99 句映射、7 条新谓词（R-XJ-01..07）与原典呈现层；平台 `#/chart` 为「我的八字 · 原典呈现」，新增 `#/study`「研习」页，接口 `POST /api/present`、`GET /api/study/meta`、`GET /api/xiji/map`。
+> **R29 最新（2026-12-21）**：十神论层（伤官说/论食神/正官论/论七杀）136 段逐条映射完成（已覆盖15/实验8/部分54/新规则28/待建模13/非断语18）；`engine/shishen_rules.py` 新增 22 条实验谓词 R-SS-10..31；外部文献（三命通会）仅用于背禄逐马/伤官伤尽等争议句操作化（见 [external_refs_r29.md](docs/external_refs_r29.md)、[review_r29.md](docs/review_r29.md)）；呈现层增至 8 层，研习页新增十神论映射表。
+>
+> **R25–R28（2026-12-21）**：完成度与自检见 [COMPLETION_REPORT.md](docs/COMPLETION_REPORT.md) 与 [review_r27.md](docs/review_r27.md)（语料处置 100%，已建模锚点 72/2436 段，非全部算法化）；[review_r28.md](docs/review_r28.md) 完成喜忌篇 99 句映射、7 条新谓词（R-XJ-01..07）与原典呈现层；平台 `#/chart` 为「我的八字 · 原典呈现」，新增 `#/study`「研习」页，接口 `POST /api/present`、`GET /api/study/meta`、`GET /api/xiji/map`。
 
 本目录是"历史干支实验室"的**子平法专项研究与平台**。自 R6 起已合并回 `main`，不再使用独立分支或独立 worktree；平台与引擎在同一目录、同一提交内演进。
 
