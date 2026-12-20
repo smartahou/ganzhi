@@ -1,3 +1,0 @@
-research(yuanhai): month-root vs clash/combination rule set closing the G-series blind spot
-
-R15o: five textual endpoints (L710 亥卯未 dissolving month root into officer-kill, Yue Fei chart one-combination-one-clash, L712 申冲寅, plus wealth-combination controls P034/P007). Original H-RC1 (clashed month root loses 得地) and H-RC2 (month root absorbed into a complete 三合 with non-self element) score 3 match 1 consistent 1 abstention 0 conflict; frozen G series confirmed undetermined on L710/L712 and misleadingly 旺 on the Yue Fei chart. New boundaries registered: clash-beats-combination for the same branch, half-combination wealth auspicious cases not yet covered. Full suite 726 tests with only the pre-existing py3.7 dict-union error.
