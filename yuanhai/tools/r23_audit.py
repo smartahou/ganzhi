@@ -51,7 +51,8 @@ def load_anchors():
                       "r29_audit.py", "shishen_rule_map.json", "r29_results.json",
                       "r30_audit.py", "geju_rule_map.json", "r30_results.json",
                       "r31_audit.py", "nvming_rule_map.json", "r31_results.json",
-                      "r32_audit.py", "liuqin_rule_map.json", "r32_results.json"):
+                      "r32_audit.py", "liuqin_rule_map.json", "r32_results.json",
+                      "r33_audit.py", "kejia_rule_map.json", "r33_results.json"):
                 continue  # 避免台账/派生队列/映射表被自扫描为已建模锚点
             p = os.path.join(dirpath, fn)
             try:
@@ -100,7 +101,7 @@ CHAP_BUCKETS = {
     "YH-037": ("赋歌层（万金赋，语义待逐句解析）", "韵文"),
     "YH-038": ("赋歌层（挈要捷驰玄妙诀，语义待逐句解析）", "韵文"),
     "YH-039": ("论说层（渊源集说，待拆分）", "论说性文字"),
-    "YH-040": ("赋歌层（科甲歌，语义待逐句解析）", "韵文；科举专题"),
+    "YH-040": ("科甲歌层（R33 已映射）", "科甲歌，R33 已逐条映射"),
     "YH-041": ("格论层（R30 已映射）", "身弱论，R30 已逐条映射"),
     "YH-042": ("格论层（R30 已映射）", "弃命从杀论，R30 已逐条映射"),
     "YH-043": ("赋歌层（五行生剋赋，语义待逐句解析）", "韵文"),
@@ -136,6 +137,10 @@ def classify(ch, p):
     # 4b. 六亲层（YH-012 六亲总篇，R32 已逐条映射；先于神煞关键词命中）
     if chap_id == "YH-012":
         return "六亲层（R32 已映射）", "六亲总篇条文，R32 已逐条分类映射（见 docs/liuqin_rule_map.json）"
+
+    # 4c. 科甲歌层（YH-040 子平百章论科甲歌 / 四言独步，R33 已逐条映射；先于神煞关键词命中）
+    if chap_id == "YH-040":
+        return "科甲歌层（R33 已映射）", "科甲歌条文，R33 已逐条分类映射（见 docs/kejia_rule_map.json）"
 
     # 5. 神煞层（SHENSHA 关键词命中）
     if SHENSHA_EXACT.search(text):
