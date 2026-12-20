@@ -739,6 +739,14 @@ def geju_map_data():
     return {"available": True, "map": data}
 
 
+def nvming_map_data():
+    path = os.path.join(ROOT, "docs", "nvming_rule_map.json")
+    if not os.path.exists(path):
+        return {"available": False}
+    data = load_json(path, {}) or {}
+    return {"available": True, "map": data}
+
+
 def study_meta():
     """研习页数据：全书覆盖摘要、分层地图、严格引擎规则清单、喜忌篇映射。"""
     try:
@@ -759,7 +767,8 @@ def study_meta():
         except Exception:
             traceback.print_exc()
     return {"available": True, "book": book, "rules": rules,
-            "xiji": xiji_map_data(), "shishen": shishen_map_data(), "geju": geju_map_data()}
+            "xiji": xiji_map_data(), "shishen": shishen_map_data(), "geju": geju_map_data(),
+            "nvming": nvming_map_data()}
 
 
 def sample_path(kind):

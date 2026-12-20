@@ -44,6 +44,7 @@ const state = {
   studyFilter: "all",
   studyFilter2: "all",
   studyFilter3: "all",
+  studyFilter4: "all",
   graphMode: "list",
   algFilter: "all",
   report: null,
@@ -417,6 +418,13 @@ function bindGlobal() {
     if (sfilter3) {
       ev.preventDefault();
       state.studyFilter3 = sfilter3.dataset.studyFilter3;
+      if (state.route === "study") renderStudy();
+      return;
+    }
+    const sfilter4 = ev.target.closest("[data-study-filter4]");
+    if (sfilter4) {
+      ev.preventDefault();
+      state.studyFilter4 = sfilter4.dataset.studyFilter4;
       if (state.route === "study") renderStudy();
       return;
     }
@@ -1161,7 +1169,7 @@ function renderChart() {
             <button class="btn primary" type="submit" ${state.presentLoading ? "disabled" : ""}>${state.presentLoading ? "呈现中…" : "原典呈现"}</button>
             <button class="btn ghost" type="button" id="present-demo">载入样例</button>
           </form>
-          <p class="small muted" style="margin-top:10px">呈现范围：严格引擎规则 + R25 神煞格 / R15 旺衰 / R28 喜忌篇 / R17 岁运实验层。实验层结果不冒充严格引擎结论。</p>
+          <p class="small muted" style="margin-top:10px">呈现范围：严格引擎规则 + R25 神煞格 / R15 旺衰 / R28 喜忌篇 / R29 十神论 / R30 格论层 / R31 专题语义层 / R17 岁运实验层。实验层结果不冒充严格引擎结论。</p>
         </div>
         <div class="panel" style="margin-top:14px">
           <div class="panel-head"><div class="panel-title">覆盖说明</div><span class="panel-note">如实标注</span></div>
@@ -1170,6 +1178,7 @@ function renderChart() {
             <div class="spread"><span>逐段审计处置</span><span>100%</span></div>
             <div class="spread"><span>已建模断语锚点</span><span>${state.studyMeta?.book?.modeled_paragraphs ?? "—"} 段</span></div>
             <div class="spread"><span>喜忌篇候选映射</span><span>99 句</span></div>
+            <div class="spread"><span>专题语义层映射</span><span>139 段</span></div>
             <div class="spread"><span>未建模层</span><span>只计覆盖</span></div>
           </div>
           <button class="text-btn small" style="margin-top:10px" data-nav="study">查看逐句映射与规则清单 →</button>
@@ -1240,7 +1249,12 @@ function renderStudy() {
   const filter3 = state.studyFilter3 || "all";
   const filters3 = ["all", "已覆盖", "实验覆盖", "部分覆盖", "R30 新规则", "待建模", "非断语"];
   const shown3 = filter3 === "all" ? rows3 : rows3.filter((r) => r["覆盖状态"] === filter3);
-  const statusClass = (s) => s === "已覆盖" ? "jade" : (s === "R28 新规则" || s === "R29 新规则" || s === "R30 新规则") ? "blue" : s === "实验覆盖" ? "gold" : "plain";
+  const nm = meta?.nvming?.map || {};
+  const rows4 = nm["逐条"] || [];
+  const filter4 = state.studyFilter4 || "all";
+  const filters4 = ["all", "已覆盖", "实验覆盖", "部分覆盖", "R31 新规则", "待建模", "非断语"];
+  const shown4 = filter4 === "all" ? rows4 : rows4.filter((r) => r["覆盖状态"] === filter4);
+  const statusClass = (s) => s === "已覆盖" ? "jade" : (s === "R28 新规则" || s === "R29 新规则" || s === "R30 新规则" || s === "R31 新规则") ? "blue" : s === "实验覆盖" ? "gold" : "plain";
   $("#main").innerHTML = `
     <div class="page-head">
       <div><div class="eyebrow">Study · 研习</div><h1>研习 · 从原典到命盘</h1>
@@ -1250,10 +1264,10 @@ function renderStudy() {
     <div class="grid-3">
       <div class="panel"><div class="eyebrow">01 · 读原典</div><h3>按篇研读</h3><p class="small muted">47 篇 2436 段固定底本；点击任意段落编号可查看研究层记录、引证与异文。右上角「字体」可切换古籍刻本字形（Qiji），更适合慢读原文。</p><button class="btn small ghost" data-nav="read">进入典籍研读</button></div>
       <div class="panel"><div class="eyebrow">02 · 看命盘</div><h3>输入八字</h3><p class="small muted">用「我的八字」输入出生时间或四柱，查看已算法化条文如何呈现此盘，以及本书覆盖了多少信息。</p><button class="btn small ghost" data-nav="chart">打开我的八字</button></div>
-      <div class="panel"><div class="eyebrow">03 · 逐层核对</div><h3>原文 ↔ 谓词</h3><p class="small muted">下方列出九层研习地图、严格引擎规则清单，以及喜忌篇 99 句、十神论 136 段、格论层 61 段的逐条分类与覆盖状态。</p><div class="row wrap" style="gap:6px"><button class="text-btn small" data-scroll-to="study-xiji">喜忌篇 ↓</button><button class="text-btn small" data-scroll-to="study-shishen">十神论 ↓</button><button class="text-btn small" data-scroll-to="study-geju">格论层 ↓</button></div></div>
+      <div class="panel"><div class="eyebrow">03 · 逐层核对</div><h3>原文 ↔ 谓词</h3><p class="small muted">下方列出十层研习地图、严格引擎规则清单，以及喜忌篇 99 句、十神论 136 段、格论层 61 段、专题语义层 139 段的逐条分类与覆盖状态。</p><div class="row wrap" style="gap:6px"><button class="text-btn small" data-scroll-to="study-xiji">喜忌篇 ↓</button><button class="text-btn small" data-scroll-to="study-shishen">十神论 ↓</button><button class="text-btn small" data-scroll-to="study-geju">格论层 ↓</button><button class="text-btn small" data-scroll-to="study-nvming">专题语义层 ↓</button></div></div>
     </div>
     <section class="panel" style="margin-top:18px">
-      <div class="panel-head"><div class="panel-title">九层研习地图</div><span class="panel-note">严格引擎与实验层分列</span></div>
+      <div class="panel-head"><div class="panel-title">十层研习地图</div><span class="panel-note">严格引擎与实验层分列</span></div>
       <div class="study-layers">${(book.layers || []).map((l, i) => `<div class="study-layer">
         <div class="row" style="gap:8px;align-items:baseline"><span class="mono faint small">0${i + 1}</span><strong class="serif">${esc(l.name)}</strong><span class="chip ${l.state.includes("实验") ? "gold" : l.state === "已算法化" ? "jade" : "plain"}">${esc(l.state)}</span></div>
         <p class="small muted" style="margin:6px 0 0">${esc(l.note)}</p></div>`).join("")}</div>
@@ -1308,6 +1322,23 @@ function renderStudy() {
         }).join("") || `<tr><td colspan="5" class="muted">该筛选下没有条目。</td></tr>`}
       </tbody></table></div>
       <p class="small muted" style="margin-top:8px">${esc(gm["限制"] || "")}</p>
+    </section>
+    <section class="panel" id="study-nvming" style="margin-top:18px">
+      <div class="panel-head"><div class="panel-title">专题语义层 139 段 · 逐条映射</div><span class="panel-note">${esc(nm["总数"] || 0)} 条 · 女命 / 小儿 / 关煞</span></div>
+      ${nm["总数"] ? `<div class="row wrap small" style="gap:6px;margin-bottom:10px">${Object.entries(nm["覆盖状态统计"] || {}).map(([k, v]) =>
+        `<span class="chip ${statusClass(k)}">${esc(k)} ${v}</span>`).join("")}<span class="faint" style="margin-left:8px">分类：${Object.entries(nm["分类统计"] || {}).map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</span></div>` : ""}
+      <div class="filterbar" style="margin:0 0 10px">${filters4.map((f) => `<button class="chip clickable ${filter4 === f ? "active" : ""}" data-study-filter4="${esc(f)}">${f === "all" ? `全部 ${rows4.length}` : esc(f)}</button>`).join("")}</div>
+      <div class="study-table-wrap"><table class="cov-table study-table"><thead><tr><th>原文（点击定位原典）</th><th>分类</th><th>覆盖状态</th><th>映射</th><th>说明</th></tr></thead><tbody>
+        ${shown4.map((r) => {
+          const anchor = readAnchorFor(r["段落id"]);
+          return `<tr><td><button class="text-btn study-quote" data-read-anchor="${esc(anchor || "")}" title="${esc(r["段落id"])}">${esc(r["原文"])}</button><div class="mono faint small">${esc(r["段落id"])}</div></td>
+            <td class="small">${esc(r["分类"])}</td>
+            <td><span class="chip ${statusClass(r["覆盖状态"])}">${esc(r["覆盖状态"])}</span></td>
+            <td class="mono small">${esc(r["映射"] || "—")}</td>
+            <td class="small muted">${esc(r["说明"])}</td></tr>`;
+        }).join("") || `<tr><td colspan="5" class="muted">该筛选下没有条目。</td></tr>`}
+      </tbody></table></div>
+      <p class="small muted" style="margin-top:8px">${esc(nm["限制"] || "")}</p>
     </section>
     <section class="panel" style="margin-top:18px">
       <div class="panel-head"><div class="panel-title">严格引擎规则清单</div><span class="panel-note">${(meta?.rules || []).length} 条 · 点击算法/篇章查看</span></div>

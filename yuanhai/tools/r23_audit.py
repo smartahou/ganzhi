@@ -49,7 +49,8 @@ def load_anchors():
             if fn in ("corpus_audit_ledger.json", "xiji_endpoint_queue.json",
                       "r28_audit.py", "xiji_rule_map.json", "r28_results.json",
                       "r29_audit.py", "shishen_rule_map.json", "r29_results.json",
-                      "r30_audit.py", "geju_rule_map.json", "r30_results.json"):
+                      "r30_audit.py", "geju_rule_map.json", "r30_results.json",
+                      "r31_audit.py", "nvming_rule_map.json", "r31_results.json"):
                 continue  # 避免台账/派生队列/映射表被自扫描为已建模锚点
             p = os.path.join(dirpath, fn)
             try:
@@ -149,7 +150,7 @@ def classify(ch, p):
 
     # 8. 女命/小儿/关煞专题语义层
     if chap_id in ("YH-013", "YH-014", "YH-015", "YH-016", "YH-017", "YH-018", "YH-019"):
-        return "专题语义层（女命/小儿/关煞）", "属专题性叙事，待专用审计模块"
+        return "专题语义层（R31 已映射）", "女命/小儿/关煞条文，R31 已逐条分类映射（见 docs/nvming_rule_map.json）"
 
     # 8b. 十神论层（六/七/八/九章未锚段落，R29 已逐条映射）
     if chap_id in TEN_GOD_CHAPS:
