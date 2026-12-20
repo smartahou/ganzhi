@@ -1,0 +1,199 @@
+# -*- coding: utf-8 -*-
+"""R23: 全语料逐段审计台账。
+
+为每段固定底本段落分配可审计的处置标签：
+- 已建模：段落 id 在锚点注册表（现有审计文档/末端端点中被引用）
+- 排盘/历法层：起例章节（包含【如...】四柱例），paipan 已实现
+- 藏干层：暗藏/纳音基础章节，canggan 已内置
+- 神煞层：明示天乙贵人/驿马/桃花/华盖等，尚未建模
+- 诗诀/赋歌层：韵文断语，语义待逐句解析后才能建模
+- 喜忌端点层：喜忌篇中可拆成端点（手工待拆）
+- 定义层：五行/十神定义性段落（引擎已内置，非断语）
+- 女命/小儿/关煞/孤寡等：专题语义层（待专用审计）
+- 待审：逐段语义化的待办队列
+
+输出 yuanhai/docs/corpus_audit_ledger.json：全段落处置 + 章节汇总 + 待审样本。
+"""
+import json, re, os
+from collections import Counter, defaultdict
+from yuanhai.tools import r13b_audit as base
+
+ROOT = base.ROOT
+CORPUS = ROOT / "data" / "corpus.json"
+OUT = ROOT / "docs" / "corpus_audit_ledger.json"
+
+# 神煞关键词（用于识别神煞层段落）
+SHENSHA = {
+    "天乙贵人", "驿马", "桃花", "华盖", "将星", "金舆", "文昌", "孤辰", "寡宿",
+    "空亡", "劫煞", "灾煞", "亡神", "阴差阳错", "十恶大败", "吊客", "白虎",
+    "天德", "月德", "天乙", "化解", "咸池",
+}
+SHENSHA_CH = "天乙贵人驿马桃花华盖将星金舆文昌孤辰寡宿空亡劫煞灾煞亡神阴差阳错十恶大败吊客白虎天德月德化解咸池"
+
+# 韵文标识
+POEM_MARKS = ("《诗诀》", "诗诀", "歌曰", "赋曰", "诀曰", "口诀", "歌诀")
+
+SHENSHA_EXACT = re.compile("|".join(sorted(SHENSHA, key=len, reverse=True)))
+
+def load_anchors():
+    """扫描 repo 内所有已引用的断语锚点 id（YH-xxx-Pyyy / L###）。"""
+    anchors = set()
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        # 跳过缓存与数据
+        parts = set(dirpath.split(os.sep))
+        if any(x in parts for x in ("__pycache__", ".git", "data")):
+            continue
+        for fn in filenames:
+            if not fn.endswith((".py", ".md", ".json")):
+                continue
+            if fn == "corpus_audit_ledger.json":
+                continue  # 避免台账自扫描污染锚点表
+            p = os.path.join(dirpath, fn)
+            try:
+                txt = open(p, encoding="utf8").read()
+            except Exception:
+                continue
+            for m in re.finditer(r"YH-\d{3}-P\d{3}", txt):
+                anchors.add(m.group(0))
+    # L### locators (不作为段落 id，不纳入段落注册表；单独统计)
+    ls = set()
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        parts = set(dirpath.split(os.sep))
+        if any(x in parts for x in ("__pycache__", ".git", "data")):
+            continue
+        for fn in filenames:
+            if not fn.endswith((".py", ".md", ".json")):
+                continue
+            p = os.path.join(dirpath, fn)
+            try:
+                txt = open(p, encoding="utf8").read()
+            except Exception:
+                continue
+            for m in re.finditer(r"\bL\d{3,4}\b", txt):
+                ls.add(m.group(0))
+    return anchors, ls
+
+# 章节级处置（按章义与体裁分层）
+CHAP_BUCKETS = {
+    "YH-011": ("专题层（金神/纳音，待建模）", "金神格基于纳音，纳音层未建"),
+    "YH-012": ("专题层（六亲，待专用审计）", "六亲叙事性断语，待专用审计模块"),
+    "YH-021": ("赋歌层（语义待逐句解析）", "举要歌韵文"),
+    "YH-022": ("论说层（定真论，待拆分）", "论说性文字；异本定真论曾作 G 系旁证（A L456/458）"),
+    "YH-024": ("格论层（神趣八法，待拆分）", "格法列举，待逐条转端点"),
+    "YH-025": ("论说层（杂论口诀，待拆分）", "口诀式论说，待逐条语义化"),
+    "YH-026": ("论说层（群兴论，待拆分）", "论说性文字"),
+    "YH-027": ("论说层（论命细法，待拆分）", "细法条文，待逐条转端点"),
+    "YH-028": ("赋歌层（心镜歌，语义待逐句解析）", "韵文"),
+    "YH-029": ("赋歌层（妖祥赋，语义待逐句解析）", "韵文"),
+    "YH-030": ("赋歌层（相心赋，语义待逐句解析）", "韵文；性情类"),
+    "YH-031": ("赋歌层（玄机赋，语义待逐句解析）", "韵文（已引 048 伤尽行官运）"),
+    "YH-032": ("赋歌层（幽微赋，语义待逐句解析）", "韵文"),
+    "YH-033": ("赋歌层（五行元理消息赋，语义待逐句解析）", "长赋；含病药/断语大集，最大单一未解析块"),
+    "YH-034": ("论说层（造微论，待拆分）", "论说性文字"),
+    "YH-035": ("论说层（人鑑论，待拆分）", "论说性文字"),
+    "YH-036": ("赋歌层（爱憎赋，语义待逐句解析）", "韵文"),
+    "YH-037": ("赋歌层（万金赋，语义待逐句解析）", "韵文"),
+    "YH-038": ("赋歌层（挈要捷驰玄妙诀，语义待逐句解析）", "韵文"),
+    "YH-039": ("论说层（渊源集说，待拆分）", "论说性文字"),
+    "YH-040": ("赋歌层（科甲歌，语义待逐句解析）", "韵文；科举专题"),
+    "YH-041": ("格论层（身弱论，待拆分）", "身弱专题条文"),
+    "YH-042": ("格论层（弃命从杀论，待拆分）", "从杀专题条文"),
+    "YH-043": ("赋歌层（五行生剋赋，语义待逐句解析）", "韵文"),
+    "YH-044": ("赋歌层（珞琭子消息赋，语义待逐句解析）", "外典赋文（徐子平注本）"),
+    "YH-045": ("论说层（八字撮要法，待拆分）", "撮要条文"),
+    "YH-046": ("格论层（格局生死引用，待拆分）", "格局生死引用条文"),
+    "YH-047": ("文献层（会要命书说）", "书目文献考，非断语"),
+}
+TEN_GOD_CHAPS = ("YH-006", "YH-007", "YH-008", "YH-009")
+
+def classify(ch, p):
+    pid = p["id"]
+    text = p["text"]
+    chap_id = ch["id"]
+    chap_title = ch["title"]
+
+    # 1. 已建模（锚点注册表命中）
+    if pid in ANCHORS:
+        return "已建模（规则锚点已引用）", "该段落作为已有研究批次的原典锚点被引用"
+
+    # 2. 排盘/历法层：起例章节（示例命例）
+    if chap_id == "YH-004" or "如【" in text or "假如【" in text:
+        return "排盘/历法层（示例命例）", "paipan 排盘与计算层已实现；该段为原典命例，逐条断语属 R13–R19 端点管理"
+
+    # 3. 藏干层
+    if chap_id in ("YH-002", "YH-003") or "暗藏" in chap_title or "藏遁" in chap_title or "暗藏" in text:
+        return "藏干层（引擎已内置）", "canggan 已内置；非断语，属计算基础设施"
+
+    # 4. 神煞层（SHENSHA 关键词命中）
+    if SHENSHA_EXACT.search(text):
+        return "神煞层（待建模）", "段落出现神煞关键词，当前框架未建模神煞，仅作原文记录"
+
+    # 5. 诗诀/赋歌层（韵文断语）
+    if any(mk in text for mk in POEM_MARKS):
+        return "诗诀/赋歌层（语义待逐句解析）", "韵文断语，需先完成逐句语义化才能转化为可检验端点"
+
+    # 6. 喜忌端点层（YH-023 喜忌篇，可拆分为端点）
+    if chap_id == "YH-023":
+        return "喜忌端点层（待拆分）", "喜忌篇章节，可逐条拆分为十神喜忌端点"
+
+    # 7. 定义层（五行/十神/阴阳基本定义）
+    if chap_id == "YH-001" or "生剋" in chap_title or "五行" in chap_title or chap_id == "YH-005":
+        return "定义层（引擎已内置）", "五行/十神/阴阳定义性段落，引擎 relations/canggan 已内置，非断语"
+
+    # 8. 女命/小儿/关煞专题语义层
+    if chap_id in ("YH-013", "YH-014", "YH-015", "YH-016", "YH-017", "YH-018", "YH-019"):
+        return "专题语义层（女命/小儿/关煞）", "属专题性叙事，待专用审计模块"
+
+    # 8b. 十神论层（六/七/八/九章未锚段落）
+    if chap_id in TEN_GOD_CHAPS:
+        return "十神论层（断语待拆分）", "十神论章节剩余条文，待逐条拆分端点"
+
+    # 8c. 章节级分层（赋歌/论说/格论/专题/文献）
+    if chap_id in CHAP_BUCKETS:
+        return CHAP_BUCKETS[chap_id]
+
+    # 9. 其他待审
+    return "待审（逐段语义化）", "未匹配任何已知层级，待人工逐段语义化后归入上层之一"
+
+def run():
+    global ANCHORS
+    corpus = json.loads(CORPUS.read_text(encoding="utf8"))
+    ANCHORS, LS = load_anchors()
+    ledger = {"段落": [], "章节": [], "统计": Counter(), "未命中锚点样本": []}
+    chap_counter = defaultdict(Counter)
+    for ch in corpus["chapters"]:
+        for p in ch["paragraphs"]:
+            tag, reason = classify(ch, p)
+            ledger["段落"].append({
+                "段落id": p["id"], "章节": ch["id"], "章节标题": ch["title"],
+                "文本长度": len(p["text"]), "处置": tag, "理由": reason,
+                "文本": p["text"][:200],
+            })
+            chap_counter[ch["id"]][tag] += 1
+            ledger["统计"][tag] += 1
+        ledger["章节"].append({
+            "章节": ch["id"], "标题": ch["title"],
+            "段落数": len(ch["paragraphs"]),
+            "处置分布": dict(chap_counter[ch["id"]]),
+        })
+    # 待审样本（前 20）
+    pending = [s for s in ledger["段落"] if s["处置"] == "待审（逐段语义化）"]
+    ledger["待审样本"] = pending[:20]
+    # 统计转 plain dict
+    stats = dict(ledger["统计"])
+    ledger["统计"] = stats
+    total = corpus and sum(len(c["paragraphs"]) for c in corpus["chapters"]) or 1
+    ledger["覆盖率"] = {
+        "总段落数": total,
+        "已处置段落数": total - stats.get("待审（逐段语义化）", 0),
+        "已建模段落数": stats.get("已建模（规则锚点已引用）", 0),
+        "待审占比": round(100 * stats.get("待审（逐段语义化）", 0) / total, 2),
+        "已引用断语锚点数": len(ANCHORS),
+        "已引用 L 标签数": len(LS),
+    }
+    OUT.write_text(json.dumps(ledger, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf8")
+    print("R23_AUDIT_SAVED", OUT)
+    print(json.dumps(ledger["覆盖率"], ensure_ascii=False, indent=1))
+
+if __name__ == "__main__":
+    run()

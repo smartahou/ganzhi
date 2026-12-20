@@ -36,5 +36,5 @@ def implied_world(year_gz, month_gz, named_pillars):
     for wname, w in worlds(year_gz).items():
         seq = dayun_sequence(month_gz, w["forward"], n=12)
         hit = all(p in seq for p in named_pillars)
-        out[wname] = {"性别": w["gender"], "运序列": seq, "全部命中": hit}
+        out[wname] = {"性别": w["gender"], "forward": w["forward"], "运序列": seq, "全部命中": hit}
     return out
