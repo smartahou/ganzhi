@@ -42,6 +42,23 @@ class TestPresentation(unittest.TestCase):
         self.assertEqual(cov["chart"]["triggered"],
                          sum(1 for f in pres["findings"] if f["status"] == "triggered"))
 
+    def test_optional_qiji_font_assets(self):
+        from yuanhai.tools import r13b_audit as base
+        root = base.ROOT
+        font = root / "assets/fonts/qiji.woff2"
+        self.assertTrue(font.exists())
+        self.assertGreater(font.stat().st_size, 100000)
+        self.assertEqual(font.read_bytes()[:4], b"wOF2")
+        css = (root / "assets/style.css").read_text(encoding="utf8")
+        self.assertIn('@font-face', css)
+        self.assertIn('fonts/qiji.woff2', css)
+        self.assertIn('html[data-font="qiji"]', css)
+        html = (root / "index.html").read_text(encoding="utf8")
+        self.assertIn('id="font-toggle"', html)
+        js = (root / "assets/app.js").read_text(encoding="utf8")
+        self.assertIn("applyFontScheme", js)
+        self.assertIn("yuanhai.font_scheme", js)
+
     def test_server_present_payload_pillars(self):
         import importlib
         server = importlib.import_module("yuanhai.server")

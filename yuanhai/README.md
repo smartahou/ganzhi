@@ -2,6 +2,8 @@
 
 > **R13 起全局战略已调整（2026-12-19）**：以 [长期纲领](docs/RESEARCH_CHARTER.md)、[路线图](docs/RESEARCH_ROADMAP.md)、[当前状态](docs/RESEARCH_STATUS.md)、[竞争假说](docs/HYPOTHESES.md) 为当前权威入口。下方旧路线及“只以原典”限制仅适用于严格模型；实验模型独立允许明确标注的原创假说。旧65%指标仅历史记录。
 >
+> **可选字体方案（2026-12-21）**：顶栏「字体 · 宋体 / 刻本」可切换古籍刻本字形（Qiji，来源 https://github.com/LingDong-/qiji-font ，`assets/fonts/qiji.woff2`，按需加载，选择记入 localStorage）；默认仍为系统宋体。
+>
 > **R25–R28 最新（2026-12-21）**：完成度与自检见 [COMPLETION_REPORT.md](docs/COMPLETION_REPORT.md) 与 [review_r27.md](docs/review_r27.md)（语料处置 100%，已建模锚点 72/2436 段，非全部算法化）；[review_r28.md](docs/review_r28.md) 完成喜忌篇 99 句映射、7 条新谓词（R-XJ-01..07）与原典呈现层；平台 `#/chart` 为「我的八字 · 原典呈现」，新增 `#/study`「研习」页，接口 `POST /api/present`、`GET /api/study/meta`、`GET /api/xiji/map`。
 
 本目录是"历史干支实验室"的**子平法专项研究与平台**。自 R6 起已合并回 `main`，不再使用独立分支或独立 worktree；平台与引擎在同一目录、同一提交内演进。

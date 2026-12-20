@@ -136,7 +136,29 @@ async function loadJSON(path) {
   return res.json();
 }
 
+function applyFontScheme(scheme, persist) {
+  const qiji = scheme === "qiji";
+  if (qiji) document.documentElement.dataset.font = "qiji";
+  else delete document.documentElement.dataset.font;
+  const btn = $("#font-toggle");
+  if (btn) {
+    btn.setAttribute("aria-pressed", qiji ? "true" : "false");
+    btn.textContent = qiji ? "字体 · 刻本" : "字体 · 宋体";
+  }
+  if (persist) {
+    try { localStorage.setItem("yuanhai.font_scheme", qiji ? "qiji" : "song"); } catch {}
+  }
+}
+
 async function boot() {
+  let savedFont = "song";
+  try { savedFont = localStorage.getItem("yuanhai.font_scheme") || "song"; } catch {}
+  applyFontScheme(savedFont, false);
+  $("#font-toggle")?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.font === "qiji" ? "song" : "qiji";
+    applyFontScheme(next, true);
+    toast(next === "qiji" ? "已切换为古籍刻本字体（Qiji）" : "已切换为标准宋体");
+  });
   try {
     const [corpus, kb, algorithms, coverage, examples, contract, interpretations, demo] = await Promise.all([
       loadJSON("./data/corpus.json"),
@@ -1200,7 +1222,7 @@ function renderStudy() {
       <div class="row"><button class="btn small primary" data-nav="chart">输入我的八字</button><button class="btn small ghost" data-nav="read">回到原典</button></div>
     </div>
     <div class="grid-3">
-      <div class="panel"><div class="eyebrow">01 · 读原典</div><h3>按篇研读</h3><p class="small muted">47 篇 2436 段固定底本；点击任意段落编号可查看研究层记录、引证与异文。先建立原文语感。</p><button class="btn small ghost" data-nav="read">进入典籍研读</button></div>
+      <div class="panel"><div class="eyebrow">01 · 读原典</div><h3>按篇研读</h3><p class="small muted">47 篇 2436 段固定底本；点击任意段落编号可查看研究层记录、引证与异文。右上角「字体」可切换古籍刻本字形（Qiji），更适合慢读原文。</p><button class="btn small ghost" data-nav="read">进入典籍研读</button></div>
       <div class="panel"><div class="eyebrow">02 · 看命盘</div><h3>输入八字</h3><p class="small muted">用「我的八字」输入出生时间或四柱，查看已算法化条文如何呈现此盘，以及本书覆盖了多少信息。</p><button class="btn small ghost" data-nav="chart">打开我的八字</button></div>
       <div class="panel"><div class="eyebrow">03 · 逐层核对</div><h3>原文 ↔ 谓词</h3><p class="small muted">下方列出七层研习地图、严格引擎规则清单，以及喜忌篇 99 句候选的逐条分类与覆盖状态。</p><button class="text-btn small" data-scroll-to="study-xiji">从喜忌篇开始 ↓</button></div>
     </div>

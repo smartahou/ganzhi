@@ -24,6 +24,12 @@ from urllib.parse import unquote
 
 sys.dont_write_bytecode = True
 
+try:
+    import mimetypes
+    mimetypes.add_type("font/woff2", ".woff2")
+except Exception:
+    pass
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(ROOT)
 # R6 起平台与研究引擎合并在同一 main 分支、同一目录：yuanhai/engine 与平台并列。

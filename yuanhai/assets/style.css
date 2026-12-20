@@ -810,3 +810,26 @@ p { margin: 0 0 12px; }
   .finding-source { margin-left: 0; }
   .study-table th:nth-child(5), .study-table td:nth-child(5) { display: none; }
 }
+
+/* ---------- 可选字体方案：古籍刻本（qiji-font，按需加载） ---------- */
+/* 字体来源：https://github.com/LingDong-/qiji-font （许可见项目仓库） */
+@font-face {
+  font-family: "Qiji";
+  src: url("fonts/qiji.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+}
+html[data-font="qiji"] {
+  --serif: "Qiji", "Noto Serif SC", "Songti SC", "STSong", "SimSun", "Source Han Serif SC", serif;
+}
+.font-toggle {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 11px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--paper-2);
+  color: var(--muted); font-size: 11px; letter-spacing: .08em; white-space: nowrap; cursor: pointer;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+.font-toggle:hover { color: var(--ink); border-color: var(--line-strong); }
+.font-toggle[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); background: var(--paper); }
+@media (max-width: 760px) {
+  .font-toggle { padding: 0 8px; font-size: 10px; }
+}
