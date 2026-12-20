@@ -46,8 +46,8 @@ def load_anchors():
         for fn in filenames:
             if not fn.endswith((".py", ".md", ".json")):
                 continue
-            if fn == "corpus_audit_ledger.json":
-                continue  # 避免台账自扫描污染锚点表
+            if fn in ("corpus_audit_ledger.json", "xiji_endpoint_queue.json"):
+                continue  # 避免台账/派生队列被自扫描为已建模锚点
             p = os.path.join(dirpath, fn)
             try:
                 txt = open(p, encoding="utf8").read()
@@ -124,7 +124,11 @@ def classify(ch, p):
     if chap_id in ("YH-002", "YH-003") or "暗藏" in chap_title or "藏遁" in chap_title or "暗藏" in text:
         return "藏干层（引擎已内置）", "canggan 已内置；非断语，属计算基础设施"
 
-    # 4. 神煞层（SHENSHA 关键词命中）
+    # 4. 神煞格层（YH-010 阳刃/日刃/魁罡/日贵/日德，R25 已建模）
+    if chap_id == "YH-010":
+        return "神煞格层（阳刃/日刃/魁罡/日贵/日德，R25 已建模）", "YH-010 神煞章条文，experimental_r25 已建模并留 P030 端点"
+
+    # 5. 神煞层（SHENSHA 关键词命中）
     if SHENSHA_EXACT.search(text):
         return "神煞层（待建模）", "段落出现神煞关键词，当前框架未建模神煞，仅作原文记录"
 
