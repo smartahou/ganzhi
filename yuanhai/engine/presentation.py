@@ -1,0 +1,394 @@
+# -*- coding: utf-8 -*-
+"""R28 配套：原典呈现聚合层（只读纯聚合，不改任何规则输出）。
+
+把严格引擎报告、实验层（R25 神煞格 / R15 G17 旺衰 / R17 岁运 / R28 喜忌篇）
+与全语料审计台账合并为一份「这本书如何呈现此盘」的结构化结果，供平台
+`/api/present` 与前端「我的八字 · 原典呈现」页面消费。
+
+边界：
+- 每条 finding 保留来源（严格引擎 / 实验层）、证据层级、原典段落与引文；
+- 实验层结果一律标「实验层」，不混入严格引擎结论；
+- 未建模内容只以覆盖统计呈现，不生成吉凶；
+- 已知严格引擎缺陷（男命仍输出 R-NV-01 女命取象）在本层按性别过滤，见 review_r27。
+"""
+import json
+from pathlib import Path
+from collections import Counter, OrderedDict
+
+from yuanhai.engine import paipan, experimental_r25 as r25, experimental_r17 as r17, xiji_rules
+from yuanhai.engine import experimental_r14 as r14, experimental_r15 as r15
+from yuanhai.tools import r13f_audit as f13f
+
+ROOT = Path(__file__).resolve().parents[1]
+
+LAYERS = [
+    {"id": "structure", "name": "排盘 · 十神 · 藏干", "state": "已算法化",
+     "note": "历法基线、十神、藏干、刑冲会合；结构关系不等于实际效力。"},
+    {"id": "pattern", "name": "格局 · 用神 · 从化", "state": "部分算法化",
+     "note": "严格引擎 R-TG-01/R-YS-01/R-CG-01/R-HG-01/R-SS-01/R-YL-01；成破与用神多欠定。"},
+    {"id": "shensha", "name": "神煞格", "state": "实验层（R25）",
+     "note": "阳刃/日刃/魁罡/日贵/日德五格；其余神煞条目多待建模。"},
+    {"id": "strength", "name": "旺衰（得地 · 冲合）", "state": "实验层（R15）",
+     "note": "G17：禄刃抗冲 / 剋身全字局废根 / 月日死绝无气；欠定保留，非严格引擎。"},
+    {"id": "xiji", "name": "喜忌篇断语", "state": "实验层（R28）",
+     "note": "七条明示断语谓词；99 条候选已逐条映射分类与覆盖状态。"},
+    {"id": "luck", "name": "大运 · 流年", "state": "实验层（R17）",
+     "note": "严格引擎 R-TS-01/R-ZT-01/R-DY-01 + R17 推演器（P-E/P-G'/H-RC1/H-RC2/P-J/P-X/P-A）。"},
+    {"id": "family", "name": "六亲 · 女命 · 疾病性情", "state": "部分算法化",
+     "note": "严格引擎 R-LQ-01/R-NV-01（仅女命）/R-BN-01；叙事性条文未逐条建模。"},
+]
+
+STRICT_LAYER = {
+    "R-AD-01": "pattern", "R-YR-01": "shensha", "R-TS-01": "luck", "R-ZT-01": "luck",
+    "R-SS-01": "pattern", "R-SZ-01": "shensha", "R-BN-01": "family", "R-YL-01": "pattern",
+    "R-HJ-01": "structure", "R-HG-01": "pattern", "R-TG-01": "pattern", "R-YS-01": "pattern",
+    "R-CG-01": "pattern", "R-GJ-01": "luck", "R-LQ-01": "family", "R-NV-01": "family",
+    "R-DY-01": "luck",
+}
+
+SHENSHA_ANCHORS = {
+    "阳刃": ("YH-010-P002", "夫阳刃者，号天上之凶星，作人间之恶杀，以禄前一位是也；如甲禄在寅，卯为阳刃。"),
+    "日刃": ("YH-010-P023", "日刃有戊午、丙午、壬子也，与阳刃同法；不喜刑冲破害，不喜会合、兼受七杀，要行官乡，便为贵命。"),
+    "魁罡": ("YH-010-P054", "夫魁罡者有四：壬辰、庚戌、戊戌、庚辰日是也；如日位加临者众，必是福。"),
+    "日贵": ("YH-010-P032", "止有四日：丁酉、丁亥、癸巳、癸卯耳；最怕刑冲破害。"),
+    "日德": ("YH-010-P042", "日德有五：甲寅、戊辰、丙辰、庚辰、壬戌日是也。"),
+}
+
+LUCK_ANCHORS = {
+    "P-E": ("YH-007-P038", "乃见官星则凶"),
+    "P-G'": ("YH-007-P038", "失官去财"),
+    "H-RC1": ("YH-009-P069", "申金冲其寅木"),
+    "H-RC2": ("YH-009-P068", "亥卯未木局剋身"),
+    "P-A": ("YH-005-P029", "此人行申酉限如意"),
+    "P-J": ("YH-009-P068", "纔交乙巳运，为己之七杀"),
+    "P-X": ("YH-004-P032", "又忌寅刑巳、巳刑申、申刑寅"),
+}
+
+_BOOK = {"key": None, "ctx": None}
+
+
+def _load_book():
+    """加载语料/知识库/台账的只读索引（按文件 mtime 缓存）。"""
+    files = [ROOT / "data/corpus.json", ROOT / "kb/chapters.json",
+             ROOT / "docs/corpus_audit_ledger.json", ROOT / "docs/xiji_rule_map.json"]
+    key = tuple((str(f), f.stat().st_mtime if f.exists() else 0) for f in files)
+    if _BOOK["key"] == key:
+        return _BOOK["ctx"]
+    corpus = json.loads((ROOT / "data/corpus.json").read_text(encoding="utf8"))
+    para_chapter, chapter_title = {}, {}
+    for ch in corpus["chapters"]:
+        chapter_title[ch["id"]] = ch["title"]
+        for p in ch["paragraphs"]:
+            para_chapter[p["id"]] = ch["id"]
+    kb_chapters = json.loads((ROOT / "kb/chapters.json").read_text(encoding="utf8"))["chapters"]
+    for ch in kb_chapters:
+        chapter_title.setdefault(ch["id"], ch.get("title", ""))
+    kb_passage_chapter = {}
+    for f in sorted((ROOT / "kb/passages").glob("*.json")):
+        data = json.loads(f.read_text(encoding="utf8"))
+        for rec in data.get("records", []):
+            kb_passage_chapter[rec["id"]] = rec.get("chapter_id")
+    ledger_path = ROOT / "docs/corpus_audit_ledger.json"
+    ledger = json.loads(ledger_path.read_text(encoding="utf8")) if ledger_path.exists() else {}
+    map_path = ROOT / "docs/xiji_rule_map.json"
+    xiji_map = json.loads(map_path.read_text(encoding="utf8")) if map_path.exists() else {}
+    ctx = {"para_chapter": para_chapter, "chapter_title": chapter_title,
+           "kb_passage_chapter": kb_passage_chapter, "ledger": ledger, "xiji_map": xiji_map}
+    _BOOK.update(key=key, ctx=ctx)
+    return ctx
+
+
+def _chapter_of(pid, ctx):
+    if not pid:
+        return None, None
+    if pid in ctx["para_chapter"]:
+        cid = ctx["para_chapter"][pid]
+    elif pid in ctx["kb_passage_chapter"]:
+        cid = ctx["kb_passage_chapter"][pid]
+    elif pid in ctx["chapter_title"]:
+        cid = pid
+    else:
+        cid = None
+    return cid, ctx["chapter_title"].get(cid, "") if cid else ""
+
+
+def _finding(fid, layer, title, status, statement, level="推导", verdict=None,
+             quote=None, passage_id=None, detail=None, rule_id=None, source=None,
+             checks=None, ctx=None):
+    cid, ctitle = _chapter_of(passage_id, ctx) if ctx else (None, None)
+    return {
+        "id": fid, "layer": layer, "title": title, "status": status, "verdict": verdict,
+        "level": level, "statement": statement, "detail": detail or "",
+        "quote": quote, "passage_id": passage_id, "chapter_id": cid, "chapter_title": ctitle,
+        "rule_id": rule_id, "source": source or "", "checks": checks or [],
+    }
+
+
+def _strict_findings(report, gender, ctx):
+    out = []
+    for rule in (report or {}).get("rules", []):
+        rid = rule.get("rule_id")
+        if rid == "R-NV-01" and gender != "F":
+            continue  # 已知缺陷：男命不呈现女命取象（见 review_r27）
+        cites = rule.get("citations") or []
+        first = cites[0] if cites else {}
+        checks = [{"desc": c.get("desc", ""), "result": c.get("result", "")}
+                  for c in (rule.get("checks") or [])[:8]]
+        out.append(_finding(
+            rid, STRICT_LAYER.get(rid, "pattern"), rule.get("name", rid),
+            rule.get("status", "skipped"), rule.get("conclusion", ""),
+            level="原文规则 + 引擎裁决", verdict=None,
+            quote=first.get("quote"), passage_id=first.get("passage_id"),
+            detail=rule.get("notes") or "", rule_id=rid, source="严格引擎",
+            checks=checks, ctx=ctx))
+    return out
+
+
+def _shensha_findings(chart, dayun_gz, ctx):
+    out = []
+    d = r25.detect(chart)
+    v = r25.rule_verdicts(chart, dayun=dayun_gz)
+    any_hit = False
+    for kind in ("阳刃", "日刃", "魁罡", "日贵", "日德"):
+        val = d.get(kind)
+        if not val:
+            continue
+        any_hit = True
+        pid, quote = SHENSHA_ANCHORS[kind]
+        if kind == "阳刃":
+            stmt = "日主{}刃在{}，见于{}柱。".format(chart["day_master"]["stem"], val["支"], "、".join(val["位置"]))
+        elif kind == "日刃":
+            stmt = "日柱{}为日刃。".format(chart["pillars"][2]["stem"] + chart["pillars"][2]["branch"])
+        elif kind == "魁罡":
+            stmt = "日柱{}为魁罡。".format(chart["pillars"][2]["stem"] + chart["pillars"][2]["branch"])
+        elif kind == "日贵":
+            stmt = "日柱{}为日贵。".format(chart["pillars"][2]["stem"] + chart["pillars"][2]["branch"])
+        else:
+            stmt = "日柱{}为日德。".format(chart["pillars"][2]["stem"] + chart["pillars"][2]["branch"])
+        out.append(_finding("SS-R25:" + kind, "shensha", kind + "格", "triggered", stmt,
+                            level="原文（格位）+ 实验层规则", quote=quote, passage_id=pid,
+                            rule_id="R25", source="实验层 R25", ctx=ctx))
+    if not any_hit:
+        out.append(_finding("SS-R25:none", "shensha", "神煞格检索", "not_triggered",
+                            "未见阳刃、日刃、魁罡、日贵、日德五格。", level="原文（格位）",
+                            rule_id="R25", source="实验层 R25", ctx=ctx))
+        return out
+    ji, xiong = v.get("吉候选") or [], v.get("凶候选") or []
+    if ji or xiong:
+        quote_pid, quote = "YH-010-P003", "喜偏官七杀，喜印綬；忌反吟伏吟，忌魁罡，忌三合。"
+        if d.get("魁罡") and not d.get("阳刃") and not d.get("日刃"):
+            quote_pid, quote = "YH-010-P055", "运行身旺，发福百端；一见财官，祸患立至。"
+        out.append(_finding(
+            "SS-R25:verdict", "shensha", "神煞格方向候选", "triggered",
+            "吉候选：{}；凶候选：{}。".format("、".join(ji) or "无", "、".join(xiong) or "无"),
+            level="原文 + 实验层规则（候选）", verdict=v.get("方向"),
+            quote=quote, passage_id=quote_pid, rule_id="R25", source="实验层 R25",
+            checks=[{"desc": "吉候选", "result": "、".join(ji) or "无"},
+                    {"desc": "凶候选", "result": "、".join(xiong) or "无"}], ctx=ctx))
+    else:
+        out.append(_finding("SS-R25:verdict", "shensha", "神煞格方向候选", "not_triggered",
+                            "见神煞格，未触发吉/凶候选条文。", level="实验层规则",
+                            rule_id="R25", source="实验层 R25", ctx=ctx))
+    return out
+
+
+def _strength_finding(pillars, ctx):
+    try:
+        c, g, pr, w = f13f.predict(list(pillars))
+        vals, details = [], []
+        for m in ("H11", "H13"):
+            match = r14.strength(c, g, w[m])
+            sc = r15.strength_clash(c, g, w[m], match)
+            vals.append(sc["模型"]["G17"])
+            details.append("{}：G17={}（月运{} / 日运{}；R1={} R2={} R3a={}；G8={}）".format(
+                m, sc["模型"]["G17"], sc["日干月十二运"], sc["日干日支十二运"],
+                sc["R1"], sc["R2"], sc["R3a"], sc["模型"]["G8"]))
+    except Exception as exc:  # 聚合层不因实验模块异常中断
+        return _finding("ST-R15:G17", "strength", "旺衰（G17 实验层）", "indeterminate",
+                        "旺衰实验层计算失败：{}".format(exc), level="假说", source="实验层 R15",
+                        rule_id="R15", ctx=ctx)
+    val = vals[0] if vals[0] == vals[1] else "欠定"
+    if val == "弱":
+        pid, quote = "YH-009-P068", "己临亥上，身弱于亥"
+        status, verdict = "triggered", "弱"
+    elif val == "旺":
+        pid, quote = "YH-007-P034", "故身旺能当其财"
+        status, verdict = "triggered", "旺"
+    else:
+        pid, quote = "YH-009-P068", "己临亥上，身弱于亥"
+        status, verdict = "indeterminate", "欠定"
+    stmt = "G17 旺衰实验层：{}。两世界{}。".format(
+        val, "一致" if vals[0] == vals[1] else "分歧（H11={} / H13={}）".format(vals[0], vals[1]))
+    return _finding("ST-R15:G17", "strength", "旺衰 · G17（得地/冲合/死绝）", status, stmt,
+                    level="假说（实验层 G17，非严格引擎）", verdict=verdict, quote=quote,
+                    passage_id=pid, detail="；".join(details), rule_id="R15",
+                    source="实验层 R15", checks=[{"desc": d.split("：")[0], "result": d} for d in details],
+                    ctx=ctx)
+
+
+def _split_check(c):
+    if "=" in c:
+        k, v = c.split("=", 1)
+        return {"desc": k, "result": v}
+    return {"desc": "检查项", "result": c}
+
+
+def _xiji_findings(chart, dayun_gz, gender, ctx):
+    out = []
+    for r in xiji_rules.evaluate_all(chart, dayun=dayun_gz, gender=gender):
+        out.append(_finding(
+            r["rule_id"], "xiji", r["name"], r["status"], r["detail"],
+            level=r["level"], verdict=r["verdict"], quote=r["quote"],
+            passage_id=r["paragraph_id"], rule_id=r["rule_id"], source="实验层 R28",
+            checks=[_split_check(c) for c in r["checks"]], ctx=ctx))
+    return out
+
+
+def _luck_findings(pillars, dayun_gz, year_gz, ctx):
+    if not dayun_gz and not year_gz:
+        return []
+    try:
+        v = r17.luck_verdict(list(pillars), dayun=dayun_gz, year=year_gz)
+    except Exception as exc:
+        return [_finding("LK-R17", "luck", "岁运推演（R17 实验层）", "indeterminate",
+                         "岁运实验层计算失败：{}".format(exc), level="假说",
+                         rule_id="R17", source="实验层 R17", ctx=ctx)]
+    out = []
+    stage = dayun_gz or year_gz
+    for gz, label in v.get("凶候选", []):
+        key = label.split(" ")[0]
+        pid, quote = LUCK_ANCHORS.get(key, (None, None))
+        out.append(_finding("LK-R17:" + key, "luck", label, "triggered",
+                            "{}（{} {}）".format(label, "大运" if dayun_gz else "流年", stage),
+                            level="原文 + 实验层规则（候选）", verdict="凶候选", quote=quote,
+                            passage_id=pid, rule_id="R17", source="实验层 R17", ctx=ctx))
+    for gz, label in v.get("吉候选", []):
+        key = label.split(" ")[0]
+        pid, quote = LUCK_ANCHORS.get(key, (None, None))
+        out.append(_finding("LK-R17:" + key, "luck", label, "triggered",
+                            "{}（{} {}）".format(label, "大运" if dayun_gz else "流年", stage),
+                            level="原文 + 实验层规则（候选）", verdict="吉候选", quote=quote,
+                            passage_id=pid, rule_id="R17", source="实验层 R17", ctx=ctx))
+    for gz, label in v.get("标签", []):
+        out.append(_finding("LK-R17:tag", "luck", label, "indeterminate",
+                            "{}（{}）".format(label, gz), level="实验层规则（观察标签）",
+                            rule_id="R17", source="实验层 R17", ctx=ctx))
+    for note in v.get("备注", []):
+        out.append(_finding("LK-R17:note", "luck", "岁运备注", "indeterminate", note,
+                            level="实验层规则（备注）", rule_id="R17", source="实验层 R17", ctx=ctx))
+    if not out:
+        out.append(_finding("LK-R17:none", "luck", "岁运推演（R17 实验层）", "not_triggered",
+                            "当前大运/流年未触发方向规则（中性）。", level="实验层规则",
+                            rule_id="R17", source="实验层 R17", ctx=ctx))
+    return out
+
+
+def _coverage(findings, ctx, gender):
+    ledger = ctx.get("ledger") or {}
+    cov = ledger.get("覆盖率", {})
+    stats = ledger.get("统计", {})
+    total = cov.get("总段落数", 0)
+    modeled = cov.get("已建模段落数", 0)
+    builtin_keys = ("定义层（引擎已内置）", "藏干层（引擎已内置）", "排盘/历法层（示例命例）")
+    builtin = sum(stats.get(k, 0) for k in builtin_keys)
+    pending = max(0, total - modeled - builtin)
+    top_pending = sorted(
+        ((k, v) for k, v in stats.items() if k not in builtin_keys and k != "已建模（规则锚点已引用）"),
+        key=lambda kv: (-kv[1], kv[0]))[:6]
+    xm = ctx.get("xiji_map") or {}
+    by_layer = OrderedDict()
+    for L in LAYERS:
+        by_layer[L["id"]] = {"id": L["id"], "name": L["name"], "state": L["state"],
+                             "total": 0, "triggered": 0, "indeterminate": 0,
+                             "not_triggered": 0, "not_applicable": 0}
+    chapters = OrderedDict()
+    passages = set()
+    status_counter = Counter()
+    for f in findings:
+        status_counter[f["status"]] += 1
+        b = by_layer.setdefault(f["layer"], {"id": f["layer"], "name": f["layer"], "state": "",
+                                             "total": 0, "triggered": 0, "indeterminate": 0,
+                                             "not_triggered": 0, "not_applicable": 0})
+        b["total"] += 1
+        b[f["status"]] = b.get(f["status"], 0) + 1
+        if f.get("passage_id"):
+            passages.add(f["passage_id"])
+        if f.get("chapter_id") and f["status"] == "triggered":
+            c = chapters.setdefault(f["chapter_id"], {"id": f["chapter_id"],
+                                                      "title": f["chapter_title"], "findings": 0,
+                                                      "passages": []})
+            c["findings"] += 1
+            if f.get("passage_id") and f["passage_id"] not in c["passages"]:
+                c["passages"].append(f["passage_id"])
+    return {
+        "book": {
+            "chapters": 47, "paragraphs": total, "disposed": cov.get("已处置段落数", 0),
+            "modeled_paragraphs": modeled, "builtin_paragraphs": builtin,
+            "pending_paragraphs": pending,
+            "modeled_ratio": round(100.0 * modeled / total, 2) if total else 0,
+            "top_pending": [{"bucket": k, "paragraphs": v} for k, v in top_pending],
+            "xiji_map": {k: xm.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in xm},
+            "note": "已建模＝被规则/审计引用的断语锚点；内置＝五行/十神/藏干/排盘等定义与历法层；"
+                    "其余为按体裁登记的待建模段落（赋歌/论说/十神论/喜忌等）。",
+        },
+        "chart": {
+            "findings": len(findings),
+            "triggered": status_counter.get("triggered", 0),
+            "indeterminate": status_counter.get("indeterminate", 0),
+            "not_triggered": status_counter.get("not_triggered", 0),
+            "not_applicable": status_counter.get("not_applicable", 0),
+            "passages_quoted": len(passages),
+            "chapters_touched": len(chapters),
+            "layers_with_findings": sum(1 for b in by_layer.values() if b.get("triggered", 0) > 0),
+            "gender": gender,
+        },
+        "layers": list(by_layer.values()),
+        "chapters_touched": list(chapters.values()),
+        "unmodeled_note": "未建模层（赋歌/论说/十神论/喜忌待建模句/神煞诸条）不生成吉凶，只在覆盖统计中呈现。",
+    }
+
+
+def book_summary():
+    """全书覆盖摘要（不含具体命盘），供研习页与我的八字页共用。"""
+    ctx = _load_book()
+    ledger = ctx.get("ledger") or {}
+    cov = ledger.get("覆盖率", {})
+    stats = ledger.get("统计", {})
+    total = cov.get("总段落数", 0)
+    modeled = cov.get("已建模段落数", 0)
+    builtin_keys = ("定义层（引擎已内置）", "藏干层（引擎已内置）", "排盘/历法层（示例命例）")
+    builtin = sum(stats.get(k, 0) for k in builtin_keys)
+    pending = max(0, total - modeled - builtin)
+    top_pending = sorted(
+        ((k, v) for k, v in stats.items() if k not in builtin_keys and k != "已建模（规则锚点已引用）"),
+        key=lambda kv: (-kv[1], kv[0]))
+    xm = ctx.get("xiji_map") or {}
+    return {
+        "chapters": 47, "paragraphs": total, "disposed": cov.get("已处置段落数", 0),
+        "modeled_paragraphs": modeled, "builtin_paragraphs": builtin, "pending_paragraphs": pending,
+        "modeled_ratio": round(100.0 * modeled / total, 2) if total else 0,
+        "top_pending": [{"bucket": k, "paragraphs": v} for k, v in top_pending],
+        "xiji_map": {k: xm.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in xm},
+        "layers": LAYERS,
+        "note": "已建模＝被规则/审计引用的断语锚点；内置＝五行/十神/藏干/排盘等定义与历法层；"
+                "其余为按体裁登记的待建模段落（赋歌/论说/十神论/喜忌等）。",
+    }
+
+
+def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None):
+    """构建原典呈现结果。pillars 为 4 个干支字符串。"""
+    ctx = _load_book()
+    chart = paipan.build_chart_from_pillars(list(pillars), gender)
+    findings = []
+    findings.extend(_strict_findings(report, gender, ctx))
+    findings.extend(_shensha_findings(chart, dayun_gz, ctx))
+    findings.append(_strength_finding(pillars, ctx))
+    findings.extend(_xiji_findings(chart, dayun_gz, gender, ctx))
+    findings.extend(_luck_findings(pillars, dayun_gz, year_gz, ctx))
+    coverage = _coverage(findings, ctx, gender)
+    return {
+        "meta": {"version": "R28-present-1",
+                 "note": "严格引擎与实验层分列；实验层结果不冒充严格引擎结论；未建模不生成吉凶。"},
+        "pillars": list(pillars), "gender": gender, "dayun_gz": dayun_gz, "year_gz": year_gz,
+        "layers": LAYERS, "findings": findings, "coverage": coverage,
+    }

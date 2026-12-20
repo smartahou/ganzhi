@@ -46,8 +46,9 @@ def load_anchors():
         for fn in filenames:
             if not fn.endswith((".py", ".md", ".json")):
                 continue
-            if fn in ("corpus_audit_ledger.json", "xiji_endpoint_queue.json"):
-                continue  # 避免台账/派生队列被自扫描为已建模锚点
+            if fn in ("corpus_audit_ledger.json", "xiji_endpoint_queue.json",
+                      "r28_audit.py", "xiji_rule_map.json", "r28_results.json"):
+                continue  # 避免台账/派生队列/映射表被自扫描为已建模锚点
             p = os.path.join(dirpath, fn)
             try:
                 txt = open(p, encoding="utf8").read()
@@ -136,9 +137,9 @@ def classify(ch, p):
     if any(mk in text for mk in POEM_MARKS):
         return "诗诀/赋歌层（语义待逐句解析）", "韵文断语，需先完成逐句语义化才能转化为可检验端点"
 
-    # 6. 喜忌端点层（YH-023 喜忌篇，可拆分为端点）
+    # 6. 喜忌端点层（YH-023 喜忌篇，R26 已拆句 / R28 已逐条映射）
     if chap_id == "YH-023":
-        return "喜忌端点层（待拆分）", "喜忌篇章节，可逐条拆分为十神喜忌端点"
+        return "喜忌端点层（R26 拆句 / R28 映射）", "喜忌篇章节，R26 已拆为 99 句候选，R28 已逐条分类映射（见 docs/xiji_rule_map.json）"
 
     # 7. 定义层（五行/十神/阴阳基本定义）
     if chap_id == "YH-001" or "生剋" in chap_title or "五行" in chap_title or chap_id == "YH-005":

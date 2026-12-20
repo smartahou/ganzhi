@@ -1,0 +1,184 @@
+{
+ "KB一致性": {
+  "consistent": true,
+  "coverage_algorithm_specs": 31,
+  "coverage_cases": 24,
+  "coverage_passage_records": 96,
+  "coverage_total_chapters": 96,
+  "kb_algorithms": 31,
+  "kb_cases": 24,
+  "kb_chapters": 96,
+  "kb_passages": 96
+ },
+ "R26可复现": {
+  "reproducible": true,
+  "sha_seed1": "5c5683a45b44ef0e5af6d1f190cf7cfcbd13b540605b8c0cfb6f1cea3927d735",
+  "sha_seed2": "5c5683a45b44ef0e5af6d1f190cf7cfcbd13b540605b8c0cfb6f1cea3927d735"
+ },
+ "冻结层": {
+  "available": true,
+  "changed": [],
+  "empty": true
+ },
+ "判读": "机械对账完成：台账 2436 段全部处置、KB 与 coverage 计数一致、冻结层内容 diff 为空、R26 输出跨哈希种子可复现。早期 r8–r12 审计工具未单独落 results 文件属历史形态，登记不追改；R13–R14 部分批次结论记录在 RESEARCH_STATUS.md 而非 review 文档，已登记。完成度口径修正：语料处置 100% 不等于规则算法化 100%，已建模锚点按台账实际计数。",
+ "台账": {
+  "all_have_disposition": true,
+  "disposed": 2436,
+  "ledger_rows": 2436,
+  "modeled": 72,
+  "modeled_equals_stats": true,
+  "pending": 0,
+  "stats_sum": 2436,
+  "stats_sum_matches_total": true,
+  "total_paragraphs": 2436,
+  "unique_ids": true
+ },
+ "对账": {
+  "bad_json": [],
+  "missing_doc_refs": [
+   {
+    "ref": "docs/review_",
+    "review": "review_r27.md"
+   }
+  ],
+  "result_unreferenced_in_reviews": [
+   "r13a_results.json",
+   "r13aa_results.json",
+   "r13ab_results.json",
+   "r13ac_results.json",
+   "r13ad_results.json",
+   "r13ae_results.json",
+   "r13af_results.json",
+   "r13ag_results.json",
+   "r13b_results.json",
+   "r13c_results.json",
+   "r13d_results.json",
+   "r13e_results.json",
+   "r13f_results.json",
+   "r13g_results.json",
+   "r13h_results.json",
+   "r13i_results.json",
+   "r13j_results.json",
+   "r13k_results.json",
+   "r13l_results.json",
+   "r13m_results.json",
+   "r13n_results.json",
+   "r13o_results.json",
+   "r13p_results.json",
+   "r13q_results.json",
+   "r13r_results.json",
+   "r13s_results.json",
+   "r13t_results.json",
+   "r13u_results.json",
+   "r13v_results.json",
+   "r13x_results.json",
+   "r13y_results.json",
+   "r14a_results.json",
+   "r15b_results.json",
+   "r16c_results.json",
+   "r16e_results.json",
+   "r16f_results.json"
+  ],
+  "results_count": 68,
+  "review_count": 148,
+  "tool_count": 95,
+  "tool_no_results": [
+   "r10t_control_audit.py",
+   "r11e_autonomy_audit.py",
+   "r11g_root_audit.py",
+   "r11j_phase_direction_audit.py",
+   "r11j_support_root_audit.py",
+   "r11l_effect_label_audit.py",
+   "r11m_negative_effect_audit.py",
+   "r11p_month_family_audit.py",
+   "r11r_alternative_audit.py",
+   "r11s_dependency_audit.py",
+   "r11t_wealth_officer_audit.py",
+   "r11v_pattern_audit.py",
+   "r12a_joint_audit.py",
+   "r12b_text_effect_audit.py",
+   "r12d_quality_audit.py",
+   "r12e_strength_audit.py",
+   "r12h_command_audit.py",
+   "r12i_authority_audit.py",
+   "r12k_implication_audit.py",
+   "r12m_seed_audit.py",
+   "r12n_negative_audit.py",
+   "r23_audit.py",
+   "r26_audit.py",
+   "r8_structure_audit.py",
+   "r9_permission_audit.py",
+   "r9_root_audit.py",
+   "r9_strength_audit.py",
+   "r9k_context_audit.py",
+   "r9z_following_audit.py"
+  ],
+  "tool_no_results_expected": [
+   "r23_audit.py",
+   "r26_audit.py"
+  ],
+  "tool_no_results_historical": [
+   "r10t_control_audit.py",
+   "r11e_autonomy_audit.py",
+   "r11g_root_audit.py",
+   "r11j_phase_direction_audit.py",
+   "r11j_support_root_audit.py",
+   "r11l_effect_label_audit.py",
+   "r11m_negative_effect_audit.py",
+   "r11p_month_family_audit.py",
+   "r11r_alternative_audit.py",
+   "r11s_dependency_audit.py",
+   "r11t_wealth_officer_audit.py",
+   "r11v_pattern_audit.py",
+   "r12a_joint_audit.py",
+   "r12b_text_effect_audit.py",
+   "r12d_quality_audit.py",
+   "r12e_strength_audit.py",
+   "r12h_command_audit.py",
+   "r12i_authority_audit.py",
+   "r12k_implication_audit.py",
+   "r12m_seed_audit.py",
+   "r12n_negative_audit.py",
+   "r8_structure_audit.py",
+   "r9_permission_audit.py",
+   "r9_root_audit.py",
+   "r9_strength_audit.py",
+   "r9k_context_audit.py",
+   "r9z_following_audit.py"
+  ]
+ },
+ "已知缺陷": [
+  {
+   "fix": "extract_obj 改为按 (-len, 词) 排序；统计/章节统计按键排序",
+   "id": "R27-D1",
+   "item": "R26 客体排序随 set 迭代序变化导致输出不可复现",
+   "status": "已修"
+  },
+  {
+   "fix": "先中性化/归一化否定短语再判定，并扩充态度词表；见 review_r26",
+   "id": "R27-D2",
+   "item": "R26 态度判定把否定式误判（不喜/不宜/未必为凶/虚名虚利等）",
+   "status": "已修"
+  },
+  {
+   "fix": "严格引擎冻结不改；原典呈现层按性别过滤 R-NV-01，女命才呈现",
+   "id": "R27-D3",
+   "item": "严格引擎 rule_nvming 对男命仍输出 R-NV-01 女命取象（结论出现夫星口径）",
+   "status": "记录不改严格引擎"
+  },
+  {
+   "fix": "文案不改冻结引擎；在 COMPLETION_REPORT 与覆盖统计中按实际建模口径说明",
+   "id": "R27-D4",
+   "item": "引擎 unresolved 写“引擎已实现…天乙等”，实际神煞仅日柱/时柱五格，天乙等未建模",
+   "status": "记录"
+  }
+ ],
+ "测试基线": {
+  "error_count": 1,
+  "errors": [
+   "test_audit (test_r13k.TestR13k)"
+  ],
+  "ran": 773,
+  "tail": "R12B_TEXT {\"阶段盘\": 12, \"原文主张\": 14, \"必然边\": 4, \"仍不确定边\": 35, \"路线\": 566, \"路线分类\": {\"尚缺条件\": 555, \"所检路线与文本条件互斥\": 11}, \"分族至少一路统计\": {\"尚缺条件\": 60, \"至少一路由文本条件支持（未定位唯一路线）\": 1}, \"分族支持明细\": [{\"命例\": \"R11U-02\", \"岁运\": [null, null], \"族\": \"官\", \"结论\": \"至少一路由文本条件支持（未定位唯一路线）\"}], \"限制\": \"原文条件输入后的复现覆盖，不是无标签自主预测。强读不计主统计，整体制伏与未明确逐边的语句不转成边事实。\"}"
+ }
+}

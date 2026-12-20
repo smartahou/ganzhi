@@ -22,6 +22,22 @@ OBJECT = {"木", "火", "土", "金", "水", "财", "官", "杀", "印", "比劫
 SENT_SPLIT = re.compile(r"[。！？\.\!\?]")
 PUNCT = re.compile(r"[\s，、；：‘’“”（）【】《》—-]")
 
+# R27 修正：原 R26 只做子串匹配，“不喜/不宜/未必为凶”等否定式被误判为喜或忌。
+# 先中性化/归一化否定与条件短语，再按态度词判定；结果顺序固定，避免 set 迭代随
+# 哈希种子变化导致审计输出不可复现（R27 自检发现）。
+NEUTRALIZE = ("未必为凶", "未必为灾", "未必凶", "未必灾", "无破", "无伤", "无危", "无忧",
+              "官刑不犯", "不犯", "不忌", "虚名虚利", "六乙鼠贵")
+POSITIVE_MAP = (("无妨", "喜"), ("不妨", "喜"), ("少病", "喜"))
+NEGATIVE_MAP = (("不喜", "忌"), ("不宜", "忌"), ("不可", "忌"), ("切忌", "忌"),
+                ("忌见", "忌"), ("怕逢", "忌"), ("怕", "忌"), ("畏", "忌"), ("嫌", "忌"),
+                ("憎", "忌"), ("恶", "忌"), ("损寿", "损"), ("富屋贫人", "贫"))
+POS_WORDS = ("喜", "宜", "吉", "可", "贵", "福", "寿", "权", "利", "富", "成", "登科",
+             "安然", "良", "称意", "金榜", "封", "尊")
+NEG_WORDS = ("忌", "凶", "灾", "殃", "祸", "损", "破", "败", "贫", "贱", "夭", "死", "病",
+             "疾", "伤", "忧", "难", "苦", "孤", "孤寒", "虚名虚利", "逐马", "刑", "剋", "克",
+             "滞", "困", "厄", "薄", "非", "常人", "寒士", "费力", "羸弱", "灰心", "挫志",
+             "漂流", "埋没", "倾", "不久", "气散")
+
 def clean(s):
     return PUNCT.sub("", s).strip()
 
@@ -30,11 +46,22 @@ def split_sentences(text):
 
 def extract_obj(s):
     found = [o for o in OBJECT if o in s]
-    return sorted(set(found), key=len, reverse=True)[:4]
+    return sorted(set(found), key=lambda x: (-len(x), x))[:4]
+
+def normalize_attitude(s):
+    t = s
+    for w in NEUTRALIZE:
+        t = t.replace(w, "")
+    for a, b in POSITIVE_MAP:
+        t = t.replace(a, b)
+    for a, b in NEGATIVE_MAP:
+        t = t.replace(a, b)
+    return t
 
 def attitude_of(s):
-    pos = ("喜" in s) or ("宜" in s) or ("吉" in s) or ("可" in s and "不可" not in s) or ("无妨" in s)
-    neg = ("忌" in s) or ("不宜" in s) or ("凶" in s) or ("不可" in s) or ("妨" in s and "无妨" not in s)
+    t = normalize_attitude(s)
+    pos = any(w in t for w in POS_WORDS)
+    neg = any(w in t for w in NEG_WORDS)
     if pos and neg:
         return "待裁（并见）"
     if pos:
@@ -66,10 +93,11 @@ def run():
                              "建议标签": att, "客体": objs, "原句": s})
                 stats[att] += 1
                 chap_counter[att] += 1
-    out = {"端点": rows, "统计": dict(stats), "章节统计": dict(chap_counter),
+    out = {"端点": rows, "统计": dict(sorted(stats.items())), "章节统计": dict(sorted(chap_counter.items())),
            "总段落": yh23_count, "候选端点数": len(rows),
            "限制": "纯文本结构抽取，未做语义裁决；同一断语拆分为多句可能重复；客体词表有限，未出现新客体的句子被丢弃；"
-                   "“喜/忌”并存句标记待裁；随后需逐条端点验证器关联语义与命例，再合入主评价层。"}
+                   "“喜/忌”并存句标记待裁；R27 已修正否定式（不喜/不宜/未必为凶等）并固定排序；"
+                   "随后需逐条端点验证器关联语义与命例（R28 映射），再合入主评价层。"}
     path = base.ROOT / "docs/xiji_endpoint_queue.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf8")
     print("R26_AUDIT_SAVED", path)

@@ -674,6 +674,72 @@ def engine_report(payload):
     return rep
 
 
+def present_payload(payload):
+    """R28 原典呈现：严格引擎报告 + 实验层聚合（只读，不改引擎输出）。"""
+    rep = engine_report(payload)
+    mode = payload.get("mode") or "birth"
+    if mode == "pillars":
+        pillars = list(payload.get("pillars") or [])
+        gender = payload.get("gender") or "M"
+    else:
+        pillars = [p.get("ganzhi") for p in (rep.get("chart") or {}).get("pillars", [])]
+        gender = (rep.get("input") or {}).get("gender") or "M"
+    steps = (rep.get("dayun") or {}).get("steps") or []
+    dayun_gz = payload.get("dayun_ganzhi")
+    if not dayun_gz and steps:
+        idx = payload.get("dayun_index")
+        if idx is None:
+            cur = (rep.get("dayun") or {}).get("current_step")
+            dayun_gz = cur.get("ganzhi") if cur else steps[0].get("ganzhi")
+        else:
+            try:
+                dayun_gz = steps[int(idx) % len(steps)].get("ganzhi")
+            except Exception:
+                dayun_gz = steps[0].get("ganzhi")
+    year_gz = payload.get("liunian_ganzhi") or ((rep.get("input") or {}).get("liunian") or {}).get("ganzhi")
+    try:
+        from yuanhai.engine import presentation
+    except Exception:
+        from engine import presentation
+    pres = presentation.build(pillars, gender=gender, dayun_gz=dayun_gz,
+                              year_gz=year_gz, report=rep)
+    return {"report": rep, "presentation": pres}
+
+
+def xiji_map_data():
+    path = os.path.join(ROOT, "docs", "xiji_rule_map.json")
+    qpath = os.path.join(ROOT, "docs", "xiji_endpoint_queue.json")
+    if not os.path.exists(path):
+        return {"available": False}
+    data = load_json(path, {}) or {}
+    queue = load_json(qpath, {}) or {}
+    return {"available": True, "map": data, "queue_stats": queue.get("统计"),
+            "queue_total": queue.get("候选端点数")}
+
+
+def study_meta():
+    """研习页数据：全书覆盖摘要、分层地图、严格引擎规则清单、喜忌篇映射。"""
+    try:
+        from yuanhai.engine import presentation
+    except Exception:
+        from engine import presentation
+    book = presentation.book_summary()
+    rules = []
+    eng = protocol_engine()
+    if eng is not None:
+        try:
+            rep = eng.analyze(1990, 5, 20, 12, 0, gender="M", liunian_year=2026)
+            for r in rep.get("rules", []):
+                rules.append({"rule_id": r.get("rule_id"), "name": r.get("name"),
+                              "algorithm_ids": r.get("algorithm_ids") or [],
+                              "passage_ids": r.get("passage_ids") or [],
+                              "notes": r.get("notes") or ""})
+        except Exception:
+            traceback.print_exc()
+    return {"available": True, "book": book, "rules": rules,
+            "xiji": xiji_map_data()}
+
+
 def sample_path(kind):
     name = "sample_case_report.json" if kind == "case" else "sample_report.json"
     for d in (protocol_dir(), os.path.join(ROOT, "data", "protocol")):
@@ -1224,6 +1290,10 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._send(200, attach_chain(sample))
             if self.path.startswith("/api/versions"):
                 return self._send(200, versions_data())
+            if self.path.startswith("/api/xiji/map"):
+                return self._send(200, xiji_map_data())
+            if self.path.startswith("/api/study/meta"):
+                return self._send(200, study_meta())
             if self.path.startswith("/api/kb/editions"):
                 return self._send(200, editions_data())
             if self.path.startswith("/api/stats"):
@@ -1305,6 +1375,14 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path.startswith("/api/report"):
             try:
                 return self._send(200, engine_report(self._read_json()))
+            except RuntimeError as e:
+                return self._send(503, {"error": str(e)})
+            except Exception as e:
+                traceback.print_exc()
+                return self._send(400, {"error": str(e)})
+        if self.path.startswith("/api/present"):
+            try:
+                return self._send(200, present_payload(self._read_json()))
             except RuntimeError as e:
                 return self._send(503, {"error": str(e)})
             except Exception as e:

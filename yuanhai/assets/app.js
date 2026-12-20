@@ -27,6 +27,21 @@ const state = {
   examples: [],
   chartLoading: false,
   chartError: null,
+  present: null,
+  presentLoading: false,
+  presentError: null,
+  presentRequested: false,
+  presentInput: {
+    mode: "birth", date: "1990-05-20", time: "12:00", sex: "male",
+    pillars: ["庚午", "辛巳", "乙酉", "壬午"], dayun_gz: "", year: 2026,
+  },
+  presentDayunIndex: null,
+  learnMode: false,
+  presentShowAll: false,
+  presentLayer: "all",
+  studyMeta: null,
+  studyMetaLoaded: false,
+  studyFilter: "all",
   graphMode: "list",
   algFilter: "all",
   report: null,
@@ -325,6 +340,55 @@ function bindGlobal() {
       renderChart();
       return;
     }
+    const pdayun = ev.target.closest("[data-present-dayun]");
+    if (pdayun) {
+      ev.preventDefault();
+      state.presentDayunIndex = Number(pdayun.dataset.presentDayun);
+      runPresent(buildPresentPayload());
+      return;
+    }
+    const toReport = ev.target.closest("[data-present-to-report]");
+    if (toReport) {
+      ev.preventDefault();
+      if (state.present?.report) {
+        state.report = state.present.report;
+        state.reportSource = "我的八字 · 原典呈现";
+        state.reportStale = false;
+        state.reportError = null;
+        state.reportFilter = "all";
+        state.reportRequested = true;
+        navTo("report");
+      }
+      return;
+    }
+    const learnToggle = ev.target.closest("[data-learn-toggle]");
+    if (learnToggle) {
+      ev.preventDefault();
+      state.learnMode = !state.learnMode;
+      if (state.route === "chart") renderChart();
+      return;
+    }
+    const player = ev.target.closest("[data-present-layer]");
+    if (player) {
+      ev.preventDefault();
+      state.presentLayer = player.dataset.presentLayer;
+      if (state.route === "chart") renderChart();
+      return;
+    }
+    const sfilter = ev.target.closest("[data-study-filter]");
+    if (sfilter) {
+      ev.preventDefault();
+      state.studyFilter = sfilter.dataset.studyFilter;
+      if (state.route === "study") renderStudy();
+      return;
+    }
+    const scrollTo = ev.target.closest("[data-scroll-to]");
+    if (scrollTo) {
+      ev.preventDefault();
+      const target = document.getElementById(scrollTo.dataset.scrollTo);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     const year = ev.target.closest("[data-year]");
     if (year) {
       state.selectedYear = Number(year.dataset.year);
@@ -355,6 +419,7 @@ function route() {
   const [routeName, arg] = raw.split("/");
   state.route = routeName || "home";
   state.arg = arg ? decodeURIComponent(arg) : null;
+  closeInspector();
   $$(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.route === state.route));
   window.scrollTo({ top: 0, behavior: "auto" });
   const main = $("#main");
@@ -363,6 +428,7 @@ function route() {
   else if (state.route === "read") renderRead(state.arg);
   else if (state.route === "knowledge") renderKnowledge();
   else if (state.route === "chart") renderChart();
+  else if (state.route === "study") renderStudy();
   else if (state.route === "report") renderReport();
   else if (state.route === "compare") renderCompare();
   else if (state.route === "examples") renderExamples();
@@ -419,9 +485,9 @@ function renderHome() {
         <h1>渊海子平<small>原典 · 理论 · 推演 · 命例</small></h1>
         <p class="lede">一个可计算的《渊海子平》数字研究平台。原典按篇次展开，术语、算法与命例以研究层接入；不是算命页面，而是可复核的阅读与推演工作台。</p>
         <div class="hero-actions">
-          <button class="btn primary" data-nav="read" data-arg="${chapters[0]?.id || ""}">开始研读</button>
-          <button class="btn" data-nav="chart">进入排盘推演</button>
-          <button class="btn ghost" data-nav="knowledge">浏览知识库</button>
+          <button class="btn primary" data-nav="chart">输入八字 · 看原典呈现</button>
+          <button class="btn" data-nav="read" data-arg="${chapters[0]?.id || ""}">开始研读</button>
+          <button class="btn ghost" data-nav="study">进入研习</button>
         </div>
       </div>
       <div class="hero-meta">
@@ -468,7 +534,7 @@ function renderHome() {
         <div class="bar gold"><span style="width:${eng.available ? 100 : 40}%"></span></div>
         <div class="spread small muted" style="margin-top:6px"><span>已实现规则</span><span>${eng.available ? `${eng.rules} 条` : "结构基线"}</span></div>
         <div class="row" style="margin-top:14px">
-          <button class="btn small" data-nav="chart">排盘推演</button>
+          <button class="btn small" data-nav="chart">我的八字</button>
           <button class="btn small ghost" data-nav="compare">对照研究</button>
         </div>
       </div>
@@ -776,144 +842,409 @@ function renderKnowledgeGraph(entries) {
 }
 
 /* ---------- chart ---------- */
-function chartInput() {
-  return state.chart?.input || { date: "1990-05-20", time: "12:00", sex: "male", location: { name: "北京" } };
+/* ---------- chart / 我的八字 · 原典呈现 ---------- */
+const PRESENT_STATUS = {
+  triggered: "触发", indeterminate: "欠定", not_triggered: "未触发",
+  not_applicable: "不适用", blocked: "挂起", skipped: "缺输入", conflict: "原文冲突",
+};
+
+function presentInput() {
+  return state.presentInput;
+}
+
+function yearGanzhi(year) {
+  const GAN = "甲乙丙丁戊己庚辛壬癸", ZHI = "子丑寅卯辰巳午未申酉戌亥";
+  const idx = ((Number(year) - 4) % 60 + 60) % 60;
+  return GAN[idx % 10] + ZHI[idx % 12];
+}
+
+function buildPresentPayload() {
+  const inp = presentInput();
+  const year = Number(inp.year) || 2026;
+  if (inp.mode === "pillars") {
+    const payload = {
+      mode: "pillars",
+      pillars: inp.pillars.map((x) => String(x || "").trim()),
+      gender: inp.sex === "female" ? "F" : "M",
+      liunian_ganzhi: yearGanzhi(year),
+    };
+    if (inp.dayun_gz) payload.dayun_ganzhi = inp.dayun_gz.trim();
+    return payload;
+  }
+  const payload = { mode: "birth", date: inp.date, time: inp.time, sex: inp.sex, liunian_year: year };
+  if (state.presentDayunIndex !== null) payload.dayun_index = state.presentDayunIndex;
+  return payload;
+}
+
+function readAnchorFor(pid) {
+  const loc = state.kbMap?.passages?.[pid];
+  if (loc) return `${loc.chapter}:${loc.paragraph}`;
+  const m = /^(YH-\d{3})-P\d{3}$/.exec(pid || "");
+  if (m) return `${m[1]}:${pid}`;
+  return null;
+}
+
+async function runPresent(payload) {
+  state.presentLoading = true;
+  state.presentError = null;
+  if (state.route === "chart") renderChart();
+  try {
+    const res = await fetch("/api/present", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `API ${res.status}`);
+    state.present = data;
+    state.presentLayer = "all";
+  } catch (err) {
+    state.presentError = "原典呈现失败：" + (err.message || err);
+  } finally {
+    state.presentLoading = false;
+    if (state.route === "chart") renderChart();
+  }
+}
+
+function renderWuxingBars(wx) {
+  if (!wx?.raw_counts) return "";
+  const raw = wx.raw_counts, weighted = wx.weighted_counts || {};
+  const max = Math.max(1, ...Object.values(raw), ...Object.values(weighted));
+  return `<div class="section-label">五行分布（计数 / 加权）</div><div class="stack small">${Object.keys(raw).map((k) =>
+    `<div class="bar-row"><span class="bar-label">${esc(k)}</span><div class="bar"><span style="width:${(raw[k] / max) * 100}%"></span></div><span class="bar-num">${raw[k]}<span class="faint"> / ${weighted[k] ?? "—"}</span></span></div>`).join("")}</div>`;
+}
+
+function renderPresentFinding(f, learn) {
+  const st = f.status || "skipped";
+  const anchor = readAnchorFor(f.passage_id);
+  const checks = f.checks || [];
+  const showChecks = checks.length && (learn || st === "triggered" || st === "indeterminate");
+  const verdict = f.verdict && f.verdict !== "—"
+    ? `<span class="chip ${String(f.verdict).includes("凶") ? "gold" : (String(f.verdict).includes("吉") || f.verdict === "旺") ? "jade" : "plain"}">${esc(f.verdict)}</span>` : "";
+  return `<article class="finding f-${esc(st)}">
+    <div class="finding-head">
+      <span class="rs rs-${esc(st)}">${esc(PRESENT_STATUS[st] || st)}</span>
+      <h4>${esc(f.title || f.id)}</h4>
+      ${verdict}
+      <span class="finding-source">${esc(f.source || "")}</span>
+      ${f.rule_id && f.rule_id !== f.id ? `<span class="mono faint small">${esc(f.rule_id)}</span>` : ""}
+    </div>
+    <p class="finding-stmt">${esc(f.statement || "")}</p>
+    ${f.quote ? `<blockquote class="cite finding-quote">
+        <p>${esc(f.quote)}</p>
+        <div class="row wrap small" style="gap:6px;margin-top:4px">
+          ${f.passage_id ? (state.kbMap?.passages?.[f.passage_id] ? `<button class="ref" data-passage="${esc(f.passage_id)}">${esc(f.passage_id)}</button>` : `<span class="mono faint">${esc(f.passage_id)}</span>`) : ""}
+          ${anchor ? `<button class="ref" data-read-anchor="${esc(anchor)}">原典 · ${esc(f.chapter_title || f.chapter_id || "")}</button>` : ""}
+          <span class="faint">${esc(f.level || "")}</span>
+        </div>
+      </blockquote>` : `<div class="small faint">${esc(f.level || "")}${f.chapter_title ? " · " + esc(f.chapter_title) : ""}</div>`}
+    ${showChecks ? `<div class="finding-checks small">${checks.map((c) =>
+      `<div class="check-row"><span class="muted">${esc(c.desc || "检查")}</span><span>${esc(c.result || "")}</span></div>`).join("")}</div>` : ""}
+    ${learn ? `<p class="learn-tip small">研习：先读原文，再逐项核对判定依据；条件不满足时按「未触发 / 不适用 / 欠定」原样呈现，不强行解释为吉凶。</p>` : ""}
+  </article>`;
+}
+
+function renderPresentLayer(layer, findings, learn) {
+  const active = findings.filter((f) => learn || ["triggered", "indeterminate", "blocked", "conflict"].includes(f.status));
+  const quiet = findings.filter((f) => !active.includes(f));
+  const counts = { triggered: 0, indeterminate: 0, not_triggered: 0, not_applicable: 0, blocked: 0, skipped: 0, conflict: 0 };
+  findings.forEach((f) => { counts[f.status] = (counts[f.status] || 0) + 1; });
+  const quietN = counts.not_triggered + counts.not_applicable + counts.blocked + counts.skipped;
+  const summary = [counts.triggered ? `触发 ${counts.triggered}` : "", counts.indeterminate ? `欠定 ${counts.indeterminate}` : "", quietN ? `未触发/不适用 ${quietN}` : ""].filter(Boolean).join(" · ");
+  return `<section class="present-layer" id="layer-${esc(layer.id)}">
+    <div class="layer-head">
+      <div>
+        <div class="row" style="gap:8px;align-items:baseline">
+          <h3 class="serif">${esc(layer.name)}</h3>
+          <span class="chip ${layer.state.includes("实验") ? "gold" : layer.state === "已算法化" ? "jade" : "plain"}">${esc(layer.state)}</span>
+        </div>
+        <p class="small muted" style="margin:4px 0 0">${esc(layer.note || "")}</p>
+      </div>
+      <span class="small muted layer-count">${summary || "无输出"}</span>
+    </div>
+    <div class="findings">${active.map((f) => renderPresentFinding(f, learn)).join("") || `<p class="small muted">该层当前无触发条文。</p>`}</div>
+    ${quiet.length ? `<details class="fold quiet-findings" ${learn ? "open" : ""}><summary>已检查未触发 / 不适用 · ${quiet.length} 条</summary>
+      <div class="findings" style="margin-top:8px">${quiet.map((f) => renderPresentFinding(f, learn)).join("")}</div>
+    </details>` : ""}
+  </section>`;
+}
+
+function renderPresentCoverage(pres) {
+  const cov = pres.coverage;
+  const b = cov.book, c = cov.chart;
+  const xm = b.xiji_map || {};
+  const seg = (n) => Math.round(1000 * n / Math.max(1, b.paragraphs)) / 10;
+  return `<section class="panel present-coverage" style="margin-top:18px">
+    <div class="panel-head"><div class="panel-title">本书涵盖信息</div><span class="panel-note">原典 47 篇 ${b.paragraphs} 段 · 已逐段审计</span></div>
+    <div class="cov-stats">
+      <div class="cov-stat"><div class="n">${c.triggered}</div><div class="l">本盘触发条文</div></div>
+      <div class="cov-stat"><div class="n">${c.chapters_touched}</div><div class="l">涉及原典篇章</div></div>
+      <div class="cov-stat"><div class="n">${c.passages_quoted}</div><div class="l">引用段落</div></div>
+      <div class="cov-stat"><div class="n">${c.layers_with_findings}<span class="faint" style="font-size:14px">/${pres.layers.length}</span></div><div class="l">覆盖层</div></div>
+      <div class="cov-stat"><div class="n">${b.modeled_paragraphs}<span class="faint" style="font-size:14px">/${b.paragraphs}</span></div><div class="l">全书已建模段落（${b.modeled_ratio}%）</div></div>
+    </div>
+    <div class="section-label" style="margin-top:14px">全书段落覆盖</div>
+    <div class="cov-bar" role="img" aria-label="全书段落覆盖">
+      <span class="seg seg-modeled" style="width:${seg(b.modeled_paragraphs)}%"></span>
+      <span class="seg seg-builtin" style="width:${seg(b.builtin_paragraphs)}%"></span>
+      <span class="seg seg-pending" style="width:${seg(b.pending_paragraphs)}%"></span>
+    </div>
+    <div class="cov-legend small">
+      <span><i class="dot seg-modeled"></i>已建模锚点 ${b.modeled_paragraphs} 段（${b.modeled_ratio}%）</span>
+      <span><i class="dot seg-builtin"></i>定义·藏干·排盘内置 ${b.builtin_paragraphs} 段（${seg(b.builtin_paragraphs)}%）</span>
+      <span><i class="dot seg-pending"></i>待建模 ${b.pending_paragraphs} 段（${seg(b.pending_paragraphs)}%）</span>
+    </div>
+    <div class="present-cov-grid">
+      <div>
+        <div class="section-label">本盘各层覆盖</div>
+        <div class="stack small">${cov.layers.map((l) => {
+          const pct = l.total ? Math.round(100 * l.triggered / l.total) : 0;
+          return `<div class="layer-cov"><div class="spread"><span>${esc(l.name)}</span><span class="faint">触发 ${l.triggered} · 欠定 ${l.indeterminate} · 其他 ${l.not_triggered + l.not_applicable}</span></div>
+            <div class="bar"><span style="width:${pct}%"></span></div></div>`;
+        }).join("")}</div>
+      </div>
+      <div>
+        <div class="section-label">待建模体裁（按段数）</div>
+        <div class="stack small">${(b.top_pending || []).slice(0, 6).map((x) =>
+          `<div class="spread"><span>${esc(x.bucket)}</span><span class="faint">${x.paragraphs} 段</span></div>`).join("")}</div>
+        ${xm.总数 ? `<div class="section-label" style="margin-top:12px">喜忌篇 ${xm.总数} 句候选映射</div>
+        <div class="row wrap small" style="gap:6px">${Object.entries(xm.覆盖状态统计 || {}).map(([k, v]) =>
+          `<span class="chip ${k === "已覆盖" ? "jade" : k === "R28 新规则" ? "blue" : k === "待建模" || k === "非断语" ? "plain" : "gold"}">${esc(k)} ${v}</span>`).join("")}</div>
+        <button class="text-btn small" style="margin-top:8px" data-nav="study">进入研习 · 逐句查看 →</button>` : ""}
+      </div>
+    </div>
+    ${(cov.chapters_touched || []).length ? `<div class="section-label" style="margin-top:14px">此盘触及的原典篇章</div>
+      <div class="row wrap small" style="gap:6px">${cov.chapters_touched.map((ch) => {
+        const pid = ch.passages?.[0] || "";
+        if (state.kbMap?.passages?.[pid]) return `<button class="chip clickable" data-passage="${esc(pid)}" title="${esc(ch.id)}">${esc(ch.title || ch.id)} · ${ch.findings}</button>`;
+        const anchor = readAnchorFor(pid);
+        return anchor ? `<button class="chip clickable" data-read-anchor="${esc(anchor)}" title="${esc(ch.id)}">${esc(ch.title || ch.id)} · ${ch.findings}</button>` : `<span class="chip plain">${esc(ch.title || ch.id)} · ${ch.findings}</span>`;
+      }).join("")}</div>` : ""}
+    <p class="small muted" style="margin-top:10px">${esc(b.note)} ${esc(cov.unmodeled_note)}</p>
+  </section>`;
+}
+
+function renderPresent() {
+  const out = state.present;
+  const pres = out.presentation, rep = out.report;
+  const learn = state.learnMode;
+  const findings = pres.findings || [];
+  const filter = state.presentLayer || "all";
+  const shownLayers = pres.layers.filter((l) => filter === "all" || l.id === filter);
+  const steps = rep?.dayun?.steps || [];
+  const curIdx = steps.findIndex((s) => s.ganzhi === pres.dayun_gz);
+  const luckFindings = findings.filter((f) => f.layer === "luck" && f.source === "实验层 R17");
+  const hasXiong = luckFindings.some((f) => f.verdict === "凶候选");
+  const hasJi = luckFindings.some((f) => f.verdict === "吉候选");
+  const luckDir = hasXiong && hasJi ? "吉凶并见" : hasXiong ? "凶候选" : hasJi ? "吉候选" : "中性";
+  const inp = presentInput();
+  return `
+  <section class="panel present-hero">
+    <div class="spread wrap" style="gap:12px;align-items:flex-start">
+      <div>
+        <div class="eyebrow">My Chart · Original Presentation</div>
+        <h2 class="serif" style="font-size:22px;margin:0 0 4px">${pres.pillars.map(esc).join(" ")} <span class="faint" style="font-size:14px;font-family:var(--sans)">· ${pres.gender === "F" ? "女命" : "男命"}</span></h2>
+        <div class="small muted">${inp.mode === "pillars" ? "四柱输入" : `${esc(inp.date)} ${esc(inp.time)}`} · 大运 ${esc(pres.dayun_gz || "—")} · 流年 ${esc(pres.year_gz || "—")}</div>
+      </div>
+      <div class="row wrap" style="gap:8px">
+        <button class="btn small ${learn ? "primary" : ""}" data-learn-toggle>${learn ? "研习模式 · 开" : "研习模式"}</button>
+        <button class="btn small" data-present-to-report>完整推演报告 →</button>
+      </div>
+    </div>
+    <div style="margin-top:14px">${renderReportPillars(rep.chart || {})}</div>
+    <div class="present-hero-grid">
+      <div>${renderWuxingBars(rep.chart?.wuxing)}</div>
+      <div>
+        <div class="section-label">大运（点击切换岁运呈现）</div>
+        <div class="dayun-strip">${steps.map((s, i) => `<button class="dayun-step ${i === curIdx ? "current" : ""}" data-present-dayun="${i}">
+          <div class="gz">${esc(s.ganzhi)}</div><div class="age">${Number(s.start_age).toFixed(0)}–${Number(s.end_age).toFixed(0)} 岁</div></button>`).join("") || `<span class="small muted">四柱模式未排大运，可在左侧填写大运干支。</span>`}</div>
+      </div>
+      <div>
+        <div class="section-label">岁运方向（实验层 R17）</div>
+        <div class="row wrap" style="gap:6px">
+          <span class="chip ${luckDir.includes("凶") ? "gold" : luckDir.includes("吉") ? "jade" : "plain"}">${esc(luckDir)}</span>
+          <span class="small muted">大运 ${esc(pres.dayun_gz || "—")} · 流年 ${esc(pres.year_gz || "—")}</span>
+        </div>
+        <p class="small muted" style="margin-top:6px">方向为实验推演器候选，不替代严格引擎；切换大运或上方流年可重算。</p>
+      </div>
+    </div>
+  </section>
+  <div class="row wrap present-toolbar" style="margin-top:16px">
+    <button class="chip clickable ${filter === "all" ? "active" : ""}" data-present-layer="all">全部层</button>
+    ${pres.layers.map((l) => {
+      const n = findings.filter((f) => f.layer === l.id && f.status === "triggered").length;
+      return `<button class="chip clickable ${filter === l.id ? "active" : ""}" data-present-layer="${esc(l.id)}">${esc(l.name)}${n ? ` · ${n}` : ""}</button>`;
+    }).join("")}
+    <span class="small muted" style="margin-left:auto">${learn ? "研习模式：展开全部检查项" : "默认展示触发 / 欠定条文，其余折叠"}</span>
+  </div>
+  <div class="present-layers" style="margin-top:12px">
+    ${shownLayers.map((l) => renderPresentLayer(l, findings.filter((f) => f.layer === l.id), learn)).join("")}
+  </div>
+  ${renderPresentCoverage(pres)}
+  `;
 }
 
 function renderChart() {
-  const inp = chartInput();
-  const chart = state.chart;
-  const selectedLuck = chart?.luck?.cycles?.[state.selectedLuck] || null;
-  const selectedYear = chart?.annual?.find((y) => y.year === state.selectedYear) || chart?.annual?.[0] || null;
-  const revealed = state.stepMode ? Math.min(state.revealedRules, chart?.rules?.length || 0) : (chart?.rules?.length || 0);
+  const inp = presentInput();
+  if (!state.present && !state.presentRequested && !state.presentError) {
+    state.presentRequested = true;
+    runPresent(buildPresentPayload());
+    return;
+  }
+  if (!state.kbMapLoaded) ensureKbMap().then(() => { if (state.route === "chart") renderChart(); });
+  if (!state.studyMetaLoaded) ensureStudyMeta().then(() => { if (state.route === "chart") renderChart(); });
+  const yearOptions = Array.from({ length: 21 }, (_, i) => 2020 + i);
   $("#main").innerHTML = `
     <div class="page-head">
-      <div><div class="eyebrow">Chart & Reasoning</div><h1>排盘与推演</h1><p class="lede">本页展示历法与结构基线；研究层逐规则 trace 见推演报告。未实现处标为条件不足，不以未校订规则代替判断。</p></div>
-      <div class="row">${chart?.engine ? `<span class="chip ${chart.engine.status === "research" ? "jade" : "gold"}">${esc(chart.engine.name)} · ${esc(chart.engine.status)}</span>` : ""}<button class="btn small" data-nav="report">研究层推演 →</button></div>
+      <div><div class="eyebrow">My Chart · Original Presentation</div><h1>我的八字 · 原典呈现</h1>
+        <p class="lede">输入出生信息或四柱，看《渊海子平》已算法化的条文如何呈现此盘：严格引擎与实验层分列，逐条回链原典；未建模处只计覆盖、不生成吉凶。</p></div>
+      <div class="row">${state.stats?.engine?.available ? `<span class="chip jade">研究引擎已接入</span>` : ""}<button class="btn small ghost" data-nav="study">研习 →</button></div>
     </div>
     <div class="chart-layout">
       <aside class="form-panel">
         <div class="panel">
-          <div class="panel-head"><div class="panel-title">出生信息</div><span class="panel-note">历法基线</span></div>
-          <form id="chart-form" class="form-grid">
-            <div class="field"><label for="birth-date">日期</label><input id="birth-date" name="date" type="date" value="${esc(inp.date)}" required /></div>
-            <div class="field"><label for="birth-time">时刻</label><input id="birth-time" name="time" type="time" value="${esc(inp.time)}" required /></div>
-            <div class="field"><label for="birth-sex">性别</label><select id="birth-sex" name="sex"><option value="male" ${inp.sex === "male" ? "selected" : ""}>男</option><option value="female" ${inp.sex === "female" ? "selected" : ""}>女</option></select></div>
-            <div class="field"><label for="birth-loc">地点（仅记录）</label><input id="birth-loc" name="location" value="${esc(inp.location?.name || "")}" placeholder="如：北京" /></div>
-            <button class="btn primary" type="submit" ${state.chartLoading ? "disabled" : ""}>${state.chartLoading ? "排盘中…" : "排盘并推演"}</button>
-            <button class="btn ghost" type="button" id="load-demo">载入样例</button>
+          <div class="panel-head"><div class="panel-title">排盘输入</div><span class="panel-note">${inp.mode === "pillars" ? "四柱模式" : "出生时间"}</span></div>
+          <div class="segmented" role="group" aria-label="输入方式" style="margin-bottom:12px">
+            <button class="${inp.mode === "birth" ? "active" : ""}" data-present-mode="birth">出生时间</button>
+            <button class="${inp.mode === "pillars" ? "active" : ""}" data-present-mode="pillars">四柱</button>
+          </div>
+          <form id="present-form" class="form-grid">
+            ${inp.mode === "birth" ? `
+              <div class="field"><label for="present-date">日期</label><input id="present-date" name="date" type="date" value="${esc(inp.date)}" required /></div>
+              <div class="field"><label for="present-time">时刻</label><input id="present-time" name="time" type="time" value="${esc(inp.time)}" required /></div>
+              <div class="field"><label for="present-sex">性别</label><select id="present-sex" name="sex"><option value="male" ${inp.sex === "male" ? "selected" : ""}>男</option><option value="female" ${inp.sex === "female" ? "selected" : ""}>女</option></select></div>
+            ` : `
+              <div class="field"><label>四柱（年 月 日 时）</label>
+                <div class="pillar-inputs">${["年", "月", "日", "时"].map((lbl, i) => `<input name="pillar${i}" maxlength="2" placeholder="${lbl}" value="${esc(inp.pillars[i] || "")}" aria-label="${lbl}柱" />`).join("")}</div>
+              </div>
+              <div class="field"><label for="present-sex">性别</label><select id="present-sex" name="sex"><option value="male" ${inp.sex === "male" ? "selected" : ""}>男</option><option value="female" ${inp.sex === "female" ? "selected" : ""}>女</option></select></div>
+              <div class="field"><label for="present-dayun">大运干支（可选）</label><input id="present-dayun" name="dayun_gz" maxlength="2" placeholder="如 壬午" value="${esc(inp.dayun_gz || "")}" /></div>
+            `}
+            <div class="field"><label for="present-year">流年</label><select id="present-year" name="year">${yearOptions.map((y) => `<option value="${y}" ${Number(inp.year) === y ? "selected" : ""}>${y} ${yearGanzhi(y)}</option>`).join("")}</select></div>
+            <button class="btn primary" type="submit" ${state.presentLoading ? "disabled" : ""}>${state.presentLoading ? "呈现中…" : "原典呈现"}</button>
+            <button class="btn ghost" type="button" id="present-demo">载入样例</button>
           </form>
-          <p class="small muted" style="margin-top:12px">当前引擎：${esc(chart?.engine?.note || "等待数据")}</p>
+          <p class="small muted" style="margin-top:10px">呈现范围：严格引擎规则 + R25 神煞格 / R15 旺衰 / R28 喜忌篇 / R17 岁运实验层。实验层结果不冒充严格引擎结论。</p>
         </div>
         <div class="panel" style="margin-top:14px">
-          <div class="panel-head"><div class="panel-title">规则状态</div><span class="panel-note">${chart?.rules?.length || 0} 条</span></div>
-          <div class="stack small">
-            <div class="spread"><span>结构基线</span><span>${(chart?.rules || []).filter((r) => r.status === "determined").length}</span></div>
-            <div class="spread"><span>部分可算</span><span>${(chart?.rules || []).filter((r) => r.status === "partial").length}</span></div>
-            <div class="spread"><span>条件不足/待接入</span><span>${(chart?.rules || []).filter((r) => ["insufficient", "pending"].includes(r.status)).length}</span></div>
+          <div class="panel-head"><div class="panel-title">覆盖说明</div><span class="panel-note">如实标注</span></div>
+          <div class="stack small muted">
+            <div class="spread"><span>原典底本</span><span>47 篇 · 2436 段</span></div>
+            <div class="spread"><span>逐段审计处置</span><span>100%</span></div>
+            <div class="spread"><span>已建模断语锚点</span><span>${state.studyMeta?.book?.modeled_paragraphs ?? "—"} 段</span></div>
+            <div class="spread"><span>喜忌篇候选映射</span><span>99 句</span></div>
+            <div class="spread"><span>未建模层</span><span>只计覆盖</span></div>
           </div>
+          <button class="text-btn small" style="margin-top:10px" data-nav="study">查看逐句映射与规则清单 →</button>
         </div>
       </aside>
       <section class="chart-result">
-        ${state.chartError ? `<div class="pending-box" style="margin-bottom:14px">${esc(state.chartError)}</div>` : ""}
-        ${chart ? `
-          <div class="engine-banner"><div><strong>${esc(chart.engine?.name || "baseline")}</strong> · ${esc(chart.engine?.note || "")}</div><span class="chip ${chart.engine?.status === "research" ? "jade" : "gold"}">${chart.engine?.status === "research" ? "研究层" : "结构基线"}</span></div>
-          <div class="panel">
-            <div class="panel-head"><div class="panel-title">四柱</div><span class="panel-note">${esc(chart.input.date)} ${esc(chart.input.time)} · ${chart.input.sex === "male" ? "男" : "女"}</span></div>
-            ${renderPillars(chart)}
-          </div>
-          <div class="grid-3" style="margin-top:16px">
-            <div class="panel"><div class="panel-head"><div class="panel-title">五行计数</div><span class="panel-note">天干+地支本气</span></div>${renderWx(chart.five_elements)}</div>
-            <div class="panel"><div class="panel-head"><div class="panel-title">结构关系</div><span class="panel-note">未判有效</span></div>${renderRelations(chart.relations)}</div>
-            <div class="panel"><div class="panel-head"><div class="panel-title">研究层判断</div><button class="text-btn" data-nav="report">打开推演报告 →</button></div><p class="small muted" style="margin-top:10px">本页只做历法与结构基线。研究层逐规则判断、引证与未决在推演报告中；未实现处不补写。</p></div>
-          </div>
-          <div class="panel" style="margin-top:16px">
-            <div class="panel-head"><div class="panel-title">大运</div><span class="panel-note">${chart.luck?.direction === "forward" ? "顺行" : "逆行"} · 起运约 ${chart.luck?.start_age ?? "—"} 岁</span></div>
-            <div class="timeline">${(chart.luck?.cycles || []).map((c, i) => `<button class="luck-card ${i === state.selectedLuck ? "active" : ""}" data-luck="${i}"><div class="gz">${esc(c.gz)}</div><div class="age">${c.start_age} 岁 · ${c.start_year}</div></button>`).join("")}</div>
-            ${selectedLuck ? `<div class="small muted" style="margin-top:8px">当前选择：${esc(selectedLuck.gz)} · 约 ${selectedLuck.start_age} 岁起（${selectedLuck.start_year}）</div>` : ""}
-          </div>
-          <div class="panel" style="margin-top:16px">
-            <div class="panel-head"><div class="panel-title">流年</div><span class="panel-note">2026–2035</span></div>
-            <div class="annual-grid">${(chart.annual || []).map((y) => `<button class="annual ${y.year === state.selectedYear ? "active" : ""}" data-year="${y.year}"><div class="y">${y.year}</div><div class="gz">${esc(y.gz)}</div></button>`).join("")}</div>
-            ${selectedYear ? `<div class="small muted" style="margin-top:8px">当前选择：${selectedYear.year} ${esc(selectedYear.gz)}</div>` : ""}
-          </div>
-          <div class="panel" style="margin-top:16px">
-            <div class="panel-head"><div class="panel-title">规则执行</div><div class="row"><button class="btn small" id="step-run">逐步执行</button><button class="btn small ghost" id="step-next" ${state.stepMode ? "" : "disabled"}>下一步</button><button class="btn small ghost" id="step-all">完整结果</button></div></div>
-            <div class="rule-list">${(chart.rules || []).slice(0, revealed).map((r) => `<button class="rule-row" data-rule="${r.id}"><span class="rid">${esc(r.id)}</span><span class="rname">${esc(r.name)}</span><span class="rresult">${esc(r.result)}</span>${statusChip(r.status)}</button>`).join("")}</div>
-            ${state.stepMode ? `<p class="small muted" style="margin-top:8px">已展开 ${revealed}/${chart.rules.length} 条；后续规则点击“下一步”。</p>` : ""}
-          </div>
-          <div class="panel" style="margin-top:16px">
-            <div class="panel-head"><div class="panel-title">大运 / 流年对照</div><span class="panel-note">结构层</span></div>
-            <div class="compare-grid">
-              <div class="compare-cell"><div class="k">大运</div><div class="v">${esc(selectedLuck?.gz || "—")}</div><div class="small muted">${selectedLuck ? selectedLuck.start_age + " 岁起 · " + selectedLuck.start_year : ""}</div></div>
-              <div class="compare-cell"><div class="k">流年</div><div class="v">${esc(selectedYear?.gz || "—")}</div><div class="small muted">${selectedYear?.year || ""}</div></div>
-            </div>
-            <p class="small muted" style="margin-top:10px">研究层接入后，此处显示运年与原局的规则匹配、成立/破败/救应及分歧；当前只列结构坐标，不编造吉凶。</p>
-          </div>
-        ` : `<div class="pending-box">输入出生信息后生成结构基线。</div>`}
+        ${state.presentError ? `<div class="pending-box" style="margin-bottom:14px">${esc(state.presentError)}</div>` : ""}
+        ${state.presentLoading && !state.present ? `<div class="pending-box">正在生成原典呈现…</div>` : ""}
+        ${state.present ? renderPresent() : (!state.presentLoading ? `<div class="pending-box">输入出生信息或四柱后生成原典呈现。</div>` : "")}
       </section>
     </div>`;
-  const form = $("#chart-form");
-  if (form) form.addEventListener("submit", async (ev) => {
+  const form = $("#present-form");
+  if (form) form.addEventListener("submit", (ev) => {
     ev.preventDefault();
     const fd = new FormData(form);
-    await runChart({ date: fd.get("date"), time: fd.get("time"), sex: fd.get("sex"), location: { name: fd.get("location") || "" } });
+    if (inp.mode === "pillars") {
+      const pillars = [0, 1, 2, 3].map((i) => String(fd.get("pillar" + i) || "").trim());
+      if (!pillars.every((p) => /^[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]$/.test(p))) { toast("请按「干+支」输入四柱，如 庚午"); return; }
+      state.presentInput = { ...inp, pillars, sex: fd.get("sex"), dayun_gz: String(fd.get("dayun_gz") || "").trim(), year: Number(fd.get("year")) || 2026 };
+      state.presentDayunIndex = null;
+    } else {
+      state.presentInput = { ...inp, date: fd.get("date"), time: fd.get("time"), sex: fd.get("sex"), year: Number(fd.get("year")) || 2026 };
+    }
+    runPresent(buildPresentPayload());
   });
-  $("#load-demo")?.addEventListener("click", async () => {
-    await runChart({ date: "1990-05-20", time: "12:00", sex: "male", location: { name: "北京" } });
-  });
-  $("#step-run")?.addEventListener("click", () => { state.stepMode = true; state.revealedRules = 1; renderChart(); });
-  $("#step-next")?.addEventListener("click", () => { state.revealedRules = Math.min((chart?.rules?.length || 0), state.revealedRules + 1); renderChart(); });
-  $("#step-all")?.addEventListener("click", () => { state.stepMode = false; state.revealedRules = 99; renderChart(); });
-}
-
-function renderPillars(chart) {
-  const keys = [["year", "年柱"], ["month", "月柱"], ["day", "日柱"], ["hour", "时柱"]];
-  const gods = chart.ten_gods || {};
-  const hidden = chart.hidden_stems || {};
-  const dayIdx = 2;
-  return `<div class="pillars">
-    <div class="rh"></div>${keys.map(([k, label], i) => `<div class="ph ${i === dayIdx ? "day-master" : ""}">${label}</div>`).join("")}
-    <div class="rh">天干</div>${keys.map(([k], i) => `<div class="stem ${i === dayIdx ? "day-master" : ""}">${esc(chart.pillars[k]?.[0] || "")}</div>`).join("")}
-    <div class="rh">地支</div>${keys.map(([k], i) => `<div class="branch ${i === dayIdx ? "day-master" : ""}">${esc(chart.pillars[k]?.[1] || "")}</div>`).join("")}
-    <div class="rh">十神</div>${keys.map(([k], i) => `<div class="god ${i === dayIdx ? "day-master" : ""}">${esc(gods[["年", "月", "日", "时"][i]] || "")}</div>`).join("")}
-    <div class="rh">藏干</div>${keys.map(([k], i) => `<div class="hidden ${i === dayIdx ? "day-master" : ""}">${(hidden[["年", "月", "日", "时"][i]] || []).map((x) => `${esc(x.stem)}<span class="faint">·${esc(x.god)}</span>`).join("<br>")}</div>`).join("")}
-  </div>`;
-}
-
-function renderWx(wx = {}) {
-  const max = Math.max(1, ...Object.values(wx));
-  return `<div class="wx-bars">${Object.entries(wx).map(([k, v]) => `<div class="wx-row"><span>${esc(k)}</span><div class="bar"><span style="width:${(v / max) * 100}%"></span></div><span>${v}</span></div>`).join("")}</div>`;
-}
-
-function renderRelations(rel = []) {
-  if (!rel.length) return `<p class="small muted">未检出结构关系。</p>`;
-  return `<div class="stack small">${rel.map((r) => `<div class="spread"><span>${esc(r.type)} · ${esc(r.branches.join(""))}</span><span class="muted">${esc(r.positions.join("·"))}</span></div>`).join("")}</div>`;
-}
-
-async function runChart(payload) {
-  state.chartLoading = true;
-  state.chartError = null;
-  renderChart();
-  try {
-    const res = await fetch("/api/chart", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) throw new Error(`API ${res.status}`);
-    state.chart = await res.json();
-  } catch (err) {
-    state.chart = DATA.demo;
-    state.chartError = "API 不可用，已载入离线样例；请用 python yuanhai/server.py 启动本地服务。";
-  } finally {
-    state.chartLoading = false;
-    state.selectedLuck = 0;
-    state.selectedYear = state.chart?.annual?.[0]?.year || 2026;
-    state.stepMode = false;
-    state.revealedRules = 99;
-    localStorage.setItem("yuanhai.chart", JSON.stringify(state.chart));
+  $$("[data-present-mode]").forEach((b) => b.addEventListener("click", () => {
+    state.presentInput = { ...inp, mode: b.dataset.presentMode };
     renderChart();
+  }));
+  $("#present-year")?.addEventListener("change", (ev) => {
+    state.presentInput = { ...inp, year: Number(ev.target.value) || 2026 };
+    runPresent(buildPresentPayload());
+  });
+  $("#present-demo")?.addEventListener("click", () => {
+    state.presentInput = { ...inp, mode: "birth", date: "1990-05-20", time: "12:00", sex: "male", year: 2026 };
+    state.presentDayunIndex = null;
+    runPresent(buildPresentPayload());
+  });
+}
+
+/* ---------- study / 研习 ---------- */
+async function ensureStudyMeta() {
+  if (state.studyMetaLoaded) return;
+  state.studyMetaLoaded = true;
+  try { state.studyMeta = await loadJSON("/api/study/meta"); }
+  catch { state.studyMeta = { available: false }; }
+}
+
+function renderStudy() {
+  if (!state.studyMetaLoaded) {
+    ensureStudyMeta().then(() => { if (state.route === "study") renderStudy(); });
   }
+  if (!state.kbMapLoaded) ensureKbMap().then(() => { if (state.route === "study") renderStudy(); });
+  const meta = state.studyMeta;
+  const book = meta?.book || {};
+  const xm = meta?.xiji?.map || {};
+  const rows = xm["逐条"] || [];
+  const filter = state.studyFilter || "all";
+  const filters = ["all", "已覆盖", "实验覆盖", "部分覆盖", "R28 新规则", "待建模", "非断语"];
+  const shown = filter === "all" ? rows : rows.filter((r) => r["覆盖状态"] === filter);
+  const statusClass = (s) => s === "已覆盖" ? "jade" : s === "R28 新规则" ? "blue" : s === "实验覆盖" ? "gold" : "plain";
+  $("#main").innerHTML = `
+    <div class="page-head">
+      <div><div class="eyebrow">Study · 研习</div><h1>研习 · 从原典到命盘</h1>
+        <p class="lede">给子平爱好者的一条学习路径：先读原典，再用自己的八字逐层核对；每一句断语标明它目前被算法化到什么程度。</p></div>
+      <div class="row"><button class="btn small primary" data-nav="chart">输入我的八字</button><button class="btn small ghost" data-nav="read">回到原典</button></div>
+    </div>
+    <div class="grid-3">
+      <div class="panel"><div class="eyebrow">01 · 读原典</div><h3>按篇研读</h3><p class="small muted">47 篇 2436 段固定底本；点击任意段落编号可查看研究层记录、引证与异文。先建立原文语感。</p><button class="btn small ghost" data-nav="read">进入典籍研读</button></div>
+      <div class="panel"><div class="eyebrow">02 · 看命盘</div><h3>输入八字</h3><p class="small muted">用「我的八字」输入出生时间或四柱，查看已算法化条文如何呈现此盘，以及本书覆盖了多少信息。</p><button class="btn small ghost" data-nav="chart">打开我的八字</button></div>
+      <div class="panel"><div class="eyebrow">03 · 逐层核对</div><h3>原文 ↔ 谓词</h3><p class="small muted">下方列出七层研习地图、严格引擎规则清单，以及喜忌篇 99 句候选的逐条分类与覆盖状态。</p><button class="text-btn small" data-scroll-to="study-xiji">从喜忌篇开始 ↓</button></div>
+    </div>
+    <section class="panel" style="margin-top:18px">
+      <div class="panel-head"><div class="panel-title">七层研习地图</div><span class="panel-note">严格引擎与实验层分列</span></div>
+      <div class="study-layers">${(book.layers || []).map((l, i) => `<div class="study-layer">
+        <div class="row" style="gap:8px;align-items:baseline"><span class="mono faint small">0${i + 1}</span><strong class="serif">${esc(l.name)}</strong><span class="chip ${l.state.includes("实验") ? "gold" : l.state === "已算法化" ? "jade" : "plain"}">${esc(l.state)}</span></div>
+        <p class="small muted" style="margin:6px 0 0">${esc(l.note)}</p></div>`).join("")}</div>
+    </section>
+    <section class="panel" id="study-xiji" style="margin-top:18px">
+      <div class="panel-head"><div class="panel-title">喜忌篇 99 句 · 逐条映射</div><span class="panel-note">${esc(xm["总数"] || 0)} 条 · 分类与覆盖状态为研究者读法</span></div>
+      ${xm["总数"] ? `<div class="row wrap small" style="gap:6px;margin-bottom:10px">${Object.entries(xm["覆盖状态统计"] || {}).map(([k, v]) =>
+        `<span class="chip ${statusClass(k)}">${esc(k)} ${v}</span>`).join("")}<span class="faint" style="margin-left:8px">分类：${Object.entries(xm["分类统计"] || {}).map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</span></div>` : ""}
+      <div class="filterbar" style="margin:0 0 10px">${filters.map((f) => `<button class="chip clickable ${filter === f ? "active" : ""}" data-study-filter="${esc(f)}">${f === "all" ? `全部 ${rows.length}` : esc(f)}</button>`).join("")}</div>
+      <div class="study-table-wrap"><table class="cov-table study-table"><thead><tr><th>原句（点击定位原典）</th><th>分类</th><th>覆盖状态</th><th>映射</th><th>说明</th></tr></thead><tbody>
+        ${shown.map((r) => {
+          const anchor = readAnchorFor(r["段落id"]);
+          return `<tr><td><button class="text-btn study-quote" data-read-anchor="${esc(anchor || "")}" title="${esc(r["段落id"])}">${esc(r["原句"])}</button><div class="mono faint small">${esc(r["段落id"])}</div></td>
+            <td class="small">${esc(r["分类"])}</td>
+            <td><span class="chip ${statusClass(r["覆盖状态"])}">${esc(r["覆盖状态"])}</span></td>
+            <td class="mono small">${esc(r["映射"] || "—")}</td>
+            <td class="small muted">${esc(r["说明"])}</td></tr>`;
+        }).join("") || `<tr><td colspan="5" class="muted">该筛选下没有条目。</td></tr>`}
+      </tbody></table></div>
+      <p class="small muted" style="margin-top:8px">${esc(xm["限制"] || "")}</p>
+    </section>
+    <section class="panel" style="margin-top:18px">
+      <div class="panel-head"><div class="panel-title">严格引擎规则清单</div><span class="panel-note">${(meta?.rules || []).length} 条 · 点击算法/篇章查看</span></div>
+      <div class="study-table-wrap"><table class="cov-table study-table"><thead><tr><th>规则</th><th>名称</th><th>算法</th><th>依据篇章</th></tr></thead><tbody>
+        ${(meta?.rules || []).map((r) => `<tr><td class="mono small">${esc(r.rule_id)}</td><td>${esc(r.name)}</td>
+          <td class="mono small">${(r.algorithm_ids || []).map((a) => `<button class="ref" data-kb-alg="${esc(a)}">${esc(a)}</button>`).join(" ") || "—"}</td>
+          <td class="small">${(r.passage_ids || []).map((p) => `<button class="ref" data-passage="${esc(p)}">${esc(p)}</button>`).join(" ") || "—"}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">引擎未接入。</td></tr>`}
+      </tbody></table></div>
+    </section>
+    <section class="panel" style="margin-top:18px">
+      <div class="panel-head"><div class="panel-title">全书覆盖概况</div><span class="panel-note">原典 ${book.paragraphs || "—"} 段 · 已处置 ${book.disposed || "—"} 段</span></div>
+      <div class="cov-stats">
+        <div class="cov-stat"><div class="n">${book.modeled_paragraphs ?? "—"}</div><div class="l">已建模断语锚点</div></div>
+        <div class="cov-stat"><div class="n">${book.builtin_paragraphs ?? "—"}</div><div class="l">定义/藏干/排盘内置</div></div>
+        <div class="cov-stat"><div class="n">${book.pending_paragraphs ?? "—"}</div><div class="l">待建模段落</div></div>
+        <div class="cov-stat"><div class="n">${book.modeled_ratio ?? "—"}%</div><div class="l">已建模占比</div></div>
+      </div>
+      <div class="row wrap small" style="gap:6px;margin-top:10px">${(book.top_pending || []).slice(0, 8).map((x) => `<span class="chip plain">${esc(x.bucket)} ${x.paragraphs}</span>`).join("")}</div>
+    </section>`;
 }
 
 /* ---------- examples ---------- */

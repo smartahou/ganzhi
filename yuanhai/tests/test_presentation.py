@@ -1,0 +1,59 @@
+# -*- coding: utf-8 -*-
+"""R28 配套：原典呈现聚合层与 /api/present 载荷测试。"""
+import unittest
+
+
+class TestPresentation(unittest.TestCase):
+    def _build(self, gender="M"):
+        from yuanhai.engine import engine, presentation
+        rep = engine.analyze(1990, 5, 20, 12, 0, gender=gender, liunian_year=2026)
+        pillars = [p["ganzhi"] for p in rep["chart"]["pillars"]]
+        cur = rep["dayun"].get("current_step") or rep["dayun"]["steps"][0]
+        pres = presentation.build(pillars, gender=gender, dayun_gz=cur["ganzhi"],
+                                  year_gz=rep["input"]["liunian"]["ganzhi"], report=rep)
+        return rep, pres
+
+    def test_layers_and_findings(self):
+        _, pres = self._build("M")
+        layer_ids = [x["id"] for x in pres["layers"]]
+        self.assertEqual(layer_ids, ["structure", "pattern", "shensha", "strength", "xiji", "luck", "family"])
+        self.assertGreater(len(pres["findings"]), 10)
+        xiji = [f for f in pres["findings"] if f["layer"] == "xiji"]
+        self.assertEqual(len(xiji), 7)
+        for f in pres["findings"]:
+            self.assertIn(f["layer"], layer_ids)
+            self.assertTrue(f["status"])
+
+    def test_male_hides_nvming(self):
+        _, pres = self._build("M")
+        self.assertFalse(any(f["id"] == "R-NV-01" for f in pres["findings"]))
+        _, presf = self._build("F")
+        self.assertTrue(any(f["id"] == "R-NV-01" for f in presf["findings"]))
+
+    def test_coverage_counts(self):
+        _, pres = self._build("M")
+        cov = pres["coverage"]
+        self.assertEqual(cov["book"]["paragraphs"], 2436)
+        self.assertEqual(cov["book"]["disposed"], 2436)
+        self.assertGreater(cov["book"]["modeled_paragraphs"], 0)
+        self.assertEqual(cov["chart"]["findings"], len(pres["findings"]))
+        total = sum(b["total"] for b in cov["layers"])
+        self.assertEqual(total, len(pres["findings"]))
+        self.assertEqual(cov["chart"]["triggered"],
+                         sum(1 for f in pres["findings"] if f["status"] == "triggered"))
+
+    def test_server_present_payload_pillars(self):
+        import importlib
+        server = importlib.import_module("yuanhai.server")
+        out = server.present_payload({"mode": "pillars", "pillars": ["壬申", "壬子", "戊午", "乙卯"],
+                                      "gender": "M", "liunian_ganzhi": "丙午", "dayun_ganzhi": "甲寅"})
+        self.assertIn("report", out)
+        self.assertIn("presentation", out)
+        pres = out["presentation"]
+        self.assertEqual(pres["pillars"], ["壬申", "壬子", "戊午", "乙卯"])
+        shensha = [f for f in pres["findings"] if f["layer"] == "shensha" and f["id"].startswith("SS-R25")]
+        self.assertTrue(any("日刃" in f["title"] for f in shensha))
+
+
+if __name__ == "__main__":
+    unittest.main()
