@@ -23,7 +23,7 @@ OFF = ("食神", "伤官")
 CAI = ("正财", "偏财")
 PRINT = ("正印", "偏印")
 GUAN = ("正官",)
-KILL = ("七杀",)
+KILL = ("七杀", "偏官")
 
 def _pos(n):
     return n.get("position") or (n["稳定标识"][0] if isinstance(n.get("稳定标识"), (tuple, list)) else None)

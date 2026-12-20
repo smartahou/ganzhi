@@ -1,3 +1,0 @@
-research(yuanhai): refine P-B via frozen G11 and bound C1a wealth by he-hua direction
-
-R15n: P-B' replaces "no ben-qi self root" with frozen G11 weak witness; fires on all L319 申/酉 pillars and never on the G-strong A460 wealth control; still 170/510 wealth-地 phases across scenario-S charts, so P-B is demoted to a risk-pool label without predictive power. R16g: effective-wealth rule (branch wealth combined into month-print with a non-wealth transformed element counts as dissolved); L401 wealth dissolves structurally (巳酉->metal), P037 preserved (卯未->wood), YH-009-P017 keeps 丁-合-日主; S2 positive group unaffected (3/1/2 effective carriers). Full suite 716 tests, 1 pre-existing py3.7 dict-union error in test_r13k only.
