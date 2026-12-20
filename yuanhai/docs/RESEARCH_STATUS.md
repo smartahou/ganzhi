@@ -157,11 +157,17 @@ kb/supplemental/print_polarity_r15j.json 五端点（P037 偏印月财旺富贵 
 ## R16e 已实作未实算（本会话；影子类 60 甲子触发图）
 engine 复用 experimental_r16.luck_shadow_scan；tools/r16e_audit.py（对 119 盘 × 60 甲子统计新入食伤克官影子对，输出盘覆盖与逐运 top-12）、tests/test_r16e.py、review_r16e.md 预登记。**本机 shell 通道发生持续性故障，本批未实算、无 results 文件、测试未重跑、改动未提交**。下一步须先补跑：`python -B -m unittest yuanhai.tests.test_r15j yuanhai.tests.test_r15k yuanhai.tests.test_r16e` 与 `python -B -m yuanhai.tools.r16e_audit yuanhai/docs/r16e_results.json`，再提交 R15j/R15k/R16e。
 
-## R15m 已实作未实算（本会话；L319 岁运层 伤官见官×财救）
-端点 kb/supplemental/luck_endpoint_r15m.json（YH-005-P029 乙亥己丑丁亥庚戌：申酉限如意/入金脱气遂死）。预登记 P-A 财得地吉（P028「财行得地则发」+诗诀「运行财旺贵无疑」）、P-B 脱气凶两面（「入金脱气」+「财旺身弱…岁运又见必死」）、P-C 干虚露不救（P028「运支内无财运，干虚露亦不可也」）、P-D 印运不妨。口径：场景 S=食伤显∧正官载体∧财显；财得地=运支本气财；P-B 以「日主无本气自根」操作化。预判：L319 原局 S 成立、日主无本气自根 0、申/酉 10 运全财得地且 P-A/P-B 同真（两读同真）。tools/r15m_audit.py、tests/test_r15m.py、review_r15m.md。**未实算（shell 故障）**。
+## R15m 已实算（本轮；L319 岁运层 伤官见官×财救）
+端点 kb/supplemental/luck_endpoint_r15m.json（YH-005-P029 乙亥己丑丁亥庚戌：申酉限如意/入金脱气遂死）。预登记 P-A 财得地吉、P-B 脱气凶两面、P-C 干虚露不救、P-D 印运不妨。实算（r15m_results.json）：L319 场景 S 成立（食伤显 3、正官载体 2、财显 1、日主本气自根 0），10 个申/酉运全部「财得地且两读同真」——**端点吻合**。全库：119 盘中 41 盘落场景 S；阶段类计数 财得地 510（其中 P-B 旧 280）、干虚露 393、运见官(非财地) 408、印运(非财地) 766。发现 P-B 过宽（占财地 55%）。tools/r15m_audit.py、tests/test_r15m.py、docs/r15m_results.json、review_r15m.md。
 
-## R16f 已实作未实算（本会话；C1a/C1b 分歧盘端点落位）
-以 R15k 的 8 个分歧盘为前瞻集回查语料：凡 3 盘有原文断语——P037（吉，直接相关）、YH-009-P017 丁巳戊申壬子戊申（「壬戊二字俱旺，所以贵也」吉，部分相关）、L401 乙巳乙酉癸酉乙卯（「名利都无成」负，轴外：原文归因印局剋食+食伤剋官且巳酉合财化印）。其余 5 盘留白并冻结清单（前瞻空位）。预登记：相关端点按 R15j 计分，轴外端点两模型均弃权。预期 C1a 6 吻合 0 冲突，C1b 4 吻合 2 冲突。新边界：(a) 财化印使「财显」失去破印语义，C1a 或需「有效财」限定；(b) 他轴断语不得挪用给印财轴判分。kb/supplemental/print_polarity_r16f.json、tools/r16f_audit.py、tests/test_r16f.py、review_r16f.md。**未实算**。
+## R16f 已实算（本轮；C1a/C1b 分歧盘端点落位）
+8 分歧盘仅 3 盘有原文断语：P037「宜乎巨富贵」（直接相关）、YH-009-P017 丁巳戊申壬子戊申「壬戊二字俱旺所以贵也」（部分相关）、L401「名利都无成」（轴外：原文归因印局剋食+食伤剋官）。实算（r16f_results.json）：C1a 2 吻合 0 冲突 1 轴外弃权；C1b 0 吻合 2 冲突 1 轴外弃权，与预登记一致。5/8 盘留白冻结为前瞻空位。边界：财化印、他轴断语不得挪用。tools/r16f_audit.py、tests/test_r16f.py、docs/r16f_results.json、review_r16f.md。
 
-## 积压运行入口
-tools/run_pending.py：一条命令依次跑 r15j/r15k/r16e/r15m/r16f 测试与 r16e/r15m/r16f 三个 results 生成，输出 PASS/FAIL 摘要。下一可用会话先跑它，再 git 提交 R15j–R16f。
+## R15n 已实算（本轮；P-B 脱气凶条件精化）
+以冻结 G11（负向储备）替换「无本气自根」：P-B'。实算（r15n_results.json）：L319 G11=弱、申/酉 全触发；A460 G11=旺、20 财得地运 0 触发（必须不触发控制成立）；全库 P-B 280→**170/510（33%）**，仍过宽。判读：**P-B 系列降级为「阶段风险候选池」**，无预测判别力；「脱气」需另行操作化（长生十二运病/死/绝或复合条件，但 L319 无七杀不混杂，L10032 复合读法与 L319 纯身弱读法并非同一机制）。tools/r15n_audit.py、tests/test_r15n.py（3 项通过）、docs/r15n_results.json、review_r15n.md。
+
+## R16g 已实算（本轮；C1a 有效财限定）
+财载体与月支印的合化方向：合化他五行→合损不计；化神=财五行或透干→有效。实算（r16g_results.json）：P037 有效财 2/2、卯未化木不损；YH-009-P017 有效 1（丁合日主有效、巳申化水合损）；L401 有效 0（巳酉化金）→ C1a 结构性欠定/弃权，与「轴外」理由一致。全库月印+财显 15 盘中全合损各 1（L401、辛亥庚子甲辰乙亥）。**S2 正组 3 盘有效财 3/1/2 全部≥1，S2 边界不变**。tools/r16g_audit.py、tests/test_r16g.py（4 项通过）、docs/r16g_results.json、review_r16g.md。C1b 同步受此限定影响（辛亥庚子甲辰乙亥 可作 C1b 负端点候选，待语料断语）。
+
+## 积压运行入口（已清空）
+R15j–R16g 已全部实算并提交（commit a57145b 及本轮后续提交）。tools/run_pending.py 保留作为批处理工具。下一步候选：C1b 负端点（辛亥庚子甲辰乙亥 语料断语检索）、「脱气」的长生十二运操作化、岁运层「败财之地」（P028 后半）端点。

@@ -1,3 +1,0 @@
-research(yuanhai): run pending R15j-R16f batches; add luck-layer L319 and divergence-chart endpoint landing
-
-R15m: 伤官见官×财救 luck-layer model (P-A 财得地吉 / P-B 脱气两面 / P-C 干虚露不救 / P-D 印运不妨); L319 endpoint matches with both readings co-true in all 10 申/酉 pillars; 41/119 charts land in scenario S and 280/510 财得地 luck pillars are also P-B candidates (overbreadth flagged for refinement). R16f: of the 8 C1a/C1b divergence charts only 3 carry textual verdicts; C1a 2 match 0 conflict + 1 axis-off abstention; C1b 0 match 2 conflict; 财化印 and cross-axis-label rules pre-registered; 5 blank charts frozen as prospective slots. R16e: 食伤克官 shadow-class 60-jiazi trigger map computed over 119 charts.
