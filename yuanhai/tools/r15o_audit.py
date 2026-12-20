@@ -25,10 +25,15 @@ SANHE = [("申子辰", "水"), ("亥卯未", "木"), ("寅午戌", "火"), ("巳
 LIUCHONG = {"子午", "丑未", "寅申", "卯酉", "辰戌", "巳亥"}
 
 def hua_of_branches(branches, target):
-    """If target branch is part of a complete 三合 within branches, return (trio, elem)."""
+    """If target branch partakes in a 三合 (complete or half) within branches, return (label, elem, kind)."""
     for trio, elem in SANHE:
         if target in trio and all(b in branches for b in trio):
-            return trio, elem
+            return trio, elem, "完整三合"
+    for trio, elem in SANHE:
+        if target in trio:
+            mates = [b for b in trio if b != target and b in branches]
+            if mates:
+                return (target + mates[0]), elem, "半合拱局"
     return None
 
 def ten_god_of_elem(dm, elem):
@@ -84,7 +89,7 @@ def analyze(case):
             pred = "凶候选（H-RC1 根被冲）"
             why.append("月根%r被%s冲" % (month, clashes))
         elif hua:
-            trio, elem = hua
+            trio, elem, kind = hua
             god = ten_god_of_elem(dm, elem)
             if god in ("正官", "偏官"):
                 pred = "凶候选（H-RC2 根化官杀局）"
@@ -95,7 +100,7 @@ def analyze(case):
                 pred = "凶候选（H-RC2 根化比劫局）"
             else:
                 pred = "记录（H-RC2 根化%s局，方向不论）" % god
-            why.append("月根%r入%s局化%s（%s）" % (month, "".join(trio), elem, god))
+            why.append("月根%r入%s（%s）局化%s（%s）" % (month, "".join(trio) if isinstance(trio, tuple) else trio, kind, elem, god))
         else:
             pred = "得地保留（无冲无合）"
     side = case["side"]
@@ -109,7 +114,7 @@ def analyze(case):
         verdict = "冲突"
     return {"id": case["id"], "locator": case["locator"], "pillars": case["pillars"],
             "月支": month, "月支本气": benqi, "月根": is_root,
-            "合局": ["".join(hua[0]), hua[1]] if hua else None,
+            "合局": [("".join(hua[0]) if isinstance(hua[0], tuple) else hua[0]), hua[1], hua[2]] if hua else None,
             "冲": clashes, "强度": st, "预测": pred, "理由": why,
             "文本侧": side, "判定": verdict}
 
