@@ -50,7 +50,8 @@ def load_anchors():
                       "r28_audit.py", "xiji_rule_map.json", "r28_results.json",
                       "r29_audit.py", "shishen_rule_map.json", "r29_results.json",
                       "r30_audit.py", "geju_rule_map.json", "r30_results.json",
-                      "r31_audit.py", "nvming_rule_map.json", "r31_results.json"):
+                      "r31_audit.py", "nvming_rule_map.json", "r31_results.json",
+                      "r32_audit.py", "liuqin_rule_map.json", "r32_results.json"):
                 continue  # 避免台账/派生队列/映射表被自扫描为已建模锚点
             p = os.path.join(dirpath, fn)
             try:
@@ -80,7 +81,7 @@ def load_anchors():
 # 章节级处置（按章义与体裁分层）
 CHAP_BUCKETS = {
     "YH-011": ("专题层（金神/纳音，待建模）", "金神格基于纳音，纳音层未建"),
-    "YH-012": ("专题层（六亲，待专用审计）", "六亲叙事性断语，待专用审计模块"),
+    "YH-012": ("六亲层（R32 已映射）", "六亲总篇，R32 已逐条映射"),
     "YH-021": ("赋歌层（语义待逐句解析）", "举要歌韵文"),
     "YH-022": ("论说层（定真论，待拆分）", "论说性文字；异本定真论曾作 G 系旁证（A L456/458）"),
     "YH-024": ("格论层（R30 已映射）", "神趣八法，R30 已逐条映射（见 docs/geju_rule_map.json）"),
@@ -131,6 +132,10 @@ def classify(ch, p):
     # 4. 神煞格层（YH-010 阳刃/日刃/魁罡/日贵/日德，R25 已建模）
     if chap_id == "YH-010":
         return "神煞格层（阳刃/日刃/魁罡/日贵/日德，R25 已建模）", "YH-010 神煞章条文，experimental_r25 已建模并留 P030 端点"
+
+    # 4b. 六亲层（YH-012 六亲总篇，R32 已逐条映射；先于神煞关键词命中）
+    if chap_id == "YH-012":
+        return "六亲层（R32 已映射）", "六亲总篇条文，R32 已逐条分类映射（见 docs/liuqin_rule_map.json）"
 
     # 5. 神煞层（SHENSHA 关键词命中）
     if SHENSHA_EXACT.search(text):
