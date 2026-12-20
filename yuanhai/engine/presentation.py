@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 from collections import Counter, OrderedDict
 
-from yuanhai.engine import paipan, experimental_r25 as r25, experimental_r17 as r17, xiji_rules, shishen_rules, geju_rules, nvming_rules, liuqin_rules, kejia_rules, zalun_rules, qunxing_rules
+from yuanhai.engine import paipan, experimental_r25 as r25, experimental_r17 as r17, xiji_rules, shishen_rules, geju_rules, nvming_rules, liuqin_rules, kejia_rules, zalun_rules, qunxing_rules, aizeng_rules
 from yuanhai.engine import experimental_r14 as r14, experimental_r15 as r15
 from yuanhai.tools import r13f_audit as f13f
 
@@ -44,6 +44,8 @@ LAYERS = [
      "note": "杂论口诀 17 条谓词（R-SS-113..129）；85 段逐条映射；旬空按六十甲子旬推导。"},
     {"id": "qunxing", "name": "群兴论层断语（当兴 · 宝法 · 寸金搜髓）", "state": "实验层（R35）",
      "note": "群兴论 41 条谓词（R-SS-130..170）；85 段逐条映射；身旺/身弱取 G17，阳刃取 R25；岁运条只判原局。"},
+    {"id": "aizeng", "name": "爱憎赋层断语（富贫贵贱 · 性情 · 岁运）", "state": "实验层（R36）",
+     "note": "爱憎赋 32 条谓词（R-SS-171..202）；102 段逐条映射；身旺取 G17，十二长生/禄位可算；神煞表缺者待建模。"},
     {"id": "xiji", "name": "喜忌篇断语", "state": "实验层（R28）",
      "note": "七条明示断语谓词；99 条候选已逐条映射分类与覆盖状态。"},
     {"id": "luck", "name": "大运 · 流年", "state": "实验层（R17）",
@@ -88,7 +90,7 @@ def _load_book():
              ROOT / "docs/shishen_rule_map.json", ROOT / "docs/geju_rule_map.json",
              ROOT / "docs/nvming_rule_map.json", ROOT / "docs/liuqin_rule_map.json",
              ROOT / "docs/kejia_rule_map.json", ROOT / "docs/zalun_rule_map.json",
-             ROOT / "docs/qunxing_rule_map.json"]
+             ROOT / "docs/qunxing_rule_map.json", ROOT / "docs/aizeng_rule_map.json"]
     key = tuple((str(f), f.stat().st_mtime if f.exists() else 0) for f in files)
     if _BOOK["key"] == key:
         return _BOOK["ctx"]
@@ -124,11 +126,13 @@ def _load_book():
     zalun_map = json.loads(zmap_path.read_text(encoding="utf8")) if zmap_path.exists() else {}
     qmap_path = ROOT / "docs/qunxing_rule_map.json"
     qunxing_map = json.loads(qmap_path.read_text(encoding="utf8")) if qmap_path.exists() else {}
+    amap_path = ROOT / "docs/aizeng_rule_map.json"
+    aizeng_map = json.loads(amap_path.read_text(encoding="utf8")) if amap_path.exists() else {}
     ctx = {"para_chapter": para_chapter, "chapter_title": chapter_title,
            "kb_passage_chapter": kb_passage_chapter, "ledger": ledger, "xiji_map": xiji_map,
            "shishen_map": shishen_map, "geju_map": geju_map, "nvming_map": nvming_map,
            "liuqin_map": liuqin_map, "kejia_map": kejia_map, "zalun_map": zalun_map,
-           "qunxing_map": qunxing_map}
+           "qunxing_map": qunxing_map, "aizeng_map": aizeng_map}
     _BOOK.update(key=key, ctx=ctx)
     return ctx
 
@@ -356,6 +360,17 @@ def _qunxing_findings(chart, dayun_gz, gender, ctx):
     return out
 
 
+def _aizeng_findings(chart, dayun_gz, gender, ctx):
+    out = []
+    for r in aizeng_rules.evaluate_all(chart, dayun=dayun_gz, gender=gender):
+        out.append(_finding(
+            r["rule_id"], "aizeng", r["name"], r["status"], r["detail"],
+            level=r["level"], verdict=r["verdict"], quote=r["quote"],
+            passage_id=r["paragraph_id"], rule_id=r["rule_id"], source="实验层 R36",
+            checks=[_split_check(c) for c in r["checks"]], ctx=ctx))
+    return out
+
+
 def _luck_findings(pillars, dayun_gz, year_gz, ctx):
     if not dayun_gz and not year_gz:
         return []
@@ -461,6 +476,9 @@ def _coverage(findings, ctx, gender):
             "qunxing_map": {k: (ctx.get("qunxing_map") or {}).get(k)
                             for k in ("总数", "分类统计", "覆盖状态统计")
                             if k in (ctx.get("qunxing_map") or {})},
+            "aizeng_map": {k: (ctx.get("aizeng_map") or {}).get(k)
+                           for k in ("总数", "分类统计", "覆盖状态统计")
+                           if k in (ctx.get("aizeng_map") or {})},
             "note": "已建模＝被规则/审计引用的断语锚点；内置＝五行/十神/藏干/排盘等定义与历法层；"
                     "其余为按体裁登记的待建模段落（赋歌/论说/十神论/喜忌等）。",
         },
@@ -503,6 +521,7 @@ def book_summary():
     km = ctx.get("kejia_map") or {}
     zm = ctx.get("zalun_map") or {}
     qm = ctx.get("qunxing_map") or {}
+    am = ctx.get("aizeng_map") or {}
     return {
         "chapters": 47, "paragraphs": total, "disposed": cov.get("已处置段落数", 0),
         "modeled_paragraphs": modeled, "builtin_paragraphs": builtin, "pending_paragraphs": pending,
@@ -516,6 +535,7 @@ def book_summary():
         "kejia_map": {k: km.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in km},
         "zalun_map": {k: zm.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in zm},
         "qunxing_map": {k: qm.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in qm},
+        "aizeng_map": {k: am.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in am},
         "layers": LAYERS,
         "note": "已建模＝被规则/审计引用的断语锚点；内置＝五行/十神/藏干/排盘等定义与历法层；"
                 "其余为按体裁登记的待建模段落（赋歌/论说/十神论/喜忌等）。",
@@ -538,10 +558,11 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None):
     findings.extend(_kejia_findings(chart, dayun_gz, gender, ctx))
     findings.extend(_zalun_findings(chart, dayun_gz, gender, ctx))
     findings.extend(_qunxing_findings(chart, dayun_gz, gender, ctx))
+    findings.extend(_aizeng_findings(chart, dayun_gz, gender, ctx))
     findings.extend(_luck_findings(pillars, dayun_gz, year_gz, ctx))
     coverage = _coverage(findings, ctx, gender)
     return {
-        "meta": {"version": "R35-present-1",
+        "meta": {"version": "R36-present-1",
                  "note": "严格引擎与实验层分列；实验层结果不冒充严格引擎结论；未建模不生成吉凶。"},
         "pillars": list(pillars), "gender": gender, "dayun_gz": dayun_gz, "year_gz": year_gz,
         "layers": LAYERS, "findings": findings, "coverage": coverage,

@@ -54,7 +54,8 @@ def load_anchors():
                       "r32_audit.py", "liuqin_rule_map.json", "r32_results.json",
                       "r33_audit.py", "kejia_rule_map.json", "r33_results.json",
                       "r34_audit.py", "zalun_rule_map.json", "r34_results.json",
-                      "r35_audit.py", "qunxing_rule_map.json", "r35_results.json"):
+                      "r35_audit.py", "qunxing_rule_map.json", "r35_results.json",
+                      "r36_audit.py", "aizeng_rule_map.json", "r36_results.json"):
                 continue  # 避免台账/派生队列/映射表被自扫描为已建模锚点
             p = os.path.join(dirpath, fn)
             try:
@@ -99,7 +100,7 @@ CHAP_BUCKETS = {
     "YH-033": ("赋歌层（五行元理消息赋，语义待逐句解析）", "长赋；含病药/断语大集，最大单一未解析块"),
     "YH-034": ("论说层（造微论，待拆分）", "论说性文字"),
     "YH-035": ("论说层（人鑑论，待拆分）", "论说性文字"),
-    "YH-036": ("赋歌层（爱憎赋，语义待逐句解析）", "韵文"),
+    "YH-036": ("爱憎赋层（R36 已映射）", "爱憎赋，R36 已逐条映射"),
     "YH-037": ("赋歌层（万金赋，语义待逐句解析）", "韵文"),
     "YH-038": ("赋歌层（挈要捷驰玄妙诀，语义待逐句解析）", "韵文"),
     "YH-039": ("论说层（渊源集说，待拆分）", "论说性文字"),
@@ -151,6 +152,10 @@ def classify(ch, p):
     # 4e. 群兴论层（YH-026 论说层，R35 已逐条映射；先于神煞关键词命中）
     if chap_id == "YH-026":
         return "群兴论层（R35 已映射）", "群兴论（含宝法、寸金搜髓论）条文，R35 已逐条分类映射（见 docs/qunxing_rule_map.json）"
+
+    # 4f. 爱憎赋层（YH-036 赋歌层，R36 已逐条映射；先于神煞关键词命中）
+    if chap_id == "YH-036":
+        return "爱憎赋层（R36 已映射）", "爱憎赋条文，R36 已逐条分类映射（见 docs/aizeng_rule_map.json）"
 
     # 5. 神煞层（SHENSHA 关键词命中）
     if SHENSHA_EXACT.search(text):
