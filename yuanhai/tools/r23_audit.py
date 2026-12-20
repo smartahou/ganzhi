@@ -56,7 +56,8 @@ def load_anchors():
                       "r34_audit.py", "zalun_rule_map.json", "r34_results.json",
                       "r35_audit.py", "qunxing_rule_map.json", "r35_results.json",
                       "r36_audit.py", "aizeng_rule_map.json", "r36_results.json",
-                      "r37_audit.py", "yaoxiang_rule_map.json", "r37_results.json"):
+                      "r37_audit.py", "yaoxiang_rule_map.json", "r37_results.json",
+                      "r38_audit.py", "xuanji_rule_map.json", "r38_results.json"):
                 continue  # 避免台账/派生队列/映射表被自扫描为已建模锚点
             p = os.path.join(dirpath, fn)
             try:
@@ -96,7 +97,7 @@ CHAP_BUCKETS = {
     "YH-028": ("赋歌层（心镜歌，语义待逐句解析）", "韵文"),
     "YH-029": ("妖祥赋层（R37 已映射）", "妖祥赋/络绎赋，R37 已逐条映射"),
     "YH-030": ("赋歌层（相心赋，语义待逐句解析）", "韵文；性情类"),
-    "YH-031": ("赋歌层（玄机赋，语义待逐句解析）", "韵文（已引 048 伤尽行官运）"),
+    "YH-031": ("玄机赋层（R38 已映射）", "玄机赋，R38 已逐条映射"),
     "YH-032": ("赋歌层（幽微赋，语义待逐句解析）", "韵文"),
     "YH-033": ("赋歌层（五行元理消息赋，语义待逐句解析）", "长赋；含病药/断语大集，最大单一未解析块"),
     "YH-034": ("论说层（造微论，待拆分）", "论说性文字"),
@@ -161,6 +162,10 @@ def classify(ch, p):
     # 4g. 妖祥赋层（YH-029 赋歌层，R37 已逐条映射；先于神煞关键词命中）
     if chap_id == "YH-029":
         return "妖祥赋层（R37 已映射）", "妖祥赋/络绎赋条文，R37 已逐条分类映射（见 docs/yaoxiang_rule_map.json）"
+
+    # 4h. 玄机赋层（YH-031 赋歌层，R38 已逐条映射；先于神煞关键词命中）
+    if chap_id == "YH-031":
+        return "玄机赋层（R38 已映射）", "玄机赋条文，R38 已逐条分类映射（见 docs/xuanji_rule_map.json）"
 
     # 5. 神煞层（SHENSHA 关键词命中）
     if SHENSHA_EXACT.search(text):
