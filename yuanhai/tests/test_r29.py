@@ -34,7 +34,7 @@ class TestR29(unittest.TestCase):
         self.assertEqual(sr.rule_xinmao_wuyin_bupa_sha(self._c(["丁丑", "丁酉", "辛卯", "甲午"]))["status"], "triggered")
         self.assertEqual(sr.rule_daoshi_duoshi(self._c(["壬申", "丙午", "甲子", "丙寅"]))["status"], "triggered")
         self.assertEqual(sr.rule_seven_day_sha(self._c(["甲申", "丙寅", "甲申", "丙寅"]))["verdict"], "性情（非吉凶）")
-        self.assertEqual(sr.rule_beilu_zhuma(self._c(["甲寅", "丙寅", "甲辰", "戊辰"]))["verdict"], "凶候选")
+        self.assertNotIn("R-SS-21", sr.RULES)  # 背禄逐马原典未定义，已撤规则
         self.assertEqual(sr.rule_yang_jiecai_baiyang(self._c(["乙丑", "丙戌", "甲子", "丙寅"]))["status"], "triggered")
         c = self._c(["乙丑", "乙亥", "甲子", "丙寅"])
         self.assertEqual(sr.rule_jiecai_duo_shangguan_duo(c, "M")["status"], "triggered")

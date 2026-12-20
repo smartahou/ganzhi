@@ -4,7 +4,9 @@
 >
 > **可选字体方案（2026-12-21）**：顶栏「字体 · 宋体 / 刻本」可切换古籍刻本字形（Qiji，来源 https://github.com/LingDong-/qiji-font ，`assets/fonts/qiji.woff2`，按需加载，选择记入 localStorage）；默认仍为系统宋体。
 >
-> **R29 最新（2026-12-21）**：十神论层（伤官说/论食神/正官论/论七杀）136 段逐条映射完成（已覆盖15/实验8/部分54/新规则28/待建模13/非断语18）；`engine/shishen_rules.py` 新增 22 条实验谓词 R-SS-10..31；外部文献（三命通会）仅用于背禄逐马/伤官伤尽等争议句操作化（见 [external_refs_r29.md](docs/external_refs_r29.md)、[review_r29.md](docs/review_r29.md)）；呈现层增至 8 层，研习页新增十神论映射表。
+> **R30 最新（2026-12-21）**：格论层（身弱论/弃命从杀论/神趣八法/格局生死引用）61 段逐条映射完成（已覆盖2/部分21/新规则18/待建模15/非断语5）；`engine/geju_rules.py` 新增 14 条实验谓词 R-SS-32..45；仅据固定 A 本（见 [review_r30.md](docs/review_r30.md)）；呈现层增至 9 层，研习页新增格论层映射表。
+>
+> **R29（2026-12-21）**：十神论层（伤官说/论食神/正官论/论七杀）136 段逐条映射完成（已覆盖15/实验8/部分54/新规则27/待建模14/非断语18）；`engine/shishen_rules.py` 新增 21 条实验谓词 R-SS-10..31（R-SS-21 背禄逐马因原典未给定义已撤，不引他书补义）；仅据固定 A 本（见 [review_r29.md](docs/review_r29.md)）；呈现层增至 8 层，研习页新增十神论映射表。
 >
 > **R25–R28（2026-12-21）**：完成度与自检见 [COMPLETION_REPORT.md](docs/COMPLETION_REPORT.md) 与 [review_r27.md](docs/review_r27.md)（语料处置 100%，已建模锚点 72/2436 段，非全部算法化）；[review_r28.md](docs/review_r28.md) 完成喜忌篇 99 句映射、7 条新谓词（R-XJ-01..07）与原典呈现层；平台 `#/chart` 为「我的八字 · 原典呈现」，新增 `#/study`「研习」页，接口 `POST /api/present`、`GET /api/study/meta`、`GET /api/xiji/map`。
 

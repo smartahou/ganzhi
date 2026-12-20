@@ -29,7 +29,7 @@ SEVEN_DAY_SHA = ("甲申", "乙酉", "丁丑", "戊寅", "己卯", "辛未", "�
 
 RULES = {
     "R-SS-10": {"paragraph_id": "YH-006-P001", "name": "伤官伤尽喜见官星",
-                "quote": "伤官若伤尽，却喜见官星。", "level": "原文（条件操作化为推导）"},
+                "quote": "伤官若伤尽，却喜见官星。", "level": "原文（「伤尽」原典未另定义，操作化为推导）"},
     "R-SS-11": {"paragraph_id": "YH-006-P005", "name": "伤官用财忌印乡",
                 "quote": "伤官用财，不宜印乡。", "level": "原文（条件操作化为推导）"},
     "R-SS-12": {"paragraph_id": "YH-006-P006", "name": "伤官见官印运不妨",
@@ -50,9 +50,6 @@ RULES = {
                 "quote": "大抵财不论偏正，皆喜印綬，必能发福。", "level": "原文（条件操作化为推导）"},
     "R-SS-20": {"paragraph_id": "YH-007-P040", "name": "偏财怕兄弟分夺",
                 "quote": "只恐兄弟姊妹有夺之，则福不全", "level": "原文（条件操作化为推导）"},
-    "R-SS-21": {"paragraph_id": "YH-007-P042", "name": "背禄逐马",
-                "quote": "背禄逐马，守穷途而悽惶也。",
-                "level": "原文（引句）+ 外部文献（三命通会·卷六·背禄逐马）定义操作化"},
     "R-SS-22": {"paragraph_id": "YH-008-P015", "name": "正官格喜印身旺忌伤官",
                 "quote": "大率官星须得印綬、身旺则发；若无伤官破印，身不弱者便为贵命。",
                 "level": "原文（条件操作化为推导）"},
@@ -218,7 +215,7 @@ def rule_shangguan_yongcai_jin_ying(chart, dayun=None):
     if hits:
         return _res("R-SS-11", "triggered", "凶候选",
                     "伤官用财而大运见印（{}），合「伤官用财，不宜印乡」；"
-                    "外部《三命通会·论伤官》另有「用财者不论印亦主亨通」之说，存异不并断。".format("、".join(hits)), checks)
+                    "原典他篇未明言用财可否见印，本判定仅依此句，存疑待辨。".format("、".join(hits)), checks)
     return _res("R-SS-11", "not_triggered", "—", "伤官用财，大运{}非印乡。".format(dayun), checks)
 
 
@@ -369,33 +366,6 @@ def rule_piancai_pa_xiongdi(chart):
         return _res("R-SS-20", "triggered", "凶候选",
                     "偏财而比劫载体{}柱，合「兄弟姊妹有夺之，则福不全」。".format(len(bj)), checks)
     return _res("R-SS-20", "not_triggered", "—", "偏财而比劫载体不足两柱。", checks)
-
-
-def rule_beilu_zhuma(chart):
-    """R-SS-21 背禄逐马：官杀五行在月支为绝（背禄）+ 财被比劫夺（逐马）。
-
-    外部文献《三命通会·卷六·背禄逐马》：官为禄，甲生春夏金绝则背禄；
-    财为马，被乙及亥卯未劫夺则逐马。仅作操作化说明，不并入原典引文。
-    """
-    dm = chart["day_master"]["stem"]
-    me, guan_elem, yin_elem, cai_elem, shi_elem = _elems(dm)
-    month = chart["pillars"][1]["branch"]
-    guan_yun = CHANGSHENG[guan_elem][month]
-    beilu = (guan_yun == "绝")
-    cai = _carriers(chart, dm, ("正财", "偏财"))
-    bj = _bijie_pillars(chart, dm)
-    zhuma = bool(cai) and bool(bj)
-    checks = ["官杀五行={}，月支{}十二运={}".format(guan_elem, month, guan_yun),
-              "背禄=" + str(beilu), "财载体柱数={}".format(len(cai)),
-              "比劫载体柱数={}".format(len(bj)), "逐马=" + str(zhuma)]
-    if beilu and zhuma:
-        return _res("R-SS-21", "triggered", "凶候选",
-                    "官星绝于月令（背禄）而财被比劫分夺（逐马），合「背禄逐马，守穷途而悽惶也」。", checks)
-    if beilu:
-        return _res("R-SS-21", "indeterminate", "—", "见背禄而未成逐马（财未并比劫）。", checks)
-    if zhuma:
-        return _res("R-SS-21", "indeterminate", "—", "见逐马而未成背禄（官星未绝于月令）。", checks)
-    return _res("R-SS-21", "not_triggered", "—", "背禄、逐马均未见。", checks)
 
 
 def rule_zhangguan_xi_yin_shenwang(chart):
@@ -582,7 +552,6 @@ def evaluate_all(chart, dayun=None, year=None, gender="M"):
         rule_daoshi_duoshi(chart),
         rule_caige_xiyin(chart),
         rule_piancai_pa_xiongdi(chart),
-        rule_beilu_zhuma(chart),
         rule_zhangguan_xi_yin_shenwang(chart),
         rule_yisha_zhifu_ersan(chart),
         rule_shenwang_shaqian_quan(chart),
