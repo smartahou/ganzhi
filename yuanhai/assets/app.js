@@ -50,6 +50,7 @@ const state = {
   studyFilter7: "all",
   studyFilter8: "all",
   studyFilter9: "all",
+  studyFilter10: "all",
   graphMode: "list",
   algFilter: "all",
   report: null,
@@ -465,6 +466,13 @@ function bindGlobal() {
     if (sfilter9) {
       ev.preventDefault();
       state.studyFilter9 = sfilter9.dataset.studyFilter9;
+      if (state.route === "study") renderStudy();
+      return;
+    }
+    const sfilter10 = ev.target.closest("[data-study-filter10]");
+    if (sfilter10) {
+      ev.preventDefault();
+      state.studyFilter10 = sfilter10.dataset.studyFilter10;
       if (state.route === "study") renderStudy();
       return;
     }
@@ -1209,7 +1217,7 @@ function renderChart() {
             <button class="btn primary" type="submit" ${state.presentLoading ? "disabled" : ""}>${state.presentLoading ? "呈现中…" : "原典呈现"}</button>
             <button class="btn ghost" type="button" id="present-demo">载入样例</button>
           </form>
-          <p class="small muted" style="margin-top:10px">呈现范围：严格引擎规则 + R25 神煞格 / R15 旺衰 / R28 喜忌篇 / R29 十神论 / R30 格论层 / R31 专题语义层 / R32 六亲层 / R33 科甲歌层 / R34 杂论口诀层 / R35 群兴论层 / R36 爱憎赋层 / R17 岁运实验层。实验层结果不冒充严格引擎结论。</p>
+          <p class="small muted" style="margin-top:10px">呈现范围：严格引擎规则 + R25 神煞格 / R15 旺衰 / R28 喜忌篇 / R29 十神论 / R30 格论层 / R31 专题语义层 / R32 六亲层 / R33 科甲歌层 / R34 杂论口诀层 / R35 群兴论层 / R36 爱憎赋层 / R37 妖祥赋层 / R17 岁运实验层。实验层结果不冒充严格引擎结论。</p>
         </div>
         <div class="panel" style="margin-top:14px">
           <div class="panel-head"><div class="panel-title">覆盖说明</div><span class="panel-note">如实标注</span></div>
@@ -1224,6 +1232,7 @@ function renderChart() {
             <div class="spread"><span>杂论口诀层映射</span><span>85 段</span></div>
             <div class="spread"><span>群兴论层映射</span><span>85 段</span></div>
             <div class="spread"><span>爱憎赋层映射</span><span>102 段</span></div>
+            <div class="spread"><span>妖祥赋层映射</span><span>96 段</span></div>
             <div class="spread"><span>未建模层</span><span>只计覆盖</span></div>
           </div>
           <button class="text-btn small" style="margin-top:10px" data-nav="study">查看逐句映射与规则清单 →</button>
@@ -1324,7 +1333,12 @@ function renderStudy() {
   const filter9 = state.studyFilter9 || "all";
   const filters9 = ["all", "已覆盖", "实验覆盖", "部分覆盖", "R36 新规则", "待建模", "非断语"];
   const shown9 = filter9 === "all" ? rows9 : rows9.filter((r) => r["覆盖状态"] === filter9);
-  const statusClass = (s) => s === "已覆盖" ? "jade" : (s === "R28 新规则" || s === "R29 新规则" || s === "R30 新规则" || s === "R31 新规则" || s === "R32 新规则" || s === "R33 新规则" || s === "R34 新规则" || s === "R35 新规则" || s === "R36 新规则") ? "blue" : s === "实验覆盖" ? "gold" : "plain";
+  const ym = meta?.yaoxiang?.map || {};
+  const rows10 = ym["逐条"] || [];
+  const filter10 = state.studyFilter10 || "all";
+  const filters10 = ["all", "已覆盖", "实验覆盖", "部分覆盖", "R37 新规则", "待建模", "非断语"];
+  const shown10 = filter10 === "all" ? rows10 : rows10.filter((r) => r["覆盖状态"] === filter10);
+  const statusClass = (s) => s === "已覆盖" ? "jade" : (s === "R28 新规则" || s === "R29 新规则" || s === "R30 新规则" || s === "R31 新规则" || s === "R32 新规则" || s === "R33 新规则" || s === "R34 新规则" || s === "R35 新规则" || s === "R36 新规则" || s === "R37 新规则") ? "blue" : s === "实验覆盖" ? "gold" : "plain";
   $("#main").innerHTML = `
     <div class="page-head">
       <div><div class="eyebrow">Study · 研习</div><h1>研习 · 从原典到命盘</h1>
@@ -1334,10 +1348,10 @@ function renderStudy() {
     <div class="grid-3">
       <div class="panel"><div class="eyebrow">01 · 读原典</div><h3>按篇研读</h3><p class="small muted">47 篇 2436 段固定底本；点击任意段落编号可查看研究层记录、引证与异文。右上角「字体」可切换古籍刻本字形（Qiji），更适合慢读原文。</p><button class="btn small ghost" data-nav="read">进入典籍研读</button></div>
       <div class="panel"><div class="eyebrow">02 · 看命盘</div><h3>输入八字</h3><p class="small muted">用「我的八字」输入出生时间或四柱，查看已算法化条文如何呈现此盘，以及本书覆盖了多少信息。</p><button class="btn small ghost" data-nav="chart">打开我的八字</button></div>
-      <div class="panel"><div class="eyebrow">03 · 逐层核对</div><h3>原文 ↔ 谓词</h3><p class="small muted">下方列出十五层研习地图、严格引擎规则清单，以及喜忌篇 99 句、十神论 136 段、格论层 61 段、专题语义层 139 段、六亲层 73 段、科甲歌 113 段、杂论口诀 85 段、群兴论 85 段、爱憎赋 102 段的逐条分类与覆盖状态。</p><div class="row wrap" style="gap:6px"><button class="text-btn small" data-scroll-to="study-xiji">喜忌篇 ↓</button><button class="text-btn small" data-scroll-to="study-shishen">十神论 ↓</button><button class="text-btn small" data-scroll-to="study-geju">格论层 ↓</button><button class="text-btn small" data-scroll-to="study-nvming">专题语义层 ↓</button><button class="text-btn small" data-scroll-to="study-liuqin">六亲层 ↓</button><button class="text-btn small" data-scroll-to="study-kejia">科甲歌 ↓</button><button class="text-btn small" data-scroll-to="study-zalun">杂论口诀 ↓</button><button class="text-btn small" data-scroll-to="study-qunxing">群兴论 ↓</button><button class="text-btn small" data-scroll-to="study-aizeng">爱憎赋 ↓</button></div></div>
+      <div class="panel"><div class="eyebrow">03 · 逐层核对</div><h3>原文 ↔ 谓词</h3><p class="small muted">下方列出十六层研习地图、严格引擎规则清单，以及喜忌篇 99 句、十神论 136 段、格论层 61 段、专题语义层 139 段、六亲层 73 段、科甲歌 113 段、杂论口诀 85 段、群兴论 85 段、爱憎赋 102 段、妖祥赋 96 段的逐条分类与覆盖状态。</p><div class="row wrap" style="gap:6px"><button class="text-btn small" data-scroll-to="study-xiji">喜忌篇 ↓</button><button class="text-btn small" data-scroll-to="study-shishen">十神论 ↓</button><button class="text-btn small" data-scroll-to="study-geju">格论层 ↓</button><button class="text-btn small" data-scroll-to="study-nvming">专题语义层 ↓</button><button class="text-btn small" data-scroll-to="study-liuqin">六亲层 ↓</button><button class="text-btn small" data-scroll-to="study-kejia">科甲歌 ↓</button><button class="text-btn small" data-scroll-to="study-zalun">杂论口诀 ↓</button><button class="text-btn small" data-scroll-to="study-qunxing">群兴论 ↓</button><button class="text-btn small" data-scroll-to="study-aizeng">爱憎赋 ↓</button><button class="text-btn small" data-scroll-to="study-yaoxiang">妖祥赋 ↓</button></div></div>
     </div>
     <section class="panel" style="margin-top:18px">
-      <div class="panel-head"><div class="panel-title">十五层研习地图</div><span class="panel-note">严格引擎与实验层分列</span></div>
+      <div class="panel-head"><div class="panel-title">十六层研习地图</div><span class="panel-note">严格引擎与实验层分列</span></div>
       <div class="study-layers">${(book.layers || []).map((l, i) => `<div class="study-layer">
         <div class="row" style="gap:8px;align-items:baseline"><span class="mono faint small">0${i + 1}</span><strong class="serif">${esc(l.name)}</strong><span class="chip ${l.state.includes("实验") ? "gold" : l.state === "已算法化" ? "jade" : "plain"}">${esc(l.state)}</span></div>
         <p class="small muted" style="margin:6px 0 0">${esc(l.note)}</p></div>`).join("")}</div>
@@ -1494,6 +1508,23 @@ function renderStudy() {
         }).join("") || `<tr><td colspan="5" class="muted">该筛选下没有条目。</td></tr>`}
       </tbody></table></div>
       <p class="small muted" style="margin-top:8px">${esc(am["限制"] || "")}</p>
+    </section>
+    <section class="panel" id="study-yaoxiang" style="margin-top:18px">
+      <div class="panel-head"><div class="panel-title">妖祥赋层 96 段 · 逐条映射</div><span class="panel-note">${esc(ym["总数"] || 0)} 条 · 妖祥赋 / 络绎赋</span></div>
+      ${ym["总数"] ? `<div class="row wrap small" style="gap:6px;margin-bottom:10px">${Object.entries(ym["覆盖状态统计"] || {}).map(([k, v]) =>
+        `<span class="chip ${statusClass(k)}">${esc(k)} ${v}</span>`).join("")}<span class="faint" style="margin-left:8px">分类：${Object.entries(ym["分类统计"] || {}).map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</span></div>` : ""}
+      <div class="filterbar" style="margin:0 0 10px">${filters10.map((f) => `<button class="chip clickable ${filter10 === f ? "active" : ""}" data-study-filter10="${esc(f)}">${f === "all" ? `全部 ${rows10.length}` : esc(f)}</button>`).join("")}</div>
+      <div class="study-table-wrap"><table class="cov-table study-table"><thead><tr><th>原文（点击定位原典）</th><th>分类</th><th>覆盖状态</th><th>映射</th><th>说明</th></tr></thead><tbody>
+        ${shown10.map((r) => {
+          const anchor = readAnchorFor(r["段落id"]);
+          return `<tr><td><button class="text-btn study-quote" data-read-anchor="${esc(anchor || "")}" title="${esc(r["段落id"])}">${esc(r["原文"])}</button><div class="mono faint small">${esc(r["段落id"])}</div></td>
+            <td class="small">${esc(r["分类"])}</td>
+            <td><span class="chip ${statusClass(r["覆盖状态"])}">${esc(r["覆盖状态"])}</span></td>
+            <td class="mono small">${esc(r["映射"] || "—")}</td>
+            <td class="small muted">${esc(r["说明"])}</td></tr>`;
+        }).join("") || `<tr><td colspan="5" class="muted">该筛选下没有条目。</td></tr>`}
+      </tbody></table></div>
+      <p class="small muted" style="margin-top:8px">${esc(ym["限制"] || "")}</p>
     </section>
     <section class="panel" style="margin-top:18px">
       <div class="panel-head"><div class="panel-title">严格引擎规则清单</div><span class="panel-note">${(meta?.rules || []).length} 条 · 点击算法/篇章查看</span></div>

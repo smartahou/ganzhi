@@ -55,7 +55,8 @@ def load_anchors():
                       "r33_audit.py", "kejia_rule_map.json", "r33_results.json",
                       "r34_audit.py", "zalun_rule_map.json", "r34_results.json",
                       "r35_audit.py", "qunxing_rule_map.json", "r35_results.json",
-                      "r36_audit.py", "aizeng_rule_map.json", "r36_results.json"):
+                      "r36_audit.py", "aizeng_rule_map.json", "r36_results.json",
+                      "r37_audit.py", "yaoxiang_rule_map.json", "r37_results.json"):
                 continue  # 避免台账/派生队列/映射表被自扫描为已建模锚点
             p = os.path.join(dirpath, fn)
             try:
@@ -93,7 +94,7 @@ CHAP_BUCKETS = {
     "YH-026": ("群兴论层（R35 已映射）", "群兴论（含宝法第一/第二、寸金搜髓论），R35 已逐条映射"),
     "YH-027": ("论说层（论命细法，待拆分）", "细法条文，待逐条转端点"),
     "YH-028": ("赋歌层（心镜歌，语义待逐句解析）", "韵文"),
-    "YH-029": ("赋歌层（妖祥赋，语义待逐句解析）", "韵文"),
+    "YH-029": ("妖祥赋层（R37 已映射）", "妖祥赋/络绎赋，R37 已逐条映射"),
     "YH-030": ("赋歌层（相心赋，语义待逐句解析）", "韵文；性情类"),
     "YH-031": ("赋歌层（玄机赋，语义待逐句解析）", "韵文（已引 048 伤尽行官运）"),
     "YH-032": ("赋歌层（幽微赋，语义待逐句解析）", "韵文"),
@@ -156,6 +157,10 @@ def classify(ch, p):
     # 4f. 爱憎赋层（YH-036 赋歌层，R36 已逐条映射；先于神煞关键词命中）
     if chap_id == "YH-036":
         return "爱憎赋层（R36 已映射）", "爱憎赋条文，R36 已逐条分类映射（见 docs/aizeng_rule_map.json）"
+
+    # 4g. 妖祥赋层（YH-029 赋歌层，R37 已逐条映射；先于神煞关键词命中）
+    if chap_id == "YH-029":
+        return "妖祥赋层（R37 已映射）", "妖祥赋/络绎赋条文，R37 已逐条分类映射（见 docs/yaoxiang_rule_map.json）"
 
     # 5. 神煞层（SHENSHA 关键词命中）
     if SHENSHA_EXACT.search(text):
