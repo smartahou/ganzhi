@@ -25,7 +25,7 @@
   "all_have_disposition": true,
   "disposed": 2436,
   "ledger_rows": 2436,
-  "modeled": 331,
+  "modeled": 357,
   "modeled_equals_stats": true,
   "pending": 0,
   "stats_sum": 2436,
@@ -79,9 +79,9 @@
    "r16e_results.json",
    "r16f_results.json"
   ],
-  "results_count": 78,
-  "review_count": 158,
-  "tool_count": 105,
+  "results_count": 79,
+  "review_count": 159,
+  "tool_count": 106,
   "tool_no_results": [
    "r10t_control_audit.py",
    "r11e_autonomy_audit.py",
@@ -178,7 +178,7 @@
   "errors": [
    "test_audit (test_r13k.TestR13k)"
   ],
-  "ran": 804,
+  "ran": 807,
   "tail": "R12B_TEXT {\"阶段盘\": 12, \"原文主张\": 14, \"必然边\": 4, \"仍不确定边\": 35, \"路线\": 566, \"路线分类\": {\"尚缺条件\": 555, \"所检路线与文本条件互斥\": 11}, \"分族至少一路统计\": {\"尚缺条件\": 60, \"至少一路由文本条件支持（未定位唯一路线）\": 1}, \"分族支持明细\": [{\"命例\": \"R11U-02\", \"岁运\": [null, null], \"族\": \"官\", \"结论\": \"至少一路由文本条件支持（未定位唯一路线）\"}], \"限制\": \"原文条件输入后的复现覆盖，不是无标签自主预测。强读不计主统计，整体制伏与未明确逐边的语句不转成边事实。\"}"
  }
 }
