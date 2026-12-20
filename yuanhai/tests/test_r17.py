@@ -8,7 +8,7 @@ class TestR17(unittest.TestCase):
         from yuanhai.engine import experimental_r17 as r17
         ep = r17.validate_endpoints()
         self.assertEqual(ep["通过"], ep["总数"])
-        self.assertEqual(ep["总数"], 17)
+        self.assertEqual(ep["总数"], 20)
 
     def test_l319_ji_no_conflict(self):
         from yuanhai.engine import experimental_r17 as r17
@@ -35,6 +35,25 @@ class TestR17(unittest.TestCase):
         self.assertEqual(v["方向"], "中性")
         self.assertEqual(v["吉候选"], [])
         self.assertEqual(v["凶候选"], [])
+
+    def test_p068_p069_p032_ominous(self):
+        from yuanhai.engine import experimental_r17 as r17
+        v = r17.luck_verdict(["丁未", "丁未", "己亥", "丁卯"], dayun="乙巳", year="癸亥")
+        self.assertEqual(v["方向"], "凶候选")
+        self.assertTrue(any("P-J" in t for _, t in v["凶候选"]))
+        v = r17.luck_verdict(["甲戌", "丙寅", "甲戌", "壬申"], dayun="己巳", year="庚子")
+        self.assertEqual(v["方向"], "凶候选")
+        self.assertTrue(any("P-J" in t for _, t in v["凶候选"]))
+        self.assertTrue(any("P-X" in t for _, t in v["凶候选"]))
+        v = r17.luck_verdict(["乙丑", "乙亥", "壬申", "乙巳"], dayun="辛未", year="丙寅")
+        self.assertEqual(v["方向"], "凶候选")
+        self.assertTrue(any("P-X" in t for _, t in v["凶候选"]))
+
+    def test_l319_guiyou_guard(self):
+        from yuanhai.engine import experimental_r17 as r17
+        v = r17.luck_verdict(["乙亥", "己丑", "丁亥", "庚戌"], dayun="癸酉")
+        self.assertEqual(v["方向"], "吉候选")
+        self.assertFalse(any("P-J" in t for _, t in v["凶候选"]))
 
 
 if __name__ == "__main__":

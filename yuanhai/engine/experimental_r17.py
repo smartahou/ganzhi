@@ -72,6 +72,28 @@ def _strong_elsewhere(st):
     return all(("旺" in g8 or "旺" in g11) for g8, g11 in
                [(st["H11"]["G8"], st["H11"]["G11"]), (st["H13"]["G8"], st["H13"]["G11"])])
 
+KILL_STEM = {"甲": "庚", "乙": "辛", "丙": "壬", "丁": "癸",
+             "戊": "甲", "己": "乙", "庚": "丙", "辛": "丁",
+             "壬": "戊", "癸": "己"}
+XING_TRIOS = ("寅巳申", "丑戌未")
+
+def _has_kill_root(chart):
+    """原局七杀根：透干或本气藏（中气不计——L319 丑中气癸反例）。"""
+    dm = chart["day_master"]["stem"]
+    ks = KILL_STEM[dm]
+    for p in chart["pillars"]:
+        if p["stem"] == ks:
+            return True
+        bq = [h for h in canggan.hidden_of(p["branch"]) if h["qi"] == "本气"][0]["stem"]
+        if bq == ks:
+            return True
+    return False
+
+def _stage_elems(gz):
+    stem_elem = relations.ELEM_OF_GAN[gz[0]]
+    bq = [h for h in canggan.hidden_of(gz[1]) if h["qi"] == "本气"][0]["stem"]
+    return stem_elem, relations.ELEM_OF_GAN[bq]
+
 def luck_verdict(pillars, dayun=None, year=None):
     chart = paipan.build_chart_from_pillars(list(pillars))
     dm = chart["day_master"]["stem"]
@@ -112,12 +134,54 @@ def luck_verdict(pillars, dayun=None, year=None):
             out["标签"].append((gz, "P-C 干虚露不救"))
         if S["场景S"] and "印运" in sets and "财得地" not in sets:
             out["标签"].append((gz, "P-D 印运不妨（解除）"))
-    # ---- 月根规则（看增量支参与）----
+    # ---- P-J 财杀并见（须原局杀根；透干或本气）----
+    stages = [gz for gz in (dayun, year) if gz]
+    if stages and _has_kill_root(chart):
+        cai = relations.KE[dm_elem]
+        guan = [k for k, v in relations.KE.items() if v == dm_elem][0]
+        has_cai = has_guan = False
+        evid = []
+        for gz in stages:
+            se, be = _stage_elems(gz)
+            if cai in (se, be):
+                has_cai = True
+                evid.append(gz + "财")
+            if guan in (se, be):
+                has_guan = True
+                evid.append(gz + "官杀")
+        if has_cai and has_guan:
+            out["凶候选"].append((dayun or year, "P-J 财杀并见（%s；原局杀根）" % "、".join(evid)))
+    # ---- P-X 三刑补足（寅巳申/丑戌未，须增量支参与）----
+    natal_b = [p["branch"] for p in chart["pillars"]]
+    for trio_s in XING_TRIOS:
+        trio = list(trio_s)
+        if all(b in branches for b in trio) and any(b in extra for b in trio):
+            out["凶候选"].append((dayun or year, "P-X 三刑补足（%s）" % trio_s))
+            break
+    # ---- 月根规则（岁运层：须增量支参与；原局内部触发归命局层仅备注）----
     if is_root:
-        clashes = [b for b in branches if b != month and _clash(month, b)]
-        hua = _hua(branches, month)
-        if clashes:
-            out["凶候选"].append((dayun or "-", "H-RC1 月根被%s冲" % "".join(sorted(set(clashes)))))
+        stage_clash = [b for b in extra if _clash(month, b)]
+        natal_clash = [b for b in natal_b if b != month and _clash(month, b)]
+        hua = None
+        for _trio, _elem in SANHE:
+            if month in _trio and all(b in branches for b in _trio):
+                if any(b in extra for b in _trio):
+                    hua = ("".join(_trio), _elem, "三合")
+                else:
+                    out["备注"].append("命局层已局（%s），岁运层不夺" % "".join(_trio))
+                break
+        if hua is None:
+            for _trio, _elem in SANHE:
+                if month in _trio and not all(b in branches for b in _trio):
+                    _mates = [b for b in _trio if b != month and b in branches]
+                    _emates = [b for b in _mates if b in extra]
+                    if _mates and _emates:
+                        hua = (month + _emates[0], _elem, "半合拱局")
+                        break
+        if natal_clash and not stage_clash:
+            out["备注"].append("命局层月根已冲（%s），岁运层不夺" % "".join(sorted(set(natal_clash))))
+        if stage_clash:
+            out["凶候选"].append((dayun or year, "H-RC1 月根被%s冲" % "".join(sorted(set(stage_clash)))))
             if hua:
                 out["备注"].append("一合一冲（%s %s）：H-RC1 优先取凶" % (hua[0], hua[2]))
         elif hua:
@@ -151,6 +215,18 @@ def validate_endpoints():
             v = luck_verdict(["乙亥", "己丑", "丁亥", "庚戌"], dayun=gz)
             rows.append({"端点": "L319", "运": gz, "预期": "吉候选",
                          "实际": v["方向"], "通过": v["方向"] == "吉候选" and not v.get("冲突标记")})
+    # P068（YH-009-P068）：乙巳运 + 癸亥年，财杀并见且原局杀根 → 凶候选
+    v = luck_verdict(["丁未", "丁未", "己亥", "丁卯"], dayun="乙巳", year="癸亥")
+    rows.append({"端点": "P068（YH-009-P068）", "运": "乙巳运癸亥年", "预期": "凶候选",
+                 "实际": v["方向"], "通过": v["方向"] == "凶候选"})
+    # P069（YH-009-P069）：己巳运 + 庚子年，财杀并见且原局杀根 → 凶候选
+    v = luck_verdict(["甲戌", "丙寅", "甲戌", "壬申"], dayun="己巳", year="庚子")
+    rows.append({"端点": "P069（YH-009-P069）", "运": "己巳运庚子年", "预期": "凶候选",
+                 "实际": v["方向"], "通过": v["方向"] == "凶候选"})
+    # P032（YH-007-P032）：辛未运 + 丙寅年，寅补足三刑 → 凶候选
+    v = luck_verdict(["乙丑", "乙亥", "壬申", "乙巳"], dayun="辛未", year="丙寅")
+    rows.append({"端点": "P032（YH-007-P032）", "运": "辛未运丙寅年", "预期": "凶候选",
+                 "实际": v["方向"], "通过": v["方向"] == "凶候选"})
     # A460
     exp = {"戊午": "中性", "己未": "中性", "庚申": "凶候选", "辛酉": "凶候选",
            "壬戌": "凶候选", "癸亥": "中性"}
@@ -164,9 +240,11 @@ def validate_endpoints():
                  "通过": v["方向"] == "凶候选"})
     passed = sum(1 for r in rows if r["通过"])
     return {"阶段": rows, "通过": passed, "总数": len(rows),
-            "限制": "整合回归；L319 手选十运、A460 六阶段、岳飞一阶段均为已见开发；"
-                    "中性≠吉；P-B'/P-C/P-D 为标签不进方向；枭边只备注。",
-            "依据": ["R15m P-A；R16h P-E；R16i P-G'；R15o H-RC1/H-RC2；R15n G11 标签"]}
+            "限制": "整合回归；L319 手选十运、A460 六阶段、岳飞一阶段、P068/P069/P032 均为已见开发；"
+                    "中性≠吉；P-B'/P-C/P-D 为标签不进方向；枭边只备注；"
+                    "P-J 杀根只认透干/本气（中气不计，L319 丑中气癸反例）；P-X 须增量支补足。",
+            "依据": ["R15m P-A；R16h P-E；R16i P-G'；R15o H-RC1/H-RC2；R15n G11 标签；"
+                     "R20 P-J（009-P068/P069 财杀并见）；R20 P-X（007-P032 寅巳申三刑补足）"]}
 
 if __name__ == "__main__":
     import json
