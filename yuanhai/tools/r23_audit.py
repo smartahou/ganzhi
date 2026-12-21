@@ -59,7 +59,8 @@ def load_anchors():
                       "r37_audit.py", "yaoxiang_rule_map.json", "r37_results.json",
                       "r38_audit.py", "xuanji_rule_map.json", "r38_results.json",
                       "r39_audit.py", "qieyao_rule_map.json", "r39_results.json",
-                      "r40_audit.py", "luolu_rule_map.json", "r40_results.json"):
+                      "r40_audit.py", "luolu_rule_map.json", "r40_results.json",
+                      "r41_audit.py", "renjian_rule_map.json", "r41_results.json"):
                 continue  # 避免台账/派生队列/映射表被自扫描为已建模锚点
             p = os.path.join(dirpath, fn)
             try:
@@ -103,7 +104,7 @@ CHAP_BUCKETS = {
     "YH-032": ("赋歌层（幽微赋，语义待逐句解析）", "韵文"),
     "YH-033": ("赋歌层（五行元理消息赋，语义待逐句解析）", "长赋；含病药/断语大集，最大单一未解析块"),
     "YH-034": ("论说层（造微论，待拆分）", "论说性文字"),
-    "YH-035": ("论说层（人鑑论，待拆分）", "论说性文字"),
+    "YH-035": ("人鑑论层（R41 已映射）", "人鑑论，R41 已逐条映射"),
     "YH-036": ("爱憎赋层（R36 已映射）", "爱憎赋，R36 已逐条映射"),
     "YH-037": ("赋歌层（万金赋，语义待逐句解析）", "韵文"),
     "YH-038": ("挈要捷驰玄妙诀层（R39 已映射）", "挈要捷驰玄妙诀，R39 已逐条映射"),
@@ -176,6 +177,10 @@ def classify(ch, p):
     # 4j. 珞琭子消息赋层（YH-044 赋歌层，R40 已逐条映射；先于神煞关键词命中）
     if chap_id == "YH-044":
         return "珞琭子消息赋层（R40 已映射）", "珞琭子消息赋条文，R40 已逐条分类映射（见 docs/luolu_rule_map.json）"
+
+    # 4k. 人鑑论层（YH-035 论说层，R41 已逐条映射；先于神煞关键词命中）
+    if chap_id == "YH-035":
+        return "人鑑论层（R41 已映射）", "人鑑论条文，R41 已逐条分类映射（见 docs/renjian_rule_map.json）"
 
     # 5. 神煞层（SHENSHA 关键词命中）
     if SHENSHA_EXACT.search(text):

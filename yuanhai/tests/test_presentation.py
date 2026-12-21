@@ -16,7 +16,7 @@ class TestPresentation(unittest.TestCase):
     def test_layers_and_findings(self):
         _, pres = self._build("M")
         layer_ids = [x["id"] for x in pres["layers"]]
-        self.assertEqual(layer_ids, ["structure", "pattern", "shensha", "strength", "shishen", "geju", "nvming", "liuqin", "kejia", "zalun", "qunxing", "aizeng", "yaoxiang", "xuanji", "qieyao", "luolu", "xiji", "luck", "family"])
+        self.assertEqual(layer_ids, ["structure", "pattern", "shensha", "strength", "shishen", "geju", "nvming", "liuqin", "kejia", "zalun", "qunxing", "aizeng", "yaoxiang", "xuanji", "qieyao", "luolu", "renjian", "xiji", "luck", "family"])
         self.assertGreater(len(pres["findings"]), 10)
         xiji = [f for f in pres["findings"] if f["layer"] == "xiji"]
         self.assertEqual(len(xiji), 7)
@@ -54,6 +54,9 @@ class TestPresentation(unittest.TestCase):
         luolu = [f for f in pres["findings"] if f["layer"] == "luolu"]
         self.assertEqual(len(luolu), 11)
         self.assertEqual(pres["coverage"]["book"]["luolu_map"]["总数"], 72)
+        renjian = [f for f in pres["findings"] if f["layer"] == "renjian"]
+        self.assertEqual(len(renjian), 14)
+        self.assertEqual(pres["coverage"]["book"]["renjian_map"]["总数"], 58)
         for f in pres["findings"]:
             self.assertIn(f["layer"], layer_ids)
             self.assertTrue(f["status"])
