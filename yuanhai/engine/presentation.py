@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 from collections import Counter, OrderedDict
 
-from yuanhai.engine import paipan, experimental_r25 as r25, experimental_r17 as r17, xiji_rules, shishen_rules, geju_rules, nvming_rules, liuqin_rules, kejia_rules, zalun_rules, qunxing_rules, aizeng_rules, yaoxiang_rules, xuanji_rules, qieyao_rules, luolu_rules, renjian_rules
+from yuanhai.engine import paipan, experimental_r25 as r25, experimental_r17 as r17, xiji_rules, shishen_rules, geju_rules, nvming_rules, liuqin_rules, kejia_rules, zalun_rules, qunxing_rules, aizeng_rules, yaoxiang_rules, xuanji_rules, qieyao_rules, luolu_rules, renjian_rules, ximing_rules
 from yuanhai.engine import experimental_r14 as r14, experimental_r15 as r15
 from yuanhai.tools import r13f_audit as f13f
 
@@ -56,6 +56,8 @@ LAYERS = [
      "note": "珞琭子消息赋 11 条谓词（R-SS-290..300）；72 段逐条映射；神煞查法表缺者 40 段待建模，不补造。"},
     {"id": "renjian", "name": "人鑑论层断语（鬼生 · 杀印 · 妻宫 · 岁月）", "state": "实验层（R41）",
      "note": "人鑑论 14 条谓词（R-SS-301..314）；58 段逐条映射；身旺/身弱取 G17；学堂/禄马/孤鸾等表缺者 16 段待建模。"},
+    {"id": "ximing", "name": "论命细法层断语（妻财 · 六亲 · 女命 · 岁运）", "state": "实验层（R42）",
+     "note": "论命细法 26 条谓词（R-SS-315..340）；59 段逐条映射；身旺/身弱取 G17；岁运细例只判原局；细例/语义未明 8 段待建模。"},
     {"id": "xiji", "name": "喜忌篇断语", "state": "实验层（R28）",
      "note": "七条明示断语谓词；99 条候选已逐条映射分类与覆盖状态。"},
     {"id": "luck", "name": "大运 · 流年", "state": "实验层（R17）",
@@ -103,7 +105,7 @@ def _load_book():
              ROOT / "docs/qunxing_rule_map.json", ROOT / "docs/aizeng_rule_map.json",
              ROOT / "docs/yaoxiang_rule_map.json", ROOT / "docs/xuanji_rule_map.json",
              ROOT / "docs/qieyao_rule_map.json", ROOT / "docs/luolu_rule_map.json",
-             ROOT / "docs/renjian_rule_map.json"]
+             ROOT / "docs/renjian_rule_map.json", ROOT / "docs/ximing_rule_map.json"]
     key = tuple((str(f), f.stat().st_mtime if f.exists() else 0) for f in files)
     if _BOOK["key"] == key:
         return _BOOK["ctx"]
@@ -151,13 +153,15 @@ def _load_book():
     luolu_map = json.loads(lmap_path.read_text(encoding="utf8")) if lmap_path.exists() else {}
     rjmap_path = ROOT / "docs/renjian_rule_map.json"
     renjian_map = json.loads(rjmap_path.read_text(encoding="utf8")) if rjmap_path.exists() else {}
+    xmmap_path = ROOT / "docs/ximing_rule_map.json"
+    ximing_map = json.loads(xmmap_path.read_text(encoding="utf8")) if xmmap_path.exists() else {}
     ctx = {"para_chapter": para_chapter, "chapter_title": chapter_title,
            "kb_passage_chapter": kb_passage_chapter, "ledger": ledger, "xiji_map": xiji_map,
            "shishen_map": shishen_map, "geju_map": geju_map, "nvming_map": nvming_map,
            "liuqin_map": liuqin_map, "kejia_map": kejia_map, "zalun_map": zalun_map,
            "qunxing_map": qunxing_map, "aizeng_map": aizeng_map, "yaoxiang_map": yaoxiang_map,
            "xuanji_map": xuanji_map, "qieyao_map": qieyao_map, "luolu_map": luolu_map,
-           "renjian_map": renjian_map}
+           "renjian_map": renjian_map, "ximing_map": ximing_map}
     _BOOK.update(key=key, ctx=ctx)
     return ctx
 
@@ -451,6 +455,17 @@ def _renjian_findings(chart, dayun_gz, gender, ctx):
     return out
 
 
+def _ximing_findings(chart, dayun_gz, gender, ctx):
+    out = []
+    for r in ximing_rules.evaluate_all(chart, dayun=dayun_gz, gender=gender):
+        out.append(_finding(
+            r["rule_id"], "ximing", r["name"], r["status"], r["detail"],
+            level=r["level"], verdict=r["verdict"], quote=r["quote"],
+            passage_id=r["paragraph_id"], rule_id=r["rule_id"], source="实验层 R42",
+            checks=[_split_check(c) for c in r["checks"]], ctx=ctx))
+    return out
+
+
 def _luck_findings(pillars, dayun_gz, year_gz, ctx):
     if not dayun_gz and not year_gz:
         return []
@@ -574,6 +589,9 @@ def _coverage(findings, ctx, gender):
             "renjian_map": {k: (ctx.get("renjian_map") or {}).get(k)
                             for k in ("总数", "分类统计", "覆盖状态统计")
                             if k in (ctx.get("renjian_map") or {})},
+            "ximing_map": {k: (ctx.get("ximing_map") or {}).get(k)
+                           for k in ("总数", "分类统计", "覆盖状态统计")
+                           if k in (ctx.get("ximing_map") or {})},
             "note": "已建模＝被规则/审计引用的断语锚点；内置＝五行/十神/藏干/排盘等定义与历法层；"
                     "其余为按体裁登记的待建模段落（赋歌/论说/十神论/喜忌等）。",
         },
@@ -622,6 +640,7 @@ def book_summary():
     qym = ctx.get("qieyao_map") or {}
     llm = ctx.get("luolu_map") or {}
     rjm = ctx.get("renjian_map") or {}
+    xmm = ctx.get("ximing_map") or {}
     return {
         "chapters": 47, "paragraphs": total, "disposed": cov.get("已处置段落数", 0),
         "modeled_paragraphs": modeled, "builtin_paragraphs": builtin, "pending_paragraphs": pending,
@@ -641,6 +660,7 @@ def book_summary():
         "qieyao_map": {k: qym.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in qym},
         "luolu_map": {k: llm.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in llm},
         "renjian_map": {k: rjm.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in rjm},
+        "ximing_map": {k: xmm.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in xmm},
         "layers": LAYERS,
         "note": "已建模＝被规则/审计引用的断语锚点；内置＝五行/十神/藏干/排盘等定义与历法层；"
                 "其余为按体裁登记的待建模段落（赋歌/论说/十神论/喜忌等）。",
@@ -669,10 +689,11 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None):
     findings.extend(_qieyao_findings(chart, dayun_gz, gender, ctx))
     findings.extend(_luolu_findings(chart, dayun_gz, gender, ctx))
     findings.extend(_renjian_findings(chart, dayun_gz, gender, ctx))
+    findings.extend(_ximing_findings(chart, dayun_gz, gender, ctx))
     findings.extend(_luck_findings(pillars, dayun_gz, year_gz, ctx))
     coverage = _coverage(findings, ctx, gender)
     return {
-        "meta": {"version": "R41-present-1",
+        "meta": {"version": "R42-present-1",
                  "note": "严格引擎与实验层分列；实验层结果不冒充严格引擎结论；未建模不生成吉凶。"},
         "pillars": list(pillars), "gender": gender, "dayun_gz": dayun_gz, "year_gz": year_gz,
         "layers": LAYERS, "findings": findings, "coverage": coverage,

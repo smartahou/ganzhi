@@ -25,8 +25,8 @@ class TestR23(unittest.TestCase):
         import json
         m.run()
         d = json.loads(m.OUT.read_text(encoding="utf8"))
-        # 锚点数必须远小于段落总数（防自扫描污染；R37 规则回链后已建模锚点 303，阈值随轮次上调）
-        self.assertLess(d["覆盖率"]["已引用断语锚点数"], 400)
+        # 锚点数必须远小于段落总数（防自扫描污染；R42 规则回链后已建模锚点 408，阈值随轮次上调）
+        self.assertLess(d["覆盖率"]["已引用断语锚点数"], 500)
 
 
 class TestR24(unittest.TestCase):
