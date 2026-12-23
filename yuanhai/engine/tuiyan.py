@@ -18,6 +18,7 @@ from . import congrong
 from . import geju_life_death
 from . import nvming
 from . import experimental_r48
+from . import experimental_r49
 from . import liuqin
 from . import tege
 from . import rules, effect_paths, bao_selection, luck_change, conditional_use, strength_evidence, action_scope, effect_counterfactual, control_balance, relative_strength, nonlinear_effects, month_command, temporal_layers, use_arbitration, use_candidates, phase_effects, rescue_constraints, print_rescue, blade_control, killer_remedies, print_tradeoff, body_phase_direction, combination_block, quality_conditions, textual_patterns, month_family, use_roles, alternative_use, special_priority, indirect_officer, formation_scope, pattern_ledger, joint_use, effect_role_semantics, polarity_strength, command_scan, authority_scope, effect_implications, efficacy_limits
@@ -296,6 +297,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         "gender": gender,
         "chain": steps,
         "whole_analysis": whole,
+        "cross_book_analysis": experimental_r49.assess(pillars, dayun_ganzhi, liunian_ganzhi),
         "certainty_summary": cert,
         "narrative": narrative,
         "disclaimer": "本链按《渊海子平》已理解机制推演；未确定处并列/欠定；古籍疾病寿夭仅作历史理论研究，不作现代医学或确定性人生预测。",
