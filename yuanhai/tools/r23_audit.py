@@ -3,12 +3,12 @@
 
 为每段固定底本段落分配可审计的处置标签：
 - 已建模：段落 id 在锚点注册表（现有审计文档/末端端点中被引用）
-- 排盘/历法层：起例章节（包含【如...】四柱例），paipan 已实现
-- 藏干层：暗藏/纳音基础章节，canggan 已内置
+- 排盘用例、月令用事及藏干应用须逐项核验
+- 藏干层核对十二支藏干成员与字序
 - 神煞层：明示天乙贵人/驿马/桃花/华盖等，尚未建模
 - 诗诀/赋歌层：韵文断语，语义待逐句解析后才能建模
 - 喜忌端点层：喜忌篇中可拆成端点（手工待拆）
-- 定义层：五行/十神定义性段落（引擎已内置，非断语）
+- 定义层只核对具体十神对应名目
 - 女命/小儿/关煞/孤寡等：专题语义层（待专用审计）
 - 待审：逐段语义化的待办队列
 
@@ -16,6 +16,8 @@
 """
 import json, re, os
 from collections import Counter, defaultdict
+from pathlib import Path
+from yuanhai.engine import canggan, shishen
 from yuanhai.tools import r13b_audit as base
 
 ROOT = base.ROOT
@@ -61,11 +63,12 @@ def load_anchors():
                       "r39_audit.py", "qieyao_rule_map.json", "r39_results.json",
                       "r40_audit.py", "luolu_rule_map.json", "r40_results.json",
                       "r41_audit.py", "renjian_rule_map.json", "r41_results.json",
-                      "r42_audit.py", "ximing_rule_map.json", "r42_results.json"):
+                      "r42_audit.py", "ximing_rule_map.json", "r42_results.json",
+                      "r44_results.json"):
                 continue  # 避免台账/派生队列/映射表被自扫描为已建模锚点
             p = os.path.join(dirpath, fn)
             try:
-                txt = open(p, encoding="utf8").read()
+                txt = Path(p).read_text(encoding="utf8")
             except Exception:
                 continue
             for m in re.finditer(r"YH-\d{3}-P\d{3}", txt):
@@ -81,7 +84,7 @@ def load_anchors():
                 continue
             p = os.path.join(dirpath, fn)
             try:
-                txt = open(p, encoding="utf8").read()
+                txt = Path(p).read_text(encoding="utf8")
             except Exception:
                 continue
             for m in re.finditer(r"\bL\d{3,4}\b", txt):
@@ -121,23 +124,57 @@ CHAP_BUCKETS = {
 }
 TEN_GOD_CHAPS = ("YH-006", "YH-007", "YH-008", "YH-009")
 
+
+def _ten_god_verified(ch, pid):
+    """按本章最近的日干示例核对名称，不为同段六亲或断语背书。"""
+    dm = None
+    for p in ch["paragraphs"]:
+        text = p["text"]
+        intro = re.match(r"以(.)为例", text)
+        if intro:
+            dm = intro[1]
+        if p["id"] == pid:
+            match = re.search(r"见(.)：为(.+)", text)
+            if not dm or not match:
+                return False
+            role = shishen.ten_god(dm, match[1])["name"]
+            return role in match[2] or (role == "正印" and "印綬" in match[2])
+    return False
+
+
+def _hidden_verified(text):
+    parts = [s for s in re.split("[，；。]", text) if s]
+    return ("".join(s[0] for s in parts) == canggan.ZHI and
+            all(re.findall("[甲乙丙丁戊己庚辛壬癸]", s[1:]) == canggan.HIDDEN[s[0]]["text_order"]
+                for s in parts))
+
+
 def classify(ch, p):
     pid = p["id"]
     text = p["text"]
     chap_id = ch["id"]
-    chap_title = ch["title"]
 
     # 1. 已建模（锚点注册表命中）
     if pid in ANCHORS:
         return "已建模（规则锚点已引用）", "该段落作为已有研究批次的原典锚点被引用"
 
-    # 2. 排盘/历法层：起例章节（示例命例）
-    if chap_id == "YH-004" or "如【" in text or "假如【" in text:
-        return "排盘/历法层（示例命例）", "paipan 排盘与计算层已实现；该段为原典命例，逐条断语属 R13–R19 端点管理"
-
-    # 3. 藏干层
-    if chap_id in ("YH-002", "YH-003") or "暗藏" in chap_title or "藏遁" in chap_title or "暗藏" in text:
-        return "藏干层（引擎已内置）", "canggan 已内置；非断语，属计算基础设施"
+    # R44 只有能直接核对的基础映射才列为内置。篇名和单个关键词不能代替判读。
+    if "如【" in text:
+        return "命例层（待核原断）", "能排四柱不能证明能复推原断"
+    if chap_id == "YH-004":
+        return "生剋制化与岁运（待逐段核验）", "含制化、太岁、排运等不同内容，需逐段核实"
+    if chap_id == "YH-005":
+        return "伤官论（待逐段核验）", "十神名称可计算，伤官条件与例外需分别验证"
+    if chap_id == "YH-002":
+        return "月令用事（待逐段核验）", "节后用事日数与藏干成员表分开核验"
+    if chap_id == "YH-003" and _hidden_verified(text):
+        return "藏干层（引擎已内置）", "已逐支核对藏干字面及原文顺序，气位仍为推导"
+    if chap_id == "YH-001":
+        if _ten_god_verified(ch, pid):
+            return "定义层（引擎已内置）", "十神名称与引擎一致，仅覆盖名目，六亲和其他断语另审"
+        return "基础概念（待逐段核验）", "未通过十神名目核验或非十神对照"
+    if "暗藏" in text:
+        return "藏干应用（待逐段核验）", "含暗藏的条件断语需单独验证"
 
     # 4. 神煞格层（YH-010 阳刃/日刃/魁罡/日贵/日德，R25 已建模）
     if chap_id == "YH-010":
@@ -199,10 +236,6 @@ def classify(ch, p):
     if chap_id == "YH-023":
         return "喜忌端点层（R26 拆句 / R28 映射）", "喜忌篇章节，R26 已拆为 99 句候选，R28 已逐条分类映射（见 docs/xiji_rule_map.json）"
 
-    # 7. 定义层（五行/十神/阴阳基本定义）
-    if chap_id == "YH-001" or "生剋" in chap_title or "五行" in chap_title or chap_id == "YH-005":
-        return "定义层（引擎已内置）", "五行/十神/阴阳定义性段落，引擎 relations/canggan 已内置，非断语"
-
     # 8. 女命/小儿/关煞专题语义层
     if chap_id in ("YH-013", "YH-014", "YH-015", "YH-016", "YH-017", "YH-018", "YH-019"):
         return "专题语义层（R31 已映射）", "女命/小儿/关煞条文，R31 已逐条分类映射（见 docs/nvming_rule_map.json）"
@@ -247,6 +280,9 @@ def run():
     ledger["统计"] = stats
     total = corpus and sum(len(c["paragraphs"]) for c in corpus["chapters"]) or 1
     ledger["覆盖率"] = {
+        "口径": "已建模段落数沿用历史字段，仅统计出现引用的段落。基础内置只核对十神名称和藏干成员。二者不能推算整书完成率。",
+        "引用段落数": stats.get("已建模（规则锚点已引用）", 0),
+        "基础映射核对段数（排除已引用）": sum(v for k, v in stats.items() if "引擎已内置" in k),
         "总段落数": total,
         "已处置段落数": total - stats.get("待审（逐段语义化）", 0),
         "已建模段落数": stats.get("已建模（规则锚点已引用）", 0),

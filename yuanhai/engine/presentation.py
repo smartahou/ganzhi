@@ -17,6 +17,7 @@ from collections import Counter, OrderedDict
 
 from yuanhai.engine import paipan, experimental_r25 as r25, experimental_r43 as r43, xiji_rules, shishen_rules, geju_rules, nvming_rules, liuqin_rules, kejia_rules, zalun_rules, qunxing_rules, aizeng_rules, yaoxiang_rules, xuanji_rules, qieyao_rules, luolu_rules, renjian_rules, ximing_rules
 from yuanhai.engine import experimental_r14 as r14, experimental_r15 as r15
+from yuanhai.engine import experimental_r44 as r44
 from yuanhai.tools import r13f_audit as f13f
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,7 +61,7 @@ LAYERS = [
      "note": "论命细法 26 条谓词（R-SS-315..340）；59 段逐条映射；身旺/身弱取 G17；岁运细例只判原局；细例/语义未明 8 段待建模。"},
     {"id": "xiji", "name": "喜忌篇断语", "state": "实验层（R28）",
      "note": "七条明示断语谓词；99 条候选已逐条映射分类与覆盖状态。"},
-    {"id": "luck", "name": "大运 · 流年", "state": "实验层（R17 / R43）",
+    {"id": "luck", "name": "大运 · 流年", "state": "实验层（R17 / R43 / R44）",
      "note": "严格引擎与 R17 方向候选分列。R43 区分运、年和联合触发，保留岁干作用的不确定性。"},
     {"id": "family", "name": "六亲 · 女命 · 疾病性情", "state": "部分算法化",
      "note": "严格引擎 R-LQ-01/R-NV-01（仅女命）/R-BN-01；逐条谓词另见专题语义层 R31 与六亲层 R32。"},
@@ -530,13 +531,36 @@ def _luck_findings(pillars, dayun_gz, year_gz, ctx):
     return out, comparison
 
 
+def _food_findings(analysis, ctx):
+    findings = []
+    for event in analysis["岁运次序"]:
+        if event["原枭逢食"]:
+            phase = event["阶段"]
+            text = "原局{}为偏印，{}透食神。按原文次序记为相遇，实际影响待辨。".format(
+                "、".join(event["原局偏印"]), phase)
+            findings.append(_finding("LK-R44:" + phase, "luck", "原局有偏印，{}逢食神".format(phase),
+                                     "indeterminate", text, level="实验假说", rule_id="R44",
+                                     quote="年时月令有偏印，凶吉未明；大运岁君逢寿星（食神）",
+                                     passage_id="YH-033-P120", source="实验层 R44", ctx=ctx))
+    w = analysis["容量对照"]["明干"]
+    if w["食"] and w["枭"] and "生财" in analysis["可见目标用途"]:
+        text = "明干有食神{}处、伤官{}处。若每个印最多阻断一个来源，至少留下{}处。".format(
+            w["食"], w["伤"], w["单印单源余源下界"])
+        if w["全断所需最小统一容量"]:
+            text += "要全部阻断，每印的容量上限至少要到{}。".format(w["全断所需最小统一容量"])
+        text += "这是条件推演，未判定财源实际中断。"
+        findings.append(_finding("LK-R44:capacity", "luck", "食伤生财的阻断条件", "indeterminate",
+                                 text, level="实验假说", rule_id="R44", source="实验层 R44", ctx=ctx))
+    return findings
+
+
 def _coverage(findings, ctx, gender):
     ledger = ctx.get("ledger") or {}
     cov = ledger.get("覆盖率", {})
     stats = ledger.get("统计", {})
     total = cov.get("总段落数", 0)
     modeled = cov.get("已建模段落数", 0)
-    builtin_keys = ("定义层（引擎已内置）", "藏干层（引擎已内置）", "排盘/历法层（示例命例）")
+    builtin_keys = ("定义层（引擎已内置）", "藏干层（引擎已内置）")
     builtin = sum(stats.get(k, 0) for k in builtin_keys)
     pending = max(0, total - modeled - builtin)
     top_pending = sorted(
@@ -617,8 +641,7 @@ def _coverage(findings, ctx, gender):
             "ximing_map": {k: (ctx.get("ximing_map") or {}).get(k)
                            for k in ("总数", "分类统计", "覆盖状态统计")
                            if k in (ctx.get("ximing_map") or {})},
-            "note": "已建模＝被规则/审计引用的断语锚点；内置＝五行/十神/藏干/排盘等定义与历法层；"
-                    "其余为按体裁登记的待建模段落（赋歌/论说/十神论/喜忌等）。",
+            "note": cov.get("口径", "仅统计引用，不能推算整书完成率。"),
         },
         "chart": {
             "findings": len(findings),
@@ -645,7 +668,7 @@ def book_summary():
     stats = ledger.get("统计", {})
     total = cov.get("总段落数", 0)
     modeled = cov.get("已建模段落数", 0)
-    builtin_keys = ("定义层（引擎已内置）", "藏干层（引擎已内置）", "排盘/历法层（示例命例）")
+    builtin_keys = ("定义层（引擎已内置）", "藏干层（引擎已内置）")
     builtin = sum(stats.get(k, 0) for k in builtin_keys)
     pending = max(0, total - modeled - builtin)
     top_pending = sorted(
@@ -687,15 +710,25 @@ def book_summary():
         "renjian_map": {k: rjm.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in rjm},
         "ximing_map": {k: xmm.get(k) for k in ("总数", "分类统计", "覆盖状态统计") if k in xmm},
         "layers": LAYERS,
-        "note": "已建模＝被规则/审计引用的断语锚点；内置＝五行/十神/藏干/排盘等定义与历法层；"
-                "其余为按体裁登记的待建模段落（赋歌/论说/十神论/喜忌等）。",
+        "note": cov.get("口径", "仅统计引用，不能推算整书完成率。"),
     }
 
 
-def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None):
+def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_dayun=False):
     """构建原典呈现结果。pillars 为 4 个干支字符串。"""
     ctx = _load_book()
     chart = paipan.build_chart_from_pillars(list(pillars), gender)
+    inputs = (report or {}).get("input") or {}
+    raw_year = inputs.get("liunian") or {}
+    segments = None
+    if inputs.get("solar") and raw_year.get("year") and raw_year.get("ganzhi") == year_gz:
+        segments = r44.annual_segments(pillars, inputs["solar"], report["dayun"]["steps"], raw_year["year"])
+        if auto_dayun:
+            longest = max(segments["运段"], key=lambda s: s["交集天数"], default=None)
+            dayun_gz = longest["大运"] if longest else None
+            segments["选运方式"] = "默认展示交集最长的运段，运限外不补运"
+        else:
+            segments["选运方式"] = "保留指定运柱"
     findings = []
     findings.extend(_strict_findings(report, gender, ctx))
     findings.extend(_shensha_findings(chart, dayun_gz, ctx))
@@ -717,11 +750,23 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None):
     findings.extend(_ximing_findings(chart, dayun_gz, gender, ctx))
     luck, comparison = _luck_findings(pillars, dayun_gz, year_gz, ctx)
     findings.extend(luck)
+    food = r44.inspect(pillars, dayun_gz, year_gz)
+    findings.extend(_food_findings(food, ctx))
+    if segments is not None:
+        parts = segments["运段"]
+        if len(parts) != 1 or segments["已排运限外天数"] or parts[0]["大运"] != dayun_gz:
+            labels = ["{}运约{:.1f}天".format(s["大运"], s["交集天数"]) for s in parts]
+            if segments["已排运限外天数"]:
+                labels.append("排运范围外约{:.1f}天".format(segments["已排运限外天数"]))
+            findings.append(_finding("LK-R44:periods", "luck", "流年与大运的交集", "indeterminate",
+                                     "{}年从立春起，{}。所选运柱的判断仅适用于对应时段。".format(
+                                         year_gz, "、".join(labels)),
+                                     level="计算约定", rule_id="R44", source="实验层 R44", ctx=ctx))
     coverage = _coverage(findings, ctx, gender)
     return {
-        "meta": {"version": "R43-present-1",
+        "meta": {"version": "R44-present-1",
                  "note": "严格引擎与实验层分列；实验层结果不冒充严格引擎结论；未建模不生成吉凶。"},
         "pillars": list(pillars), "gender": gender, "dayun_gz": dayun_gz, "year_gz": year_gz,
         "layers": LAYERS, "findings": findings, "coverage": coverage,
-        "luck_comparison": comparison,
+        "luck_comparison": comparison, "food_analysis": food, "annual_segments": segments,
     }

@@ -707,8 +707,9 @@ def present_payload(payload):
         from yuanhai.engine import presentation
     except Exception:
         from engine import presentation
+    automatic = mode != "pillars" and not payload.get("dayun_ganzhi") and payload.get("dayun_index") is None
     pres = presentation.build(pillars, gender=gender, dayun_gz=dayun_gz,
-                              year_gz=year_gz, report=rep)
+                              year_gz=year_gz, report=rep, auto_dayun=automatic)
     return {"report": rep, "presentation": pres}
 
 
