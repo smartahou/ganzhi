@@ -8,7 +8,7 @@ import sys
 from yuanhai.engine import annual_contrast, calendar, dayun
 
 
-def run(data):
+def context(data):
     when = datetime.strptime(data["date"]+" "+data["time"],"%Y-%m-%d %H:%M")
     gender,year = data["gender"],data["year"]
     if gender not in ("M","F") or type(year) is not int or not when.year<=year<=when.year+120:
@@ -18,7 +18,11 @@ def run(data):
     ctx = calendar.pillars_from_datetime(*args)
     steps = dayun.dayun_full(ctx,*args,gender,count=12)["steps"]
     p = [ctx[k+"_gz"] for k in ("year","month","day","hour")]
-    return annual_contrast.year_pair(p,solar,steps,year)
+    return p,solar,steps,year
+
+
+def run(data):
+    return annual_contrast.year_pair(*context(data))
 
 
 if __name__=="__main__":
