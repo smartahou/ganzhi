@@ -18,6 +18,7 @@ from collections import Counter, OrderedDict
 from yuanhai.engine import paipan, experimental_r25 as r25, experimental_r43 as r43, xiji_rules, shishen_rules, geju_rules, nvming_rules, liuqin_rules, kejia_rules, zalun_rules, qunxing_rules, aizeng_rules, yaoxiang_rules, xuanji_rules, qieyao_rules, luolu_rules, renjian_rules, ximing_rules
 from yuanhai.engine import experimental_r14 as r14, experimental_r15 as r15
 from yuanhai.engine import experimental_r44 as r44
+from yuanhai.engine import experimental_r45 as r45
 from yuanhai.tools import r13f_audit as f13f
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,7 +62,7 @@ LAYERS = [
      "note": "论命细法 26 条谓词（R-SS-315..340）；59 段逐条映射；身旺/身弱取 G17；岁运细例只判原局；细例/语义未明 8 段待建模。"},
     {"id": "xiji", "name": "喜忌篇断语", "state": "实验层（R28）",
      "note": "七条明示断语谓词；99 条候选已逐条映射分类与覆盖状态。"},
-    {"id": "luck", "name": "大运 · 流年", "state": "实验层（R17 / R43 / R44）",
+    {"id": "luck", "name": "大运 · 流年", "state": "实验层（R17 / R43 / R44 / R45）",
      "note": "严格引擎与 R17 方向候选分列。R43 区分运、年和联合触发，保留岁干作用的不确定性。"},
     {"id": "family", "name": "六亲 · 女命 · 疾病性情", "state": "部分算法化",
      "note": "严格引擎 R-LQ-01/R-NV-01（仅女命）/R-BN-01；逐条谓词另见专题语义层 R31 与六亲层 R32。"},
@@ -714,6 +715,29 @@ def book_summary():
     }
 
 
+def _control_findings(analysis, ctx):
+    stages = analysis["分层"]
+    if not stages[-1]["杀"]:
+        return []
+    items = []
+    for k in r45.READINGS:
+        trace = " → ".join("{}{}制{}杀".format(s["阶段"], len(s[k]["制源"]), len(s["杀"])) for s in stages)
+        notes = []
+        if stages[0][k]["时杀三处皆制候选"]:
+            notes.append("原局年、月、时各有制源")
+        if stages[0][k]["多明制会局过制候选"]:
+            notes.append("原局多制透干且食伤三合齐支，过制待验")
+        for event in analysis["变化"][k]:
+            if event["按源再制候选"]:
+                notes.append("一杀已有二三制，入运再得制源，须辨原制是否得位")
+        items.append("{}按来源计，{}，{}。".format(k, trace, "，".join(notes + [stages[-1][k]["分配"]])))
+    text = "".join(items) + "每源仅制一杀是假设，数量不能判定实际制力。"
+    if stages[-1]["合杀"]:
+        text += "另见合杀，未折入制源数。"
+    return [_finding("LK-R45:control", "luck", "七杀与制伏次序", "indeterminate", text,
+                     level="实验假说", rule_id="R45", source="实验层 R45", ctx=ctx)]
+
+
 def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_dayun=False):
     """构建原典呈现结果。pillars 为 4 个干支字符串。"""
     ctx = _load_book()
@@ -752,6 +776,8 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_da
     findings.extend(luck)
     food = r44.inspect(pillars, dayun_gz, year_gz)
     findings.extend(_food_findings(food, ctx))
+    control = r45.assess(pillars, dayun_gz, year_gz)
+    findings.extend(_control_findings(control, ctx))
     if segments is not None:
         parts = segments["运段"]
         if len(parts) != 1 or segments["已排运限外天数"] or parts[0]["大运"] != dayun_gz:
@@ -764,9 +790,10 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_da
                                      level="计算约定", rule_id="R44", source="实验层 R44", ctx=ctx))
     coverage = _coverage(findings, ctx, gender)
     return {
-        "meta": {"version": "R44-present-1",
+        "meta": {"version": "R45-present-1",
                  "note": "严格引擎与实验层分列；实验层结果不冒充严格引擎结论；未建模不生成吉凶。"},
         "pillars": list(pillars), "gender": gender, "dayun_gz": dayun_gz, "year_gz": year_gz,
         "layers": LAYERS, "findings": findings, "coverage": coverage,
         "luck_comparison": comparison, "food_analysis": food, "annual_segments": segments,
+        "control_analysis": control,
     }
