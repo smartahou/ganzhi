@@ -1,5 +1,7 @@
 # 渊海子平专项研究与平台（单目录）
 
+> **R50　先定整盘解释，再验运序**　[首批与复试报告](docs/review_r50.md)比较 22 对实测大运，保留[逐盘结果](docs/r50_results.json)。两批对主次的结论相反，`whole_strategy` 与年内分段只并列两说。`yuanhai.tools.r50_read` 可给新盘导出中性试读模板。
+
 > **R49　子平法跨书研究**　[研究纲领](docs/RESEARCH_CHARTER.md)从整盘问题出发，保留《渊海子平》严格层。[财印同盘异解与取象](docs/review_r49.md)比较[封存试读](docs/r49_frozen.json)与[实际评注](kb/supplemental/cross_book_r49.json)，复跑周丞相六运，撤回旧 5/5 的预测含义。推演链和分运段报告新增 `cross_book_analysis`。
 
 > **R48 最新**　[从整盘取象反查原典](docs/review_r48.md)比较三路 AI 试读及程序判断，保留[逐例冲突](docs/r48_results.json)。推演链与分运段报告提供 `whole_analysis`，新盘可由 `yuanhai.tools.r48_read` 导出隔离输入。

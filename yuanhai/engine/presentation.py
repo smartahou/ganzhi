@@ -23,6 +23,7 @@ from yuanhai.engine import experimental_r46 as r46
 from yuanhai.engine import experimental_r47 as r47, experimental_r47b as r47b
 from yuanhai.engine import experimental_r48 as r48
 from yuanhai.engine import experimental_r49 as r49
+from yuanhai.engine import whole_flow as r50
 from yuanhai.tools import r13f_audit as f13f
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -897,6 +898,7 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_da
     whole = r48.assess(pillars, dayun_gz, year_gz)
     # 跨书试判只作独立对照，不参与《渊海子平》的断语和原典覆盖统计。
     cross_book = r49.assess(pillars, dayun_gz, year_gz)
+    strategy = r50.present(pillars, dayun_gz, year_gz)
     if segments is not None:
         parts = segments["运段"]
         if dayun_gz:
@@ -904,12 +906,16 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_da
             officer["选运相交"] = formation["选运相交"]
             whole["选运相交"] = formation["选运相交"]
             cross_book["选运相交"] = formation["选运相交"]
+            strategy["选运相交"] = formation["选运相交"]
             if not whole["选运相交"]:
                 whole["摘要"] = "指定运与立春年无交集，仅作假设。" + whole["摘要"]
                 cross_book["选运说明"] = f"指定{dayun_gz}运与该立春年无交集，运年组合仅作假设。"
+                strategy["选运说明"] = cross_book["选运说明"]
+                strategy["摘要"] = strategy["选运说明"] + strategy["摘要"]
         for part in parts:
             part["整盘取象"] = r48.assess(pillars, part["大运"], year_gz)
             part["跨书实验"] = r49.assess(pillars, part["大运"], year_gz)
+            part["全局取舍"] = r50.present(pillars, part["大运"], year_gz)
             part["官杀去留"] = _officer_analysis(pillars, part["大运"], year_gz)
             v = r46.assess(pillars, part["大运"], year_gz)
             part["三合变化"] = {"变动": _formation_events(v["阶段"]), "阶段": v["阶段"],
@@ -936,4 +942,5 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_da
         "control_analysis": control, "formation_analysis": formation, "officer_analysis": officer,
         "whole_analysis": whole,
         "cross_book_analysis": cross_book,
+        "whole_strategy": strategy,
     }
