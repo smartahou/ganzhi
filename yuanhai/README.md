@@ -1,5 +1,7 @@
 # 渊海子平专项研究与平台（单目录）
 
+> **R51　同一股力量怎样改变作用**　[全局取舍与反例](docs/review_r51.md)给出旧模型在 22 盘上的精确上限、[十盘分阶段试读](docs/r51_results.json)与[四格对照](docs/r51_counterfactual.json)。推演链分列“关系维持”，`yuanhai.tools.r51_compare` 可复查两步运的差别和换解释后的反转。
+
 > **R50　先定整盘解释，再验运序**　[首批与复试报告](docs/review_r50.md)比较 22 对实测大运，保留[逐盘结果](docs/r50_results.json)。两批对主次的结论相反，`whole_strategy` 与年内分段只并列两说。`yuanhai.tools.r50_read` 可给新盘导出中性试读模板。
 
 > **R49　子平法跨书研究**　[研究纲领](docs/RESEARCH_CHARTER.md)从整盘问题出发，保留《渊海子平》严格层。[财印同盘异解与取象](docs/review_r49.md)比较[封存试读](docs/r49_frozen.json)与[实际评注](kb/supplemental/cross_book_r49.json)，复跑周丞相六运，撤回旧 5/5 的预测含义。推演链和分运段报告新增 `cross_book_analysis`。

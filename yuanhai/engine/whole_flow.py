@@ -1,5 +1,5 @@
 """R50 复试。检验顺势与调候何时反向，冻结的主线只用于对照。"""
-from . import canggan, experimental_r50 as trial, relations as rel
+from . import canggan, continuity, experimental_r50 as trial, relations as rel
 
 
 def _roots(branch):
@@ -71,4 +71,5 @@ def present(pillars, dayun=None, year=None):
         if flip:
             text += "若改取" + s["若重取"]["路线"] + "，" + "、".join(flip) + "的作用方向会反转。"
     report["摘要"] = text
+    report["关系维持"] = continuity.assess(pillars, dayun, year)
     return report

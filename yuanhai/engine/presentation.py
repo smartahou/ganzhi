@@ -912,6 +912,8 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_da
                 cross_book["选运说明"] = f"指定{dayun_gz}运与该立春年无交集，运年组合仅作假设。"
                 strategy["选运说明"] = cross_book["选运说明"]
                 strategy["摘要"] = strategy["选运说明"] + strategy["摘要"]
+                strategy["关系维持"]["选运说明"] = strategy["选运说明"]
+                strategy["关系维持"]["摘要"] = strategy["选运说明"] + strategy["关系维持"]["摘要"]
         for part in parts:
             part["整盘取象"] = r48.assess(pillars, part["大运"], year_gz)
             part["跨书实验"] = r49.assess(pillars, part["大运"], year_gz)
