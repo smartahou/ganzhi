@@ -2,6 +2,24 @@
 from . import canggan, experimental_r48, heju, relations as rel
 
 
+def _conflict(p, force, control, visible):
+    outlet = rel.SHENG[force]
+    drains = [pos+gz for pos,gz in zip("年月日时",p) if rel.ELEM_OF_GAN[gz[0]]==outlet]
+    if not visible or not drains:
+        return None
+    feeds = [pos+gz for pos,gz in zip("年月日时",p)
+             if rel.SHENG[rel.ELEM_OF_GAN[gz[0]]]==control]
+    action = outlet+"克"+control
+    return {"同一作用":action, "泄方者":drains, "制方者":visible,
+            "另透生制者":feeds,
+            "取制": {"目的":control+"制"+force, "若作用成立":action+"使制方者受损",
+                     "撤去泄方者":"该项损害消失，但还要查制者能否独立生效"},
+            "取泄": {"目的":force+"生"+outlet, "若作用成立":action+"可去妨碍顺泄的制者",
+                     "撤去泄方者":"同时失去出口和去制的这一条途径"},
+            "撤去制方者":"该项争议消失，不表示全局已无分歧",
+            "限制":"两说以不同目的为前提。只列透干间可能的作用，未裁合化、强弱或隔位能否实际克及。"}
+
+
 def inspect(pillars):
     p = tuple(pillars)
     experimental_r48._check(p, None, None)
@@ -33,6 +51,7 @@ def inspect(pillars):
             item["同柱假说"] = control+"在同柱受生，另查其能否发挥作用"
         item["制者支持"] = ("未透不比" if not visible else "有藏根并坐生" if roots and seated
                           else "仅有藏根" if roots else "仅坐生" if seated else "两者均未见")
+        item["制泄分歧"] = _conflict(p,force,control,visible)
         findings.append(item)
     return {"月支":month, "成方":findings,
             "限制":"仅作原局分歧诊断。齐支不等于成化，月令与同柱支持要分别检查。"

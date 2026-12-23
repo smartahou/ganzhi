@@ -7,6 +7,7 @@ import sys
 from . import r52_freeze as f, r52_logic as logic, r52_position as loc
 from .r50_audit import _sequence
 from .r52_compare import compare
+from . import r52_cross
 
 m = f.model
 OUT = f.DOCS / "r52_results.json"
@@ -121,7 +122,7 @@ def run():
     return {"范围":"解释电子本论断，例选有偏。所有日期只证明可排历。独立验证整例与现实样本新增均为零。",
             "两条判词":logic.threshold(),"路径歧义":logic.scan(),
             "运段":challenge(data),"分项反证":topics(data),
-            "位置":loc.collision(),"成方核查":loc.chapter()}
+            "位置":loc.collision(),"成方核查":loc.chapter(),"异书与位置":r52_cross.run()}
 
 
 if __name__=="__main__":
