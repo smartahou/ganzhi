@@ -20,6 +20,7 @@ from yuanhai.engine import experimental_r14 as r14, experimental_r15 as r15
 from yuanhai.engine import experimental_r44 as r44
 from yuanhai.engine import experimental_r45 as r45
 from yuanhai.engine import experimental_r46 as r46
+from yuanhai.engine import experimental_r47 as r47, experimental_r47b as r47b
 from yuanhai.tools import r13f_audit as f13f
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,8 +64,8 @@ LAYERS = [
      "note": "论命细法 26 条谓词（R-SS-315..340）；59 段逐条映射；身旺/身弱取 G17；岁运细例只判原局；细例/语义未明 8 段待建模。"},
     {"id": "xiji", "name": "喜忌篇断语", "state": "实验层（R28）",
      "note": "七条明示断语谓词；99 条候选已逐条映射分类与覆盖状态。"},
-    {"id": "luck", "name": "大运 · 流年", "state": "实验层（R17 / R43 / R44 / R45 / R46）",
-     "note": "严格引擎与 R17 方向候选分列。R43 区分运、年和联合触发，保留岁干作用的不确定性。"},
+    {"id": "luck", "name": "大运 · 流年", "state": "实验层（R17 / R43 / R44 / R45 / R46 / R47）",
+     "note": "区分运、年和联合触发。官杀分段核查五合对象及配对上限，实际取用待辨。"},
     {"id": "family", "name": "六亲 · 女命 · 疾病性情", "state": "部分算法化",
      "note": "严格引擎 R-LQ-01/R-NV-01（仅女命）/R-BN-01；逐条谓词另见专题语义层 R31 与六亲层 R32。"},
 ]
@@ -791,6 +792,64 @@ def _count_findings(selected, control, ctx):
                      level="实验假说", rule_id="R46", source="实验层 R46", ctx=ctx)]
 
 
+def _officer_analysis(pillars, dayun, year):
+    analysis = r47.assess(pillars, dayun, year)
+    for stage in analysis["各阶段"]:
+        stage["五合容量"] = r47b.capacity(stage)
+    return analysis
+
+
+def _officer_summary(stage):
+    """只展示有混见或配对竞争的阶段。各假设始终用同一阶段的载体。"""
+    cap = stage["五合容量"]["全部候选"]
+    count, limit = cap["可达目标数"], cap["一对一上限"]
+    if not (stage["混见"] or cap["一源多目标"] or cap["多源一目标"]):
+        return ""
+    text = "正官{}处、七杀{}处".format(len(stage["正官"]), len(stage["偏官"]))
+    if not count:
+        return text + "，未见日主以外的五合配对"
+    text += "。第三方五合涉及{}处，一对一最多配到{}处".format(count, limit)
+    if count > limit:
+        text += "，配全须有一个来源能配{}处".format(cap["全覆盖最低单源上限"])
+    if cap["同对兼克"]:
+        text += "，合克重叠不重复计数"
+    choices = stage["优先对象"]
+    if stage["混见"] and len(set(choices.values())) > 1:
+        text += "。若按目标先排，合留、去一处、去同类的优先对象依次为{}、{}、{}".format(
+            choices["合留"], choices["合去一处"], choices["合去同类"])
+    return text
+
+
+def _officer_findings(selected, segments, ctx):
+    stages = selected["各阶段"]
+    notes = []
+    degree = stages[0]["原局制伏"]["试判"]
+    if degree != "欠定":
+        notes.append("原局按明制与食伤三合齐支情况列为" + degree)
+    disjoint = selected.get("选运相交") is False
+    if disjoint:
+        notes.append("指定{}运与该立春年无交集，仅作假设对照".format(stages[1]["干支"]))
+    parts = segments["运段"] if segments else []
+    if parts:
+        rows = [("{}运约{:.1f}天".format(s["大运"], s["交集天数"]),
+                 s["官杀去留"]["各阶段"][-1]) for s in parts]
+    elif disjoint:
+        rows = [("原局", stages[0])]
+    else:
+        rows = [(s["阶段"] + (s["干支"] or ""), s) for s in stages]
+    for label, stage in rows:
+        summary = _officer_summary(stage)
+        if summary:
+            notes.append(label + "，" + summary)
+    if not notes:
+        return []
+    if segments and not parts and not disjoint:
+        notes.append("本年在已排运限外，未补大运")
+    text = "。".join(notes) + "。配对上限仅计结构可能，实际合去与取用待辨。"
+    return [_finding("LK-R47:officer", "luck", "官杀去留与五合配对", "indeterminate", text,
+                     level="实验假说", rule_id="R47", source="实验层 R47", ctx=ctx)]
+
+
 def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_dayun=False):
     """构建原典呈现结果。pillars 为 4 个干支字符串。"""
     ctx = _load_book()
@@ -832,11 +891,14 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_da
     control = r45.assess(pillars, dayun_gz, year_gz)
     findings.extend(_control_findings(control, ctx))
     formation = r46.assess(pillars, dayun_gz, year_gz)
+    officer = _officer_analysis(pillars, dayun_gz, year_gz)
     if segments is not None:
         parts = segments["运段"]
         if dayun_gz:
             formation["选运相交"] = any(s["大运"] == dayun_gz for s in parts)
+            officer["选运相交"] = formation["选运相交"]
         for part in parts:
+            part["官杀去留"] = _officer_analysis(pillars, part["大运"], year_gz)
             v = r46.assess(pillars, part["大运"], year_gz)
             part["三合变化"] = {"变动": _formation_events(v["阶段"]), "阶段": v["阶段"],
                                   "再制计数": v["再制计数"], "制杀接入": v["制杀接入"],
@@ -851,12 +913,13 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_da
                                      level="计算约定", rule_id="R44", source="实验层 R44", ctx=ctx))
     findings.extend(_formation_findings(formation, segments, ctx))
     findings.extend(_count_findings(formation, control, ctx))
+    findings.extend(_officer_findings(officer, segments, ctx))
     coverage = _coverage(findings, ctx, gender)
     return {
-        "meta": {"version": "R46-present-1",
+        "meta": {"version": "R47-present-1",
                  "note": "严格引擎与实验层分列；实验层结果不冒充严格引擎结论；未建模不生成吉凶。"},
         "pillars": list(pillars), "gender": gender, "dayun_gz": dayun_gz, "year_gz": year_gz,
         "layers": LAYERS, "findings": findings, "coverage": coverage,
         "luck_comparison": comparison, "food_analysis": food, "annual_segments": segments,
-        "control_analysis": control, "formation_analysis": formation,
+        "control_analysis": control, "formation_analysis": formation, "officer_analysis": officer,
     }
