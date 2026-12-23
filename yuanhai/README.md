@@ -1,5 +1,7 @@
 # 渊海子平专项研究与平台（单目录）
 
+> **R46 最新**　[制伏得位、支局与换运](docs/review_r46.md)复核 R45 同分例，比较不同计数，并按实际交运日重算年内短段。见[审计数据](docs/r46_results.json)及排盘报告 `formation_analysis`。
+
 > **R45 最新**　[原局三制与入运再制](docs/review_r45.md)给出同日换时的等值反例，区分制源从何处接入、换运后是否退出。见[逐例与历表](docs/r45_results.json)及排盘报告的 `control_analysis`。
 
 > **R44 最新**　[食伤的作用范围、制杀与交运分段](docs/review_r44.md)记录了两个校正。按篇名识别的“内置”高估了进度，整年网格还会漏掉首尾流年。见 [逐例数据](docs/r44_results.json)。

@@ -19,6 +19,7 @@ from yuanhai.engine import paipan, experimental_r25 as r25, experimental_r43 as 
 from yuanhai.engine import experimental_r14 as r14, experimental_r15 as r15
 from yuanhai.engine import experimental_r44 as r44
 from yuanhai.engine import experimental_r45 as r45
+from yuanhai.engine import experimental_r46 as r46
 from yuanhai.tools import r13f_audit as f13f
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,7 +63,7 @@ LAYERS = [
      "note": "论命细法 26 条谓词（R-SS-315..340）；59 段逐条映射；身旺/身弱取 G17；岁运细例只判原局；细例/语义未明 8 段待建模。"},
     {"id": "xiji", "name": "喜忌篇断语", "state": "实验层（R28）",
      "note": "七条明示断语谓词；99 条候选已逐条映射分类与覆盖状态。"},
-    {"id": "luck", "name": "大运 · 流年", "state": "实验层（R17 / R43 / R44 / R45）",
+    {"id": "luck", "name": "大运 · 流年", "state": "实验层（R17 / R43 / R44 / R45 / R46）",
      "note": "严格引擎与 R17 方向候选分列。R43 区分运、年和联合触发，保留岁干作用的不确定性。"},
     {"id": "family", "name": "六亲 · 女命 · 疾病性情", "state": "部分算法化",
      "note": "严格引擎 R-LQ-01/R-NV-01（仅女命）/R-BN-01；逐条谓词另见专题语义层 R31 与六亲层 R32。"},
@@ -738,6 +739,58 @@ def _control_findings(analysis, ctx):
                      level="实验假说", rule_id="R45", source="实验层 R45", ctx=ctx)]
 
 
+def _formation_events(stages):
+    events = []
+    for stage in stages:
+        events.extend(stage["变化"])
+        if stage["运干食伤与官杀局同来"]:
+            events.append("运干同时透食伤")
+    return events
+
+
+def _formation_findings(selected, segments, ctx):
+    """把交运年内只出现在短段的三合变化也呈现出来。"""
+    parts = segments["运段"] if segments else []
+    changes = []
+    if segments is not None:
+        for part in parts:
+            row = part["三合变化"]
+            if row["变动"]:
+                changes.append("{}运约{:.1f}天，{}".format(part["大运"], part["交集天数"],
+                                                       "、".join(row["变动"])))
+    if selected.get("选运相交") is False:
+        d = selected["阶段"][0]["干支"]
+        changes.append("指定{}运与该立春年无交集，所选运柱仅作假设对照".format(d))
+    elif segments is None or not parts:
+        for stage in selected["阶段"]:
+            row = _formation_events([stage])
+            if row:
+                changes.append(stage["干支"] + stage["阶段"] + "，" + "、".join(row))
+    if not changes:
+        return []
+    text = "。".join(changes) + "。齐支与受冲分别计算，实际成局和制力待辨。"
+    return [_finding("LK-R46:formation", "luck", "岁运补局与干支作用", "indeterminate",
+                     text, level="实验假说", rule_id="R46", source="实验层 R46", ctx=ctx)]
+
+
+def _count_findings(selected, control, ctx):
+    checks = {k: x["一杀二三制再制候选"] for k, x in selected["再制计数"].items()}
+    for k, events in control["变化"].items():
+        checks[k] = bool(events and events[0]["按源再制候选"])
+    if not any(checks.values()):
+        return []
+    yes = "、".join(k for k, flag in checks.items() if flag)
+    no = "、".join(k for k, flag in checks.items() if not flag)
+    text = "{}符合一杀已有二三制、运再添制的数量条件。".format(yes)
+    if selected.get("选运相交") is False:
+        text = "以下为未相交的指定运假设。" + text
+    if no:
+        text += "{}未满足。".format(no)
+    text += "原制是否得位仍需另证，不能仅按制源数断太过。"
+    return [_finding("LK-R46:counts", "luck", "再制的计数条件", "indeterminate", text,
+                     level="实验假说", rule_id="R46", source="实验层 R46", ctx=ctx)]
+
+
 def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_dayun=False):
     """构建原典呈现结果。pillars 为 4 个干支字符串。"""
     ctx = _load_book()
@@ -778,8 +831,16 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_da
     findings.extend(_food_findings(food, ctx))
     control = r45.assess(pillars, dayun_gz, year_gz)
     findings.extend(_control_findings(control, ctx))
+    formation = r46.assess(pillars, dayun_gz, year_gz)
     if segments is not None:
         parts = segments["运段"]
+        if dayun_gz:
+            formation["选运相交"] = any(s["大运"] == dayun_gz for s in parts)
+        for part in parts:
+            v = r46.assess(pillars, part["大运"], year_gz)
+            part["三合变化"] = {"变动": _formation_events(v["阶段"]), "阶段": v["阶段"],
+                                  "再制计数": v["再制计数"], "制杀接入": v["制杀接入"],
+                                  "齐支": {k: g["齐支来源"] for k, g in v["三合"].items() if g["三支齐"]}}
         if len(parts) != 1 or segments["已排运限外天数"] or parts[0]["大运"] != dayun_gz:
             labels = ["{}运约{:.1f}天".format(s["大运"], s["交集天数"]) for s in parts]
             if segments["已排运限外天数"]:
@@ -788,12 +849,14 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_da
                                      "{}年从立春起，{}。所选运柱的判断仅适用于对应时段。".format(
                                          year_gz, "、".join(labels)),
                                      level="计算约定", rule_id="R44", source="实验层 R44", ctx=ctx))
+    findings.extend(_formation_findings(formation, segments, ctx))
+    findings.extend(_count_findings(formation, control, ctx))
     coverage = _coverage(findings, ctx, gender)
     return {
-        "meta": {"version": "R45-present-1",
+        "meta": {"version": "R46-present-1",
                  "note": "严格引擎与实验层分列；实验层结果不冒充严格引擎结论；未建模不生成吉凶。"},
         "pillars": list(pillars), "gender": gender, "dayun_gz": dayun_gz, "year_gz": year_gz,
         "layers": LAYERS, "findings": findings, "coverage": coverage,
         "luck_comparison": comparison, "food_analysis": food, "annual_segments": segments,
-        "control_analysis": control,
+        "control_analysis": control, "formation_analysis": formation,
     }
