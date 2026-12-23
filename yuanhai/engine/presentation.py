@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 from collections import Counter, OrderedDict
 
-from yuanhai.engine import paipan, experimental_r25 as r25, experimental_r17 as r17, xiji_rules, shishen_rules, geju_rules, nvming_rules, liuqin_rules, kejia_rules, zalun_rules, qunxing_rules, aizeng_rules, yaoxiang_rules, xuanji_rules, qieyao_rules, luolu_rules, renjian_rules, ximing_rules
+from yuanhai.engine import paipan, experimental_r25 as r25, experimental_r43 as r43, xiji_rules, shishen_rules, geju_rules, nvming_rules, liuqin_rules, kejia_rules, zalun_rules, qunxing_rules, aizeng_rules, yaoxiang_rules, xuanji_rules, qieyao_rules, luolu_rules, renjian_rules, ximing_rules
 from yuanhai.engine import experimental_r14 as r14, experimental_r15 as r15
 from yuanhai.tools import r13f_audit as f13f
 
@@ -60,8 +60,8 @@ LAYERS = [
      "note": "论命细法 26 条谓词（R-SS-315..340）；59 段逐条映射；身旺/身弱取 G17；岁运细例只判原局；细例/语义未明 8 段待建模。"},
     {"id": "xiji", "name": "喜忌篇断语", "state": "实验层（R28）",
      "note": "七条明示断语谓词；99 条候选已逐条映射分类与覆盖状态。"},
-    {"id": "luck", "name": "大运 · 流年", "state": "实验层（R17）",
-     "note": "严格引擎 R-TS-01/R-ZT-01/R-DY-01 + R17 推演器（P-E/P-G'/H-RC1/H-RC2/P-J/P-X/P-A）。"},
+    {"id": "luck", "name": "大运 · 流年", "state": "实验层（R17 / R43）",
+     "note": "严格引擎与 R17 方向候选分列。R43 区分运、年和联合触发，保留岁干作用的不确定性。"},
     {"id": "family", "name": "六亲 · 女命 · 疾病性情", "state": "部分算法化",
      "note": "严格引擎 R-LQ-01/R-NV-01（仅女命）/R-BN-01；逐条谓词另见专题语义层 R31 与六亲层 R32。"},
 ]
@@ -468,41 +468,66 @@ def _ximing_findings(chart, dayun_gz, gender, ctx):
 
 def _luck_findings(pillars, dayun_gz, year_gz, ctx):
     if not dayun_gz and not year_gz:
-        return []
+        return [], None
     try:
-        v = r17.luck_verdict(list(pillars), dayun=dayun_gz, year=year_gz)
+        analysis = r43.compare(pillars, dayun_gz, year_gz)
     except Exception as exc:
-        return [_finding("LK-R17", "luck", "岁运推演（R17 实验层）", "indeterminate",
+        return [_finding("LK-R43", "luck", "岁运推演", "indeterminate",
                          "岁运实验层计算失败：{}".format(exc), level="假说",
-                         rule_id="R17", source="实验层 R17", ctx=ctx)]
+                         rule_id="R43", source="实验层 R43", ctx=ctx)], None
     out = []
-    stage = dayun_gz or year_gz
-    for gz, label in v.get("凶候选", []):
-        key = label.split(" ")[0]
+    v = analysis["合看"]
+    for row in analysis["归因"]:
+        key, origin = row["规则"], row["来源"]
         pid, quote = LUCK_ANCHORS.get(key, (None, None))
+        label = " / ".join(row["说明"])
+        if key == "P-J":
+            label = label.replace("财杀并见", "财与官或杀并见")
+        if origin in ("大运", "流年"):
+            stage = "{} {}".format(origin, dayun_gz if origin == "大运" else year_gz)
+        else:
+            stage = "{}，大运 {}，流年 {}".format(origin, dayun_gz, year_gz)
+        if row["原局支重见"]:
+            stage += "，原局已有相关支，不能认作新补"
+            if key == "P-X":
+                label = label.replace("三刑补足", "原局三刑重见")
+        elif dayun_gz and row["流年新增"]:
+            stage += "，相对大运新增"
         out.append(_finding("LK-R17:" + key, "luck", label, "triggered",
-                            "{}（{} {}）".format(label, "大运" if dayun_gz else "流年", stage),
-                            level="原文 + 实验层规则（候选）", verdict="凶候选", quote=quote,
-                            passage_id=pid, rule_id="R17", source="实验层 R17", ctx=ctx))
-    for gz, label in v.get("吉候选", []):
-        key = label.split(" ")[0]
-        pid, quote = LUCK_ANCHORS.get(key, (None, None))
-        out.append(_finding("LK-R17:" + key, "luck", label, "triggered",
-                            "{}（{} {}）".format(label, "大运" if dayun_gz else "流年", stage),
-                            level="原文 + 实验层规则（候选）", verdict="吉候选", quote=quote,
-                            passage_id=pid, rule_id="R17", source="实验层 R17", ctx=ctx))
-    for gz, label in v.get("标签", []):
-        out.append(_finding("LK-R17:tag", "luck", label, "indeterminate",
+                            "{}（{}）".format(label, stage),
+                            level="原文 + 实验层规则（候选）", verdict=row["方向"], quote=quote,
+                            passage_id=pid, rule_id="R17", source="实验层 R17 / R43 归因", ctx=ctx))
+    for i, (gz, label) in enumerate(v["标签"]):
+        out.append(_finding("LK-R17:tag:{}".format(i), "luck", label, "indeterminate",
                             "{}（{}）".format(label, gz), level="实验层规则（观察标签）",
                             rule_id="R17", source="实验层 R17", ctx=ctx))
-    for note in v.get("备注", []):
-        out.append(_finding("LK-R17:note", "luck", "岁运备注", "indeterminate", note,
+    for i, note in enumerate(v["备注"]):
+        out.append(_finding("LK-R17:note:{}".format(i), "luck", "岁运备注", "indeterminate", note,
                             level="实验层规则（备注）", rule_id="R17", source="实验层 R17", ctx=ctx))
-    if not out:
+    if not analysis["归因"]:
         out.append(_finding("LK-R17:none", "luck", "岁运推演（R17 实验层）", "not_triggered",
                             "当前大运/流年未触发方向规则（中性）。", level="实验层规则",
                             rule_id="R17", source="实验层 R17", ctx=ctx))
-    return out
+    ev = analysis["岁干证据"]
+    if ev and (ev["机制"] or ev["原局潜在靶点"]):
+        paths = []
+        for relation, targets in ev["原局潜在靶点"].items():
+            names = ["{柱}柱{层}{干}（{十神}）".format(**t) for t in targets]
+            paths.append(relation + "涉及" + "、".join(names))
+        text = "。".join(ev["机制"] + paths)
+        out.append(_finding("LK-R43:paths", "luck", "流年 {} 的作用候选".format(year_gz),
+                            "indeterminate", text + "。作用是否成立仍待辨。", level="假说",
+                            rule_id="R43", source="实验层 R43", ctx=ctx))
+    from yuanhai.engine import food_route
+    comparison = {k: analysis[k] for k in ("对照", "归因", "岁干证据", "限制")}
+    route = food_route.for_stage(pillars, dayun_gz, year_gz)
+    comparison["食神生财"] = route
+    if route and route["局部判断"]:
+        text = "相对{}（{}），{}。仅评食神生财一条路径。".format(
+            route["对照阶段"], route["对照来源"], "、".join(route["局部判断"]))
+        out.append(_finding("LK-R43:food", "luck", "食神生财的阶段变化", "indeterminate",
+                            text, level="假说", rule_id="R43b", source="实验层 R43b", ctx=ctx))
+    return out, comparison
 
 
 def _coverage(findings, ctx, gender):
@@ -690,11 +715,13 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None):
     findings.extend(_luolu_findings(chart, dayun_gz, gender, ctx))
     findings.extend(_renjian_findings(chart, dayun_gz, gender, ctx))
     findings.extend(_ximing_findings(chart, dayun_gz, gender, ctx))
-    findings.extend(_luck_findings(pillars, dayun_gz, year_gz, ctx))
+    luck, comparison = _luck_findings(pillars, dayun_gz, year_gz, ctx)
+    findings.extend(luck)
     coverage = _coverage(findings, ctx, gender)
     return {
-        "meta": {"version": "R42-present-1",
+        "meta": {"version": "R43-present-1",
                  "note": "严格引擎与实验层分列；实验层结果不冒充严格引擎结论；未建模不生成吉凶。"},
         "pillars": list(pillars), "gender": gender, "dayun_gz": dayun_gz, "year_gz": year_gz,
         "layers": LAYERS, "findings": findings, "coverage": coverage,
+        "luck_comparison": comparison,
     }
