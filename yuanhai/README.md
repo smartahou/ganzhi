@@ -1,5 +1,7 @@
 # 渊海子平专项研究与平台（单目录）
 
+> **R48 最新**　[从整盘取象反查原典](docs/review_r48.md)比较三路 AI 试读及程序判断，保留[逐例冲突](docs/r48_results.json)。推演链与分运段报告提供 `whole_analysis`，新盘可由 `yuanhai.tools.r48_read` 导出隔离输入。
+
 > **R47 最新**　[官杀去留与兼合](docs/review_r47.md)对照[揭晓前输出](docs/r47_frozen.json)和[实际判词](docs/r47_results.json)，检验一壬合二丁、藏干定位与申月制伏的相反判词。分运段报告见 `officer_analysis`。
 
 > **R46 最新**　[制伏得位、支局与换运](docs/review_r46.md)复核 R45 同分例，比较不同计数，并按实际交运日重算年内短段。见[审计数据](docs/r46_results.json)及排盘报告 `formation_analysis`。

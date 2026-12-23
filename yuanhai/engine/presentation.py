@@ -21,6 +21,7 @@ from yuanhai.engine import experimental_r44 as r44
 from yuanhai.engine import experimental_r45 as r45
 from yuanhai.engine import experimental_r46 as r46
 from yuanhai.engine import experimental_r47 as r47, experimental_r47b as r47b
+from yuanhai.engine import experimental_r48 as r48
 from yuanhai.tools import r13f_audit as f13f
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -892,12 +893,17 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_da
     findings.extend(_control_findings(control, ctx))
     formation = r46.assess(pillars, dayun_gz, year_gz)
     officer = _officer_analysis(pillars, dayun_gz, year_gz)
+    whole = r48.assess(pillars, dayun_gz, year_gz)
     if segments is not None:
         parts = segments["运段"]
         if dayun_gz:
             formation["选运相交"] = any(s["大运"] == dayun_gz for s in parts)
             officer["选运相交"] = formation["选运相交"]
+            whole["选运相交"] = formation["选运相交"]
+            if not whole["选运相交"]:
+                whole["摘要"] = "指定运与立春年无交集，仅作假设。" + whole["摘要"]
         for part in parts:
+            part["整盘取象"] = r48.assess(pillars, part["大运"], year_gz)
             part["官杀去留"] = _officer_analysis(pillars, part["大运"], year_gz)
             v = r46.assess(pillars, part["大运"], year_gz)
             part["三合变化"] = {"变动": _formation_events(v["阶段"]), "阶段": v["阶段"],
@@ -916,10 +922,11 @@ def build(pillars, gender="M", dayun_gz=None, year_gz=None, report=None, auto_da
     findings.extend(_officer_findings(officer, segments, ctx))
     coverage = _coverage(findings, ctx, gender)
     return {
-        "meta": {"version": "R47-present-1",
+        "meta": {"version": "R48-present-1",
                  "note": "严格引擎与实验层分列；实验层结果不冒充严格引擎结论；未建模不生成吉凶。"},
         "pillars": list(pillars), "gender": gender, "dayun_gz": dayun_gz, "year_gz": year_gz,
         "layers": LAYERS, "findings": findings, "coverage": coverage,
         "luck_comparison": comparison, "food_analysis": food, "annual_segments": segments,
         "control_analysis": control, "formation_analysis": formation, "officer_analysis": officer,
+        "whole_analysis": whole,
     }
