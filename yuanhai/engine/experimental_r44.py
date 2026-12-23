@@ -1,5 +1,5 @@
 """R44 食伤多路生财、制杀和偏印先到的岁运实验。仅推演结构界限。"""
-from . import calendar, experimental_r43, paipan, phase_effects, shishen_profile
+from . import calendar, dayun as cycles, experimental_r43, paipan, phase_effects, shishen_profile
 
 
 def intersecting_years(jd_birth, step, year_days=365.2422):
@@ -23,22 +23,12 @@ def intersecting_years(jd_birth, step, year_days=365.2422):
 
 def annual_segments(pillars, solar, steps, year):
     """按立春年与已排大运的交集逐段复算，不拿整数年龄指定全年唯一大运。"""
-    birth = calendar._civil_to_jd(*(solar[k] for k in ("y", "m", "d", "hour", "minute")))
-    lo, hi = calendar._lichun_jd_of_year(year), calendar._lichun_jd_of_year(year + 1)
-    gz = calendar.year_ganzhi_of_astro_year(year)
-    segments = []
-    for step in steps:
-        a = max(lo, birth + step["start_age"] * 365.2422)
-        b = min(hi, birth + step["end_age"] * 365.2422)
-        if a >= b:
-            continue
-        comparison = experimental_r43.compare(pillars, step["ganzhi"], gz)
-        segments.append({"大运": step["ganzhi"], "距立春天数": round(a - lo, 3),
-                         "交集天数": round(b - a, 3), "规则对照": comparison["对照"],
-                         "岁干机制": comparison["岁干证据"]["机制"]})
-    covered = sum(s["交集天数"] for s in segments)
-    return {"流年": gz, "运段": segments, "已排运限外天数": round(max(0, hi - lo - covered), 2),
-            "约定": "立春起算。按既有起运岁数和每年365.2422日近似切分，交运时点受起运取整影响。"}
+    _, split = cycles.annual_context(solar, steps, year)
+    for part in split["运段"]:
+        comparison = experimental_r43.compare(pillars, part["大运"], split["流年"])
+        part["规则对照"] = comparison["对照"]
+        part["岁干机制"] = comparison["岁干证据"]["机制"]
+    return split
 
 OUTPUT = ("食神", "伤官")
 PRINT = ("偏印", "正印")

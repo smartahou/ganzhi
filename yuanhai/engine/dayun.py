@@ -79,6 +79,33 @@ def dayun_full(pillars_ctx, y, m, d, hour, minute, gender, count=10):
     return {"start": sa, "steps": steps}
 
 
+def annual_context(solar, steps, year):
+    """立春至下个立春，左闭右开。返回交集最长的原运步及全部时段，不补运。"""
+    birth = cal._civil_to_jd(*(solar[k] for k in ("y", "m", "d", "hour", "minute")))
+    lo, hi = cal._lichun_jd_of_year(year), cal._lichun_jd_of_year(year + 1)
+    segments = []
+    current = None
+    longest = -1
+    covered = 0.0
+    for step in steps:
+        a = max(lo, birth + step["start_age"] * 365.2422)
+        b = min(hi, birth + step["end_age"] * 365.2422)
+        if a >= b:
+            continue
+        covered += b - a
+        days = round(b - a, 3)
+        segments.append({"大运": step["ganzhi"], "距立春天数": round(a - lo, 3), "交集天数": days})
+        # 与展示层按同一精度选择。等长时保留排在前面的一段。
+        if days > longest:
+            current, longest = step, days
+    return current, {
+        "公历年": year, "流年": cal.year_ganzhi_of_astro_year(year), "运段": segments,
+        "已排运限外天数": round(max(0, hi - lo - covered), 2),
+        "约定": "立春起算。按既有起运岁数和每年365.2422日近似切分，交运时点受起运取整影响。",
+        "选运方式": "默认取立春年交集最长的运段，等长取前段，运限外不补运。",
+    }
+
+
 def _yang_year(year_gz):
     if year_gz not in JIAZI:
         raise ValueError('年柱不在六十甲子中')

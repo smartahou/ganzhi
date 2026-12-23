@@ -143,14 +143,12 @@ def analyze(y, m, d, hour, minute=0, gender="M", name=None, liunian_year=None,
         liunian_info = {"year": liunian_year, "ganzhi": liunian_gz,
                         "note": "流年按立春为界之标称年干支（按年份索引）"}
 
-    # 当年大运步（供岁运规则用）
-    current_step = None
+    # 严格规则共用同一段。交运年同时保留各段和运限外时间。
+    current_step, segments = None, None
     if liunian_year:
-        age = liunian_year - y
-        for st in dayun_data["steps"]:
-            if st["start_age"] <= age < st["end_age"]:
-                current_step = st
-                break
+        current_step, segments = dy.annual_context(chart["solar"], dayun_data["steps"], liunian_year)
+    dayun_data["current_step"] = current_step
+    dayun_data["annual_segments"] = segments
 
     traces = [
         rules.rule_yueling_siquan(),
@@ -230,11 +228,7 @@ def analyze(y, m, d, hour, minute=0, gender="M", name=None, liunian_year=None,
             "yang_ren": chart["yang_ren"],
             "static": shishen_profile.analyze_static(chart),
         },
-        "dayun": {
-            "start": dayun_data["start"],
-            "steps": dayun_data["steps"],
-            "current_step": current_step,
-        },
+        "dayun": dayun_data,
         "rules": traces,
         "conclusions": conclusions,
         "conflicts": conflicts,

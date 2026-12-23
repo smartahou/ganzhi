@@ -9,6 +9,7 @@
 - R-DY-01 大运结构  —— YH-A-009（接木标记；岁运关系两说并列）
 """
 from . import calendar as cal
+from . import dayun
 from . import relations as rel
 from . import shishen_profile
 from . import shensha_day
@@ -115,6 +116,22 @@ def rule_yang_ren(chart):
     )
 
 
+def _annual_context_edges(chart, annual, step):
+    """补列两端的干合与大运对日干的制约。不同于原条举明的实际解救。"""
+    dm = chart["day_master"]["stem"]
+    sources = [(p["position"]+"干", p["stem"]) for i,p in enumerate(chart["pillars"]) if i!=2]
+    if step:
+        sources.append(("运干",step["ganzhi"][0]))
+    result = []
+    for pos,stem in sources:
+        for end,target in (("日干",dm),("岁干",annual)):
+            if _is_wuhe(stem,target):
+                result.append(pos+stem+"合"+end+target)
+        if pos=="运干" and _ke(stem,dm):
+            result.append(pos+stem+"克日干"+dm)
+    return result
+
+
 def rule_taisui(chart, liunian_gz, dayun_step):
     if liunian_gz is None:
         return _trace("R-TS-01", "太岁吉凶（日犯岁君）", ["YH-A-006"], ["YH-P-006"],
@@ -127,6 +144,7 @@ def rule_taisui(chart, liunian_gz, dayun_step):
     conclusion_parts = []
 
     rescue = []
+    context_edges = []
     scoped_rescue = rescue_paths.inspect(day_stem, year_stem, chart["pillars"])
     for item in scoped_rescue:
         if item.get("机制") == "合施克干":
@@ -148,14 +166,20 @@ def rule_taisui(chart, liunian_gz, dayun_step):
         # 救二：日干与岁干五合（原文“或得己合甲亦解之”）
         if _is_wuhe(day_stem, year_stem):
             rescue.append("日干{}与岁干{}五合".format(day_stem, year_stem))
+        context_edges = _annual_context_edges(chart, year_stem, dayun_step)
         if rescue:
             checks.append({"desc": "救助检索", "result": "有救线索（效力待辨）：" + "；".join(rescue),
                            "evidence": "YH-P-006“五行有救，其年反必招财”"})
             conclusion_parts.append("日犯岁君，检出救应线索（{}）；原文有救则可改其取向，实际救应效力待辨。".format("；".join(rescue)))
         else:
-            checks.append({"desc": "救助检索", "result": "未见明确救助",
-                           "evidence": "YH-P-006“剋重者死”为极言，须合身强弱与全篇救应再议"})
-            conclusion_parts.append("日犯岁君且未见明确救助：原文称“灾殃必重/剋重者死”，以危急候选输出，不落死断。")
+            checks.append({"desc": "救助检索", "result": "原局透干、本气及日岁直接相合的已有判据未命中",
+                           "evidence": "YH-P-006 只列部分情形，不能据此推定无救。"})
+            conclusion_parts.append("日干克岁干。现有直接救应判据未命中，尚不能判定无救或据此断具体事件。")
+        if context_edges:
+            detail = "、".join(context_edges)
+            checks.append({"desc":"日岁两端另有关联", "result":detail+"。合、克可能同在，未裁实际效力。",
+                           "evidence":"据干合与五行克向展开。与 YH-P-006 举例分列，不据此扩大救应判据。"})
+            conclusion_parts.append("另见"+detail+"，是否改变原作用待辨。")
     else:
         checks.append({"desc": "日犯岁君", "result": "日干{}不剋岁干{}".format(day_stem, year_stem),
                        "evidence": "YH-P-006"})
@@ -176,6 +200,7 @@ def rule_taisui(chart, liunian_gz, dayun_step):
         notes="“剋重者死”的量级判断未量化，本规则只输出救护结构，不落生死结论。",
     )
     trace["rescue_candidates"] = rescue
+    trace["context_edges"] = context_edges
     trace["scoped_rescue"] = scoped_rescue
     for item in scoped_rescue:
         detail = ["{}柱{}({})".format(x["柱位"], x["干"], x["载体"])
@@ -275,17 +300,20 @@ def rule_dayun(chart, dayun_data, liunian_gz, liunian_year, birth_year):
                        "evidence": "YH-P-008“交运同接木”“转角接木”"})
 
     conflicts = []
-    current_step = None
     if liunian_gz and liunian_year:
-        age = liunian_year - birth_year
-        for st in dayun_data["steps"]:
-            if st["start_age"] <= age < st["end_age"]:
-                current_step = st
-                break
+        current_step = dayun_data.get("current_step")
+        split = dayun_data.get("annual_segments")
+        if not split or split.get("公历年") != liunian_year:
+            # 既可直接接收 dayun_full，也可复用旧运表。相同干支六十年后仍须重算。
+            current_step, split = dayun.annual_context(chart["solar"], dayun_data["steps"], liunian_year)
+        ranges = ["{}运约{}天".format(p["大运"], p["交集天数"]) for p in split["运段"]]
+        if split["已排运限外天数"]:
+            ranges.append("已排运限外约{}天，不补运".format(split["已排运限外天数"]))
+        checks.append({"desc": "立春年分段", "result": "、".join(ranges), "evidence": split["约定"]})
         if current_step:
-            checks.append({"desc": "当年大运", "result": "{}（{}–{}岁；按公历年差近似，未按立春交割）".format(
+            checks.append({"desc": "当年大运", "result": "{}（{}–{}岁），岁运关系仅适用于该运段".format(
                 current_step["ganzhi"], current_step["start_age"], current_step["end_age"]),
-                "evidence": "通行计算"})
+                "evidence": split["选运方式"]})
             ds, db = current_step["ganzhi"][0], current_step["ganzhi"][1]
             ys, yb = liunian_gz[0], liunian_gz[1]
             related = []

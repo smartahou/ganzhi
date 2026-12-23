@@ -629,6 +629,24 @@ def protocol_engine():
     return _ENGINE["module"]
 
 
+def _input_gender(payload):
+    """兼容排盘的 sex 和给定四柱的 gender，冲突时不静默反转排运方向。"""
+    aliases = {"m":"M","male":"M","男":"M","男命":"M",
+               "f":"F","female":"F","女":"F","女命":"F"}
+    values = set()
+    for key in ("sex", "gender"):
+        raw = payload.get(key)
+        if raw is None or not str(raw).strip():
+            continue
+        value = aliases.get(str(raw).strip().lower())
+        if not value:
+            raise ValueError("排运性别请用男、女、M、F、male 或 female")
+        values.add(value)
+    if len(values) > 1:
+        raise ValueError("sex 和 gender 不一致，无法确定排运方向")
+    return next(iter(values),"M")
+
+
 def engine_report(payload):
     eng = protocol_engine()
     if eng is None:
@@ -640,7 +658,7 @@ def engine_report(payload):
             raise ValueError("四柱模式需要 4 个干支字符串")
         rep = attach_chain(attach_lock(eng.analyze_pillars(
             *pillars,
-            gender=payload.get("gender") or "M",
+            gender=_input_gender(payload),
             name=payload.get("name"),
             liunian_ganzhi=payload.get("liunian_ganzhi"),
             dayun_ganzhi=payload.get("dayun_ganzhi"),
@@ -653,8 +671,7 @@ def engine_report(payload):
     parts = ts.split(":")
     hh = int(parts[0])
     mm = int(parts[1]) if len(parts) > 1 else 0
-    sex = payload.get("sex") or "male"
-    gender = "F" if sex in ("female", "F", "女") else "M"
+    gender = _input_gender(payload)
     rep = attach_chain(attach_lock(eng.analyze(
         y, m, d, hh, mm,
         gender=gender,
@@ -686,7 +703,7 @@ def present_payload(payload):
     mode = payload.get("mode") or "birth"
     if mode == "pillars":
         pillars = list(payload.get("pillars") or [])
-        gender = payload.get("gender") or "M"
+        gender = _input_gender(payload)
     else:
         pillars = [p.get("ganzhi") for p in (rep.get("chart") or {}).get("pillars", [])]
         gender = (rep.get("input") or {}).get("gender") or "M"
@@ -696,7 +713,7 @@ def present_payload(payload):
         idx = payload.get("dayun_index")
         if idx is None:
             cur = (rep.get("dayun") or {}).get("current_step")
-            dayun_gz = cur.get("ganzhi") if cur else steps[0].get("ganzhi")
+            dayun_gz = cur.get("ganzhi") if cur else None
         else:
             try:
                 dayun_gz = steps[int(idx) % len(steps)].get("ganzhi")
