@@ -1,0 +1,66 @@
+[
+ {
+  "id": "F01",
+  "better": "A",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓闡微#二十八、岁运",
+  "basis": "癸巳、壬辰家产充裕，到辛卯损失了八九成。",
+  "caveat": "正文癸己按运表明列的癸巳校读，前两运只记家产充裕，未量化增长。",
+  "reconstructed": false
+ },
+ {
+  "id": "F02",
+  "better": "B",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓闡微#二十二、伤官",
+  "basis": "癸未、甲申间接连升迁，到了酉运因事丢官。",
+  "caveat": "落职处仅写酉，按本例运表对应乙酉，不能确定整个十年的状况。壬午登科未计。",
+  "reconstructed": true
+ },
+ {
+  "id": "F03",
+  "better": "B",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓闡微#十二、从象",
+  "basis": "辛酉、庚申间获任县官，己未因事被免职。",
+  "caveat": "两运合叙，未说明具体何时获任。前文初交癸亥与运表首步壬戌不一致，本题各柱两处相符。",
+  "reconstructed": false
+ },
+ {
+  "id": "F04",
+  "better": "B",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓闡微#二十八、顺逆",
+  "basis": "申运财源大旺，己未时家产减少，戊午时耗尽。",
+  "caveat": "按运表将申归庚申，财旺仅明言申运，庚运登科不计。正文的已未按运表作己未。",
+  "reconstructed": true
+ },
+ {
+  "id": "F05",
+  "better": "A",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓闡微#五、何知章",
+  "basis": "丙戌、丁亥财事顺遂，戊子、己丑家财散失。",
+  "caveat": "正文误写已丑，本例运表明列己丑。前段没有具体增资数额。",
+  "reconstructed": false
+ },
+ {
+  "id": "F06",
+  "better": "B",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓闡微#二十四、性情",
+  "basis": "甲寅、乙卯间出任地方长官，丙辰遭免职。",
+  "caveat": "原文合叙前两运的任官，未分开交代。丙辰虽未再遭凶祸，仍以落职计。",
+  "reconstructed": false
+ },
+ {
+  "id": "F07",
+  "better": "A",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓闡微#二十九、寒暖",
+  "basis": "乙卯、甲寅间家业扩充，壬子时火灾毁家。",
+  "caveat": "中间癸丑仅叙亲丧，没有直接家产判断，故前后两组不相邻。",
+  "reconstructed": false
+ },
+ {
+  "id": "F08",
+  "better": "B",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓闡微#九、干支总论",
+  "basis": "甲戌时家底耗尽，随后癸酉、壬申共获利五万。",
+  "caveat": "按最先发生的两段相反财况取题。再后未运遇火损失二万，属第三段。",
+  "reconstructed": false
+ }
+]
