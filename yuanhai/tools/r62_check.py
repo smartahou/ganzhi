@@ -2,7 +2,8 @@
 from pathlib import Path
 import sys
 
-from yuanhai.engine import appointment as app, calendar as cal, dayun, shishen
+from yuanhai.engine import appointment as app, calendar as cal, dayun
+from yuanhai.engine.practice_structure import echo
 from yuanhai.tools.r55_freeze import DOCS, read, write
 
 # 推算格里历生日。事件取实际立春年的索引。顺治亲政正月十二在立春前。
@@ -14,7 +15,6 @@ COURT = (
     ("光绪", ((1871, 8, 12), (1871, 8, 14)), 1875, 1887),
 )
 JOBS = {"名位": "官印", "主事": "制杀", "另看主事": "印与食伤", "官杀看名": "岁见官杀", "官杀看事": "岁见官杀"}
-LU = dict(zip(cal.GAN, "寅卯巳午巳午申酉亥子"))
 HOURS = dict(zip(("顺治", "康熙", "嘉庆", "同治", "光绪"), "戌巳丑未子"))
 
 
@@ -72,18 +72,6 @@ def court_case(dates, a, b):
             grades = set("".join(r[mode][job] for r in runs))
             verdict[mode][job] = next(iter(grades)) if len(grades) == 1 else "不齐"
     return {"名与事": [a, b], "逐时": runs, "一致性": verdict}
-
-
-def echo(pillars, branch):
-    """读陆氏应局的第一步。重见原支后，找原来谁坐在上面，谁以它为禄。"""
-    day = pillars[2][0]
-    rows = []
-    for label, gz in zip("年月日时", pillars):
-        if gz[1] == branch:
-            who = [pos + g[0] for pos, g in zip("年月日时", pillars) if LU[g[0]] == branch]
-            rows.append({"位置": label, "原柱": gz, "禄主": who,
-                         "上坐": "日主" if label == "日" else shishen.ten_god(day, gz[0])["name"]})
-    return rows
 
 
 def lu_case(p):
