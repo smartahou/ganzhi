@@ -47,10 +47,13 @@ def compare(pillars, first, second):
     return {k: flow._consensus(v) for k,v in changes.items()}
 
 
-def _panels(p, d, hour, first, second):
+def _panels(p, d, hour, first, second, include_shifted_reach=False):
     out = compare(p, first, second)
     alt = p[:2] + _local_clock(d+timedelta(days=1),hour)
-    out["错日"] = compare(alt,first,second)["留"]
+    control = compare(alt,first,second)
+    out["错日"] = control["留"]
+    if include_shifted_reach:
+        out["错日达"] = control["达"]
     return out
 
 
@@ -96,7 +99,7 @@ def _stable(bounds, y):
 SLOTS = ((0,1),)+tuple((h,2) for h in range(2,23,2))+((23,1),)
 
 
-def undated_hours(d, years):
+def undated_hours(d, years, include_shifted_reach=False):
     """仅有生日。时段按小时数加权，非实际出生频率。排除节和大运交界不明的比较。"""
     start = datetime.combine(d,datetime.min.time())
     bounds = [_instant(start+timedelta(hours=h)) for h in (-6,44)]
@@ -108,7 +111,7 @@ def undated_hours(d, years):
             result[y] = None
             continue
         a,b = ((luck,cal.liunian_ganzhi(i)) for i in (y,y+1))
-        votes = [(w,_panels(ym+_local_clock(d,h),d,h,a,b)) for h,w in SLOTS]
+        votes = [(w,_panels(ym+_local_clock(d,h),d,h,a,b,include_shifted_reach)) for h,w in SLOTS]
         panel = {k:_sign(sum(w*v[k] for w,v in votes)) for k in votes[0][1]}
         panel["全时同向"] = flow._consensus(v["留"] for _,v in votes)
         result[y] = panel

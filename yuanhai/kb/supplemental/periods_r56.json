@@ -1,0 +1,82 @@
+[
+ {
+  "id": "R56-01",
+  "better": "A",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#五、何知章",
+  "basis": "辛酉、庚申功名进展受阻，转己未仕途迅速上升，记官至尚书。",
+  "caveat": "注中倒举庚申、辛酉，按运表正序列全。只比仕进通阻，不推定落职或授官确年。",
+  "reconstructed": false
+ },
+ {
+  "id": "R56-02",
+  "better": "B",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#三十一、隐显",
+  "basis": "丙午、丁未家境寒微，后面三十年西方土金运积财十余万。",
+  "caveat": "后段依运表与三十年西方申酉戌还原为戊申、己酉、庚戌，原注未逐柱点名。前段为出身家境，非经营亏损。",
+  "reconstructed": true
+ },
+ {
+  "id": "R56-03",
+  "better": "B",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#三十、燥湿",
+  "basis": "壬寅、癸卯衣食富足，丙午、丁未二十年间家业耗尽。",
+  "caveat": "只比家庭经济境况，甲辰、乙巳两运未记，不推定转折点。",
+  "reconstructed": false
+ },
+ {
+  "id": "R56-04",
+  "better": "B",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#二十七、刚柔",
+  "basis": "早年土金运家产不稳，辛亥起经营顺利，连同壬子、癸丑三十年积财十余万。",
+  "caveat": "前段按辛亥之前的土金两运还原为己酉、庚戌，原注未逐柱点名。只比家庭积累，不将家产不稳视为经营亏损。",
+  "reconstructed": true
+ },
+ {
+  "id": "R56-05",
+  "better": "A",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#五、何知章",
+  "basis": "乙未、甲午时祖产丰厚，癸巳全部败落，沦为乞者。",
+  "caveat": "只比较家产处境，无法据此衡量个人创造的收入。",
+  "reconstructed": false
+ },
+ {
+  "id": "R56-06",
+  "better": "B",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#九、干支总论",
+  "basis": "戊寅、丁丑合记承有丰厚家产，转丙子即告败尽。",
+  "caveat": "比较可保有的家产，前段为继承所得，不能解释为经营利润。",
+  "reconstructed": false
+ },
+ {
+  "id": "R56-07",
+  "better": "A",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#十四、假从",
+  "basis": "丙子、乙亥屡获擢升，官至封疆大吏，癸酉去职。",
+  "caveat": "只比较官职的升落，甲戌没有相应记载，不归入任一段。",
+  "reconstructed": false
+ },
+ {
+  "id": "R56-08",
+  "better": "B",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#十、恩怨",
+  "basis": "癸卯、壬寅求取功名受挫，转辛丑入学并接连登科。",
+  "caveat": "前段未列具体落榜次数，后续任官不计入科举。",
+  "reconstructed": false
+ },
+ {
+  "id": "R56-09",
+  "better": "B",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#二十八、顺逆",
+  "basis": "甲寅、乙卯时财产增长，家境渐丰，丁巳两遇火灾而家破。",
+  "caveat": "注中倒举乙卯、甲寅，依运表正序列全。中间丙辰干支分记，不并入两侧。",
+  "reconstructed": false
+ },
+ {
+  "id": "R56-10",
+  "better": "A",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#三十三、震兑",
+  "basis": "辛卯、壬辰读书求进不顺，癸巳纳粟入监，继而会试告捷。",
+  "caveat": "入监有捐纳因素，取其另记的会试成功为据。前段未列具体场次。",
+  "reconstructed": false
+ }
+]

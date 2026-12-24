@@ -40,9 +40,9 @@ def eligible(r):
             re.search(r"\d+[-:]\d+",score) is not None)
 
 
-def games(root, ordered=False):
+def games(root, ordered=False, years=YEARS):
     seen = set()
-    for year in YEARS:
+    for year in years:
         for r in csvrows(root/("atp_matches_%d.csv" % year)):
             if not eligible(r):
                 continue
@@ -53,7 +53,7 @@ def games(root, ordered=False):
                 continue
             seen.add(key)
             season = int(r["tourney_date"][:4])
-            if season in YEARS:
+            if season in years:
                 yield (season,a,b) if ordered else (season,*pair)
 
 
@@ -73,7 +73,7 @@ def roster(root):
     return by_id
 
 
-def questions(root):
+def questions(root, records=None, years_in_scope=YEARS, exclude=(), include_shifted_reach=False):
     players = roster(root)
     clocks = read("../kb/supplemental/timed_r56.json")
     selected = {r["atp_id"]:r for r in clocks}
@@ -84,7 +84,7 @@ def questions(root):
                 or not item["source"]):
             raise ValueError("出生资料对照错误")
     counts = Counter()
-    for y,a,b in games(root):
+    for y,a,b in (games(root,years=years_in_scope) if records is None else records):
         counts[a,y] += 1
         counts[b,y] += 1
     stats = Counter()
@@ -92,8 +92,10 @@ def questions(root):
     stats["有比赛记录但缺有效生日人数"] = len({k for k,y in counts if k not in players})
     rows = []
     for pid in sorted(players):
+        if pid in exclude:
+            continue
         d,_ = players[pid]
-        years = [d.year+n for n in AGES if d.year+n in YEARS and d.year+n+1 in YEARS]
+        years = [d.year+n for n in AGES if d.year+n in years_in_scope and d.year+n+1 in years_in_scope]
         valid = [y for y in years if min(counts[pid,y],counts[pid,y+1])>=20]
         if pid in selected:
             r = selected[pid]
@@ -102,7 +104,7 @@ def questions(root):
             stats["时刻组未达出场门槛"] += len(years)-len(valid)
         elif valid:
             method = "仅生日"
-            panel = season_pair.undated_hours(d,valid)
+            panel = season_pair.undated_hours(d,valid,include_shifted_reach)
         else:
             continue
         for y in valid:
