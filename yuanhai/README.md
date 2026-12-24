@@ -1,5 +1,8 @@
 # 渊海子平专项研究与平台（单目录）
 
+> **R58　讲到一半，凭什么改口**　[本轮研究](docs/review_r58.md)包含 16 题遮页对照、梁氏三步大运的连续取舍和两次追问。可用 `yuanhai.tools.r58_read` 核对实支与夹支，保留来意和答复前后的不同判断。
+
+
 > **R57　跟着讲例学推命**　[从来意到取舍](docs/review_r57.md)对读《渊海子平》、任注、韦千里、邵伟华、梁湘润和陆致极。附[18 例](kb/supplemental/readings_r57.json)、[书内复算](docs/r57_results.json)及无名试读工具 `yuanhai.tools.r57_read`。
 
 
