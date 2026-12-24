@@ -19,6 +19,7 @@ from . import geju_life_death
 from . import nvming
 from . import experimental_r48
 from . import experimental_r49
+from . import practice_reading
 from . import whole_flow
 from . import liuqin
 from . import tege
@@ -303,6 +304,7 @@ def build_chain(pillars, gender="M", dayun_ganzhi=None, liunian_ganzhi=None, jie
         "whole_analysis": whole,
         "cross_book_analysis": experimental_r49.assess(pillars, dayun_ganzhi, liunian_ganzhi),
         "whole_strategy": strategy,
+        "practice_reading": practice_reading.read(pillars, dayun_ganzhi, liunian_ganzhi),
         "certainty_summary": cert,
         "narrative": narrative,
         "disclaimer": "本链按《渊海子平》已理解机制推演；未确定处并列/欠定；古籍疾病寿夭仅作历史理论研究，不作现代医学或确定性人生预测。",
