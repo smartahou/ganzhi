@@ -1,0 +1,90 @@
+[
+ {
+  "atp_id": "103206",
+  "name": "Sebastien Grosjean",
+  "date": "1978-05-29",
+  "time": "08:00",
+  "offset": 2,
+  "zone": "Europe/Paris",
+  "rating": "AA",
+  "source": "https://www.astro.com/astro-databank/Grosjean%2C_S%C3%A9bastien",
+  "note": "出生记录据 Didier Geslain 网球档案第 32 页，法国夏令时。为整点，时间精度未核。"
+ },
+ {
+  "atp_id": "103566",
+  "name": "Michael Llodra",
+  "date": "1980-05-18",
+  "time": "10:10",
+  "offset": 2,
+  "zone": "Europe/Paris",
+  "rating": "AA",
+  "source": "https://www.astro.com/astro-databank/Llodra%2C_Micha%C3%ABl",
+  "note": "法国夏令时。Didier Geslain 网球档案第 40 页与 Paddy de Jabrun 所引出生证同值。"
+ },
+ {
+  "atp_id": "103898",
+  "name": "Julien Benneteau",
+  "date": "1981-12-20",
+  "time": "15:20",
+  "offset": 1,
+  "zone": "Europe/Paris",
+  "rating": "AA",
+  "source": "https://www.astro.com/astro-databank/Benneteau%2C%20Julien",
+  "note": "法国标准时。资料库标注有出生记录，来源为 Marc Brun 收藏。"
+ },
+ {
+  "atp_id": "103917",
+  "name": "Nicolas Mahut",
+  "date": "1982-01-21",
+  "time": "09:45",
+  "offset": 1,
+  "zone": "Europe/Paris",
+  "rating": "AA",
+  "source": "https://www.astro.com/astro-databank/Mahut%2C_Nicolas",
+  "note": "法国标准时。Paddy de Jabrun 引出生证。"
+ },
+ {
+  "atp_id": "104542",
+  "name": "Jo-Wilfried Tsonga",
+  "date": "1985-04-17",
+  "time": "04:15",
+  "offset": 2,
+  "zone": "Europe/Paris",
+  "rating": "AA",
+  "source": "https://www.astro.com/astro-databank/Tsonga%2C_Jo-Wilfried",
+  "note": "法国夏令时。Paddy de Jabrun 引出生证。"
+ },
+ {
+  "atp_id": "104745",
+  "name": "Rafael Nadal",
+  "date": "1986-06-03",
+  "time": "18:20",
+  "offset": 2,
+  "zone": "Europe/Madrid",
+  "rating": "AA",
+  "source": "https://www.astro.com/astro-databank/Nadal%2C_Rafael",
+  "note": "西班牙夏令时。Cyklos 与 Faustino Rodriguez 引出生证。本人电视访问曾说 19:00，应另做剔除或换时敏感性检验。"
+ },
+ {
+  "atp_id": "104871",
+  "name": "Jeremy Chardy",
+  "date": "1987-02-12",
+  "time": "03:50",
+  "offset": 1,
+  "zone": "Europe/Paris",
+  "rating": "AA",
+  "source": "https://www.astro.com/astro-databank/Chardy%2C_J%C3%A9r%C3%A9my",
+  "note": "法国标准时。Paddy de Jabrun 引出生证。"
+ },
+ {
+  "atp_id": "104918",
+  "name": "Andy Murray",
+  "date": "1987-05-15",
+  "time": "14:10",
+  "offset": 1,
+  "zone": "Europe/London",
+  "rating": "AA",
+  "source": "https://www.astro.com/astro-databank/Murray%2C_Andy",
+  "note": "英国夏令时。经 Paddy de Jabrun、Frank Clifford 转引 Caroline Gerard 所引出生证，非直接查验原件。"
+ }
+]
