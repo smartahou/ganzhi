@@ -26,7 +26,7 @@ def forecast(panel, readings):
         p,t = tuple(q["pillars"]),q["ask"]
         if p in seen:
             raise ValueError("与既有案例或本轮重复")
-        calendar_example(p)
+        calendar_example(q["pillars"])
         seen.add(p)
         if a["first"] not in fq.CODES or not all(a[k].strip() for k in
                 ("reason","alternative","question","withdraw")):
