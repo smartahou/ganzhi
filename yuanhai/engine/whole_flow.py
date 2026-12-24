@@ -1,6 +1,6 @@
 """R50 复试。检验顺势与调候何时反向，冻结的主线只用于对照。"""
 from . import canggan, continuity, experimental_r50 as trial, relations as rel
-from . import season_constraint, transmission
+from . import flow_destination, season_constraint, transmission
 
 
 def _roots(branch):
@@ -75,4 +75,5 @@ def present(pillars, dayun=None, year=None):
     report["关系维持"] = continuity.assess(pillars, dayun, year)
     report["成方与月令"] = season_constraint.inspect(pillars)
     report["分项传递"] = transmission.assess(pillars, dayun, year)
+    report["源流与落点"] = flow_destination.report(pillars, dayun, year)
     return report

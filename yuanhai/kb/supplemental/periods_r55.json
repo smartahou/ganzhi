@@ -1,0 +1,143 @@
+[
+ {
+  "id": "R55-01",
+  "better": "later",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#二十八、岁运",
+  "evidence": "任注记戊午、己未时期经商亏损万金而避走他乡，转庚申、辛酉后经商获厚利。",
+  "caveat": "两侧各合述两运，取交界两柱。只能对照两段经营结果。",
+  "earlyGroup": [
+   "戊午",
+   "己未"
+  ],
+  "lateGroup": [
+   "庚申",
+   "辛酉"
+  ]
+ },
+ {
+  "id": "R55-02",
+  "better": "earlier",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#十七、衰旺",
+  "evidence": "任注称辛巳、庚辰时从无资本积累至数万，至己卯受火灾损失一万以上。",
+  "caveat": "前段两运合述，取末柱。后段火灾损失不等于整个十年的财务净额。",
+  "earlyGroup": [
+   "辛巳",
+   "庚辰"
+  ],
+  "lateGroup": [
+   "己卯"
+  ]
+ },
+ {
+  "id": "R55-03",
+  "better": "earlier",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#二十三、清气",
+  "evidence": "任注在辛酉、庚申两运记家产丰裕，后交己未则因火灾大损。",
+  "caveat": "前段两运合述，取末柱。只核家业条文。",
+  "earlyGroup": [
+   "辛酉",
+   "庚申"
+  ],
+  "lateGroup": [
+   "己未"
+  ]
+ },
+ {
+  "id": "R55-04",
+  "better": "later",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#十二、八格",
+  "evidence": "任注连述丁卯、丙寅期间屡遭火灾，家产耗尽。转乙丑后生意有利润，家计重新恢复。",
+  "caveat": "前段两运合述，取末柱。未将损失单独归于丙寅。",
+  "earlyGroup": [
+   "丁卯",
+   "丙寅"
+  ],
+  "lateGroup": [
+   "乙丑"
+  ]
+ },
+ {
+  "id": "R55-05",
+  "better": "earlier",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#二十二、伤官",
+  "evidence": "任注记丁巳、丙辰间官至州牧，到乙卯则丢官返乡。",
+  "caveat": "前段两运合述，取末柱。州牧到任年份未给。",
+  "earlyGroup": [
+   "丁巳",
+   "丙辰"
+  ],
+  "lateGroup": [
+   "乙卯"
+  ]
+ },
+ {
+  "id": "R55-06",
+  "better": "earlier",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#九、奋郁",
+  "evidence": "任注称己卯已能在仕途上得意，庚辰、辛巳期间却仕进不顺，未得显职。",
+  "caveat": "后段两运合述，取首柱。后段只见升迁遇阻，不能解释为降职。",
+  "earlyGroup": [
+   "己卯"
+  ],
+  "lateGroup": [
+   "庚辰",
+   "辛巳"
+  ]
+ },
+ {
+  "id": "R55-07",
+  "better": "earlier",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#十七、衰旺",
+  "evidence": "任注把壬子、辛亥两运的经商利润合计数万，交庚戌则财产受损。",
+  "caveat": "前段两运合述，取末柱。不将累计利润全归辛亥。",
+  "earlyGroup": [
+   "壬子",
+   "辛亥"
+  ],
+  "lateGroup": [
+   "庚戌"
+  ]
+ },
+ {
+  "id": "R55-08",
+  "better": "later",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#十七、衰旺",
+  "evidence": "任注称辛卯、庚寅期间家产难保，至己丑外出经商，以钱银充足形容所得。",
+  "caveat": "前段两运合述，取末柱。祖产与个人经营口径不同，只比较家计处境。",
+  "earlyGroup": [
+   "辛卯",
+   "庚寅"
+  ],
+  "lateGroup": [
+   "己丑"
+  ]
+ },
+ {
+  "id": "R55-09",
+  "better": "later",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#三十四、坎离",
+  "evidence": "任注称丁未运中戊午年沦为乞者，过戊申转机，至己酉得财数万，成立家室。",
+  "caveat": "两运均单列。早段为其间一年的事件，未计算整运均值。两运不相邻。",
+  "earlyGroup": [
+   "丁未"
+  ],
+  "lateGroup": [
+   "己酉"
+  ]
+ },
+ {
+  "id": "R55-10",
+  "better": "later",
+  "source": "https://zh.wikisource.org/zh-hans/滴天髓阐微#十一、方局",
+  "evidence": "任注明言庚辰、辛巳两运仕途不顺，后来壬午、癸未两运从县令向上升迁。",
+  "caveat": "两侧各合述两运，取交界两柱。具体升迁落在哪一步不明。",
+  "earlyGroup": [
+   "庚辰",
+   "辛巳"
+  ],
+  "lateGroup": [
+   "壬午",
+   "癸未"
+  ]
+ }
+]

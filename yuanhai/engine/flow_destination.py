@@ -10,7 +10,7 @@ CLASHES = {frozenset(pair) for pair in heju.LIUCHONG}
 VARIANTS = ("分根", "共根", "只取本气", "藏即用", "冲去旧支", "月令起")
 GOALS = ("留", "续", "达")
 LABELS = ("比劫", "食伤", "财", "官杀", "印")
-PLACES = "年月日时运岁"
+PLACES = "年月日时"
 
 
 def _walk(first, length):
@@ -39,9 +39,8 @@ def _board(p, extra, mode):
 
 def _witnesses(board, path, shared):
     # 返回所有可用的支位集合及其一条指派。相同集合的不同指派不重复计票。
-    # 首环必须为原局支本气，运不能独自充当源头。
     choices = {0: ()}
-    for j, element in enumerate(path):
+    for element in path:
         nxt = {}
         for i, available in enumerate(board):
             if element not in available:
@@ -57,6 +56,7 @@ def _witnesses(board, path, shared):
 
 
 def _matches(p, board, path, mode):
+    # 首环必须为原局支本气，运不能独自充当源头。
     # 先固定起点，再分配其余节点，防止同一集合的另一指派隐藏合法源头。
     out = {}
     for i, gz in enumerate(p):
@@ -138,14 +138,22 @@ def assess(pillars, dayun=None, year=None, mode="分根"):
     p, extra = _prepare(pillars, dayun, year, mode)
     paths, rank = _locked(p, mode)
     natal, added = _board(p, (), mode), _board(p, extra, mode)
+    places = PLACES + ("运" if dayun else "") + ("岁" if year else "")
     rows = []
     for path in paths:
         witnesses = _matches(p, natal, path, mode)
         example = min(witnesses.values())
+        required = [PLACES[i]+p[i][1] for i in range(4)
+                    if all(mask & (1 << i) for mask in witnesses)]
+        onward = _walk(path[0], len(path)+1) if len(path)<5 else None
+        nxt = _matches(p, added, onward, mode) if onward else {}
         base = _measure(p, natal, path, mode)
         now = _measure(p, added, path, mode) if extra else dict((k,list(v)) for k,v in base.items())
         rows.append({"路径": path, "作用顺序": _label(p, path),
                      "示例根位": [PLACES[i]+p[i][1] for i in example],
+                     "原局不可缺支": required,
+                     "续行示例": {"路径": onward, "示例根位": [
+                         places[i]+(p+extra)[i][1] for i in min(nxt.values())]} if nxt else None,
                      "根位集合数": len(witnesses), "原局": base, "加入后": now,
                      "原位变化": "中断" if not now["达"][0] else
                                "多走一环" if now["续"][0] else "仍止原处"})
@@ -172,3 +180,52 @@ def compare(pillars, a, b, mode="分根"):
         sign = _consensus(_compare(r["甲"][goal], r["乙"][goal]) for r in rows)
         choice[goal] = {1: a, -1: b, 0: "弃"}[sign]
     return {"两运": [a, b], "假说": mode, "逐路": rows, "取": choice}
+
+
+def assignments(pillars, luck, path):
+    """另算有序指派数。揭评后诊断，不回填封存。只按分根假说。"""
+    from itertools import permutations
+    p, extra = _prepare(pillars, luck, None, "分根")
+    if not luck or path not in _locked(p, "分根")[0]:
+        raise ValueError("需给定运柱及分根法的一条原局路径")
+    board = _board(p, extra, "分根")
+    places = PLACES+"运"
+    matches = []
+    for seq in permutations(range(len(board)), len(path)):
+        if seq[0] == 4 or rel.ELEM_OF_ZHI[p[seq[0]][1]] != path[0]:
+            continue
+        if all(e in board[i] for e,i in zip(path, seq)):
+            matches.append("".join(places[i] for i in seq))
+    return matches
+
+
+def diagnose_tie(pillars, a, b):
+    """仅当两端都能收住，且每条路线的留向量完全相同时，试用可替代的分工数破同分。"""
+    p = tuple(pillars)
+    pair = compare(p, a, b)
+    rows = pair["逐路"]
+    if not all(r["甲"]["留"] == r["乙"]["留"] and r["甲"]["留"][0] for r in rows):
+        return {"试取": "弃", "逐路": [], "适用": False}
+    out, signs = [], []
+    for r in rows:
+        left, right = (assignments(p, d, r["路径"]) for d in (a, b))
+        out.append({"路径": r["路径"], "甲指派": left, "乙指派": right})
+        signs.append(_compare(len(left), len(right)))
+    return {"试取": {1:a, -1:b, 0:"弃"}[_consensus(signs)], "逐路": out, "适用": True}
+
+
+def report(pillars, dayun=None, year=None):
+    """整盘报告保留假说分歧。原局有多条候选时不取第一条当结论。"""
+    p = tuple(pillars)
+    base = assess(p, dayun, year)
+    alt = assess(p, dayun, year, "月令起")
+    paths = [r["路径"] for r in base["候选"]]
+    seasonal = [r["路径"] for r in alt["候选"]]
+    base["若从月令出发"] = {"路径": seasonal, "较原局": alt["较原局"]}
+    base["分歧"] = (["原局路径并列"] if len(paths)>1 else [])
+    if paths != seasonal:
+        base["分歧"].append("从月令出发会改变候选")
+    if any(r["续行示例"] for r in base["候选"]):
+        base["分歧"].append("若要保住原来的落点，续行会泄出。若要引向下一环，同一变化会打通出口。")
+    base["边界"] = "实验层。未取定用神。运岁共同加入，未把大运已有变化单归给流年。"
+    return base
