@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
+from yuanhai.engine.liang_basics import liang_basics
 from yuanhai.engine.practice_structure import age_overlap, lu_trace
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,10 +67,14 @@ def find(terms):
         return all(t in compact for t in needles)
 
     topics = []
-    for section in GUIDE.read_text("utf8").split("\n## ")[1:]:
-        if matches(section):
-            title, body = section.split("\n", 1)
-            topics.append({"主题": title, "摘要": body.strip().splitlines()[0], "文件": "kb/practice.md"})
+    for path in [GUIDE, *sorted((KB/"studies").glob("*.md"))]:
+        book, *sections = path.read_text("utf8").split("\n## ")
+        heading = book.splitlines()[0].lstrip("# ")
+        for section in sections:
+            if matches(heading + "\n" + section):
+                title, body = section.split("\n", 1)
+                topics.append({"主题": title, "摘要": body.strip().splitlines()[0],
+                               "文件": path.relative_to(ROOT).as_posix()})
     hits = []
     for item in cases():
         if matches(json.dumps(item, ensure_ascii=False)):
@@ -94,6 +99,8 @@ def main(argv=None):
     cmds.add_parser("find", help="全文检索主题和摘记").add_argument("terms", nargs="+")
     cmds.add_parser("show", help="查阅一条完整摘记").add_argument("identifier")
     cmds.add_parser("overlap", help="列出同四柱的摘记，供复核来源")
+    cmds.add_parser("liang", help="据梁氏《子平基础概要》并查取格与强弱依据").add_argument(
+        "pillars", nargs=4, metavar="柱")
     lu = cmds.add_parser("lu", help="从日干循禄并分别查运岁")
     lu.add_argument("pillars", nargs=4, metavar="柱")
     lu.add_argument("--luck", help="大运干支")
@@ -106,7 +113,9 @@ def main(argv=None):
     ages.add_argument("minor", help="小运的干、支或整柱")
     a = parser.parse_args(argv)
     try:
-        if a.cmd == "lu":
+        if a.cmd == "liang":
+            result = liang_basics(a.pillars)
+        elif a.cmd == "lu":
             result = lu_trace(a.pillars, a.luck, a.year)
         elif a.cmd == "ages":
             result = age_overlap(a.birth_year, a.birth_hour, a.gender, a.annual, a.minor)
