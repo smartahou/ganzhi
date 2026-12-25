@@ -10,6 +10,14 @@
 
 **研究索引更新：2026-12-10（Codex 第72批、Claude r18、DeepSeek 动态最小状态研究）。** 主库版本仍为 v0.8.0，候选理论版本仍为 v0.2；本次为文档更新，不改变数据版本或冻结实验。
 
+## 开源许可 · License
+
+本项目的原创程序代码（含网页、工具脚本和测试代码）及配套软件使用说明采用 [MIT 许可证](LICENSE)。使用、修改、分发或商用时，请在软件副本或实质性部分中保留原版权声明和许可声明。
+
+数据集（如 `events.sample.json` 和 `datasets/`）、古籍原文与影印件、研究报告及其他非软件材料不在上述 MIT 授权范围内。复用时请核对各文件的来源和许可。第三方代码及素材沿用原有许可，已属公有领域的内容不受本声明限制。
+
+The [MIT License](LICENSE) covers original project code and accompanying software documentation. It excludes datasets, historical texts, scans, research papers and other non-software materials. Third-party materials retain their own terms. Public-domain materials remain in the public domain.
+
 ## 项目入口
 
 | 入口 | 用途 |
