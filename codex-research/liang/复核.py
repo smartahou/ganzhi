@@ -75,6 +75,37 @@ def check_data():
     assert result('select count(distinct id) from month_source')==(300,)
     assert result('select count(second_read),sum(first_read<>second_read) from monthly')==(300,19)
     assert result("select count(*),sum(first_read='损') from monthly where excluded='' and first_read=second_read and ur!=''")==(16,11)
+    assert result("select count(*) from reading_scope")== (14,)
+    assert result("select count(distinct topic) from scope_ref")== (14,)
+    assert result("select count(*) from monthly a join monthly b on a.chart=b.chart and b.seq=a.seq+60 where a.n<>b.n or a.month<>b.month or a.pillars<>b.pillars")== (0,)
+    for condition,expected in [
+        ('1',(120,44)),('luck_a=luck_b',(67,31)),
+        ("luck_a=luck_b and excluded_a='' and excluded_b=''",(42,21)),
+        ('kept',(39,21)),('kept and tag_equal',(33,18)),
+        ("kept and chart='X1'",(5,4)),("kept and chart='X2'",(34,17)),
+        ("kept and not ((chart='X1' and year_a='壬申') or (chart='X2' and year_a='乙巳'))",(30,14))]:
+        assert result('select count(*),sum(label_equal) from month_repeat where '+condition)==expected
+    assert result("select count(*) from month_repeat where kept and tag_equal and year_tag_a<>''")== (0,)
+    repeated=set()
+    for case in obj('月批样本.json')['charts']:
+        years=case['years']
+        for a,b in zip(years,years[5:]):
+            for n,(x,y) in enumerate(zip(a['months'],b['months'],strict=True),1):
+                luck=lambda t:t['luck'][n-1]if isinstance(t['luck'],list)else t['luck']
+                ok=lambda t,r:not any(i<=n<=j for i,j in t['groups']) and not r.get('issue') and r['first']!='录' and r['first']==r['repeat']
+                kept=luck(a)==luck(b)and ok(a,x)and ok(b,y)
+                repeated.add((case['id'],n,a['year'],b['year'],x['first'],y['first'],int(kept)))
+    assert repeated==set(db.execute('select chart,n,year_a,year_b,label_a,label_b,kept from month_repeat'))
+    counts=Counter(db.execute('select label_a,label_b from month_repeat where kept'))
+    assert [[counts[x,y] for y in '进守损兼']for x in '进守损兼']==[[11,2,2,1],[4,3,3,0],[1,1,7,1],[1,2,0,0]]
+    sql=re.search(r'```sql\n(.+?)```',read('从冲合到人事.md'),re.S).group(1)
+    assert len(db.execute(sql).fetchall())==3
+    for ref in ['M279','M280','X345','X348','X349','F62','F63','F71']:
+        history=[r for r in d['changes']if r['id']==ref]
+        assert history[-1]['after']==p[ref]['text'] and history[-1]['after']!=history[-1]['before']
+        for prior,later in zip(history,history[1:]):assert prior['after']==later['before']
+        assert any(r['body']==p[ref]['text']and ref in r['refs']for r in rows)
+    print('14 组书证、120 对同月、39 对主比较与八条校订核对通过。')
     for item,ref,pg in db.execute('select id,ref,print_pages from monthly'):
         sources={k for k, in db.execute('select ref from month_source where id=?',(item,))}
         assert ref in sources
@@ -101,7 +132,7 @@ def check_data():
 def rebuild():
     with tempfile.TemporaryDirectory(prefix='liang-rebuild-')as tmp:
         path=Path(tmp)
-        for f in ['月批复验.md','月批检验约定.md','月批样本.json','months.js','月批实验.js','总库.json','模型测试.js','model.js','模型测试结果.json','构建.py','同式隔离.py','复核报告.md','研读与建模规范.md']:
+        for f in ['取象证据.csv','从冲合到人事.md','月批复验.md','月批检验约定.md','月批样本.json','months.js','月批实验.js','总库.json','模型测试.js','model.js','模型测试结果.json','构建.py','同式隔离.py','复核报告.md','研读与建模规范.md']:
             shutil.copyfile(root/f,path/f)
         subprocess.run([sys.executable,str(path/'构建.py')],cwd=path,check=True,stdout=subprocess.PIPE)
         db=sqlite3.connect((root/'研读总库.sqlite').as_uri()+'?mode=ro',uri=True)

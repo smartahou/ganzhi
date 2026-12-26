@@ -155,6 +155,34 @@ push('monthly',[[r['id'],i,*[r.get(k) for k in 'chart pillars year luck n month 
 push('month_source',[(r['id'],ref) for r in monthly['rows']for ref in r['refs']])
 push('month_focus',[[*[r[k]for k in 'year luck n month head ur yr selected missing'.split()],
   ' '.join(r['matchU']),' '.join(r['matchY']),r['triple'],r['note'],r['ref'],r['page']]for r in monthly['focus']])
+# 同造相隔五年的两个月按月序对齐。原样保留因换运、合批等原因未进入主比较的配对。
+con.executescript('''
+CREATE TABLE reading_scope(topic TEXT PRIMARY KEY, print_pages, given_info, assumptions, reading, boundary, followup);
+CREATE TABLE scope_ref(topic TEXT REFERENCES reading_scope(topic), ref TEXT REFERENCES page(ref), PRIMARY KEY(topic,ref));
+CREATE VIEW month_repeat AS
+WITH pairs AS (
+ SELECT a.seq, a.chart, a.n, a.month, a.year year_a, b.year year_b, a.luck luck_a, b.luck luck_b,
+        a.yr year_tag_a, b.yr year_tag_b, a.ur luck_tag_a, b.ur luck_tag_b,
+        a.first_read label_a, b.first_read label_b, a.second_read repeat_a, b.second_read repeat_b,
+        a.gist text_a, b.gist text_b, a.ref ref_a, b.ref ref_b,
+        a.print_pages print_a, b.print_pages print_b, a.excluded excluded_a, b.excluded excluded_b,
+        a.first_read=b.first_read label_equal, a.yr=b.yr tag_equal,
+        CASE WHEN a.luck<>b.luck THEN '大运不同'
+             WHEN a.excluded<>'' OR b.excluded<>'' THEN '合批、录或疑栏'
+             WHEN a.first_read IS NOT a.second_read OR b.first_read IS NOT b.second_read THEN '复读分歧'
+             ELSE '' END reason
+ FROM monthly a JOIN monthly b ON a.chart=b.chart AND b.seq=a.seq+60
+)
+SELECT *, reason='' kept FROM pairs;
+''')
+with (root/'取象证据.csv').open(encoding='utf-8-sig',newline='')as f:
+ notes=list(csv.reader(f))[1:]
+push('reading_scope',[[v[0],*v[2:]]for v in notes])
+push('scope_ref',[(v[0],ref)for v in notes for ref in v[1].split()])
+head='顺序 命例 月序 月柱 前次流年 后次流年 前次大运 后次大运 前岁月 后岁月 前运月 后运月 前次初读 后次初读 前次复读 后次复读 前次意译 后次意译 前次位置 后次位置 前次印页 后次印页 前次疑项 后次疑项 两次同类 岁月三项相同 首项剔除原因 主比较'.split()
+pairs=con.execute('SELECT * FROM month_repeat ORDER BY seq')
+assert len(pairs.description)==len(head)
+outcsv('五年同月',head,pairs)
 con.commit();con.close()
 db.replace(root/'研读总库.sqlite')
 
@@ -225,3 +253,5 @@ formatdoc('同式隔离','复核报告')
 
 formatdoc('月批复验','月批检验约定')
 formatdoc('月批检验约定','月批复验')
+
+formatdoc('从冲合到人事','月批复验')
