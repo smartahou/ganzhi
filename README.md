@@ -25,6 +25,7 @@ The [MIT License](LICENSE) covers original project code and accompanying softwar
 | [历史事件视图](index.html) | 事件筛选、干支统计、详情、个人评分 |
 | [六十甲子圆盘](dial.html) | 年代与年干支的交互式探索 |
 | [研究工作台](research.html) | 知识图谱、候选理论、推演及研究成果 |
+| [梁湘润六册研读库](codex-research/liang/README.md) | 六册合读、命式复算、对表实验与跨册验证，原书仅在本机查阅 |
 | [研究报告索引](codex-research/README.md) | 按研究批次进入报告、复算与证据 |
 | [术数学核心理论知识库](codex-research/术数学核心理论知识库.json) | 机器可读的理论与规则知识 |
 | [候选理论 v0.2](codex-research/65-术数学候选理论v0.2.md) | 当前研究假说与适用边界 |

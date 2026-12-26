@@ -1,0 +1,81 @@
+{
+  "checks": {
+    "phase60": 60,
+    "month": 120,
+    "hour": 120,
+    "god": 100,
+    "monthSeries": 24,
+    "double": 30,
+    "directed": 3600,
+    "charts": 673,
+    "missing": 48,
+    "holdout": 1107,
+    "examples": 49,
+    "controls": 21
+  },
+  "controls": {
+    "J60 亥中甲不能替乙": true,
+    "J30 原有寅午戌": true,
+    "J208 暗午不作实支": true,
+    "A144 夹寅仍列虚位": true,
+    "A236 申酉戌": true,
+    "A325 运月双合": true,
+    "B235 双合两组": true,
+    "B348 拱支不入实局": true,
+    "M226 拒绝错误合并": true,
+    "M228 干支各有对象": true,
+    "M274 识别冲出生年": true,
+    "X319 月运同途且冲流年": true,
+    "F139 与B235同式另加运": true,
+    "F140 午支同时参与两组": true,
+    "F180 卯申非六合": true,
+    "F123 与提要各有疑点": true,
+    "B356 卯申旁注不改六合": true,
+    "通常月运在前，特殊岁月另列": true,
+    "X348 M231 同岁月异局运": true,
+    "X341 兼看乙巳时巳午未合看齐": true,
+    "不接受缺柱或非法输入": true
+  },
+  "mismatches": [
+    [
+      "M230",
+      "己巳",
+      "乙巳"
+    ]
+  ],
+  "experiments": {
+    "scored": {
+      "命中": 1011,
+      "弃答": 89,
+      "未中": 96,
+      "不参评": 122
+    },
+    "narrow": {
+      "不参评": 961,
+      "命中": 302,
+      "未中": 55
+    },
+    "all": {
+      "n": 1318,
+      "base": 1099,
+      "peer": 1011,
+      "strict": 302
+    },
+    "刑": {
+      "n": 357,
+      "base": 217,
+      "peer": 282,
+      "strict": 302
+    },
+    "compare": {
+      "n": 1107,
+      "base": 936,
+      "peer": 1011,
+      "strict": 281
+    },
+    "flags": 77,
+    "gain": 97,
+    "lost": 12,
+    "shared": 15
+  }
+}

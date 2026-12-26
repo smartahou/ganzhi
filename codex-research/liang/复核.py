@@ -1,0 +1,93 @@
+"""在临时目录干净重建并比对公开成果，不访问私人书架。"""
+from pathlib import Path
+from urllib.parse import unquote
+import csv, json, re, shutil, sqlite3, subprocess, sys, tempfile
+from collections import Counter
+if not __debug__:raise RuntimeError('请保留断言')
+root=Path(__file__).resolve().parent
+def read(n):return (root/n).read_text('utf-8-sig')
+def obj(n):return json.loads(read(n))
+def approved():
+    return {s[1:] for s in read('.gitignore').splitlines()if s.startswith('!')}
+def privacy():
+    allowed=approved()
+    if (root.parent.parent/'.git').exists():
+        git=subprocess.run(['git','ls-files','-z','--','.'],cwd=root,check=True,stdout=subprocess.PIPE)
+        tracked=set(git.stdout.decode('utf-8').strip('\0').split('\0'))-{''}
+        assert not tracked-allowed,('非清单文件',tracked-allowed)
+    for f in allowed:
+        assert not (root/f).is_symlink() and (root/f).is_file(),f
+        assert not re.search(r'\.(?:pdf|epub|png|jpg|webp|tiff?|zip|7z|rar|txt)$',f,re.I),f
+        if f=='研读总库.sqlite':continue
+        text=read(f)
+        forbidden=r'(?i)(?:\b[a-z]:[\\/]|file:/{3}[A-Z]:|data[:]image/|;base64[,]|%PDF-\d|/[U]sers/|/[h]ome/|[\w）)]\.(?:pdf|epub|jpe?g|png)\b)'
+        assert not re.search(forbidden,text),('需检查文件路径或媒体',f)
+        assert not re.search(r'[A-Za-z0-9+/]{1024,}',text),('异常载荷',f)
+    print('文件范围及路径检查通过。核验清单不包含本机入口。',flush=True)
+def check_data():
+    d=obj('总库.json');p=d['pages'];rows=d['entries'];meta=d['summary']
+    assert d['edition']=='research'
+    def fields(v):
+        if type(v)==dict:
+            for k,u in v.items():
+                assert k not in {'image','lines','quote','quotes','raw_json','ocr','pdfPath','localPath','file','rawText','base64','blind','proof','anchor'},k
+                fields(u)
+        elif type(v)==list:
+            for u in v:fields(u)
+    fields(d)
+    assert len({t['id']for t in rows})==len(rows)==meta['total']
+    assert len(p)==meta['positions']
+    scans={s['id']:s for s in d['scans']}
+    assert len(scans)==meta['physical'] and set(scans)=={v['scan'] for v in p.values()}
+    for key,src in d['sources'].items():
+        assert {v['pdf'] for v in scans.values() if v['k']==key}==set(range(1,src['count']+1))
+    for v in scans.values():
+        assert v['id']==v['k']+'@'+str(v['pdf']) and v['mae']<8 and (v['corr'] is None or v['corr']>.70)
+    for i,t in p.items():assert t['id']==i and t['url']=='index.html#read/'+i
+    for v in rows+d['themes']+list(d['examples'].values()):
+        assert v['refs']and all(r in p for r in v['refs']),v
+    assert len(d['checks'])==len({r['id']for r in d['checks']})==meta['inspect']
+    assert len(set(r['id']for r in d['changes']))==meta['corrections']
+    assert all(t['id']in p for t in d['changes']+d['checks'])
+    assert Counter(t['state']for t in d['table'])==meta['table']
+    for v in d['table']:
+        for f,i in [('rect','id'),('rect2','other')]:
+            s=scans[p[v[i]]['scan']]
+            x,y,X,Y=v[f];assert 0<=x<X<=s['w']and 0<=y<Y<=s['h']
+    db=sqlite3.connect((root/'研读总库.sqlite').as_uri()+'?mode=ro',uri=True)
+    assert db.execute('PRAGMA integrity_check').fetchone()==('ok',)
+    assert not db.execute('PRAGMA foreign_key_check').fetchall()
+    assert db.execute('select count(*) from origin').fetchone()[0]==meta['cards']
+    assert db.execute('select count(*) from trace').fetchone()[0]==sum(len(v['refs']) for v in rows)
+    assert db.execute('select count(*) from theme').fetchone()[0]==len(d['themes'])
+    for sql in re.search(r'```sql\n(.+?)```',read('研读与建模规范.md'),re.S).group(1).split(';'):
+        if sql.strip():assert db.execute(sql).fetchall(),sql
+    db.close()
+    for name in approved():
+        if not name.endswith(('.html','.md')):continue
+        text=read(name)
+        links=re.findall('href="([^"]+)"',text) if name.endswith('.html')else re.findall(r'\]\(([^)]+)\)',text)
+        for v in links:
+            file,_,anchor=unquote(v).partition('#')
+            if file:assert file in approved(),(name,v)
+            if anchor.startswith(('search/','read/')) and re.fullmatch('[A-Z][0-9]+',anchor.split('/')[1]):
+                assert anchor.split('/')[1]in p,(name,v)
+            if anchor.startswith('lab/'):assert anchor[4:]in d['examples'],(name,v)
+    print(len(rows),'条知识记录，',len(d['themes']),'条专题，',len(p),'个位置，引用、坐标、报告和数据库校验通过。',flush=True)
+def rebuild():
+    with tempfile.TemporaryDirectory(prefix='liang-rebuild-')as tmp:
+        path=Path(tmp)
+        for f in ['总库.json','模型测试.js','model.js','模型测试结果.json','构建.py','同式隔离.py','复核报告.md','研读与建模规范.md']:
+            shutil.copyfile(root/f,path/f)
+        subprocess.run([sys.executable,str(path/'构建.py')],cwd=path,check=True,stdout=subprocess.PIPE)
+        db=sqlite3.connect((root/'研读总库.sqlite').as_uri()+'?mode=ro',uri=True)
+        new=sqlite3.connect(path/'研读总库.sqlite')
+        assert list(db.iterdump())==list(new.iterdump()),'SQLite 重建不一致'
+        db.close();new.close()
+        for f in path.iterdir():
+            if f.suffix=='.sqlite' or f.is_dir():continue
+            assert f.read_bytes()==(root/f.name).read_bytes(),f.name
+        with (path/'同式隔离.csv').open(encoding='utf-8-sig',newline='')as f:folds=list(csv.reader(f))[1:]
+        assert len(folds)==637 and sum(int(v[-2])for v in folds)==429 and sum(int(v[-1])for v in folds)==572
+        print('干净重建与发布文件一致。60 组月序、双向关系、留表实验、49 组例及同式隔离回归通过。')
+if __name__=='__main__':privacy();check_data();rebuild()
