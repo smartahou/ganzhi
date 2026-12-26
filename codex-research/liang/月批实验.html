@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐月对读 · 梁湘润六册研读库</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#months{max-width:1110px;padding-bottom:12px}
+.bar{gap:26px}
+#months .lead{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#months .lead p{margin-bottom:0}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.controls label{display:flex;gap:8px;align-items:center;color:var(--gray);font-size:14px}
+.panel{padding:26px;margin-bottom:18px}
+.triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0}
+.case{position:relative;padding:23px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.case h2{font:600 25px/1.5 var(--serif);margin:9px 0}
+.case .mline{padding:16px 0;border-top:1px solid var(--line)}
+.case .mline strong{font-size:17px;line-height:2}
+.case .fall{font-size:14px;color:var(--gray);margin-top:8px}
+.case .point{background:var(--pale);padding:10px 14px;border-radius:7px;margin-top:8px}
+.case small{display:block}
+.case .mline:last-child{padding-bottom:0}
+.matrix{display:grid;grid-template-columns:1.2fr repeat(3,2fr);gap:7px;align-items:stretch;margin-top:20px}
+.matrix .cap{text-align:center;font-size:14px;color:var(--gray);line-height:1.4;padding:5px 0}
+.matrix a,.matrix .day{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:7px;padding:11px 4px;line-height:1.6;text-align:center}
+.matrix a{background:var(--pale);border:1px solid transparent}
+.matrix a[data-loss]{background:var(--warm);color:var(--clay)}
+.matrix a:hover{border-color:currentColor}
+.matrix span,.day small{font-size:13px}
+.helptext{font-size:14px;color:var(--gray);margin:12px 0 0}
+#months .table{margin:16px 0}
+#months th,#months td{white-space:normal;text-align:left;padding:13px 14px}
+#months table{min-width:610px;width:100%;font-size:14px}
+#months .findings{min-width:720px}
+#months .findings td:last-child{width:36%}
+#months tr.target td{background:var(--pale)}
+#months .mark{color:var(--clay);font-weight:bold}
+meter{display:block;width:100%;height:10px;accent-color:var(--deep)}
+#months .track{display:flex;flex-wrap:wrap;gap:7px}
+#months .track span{background:var(--pale);color:var(--deep);border-radius:6px;padding:9px 13px}
+#months small{font-size:13px}
+#months p{max-width:58em}
+.filterline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#months .compact{min-width:0;table-layout:fixed}
+#months .compact th:first-child{width:25%}
+#months .case .fall small{display:inline}
+#months .case .fall{line-height:2}
+#months .case .mline small{margin-bottom:5px}
+#months button:disabled{opacity:.5;cursor:default}
+#months .compact td,#months .compact th{padding:9px 10px}
+@media(max-width:920px){.triptych{gap:8px}.case{padding:16px}.case h2{font-size:21px}.panel{padding:18px}.bar{gap:11px}}
+@media(max-width:760px){
+ .triptych{grid-template-columns:1fr;gap:13px}
+ #months .panel{padding:15px}
+ .matrix{grid-template-columns:48px repeat(3,minmax(0,1fr));gap:4px;margin-left:-6px;margin-right:-6px}
+ .matrix .day small{font-size:11px}
+ .matrix b,.matrix .cap,.matrix .day{font-size:12px}
+ .matrix span{font-size:11px}
+ .matrix a{padding:9px 2px}
+ #months .stack{min-width:0;display:block}
+ #months .stack thead{display:none}
+ #months .stack tbody,#months .stack tr{display:block}
+ #months .stack tr{padding:10px 0;border-bottom:1px solid var(--line)}
+ #months .stack tr:last-child{border:0}
+ #months .stack td,#months .stack td:last-child{display:flex;width:100%;border:0;padding:4px;align-items:flex-start;gap:6px}
+ #months .stack td::before{content:attr(data-k);flex:0 0 62px;font-size:12px;color:var(--gray);padding:3px 0}
+ #months .stack td div{flex:1}
+ .controls label{font-size:13px}
+ .controls select{padding:8px}
+ #months .compact td,#months .compact th{padding:8px 3px;font-size:13px}
+}
+</style></head>
+<body><header><div class="shell bar">
+<a class="brand" href="index.html" id="back"><span>六</span>梁湘润研读库</a>
+<nav aria-label="月批研究"><a href="#compare">对读</a><a href="#browse">逐月表</a><a href="#focus">法典选月</a><a href="#targets">回查条件</a></nav>
+<button class="theme" aria-label="切换明暗主题">◐</button>
+</div></header>
+<main id="months" class="shell"></main>
+<footer class="shell"><a href="月批复验.html">完整复验报告</a>　·　<a href="月批检验约定.html">检验约定</a>　·　<a href="月批对照.csv" download>逐月表 ↓</a>　·　<a href="法典选月.csv" download>选月表 ↓</a><p>书中判断仅作文献研究。每处页码均可回到总库，原书与影像仅留在本机。</p></footer>
+<script src="月批结果.js"></script><script src="月批对读.js"></script>
+</body></html>

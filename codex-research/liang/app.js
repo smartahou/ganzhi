@@ -11,6 +11,7 @@ function ref(i){
 }
 const viewImage=(i,label)=>localLink(localShelf?.pages[i].image,label,'mini')
 const startPage={J:'J8',A:'A025',B:'B006',M:'M1',X:'X8',F:'F3',G:'G3',W:'W1',Y:'Y8'}
+const monthly=(hash='compare')=>'月批实验.html'+(localShelf?'?shelf=1':'')+'#'+hash
 function showReading(id){
  if(!Object.hasOwn(P,id))id='J8'
  const entry=P[id],k=id[0],source=k==='V'?'M':k,group=Object.keys(P).filter(i=>i[0]===k),at=group.indexOf(id)
@@ -21,8 +22,10 @@ function showReading(id){
  ${at?link(go('read',group[at-1]),'上一页'):''}${at+1<group.length?link(go('read',group[at+1]),'下一页'):''}</div>`
  const other=localShelf?.pages[id]
  const from=D.examples[id]?link(go('lab',id),'用本例复算','btn solid'):''
+ const monthRoute=/^(F|G)180$/.test(id)?'focus':/^(X30[3-8]|X34[1-9]|X350|M2(2[789]|3[01]|8[4-9]))$/.test(id)?'browse/'+id:''
  const txt=entry.text||related.find(r=>r.kind==='摘记')?.body
  let action=localShelf?localLink(other.url,'打开原册 ↗')+localLink(other.image,'查看整图 ↗'):''
+ if(monthRoute)action+=link(monthly(monthRoute),'查看本页逐月对照')
  const r=related.filter(row=>!txt||row.body!==txt||(row.limit&&row.limit!==entry.note))
  return `<div class="gap">${nav}</div><section class="card"><div class="row"><span class="eyebrow">${id}　／　${D.names[source]}</span><small>${entry.kind}　${entry.scan}　${e(entry.mark)} ${e(String(entry.mark).includes('、')?'':entry.side)}</small></div>
  <h1>${e(entry.title)}</h1><p class="large">${e(txt||'本位置保留页序和出处。可继续查看相邻位置及关联条目。')}</p>
@@ -40,11 +43,11 @@ function bindReading(){
 const refs=rr=>`<div class="tags">${join([...new Set(rr)],ref)}</div>`,path=s=>encodeURIComponent(s),go=(k,c='')=>'#'+k+(c?'/'+path(c):''),sub=(title,right='')=>`<div class="row sep"><h2>${title}</h2>${right}</div>`,lead=(title,body)=>`<div class="lead"><h1>${title}</h1><p>${body}</p></div>`
 const stats=items=>`<div class="metrics">${join(items,([v,k])=>`<div><strong>${n(v)}</strong><small>${k}</small></div>`)}</div>`
 const opt=(o,k)=>join(Object.entries(o),([i,t])=>`<option value="${e(i)}" ${k===i?'selected':''}>${e(t)}</option>`)
-const downloads=['同式隔离.md','同式隔离.csv','扫描书研读手册.md','首册复盘.md','双书互校复盘.md','全书提要.md','研读与建模规范.md','复核报告.md','研读总库.sqlite','统一知识卡.jsonl','总库.json','四柱复核.csv','同式对读.csv','回图抽核.csv','逐项对表.csv','留表实验.csv','修订履历.json','模型测试结果.json','复核.py']
+const downloads=['月批复验.md','月批对照.csv','法典选月.csv','同式隔离.md','同式隔离.csv','扫描书研读手册.md','首册复盘.md','双书互校复盘.md','全书提要.md','研读与建模规范.md','复核报告.md','研读总库.sqlite','统一知识卡.jsonl','总库.json','四柱复核.csv','同式对读.csv','回图抽核.csv','逐项对表.csv','留表实验.csv','修订履历.json','模型测试结果.json','复核.py']
 const files=()=>`<div class="tags">${join(downloads,k=>`<a href="${k}" class="btn" download>${k} ↓</a>`)}</div>`
 const words={J:['先辨一个字有没有根','查支藏、十神及起月起时，再分开格局条件与例内判断。','J60','J33'],A:['一对干支，换个对象再算','乙酉大运分别遇己卯、庚辰和乙酉月，检查冲、合与重见。','A325','A324'],B:['同一命式，课堂问了什么','先找两组干支各合，再和《法典》加入运年的例子对读。','B235','B344'],M:['逐月批语的比较对象','六十表保留方向。检验年月优先项、月序与分论之间的异文。','M228','M226'],X:['一处双冲够不够','甲子年、庚午月人人相同，再看大运和原局是否另有响应。','X319','X338'],F:['图、注文和提要各自怎么写','把四七式和六八则并排读。区分图上的日时双合和下栏的月时。','F139','F148']}
 function desk(){
-return lead('梁湘润六册合读','按出处读提要、比异文，逐步复算干支关系。'+(localShelf?'本机书架已接入，可回看原图。':'项目版只收研读成果。原书与扫描留在本机。')+'')+`<div class="split"><section class="card cover"><div class="eyebrow">对读示例　／　流月</div><h2>甲子年遇庚午月，<br>还要看哪几柱？</h2><div class="block"><div class="row"><span>甲子年</span><b class="good">干克支冲</b><span>庚午月</span></div><div class="row"><span>庚午运</span><b class="good">月运同途</b><span>庚午月</span></div></div><div class="row">${link('#lab/X319','逐柱复算 →','btn solid')}${refs(['M225','X319','X338'])}</div></section>
+return lead('梁湘润六册合读','按出处读提要、比异文，逐步复算干支关系。'+(localShelf?'本机书架已接入，可回看原图。':'项目版只收研读成果。原书与扫描留在本机。')+'')+`<div class="split"><section class="card cover"><div class="eyebrow">对读示例　／　流月</div><h2>甲子年遇庚午月，<br>还要看哪几柱？</h2><div class="block"><div class="row"><span>甲子年</span><b class="good">干克支冲</b><span>庚午月</span></div><div class="row"><span>庚午运</span><b class="good">月运同途</b><span>庚午月</span></div></div><div class="row">${link('#lab/X319','逐柱复算 →','btn solid')}${link(monthly(),'四造月批对读')}${refs(['M225','X319','X338'])}</div></section>
 <section class="card"><div class="eyebrow">合读范围　／　九份扫描</div>${stats([[S.physical,'PDF 页图'],[S.cards,'源知识卡'],[S.qa,'研读问答'],[S.cross,'跨册同式']])}<div class="segment gap"><h3>先读三条校记</h3>${join([['M226','原书说双合，按表却不合'],['F180','甲申到底是大运还是月柱'],['F123','正图和提要能拼成一造吗']],([id,s])=>`<div class="relation">${link(go('lab',id),s,'')}${ref(id)}</div>`)}</div></section></div>`+
 sub('六册书架',link('#search','查全库 →'))+`<div class="trio">${join(Object.entries(words),([k,[h,s,id,read]])=>`<article class="card book"><div class="row"><span class="eyebrow">${k}　${D.names[k]}</span><small>${D.sources[k].count} 张</small></div><h3>${h}</h3><p class="help">${s}</p><div class="row">${link(go('read',startPage[k]),'分册研读')}${link(go('lab',id),'试算')}${ref(read)}</div></article>`)}</div>
 <div class="grid gap"><div class="card"><h3>定位约定</h3><p class="help">M 后接主本印页，J、A、B、X、F 后接 PDF 张号。Y 是《细批》利源重排本，G 是《法典》同版复扫，W 是武陵男命本。V 指《大流年》卷首影像。M30、M31 原缺，只列武陵参读。</p>${link('复核报告.html','复核报告')} ${link('研读与建模规范.html','研读规范')}</div><div class="card"><h3>从书里学到的规则能否复现原表？</h3><p class="help">基础规则复现 844 / 899 项。同名栏目在不同起柱下也可能不同。点开异文，看公式、其他表和两种底本分别给出了什么。</p>${link('#test','查看对表实验')}</div></div>`+`<div class="card gap"><div class="row"><h3>跨册验证时，有多少命式已经见过？</h3>${link('同式隔离.html','查看同式隔离实验')}</div><p class="help">637 条可复算记录中，65 条在别册也有相同四柱。将验证册内的命式去重，再排除其余五册已见的命式，六轮共得 429 组。</p></div>`+sub('资料与复核',link('#audit/source','底本与资料'))+files()

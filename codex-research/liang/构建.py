@@ -103,6 +103,9 @@ outcsv('回图抽核',['位置','栏位','类型','核对说明','扫描定位']
 
 outcsv('留表实验',['来源','起柱','栏名','项','原列','基础或探索','原判','半刑排除后','排除后比对','其他表推得','支持起柱','留表比对'],([r[k]for k in 'id source name seq actual predicted state narrow narrowStatus peer peers peerStatus'.split()]for r in tab))
 write('data.js','window.STUDY='+pack(data)+';')
+subprocess.run(['node',str(root/'月批实验.js')],check=True)
+month_source=(root/'月批结果.js').read_text('utf-8').strip()
+monthly=json.loads(month_source.removeprefix('window.MONTHS=').removesuffix(';'))
 db=root/'构建中.sqlite'
 if db.exists():raise FileExistsError(db)
 con=sqlite3.connect(db)
@@ -139,6 +142,19 @@ push('audit',[[t[k]for k in 'id where status finding'.split()]for t in audit])
 push('example',[[i]+[t[k]for k in 'pillars luck year month expect'.split()]+[' '.join(t['refs'])]for i,t in cases.items()])
 assert con.execute('pragma integrity_check').fetchone()[0]=='ok'and not con.execute('pragma foreign_key_check').fetchall()
 assert con.execute('select count(*) from repeated').fetchone()[0]==len(same)
+con.executescript('''
+CREATE TABLE monthly(id TEXT PRIMARY KEY,seq INTEGER UNIQUE,chart,pillars,year,luck,n INTEGER,month,ur,yr,edge,next,narrow INTEGER,wide INTEGER,
+  first_read,second_read,gist,batch,excluded,issue,note,disagreement,ref TEXT REFERENCES page(ref),print_pages);
+CREATE TABLE month_source(id TEXT REFERENCES monthly(id),ref TEXT REFERENCES page(ref),PRIMARY KEY (id,ref));
+CREATE TABLE month_focus(year,luck,n INTEGER,month,head,ur,yr,selected INTEGER,missing INTEGER,
+  match_u,match_y,triple INTEGER,note,ref TEXT REFERENCES page(ref),print_page INTEGER,PRIMARY KEY (year,luck,n));
+CREATE INDEX monthly_relation ON monthly(ur,yr);
+''')
+push('monthly',[[r['id'],i,*[r.get(k) for k in 'chart pillars year luck n month ur yr edge next narrow wide first repeat gist group excluded issue note why'.split()],
+  r['refs'][0],' '.join(map(str,r['pages']))] for i,r in enumerate(monthly['rows'],1)])
+push('month_source',[(r['id'],ref) for r in monthly['rows']for ref in r['refs']])
+push('month_focus',[[*[r[k]for k in 'year luck n month head ur yr selected missing'.split()],
+  ' '.join(r['matchU']),' '.join(r['matchY']),r['triple'],r['note'],r['ref'],r['page']]for r in monthly['focus']])
 con.commit();con.close()
 db.replace(root/'研读总库.sqlite')
 
@@ -206,3 +222,6 @@ formatdoc('研读与建模规范','复核报告')
 
 
 formatdoc('同式隔离','复核报告')
+
+formatdoc('月批复验','月批检验约定')
+formatdoc('月批检验约定','月批复验')

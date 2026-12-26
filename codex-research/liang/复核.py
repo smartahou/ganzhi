@@ -62,6 +62,25 @@ def check_data():
     assert db.execute('select count(*) from theme').fetchone()[0]==len(d['themes'])
     for sql in re.search(r'```sql\n(.+?)```',read('研读与建模规范.md'),re.S).group(1).split(';'):
         if sql.strip():assert db.execute(sql).fetchall(),sql
+    def result(sql):return db.execute(sql).fetchone()
+    assert result('select count(*),sum(narrow),sum(wide) from monthly')==(300,1,1)
+    assert result("select count(*),sum(first_read='损') from monthly where excluded='' and ur!=''")==(16,11)
+    assert result("select count(*),sum(first_read='损') from monthly where excluded='' and ur=''")==(206,52)
+    assert result('select count(*),sum(selected),sum(missing),sum(head<>month) from month_focus')==(60,15,1,1)
+    assert result('select count(distinct id) from month_source')==(300,)
+    assert result('select count(second_read),sum(first_read<>second_read) from monthly')==(300,19)
+    assert result("select count(*),sum(first_read='损') from monthly where excluded='' and first_read=second_read and ur!=''")==(16,11)
+    for item,ref,pg in db.execute('select id,ref,print_pages from monthly'):
+        sources={k for k, in db.execute('select ref from month_source where id=?',(item,))}
+        assert ref in sources
+        for n in pg.split():
+            k='M'+n if ref.startswith('M')else 'X'+str((int(n)+4)//2)
+            assert k in sources and n in str(p[k]['mark']),(k,n)
+    sql=re.search(r'```sql\n(.+?)```',read('月批复验.md'),re.S).group(1)
+    assert len(db.execute(sql).fetchall())==6
+    for f in ['months.js','月批对读.js','app.js','月批结果.js']:
+        subprocess.run(['node','--check',str(root/f)],check=True)
+    print('300 月、60 个选月位置、页号及月批结果复算通过。')
     db.close()
     for name in approved():
         if not name.endswith(('.html','.md')):continue
@@ -77,7 +96,7 @@ def check_data():
 def rebuild():
     with tempfile.TemporaryDirectory(prefix='liang-rebuild-')as tmp:
         path=Path(tmp)
-        for f in ['总库.json','模型测试.js','model.js','模型测试结果.json','构建.py','同式隔离.py','复核报告.md','研读与建模规范.md']:
+        for f in ['月批复验.md','月批检验约定.md','月批样本.json','months.js','月批实验.js','总库.json','模型测试.js','model.js','模型测试结果.json','构建.py','同式隔离.py','复核报告.md','研读与建模规范.md']:
             shutil.copyfile(root/f,path/f)
         subprocess.run([sys.executable,str(path/'构建.py')],cwd=path,check=True,stdout=subprocess.PIPE)
         db=sqlite3.connect((root/'研读总库.sqlite').as_uri()+'?mode=ro',uri=True)
