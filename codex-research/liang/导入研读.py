@@ -23,6 +23,11 @@ def export(s):
   if x['id']=='E0365':x['limit']='讲者未确定天德合应取天干还是地支。'
   if x['id']=='E0482':x['limit']='课堂一处讲己丑，前卷 PDF 321、324 所列年柱为乙丑。'
   if x['kind']=='调候':
+   # 两份卡片用了同一条替代用法的短摘，无法从短摘还原表格的三个字。
+   if x['title']=='调候 · 丁午':
+    x['body']='丁日午月，表中上列壬，下列庚、癸。印332的简释在火成局时另论壬、庚同透，无壬可参癸。只藏壬与壬透干要分开。'
+    x['refs']=list(dict.fromkeys(x['refs']+['M51','M328','M332','X209','Y160']))
+    continue
    orig=raw['entries'][int(x['id'][1:])-1]
    stems='、'.join(dict.fromkeys(re.findall('[甲乙丙丁戊己庚辛壬癸]',orig['quote'])))
    x['body']=(x['body']+' 'if x['body']else'')+('所涉天干有'+stems+'。取舍与顺序须查原栏。' if stems else '此处保留调候表定位，文字须查原栏。')

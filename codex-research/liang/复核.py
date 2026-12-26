@@ -36,6 +36,11 @@ def check_data():
             for u in v:fields(u)
     fields(d)
     assert len({t['id']for t in rows})==len(rows)==meta['total']
+    ding=[r for r in rows if r['kind']=='调候' and r['title']=='调候 · 丁午']
+    assert len(ding)==2
+    for r in ding:
+        assert all(stem in r['body'] for stem in '壬庚癸')
+        assert {'M51','M328','M332','X209','Y160'}<=set(r['refs'])
     assert len(p)==meta['positions']
     scans={s['id']:s for s in d['scans']}
     assert len(scans)==meta['physical'] and set(scans)=={v['scan'] for v in p.values()}
